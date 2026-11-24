@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_2_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Writing equations with unknowns",
+    "content_standard_code": "B4.2.2.1",
+    "indicator_codes": [
+      "B4.2.2.1.1",
+      "B4.2.2.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 54–54)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:09:16.565Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Writing Equations with Unknowns",
+      "description": "Write a word problem as an equation, using a symbol or letter for the unknown number, and write picture or object models of equations in symbols.",
+      "objectives": [
+        "Explain what an equation and an unknown are.",
+        "Write a word problem as an equation with a symbol for the unknown.",
+        "Change a picture or object model of an equation into symbols.",
+        "Choose the correct operation for the equation."
+      ],
+      "chunks": [
+        {
+          "heading": "Equations and unknowns",
+          "paragraphs": [
+            "<p>An <strong>equation</strong> says two things are equal. It has an equals sign: $7 + 5 = 12$.</p><p>An <strong>unknown</strong> is a number we do not know yet. We show it with a box, a shape or a letter: $\\square + 5 = 12$, or $n + 5 = 12$.</p><p>Think of a balance scale: both sides must weigh the same.</p>"
+          ]
+        },
+        {
+          "heading": "From words to equations",
+          "paragraphs": [
+            "<table><tr><th>Word problem</th><th>Equation</th></tr><tr><td>Ama had some pencils. She got 6 more. Now she has 15.</td><td>$p + 6 = 15$</td></tr><tr><td>Kofi had 20 sweets and gave some away. He has 8 left.</td><td>$20 - s = 8$</td></tr><tr><td>4 bags hold the same number of mangoes, 32 in all.</td><td>$4 \\times m = 32$</td></tr><tr><td>Some money shared equally among 5 children gives GH₵6 each.</td><td>$c \\div 5 = 6$</td></tr><tr><td>A number plus 9 is 25.</td><td>$n + 9 = 25$</td></tr></table><p>Steps: (1) find the unknown and choose a letter; (2) write what happens in order; (3) put = before the result.</p>"
+          ]
+        },
+        {
+          "heading": "From pictures to symbols",
+          "paragraphs": [
+            "<p>Balance: on the left, a closed bag and 3 marbles; on the right, 10 marbles. Equation: $b + 3 = 10$.</p><p>Groups: 3 boxes, each with the same unknown number of chalk sticks, and 18 sticks in total. Equation: $3 \\times c = 18$.</p><p>Number line: a jump of 7 from an unknown start lands on 19. Equation: $\\square + 7 = 19$.</p><p>Bar model: a bar of 24 split into a known part 9 and an unknown part. Equation: $9 + \\square = 24$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "equation",
+          "meaning": "a number sentence with an equals sign"
+        },
+        {
+          "term": "unknown",
+          "meaning": "a missing number, shown by a box or letter"
+        },
+        {
+          "term": "symbol",
+          "meaning": "a sign or letter that stands for something"
+        },
+        {
+          "term": "equals sign (=)",
+          "meaning": "shows both sides have the same value"
+        },
+        {
+          "term": "balance",
+          "meaning": "both sides of an equation weigh the same"
+        }
+      ],
+      "summary_points": [
+        "An equation has an equals sign; both sides have the same value.",
+        "Use a box or a letter for the unknown.",
+        "'More, got, added' → +; 'gave away, left' → −; 'equal groups' → ×; 'shared' → ÷.",
+        "A balance, groups, number line or bar can show an equation.",
+        "Write the unknown where it belongs in the story."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an equation?",
+          "options": [
+            "n + 4 = 10",
+            "n + 4",
+            "10",
+            "n > 4"
+          ],
+          "answer": "n + 4 = 10",
+          "explanation": "It has an equals sign."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'A number times 6 is 42.' Write it as an equation.",
+          "options": [
+            "n × 6 = 42",
+            "n + 6 = 42",
+            "6 − n = 42",
+            "42 × 6 = n"
+          ],
+          "answer": "n × 6 = 42",
+          "explanation": "Times means ×."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A bag and 4 marbles balancing 11 marbles is $b + 4 = 11$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Both sides equal."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write: 'Esi had 30 cedis and spent some. She has 12 left.'",
+          "options": [],
+          "answer": "30 − s = 12",
+          "explanation": "Spent → subtract."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Writing Equations",
+      "description": "Ten questions on writing equations from word problems and models.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "'Yaw had some marbles. He won 8 more and now has 23.' Which equation fits?",
+          "options": [
+            "m + 8 = 23",
+            "m − 8 = 23",
+            "8 × m = 23",
+            "23 + 8 = m"
+          ],
+          "answer": "m + 8 = 23",
+          "explanation": "Won → add.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'5 equal rows of chairs make 45 chairs.' Which equation fits?",
+          "options": [
+            "5 × r = 45",
+            "5 + r = 45",
+            "45 × 5 = r",
+            "r − 5 = 45"
+          ],
+          "answer": "5 × r = 45",
+          "explanation": "Equal rows → ×.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'A number shared among 4 gives 9' is $n \\div 4 = 9$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Shared → ÷.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'A bus had 40 passengers. Some got off. 27 remained.' Which equation fits?",
+          "options": [
+            "40 − p = 27",
+            "40 + p = 27",
+            "p − 40 = 27",
+            "27 − 40 = p"
+          ],
+          "answer": "40 − p = 27",
+          "explanation": "Got off → subtract.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'Ama is 3 years older than Kojo. Ama is 12.' Using k for Kojo's age:",
+          "options": [
+            "k + 3 = 12",
+            "k − 3 = 12",
+            "3 × k = 12",
+            "12 + 3 = k"
+          ],
+          "answer": "k + 3 = 12",
+          "explanation": "Kojo's age plus 3 is Ama's.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A balance: left side – a box and 6 cubes; right side – 14 cubes. Equation?",
+          "options": [
+            "b + 6 = 14",
+            "b − 6 = 14",
+            "6 × b = 14",
+            "b = 6 + 14"
+          ],
+          "answer": "b + 6 = 14",
+          "explanation": "Both sides equal.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "4 bags each holding the same unknown number of oranges, 28 oranges in all. Equation?",
+          "options": [
+            "4 × n = 28",
+            "4 + n = 28",
+            "28 × 4 = n",
+            "n − 4 = 28"
+          ],
+          "answer": "4 × n = 28",
+          "explanation": "Equal groups.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On a number line, a jump back of 5 from an unknown start lands on 12. Equation?",
+          "options": [
+            "□ − 5 = 12",
+            "□ + 5 = 12",
+            "5 − □ = 12",
+            "12 − 5 = □"
+          ],
+          "answer": "□ − 5 = 12",
+          "explanation": "Back means subtract.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A bar of 30 split into 18 and an unknown part is $18 + \\square = 30$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Part + part = whole.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.2.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write an equation for each, choosing a letter for the unknown: (a) Kwame bought some books at GH₵7 each and paid GH₵35. (b) A rope was cut, and 9 m was removed, leaving 16 m. (c) Describe a balance model for $n + 5 = 13$.",
+          "options": [],
+          "answer": "(a) 7 × b = 35. (b) r − 9 = 16. (c) On the left pan place a closed bag (n) and 5 marbles; on the right pan place 13 marbles; the scale is level, showing n + 5 = 13.",
+          "explanation": "Two correct equations and a clear balance model earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "7 × b = 35",
+            "r − 9 = 16",
+            "bag",
+            "5 marbles",
+            "13"
+          ],
+          "indicator_code": "B4.2.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "In $n + 7 = 20$, n is the:",
+        "options": [
+          "unknown",
+          "answer 20",
+          "sign",
+          "sum"
+        ],
+        "answer": "unknown",
+        "explanation": "Missing number.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Double a number is 18.' Equation?",
+        "options": [
+          "2 × n = 18",
+          "n + 2 = 18",
+          "n − 2 = 18",
+          "18 × 2 = n"
+        ],
+        "answer": "2 × n = 18",
+        "explanation": "Double = × 2.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'A number minus 4 is 10.' Equation?",
+        "options": [
+          "n − 4 = 10",
+          "4 − n = 10",
+          "n + 4 = 10",
+          "n × 4 = 10"
+        ],
+        "answer": "n − 4 = 10",
+        "explanation": "Minus.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which sign must every equation have?",
+        "options": [],
+        "answer": "=",
+        "explanation": "Equals sign.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write: 'a number added to 3 gives 11'.",
+        "options": [],
+        "answer": "3 + n = 11",
+        "explanation": "Or n + 3 = 11.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "'Shared equally' suggests division.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "÷.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$5 + 3$ is an equation.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "No equals sign.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A pen costs p cedis. 3 pens and a GH₵5 ruler cost GH₵17. Equation?",
+        "options": [
+          "3 × p + 5 = 17",
+          "3 + p + 5 = 17",
+          "3 × p = 17 + 5",
+          "p + 5 = 17"
+        ],
+        "answer": "3 × p + 5 = 17",
+        "explanation": "Pens plus ruler.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

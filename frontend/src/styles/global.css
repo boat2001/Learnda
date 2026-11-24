@@ -579,3 +579,13 @@ pre {
     page-break-inside: avoid;
   }
 }
+
+/* Brand artwork stays legible on light and dark surfaces. */
+img[src$="learnda-logo.webp"], img[src$="learnda-logo.png"] {
+  background-color: #fff;
+  border-radius: 18% !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-logo { overflow: hidden; border-radius: 18%; }
+.brand-logo img { border-radius: 18%; }

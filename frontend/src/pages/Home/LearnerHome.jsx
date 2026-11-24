@@ -32,7 +32,7 @@ import { readLastActivity } from '../../utils/lastActivity';
 import { speak } from '../../utils/speech';
 
 const firstName = (user) => {
-  const full = user?.full_name || user?.name || '';
+  const full = user?.learner_name || user?.full_name || user?.name || '';
   return full.trim().split(/\s+/)[0] || '';
 };
 
@@ -81,12 +81,12 @@ function ContinueCard({ activity, fallbackSubject }) {
   );
 }
 
-function PlacementCard({ needsPathway }) {
+function PlacementCard({ needsPathway, isGuardian }) {
   return (
     <section className="home-placement">
       <span className="home-placement__icon" aria-hidden="true"><MdSchool /></span>
       <div>
-        <h2>{needsPathway ? 'Choose your learning area' : 'Which class are you in?'}</h2>
+        <h2>{needsPathway ? 'Choose a learning area' : isGuardian ? 'Which class is your child in?' : 'Which class are you in?'}</h2>
         <p>
           {needsPathway
             ? 'Tell us your SHS learning area so we can show your elective subjects.'
@@ -94,7 +94,7 @@ function PlacementCard({ needsPathway }) {
         </p>
       </div>
       <Link to="/learn" className="btn btn-primary">
-        {needsPathway ? 'Choose learning area' : 'Choose my class'}
+        {needsPathway ? 'Choose learning area' : isGuardian ? 'Set up my child’s class' : 'Choose my class'}
       </Link>
     </section>
   );
@@ -168,7 +168,7 @@ export default function LearnerHome({ user }) {
       </header>
 
       {needsPlacement || data?.needs_pathway ? (
-        <PlacementCard needsPathway={Boolean(data?.needs_pathway)} />
+        <PlacementCard needsPathway={Boolean(data?.needs_pathway)} isGuardian={user?.account_type === 'guardian'} />
       ) : (
         <>
           {!isKG && (

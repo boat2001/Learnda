@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_4_2_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Capacitors, LEDs, diodes and resistors",
+    "content_standard_code": "JHS2.4.2.2",
+    "indicator_codes": [
+      "JHS2.4.2.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 109–109)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:18:40.371Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Capacitors, LEDs, Diodes and Resistors",
+      "description": "Demonstrate how a capacitor charges and discharges in a DC circuit, using LEDs, diodes and resistors, and describe uses of capacitors.",
+      "objectives": [
+        "Describe the structure of a capacitor and its unit.",
+        "Demonstrate charging and discharging of a capacitor using an LED and resistor.",
+        "Explain how resistance and capacitance affect charging and discharging time.",
+        "Describe uses of capacitors and safety precautions."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a capacitor?",
+          "paragraphs": [
+            "<p>A <strong>capacitor</strong> stores electric charge. It is made of two metal plates separated by an insulator (the <strong>dielectric</strong>). Its ability to store charge is its <strong>capacitance</strong>, measured in <strong>farads (F)</strong>; practical capacitors are often in microfarads (µF).</p>",
+            "<p>Many capacitors, called <strong>electrolytic capacitors</strong>, have a positive and a negative leg (the negative is marked with a stripe) and must be connected the right way round.</p>"
+          ]
+        },
+        {
+          "heading": "Demonstration: charging and discharging",
+          "paragraphs": [
+            "<p>You need: a 6 V battery, a large capacitor (e.g. 1000 µF), a resistor (e.g. 1 kΩ), an LED with its own resistor, a two-way switch and wires.</p><ol><li><strong>Charging:</strong> connect the battery through the resistor to the capacitor (positive to positive). Current flows at first as charge builds up on the plates; the voltage across the capacitor rises until it equals the battery voltage, then the current stops.</li><li><strong>Discharging:</strong> switch the capacitor away from the battery and across the LED and its resistor. The LED lights brightly, then fades and goes out as the stored charge flows away.</li></ol>",
+            "<p>The fading shows that the current from a discharging capacitor is largest at first and gets smaller.</p>"
+          ]
+        },
+        {
+          "heading": "What affects the time?",
+          "paragraphs": [
+            "<p>A <strong>larger capacitance</strong> stores more charge, so it takes longer to charge and the LED stays lit longer when it discharges.</p>",
+            "<p>A <strong>larger resistance</strong> lets current flow more slowly, so charging and discharging both take longer.</p>",
+            "<p>The diode property of the LED matters too: it lights only if the current flows from its long leg to its short leg.</p>"
+          ]
+        },
+        {
+          "heading": "Uses and safety",
+          "paragraphs": [
+            "<ul><li><strong>Camera flash:</strong> a capacitor stores charge and releases it quickly for a bright flash.</li><li><strong>Smoothing:</strong> in chargers and power supplies, capacitors smooth the bumpy DC from diodes.</li><li><strong>Timing:</strong> capacitors with resistors set delays, e.g. in blinking lights.</li><li><strong>Back-up:</strong> they keep small memory circuits powered for a short time.</li></ul>",
+            "<p>Large capacitors can hold a dangerous charge even after a device is switched off. Never open TVs, microwaves or power supplies; that work is for trained technicians.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Capacitor",
+          "meaning": "A component that stores electric charge on two plates."
+        },
+        {
+          "term": "Capacitance",
+          "meaning": "The ability to store charge, measured in farads."
+        },
+        {
+          "term": "Dielectric",
+          "meaning": "The insulator between a capacitor's plates."
+        },
+        {
+          "term": "Charging",
+          "meaning": "Building up charge on a capacitor from a supply."
+        },
+        {
+          "term": "Discharging",
+          "meaning": "Releasing a capacitor's stored charge through a circuit."
+        }
+      ],
+      "summary_points": [
+        "A capacitor has two plates and a dielectric; unit: farad.",
+        "Charging: current flows until the capacitor's voltage equals the supply.",
+        "Discharging through an LED: it glows, then fades.",
+        "Bigger capacitance or resistance means longer charge and discharge times."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the unit of capacitance?",
+          "options": [
+            "Farad",
+            "Ohm",
+            "Volt",
+            "Ampere"
+          ],
+          "answer": "Farad",
+          "explanation": "Often microfarads in practice."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What separates the plates of a capacitor?",
+          "options": [
+            "An insulator (dielectric)",
+            "A conductor",
+            "A battery",
+            "A diode"
+          ],
+          "answer": "An insulator (dielectric)",
+          "explanation": "It stops current flowing straight through."
+        },
+        {
+          "type": "true_false",
+          "prompt": "When a charged capacitor discharges through an LED, the LED glows then gradually fades.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The current decreases as charge flows away."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name one use of a capacitor.",
+          "options": [],
+          "answer": "Camera flash (also smoothing in chargers, timing circuits)",
+          "explanation": "It stores and releases charge."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What happens to charging time if the resistance in series is increased?",
+          "options": [
+            "It increases",
+            "It decreases",
+            "It stays the same",
+            "The capacitor cannot charge"
+          ],
+          "answer": "It increases",
+          "explanation": "Current flows more slowly."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Capacitors in Circuits",
+      "description": "Ten questions on capacitor charging, discharging and uses.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "When a capacitor is connected to a battery, current flows until:",
+          "options": [
+            "The capacitor's voltage equals the battery voltage",
+            "The battery explodes",
+            "The resistor melts",
+            "Forever"
+          ],
+          "answer": "The capacitor's voltage equals the battery voltage",
+          "explanation": "Then charging stops.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which capacitor stores more charge at the same voltage?",
+          "options": [
+            "2200 µF",
+            "100 µF",
+            "10 µF",
+            "1 µF"
+          ],
+          "answer": "2200 µF",
+          "explanation": "Larger capacitance stores more charge.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why must an electrolytic capacitor be connected the right way round?",
+          "options": [
+            "It has positive and negative legs",
+            "It only works upside down",
+            "It is a battery",
+            "It changes colour"
+          ],
+          "answer": "It has positive and negative legs",
+          "explanation": "Reverse connection can damage it.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The current from a discharging capacitor is largest at the start.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It falls as the charge runs down.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Swapping a 470 µF capacitor for a 1000 µF one in the LED discharge circuit would make the LED:",
+          "options": [
+            "Stay lit longer",
+            "Go off faster",
+            "Never light",
+            "Change colour"
+          ],
+          "answer": "Stay lit longer",
+          "explanation": "More stored charge.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the discharge circuit, why is a resistor placed with the LED?",
+          "options": [
+            "To limit the current and protect the LED",
+            "To store charge",
+            "To change DC to AC",
+            "To increase the current"
+          ],
+          "answer": "To limit the current and protect the LED",
+          "explanation": "Too much current burns LEDs.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which device uses a capacitor to release a quick burst of energy?",
+          "options": [
+            "Camera flash",
+            "Thermometer",
+            "Compass",
+            "Ruler"
+          ],
+          "answer": "Camera flash",
+          "explanation": "Stored charge is released quickly.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should learners never open a TV, even when it is unplugged?",
+          "options": [
+            "Large capacitors inside may still hold a dangerous charge",
+            "TVs are fragile",
+            "There are no parts inside",
+            "It voids nothing"
+          ],
+          "answer": "Large capacitors inside may still hold a dangerous charge",
+          "explanation": "They can store charge after switch-off.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An LED in the discharge circuit lights only if it is connected the correct way round.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It is a diode.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Draw (describe) a circuit to charge a capacitor from a battery and then discharge it through an LED. (b) Describe what you observe during charging and during discharging. (c) Predict and explain the effect of using a larger resistor in the circuit.",
+          "options": [],
+          "answer": "(a) Battery positive → resistor → capacitor positive leg; capacitor negative → battery negative; a two-way switch lets the capacitor be connected either to the battery (charge) or across an LED with a series resistor (discharge), with the LED's long leg towards the capacitor's positive side. (b) Charging: current flows briefly and the capacitor's voltage rises to the battery's, then current stops. Discharging: the LED lights brightly and then gradually fades and goes out. (c) Charging and discharging take longer, so the LED glows more dimly but for a longer time, because a larger resistance lets charge flow more slowly.",
+          "explanation": "Correct circuit, observations and reasoning.",
+          "difficulty": "hard",
+          "keywords": [
+            "battery-resistor-capacitor",
+            "switch to LED",
+            "voltage rises then current stops",
+            "LED fades",
+            "longer time with larger resistor"
+          ],
+          "indicator_code": "JHS2.4.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "1 µF is how many farads?",
+        "options": [
+          "0.000001 F",
+          "1,000 F",
+          "0.001 F",
+          "1 F"
+        ],
+        "answer": "0.000001 F",
+        "explanation": "Micro means one millionth.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A capacitor stores:",
+        "options": [
+          "Electric charge",
+          "Light",
+          "Water",
+          "Sound"
+        ],
+        "answer": "Electric charge",
+        "explanation": "On its plates.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In a phone charger, capacitors are used to:",
+        "options": [
+          "Smooth the current",
+          "Make sound",
+          "Measure temperature",
+          "Increase mains voltage"
+        ],
+        "answer": "Smooth the current",
+        "explanation": "They even out bumps.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Insulator between capacitor plates?",
+        "options": [],
+        "answer": "Dielectric",
+        "explanation": "It separates the plates.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Does an LED connected backwards light?",
+        "options": [],
+        "answer": "No",
+        "explanation": "It is a diode.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A larger capacitor takes longer to charge through the same resistor.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "It stores more charge.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Current flows through a fully charged capacitor connected to a battery.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Once charged, the current stops.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A learner wants a warning LED to stay on for a few seconds after a switch is turned off. Which component could provide this, and how?",
+        "options": [],
+        "answer": "A capacitor: it charges while the switch is on and discharges through the LED after the switch is off",
+        "explanation": "Capacitors provide short back-up.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

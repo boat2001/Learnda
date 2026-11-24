@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_1_2_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Division facts",
+    "content_standard_code": "B5.1.2.3",
+    "indicator_codes": [
+      "B5.1.2.3.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 90–90)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "MATHEMATICS TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/MATHEMATICS-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:32:52.747Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Division Facts and Fact Families",
+      "description": "Recall division facts up to 81 ÷ 9 quickly, use fact families and divisibility patterns, and apply division facts to divide larger numbers and solve problems.",
+      "objectives": [
+        "Recall division facts with divisors up to 9.",
+        "Use fact families to find unknown division facts.",
+        "Use division facts to divide multiples of 10 and 100.",
+        "Apply division facts in word problems."
+      ],
+      "chunks": [
+        {
+          "heading": "Fact families",
+          "paragraphs": [
+            "<p>Every multiplication fact gives two division facts. From $8 \\times 9 = 72$:</p><p>$72 \\div 8 = 9$ and $72 \\div 9 = 8$.</p><p>Think 'what times the divisor gives the dividend?' $63 \\div 7$: $7 \\times ? = 63$ → 9.</p><p>Hardest facts to practise: $42 \\div 6$, $48 \\div 8$, $54 \\div 9$, $56 \\div 7$, $63 \\div 9$, $64 \\div 8$, $72 \\div 9$, $81 \\div 9$.</p>"
+          ]
+        },
+        {
+          "heading": "Extending facts",
+          "paragraphs": [
+            "<p>Use a basic fact to divide bigger numbers:</p><ul><li>$56 \\div 7 = 8$, so $560 \\div 7 = 80$ and $5{,}600 \\div 7 = 800$.</li><li>$45 \\div 9 = 5$, so $450 \\div 90 = 5$ (divide both by 10).</li><li>$3{,}600 \\div 60 = 360 \\div 6 = 60$.</li></ul><p><strong>Divisibility tests</strong> help check: a number divides by 2 if it is even; by 5 if it ends in 0 or 5; by 3 or 9 if its digit sum divides by 3 or 9 (e.g. 81 → 8 + 1 = 9).</p>"
+          ]
+        },
+        {
+          "heading": "Problems with division facts",
+          "paragraphs": [
+            "<p>Example 1: 72 learners are grouped in 9 equal teams. Each team has $72 \\div 9 = 8$ learners.</p><p>Example 2: A 480 m running track is split into 8 equal sections. Each section is $480 \\div 8 = 60$ m.</p><p>Example 3: 63 mangoes are packed 7 to a bag. Bags = $63 \\div 7 = 9$.</p><p>Remember: $0 \\div n = 0$, $n \\div 1 = n$, $n \\div n = 1$, and dividing by 0 is not possible.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "division fact",
+          "meaning": "a basic division such as 54 ÷ 6 = 9"
+        },
+        {
+          "term": "fact family",
+          "meaning": "the four related × and ÷ facts made from three numbers"
+        },
+        {
+          "term": "inverse",
+          "meaning": "the opposite operation"
+        },
+        {
+          "term": "divisibility test",
+          "meaning": "a quick check of whether one number divides another"
+        },
+        {
+          "term": "dividend / divisor / quotient",
+          "meaning": "the number divided / the number you divide by / the answer"
+        }
+      ],
+      "summary_points": [
+        "Use multiplication to find division facts.",
+        "One multiplication fact gives two division facts.",
+        "If 56 ÷ 7 = 8, then 560 ÷ 7 = 80.",
+        "Digit-sum tests check division by 3 and 9.",
+        "Division by 0 is not possible."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$54 \\div 9 = $ ?",
+          "options": [
+            "6",
+            "7",
+            "5",
+            "8"
+          ],
+          "answer": "6",
+          "explanation": "9 × 6."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$420 \\div 7 = $ ?",
+          "options": [
+            "60",
+            "6",
+            "600",
+            "70"
+          ],
+          "answer": "60",
+          "explanation": "42 ÷ 7 = 6."
+        },
+        {
+          "type": "true_false",
+          "prompt": "81 is divisible by 9 because 8 + 1 = 9.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Digit sum test."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "$64 \\div 8 = $ ?",
+          "options": [],
+          "answer": "8",
+          "explanation": "8 × 8."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Division Facts",
+      "description": "Ten questions on division facts and their uses.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$56 \\div 7 = $ ?",
+          "options": [
+            "8",
+            "7",
+            "9",
+            "6"
+          ],
+          "answer": "8",
+          "explanation": "7 × 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$63 \\div 9 = $ ?",
+          "options": [
+            "7",
+            "8",
+            "6",
+            "9"
+          ],
+          "answer": "7",
+          "explanation": "9 × 7.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$48 \\div 6 = 8$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "6 × 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which fact is in the same family as $9 \\times 4 = 36$?",
+          "options": [
+            "36 ÷ 9 = 4",
+            "36 ÷ 6 = 6",
+            "9 ÷ 4 = 36",
+            "4 + 9 = 13"
+          ],
+          "answer": "36 ÷ 9 = 4",
+          "explanation": "Same three numbers.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$3{,}200 \\div 8 = $ ?",
+          "options": [
+            "400",
+            "40",
+            "4,000",
+            "320"
+          ],
+          "answer": "400",
+          "explanation": "32 ÷ 8 = 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$720 \\div 90 = $ ?",
+          "options": [
+            "8",
+            "80",
+            "9",
+            "0.8"
+          ],
+          "answer": "8",
+          "explanation": "72 ÷ 9.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number is divisible by 9?",
+          "options": [
+            "171",
+            "172",
+            "173",
+            "175"
+          ],
+          "answer": "171",
+          "explanation": "1 + 7 + 1 = 9.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "49 chairs are arranged in 7 equal rows. How many in each row?",
+          "options": [
+            "7",
+            "6",
+            "8",
+            "42"
+          ],
+          "answer": "7",
+          "explanation": "49 ÷ 7.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 540 m road is divided into 9 equal parts for cleaning. How long is each part?",
+          "options": [
+            "60 m",
+            "6 m",
+            "600 m",
+            "54 m"
+          ],
+          "answer": "60 m",
+          "explanation": "54 ÷ 9 = 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Write the full fact family for 6, 9 and 54. (b) Use the fact $72 \\div 8 = 9$ to find $720 \\div 8$, $7{,}200 \\div 8$ and $720 \\div 80$. (c) Use the digit-sum test to decide whether 243 and 247 are divisible by 9.",
+          "options": [],
+          "answer": "(a) 6 × 9 = 54; 9 × 6 = 54; 54 ÷ 6 = 9; 54 ÷ 9 = 6. (b) 90; 900; 9. (c) 243: 2 + 4 + 3 = 9, so it is divisible by 9 (243 ÷ 9 = 27); 247: 2 + 4 + 7 = 13, not divisible by 9.",
+          "explanation": "A complete family, three extended facts and both tests earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "54 ÷ 6 = 9",
+            "90",
+            "900",
+            "9",
+            "digit sum",
+            "27"
+          ],
+          "indicator_code": "B5.1.2.3.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$81 \\div 9 = $ ?",
+        "options": [
+          "9",
+          "8",
+          "7",
+          "11"
+        ],
+        "answer": "9",
+        "explanation": "9 × 9.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$42 \\div 6 = $ ?",
+        "options": [
+          "7",
+          "6",
+          "8",
+          "36"
+        ],
+        "answer": "7",
+        "explanation": "6 × 7.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$350 \\div 5 = $ ?",
+        "options": [
+          "70",
+          "7",
+          "700",
+          "50"
+        ],
+        "answer": "70",
+        "explanation": "35 ÷ 5 = 7.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$72 \\div 8$?",
+        "options": [],
+        "answer": "9",
+        "explanation": "8 × 9.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$36 \\div 4$?",
+        "options": [],
+        "answer": "9",
+        "explanation": "4 × 9.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "$56 \\div 8 = 6$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is 7.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "Any number divided by 1 stays the same.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "n ÷ 1 = n.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "GH₵630 is shared equally among 7 workers, and each gives GH₵10 to a fund. How much does each keep?",
+        "options": [
+          "GH₵80",
+          "GH₵90",
+          "GH₵70",
+          "GH₵100"
+        ],
+        "answer": "GH₵80",
+        "explanation": "90 − 10.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

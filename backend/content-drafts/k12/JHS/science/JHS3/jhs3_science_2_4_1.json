@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_2_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "Preparing animal feed",
+    "content_standard_code": "JHS3.2.4.1",
+    "indicator_codes": [
+      "JHS3.2.4.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 136–136)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:05:46.307Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Preparing Animal Feed",
+      "description": "List feed ingredients for different animals and describe how to prepare compounded poultry feed, pig feed, hay and silage.",
+      "objectives": [
+        "List energy, protein, mineral and vitamin ingredients for animal feed.",
+        "Describe the steps in preparing a compounded feed.",
+        "Calculate ingredient amounts from a feed formula.",
+        "Describe how to make hay and silage for ruminants."
+      ],
+      "chunks": [
+        {
+          "heading": "Feed ingredients",
+          "paragraphs": [
+            "<ul><li><strong>Energy sources:</strong> maize, sorghum, wheat bran, rice bran, cassava chips.</li><li><strong>Protein sources:</strong> soybean meal, groundnut cake, fishmeal, cottonseed cake.</li><li><strong>Minerals:</strong> oyster shell (calcium), bone meal (calcium and phosphorus), common salt.</li><li><strong>Vitamins and trace minerals:</strong> commercial premix, added in small amounts.</li><li><strong>Roughages for ruminants:</strong> grasses, legume leaves, crop residues, hay, silage.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Preparing a compounded feed",
+          "paragraphs": [
+            "<p>A <strong>feed formula</strong> gives the percentage of each ingredient. An example layer ration (per 100 kg):</p><table><tr><th>Ingredient</th><th>kg</th></tr><tr><td>Maize</td><td>55</td></tr><tr><td>Wheat bran</td><td>12</td></tr><tr><td>Soybean meal</td><td>18</td></tr><tr><td>Fishmeal</td><td>4</td></tr><tr><td>Oyster shell</td><td>8</td></tr><tr><td>Bone meal</td><td>2</td></tr><tr><td>Salt</td><td>0.5</td></tr><tr><td>Vitamin–mineral premix</td><td>0.5</td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></table>",
+            "<ol><li>Select good-quality, dry, mould-free ingredients.</li><li>Grind or mill coarse ingredients such as maize.</li><li>Weigh each ingredient accurately.</li><li>Mix the small ingredients (salt, premix) with a little maize first, so they spread evenly.</li><li>Mix everything thoroughly on a clean floor or in a mixer.</li><li>Bag, label with the type and date, and store off the ground in a dry, rat-proof place.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Feed for pigs and rabbits",
+          "paragraphs": [
+            "<p><strong>Pigs:</strong> a mixture of maize or cassava chips (energy), wheat bran, soybean meal or groundnut cake (protein), plus minerals. Kitchen and market waste can be added only after <strong>cooking</strong> to kill germs.</p>",
+            "<p><strong>Rabbits and grasscutters:</strong> fresh, clean grasses and leaves (wilted slightly, not wet), plus a little grain or pellets.</p>"
+          ]
+        },
+        {
+          "heading": "Hay and silage for ruminants",
+          "paragraphs": [
+            "<p><strong>Hay:</strong> cut grass or legumes just before flowering, when nutrients are high; spread to dry in the sun, turning regularly; store dry under a roof. Good hay is green and sweet-smelling.</p>",
+            "<p><strong>Silage:</strong> cut green grass or maize, chop it, pack it tightly in a pit, drum or bag to squeeze out air, cover airtight and leave it to ferment for a few weeks. Without air, useful bacteria preserve it. Silage feeds animals in the dry season.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Feed formula",
+          "meaning": "A list of ingredients and their proportions in a ration."
+        },
+        {
+          "term": "Premix",
+          "meaning": "A ready-made blend of vitamins and trace minerals added in small amounts."
+        },
+        {
+          "term": "Compounded feed",
+          "meaning": "A balanced mixture of ingredients for a particular animal."
+        },
+        {
+          "term": "Hay",
+          "meaning": "Grass or legumes dried for later feeding."
+        },
+        {
+          "term": "Silage",
+          "meaning": "Green fodder preserved by fermentation without air."
+        }
+      ],
+      "summary_points": [
+        "Feeds combine energy, protein, mineral and vitamin ingredients.",
+        "Weigh, grind, premix small items, mix thoroughly, bag, label and store dry.",
+        "Cook kitchen waste before feeding pigs.",
+        "Hay is dried fodder; silage is fermented fodder kept without air."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which ingredient mainly supplies protein?",
+          "options": [
+            "Soybean meal",
+            "Maize",
+            "Oyster shell",
+            "Salt"
+          ],
+          "answer": "Soybean meal",
+          "explanation": "A protein concentrate."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is oyster shell added to layer feed?",
+          "options": [
+            "To supply calcium for eggshells",
+            "To add energy",
+            "To add protein",
+            "To add flavour"
+          ],
+          "answer": "To supply calcium for eggshells",
+          "explanation": "Eggshells are mostly calcium carbonate."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Kitchen waste should be cooked before it is fed to pigs.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Cooking kills disease germs."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Using the example formula, how much maize is needed for 50 kg of layer feed?",
+          "options": [],
+          "answer": "27.5 kg",
+          "explanation": "55% of 50 kg = 27.5 kg."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why must silage be kept airtight?",
+          "options": [
+            "So useful bacteria ferment it without rotting",
+            "To dry it out",
+            "To let insects in",
+            "To make it heavier"
+          ],
+          "answer": "So useful bacteria ferment it without rotting",
+          "explanation": "Air causes moulds and rotting."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Preparing Animal Feed",
+      "description": "Ten questions, including BECE-style items, on feed ingredients and preparation.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an energy source in animal feed?",
+          "options": [
+            "Maize",
+            "Fishmeal",
+            "Bone meal",
+            "Premix"
+          ],
+          "answer": "Maize",
+          "explanation": "Rich in starch.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Bone meal supplies:",
+          "options": [
+            "Calcium and phosphorus",
+            "Energy only",
+            "Fibre",
+            "Water"
+          ],
+          "answer": "Calcium and phosphorus",
+          "explanation": "For bones and eggshells.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are salt and premix mixed with a little maize before adding to the whole batch?",
+          "options": [
+            "So they spread evenly through the feed",
+            "To make them heavier",
+            "To cook them",
+            "To change their colour"
+          ],
+          "answer": "So they spread evenly through the feed",
+          "explanation": "Small amounts are hard to mix evenly.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A formula has 18% soybean meal. How much is needed for 200 kg of feed?",
+          "options": [
+            "36 kg",
+            "18 kg",
+            "3.6 kg",
+            "182 kg"
+          ],
+          "answer": "36 kg",
+          "explanation": "$0.18 \\times 200 = 36$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Mouldy maize can safely be used in feed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Moulds can produce poisons.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When is the best time to cut grass for hay?",
+          "options": [
+            "Just before flowering",
+            "After the seeds have fallen",
+            "When it is dry and dead",
+            "At night only"
+          ],
+          "answer": "Just before flowering",
+          "explanation": "Nutrient content is high.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the main step in making silage?",
+          "options": [
+            "Packing chopped green fodder tightly to exclude air",
+            "Drying grass in the sun",
+            "Burning the grass",
+            "Soaking grass in water"
+          ],
+          "answer": "Packing chopped green fodder tightly to exclude air",
+          "explanation": "Fermentation needs no air.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where should bagged feed be stored?",
+          "options": [
+            "Off the ground in a dry, rat-proof place",
+            "On a damp floor",
+            "Outside in the rain",
+            "Beside chemicals"
+          ],
+          "answer": "Off the ground in a dry, rat-proof place",
+          "explanation": "Prevents moulds and pests.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the example layer formula, oyster shell is 8%. How much is needed for 25 kg?",
+          "options": [
+            "2 kg",
+            "8 kg",
+            "3 kg",
+            "0.8 kg"
+          ],
+          "answer": "2 kg",
+          "explanation": "$0.08 \\times 25 = 2$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) List four groups of feed ingredients with two examples each. (b) Describe the steps in preparing 100 kg of a compounded poultry feed. (c) Describe how silage is made and why it is useful.",
+          "options": [],
+          "answer": "(a) Energy: maize, wheat bran (also cassava chips, sorghum). Protein: soybean meal, fishmeal (also groundnut cake). Minerals: oyster shell, bone meal (also salt). Vitamins/trace minerals: premix (and green leaves). (b) Select dry, mould-free ingredients; grind maize; weigh each according to the formula; premix salt and premix with a little maize; mix all thoroughly; bag, label and store off the ground in a dry, rat-proof place. (c) Cut green grass or maize, chop it, pack it tightly in a pit, drum or bag to squeeze out air, cover airtight and leave to ferment for a few weeks. It preserves green fodder so ruminants have feed in the dry season.",
+          "explanation": "Correct groups, logical method and silage process.",
+          "difficulty": "hard",
+          "keywords": [
+            "four groups with examples",
+            "weigh",
+            "premix",
+            "mix thoroughly",
+            "store dry",
+            "exclude air",
+            "dry-season feed"
+          ],
+          "indicator_code": "JHS3.2.4.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Dried grass stored for feeding is:",
+        "options": [
+          "Hay",
+          "Silage",
+          "Bran",
+          "Mash"
+        ],
+        "answer": "Hay",
+        "explanation": "Silage is fermented.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Fishmeal is a source of:",
+        "options": [
+          "Protein",
+          "Fibre",
+          "Calcium only",
+          "Water"
+        ],
+        "answer": "Protein",
+        "explanation": "High-quality protein.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The ingredients of a ration must add up to:",
+        "options": [
+          "100%",
+          "50%",
+          "200%",
+          "Any total"
+        ],
+        "answer": "100%",
+        "explanation": "It is the whole feed.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "10% of 100 kg?",
+        "options": [],
+        "answer": "10 kg",
+        "explanation": "Simple percentage.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name a calcium source for layers.",
+        "options": [],
+        "answer": "Oyster shell (or bone meal)",
+        "explanation": "For eggshells.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Silage is made by drying grass in the sun.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "That is hay; silage is fermented without air.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Feed bags should be labelled with type and date.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Helps use older feed first.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A farmer's hens lay thin-shelled eggs. Which feed ingredient might be missing, and what should she add?",
+        "options": [],
+        "answer": "Calcium; add oyster shell or bone meal",
+        "explanation": "Eggshells need calcium.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

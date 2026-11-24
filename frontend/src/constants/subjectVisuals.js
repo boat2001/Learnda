@@ -9,8 +9,6 @@
 //   green  - science, health and the natural world
 //   amber  - arts, society, faith and practical subjects
 import {
-  MdAbc,
-  Md123,
   MdAccountBalance,
   MdAgriculture,
   MdAutoStories,
@@ -44,16 +42,25 @@ import {
   MdTrendingUp,
   MdVolunteerActivism,
   MdForest,
+  MdFace,
+  MdFamilyRestroom,
+  MdFavorite,
+  MdStorefront,
+  MdFlag,
+  MdLanguage,
 } from 'react-icons/md';
 
 const V = (icon, color) => Object.freeze({ icon, color });
 
 const VISUALS = Object.freeze({
-  // Kindergarten learning areas (§4.1)
-  language_literacy: V(MdAbc, 'blue'),
-  numeracy: V(Md123, 'orange'),
-  environmental_studies: V(MdForest, 'green'),
-  physical_development: V(MdDirectionsRun, 'green'),
+  // Kindergarten thematic units (§4.1)
+  all_about_me: V(MdFace, 'green'),
+  my_family: V(MdFamilyRestroom, 'amber'),
+  values_beliefs: V(MdFavorite, 'amber'),
+  my_local_community: V(MdStorefront, 'amber'),
+  my_nation_ghana: V(MdFlag, 'amber'),
+  all_around_us: V(MdForest, 'green'),
+  my_global_community: V(MdLanguage, 'blue'),
 
   // Primary and JHS (§4.2, §4.3)
   english: V(MdMenuBook, 'blue'),

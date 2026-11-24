@@ -3,12 +3,12 @@ import { useLocation } from 'react-router-dom';
 
 const SITE_NAME = 'Learnda';
 const DEFAULT_SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://learnda.app').replace(/\/$/, '');
-const DEFAULT_IMAGE = `${DEFAULT_SITE_URL}/learnda-logo.webp`;
+const DEFAULT_IMAGE = `${DEFAULT_SITE_URL}/og-image.png`;
 
 const DEFAULT_META = {
-  title: 'Learnda | Learn Like Never Before',
+  title: 'Learnda | Ghana K-12 Lessons, Practice & Revision',
   description:
-    'Learnda helps students learn smarter with courses, study resources, progress tracking, and focused learning tools.',
+    'NaCCA-aligned lessons, practice questions and revision for learners in Ghana, from Kindergarten to SHS. Learn at your own class level with Learnda.',
   keywords:
     'Learnda, Ghana K-12, NaCCA curriculum, kindergarten, basic school, JHS, SHS, BECE, WASSCE, class-scoped lessons',
   robots: 'index,follow',
@@ -16,6 +16,16 @@ const DEFAULT_META = {
 };
 
 const ROUTE_META = [
+  { match: (path) => path.startsWith('/schools/'), title: 'School Profile | Learnda', description: 'Explore school information and educational opportunities on Learnda.' },
+  { match: (path) => path === '/privacy', title: "Privacy Policy | Learnda", description: "Read how Learnda handles personal information and protects learner privacy." },
+  { match: (path) => path === '/child-safety', title: "Child Safety | Learnda", description: "Learn about Learnda safeguards for children and young learners." },
+  { match: (path) => path === '/curriculums', title: "Ghana School Curriculums | Learnda", description: "Explore school curricula and learning pathways from Kindergarten to SHS." },
+  { match: (path) => path === '/schools', title: "Schools in Ghana | Learnda", description: "Explore schools and educational opportunities on Learnda." },
+  { match: (path) => path === '/education-policies', title: "Education Policies | Learnda", description: "Explore education policies and guidance for learners in Ghana." },
+  { match: (path) => path === '/user-manual', title: "Learnda User Guide | Learnda", description: "Learn how to use lessons, practice questions and study resources." },
+  { match: (path) => path === '/spotlights', title: "Learner Spotlights | Learnda", description: "Explore stories and achievements from the Learnda learning community." },
+  { match: (path) => path === '/arena', title: "Learning Arena | Learnda", description: "Explore learning challenges and competitions on Learnda." },
+  { match: (path) => path === '/join', title: "Join Learnda | Learnda", description: "Help build learning opportunities for students across Ghana." },
   // ─── Dynamic content routes (most specific first) ─────────────────────────────
   {
     match: (path) => path.startsWith('/blog/post/'),
@@ -54,9 +64,9 @@ const ROUTE_META = [
   // ─── Core platform pages ──────────────────────────────────────────────────────
   {
     match: (path) => path === '/',
-    title: 'Learnda | Learn Like Never Before',
+    title: 'Learnda | Ghana K-12 Lessons, Practice & Revision',
     description:
-      'Learn with structured courses, study resources, and smart tools built for students.',
+      'NaCCA-aligned lessons, practice questions and revision for learners in Ghana, from Kindergarten to SHS. Learn at your own class level with Learnda.',
     keywords:
       'Learnda, learning platform, student courses, study app, academic resources, Ghana education'
   },
@@ -67,15 +77,15 @@ const ROUTE_META = [
   { match: (path) => path === '/edutainment/feed', title: 'Edutainment Feed | Learnda', description: 'Your personalised edutainment feed — bite-sized content to keep you learning.' },
   { match: (path) => path === '/blog',             title: 'Blog | Learnda',             description: 'Study tips, platform updates, and student learning insights from the Learnda team.' },
   { match: (path) => path === '/success-stories',  title: 'Success Stories | Learnda',  description: 'Read how Learnda students are achieving their academic goals.' },
-  { match: (path) => path === '/create',            title: 'Create Content | Learnda',   description: 'Share notes, past questions, and study materials to help fellow students.' },
+  { match: (path) => path === '/create',            robots: 'noindex,follow', title: 'Create Content | Learnda',   description: 'Share notes, past questions, and study materials to help fellow students.' },
   { match: (path) => path === '/contribute',        title: 'Contribute | Learnda',        description: 'Contribute funds to help keep Learnda alive and improving for students.' },
   { match: (path) => path === '/forum',            title: 'Community Forum | Learnda',  description: 'Chat with students across Ghana, ask questions, and share ideas.' },
 
   // ─── Company / info pages ─────────────────────────────────────────────────────
-  { match: (path) => path === '/about',            title: 'Our Story | Learnda',           description: "One student couldn't find his course materials — so he built Learnda. Today it serves 200,000+ students across Ghana." },
+  { match: (path) => path === '/about',            title: 'Our Story | Learnda',           description: 'Discover Learnda, a Ghanaian learning platform helping Kindergarten, primary, JHS and SHS learners study at their own class level.' },
   { match: (path) => path === '/features',         title: 'Contribution Plans | Learnda',    description: 'Start free, then chip in whatever fits your budget. Every contribution keeps Learnda online for students across Ghana.' },
   { match: (path) => path === '/roadmap',          title: 'Platform Roadmap | Learnda',    description: "See what's coming next on Learnda — upcoming features, improvements, and plans." },
-  { match: (path) => path === '/events',           title: 'Ambassadors | Learnda',  description: 'Join the Learnda ambassador programme and represent your school.' },
+  { match: (path) => path === '/events',           title: 'Learning Events | Learnda',  description: 'Explore learning events, revision sessions and educational activities on Learnda.' },
   { match: (path) => path === '/contact',          title: 'Contact Us | Learnda',          description: 'Get in touch with the Learnda team for support, feedback, and partnership enquiries.' },
   { match: (path) => path === '/download',         title: 'Download Learnda',              description: 'Get the Learnda app and take your learning anywhere.' },
   { match: (path) => path === '/team',             title: 'Meet the Team | Learnda',       description: 'The people building Learnda — a student-led team on a mission to improve education in Ghana.' },
@@ -101,6 +111,9 @@ const ROUTE_META = [
   // ─── Protected / private routes — no-index ───────────────────────────────────
   {
     match: (path) =>
+      path.startsWith('/auth/') ||
+      path === '/my-space' ||
+      path === '/invite' ||
       path.startsWith('/settings') ||
       path.startsWith('/admin') ||
       path.startsWith('/pls/') ||
@@ -131,7 +144,7 @@ const normalizePath = (pathname) => {
 
 const resolveMeta = (pathname) => {
   const matched = ROUTE_META.find((entry) => entry.match(pathname));
-  return { ...DEFAULT_META, ...(matched || {}) };
+  return { ...DEFAULT_META, ...(matched || { title: 'Page Not Found | Learnda', robots: 'noindex,follow' }) };
 };
 
 export default function SeoManager() {
@@ -139,27 +152,6 @@ export default function SeoManager() {
   const path = normalizePath(location.pathname);
   const meta = resolveMeta(path);
   const canonicalUrl = `${DEFAULT_SITE_URL}${path}`;
-
-  const organizationSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: DEFAULT_SITE_URL,
-    logo: DEFAULT_IMAGE,
-    sameAs: [
-      'https://twitter.com/learnda',
-      'https://github.com/learnda',
-      'https://discord.gg/learnda',
-      'https://linkedin.com/company/learnda'
-    ]
-  };
-
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE_NAME,
-    url: DEFAULT_SITE_URL
-  };
 
   return (
     <Helmet>
@@ -176,13 +168,15 @@ export default function SeoManager() {
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={DEFAULT_IMAGE} />
 
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Learnda Ghana K-12 learning" />
+      <meta name="twitter:image:alt" content="Learnda Ghana K-12 learning" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={meta.title} />
       <meta name="twitter:description" content={meta.description} />
       <meta name="twitter:image" content={DEFAULT_IMAGE} />
 
-      <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
-      <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
     </Helmet>
   );
 }

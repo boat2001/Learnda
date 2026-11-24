@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_computing_2_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 1",
+    "topic_title": "Word processing: tables and page layout",
+    "content_standard_code": "JHS2.2.1.1",
+    "indicator_codes": [
+      "JHS2.2.1.1.2",
+      "JHS2.2.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 57–57)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-22T04:36:16.354Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Word Processing: Tables and Page Layout",
+      "description": "Create and format tables in a word processor – merge and split cells, add formulas, borders and shading – and format pages with margins, headers and footers, page numbers, breaks and orientation.",
+      "objectives": [
+        "Insert tables and merge or split cells.",
+        "Add simple formulas to table cells.",
+        "Apply borders and shading to tables.",
+        "Format pages: margins, size, orientation, headers and footers, page numbers and breaks."
+      ],
+      "chunks": [
+        {
+          "heading": "Creating and editing tables",
+          "paragraphs": [
+            "<p>Insert → <strong>Table</strong> → drag to choose rows and columns (or Insert Table and type the numbers). Use the Tab key to move to the next cell; pressing Tab in the last cell adds a new row.</p><ul><li><strong>Merge cells:</strong> select adjacent cells → Layout (Table Tools) → <strong>Merge Cells</strong> – e.g. one title cell across the top of a timetable.</li><li><strong>Split cells:</strong> select a cell → Layout → <strong>Split Cells</strong> → enter rows/columns.</li><li><strong>Insert/delete rows and columns:</strong> Layout → Insert Above/Below/Left/Right, or Delete.</li><li><strong>Resize:</strong> drag borders or use AutoFit.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Table formulas, borders and shading",
+          "paragraphs": [
+            "<p><strong>Formulas in Word tables:</strong> click a cell → Layout → <strong>Formula</strong>. Examples: =SUM(ABOVE) adds numbers above the cell; =SUM(LEFT) adds numbers to the left; =AVERAGE(LEFT). Unlike Excel, Word formulas do not update automatically – right-click → Update Field (F9) after changing numbers.</p><p><strong>Borders and shading:</strong> Table Design → <strong>Borders</strong> (all borders, outside borders, thickness, colour) and <strong>Shading</strong> (fill colour for header rows). Table Styles apply ready-made designs.</p>"
+          ]
+        },
+        {
+          "heading": "Page formatting",
+          "paragraphs": [
+            "<p><strong>Layout</strong> tab:</p><ul><li><strong>Margins:</strong> Normal, Narrow, Wide or Custom.</li><li><strong>Orientation:</strong> Portrait or Landscape.</li><li><strong>Size:</strong> A4, Letter, etc.</li><li><strong>Columns:</strong> split text into newspaper-style columns.</li><li><strong>Breaks:</strong> a <strong>page break</strong> (Ctrl + Enter) starts a new page; a <strong>section break</strong> lets different parts of the document have different orientation, margins or headers; a <strong>column break</strong> moves text to the next column.</li></ul><p><strong>Insert</strong> tab: <strong>Header</strong>, <strong>Footer</strong> and <strong>Page Number</strong> (top or bottom, with formats such as 1, 2, 3 or i, ii, iii). Tick \"Different First Page\" to hide the header on a cover page.</p>"
+          ]
+        },
+        {
+          "heading": "Worked example",
+          "paragraphs": [
+            "<p><strong>Class shop sales report:</strong> a table with columns Item, Monday, Tuesday, Total. Merge the top row for the title \"Week 3 Sales (GH₵)\"; shade it light green; add all borders; use =SUM(LEFT) in each Total cell; put =SUM(ABOVE) in the last row. Set landscape orientation for a wide table, add a header with the school name and a footer page number, and insert a page break before the comments page.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Merge cells",
+          "meaning": "Combine selected cells into one."
+        },
+        {
+          "term": "Split cells",
+          "meaning": "Divide a cell into several cells."
+        },
+        {
+          "term": "Page break",
+          "meaning": "Forces text to start on a new page."
+        },
+        {
+          "term": "Section break",
+          "meaning": "Divides a document so sections can have different layouts."
+        },
+        {
+          "term": "=SUM(ABOVE)",
+          "meaning": "Word table formula that adds numbers above a cell."
+        }
+      ],
+      "summary_points": [
+        "Insert tables; merge, split, add or delete rows and columns.",
+        "Use Layout → Formula with =SUM(ABOVE)/=SUM(LEFT); update with F9.",
+        "Apply borders, shading and table styles.",
+        "Set margins, orientation, size, breaks, headers, footers and page numbers."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which command joins three cells into one?",
+          "options": [
+            "Merge Cells",
+            "Split Cells",
+            "Page Break",
+            "AutoFit"
+          ],
+          "answer": "Merge Cells",
+          "explanation": "Combine."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which shortcut inserts a page break?",
+          "options": [
+            "Ctrl + Enter",
+            "Ctrl + B",
+            "Shift + Tab",
+            "Alt + F4"
+          ],
+          "answer": "Ctrl + Enter",
+          "explanation": "New page."
+        },
+        {
+          "type": "true_false",
+          "prompt": "=SUM(ABOVE) adds the numbers in the cells above.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Word table formula."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which key updates a Word table formula after numbers change?",
+          "options": [],
+          "answer": "F9",
+          "explanation": "Update field."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "To have one landscape page inside a portrait document, you need a:",
+          "options": [
+            "section break",
+            "column break",
+            "table style",
+            "footer"
+          ],
+          "answer": "section break",
+          "explanation": "Different layouts."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Tables and Page Layout",
+      "description": "Ten BECE-style questions on Word tables and page formatting.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Pressing Tab in the last cell of a table:",
+          "options": [
+            "adds a new row",
+            "deletes the table",
+            "merges cells",
+            "prints the page"
+          ],
+          "answer": "adds a new row",
+          "explanation": "Quick row.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You need one cell to become two columns. Use:",
+          "options": [
+            "Split Cells",
+            "Merge Cells",
+            "Shading",
+            "Page Number"
+          ],
+          "answer": "Split Cells",
+          "explanation": "Divide.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A row has 20, 35 and 45 to the left of the Total cell. What does =SUM(LEFT) give?",
+          "options": [
+            "100",
+            "45",
+            "35",
+            "80"
+          ],
+          "answer": "100",
+          "explanation": "20 + 35 + 45.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where do you add a fill colour to a table's header row?",
+          "options": [
+            "Table Design → Shading",
+            "Insert → Header",
+            "Layout → Margins",
+            "View → Zoom"
+          ],
+          "answer": "Table Design → Shading",
+          "explanation": "Shading.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Word table formulas update automatically like Excel when numbers change.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Press F9.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which tab contains Margins and Orientation in Word?",
+          "options": [
+            "Layout",
+            "Insert",
+            "Review",
+            "References"
+          ],
+          "answer": "Layout",
+          "explanation": "Page setup.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How do you stop the header appearing on a report's cover page?",
+          "options": [
+            "Tick Different First Page",
+            "Delete the cover",
+            "Use a column break",
+            "Change the font"
+          ],
+          "answer": "Tick Different First Page",
+          "explanation": "Header option.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Page numbers in Roman numerals (i, ii, iii) are often used for:",
+          "options": [
+            "preliminary pages such as contents",
+            "the main chapters only",
+            "tables",
+            "headers only"
+          ],
+          "answer": "preliminary pages such as contents",
+          "explanation": "Number format.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A newsletter needs text in two side-by-side columns. Use:",
+          "options": [
+            "Layout → Columns",
+            "Insert → Table only",
+            "Page break",
+            "Spell check"
+          ],
+          "answer": "Layout → Columns",
+          "explanation": "Newspaper columns.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "You are preparing a class timetable and report in Word. (a) Describe how to insert a 6-column, 8-row table, merge the top row for the title, and split one cell into two. (b) Explain how to add a Total column using a formula and how to update it. (c) Describe how to apply borders and shading. (d) Describe how to set narrow margins, landscape orientation, a header with the school name, page numbers at the bottom, and a page break before the report section.",
+          "options": [],
+          "answer": "(a) Insert → Table → Insert Table → 6 columns, 8 rows → OK. Select the top row → Layout → Merge Cells and type the title. Select the cell to split → Layout → Split Cells → 2 columns, 1 row → OK. (b) Add a column (Layout → Insert Right), click the Total cell → Layout → Formula → =SUM(LEFT) → OK; copy to other rows or repeat; after changing values select the cell(s) and press F9 (Update Field). (c) Select the table → Table Design → Borders → All Borders (choose line weight/colour); select the header row → Shading → choose a colour; or apply a Table Style. (d) Layout → Margins → Narrow; Orientation → Landscape; Insert → Header → type the school name; Insert → Page Number → Bottom of Page → choose style; place the cursor before the report heading → Ctrl + Enter (or Layout → Breaks → Page).",
+          "explanation": "Accurate procedures for tables and page layout.",
+          "difficulty": "hard",
+          "keywords": [
+            "Insert Table",
+            "Merge Cells",
+            "Split Cells",
+            "=SUM(LEFT)",
+            "F9",
+            "Borders",
+            "Shading",
+            "Narrow",
+            "Landscape",
+            "Header",
+            "Page Number",
+            "Ctrl+Enter"
+          ],
+          "indicator_code": "JHS2.2.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Combining cells is called:",
+        "options": [
+          "merging",
+          "splitting",
+          "sorting",
+          "zooming"
+        ],
+        "answer": "merging",
+        "explanation": "Merge.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which inserts page numbers?",
+        "options": [
+          "Insert → Page Number",
+          "View → Ruler",
+          "Review → Comment",
+          "Design → Theme"
+        ],
+        "answer": "Insert → Page Number",
+        "explanation": "Insert tab.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Wide page orientation is:",
+        "options": [
+          "landscape",
+          "portrait",
+          "vertical",
+          "column"
+        ],
+        "answer": "landscape",
+        "explanation": "Wide.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "=SUM(ABOVE) when cells above are 12, 18, 30?",
+        "options": [],
+        "answer": "60",
+        "explanation": "Sum.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Shortcut for page break?",
+        "options": [],
+        "answer": "Ctrl + Enter",
+        "explanation": "New page.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A section break allows different orientations in one document.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Sections.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Pressing Enter many times is the best way to start a new page.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Use a page break.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Your table total still shows an old number after you changed a value. What should you do?",
+        "options": [],
+        "answer": "Select the total cell and press F9 to update the field",
+        "explanation": "Update formula.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

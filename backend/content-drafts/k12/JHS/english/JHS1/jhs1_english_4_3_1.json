@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_english_4_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "JHS:english",
+    "term": "Term 3",
+    "topic_title": "Researching and presenting information",
+    "content_standard_code": "JHS1.4.3.1",
+    "indicator_codes": [
+      "JHS1.4.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "English Language (pages 70–70)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/English-Language.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-19T00:20:53.547Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Researching and Presenting Information from Tables and Figures",
+      "description": "Read information from tables, charts and diagrams, record and organise it, and present it accurately in written paragraphs.",
+      "objectives": [
+        "Read titles, labels, keys and units in tables and figures.",
+        "Identify the most important information, trends and comparisons.",
+        "Organise the information into a plan.",
+        "Present the information in clear, accurate written paragraphs."
+      ],
+      "chunks": [
+        {
+          "heading": "Reading non-text sources",
+          "paragraphs": [
+            "<p>Non-text sources include <strong>tables, bar charts, pie charts, line graphs, maps, timelines and diagrams</strong>. To read one:</p><ol><li>Read the <strong>title</strong>: what is it about?</li><li>Read the <strong>labels, key and units</strong> (%, kg, GH₵, years).</li><li>Find the <strong>highest and lowest</strong> values.</li><li>Look for <strong>trends</strong> (increase, decrease, steady) and <strong>comparisons</strong>.</li><li>Note anything surprising.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Worked example",
+          "paragraphs": [
+            "<p><strong>Table: Favourite fruits of 40 JHS 1 pupils (class survey)</strong></p><table><tr><th>Fruit</th><th>Number of pupils</th></tr><tr><td>Mango</td><td>14</td></tr><tr><td>Orange</td><td>10</td></tr><tr><td>Pineapple</td><td>8</td></tr><tr><td>Banana</td><td>6</td></tr><tr><td>Pawpaw</td><td>2</td></tr><tr><td><strong>Total</strong></td><td><strong>40</strong></td></tr></table><p><strong>Notes:</strong> most popular – mango (14, 35%); least – pawpaw (2); orange second (10); mango and orange together = 24, more than half.</p>"
+          ]
+        },
+        {
+          "heading": "Writing it up",
+          "paragraphs": [
+            "<p>Write in paragraphs, in your own words, using comparison language: <em>the most/least popular, twice as many as, more than half, the majority, a quarter, increased steadily, fell sharply</em>.</p><p><strong>Sample write-up:</strong></p><blockquote><p>A survey of 40 JHS 1 pupils shows that mango is clearly the class's favourite fruit, chosen by 14 pupils, or 35 per cent. Orange is second with 10 votes, so these two fruits together are preferred by more than half the class. Pineapple and banana follow with 8 and 6 pupils respectively. Pawpaw is the least popular, chosen by only 2 pupils. Overall, the class prefers sweet, juicy fruits that are common in the local market.</p></blockquote>",
+            "<p>Note the structure: introduction (source and main finding), details in order of size, and a concluding observation. Do not invent information that is not in the source; interpretations should be marked as such (<em>perhaps, this may be because…</em>).</p>"
+          ]
+        },
+        {
+          "heading": "Presenting the information",
+          "paragraphs": [
+            "<p>You may present your findings as a short report, a class talk or a poster. Give the source of your data, round numbers sensibly, and include a simple chart if it helps the reader. Check that every number you write matches the source.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Non-text source",
+          "meaning": "Information shown visually, e.g. tables, charts, maps."
+        },
+        {
+          "term": "Key (legend)",
+          "meaning": "An explanation of symbols or colours in a chart or map."
+        },
+        {
+          "term": "Trend",
+          "meaning": "The general direction of change in data."
+        },
+        {
+          "term": "Majority",
+          "meaning": "More than half."
+        },
+        {
+          "term": "Data",
+          "meaning": "Facts and figures collected for study."
+        }
+      ],
+      "summary_points": [
+        "Read title, labels, key and units first.",
+        "Find highest, lowest, trends and comparisons.",
+        "Plan notes, then write paragraphs in your own words.",
+        "Keep numbers accurate and do not invent information."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In the fruit survey, which fruit was least popular?",
+          "options": [
+            "Pawpaw",
+            "Banana",
+            "Orange",
+            "Mango"
+          ],
+          "answer": "Pawpaw",
+          "explanation": "Only 2 pupils."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many more pupils chose mango than orange?",
+          "options": [
+            "4",
+            "24",
+            "14",
+            "10"
+          ],
+          "answer": "4",
+          "explanation": "14 − 10."
+        },
+        {
+          "type": "true_false",
+          "prompt": "More than half the class chose mango or orange.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "24 out of 40."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What should you read first in any table or chart?",
+          "options": [],
+          "answer": "The title",
+          "explanation": "Tells what it is about."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which phrase compares quantities?",
+          "options": [
+            "twice as many as",
+            "once upon a time",
+            "dear sir",
+            "in conclusion"
+          ],
+          "answer": "twice as many as",
+          "explanation": "Comparison language."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Information from Tables and Figures",
+      "description": "Ten questions on reading a table and presenting its information in writing.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Table – How 50 pupils travel to school: Walking 22; Trotro 12; Bicycle 8; Motorbike 5; Private car 3. What is the most common way of travelling?",
+          "options": [
+            "Walking",
+            "Trotro",
+            "Bicycle",
+            "Private car"
+          ],
+          "answer": "Walking",
+          "explanation": "22 pupils.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "From the table, how many more pupils travel by trotro than by bicycle?",
+          "options": [
+            "4",
+            "20",
+            "12",
+            "8"
+          ],
+          "answer": "4",
+          "explanation": "12 − 8 = 4.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What percentage of the pupils walk to school?",
+          "options": [
+            "44%",
+            "22%",
+            "50%",
+            "28%"
+          ],
+          "answer": "44%",
+          "explanation": "22 ÷ 50 × 100 = 44%.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which statement about the table is accurate?",
+          "options": [
+            "Fewer than half the pupils walk to school.",
+            "Most pupils come by private car.",
+            "No pupil uses a motorbike.",
+            "Exactly half use a trotro."
+          ],
+          "answer": "Fewer than half the pupils walk to school.",
+          "explanation": "22 is less than 25.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many pupils use motorised transport (trotro, motorbike, private car)?",
+          "options": [
+            "20",
+            "28",
+            "12",
+            "17"
+          ],
+          "answer": "20",
+          "explanation": "12 + 5 + 3 = 20.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best opening sentence for a write-up of the table?",
+          "options": [
+            "A survey of 50 pupils shows that walking is the most common way of getting to school.",
+            "I walk to school every day.",
+            "Cars are expensive.",
+            "Transport is important."
+          ],
+          "answer": "A survey of 50 pupils shows that walking is the most common way of getting to school.",
+          "explanation": "Source + main finding.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Writing \"Most pupils live far from school\" is a fact stated in the table.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The table does not give distances.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The number of pupils who walk is nearly ____ the number who use a trotro.",
+          "options": [
+            "twice",
+            "half",
+            "three times",
+            "the same as"
+          ],
+          "answer": "twice",
+          "explanation": "22 is close to 2 × 12 = 24.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The key on a chart explains what its colours or symbols mean.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Also called a legend.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Using the transport table above: (a) Make brief notes of the key information (highest, lowest, comparisons, one percentage). (b) Write a paragraph of 5–6 sentences presenting the findings for your school magazine, ending with one sensible suggestion.",
+          "options": [],
+          "answer": "(a) Total 50; walking highest 22 (44%); trotro 12; bicycle 8; motorbike 5; private car lowest 3; motorised transport 20 (40%). (b) Sample: A recent survey of 50 pupils shows how our classmates travel to school. Walking is the most common method, used by 22 pupils, or 44 per cent. Trotros come second with 12 pupils, while 8 pupils ride bicycles. Only 5 pupils come by motorbike, and private cars are the least used, with just 3 pupils. Altogether, 20 pupils depend on motorised transport. Since so many pupils walk, the school could ask the assembly to build a footpath and a zebra crossing near the gate to keep them safe.",
+          "explanation": "Accurate figures, comparison language and a reasonable suggestion.",
+          "difficulty": "hard",
+          "keywords": [
+            "22 / 44%",
+            "trotro 12",
+            "private car 3",
+            "comparison words",
+            "accurate",
+            "suggestion"
+          ],
+          "indicator_code": "JHS1.4.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A chart that shows parts of a whole as slices is a:",
+        "options": [
+          "pie chart",
+          "line graph",
+          "timeline",
+          "map"
+        ],
+        "answer": "pie chart",
+        "explanation": "Slices of a circle.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A graph best for showing change over time is a:",
+        "options": [
+          "line graph",
+          "pie chart",
+          "table of names",
+          "poster"
+        ],
+        "answer": "line graph",
+        "explanation": "Trends.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "\"Majority\" means:",
+        "options": [
+          "more than half",
+          "exactly half",
+          "less than a quarter",
+          "none"
+        ],
+        "answer": "more than half",
+        "explanation": "Most.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "15 out of 60 as a fraction in words?",
+        "options": [],
+        "answer": "A quarter",
+        "explanation": "15/60 = 1/4.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Another name for a chart's key?",
+        "options": [],
+        "answer": "Legend",
+        "explanation": "Explains symbols.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "You may add information that is not in the chart as if it were fact.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Stay accurate.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Units such as kg or % must be checked when reading a table.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They give meaning to numbers.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A line graph of school enrolment rises from 300 in 2019 to 450 in 2023. Describe the trend in one sentence.",
+        "options": [],
+        "answer": "Enrolment increased steadily, rising by 150 pupils (50 per cent) from 2019 to 2023.",
+        "explanation": "Trend + figures.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

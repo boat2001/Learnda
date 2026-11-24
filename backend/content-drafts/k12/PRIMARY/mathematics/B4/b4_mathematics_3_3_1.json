@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_3_3_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Perimeter",
+    "content_standard_code": "B4.3.3.1",
+    "indicator_codes": [
+      "B4.3.3.1.1",
+      "B4.3.3.1.2",
+      "B4.3.3.1.3",
+      "B4.3.3.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 60–64)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:14:01.823Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Perimeter",
+      "description": "Walk the boundary of a shape using north, south, east and west, measure and record the perimeter of regular and irregular shapes in cm and m, use formulas for squares and rectangles, and make different rectangles with the same perimeter.",
+      "objectives": [
+        "Describe a walk around a boundary using cardinal points.",
+        "Measure and record the perimeter of shapes in cm and m.",
+        "Use formulas for the perimeter of a square and a rectangle.",
+        "Make different rectangles with the same perimeter."
+      ],
+      "chunks": [
+        {
+          "heading": "What is perimeter?",
+          "paragraphs": [
+            "<p>The <strong>perimeter</strong> is the total distance around the outside of a shape. Add the lengths of all the sides.</p><p>Walk around a school garden: <em>8 m north, 5 m east, 8 m south, 5 m west</em>. You return to the start. Perimeter = $8 + 5 + 8 + 5 = 26$ m.</p><p>Irregular shape with sides 4 cm, 6 cm, 3 cm, 5 cm and 2 cm: perimeter = $4 + 6 + 3 + 5 + 2 = 20$ cm.</p><p>Measure small shapes with a ruler in <strong>cm</strong>; measure a classroom or field with a tape measure in <strong>m</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Formulas for squares and rectangles",
+          "paragraphs": [
+            "<p><strong>Square</strong> (4 equal sides): $P = 4 \\times \\text{side}$. A square tile with side 9 cm: $P = 4 \\times 9 = 36$ cm.</p><p><strong>Rectangle</strong> (2 lengths, 2 widths): $P = 2 \\times (\\text{length} + \\text{width})$. A rectangle 12 m by 7 m: $P = 2 \\times (12 + 7) = 2 \\times 19 = 38$ m.</p><p>Example: A farmer fences a rectangular plot 20 m long and 15 m wide. Fence needed = $2 \\times 35 = 70$ m.</p><p>Working backwards: a square has perimeter 48 cm, so each side is $48 \\div 4 = 12$ cm.</p>"
+          ]
+        },
+        {
+          "heading": "Same perimeter, different rectangles",
+          "paragraphs": [
+            "<p>Many rectangles can have the same perimeter. For a perimeter of 20 cm, length + width must be 10 cm:</p><table><tr><th>Length</th><th>Width</th><th>Perimeter</th></tr><tr><td>9 cm</td><td>1 cm</td><td>20 cm</td></tr><tr><td>8 cm</td><td>2 cm</td><td>20 cm</td></tr><tr><td>7 cm</td><td>3 cm</td><td>20 cm</td></tr><tr><td>6 cm</td><td>4 cm</td><td>20 cm</td></tr><tr><td>5 cm</td><td>5 cm</td><td>20 cm (a square)</td></tr></table><p>Try it with a 20 cm loop of string pinned on squared paper.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "perimeter",
+          "meaning": "the total distance around a shape"
+        },
+        {
+          "term": "boundary",
+          "meaning": "the outside edge of a shape or area"
+        },
+        {
+          "term": "length",
+          "meaning": "the longer side of a rectangle"
+        },
+        {
+          "term": "width",
+          "meaning": "the shorter side of a rectangle"
+        },
+        {
+          "term": "centimetre (cm)",
+          "meaning": "a small unit of length; 100 cm = 1 m"
+        },
+        {
+          "term": "metre (m)",
+          "meaning": "a unit of length for bigger distances"
+        }
+      ],
+      "summary_points": [
+        "Perimeter = sum of all the side lengths.",
+        "A walk N, E, S, W that returns to the start traces the boundary.",
+        "Square: P = 4 × side. Rectangle: P = 2 × (length + width).",
+        "Use cm for small shapes and m for rooms and fields.",
+        "Different rectangles can share the same perimeter."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Perimeter of a square with side 6 cm?",
+          "options": [
+            "24 cm",
+            "12 cm",
+            "36 cm",
+            "18 cm"
+          ],
+          "answer": "24 cm",
+          "explanation": "4 × 6."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Perimeter of a rectangle 10 m by 4 m?",
+          "options": [
+            "28 m",
+            "14 m",
+            "40 m",
+            "24 m"
+          ],
+          "answer": "28 m",
+          "explanation": "2 × 14."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A 7 cm by 3 cm rectangle and a 6 cm by 4 cm rectangle have the same perimeter.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Both 20 cm."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A walk goes 5 m N, 3 m E, 5 m S, 3 m W. What is the perimeter?",
+          "options": [],
+          "answer": "16 m",
+          "explanation": "5 + 3 + 5 + 3."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Perimeter",
+      "description": "Ten questions on boundaries, measuring perimeter, formulas and rectangles with equal perimeters.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Ama walks 10 m north, 6 m east, 10 m south and 6 m west around a garden. What is its perimeter?",
+          "options": [
+            "32 m",
+            "16 m",
+            "60 m",
+            "26 m"
+          ],
+          "answer": "32 m",
+          "explanation": "10 + 6 + 10 + 6.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Walking around a rectangle, you go 7 m east first. Which move must come later to return to the start?",
+          "options": [
+            "7 m west",
+            "7 m east",
+            "7 m north",
+            "14 m west"
+          ],
+          "answer": "7 m west",
+          "explanation": "Opposite side, opposite direction.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A triangle has sides 5 cm, 7 cm and 8 cm. What is its perimeter?",
+          "options": [
+            "20 cm",
+            "15 cm",
+            "280 cm",
+            "12 cm"
+          ],
+          "answer": "20 cm",
+          "explanation": "5 + 7 + 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which unit is best for measuring the perimeter of a football field?",
+          "options": [
+            "m",
+            "cm",
+            "mm",
+            "kg"
+          ],
+          "answer": "m",
+          "explanation": "Large distance.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An irregular shape with sides 3, 4, 2, 5 and 6 cm has a perimeter of 20 cm.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Sum = 20.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A square table top has side 80 cm. What is its perimeter?",
+          "options": [
+            "320 cm",
+            "160 cm",
+            "6,400 cm",
+            "84 cm"
+          ],
+          "answer": "320 cm",
+          "explanation": "4 × 80.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A rectangular farm is 25 m long and 18 m wide. How much fencing goes round it?",
+          "options": [
+            "86 m",
+            "43 m",
+            "450 m",
+            "68 m"
+          ],
+          "answer": "86 m",
+          "explanation": "2 × 43.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A square has a perimeter of 36 m. How long is each side?",
+          "options": [
+            "9 m",
+            "6 m",
+            "18 m",
+            "12 m"
+          ],
+          "answer": "9 m",
+          "explanation": "36 ÷ 4.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which rectangle has a perimeter of 24 cm?",
+          "options": [
+            "8 cm by 4 cm",
+            "8 cm by 3 cm",
+            "6 cm by 4 cm",
+            "12 cm by 12 cm"
+          ],
+          "answer": "8 cm by 4 cm",
+          "explanation": "2 × 12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Find the perimeter of a rectangle 15 m by 9 m and a square with side 11 cm, showing the formula. (b) List three different rectangles with whole-number sides that each have a perimeter of 16 cm. (c) Describe a walk around the boundary of a 4 m by 3 m rectangle using N, E, S, W.",
+          "options": [],
+          "answer": "(a) Rectangle: P = 2 × (15 + 9) = 48 m; square: P = 4 × 11 = 44 cm. (b) Length + width = 8: 7 × 1, 6 × 2, 5 × 3 (or 4 × 4 square). (c) e.g. 4 m north, 3 m east, 4 m south, 3 m west – back to the start; perimeter 14 m.",
+          "explanation": "Correct formulas and answers, three rectangles and a closed walk earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "48 m",
+            "44 cm",
+            "7 × 1",
+            "6 × 2",
+            "5 × 3",
+            "north",
+            "14 m"
+          ],
+          "indicator_code": "B4.3.3.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Perimeter of a 5 cm square?",
+        "options": [
+          "20 cm",
+          "25 cm",
+          "10 cm",
+          "15 cm"
+        ],
+        "answer": "20 cm",
+        "explanation": "4 × 5.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Perimeter of a 6 m by 2 m rectangle?",
+        "options": [
+          "16 m",
+          "12 m",
+          "8 m",
+          "14 m"
+        ],
+        "answer": "16 m",
+        "explanation": "2 × 8.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "100 cm = ?",
+        "options": [
+          "1 m",
+          "10 m",
+          "1 km",
+          "1,000 m"
+        ],
+        "answer": "1 m",
+        "explanation": "Conversion.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Triangle with sides 3, 3, 3 cm. Perimeter?",
+        "options": [],
+        "answer": "9 cm",
+        "explanation": "3 × 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Square perimeter 40 m. Side?",
+        "options": [],
+        "answer": "10 m",
+        "explanation": "40 ÷ 4.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Perimeter is measured in square units.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "That is area.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A 9 by 1 rectangle has the same perimeter as a 5 by 5 square.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Both 20.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Fencing costs GH₵5 per metre. How much to fence a 10 m by 8 m garden?",
+        "options": [
+          "GH₵180",
+          "GH₵90",
+          "GH₵400",
+          "GH₵36"
+        ],
+        "answer": "GH₵180",
+        "explanation": "36 m × 5.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

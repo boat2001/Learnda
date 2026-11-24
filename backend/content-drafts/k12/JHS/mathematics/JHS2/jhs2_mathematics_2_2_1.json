@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_2_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Expanding, factorising and evaluating expressions",
+    "content_standard_code": "JHS2.2.2.1",
+    "indicator_codes": [
+      "JHS2.2.2.1.1",
+      "JHS2.2.2.1.2",
+      "JHS2.2.2.1.3",
+      "JHS2.2.2.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 148–150)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:45:58.892Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Expanding, Factorising and Evaluating Expressions",
+      "description": "Expand brackets including two binomials, work with algebraic fractions, substitute values and factorise expressions.",
+      "objectives": [
+        "Use the distributive property to expand single brackets and products of two binomials.",
+        "Add, subtract, multiply and divide algebraic expressions, including algebraic fractions.",
+        "Substitute values into expressions, including those with fractions.",
+        "Factorise expressions by taking out common factors and by grouping."
+      ],
+      "chunks": [
+        {
+          "heading": "Expanding brackets",
+          "paragraphs": [
+            "<p>The distributive property multiplies every term inside a bracket: $4(2x - 3) = 8x - 12$, and $-2(a - 5) = -2a + 10$.</p>",
+            "<p>To multiply two <strong>binomials</strong> (two-term expressions), multiply each term in the first bracket by each term in the second:</p><p>$(x + 3)(x + 5) = x^2 + 5x + 3x + 15 = x^2 + 8x + 15$</p>",
+            "<p>Watch the signs: $(2x - 1)(x + 4) = 2x^2 + 8x - x - 4 = 2x^2 + 7x - 4$. A squared bracket is a product too: $(a - 3)^2 = (a - 3)(a - 3) = a^2 - 6a + 9$, not $a^2 - 9$.</p>"
+          ]
+        },
+        {
+          "heading": "Algebraic fractions",
+          "paragraphs": [
+            "<p>Add and subtract algebraic fractions with a common denominator, just like number fractions:</p><p>$\\frac{x}{2} + \\frac{x}{3} = \\frac{3x}{6} + \\frac{2x}{6} = \\frac{5x}{6}$ and $\\frac{2a}{3} - \\frac{a}{4} = \\frac{8a - 3a}{12} = \\frac{5a}{12}$.</p>",
+            "<p>Multiply tops and bottoms, cancelling common factors: $\\frac{3x}{4} \\times \\frac{8}{9x} = \\frac{24x}{36x} = \\frac{2}{3}$.</p>",
+            "<p>Divide by multiplying by the reciprocal: $\\frac{2x}{5} \\div \\frac{4x}{15} = \\frac{2x}{5} \\times \\frac{15}{4x} = \\frac{3}{2}$.</p>"
+          ]
+        },
+        {
+          "heading": "Substitution",
+          "paragraphs": [
+            "<p>Replace each letter with its value, using brackets around negative numbers.</p>",
+            "<p>If $a = 2$ and $b = -3$: $3a - b = 6 - (-3) = 9$, and $\\frac{a + b}{a - b} = \\frac{-1}{5} = -\\frac{1}{5}$.</p>",
+            "<p>If $x = 2$ and $y = 3$: $\\frac{1}{x} + \\frac{1}{y} = \\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}$.</p>"
+          ]
+        },
+        {
+          "heading": "Factorising",
+          "paragraphs": [
+            "<p><strong>Factorising</strong> is the reverse of expanding: write an expression as a product. First take out the HCF of all the terms.</p><ul><li>$6x + 9 = 3(2x + 3)$</li><li>$4a^2 - 10a = 2a(2a - 5)$</li><li>$3p - 6pq = 3p(1 - 2q)$</li></ul>",
+            "<p><strong>Grouping:</strong> for four terms, pair them and factorise each pair. $ax + ay + bx + by = a(x + y) + b(x + y) = (a + b)(x + y)$.</p>",
+            "<p>Always check by expanding your answer. $2a(2a - 5) = 4a^2 - 10a$. ✔</p>"
+          ]
+        },
+        {
+          "heading": "Using factorising to solve problems",
+          "paragraphs": [
+            "<p>A rectangle has area $(6x + 9) \\text{ cm}^2$ and width 3 cm. Since $6x + 9 = 3(2x + 3)$, the length is $(2x + 3)$ cm.</p>",
+            "<p>Factorising can also make calculation easier: $47 \\times 13 + 47 \\times 7 = 47(13 + 7) = 47 \\times 20 = 940$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Expand",
+          "meaning": "Remove brackets by multiplying."
+        },
+        {
+          "term": "Binomial",
+          "meaning": "An expression with two terms, such as $x + 3$."
+        },
+        {
+          "term": "Factorise",
+          "meaning": "Write an expression as a product of factors."
+        },
+        {
+          "term": "Common factor",
+          "meaning": "A number or letter that divides every term."
+        },
+        {
+          "term": "Algebraic fraction",
+          "meaning": "A fraction with letters in it, such as $\\frac{2x}{5}$."
+        }
+      ],
+      "summary_points": [
+        "Multiply every term in one bracket by every term in the other.",
+        "$(a - b)^2 = a^2 - 2ab + b^2$, not $a^2 - b^2$.",
+        "Treat algebraic fractions like number fractions.",
+        "Factorise by taking out the HCF, or by grouping four terms; check by expanding."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Expand $5(3y + 2)$.",
+          "options": [
+            "$15y + 2$",
+            "$15y + 10$",
+            "$8y + 7$",
+            "$15y + 7$"
+          ],
+          "answer": "$15y + 10$",
+          "explanation": "$5 \\times 3y = 15y$ and $5 \\times 2 = 10$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Expand $(x + 2)(x + 6)$.",
+          "options": [
+            "$x^2 + 12$",
+            "$x^2 + 8x + 12$",
+            "$x^2 + 8x + 8$",
+            "$2x + 8$"
+          ],
+          "answer": "$x^2 + 8x + 12$",
+          "explanation": "$x^2 + 6x + 2x + 12$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$4a^2 - 10a = 2a(2a - 5)$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Expanding $2a(2a - 5)$ gives $4a^2 - 10a$."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "If $x = 2$ and $y = 3$, find $\\frac{1}{x} + \\frac{1}{y}$.",
+          "options": [],
+          "answer": "$\\frac{5}{6}$",
+          "explanation": "$\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\frac{2a}{3} - \\frac{a}{4}$.",
+          "options": [
+            "$\\frac{a}{12}$",
+            "$\\frac{5a}{12}$",
+            "$\\frac{a}{-1}$",
+            "$\\frac{11a}{12}$"
+          ],
+          "answer": "$\\frac{5a}{12}$",
+          "explanation": "$\\frac{8a}{12} - \\frac{3a}{12} = \\frac{5a}{12}$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Expanding, Factorising and Evaluating",
+      "description": "Ten questions on expanding brackets, algebraic fractions, substitution and factorising.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Expand $4(2x - 3)$.",
+          "options": [
+            "$8x - 3$",
+            "$8x - 12$",
+            "$6x - 7$",
+            "$8x + 12$"
+          ],
+          "answer": "$8x - 12$",
+          "explanation": "Multiply both terms by 4.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Expand $(x + 3)(x + 5)$.",
+          "options": [
+            "$x^2 + 15$",
+            "$x^2 + 8x + 15$",
+            "$x^2 + 15x + 8$",
+            "$2x + 8$"
+          ],
+          "answer": "$x^2 + 8x + 15$",
+          "explanation": "$x^2 + 5x + 3x + 15$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Expand $(2x - 1)(x + 4)$.",
+          "options": [
+            "$2x^2 + 7x - 4$",
+            "$2x^2 + 9x - 4$",
+            "$2x^2 - 4$",
+            "$2x^2 + 7x + 4$"
+          ],
+          "answer": "$2x^2 + 7x - 4$",
+          "explanation": "$2x^2 + 8x - x - 4$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$(a - 3)^2 = a^2 - 9$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "$(a - 3)^2 = a^2 - 6a + 9$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\frac{x}{2} + \\frac{x}{3}$.",
+          "options": [
+            "$\\frac{2x}{5}$",
+            "$\\frac{5x}{6}$",
+            "$\\frac{x}{6}$",
+            "$\\frac{x^2}{6}$"
+          ],
+          "answer": "$\\frac{5x}{6}$",
+          "explanation": "$\\frac{3x}{6} + \\frac{2x}{6}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\frac{2x}{5} \\div \\frac{4x}{15}$.",
+          "options": [
+            "$\\frac{8x^2}{75}$",
+            "$\\frac{3}{2}$",
+            "$\\frac{2}{3}$",
+            "$\\frac{6x}{20}$"
+          ],
+          "answer": "$\\frac{3}{2}$",
+          "explanation": "$\\frac{2x}{5} \\times \\frac{15}{4x} = \\frac{30x}{20x}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $a = 2$ and $b = -3$, find $3a - b$.",
+          "options": [
+            "3",
+            "9",
+            "−3",
+            "12"
+          ],
+          "answer": "9",
+          "explanation": "$6 - (-3) = 9$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Factorise $6x + 9$.",
+          "options": [
+            "$3(2x + 3)$",
+            "$6(x + 9)$",
+            "$3(2x + 9)$",
+            "$9(x + 1)$"
+          ],
+          "answer": "$3(2x + 3)$",
+          "explanation": "The HCF of 6 and 9 is 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Factorise $ax + ay + bx + by$.",
+          "options": [
+            "$(a + b)(x + y)$",
+            "$ab(x + y)$",
+            "$(a + x)(b + y)$",
+            "$a(x + y) + b$"
+          ],
+          "answer": "$(a + b)(x + y)$",
+          "explanation": "$a(x + y) + b(x + y) = (a + b)(x + y)$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.2.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "A rectangle has area $(4a^2 - 10a) \\text{ cm}^2$ and width $2a$ cm. (a) Factorise the area and write the length. (b) When $a = 4$, find the length, the width and the area, and check that length × width = area.",
+          "options": [],
+          "answer": "(a) $4a^2 - 10a = 2a(2a - 5)$, so the length is $(2a - 5)$ cm. (b) Length $= 3$ cm, width $= 8$ cm, area $= 4(16) - 10(4) = 24 \\text{ cm}^2$; $3 \\times 8 = 24$. ✔",
+          "explanation": "Take out the common factor $2a$, then substitute $a = 4$.",
+          "difficulty": "hard",
+          "keywords": [
+            "2a(2a − 5)",
+            "length 2a − 5",
+            "3 cm and 8 cm",
+            "24 cm²"
+          ],
+          "indicator_code": "JHS2.2.2.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Expand $3(a + 4)$.",
+        "options": [
+          "$3a + 4$",
+          "$3a + 12$",
+          "$a + 12$",
+          "$7a$"
+        ],
+        "answer": "$3a + 12$",
+        "explanation": "Multiply both terms by 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Factorise $x^2 + 5x$.",
+        "options": [
+          "$x(x + 5)$",
+          "$5(x^2 + x)$",
+          "$x^2(1 + 5)$",
+          "$(x + 5)^2$"
+        ],
+        "answer": "$x(x + 5)$",
+        "explanation": "$x$ is common to both terms.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Expand $(x + 1)(x - 1)$.",
+        "options": [
+          "$x^2 + 1$",
+          "$x^2 - 1$",
+          "$x^2 - 2x - 1$",
+          "$2x$"
+        ],
+        "answer": "$x^2 - 1$",
+        "explanation": "$x^2 - x + x - 1$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Find $2(x + 1)$ when $x = 4$.",
+        "options": [],
+        "answer": "10",
+        "explanation": "$2 \\times 5 = 10$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "HCF of $6x$ and $9$?",
+        "options": [],
+        "answer": "3",
+        "explanation": "3 divides both; $x$ is not in 9.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$x(x + 2) = x^2 + 2x$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Multiply both terms by $x$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$(x + 2)^2 = x^2 + 4$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$(x + 2)^2 = x^2 + 4x + 4$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A square garden has sides of $(x + 3)$ m. Write its area as an expanded expression, then find the area when $x = 5$.",
+        "options": [],
+        "answer": "$x^2 + 6x + 9$; 64 m²",
+        "explanation": "$(x + 3)^2 = x^2 + 6x + 9$; when $x = 5$, $25 + 30 + 9 = 64$ (or $8^2$).",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

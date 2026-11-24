@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_mathematics_4_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Mean, median and mode",
+    "content_standard_code": "JHS1.4.1.2",
+    "indicator_codes": [
+      "JHS1.4.1.2.1",
+      "JHS1.4.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 113–115)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T02:47:34.068Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Mean, Median and Mode",
+      "description": "Calculate the mean and median of ungrouped data, meet the mode, and use averages to solve problems.",
+      "objectives": [
+        "Calculate the mean of a set of ungrouped data.",
+        "Find a missing value when the mean is known.",
+        "Find the median of an odd or even number of values.",
+        "Choose a suitable average to describe data and solve problems."
+      ],
+      "chunks": [
+        {
+          "heading": "The mean",
+          "paragraphs": [
+            "<p>An <strong>average</strong> is one number that represents a whole set of data. The most common average is the <strong>mean</strong>:</p><p>$$\\text{mean} = \\frac{\\text{sum of all the values}}{\\text{number of values}}$$</p>",
+            "<p><strong>Example:</strong> Abena's scores in five quizzes were 6, 8, 5, 9 and 7. Sum $= 35$; number of values $= 5$; mean $= 35 \\div 5 = 7$.</p>",
+            "<p>The mean does not have to be one of the values, and it can be a decimal. The mean of 4, 7, 9, 12, 3 and 10 is $45 \\div 6 = 7.5$.</p>"
+          ]
+        },
+        {
+          "heading": "Using the mean to solve problems",
+          "paragraphs": [
+            "<p>Since mean × number of values = total, we can work backwards to find a missing value.</p>",
+            "<p><strong>Example 1:</strong> the mean of five marks is 12, so the total is $5 \\times 12 = 60$. Four of the marks are 10, 14, 9 and 15, which add to 48. The fifth mark is $60 - 48 = 12$.</p>",
+            "<p><strong>Example 2:</strong> the mean of four numbers is 15, so their total is 60. A fifth number, 20, is added. The new total is 80 and the new mean is $80 \\div 5 = 16$.</p>"
+          ]
+        },
+        {
+          "heading": "The median",
+          "paragraphs": [
+            "<p>The <strong>median</strong> is the middle value when the data are arranged <strong>in order</strong>.</p>",
+            "<p><strong>Odd number of values:</strong> 6, 8, 5, 9, 7 in order is 5, 6, <strong>7</strong>, 8, 9. The median is 7.</p>",
+            "<p><strong>Even number of values:</strong> there are two middle values; the median is halfway between them. 4, 7, 9, 12, 3, 10 in order is 3, 4, <strong>7, 9</strong>, 10, 12. The median is $\\frac{7 + 9}{2} = 8$.</p>",
+            "<p>For $n$ values in order, the median is at position $\\frac{n + 1}{2}$. For 9 values that is the 5th value.</p>"
+          ]
+        },
+        {
+          "heading": "Choosing an average, and the mode",
+          "paragraphs": [
+            "<p>A shop's daily sales in one week were GH₵40, GH₵45, GH₵38, GH₵42 and GH₵200 (a festival day). The mean is $365 \\div 5 = $ GH₵73, but four days were well below that. The median, GH₵42, describes a typical day better, because the one extreme value pulls the mean up.</p>",
+            "<p>The <strong>mode</strong> is the value that occurs most often. In 2, 3, 3, 5, 7 the mode is 3. The mode is useful for qualitative data, such as the most popular shoe size to stock.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Average",
+          "meaning": "A single value that represents a set of data."
+        },
+        {
+          "term": "Mean",
+          "meaning": "The sum of the values divided by the number of values."
+        },
+        {
+          "term": "Median",
+          "meaning": "The middle value when the data are in order."
+        },
+        {
+          "term": "Mode",
+          "meaning": "The value that occurs most often."
+        },
+        {
+          "term": "Ungrouped data",
+          "meaning": "Data listed as separate values, not in class intervals."
+        },
+        {
+          "term": "Extreme value",
+          "meaning": "A value much larger or smaller than the rest."
+        }
+      ],
+      "summary_points": [
+        "Mean = sum ÷ number of values; total = mean × number of values.",
+        "Arrange data in order before finding the median.",
+        "With an even number of values, the median is halfway between the two middle values.",
+        "An extreme value affects the mean much more than the median."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the mean of 3, 5 and 10.",
+          "options": [
+            "5",
+            "6",
+            "18",
+            "7"
+          ],
+          "answer": "6",
+          "explanation": "$(3 + 5 + 10) \\div 3 = 18 \\div 3 = 6$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the median of 11, 2 and 8.",
+          "options": [
+            "2",
+            "7",
+            "8",
+            "11"
+          ],
+          "answer": "8",
+          "explanation": "In order: 2, 8, 11. The middle value is 8."
+        },
+        {
+          "type": "true_false",
+          "prompt": "To find the median, you must first arrange the data in order.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The median is the middle of the ordered list."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find the median of 2, 5, 6 and 9.",
+          "options": [],
+          "answer": "5.5",
+          "explanation": "The two middle values are 5 and 6: $\\frac{5 + 6}{2} = 5.5$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The mean of 5 numbers is 10. What is their total?",
+          "options": [
+            "2",
+            "15",
+            "50",
+            "105"
+          ],
+          "answer": "50",
+          "explanation": "Total $= 5 \\times 10 = 50$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Mean and Median",
+      "description": "Ten questions on calculating and using the mean and median.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the mean of 4, 6, 8 and 10.",
+          "options": [
+            "6",
+            "7",
+            "8",
+            "28"
+          ],
+          "answer": "7",
+          "explanation": "$28 \\div 4 = 7$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Four bags of gari weigh 2.5 kg, 3.5 kg, 4.5 kg and 5.5 kg. What is their mean mass?",
+          "options": [
+            "3.5 kg",
+            "4 kg",
+            "4.5 kg",
+            "16 kg"
+          ],
+          "answer": "4 kg",
+          "explanation": "$16 \\div 4 = 4$ kg.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The mean height of 3 plants is 14 cm. Two of them are 12 cm and 15 cm tall. How tall is the third plant?",
+          "options": [
+            "13 cm",
+            "14 cm",
+            "15 cm",
+            "27 cm"
+          ],
+          "answer": "15 cm",
+          "explanation": "Total $= 3 \\times 14 = 42$; $42 - 12 - 15 = 15$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The mean of four numbers is 15. A fifth number, 20, is added. What is the new mean?",
+          "options": [
+            "15",
+            "16",
+            "17.5",
+            "35"
+          ],
+          "answer": "16",
+          "explanation": "New total $= 60 + 20 = 80$; $80 \\div 5 = 16$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the median of 3, 9, 4, 7 and 5.",
+          "options": [
+            "4",
+            "5",
+            "5.6",
+            "7"
+          ],
+          "answer": "5",
+          "explanation": "In order: 3, 4, 5, 7, 9. The middle value is 5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the median of 10, 3, 12, 7, 4 and 9.",
+          "options": [
+            "7",
+            "7.5",
+            "8",
+            "9"
+          ],
+          "answer": "8",
+          "explanation": "In order: 3, 4, 7, 9, 10, 12. The middle two are 7 and 9: $\\frac{7 + 9}{2} = 8$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The median is always one of the values in the data set.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "With an even number of values, the median can fall between two values.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A kiosk's daily sales were GH₵40, GH₵45, GH₵38, GH₵42 and GH₵200. Which average best describes a typical day?",
+          "options": [
+            "The median, GH₵42",
+            "The mean, GH₵73",
+            "The largest value, GH₵200",
+            "The smallest value, GH₵38"
+          ],
+          "answer": "The median, GH₵42",
+          "explanation": "The extreme value GH₵200 pulls the mean up; the median is not affected by it.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The mean of a set of whole numbers can be a decimal.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "For example, the mean of 1 and 2 is 1.5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "A football team scored these goals in 8 matches: 3, 0, 5, 1, 2, 6, 1, 4. (a) Find the mean. (b) Find the median. (c) The coach says the team \"usually scores 3 goals\". Is this fair? Explain using your answers.",
+          "options": [],
+          "answer": "(a) Total $= 22$; mean $= 22 \\div 8 = 2.75$. (b) In order: 0, 1, 1, 2, 3, 4, 5, 6; median $= \\frac{2 + 3}{2} = 2.5$. (c) Not quite: both averages are below 3 (2.75 and 2.5), so \"about 2 or 3 goals\" is fairer.",
+          "explanation": "Add and divide for the mean; order and take the middle two for the median; compare both with the claim.",
+          "difficulty": "hard",
+          "keywords": [
+            "22 ÷ 8",
+            "2.75",
+            "2.5",
+            "below 3"
+          ],
+          "indicator_code": "JHS1.4.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Find the mean of 10, 20 and 30.",
+        "options": [
+          "15",
+          "20",
+          "25",
+          "60"
+        ],
+        "answer": "20",
+        "explanation": "$60 \\div 3 = 20$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Find the median of 1, 2, 3, 4 and 100.",
+        "options": [
+          "3",
+          "22",
+          "4",
+          "50"
+        ],
+        "answer": "3",
+        "explanation": "The middle value of the ordered list is 3.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the mode of 2, 3, 3, 5 and 7?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "3",
+        "explanation": "3 appears most often.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Mean of 4 and 6?",
+        "options": [],
+        "answer": "5",
+        "explanation": "$10 \\div 2 = 5$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Median of 1, 5 and 9?",
+        "options": [],
+        "answer": "5",
+        "explanation": "5 is the middle value.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The mode is the middle value of a data set.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "The mode is the most frequent value; the median is the middle value.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "If every value in a data set is 4, the mean is 4.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The sum is $4n$ and dividing by $n$ gives 4.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A trotro carried 14, 18, 16, 15 and 17 passengers on five trips. How many passengers must it carry on a sixth trip to make the mean 17?",
+        "options": [],
+        "answer": "22",
+        "explanation": "Total so far $= 80$. For a mean of 17 over 6 trips the total must be $6 \\times 17 = 102$; $102 - 80 = 22$.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

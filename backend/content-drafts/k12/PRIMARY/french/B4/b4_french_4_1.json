@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_french_4_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "french",
+    "subject_name": "French",
+    "learning_unit_key": "PRIMARY:french",
+    "term": "Term 2",
+    "topic_title": "Compter et faire des calculs simples",
+    "content_standard_code": "B4.4.1",
+    "indicator_codes": [
+      "B4.4.1.1.1",
+      "B4.4.1.2.1",
+      "B4.4.1.2.2",
+      "B4.4.1.2.3",
+      "B4.4.1.3.1",
+      "B4.4.1.4.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "FRENCH B4 – B6 (pages 36–40)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T02:44:06.098Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Compter et faire des calculs simples: Numbers 0–20",
+      "description": "Count from zero to twenty in French, count objects and people around you, recite a number rhyme, read numbers aloud and write simple sums in words.",
+      "objectives": [
+        "Understand French numbers 0–20 in a song or recording.",
+        "Count objects and people aloud in French.",
+        "Recite a short rhyme about numbers.",
+        "Read numbers 1–20 aloud and write simple sums in words."
+      ],
+      "chunks": [
+        {
+          "heading": "Numbers 0–20",
+          "paragraphs": [
+            "<table><tr><td>0 zéro</td><td>1 un</td><td>2 deux</td><td>3 trois</td><td>4 quatre</td><td>5 cinq</td><td>6 six</td></tr><tr><td>7 sept</td><td>8 huit</td><td>9 neuf</td><td>10 dix</td><td>11 onze</td><td>12 douze</td><td>13 treize</td></tr><tr><td>14 quatorze</td><td>15 quinze</td><td>16 seize</td><td>17 dix-sept</td><td>18 dix-huit</td><td>19 dix-neuf</td><td>20 vingt</td></tr></table><p>From 17 to 19 we join <strong>dix</strong> + the number with a hyphen: dix-sept (10 + 7).</p>"
+          ]
+        },
+        {
+          "heading": "Counting around you",
+          "paragraphs": [
+            "<p><strong>Combien de… ?</strong> – How many…?<br><strong>Combien d'élèves il y a dans la classe ?</strong> – <strong>Il y a vingt élèves.</strong><br><strong>Combien de chaises ?</strong> – <strong>Il y a douze chaises.</strong></p><p><em>Game – Compte et saute:</em> pupils stand in a circle and count in turn; whoever reaches five, ten, fifteen or twenty jumps and claps.</p>"
+          ]
+        },
+        {
+          "heading": "Rhyme: Un, deux, trois",
+          "paragraphs": [
+            "<p><em>Un, deux, trois, je vais au bois,<br>Quatre, cinq, six, cueillir des cerises,<br>Sept, huit, neuf, dans mon panier neuf,<br>Dix, onze, douze, elles seront toutes rouges !</em></p>"
+          ]
+        },
+        {
+          "heading": "Sums in words",
+          "paragraphs": [
+            "<p><strong>plus</strong> (+), <strong>moins</strong> (−), <strong>égale / font</strong> (=)</p><p><em>trois plus quatre égale sept</em> (3 + 4 = 7)<br><em>quinze moins cinq égale dix</em> (15 − 5 = 10)<br><em>huit plus huit égale seize</em> (8 + 8 = 16)</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "compter",
+          "meaning": "to count"
+        },
+        {
+          "term": "Combien de… ?",
+          "meaning": "how many…?"
+        },
+        {
+          "term": "plus",
+          "meaning": "plus (+)"
+        },
+        {
+          "term": "moins",
+          "meaning": "minus (−)"
+        },
+        {
+          "term": "égale",
+          "meaning": "equals (=)"
+        },
+        {
+          "term": "vingt",
+          "meaning": "twenty"
+        }
+      ],
+      "summary_points": [
+        "Learn 0–20: zéro, un, deux … dix … vingt.",
+        "17, 18, 19 = dix-sept, dix-huit, dix-neuf.",
+        "Combien de… ? asks how many; Il y a… answers.",
+        "Sums: plus, moins, égale."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 'douze'?",
+          "options": [
+            "12",
+            "2",
+            "20",
+            "16"
+          ],
+          "answer": "12",
+          "explanation": "Douze = 12."
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Cinq plus cinq égale dix. »",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "5 + 5 = 10."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write 18 in French words.",
+          "options": [],
+          "answer": "dix-huit",
+          "explanation": "10 + 8."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Combien de… ? » means:",
+          "options": [
+            "How many…?",
+            "Where is…?",
+            "Who is…?",
+            "What colour…?"
+          ],
+          "answer": "How many…?",
+          "explanation": "Question for counting."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Numbers and Simple Sums",
+      "description": "Count, read and calculate with French numbers 0–20.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen/read: « J'ai quatorze ans. » How old is the speaker?",
+          "options": [
+            "14",
+            "4",
+            "40",
+            "15"
+          ],
+          "answer": "14",
+          "explanation": "Quatorze = 14.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "There are 9 goats in the compound. You count aloud and end with:",
+          "options": [
+            "neuf",
+            "nouf",
+            "neuve",
+            "dix"
+          ],
+          "answer": "neuf",
+          "explanation": "9 = neuf.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Complete the rhyme: « Un, deux, trois, je vais au ____ »",
+          "options": [
+            "bois",
+            "lit",
+            "marché",
+            "tableau"
+          ],
+          "answer": "bois",
+          "explanation": "Bois rhymes with trois.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Combien de doigts as-tu ? » (fingers on both hands)",
+          "options": [
+            "dix",
+            "six",
+            "deux",
+            "douze"
+          ],
+          "answer": "dix",
+          "explanation": "10 fingers.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.1.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number comes after quinze?",
+          "options": [
+            "seize",
+            "quatorze",
+            "dix-sept",
+            "treize"
+          ],
+          "answer": "seize",
+          "explanation": "15 → 16 = seize.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read aloud: 13",
+          "options": [
+            "treize",
+            "trois",
+            "trente",
+            "dix-trois"
+          ],
+          "answer": "treize",
+          "explanation": "13 = treize.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« sept plus huit égale… »",
+          "options": [
+            "quinze",
+            "seize",
+            "quatorze",
+            "treize"
+          ],
+          "answer": "quinze",
+          "explanation": "7 + 8 = 15.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.1.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« vingt moins six égale… »",
+          "options": [
+            "quatorze",
+            "seize",
+            "douze",
+            "quinze"
+          ],
+          "answer": "quatorze",
+          "explanation": "20 − 6 = 14.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.4.1.4.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Deux plus zéro égale deux. »",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "2 + 0 = 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.1.4.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write in French words: 4 + 11 = 15 and 17 − 3 = 14.",
+          "options": [],
+          "answer": "quatre plus onze égale quinze; dix-sept moins trois égale quatorze.",
+          "explanation": "One mark per correct sum in words.",
+          "difficulty": "hard",
+          "keywords": [
+            "quatre",
+            "onze",
+            "quinze",
+            "dix-sept",
+            "quatorze"
+          ],
+          "indicator_code": "B4.4.1.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "'Twenty':",
+        "options": [
+          "vingt",
+          "douze",
+          "deux",
+          "dix"
+        ],
+        "answer": "vingt",
+        "explanation": "20.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« Six » is 6.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Six = 6.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "« dix plus neuf »",
+        "options": [
+          "dix-neuf",
+          "dix-huit",
+          "vingt",
+          "neuf"
+        ],
+        "answer": "dix-neuf",
+        "explanation": "19.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Minus sign in French:",
+        "options": [
+          "moins",
+          "plus",
+          "égale",
+          "fois"
+        ],
+        "answer": "moins",
+        "explanation": "− = moins.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "« Onze » is 12.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Onze = 11.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ama has douze oranges and sells cinq. How many are left?",
+        "options": [
+          "sept",
+          "six",
+          "huit",
+          "dix-sept"
+        ],
+        "answer": "sept",
+        "explanation": "12 − 5 = 7.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      }
+    ]
+  }
+}

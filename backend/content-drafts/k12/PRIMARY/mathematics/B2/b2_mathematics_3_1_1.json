@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b2_mathematics_3_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "2-D and 3-D shapes",
+    "content_standard_code": "B2.3.1.1",
+    "indicator_codes": [
+      "B2.3.1.1.1",
+      "B2.3.1.1.2",
+      "B2.3.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS LOWER PRIMARY B1-B3 (pages 54–55)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:33:08.458Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Features of Flat and Solid Shapes",
+      "description": "Describe solid shapes by their faces, edges and corners, describe flat shapes by their sides and corners, and draw flat shapes from a description.",
+      "objectives": [
+        "Describe solid shapes such as cubes, cones and cylinders by their faces and corners.",
+        "Describe flat shapes such as triangles, rectangles and pentagons by their sides and corners.",
+        "Draw a flat shape when told its number of sides and corners."
+      ],
+      "chunks": [
+        {
+          "heading": "Solid shapes",
+          "paragraphs": [
+            "<p>Solid shapes have <strong>faces</strong> (flat or curved surfaces), <strong>edges</strong> (where faces meet) and <strong>corners</strong> (vertices).</p><ul><li><strong>Cube</strong>: 6 square faces, 12 edges, 8 corners.</li><li><strong>Cylinder</strong>: 2 flat circle faces and 1 curved face.</li><li><strong>Cone</strong>: 1 circle face, 1 curved face, 1 point.</li><li><strong>Sphere</strong>: 1 curved face, no edges.</li><li><strong>Pyramid</strong>: a flat base and triangle faces meeting at a point.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Flat shapes",
+          "paragraphs": [
+            "<table><tr><th>Shape</th><th>Sides</th><th>Corners</th></tr><tr><td>Triangle</td><td>3</td><td>3</td></tr><tr><td>Square</td><td>4 equal</td><td>4</td></tr><tr><td>Rectangle</td><td>4</td><td>4</td></tr><tr><td>Pentagon</td><td>5</td><td>5</td></tr><tr><td>Hexagon</td><td>6</td><td>6</td></tr><tr><td>Circle</td><td>0</td><td>0</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Drawing shapes from clues",
+          "paragraphs": [
+            "<p>“Draw a shape with 5 straight sides and 5 corners.” That is a <strong>pentagon</strong>.</p><p>A flat shape always has the <strong>same number of sides as corners</strong>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "face",
+          "meaning": "a flat or curved surface of a solid"
+        },
+        {
+          "term": "edge",
+          "meaning": "where two faces meet"
+        },
+        {
+          "term": "corner (vertex)",
+          "meaning": "a point where sides or edges meet"
+        },
+        {
+          "term": "pentagon",
+          "meaning": "a flat shape with 5 sides"
+        },
+        {
+          "term": "hexagon",
+          "meaning": "a flat shape with 6 sides"
+        },
+        {
+          "term": "pyramid",
+          "meaning": "a solid with triangle faces meeting at a point"
+        }
+      ],
+      "summary_points": [
+        "Solids have faces, edges and corners.",
+        "A cube has 6 faces, 12 edges, 8 corners.",
+        "Flat shapes are named by their number of sides.",
+        "A flat shape has as many corners as sides."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many faces does a cube have?",
+          "options": [
+            "4",
+            "8",
+            "6",
+            "12"
+          ],
+          "answer": "6",
+          "explanation": "Like a dice."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A flat shape with 6 sides is a …",
+          "options": [
+            "pentagon",
+            "hexagon",
+            "triangle",
+            "square"
+          ],
+          "answer": "hexagon",
+          "explanation": "Hex = 6."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A sphere has no edges.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Only a curved face."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "How many corners does a pentagon have?",
+          "options": [],
+          "answer": "5",
+          "explanation": "Same as sides."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Features of Flat and Solid Shapes",
+      "description": "10 questions on features of flat and solid shapes.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which solid has 1 curved face and no edges?",
+          "options": [
+            "cube",
+            "cylinder",
+            "pyramid",
+            "sphere"
+          ],
+          "answer": "sphere",
+          "explanation": "A ball.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which solid has 2 flat circle faces and 1 curved face?",
+          "options": [
+            "cone",
+            "cylinder",
+            "cube",
+            "sphere"
+          ],
+          "answer": "cylinder",
+          "explanation": "Like a tin.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many corners does a cube have?",
+          "options": [
+            "6",
+            "12",
+            "8",
+            "4"
+          ],
+          "answer": "8",
+          "explanation": "Count the points.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A cone has one pointed tip.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Like a funnel.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which shape has 5 sides?",
+          "options": [
+            "hexagon",
+            "pentagon",
+            "rectangle",
+            "triangle"
+          ],
+          "answer": "pentagon",
+          "explanation": "Penta = 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many sides does a triangle have?",
+          "options": [
+            "4",
+            "5",
+            "2",
+            "3"
+          ],
+          "answer": "3",
+          "explanation": "Tri = 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A circle has 1 corner.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It has none.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A shape has 4 sides, all the same length, and 4 square corners. What is it?",
+          "options": [
+            "rectangle with two long sides",
+            "pentagon",
+            "triangle",
+            "square"
+          ],
+          "answer": "square",
+          "explanation": "Equal sides.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You are asked to draw a shape with 6 sides and 6 corners. What do you draw?",
+          "options": [
+            "pentagon",
+            "square",
+            "circle",
+            "hexagon"
+          ],
+          "answer": "hexagon",
+          "explanation": "Six sides.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.3.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Draw a triangle and a rectangle. Write how many sides and corners each has.",
+          "options": [],
+          "answer": "Triangle: 3 sides, 3 corners. Rectangle: 4 sides, 4 corners.",
+          "explanation": "Correct counts.",
+          "difficulty": "hard",
+          "keywords": [
+            "sides",
+            "corners",
+            "3",
+            "4"
+          ],
+          "indicator_code": "B2.3.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "short_answer",
+        "prompt": "Edges on a cube?",
+        "options": [],
+        "answer": "12",
+        "explanation": "Count them.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Sides on a hexagon?",
+        "options": [],
+        "answer": "6",
+        "explanation": "Hex.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which has a curved face?",
+        "options": [
+          "cube",
+          "square",
+          "cylinder",
+          "triangle"
+        ],
+        "answer": "cylinder",
+        "explanation": "Its side is curved.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A square is a flat shape.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "2-D.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A pyramid has only curved faces.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Flat faces.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which shape has no corners?",
+        "options": [
+          "triangle",
+          "circle",
+          "square",
+          "pentagon"
+        ],
+        "answer": "circle",
+        "explanation": "Round.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ama draws 2 triangles and 1 square. How many corners in all?",
+        "options": [
+          "9",
+          "7",
+          "12",
+          "10"
+        ],
+        "answer": "10",
+        "explanation": "3 + 3 + 4.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_english_1_6_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 1",
+    "topic_title": "Talking about regions and places",
+    "content_standard_code": "B5.1.6.1",
+    "indicator_codes": [
+      "B5.1.6.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 101–101)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "ENGLISHTRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISHTRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-31T05:05:43.302Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Talking About Regions, Places and Community Personalities",
+      "description": "Describe and talk about Ghana's regions and their capitals, interesting places in the country, and well-known personalities in your community, using clear and organised speech.",
+      "objectives": [
+        "Name Ghana's regions and several regional capitals.",
+        "Describe a place using facts about its location, features and what it is known for.",
+        "Talk about a respected person in your community and what they do.",
+        "Organise a short talk with an opening, details and a closing."
+      ],
+      "chunks": [
+        {
+          "heading": "Ghana's sixteen regions",
+          "paragraphs": [
+            "<table><tr><th>Region</th><th>Capital</th></tr><tr><td>Greater Accra</td><td>Accra</td></tr><tr><td>Ashanti</td><td>Kumasi</td></tr><tr><td>Central</td><td>Cape Coast</td></tr><tr><td>Western</td><td>Sekondi-Takoradi</td></tr><tr><td>Eastern</td><td>Koforidua</td></tr><tr><td>Volta</td><td>Ho</td></tr><tr><td>Northern</td><td>Tamale</td></tr><tr><td>Upper East</td><td>Bolgatanga</td></tr><tr><td>Upper West</td><td>Wa</td></tr><tr><td>Bono</td><td>Sunyani</td></tr><tr><td>Bono East</td><td>Techiman</td></tr><tr><td>Ahafo</td><td>Goaso</td></tr><tr><td>Western North</td><td>Sefwi Wiawso</td></tr><tr><td>Oti</td><td>Dambai</td></tr><tr><td>North East</td><td>Nalerigu</td></tr><tr><td>Savannah</td><td>Damongo</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Describing places",
+          "paragraphs": [
+            "<p>When describing a place, mention: <strong>where</strong> it is, <strong>what</strong> it looks like, <strong>what it is known for</strong>, and <strong>why people visit</strong>.</p><p><em>'Cape Coast is the capital of the Central Region. It lies on the Atlantic coast. It is famous for Cape Coast Castle, where enslaved Africans were held before being shipped across the ocean. Today, many tourists visit to learn this history. The town also has some of Ghana's oldest secondary schools.'</em></p><p>Other places: <em>Mole National Park (elephants, Savannah Region), Lake Bosomtwe (Ashanti), Wli Waterfalls (Volta), Paga Crocodile Pond (Upper East), Kakum canopy walkway (Central)</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Talking about personalities in the community",
+          "paragraphs": [
+            "<p>Community personalities include the chief, queen mother, assembly member, headteacher, imam or pastor, nurse, and local artisans.</p><p><em>'Today I will talk about Nana Ama Serwaa, the queen mother of our town. She is about sixty years old and is respected by everyone. She settles quarrels between families and encourages girls to stay in school. Last year, she organised a clean-up campaign. I admire her because she is wise and caring.'</em></p><p>Structure: <strong>introduce</strong> the person → their <strong>role</strong> → what they <strong>do</strong> → an <strong>example</strong> → why you <strong>admire</strong> them.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "region",
+          "meaning": "one of the large administrative areas of a country"
+        },
+        {
+          "term": "regional capital",
+          "meaning": "the main town of a region"
+        },
+        {
+          "term": "tourist site",
+          "meaning": "a place people visit for interest or enjoyment"
+        },
+        {
+          "term": "personality",
+          "meaning": "a well-known person"
+        },
+        {
+          "term": "queen mother",
+          "meaning": "a female traditional leader"
+        }
+      ],
+      "summary_points": [
+        "Ghana has sixteen regions, each with a capital.",
+        "Describe places by location, features and fame.",
+        "Community personalities serve and lead the people.",
+        "Organise talks: introduction, details, closing.",
+        "Give examples and say why the person is admired."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the capital of the Northern Region?",
+          "options": [
+            "Tamale",
+            "Wa",
+            "Bolgatanga",
+            "Damongo"
+          ],
+          "answer": "Tamale",
+          "explanation": "Table."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where can you see elephants in the wild?",
+          "options": [
+            "Mole National Park",
+            "Lake Bosomtwe",
+            "Cape Coast Castle",
+            "Makola Market"
+          ],
+          "answer": "Mole National Park",
+          "explanation": "Place."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Ghana has sixteen regions.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Fact."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Capital of the Volta Region?",
+          "options": [],
+          "answer": "Ho",
+          "explanation": "Table."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Regions, Places and Personalities",
+      "description": "Ten questions on describing regions, places and community leaders.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Kumasi is the capital of which region?",
+          "options": [
+            "Ashanti",
+            "Bono",
+            "Eastern",
+            "Central"
+          ],
+          "answer": "Ashanti",
+          "explanation": "Table.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which region's capital is Bolgatanga?",
+          "options": [
+            "Upper East",
+            "Upper West",
+            "Northern",
+            "Savannah"
+          ],
+          "answer": "Upper East",
+          "explanation": "Table.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Cape Coast is famous for its:",
+          "options": [
+            "castle",
+            "snow",
+            "desert",
+            "volcano"
+          ],
+          "answer": "castle",
+          "explanation": "Description.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which place is in the Volta Region?",
+          "options": [
+            "Wli Waterfalls",
+            "Paga Crocodile Pond",
+            "Kakum National Park",
+            "Mole National Park"
+          ],
+          "answer": "Wli Waterfalls",
+          "explanation": "Place.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When describing a place, you should say where it is and what it is known for.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Structure.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a community personality?",
+          "options": [
+            "The assembly member",
+            "A mango tree",
+            "The market building",
+            "A lorry"
+          ],
+          "answer": "The assembly member",
+          "explanation": "Person.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What did Nana Ama Serwaa organise last year?",
+          "options": [
+            "A clean-up campaign",
+            "A football match",
+            "A wedding",
+            "A trip abroad"
+          ],
+          "answer": "A clean-up campaign",
+          "explanation": "Talk.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a talk about a personality, what comes AFTER introducing the person?",
+          "options": [
+            "Their role in the community",
+            "The closing thanks",
+            "A random joke",
+            "Your address"
+          ],
+          "answer": "Their role in the community",
+          "explanation": "Structure.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which region is Lake Bosomtwe in?",
+          "options": [
+            "Ashanti",
+            "Volta",
+            "Western",
+            "Oti"
+          ],
+          "answer": "Ashanti",
+          "explanation": "Place.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.6.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name five regions of Ghana and their capitals. (b) Prepare a short talk (5–6 sentences) describing an interesting place in Ghana: where it is, what it looks like, what it is known for and why people visit. (c) Prepare a short talk about a respected personality in your community: role, what they do, an example and why you admire them.",
+          "options": [],
+          "answer": "(a) e.g. Greater Accra – Accra; Ashanti – Kumasi; Central – Cape Coast; Volta – Ho; Upper West – Wa. (b) e.g. Paga Crocodile Pond is in the Upper East Region, near the border with Burkina Faso. It is a pond surrounded by trees and homes. It is known for crocodiles that are so calm that visitors can touch them. The people of Paga believe the crocodiles are sacred. Tourists visit to see and photograph them. (c) e.g. Mr Mensah is the headteacher of our school. He leads teachers and makes sure pupils learn well. Last term he started a reading club. I admire him because he is hardworking and fair.",
+          "explanation": "Accurate regions, an organised description and a structured personality talk earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "Accra",
+            "Kumasi",
+            "region",
+            "known for",
+            "visit",
+            "role",
+            "admire"
+          ],
+          "indicator_code": "B5.1.6.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Capital of the Upper West Region:",
+        "options": [
+          "Wa",
+          "Tamale",
+          "Bolgatanga",
+          "Ho"
+        ],
+        "answer": "Wa",
+        "explanation": "Table.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Capital of the Eastern Region:",
+        "options": [
+          "Koforidua",
+          "Sunyani",
+          "Ho",
+          "Cape Coast"
+        ],
+        "answer": "Koforidua",
+        "explanation": "Table.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where is the Kakum canopy walkway?",
+        "options": [
+          "Central Region",
+          "Northern Region",
+          "Volta Region",
+          "Oti Region"
+        ],
+        "answer": "Central Region",
+        "explanation": "Place.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Capital of the Bono Region?",
+        "options": [],
+        "answer": "Sunyani",
+        "explanation": "Table.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Capital of the Oti Region?",
+        "options": [],
+        "answer": "Dambai",
+        "explanation": "Table.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Techiman is the capital of the Bono East Region.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Table.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "Tamale is on the Atlantic coast.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is in the north.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ghana had 10 regions before 2019. Six new ones were created. How many now?",
+        "options": [
+          "16",
+          "10",
+          "6",
+          "12"
+        ],
+        "answer": "16",
+        "explanation": "10 + 6.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

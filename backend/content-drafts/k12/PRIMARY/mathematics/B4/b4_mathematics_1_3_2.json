@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_1_3_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Comparing and ordering fractions",
+    "content_standard_code": "B4.1.3.2",
+    "indicator_codes": [
+      "B4.1.3.2.1",
+      "B4.1.3.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 44–45)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:04:35.971Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Comparing and Ordering Fractions",
+      "description": "Compare and order fractions using pictures and by rewriting them with a lowest common denominator, and see where fractions are used in everyday life.",
+      "objectives": [
+        "Compare fractions with the same denominator.",
+        "Compare fractions with different denominators using the LCD.",
+        "Order a set of fractions from least to greatest.",
+        "Give examples of where fractions are used."
+      ],
+      "chunks": [
+        {
+          "heading": "Same denominators",
+          "paragraphs": [
+            "<p>When denominators are the same, the parts are the same size. Compare the numerators.</p><p>$\\tfrac{5}{8} > \\tfrac{3}{8}$ because 5 eighths is more than 3 eighths.</p><p>Order: $\\tfrac{2}{7}, \\tfrac{6}{7}, \\tfrac{1}{7}, \\tfrac{4}{7}$ → $\\tfrac{1}{7} < \\tfrac{2}{7} < \\tfrac{4}{7} < \\tfrac{6}{7}$.</p>"
+          ]
+        },
+        {
+          "heading": "Different denominators",
+          "paragraphs": [
+            "<p>Rewrite the fractions with the <strong>LCD</strong>, then compare numerators.</p><p>Compare $\\tfrac{2}{3}$ and $\\tfrac{3}{4}$: LCD = 12. $\\tfrac{2}{3} = \\tfrac{8}{12}$, $\\tfrac{3}{4} = \\tfrac{9}{12}$. Since $9 > 8$, $\\tfrac{3}{4} > \\tfrac{2}{3}$.</p><p>Order $\\tfrac{1}{2}, \\tfrac{3}{8}, \\tfrac{3}{4}$: LCD = 8 → $\\tfrac{4}{8}, \\tfrac{3}{8}, \\tfrac{6}{8}$. Least to greatest: $\\tfrac{3}{8} < \\tfrac{1}{2} < \\tfrac{3}{4}$.</p><p>With pictures: draw equal strips, shade each fraction and compare the shaded lengths.</p><p>Shortcut for same numerators: $\\tfrac{3}{5} > \\tfrac{3}{8}$, since fifths are bigger than eighths.</p>"
+          ]
+        },
+        {
+          "heading": "Fractions in everyday life",
+          "paragraphs": [
+            "<ul><li><strong>Food</strong>: half a loaf, a quarter of a watermelon, three-quarters of a cup of rice.</li><li><strong>Time</strong>: quarter past eight, half an hour.</li><li><strong>Money</strong>: 50 pesewas is half of GH₵1.</li><li><strong>Measuring</strong>: ½ litre of water, ¼ kg of sugar.</li><li><strong>Sharing</strong>: a family farm split equally among 3 children – each gets one-third.</li><li><strong>Sport</strong>: the first half of a football match.</li></ul>",
+            "<p>Example: Kojo ate $\\tfrac{2}{5}$ of a pawpaw and Abena ate $\\tfrac{1}{2}$ of an equal pawpaw. Who ate more? LCD 10: $\\tfrac{4}{10}$ and $\\tfrac{5}{10}$. Abena ate more.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "compare",
+          "meaning": "decide which is bigger or smaller"
+        },
+        {
+          "term": "order",
+          "meaning": "arrange from least to greatest or greatest to least"
+        },
+        {
+          "term": "LCD",
+          "meaning": "lowest common denominator"
+        },
+        {
+          "term": "like denominators",
+          "meaning": "fractions with the same denominator"
+        },
+        {
+          "term": "unlike denominators",
+          "meaning": "fractions with different denominators"
+        }
+      ],
+      "summary_points": [
+        "Same denominator: the bigger numerator is the bigger fraction.",
+        "Different denominators: rewrite with the LCD first.",
+        "Same numerator: the smaller denominator is the bigger fraction.",
+        "Pictures of equal strips help you compare.",
+        "Fractions are used for food, time, money, measuring and sharing."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is greater: $\\tfrac{4}{9}$ or $\\tfrac{7}{9}$?",
+          "options": [
+            "7/9",
+            "4/9",
+            "They are equal",
+            "Cannot tell"
+          ],
+          "answer": "7/9",
+          "explanation": "Same denominator."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Compare $\\tfrac{1}{2}$ and $\\tfrac{2}{5}$.",
+          "options": [
+            "1/2 > 2/5",
+            "1/2 < 2/5",
+            "1/2 = 2/5",
+            "Cannot tell"
+          ],
+          "answer": "1/2 > 2/5",
+          "explanation": "5/10 > 4/10."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Half an hour is 30 minutes.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "½ of 60."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What fraction of GH₵1 is 25 pesewas?",
+          "options": [],
+          "answer": "1/4",
+          "explanation": "25 of 100."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Comparing and Ordering Fractions",
+      "description": "Ten questions on comparing and ordering fractions and their everyday uses.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sign makes this true? $\\tfrac{3}{10}$ ___ $\\tfrac{7}{10}$",
+          "options": [
+            "<",
+            ">",
+            "=",
+            "+"
+          ],
+          "answer": "<",
+          "explanation": "3 < 7.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Order from least to greatest: $\\tfrac{5}{6}, \\tfrac{1}{6}, \\tfrac{3}{6}$",
+          "options": [
+            "1/6, 3/6, 5/6",
+            "5/6, 3/6, 1/6",
+            "3/6, 1/6, 5/6",
+            "1/6, 5/6, 3/6"
+          ],
+          "answer": "1/6, 3/6, 5/6",
+          "explanation": "Compare numerators.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\tfrac{2}{3} > \\tfrac{3}{4}$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "8/12 < 9/12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the greatest?",
+          "options": [
+            "5/6",
+            "2/3",
+            "1/2",
+            "3/4"
+          ],
+          "answer": "5/6",
+          "explanation": "LCD 12: 10/12, 8/12, 6/12, 9/12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Order from least to greatest: $\\tfrac{3}{4}, \\tfrac{5}{8}, \\tfrac{1}{2}$",
+          "options": [
+            "1/2, 5/8, 3/4",
+            "3/4, 5/8, 1/2",
+            "5/8, 1/2, 3/4",
+            "1/2, 3/4, 5/8"
+          ],
+          "answer": "1/2, 5/8, 3/4",
+          "explanation": "4/8, 5/8, 6/8.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is bigger: $\\tfrac{4}{5}$ or $\\tfrac{4}{7}$?",
+          "options": [
+            "4/5",
+            "4/7",
+            "Equal",
+            "Cannot tell"
+          ],
+          "answer": "4/5",
+          "explanation": "Same numerator; fifths are bigger.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an everyday use of fractions?",
+          "options": [
+            "Buying half a kilogram of sugar",
+            "Counting 5 chairs",
+            "Reading page 20",
+            "Writing your name"
+          ],
+          "answer": "Buying half a kilogram of sugar",
+          "explanation": "½ kg.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A football match has two halves of 45 minutes. What fraction of the match is one half?",
+          "options": [
+            "1/2",
+            "1/45",
+            "1/90",
+            "2/45"
+          ],
+          "answer": "1/2",
+          "explanation": "45 of 90.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Yaw walked $\\tfrac{3}{5}$ km and Efua walked $\\tfrac{2}{3}$ km. Who walked further?",
+          "options": [
+            "Efua",
+            "Yaw",
+            "Same distance",
+            "Cannot tell"
+          ],
+          "answer": "Efua",
+          "explanation": "9/15 < 10/15.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.3.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Order $\\tfrac{2}{3}, \\tfrac{5}{6}, \\tfrac{7}{12}$ from least to greatest, showing the LCD. (b) Explain why $\\tfrac{1}{4} > \\tfrac{1}{6}$ using a picture or words. (c) Give three different examples of where fractions are used in daily life in Ghana.",
+          "options": [],
+          "answer": "(a) LCD 12: 8/12, 10/12, 7/12 → 7/12 < 2/3 < 5/6. (b) A strip cut into 4 equal parts has bigger parts than the same strip cut into 6, so one quarter is bigger than one sixth. (c) e.g. half a loaf of bread; quarter past eight; 50 pesewas is half a cedi; ½ litre of sachet water; a farm shared in thirds.",
+          "explanation": "Correct ordering with LCD, explanation and three examples earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "12",
+            "7/12",
+            "5/6",
+            "bigger parts",
+            "half",
+            "quarter"
+          ],
+          "indicator_code": "B4.1.3.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is smaller: $\\tfrac{1}{3}$ or $\\tfrac{1}{8}$?",
+        "options": [
+          "1/8",
+          "1/3",
+          "Equal",
+          "Cannot tell"
+        ],
+        "answer": "1/8",
+        "explanation": "Eighths are smaller.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Compare $\\tfrac{3}{6}$ and $\\tfrac{1}{2}$.",
+        "options": [
+          "=",
+          ">",
+          "<",
+          "+"
+        ],
+        "answer": "=",
+        "explanation": "Equivalent.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Quarter past 3 is:",
+        "options": [
+          "3:15",
+          "3:25",
+          "3:45",
+          "3:04"
+        ],
+        "answer": "3:15",
+        "explanation": "¼ of 60 = 15.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "LCD of 1/2 and 1/3?",
+        "options": [],
+        "answer": "6",
+        "explanation": "LCM of 2 and 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which is bigger: 5/8 or 3/8?",
+        "options": [],
+        "answer": "5/8",
+        "explanation": "Same denominator.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\tfrac{3}{4} > \\tfrac{1}{2}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "6/8 > 4/8.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\tfrac{2}{5} = \\tfrac{1}{2}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "4/10 ≠ 5/10.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which fraction lies between $\\tfrac{1}{4}$ and $\\tfrac{3}{4}$?",
+        "options": [
+          "1/2",
+          "1/8",
+          "7/8",
+          "1/5"
+        ],
+        "answer": "1/2",
+        "explanation": "2/4.",
+        "round": "problem",
+        "time_limit_seconds": 35
+      }
+    ]
+  }
+}

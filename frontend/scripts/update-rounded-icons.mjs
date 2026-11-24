@@ -1,0 +1,21 @@
+import fs from 'node:fs/promises';
+import sharp from 'sharp';
+const source=process.argv[2];
+if(!source) throw new Error('Pass the rounded logo PNG path.');
+const mask=Buffer.from('<svg width="512" height="512"><rect width="512" height="512" rx="92" fill="white"/></svg>');
+const logo=await sharp(source).resize(512,512,{fit:'fill'}).flatten({background:'#fff'}).ensureAlpha().composite([{input:mask,blend:'dest-in'}]).png().toBuffer();
+await fs.writeFile('public/learnda-logo.png',logo);
+await fs.writeFile('../brand/learnda-logo.png',logo);
+await sharp(logo).webp({quality:95,alphaQuality:100}).toFile('public/learnda-logo.webp');
+const sizes=[['favicon-16x16.png',16],['favicon-32x32.png',32],['favicon-96x96.png',96],['apple-touch-icon.png',180],['pwa-192.png',192],['pwa-512.png',512]];
+for(const [name,size] of sizes) await sharp(logo).resize(size,size).png().toFile('public/'+name);
+// Maskable icons need a full opaque background; the OS applies its own mask.
+for(const size of [192,512]) await sharp({create:{width:size,height:size,channels:3,background:'#fff'}}).composite([{input:await sharp(logo).resize(Math.round(size*0.8)).toBuffer(),gravity:'centre'}]).png().toFile('public/pwa-maskable-'+size+'.png');
+const icons=await Promise.all([16,32,48].map(size=>sharp(logo).resize(size,size).png().toBuffer()));
+const header=Buffer.alloc(6+16*icons.length);header.writeUInt16LE(1,2);header.writeUInt16LE(icons.length,4);let offset=header.length;
+icons.forEach((b,i)=>{const p=6+i*16,size=[16,32,48][i];header[p]=size;header[p+1]=size;header.writeUInt16LE(1,p+4);header.writeUInt16LE(32,p+6);header.writeUInt32LE(b.length,p+8);header.writeUInt32LE(offset,p+12);offset+=b.length;});
+await fs.writeFile('public/favicon.ico',Buffer.concat([header,...icons]));
+const {data,info}=await sharp(logo).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+if(data[3]!==0) throw new Error('Logo corner is not transparent');
+const center=(256*info.width+256)*4;if(data[center+3]!==255)throw new Error('Logo center must be opaque');
+console.log('Rounded logo and icons generated; transparent corners verified.');

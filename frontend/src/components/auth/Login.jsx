@@ -7,7 +7,7 @@ import { useAnalytics } from '../../hooks/useAnalytics';
 import { ONBOARDING_STEPS, getOnboardingRoute } from '../../utils/onboarding';
 import { inferContactModeFromValue, sanitizeAuthContact } from '../../utils/authContact';
 import { getLastLoginMethod, setLastLoginMethod } from '../../utils/loginMethodPreference';
-import { loadGoogleIdentityScript, getGoogleOAuthRedirectUri, GOOGLE_OAUTH_SESSION_KEYS } from '../../services/googleIdentityService';
+import { loadGoogleIdentityScript, getGoogleOAuthRedirectUri, GOOGLE_OAUTH_SESSION_KEYS, isGoogleClientIdConfigured } from '../../services/googleIdentityService';
 import './Auth.css';
 
 function resolveLoginError(errorStr) {
@@ -63,6 +63,7 @@ function resolveLoginError(errorStr) {
 }
 
 export default function Login({
+  returnPath = '/',
   onClose,
   onSwitchToRegister,
   onAuthSuccess = null,
@@ -93,7 +94,7 @@ export default function Login({
   const [googleLoading, setGoogleLoading] = useState(false);
   const [lastUsedMethod, setLastUsedMethod] = useState(() => getLastLoginMethod());
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-  const isGoogleEnabled = Boolean(googleClientId);
+  const isGoogleEnabled = isGoogleClientIdConfigured(googleClientId);
 
   useEffect(() => {
     const nextMode = String(initialContactMode || 'email') === 'phone' ? 'phone' : 'email';
@@ -150,24 +151,6 @@ export default function Login({
     setError('');
   };
 
-  const persistBrowserCredential = async (contact, password) => {
-    try {
-      const normalizedContact = sanitizeAuthContact(contact, inferContactModeFromValue(contact));
-      if (!normalizedContact || !password) return;
-      if (typeof window === 'undefined') return;
-      if (!window.PasswordCredential || !navigator.credentials?.store) return;
-
-      const credential = new window.PasswordCredential({
-        id: normalizedContact,
-        password,
-        name: normalizedContact,
-      });
-      await navigator.credentials.store(credential);
-    } catch {
-      // No-op: browser support varies and this should never block login.
-    }
-  };
-
   const handleSuccessfulAuth = (nextStep) => {
     if (nextStep && nextStep !== ONBOARDING_STEPS.DONE) {
       if (onAuthSuccess) {
@@ -179,7 +162,9 @@ export default function Login({
       return;
     }
     if (onClose) onClose();
-    navigate('/', { replace: true });
+    const destination = typeof returnPath === 'string' && returnPath.startsWith('/') && !returnPath.startsWith('//')
+      && !/^\/(login|register|auth\/google\/callback)(\/|\?|$)/.test(returnPath) ? returnPath : '/';
+    navigate(destination, { replace: true });
   };
 
   const clearResetState = () => {
@@ -226,7 +211,6 @@ export default function Login({
         const method = mode === 'phone' ? 'phone' : 'email';
         setLastLoginMethod(method);
         setLastUsedMethod(method);
-        await persistBrowserCredential(normalizedContact, password);
         handleSuccessfulAuth(result.next_step);
       } else {
         setError(result.error || 'Login failed');

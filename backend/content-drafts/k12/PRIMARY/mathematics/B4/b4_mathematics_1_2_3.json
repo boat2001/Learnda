@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_1_2_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Multiplying by a 1-digit number",
+    "content_standard_code": "B4.1.2.3",
+    "indicator_codes": [
+      "B4.1.2.3.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 37–37)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:02:25.626Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Multiplying by a 1-Digit Number",
+      "description": "Multiply 2-, 3- and 4-digit numbers by a 1-digit number using the expanded (partial products) method and the column method with carrying, then estimate to check your answer.",
+      "objectives": [
+        "Multiply multi-digit numbers by a 1-digit number using partial products.",
+        "Use the column method with carrying.",
+        "Estimate a product to check if an answer is sensible.",
+        "Solve word problems that need multiplication."
+      ],
+      "chunks": [
+        {
+          "heading": "Partial products",
+          "paragraphs": [
+            "<p>Break the bigger number into place values, multiply each part, then add.</p><p>$243 \\times 4$:</p><ul><li>$200 \\times 4 = 800$</li><li>$40 \\times 4 = 160$</li><li>$3 \\times 4 = 12$</li><li>Total: $800 + 160 + 12 = 972$</li></ul>"
+          ]
+        },
+        {
+          "heading": "The column method",
+          "paragraphs": [
+            "<p>$367 \\times 5$, working from the ones:</p><ol><li>Ones: $7 \\times 5 = 35$. Write 5, carry 3 tens.</li><li>Tens: $6 \\times 5 = 30$, plus 3 carried = 33. Write 3, carry 3 hundreds.</li><li>Hundreds: $3 \\times 5 = 15$, plus 3 carried = 18. Write 18.</li></ol><p>Answer: <strong>1,835</strong>.</p><p>$2{,}408 \\times 3$: ones $8 \\times 3 = 24$ (write 4, carry 2); tens $0 \\times 3 + 2 = 2$; hundreds $4 \\times 3 = 12$ (write 2, carry 1); thousands $2 \\times 3 + 1 = 7$. Answer: <strong>7,224</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Estimating and word problems",
+          "paragraphs": [
+            "<p><strong>Estimate</strong> by rounding first: $367 \\times 5 \\approx 400 \\times 5 = 2{,}000$. Our answer 1,835 is close, so it is sensible.</p><p>Example: A farmer packs 128 tubers of yam into each truck. He fills 6 trucks. How many tubers?</p><p>$128 \\times 6$: ones $8 \\times 6 = 48$ (write 8, carry 4); tens $2 \\times 6 + 4 = 16$ (write 6, carry 1); hundreds $1 \\times 6 + 1 = 7$. Answer: <strong>768 tubers</strong>. Check: $130 \\times 6 = 780$ ✓.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "product",
+          "meaning": "the answer to a multiplication"
+        },
+        {
+          "term": "partial products",
+          "meaning": "products of each place value, added together"
+        },
+        {
+          "term": "carry",
+          "meaning": "move extra tens or hundreds to the next column"
+        },
+        {
+          "term": "estimate",
+          "meaning": "find an answer close to the exact one by rounding"
+        },
+        {
+          "term": "column method",
+          "meaning": "multiplying digit by digit from the ones place"
+        }
+      ],
+      "summary_points": [
+        "Partial products: multiply each place value, then add.",
+        "Column method: start with the ones and carry to the next column.",
+        "Add the carried digit after multiplying that column.",
+        "Round first to estimate and check your answer.",
+        "Zeros in the number still need a column: 0 × 3 + carry."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$32 \\times 3 = $ ?",
+          "options": [
+            "96",
+            "66",
+            "93",
+            "906"
+          ],
+          "answer": "96",
+          "explanation": "90 + 6."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$145 \\times 4 = $ ?",
+          "options": [
+            "580",
+            "560",
+            "480",
+            "4,520"
+          ],
+          "answer": "580",
+          "explanation": "400 + 160 + 20."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$203 \\times 3 = 609$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "600 + 0 + 9."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Estimate $412 \\times 5$ by rounding to the nearest hundred.",
+          "options": [],
+          "answer": "2,000",
+          "explanation": "400 × 5."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Multiplying by a 1-Digit Number",
+      "description": "Ten questions on multiplying 2-, 3- and 4-digit numbers by a 1-digit number.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$47 \\times 6 = $ ?",
+          "options": [
+            "282",
+            "242",
+            "272",
+            "2,442"
+          ],
+          "answer": "282",
+          "explanation": "240 + 42.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$214 \\times 3 = $ ?",
+          "options": [
+            "642",
+            "612",
+            "6,412",
+            "632"
+          ],
+          "answer": "642",
+          "explanation": "600 + 30 + 12.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In $56 \\times 7$, the first step is $6 \\times 7 = 42$, write 2 and carry 4.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Start with the ones.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$389 \\times 4 = $ ?",
+          "options": [
+            "1,556",
+            "1,256",
+            "1,536",
+            "1,546"
+          ],
+          "answer": "1,556",
+          "explanation": "1,200 + 320 + 36.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$1{,}205 \\times 6 = $ ?",
+          "options": [
+            "7,230",
+            "7,203",
+            "6,230",
+            "7,320"
+          ],
+          "answer": "7,230",
+          "explanation": "6,000 + 1,200 + 0 + 30.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best estimate for $598 \\times 7$?",
+          "options": [
+            "4,200",
+            "3,500",
+            "420",
+            "5,000"
+          ],
+          "answer": "4,200",
+          "explanation": "600 × 7.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A school buys 8 boxes of chalk. Each box has 144 sticks. How many sticks?",
+          "options": [
+            "1,152",
+            "1,112",
+            "952",
+            "1,252"
+          ],
+          "answer": "1,152",
+          "explanation": "800 + 320 + 32.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$250 \\times 4 = 1{,}000$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "800 + 200.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trader sells 9 bags of rice at GH₵365 each. How much money does she get?",
+          "options": [
+            "GH₵3,285",
+            "GH₵3,185",
+            "GH₵2,385",
+            "GH₵3,245"
+          ],
+          "answer": "GH₵3,285",
+          "explanation": "2,700 + 540 + 45.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.2.3.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Work out $476 \\times 5$ using partial products. (b) Work out $2{,}318 \\times 4$ using the column method, showing each carry. (c) Estimate both answers to check them.",
+          "options": [],
+          "answer": "(a) 400 × 5 = 2,000; 70 × 5 = 350; 6 × 5 = 30; total 2,380. (b) Ones 8 × 4 = 32 (write 2, carry 3); tens 1 × 4 + 3 = 7; hundreds 3 × 4 = 12 (write 2, carry 1); thousands 2 × 4 + 1 = 9 → 9,272. (c) 500 × 5 = 2,500 (close to 2,380); 2,300 × 4 = 9,200 (close to 9,272).",
+          "explanation": "Correct products with working and sensible estimates earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "2,000",
+            "350",
+            "2,380",
+            "carry",
+            "9,272",
+            "estimate"
+          ],
+          "indicator_code": "B4.1.2.3.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$23 \\times 4 = $ ?",
+        "options": [
+          "92",
+          "82",
+          "96",
+          "86"
+        ],
+        "answer": "92",
+        "explanation": "80 + 12.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$105 \\times 6 = $ ?",
+        "options": [
+          "630",
+          "600",
+          "636",
+          "6,030"
+        ],
+        "answer": "630",
+        "explanation": "600 + 30.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$75 \\times 4 = $ ?",
+        "options": [
+          "300",
+          "280",
+          "320",
+          "290"
+        ],
+        "answer": "300",
+        "explanation": "280 + 20.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$50 \\times 9$?",
+        "options": [],
+        "answer": "450",
+        "explanation": "5 × 9 = 45, add a zero.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$12 \\times 5$?",
+        "options": [],
+        "answer": "60",
+        "explanation": "50 + 10.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$111 \\times 9 = 999$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "900 + 90 + 9.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$48 \\times 2 = 86$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is 96.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "There are 7 days in a week. How many days are in 52 weeks?",
+        "options": [
+          "364",
+          "354",
+          "365",
+          "344"
+        ],
+        "answer": "364",
+        "explanation": "350 + 14.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

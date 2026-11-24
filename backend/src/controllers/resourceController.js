@@ -4,6 +4,7 @@ const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
 const { Op } = require('sequelize');
 const { ResourceFile, User, ContentEngagement } = require('../models');
+const { getResourceScope, resourceScopeWhere, canReadResource } = require('../services/resourceAccessService');
 const { uploadDir, getFileUrl, isR2, r2Client } = require('../config/upload');
 const {
   extractTitleFromFileName,
@@ -202,6 +203,8 @@ class ResourceController {
         }
       }
       if (type && type !== 'all') where.file_type = type;
+      // Apply after client filters: a query can narrow scope, never expand it.
+      where[Op.and] = [resourceScopeWhere(await getResourceScope(require('../models'), req.user))];
 
       const query = (search || q || '').trim();
       if (query) {
@@ -310,6 +313,9 @@ class ResourceController {
       const file = await ResourceFile.findByPk(id);
       if (!file) {
         return res.status(404).json({ success: false, error: 'Resource not found' });
+      }
+      if (!canReadResource(await getResourceScope(require('../models'), req.user), file)) {
+        return res.status(403).json({ success: false, error: 'This resource is not available for your class and subjects.' });
       }
 
       if (file.is_premium) {
@@ -429,6 +435,9 @@ class ResourceController {
       const file = await ResourceFile.findByPk(id);
       if (!file) {
         return res.status(404).json({ success: false, error: 'Resource not found' });
+      }
+      if (!canReadResource(await getResourceScope(require('../models'), req.user), file)) {
+        return res.status(403).json({ success: false, error: 'This resource is not available for your class and subjects.' });
       }
 
       file.views = (file.views || 0) + 1;

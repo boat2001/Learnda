@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_computing_5_1_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 2",
+    "topic_title": "Databases",
+    "content_standard_code": "B5.5.1.3",
+    "indicator_codes": [
+      "B5.5.1.3.1",
+      "B5.5.1.3.2",
+      "B5.5.1.3.3",
+      "B5.5.1.3.4",
+      "B5.5.1.3.5",
+      "B5.5.1.3.6"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 40–40)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T14:21:29.438Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Databases and Programming Languages",
+      "description": "Learn what a database is, why we use one, the main types of databases and data, key ideas such as tables, records, fields and primary keys, and a first look at programming languages like Scratch and VB.NET.",
+      "objectives": [
+        "Describe a database with everyday examples.",
+        "Give uses and importance of databases.",
+        "Name types of databases and types of data stored in them.",
+        "Explain table, record, field and primary key.",
+        "Name programming languages and say what they are used for."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a database?",
+          "paragraphs": [
+            "<p>A <strong>database</strong> is an organised collection of related data stored so it can be found, updated and used easily. A school admission register, a church membership list, a phone's contact list and the Ghana Card records are all databases.</p><p>Software that creates and manages databases is called a <strong>Database Management System (DBMS)</strong>, e.g. <strong>Microsoft Access</strong>, <strong>MySQL</strong>, <strong>Oracle</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Uses and importance",
+          "paragraphs": [
+            "<ul><li><strong>Schools</strong> – pupils' details, fees and results.</li><li><strong>Hospitals</strong> – patients' records and drugs in stock.</li><li><strong>Banks and mobile money</strong> – accounts and transactions.</li><li><strong>Shops</strong> – goods, prices and sales.</li></ul><p><strong>Importance</strong>: data is found quickly by searching; less repetition of data; information can be shared by many users; data is kept secure with passwords; reports can be printed easily.</p>"
+          ]
+        },
+        {
+          "heading": "Types of databases and data",
+          "paragraphs": [
+            "<ul><li><strong>Flat-file database</strong> – all data in one single table, like one list.</li><li><strong>Relational database</strong> – several tables linked by common fields (e.g. a Pupils table and a Fees table linked by Pupil ID).</li><li><strong>Hierarchical database</strong> – data arranged like a family tree (parent → children).</li><li><strong>Network database</strong> – records can link to many others.</li></ul><p><strong>Types of data (field types)</strong>: <em>Text</em> (names), <em>Number</em> (age), <em>Date/Time</em> (date of birth), <em>Currency</em> (fees in GH₵), <em>Yes/No</em> (has paid?), <em>AutoNumber</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Key database ideas",
+          "paragraphs": [
+            "<table><tr><th>Pupil ID</th><th>Name</th><th>Class</th><th>Date of birth</th></tr><tr><td>P001</td><td>Ama Boateng</td><td>B5</td><td>12/03/2016</td></tr><tr><td>P002</td><td>Yaw Tetteh</td><td>B5</td><td>04/09/2015</td></tr></table><ul><li><strong>Table</strong> – the whole grid of related data.</li><li><strong>Field</strong> – one column, e.g. <em>Name</em>.</li><li><strong>Record</strong> – one row, all details of one pupil.</li><li><strong>Primary key</strong> – a field with a unique value for every record, e.g. <em>Pupil ID</em>.</li><li><strong>Query</strong> – a question to the database, e.g. 'show all pupils in B5'.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Programming languages",
+          "paragraphs": [
+            "<p>A <strong>programming language</strong> is a set of words and rules used to write instructions (programs) for a computer.</p><ul><li><strong>Scratch</strong> – snap coloured blocks together to make games and animations; great for beginners.</li><li><strong>VB.NET (Visual Basic)</strong> – builds Windows programs with buttons and forms.</li><li><strong>Python</strong> – simple words, used for websites, data and robots.</li><li><strong>SQL</strong> – used to ask questions of databases.</li><li><strong>HTML</strong> – describes web pages (a markup language).</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "database",
+          "meaning": "an organised collection of related data"
+        },
+        {
+          "term": "DBMS",
+          "meaning": "software that creates and manages databases"
+        },
+        {
+          "term": "field",
+          "meaning": "one column of a table holding one kind of data"
+        },
+        {
+          "term": "record",
+          "meaning": "one row holding all details about one item"
+        },
+        {
+          "term": "primary key",
+          "meaning": "a field whose value is unique for each record"
+        },
+        {
+          "term": "relational database",
+          "meaning": "a database of linked tables"
+        },
+        {
+          "term": "programming language",
+          "meaning": "words and rules for writing computer instructions"
+        }
+      ],
+      "summary_points": [
+        "A database is an organised collection of related data managed by a DBMS.",
+        "Schools, hospitals, banks and shops depend on databases.",
+        "Types include flat-file, relational, hierarchical and network databases.",
+        "Tables hold fields (columns) and records (rows); a primary key is unique.",
+        "Scratch, VB.NET, Python and SQL are programming languages."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In a database table, one row is a:",
+          "options": [
+            "record",
+            "field",
+            "query",
+            "key"
+          ],
+          "answer": "record",
+          "explanation": "Row = record."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Two pupils can share the same primary key value.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Primary keys are unique."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name a block-based programming language for beginners.",
+          "options": [],
+          "answer": "Scratch",
+          "explanation": "Scratch uses blocks."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Microsoft Access is a:",
+          "options": [
+            "DBMS",
+            "web browser",
+            "spreadsheet",
+            "game"
+          ],
+          "answer": "DBMS",
+          "explanation": "It manages databases."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Databases and Programming",
+      "description": "Eleven questions on databases, their uses, types, concepts and programming languages.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best description of a database?",
+          "options": [
+            "An organised collection of related data",
+            "A picture on the desktop",
+            "A type of printer",
+            "A slide show"
+          ],
+          "answer": "An organised collection of related data",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The contacts list on Mother's phone is an example of a:",
+          "options": [
+            "database",
+            "spreadsheet formula",
+            "transition",
+            "theme"
+          ],
+          "answer": "database",
+          "explanation": "It stores organised records.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Give two reasons why a hospital should keep patients' records in a database.",
+          "options": [],
+          "answer": "Records can be found quickly; data is kept secure with passwords; many doctors can share the information; less repetition and fewer lost files.",
+          "explanation": "Any two reasons.",
+          "difficulty": "medium",
+          "keywords": [
+            "quick",
+            "secure",
+            "share",
+            "search"
+          ],
+          "indicator_code": "B5.5.1.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A database where all data is kept in one single table is:",
+          "options": [
+            "flat-file",
+            "relational",
+            "hierarchical",
+            "network"
+          ],
+          "answer": "flat-file",
+          "explanation": "One table.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Data arranged like a family tree with parents and children is a … database.",
+          "options": [
+            "hierarchical",
+            "flat-file",
+            "relational",
+            "spreadsheet"
+          ],
+          "answer": "hierarchical",
+          "explanation": "Tree structure.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which data type should hold school fees like GH₵350.00?",
+          "options": [
+            "Currency",
+            "Yes/No",
+            "Date/Time",
+            "Text"
+          ],
+          "answer": "Currency",
+          "explanation": "Money values.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Has paid fees?' is best stored as a Yes/No field.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Only two answers.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a Pupils table, the column 'Class' is a:",
+          "options": [
+            "field",
+            "record",
+            "query",
+            "database"
+          ],
+          "answer": "field",
+          "explanation": "Column = field.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which field is the best primary key in a Pupils table?",
+          "options": [
+            "Pupil ID",
+            "First name",
+            "Class",
+            "Town"
+          ],
+          "answer": "Pupil ID",
+          "explanation": "Only it is unique for everyone.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kwaku snaps coloured blocks together to make a cat dance on screen. He is using:",
+          "options": [
+            "Scratch",
+            "SQL",
+            "Excel",
+            "Access"
+          ],
+          "answer": "Scratch",
+          "explanation": "Scratch is block-based.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.3.6"
+        },
+        {
+          "type": "theory",
+          "prompt": "What is a programming language? Name two examples.",
+          "options": [],
+          "answer": "A set of words and rules used to write instructions for a computer. Examples: Scratch, VB.NET, Python, SQL.",
+          "explanation": "Definition plus two examples.",
+          "difficulty": "medium",
+          "keywords": [
+            "instructions",
+            "rules",
+            "scratch",
+            "python",
+            "vb.net"
+          ],
+          "indicator_code": "B5.5.1.3.6"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "One column in a database table is a:",
+        "options": [
+          "field",
+          "record",
+          "row",
+          "sheet"
+        ],
+        "answer": "field",
+        "explanation": "Field.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A relational database links tables together.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Through common fields.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "DBMS stands for Database … System?",
+        "options": [],
+        "answer": "Management",
+        "explanation": "Database Management System.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Python is a programming language.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Yes.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Unique field for each record:",
+        "options": [
+          "primary key",
+          "query",
+          "theme",
+          "header"
+        ],
+        "answer": "primary key",
+        "explanation": "Primary key.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Language used to ask questions of databases:",
+        "options": [
+          "SQL",
+          "Scratch",
+          "HTML",
+          "Paint"
+        ],
+        "answer": "SQL",
+        "explanation": "SQL.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A shop must find all goods priced below GH₵10. This request is a:",
+        "options": [
+          "query",
+          "record",
+          "field",
+          "transition"
+        ],
+        "answer": "query",
+        "explanation": "A question to the database.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Best data type for date of birth:",
+        "options": [
+          "Date/Time",
+          "Currency",
+          "Yes/No",
+          "Number"
+        ],
+        "answer": "Date/Time",
+        "explanation": "Dates.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

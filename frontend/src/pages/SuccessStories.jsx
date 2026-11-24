@@ -188,8 +188,8 @@ export default function SuccessStories() {
           ) : null}
           <div className="form-grid">
             <div className="form-row">
-              <label htmlFor="story-college">College</label>
-              <input id="story-college" name="college" type="text" value={formState.college} onChange={handleChange} placeholder="Your college" required />
+              <label htmlFor="story-college">School (optional)</label>
+              <input id="story-college" name="college" type="text" value={formState.college} onChange={handleChange} placeholder="Your school" />
             </div>
             <div className="form-row">
               <label htmlFor="story-focus">Focus area</label>

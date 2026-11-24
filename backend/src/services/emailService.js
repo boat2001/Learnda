@@ -64,7 +64,7 @@ const wrap = (bodyContent) => `
               <tr>
                 <td style="vertical-align:middle;padding-right:12px;">
                   <img src="${LOGO_URL}" alt="${BRAND_NAME} logo" width="40" height="40"
-                    style="display:block;border-radius:8px;border:0;" />
+                    style="display:block;border-radius:8px;border:0;background:#ffffff;object-fit:contain;" />
                 </td>
                 <td style="vertical-align:middle;">
                   <span style="font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.4px;">${BRAND_NAME}</span>

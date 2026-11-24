@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_2_3_3",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 2",
+    "topic_title": "Spreadsheets: formulas",
+    "content_standard_code": "JHS1.2.3.3",
+    "indicator_codes": [
+      "JHS1.2.3.3.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 44–44)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:53:28.534Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Spreadsheets: Creating Formulas",
+      "description": "Create spreadsheet formulas using cell references, arithmetic operators, the order of operations and common functions such as SUM, AVERAGE, MAX, MIN and COUNT.",
+      "objectives": [
+        "Write formulas that begin with = and use cell references.",
+        "Use arithmetic operators and the order of operations.",
+        "Use the functions SUM, AVERAGE, MAX, MIN and COUNT.",
+        "Recognise and correct common formula errors."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a formula?",
+          "paragraphs": [
+            "<p>A <strong>formula</strong> is an instruction that calculates a value. In Excel every formula starts with an <strong>equals sign (=)</strong>. Using <strong>cell references</strong> instead of typed numbers means the result updates automatically when the data change.</p><p><strong>Example:</strong> if B2 = 45 (Maths) and C2 = 38 (Science), then in D2 type <strong>=B2+C2</strong> to get 83. If B2 is corrected to 50, D2 changes to 88 by itself.</p>"
+          ]
+        },
+        {
+          "heading": "Operators and order of operations",
+          "paragraphs": [
+            "<table><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr><tr><td>+</td><td>Add</td><td>=A1+A2</td></tr><tr><td>-</td><td>Subtract</td><td>=A1-A2</td></tr><tr><td>*</td><td>Multiply</td><td>=A1*A2</td></tr><tr><td>/</td><td>Divide</td><td>=A1/A2</td></tr><tr><td>^</td><td>Power</td><td>=A1^2</td></tr></table><p>Excel follows <strong>BODMAS</strong>: Brackets, then powers, then division and multiplication, then addition and subtraction. So =2+3*4 gives 14, but =(2+3)*4 gives 20.</p>"
+          ]
+        },
+        {
+          "heading": "Common functions",
+          "paragraphs": [
+            "<p>A <strong>function</strong> is a built-in formula. Syntax: =FUNCTION(range).</p><ul><li><strong>=SUM(B2:B11)</strong> – adds all values in the range.</li><li><strong>=AVERAGE(B2:B11)</strong> – the mean.</li><li><strong>=MAX(B2:B11)</strong> – the highest value.</li><li><strong>=MIN(B2:B11)</strong> – the lowest value.</li><li><strong>=COUNT(B2:B11)</strong> – how many cells contain numbers.</li></ul><p>The <strong>AutoSum</strong> button (Σ) on the Home tab inserts SUM quickly. After creating a formula in one row, use the <strong>fill handle</strong> to copy it to other rows.</p>"
+          ]
+        },
+        {
+          "heading": "Worked example and common errors",
+          "paragraphs": [
+            "<p>A shop records sales: column B = quantity, column C = unit price (GH₵), column D = amount. In D2 type <strong>=B2*C2</strong> and fill down; in D8 type <strong>=SUM(D2:D7)</strong> for the total.</p><p><strong>Common errors:</strong></p><ul><li>Forgetting the = sign – Excel shows the text, not the result.</li><li><strong>#DIV/0!</strong> – dividing by zero or an empty cell.</li><li><strong>#NAME?</strong> – misspelled function name, e.g. =SUMM(A1:A5).</li><li><strong>#VALUE!</strong> – using text in a calculation.</li><li><strong>######</strong> – column too narrow to show the number; widen it.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Formula",
+          "meaning": "An instruction that calculates a value, starting with =."
+        },
+        {
+          "term": "Function",
+          "meaning": "A built-in formula such as SUM or AVERAGE."
+        },
+        {
+          "term": "Operator",
+          "meaning": "A symbol for a calculation: + - * / ^."
+        },
+        {
+          "term": "BODMAS",
+          "meaning": "Order of operations: brackets, orders, division/multiplication, addition/subtraction."
+        },
+        {
+          "term": "AutoSum",
+          "meaning": "Button that inserts the SUM function."
+        }
+      ],
+      "summary_points": [
+        "Formulas start with = and use cell references so results update.",
+        "Operators: + - * / ^; Excel follows BODMAS.",
+        "Functions: SUM, AVERAGE, MAX, MIN, COUNT.",
+        "Watch for #DIV/0!, #NAME?, #VALUE! and ######."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Every Excel formula begins with:",
+          "options": [
+            "=",
+            "+",
+            "#",
+            "@"
+          ],
+          "answer": "=",
+          "explanation": "Equals sign."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which symbol means multiply in Excel?",
+          "options": [
+            "*",
+            "x",
+            "×",
+            "#"
+          ],
+          "answer": "*",
+          "explanation": "Asterisk."
+        },
+        {
+          "type": "true_false",
+          "prompt": "=2+3*4 gives 20 in Excel.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It gives 14 (multiplication first)."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write a formula to find the highest score in C2 to C30.",
+          "options": [],
+          "answer": "=MAX(C2:C30)",
+          "explanation": "MAX function."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The error #DIV/0! means:",
+          "options": [
+            "dividing by zero or an empty cell",
+            "the column is too narrow",
+            "a misspelled function",
+            "the file is missing"
+          ],
+          "answer": "dividing by zero or an empty cell",
+          "explanation": "Division error."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Spreadsheet Formulas",
+      "description": "Ten BECE-style questions on formulas, operators and functions.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A1 = 12 and A2 = 8. What does =A1*A2 give?",
+          "options": [
+            "96",
+            "20",
+            "4",
+            "1.5"
+          ],
+          "answer": "96",
+          "explanation": "12 × 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A1 = 12 and A2 = 8. What does =A1/A2 give?",
+          "options": [
+            "1.5",
+            "96",
+            "4",
+            "0.67"
+          ],
+          "answer": "1.5",
+          "explanation": "12 ÷ 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A1 = 12. What does =A1^2 give?",
+          "options": [
+            "144",
+            "24",
+            "14",
+            "122"
+          ],
+          "answer": "144",
+          "explanation": "12 squared.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does =(10+20)/5 give?",
+          "options": [
+            "6",
+            "14",
+            "30",
+            "50"
+          ],
+          "answer": "6",
+          "explanation": "Brackets first: 30 ÷ 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does =10+20/5 give?",
+          "options": [
+            "14",
+            "6",
+            "30",
+            "2"
+          ],
+          "answer": "14",
+          "explanation": "Divide first: 10 + 4.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Cells B2:B5 contain 15, 20, 25 and 30. What does =AVERAGE(B2:B5) give?",
+          "options": [
+            "22.5",
+            "90",
+            "30",
+            "15"
+          ],
+          "answer": "22.5",
+          "explanation": "90 ÷ 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which formula counts how many cells in D2:D40 contain numbers?",
+          "options": [
+            "=COUNT(D2:D40)",
+            "=SUM(D2:D40)",
+            "=MAX(D2:D40)",
+            "=NUMBER(D2:D40)"
+          ],
+          "answer": "=COUNT(D2:D40)",
+          "explanation": "COUNT function.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A cell shows #NAME? after typing =AVRAGE(B2:B10). What is wrong?",
+          "options": [
+            "The function name is misspelled",
+            "The column is too narrow",
+            "It divided by zero",
+            "The = sign is missing"
+          ],
+          "answer": "The function name is misspelled",
+          "explanation": "Should be AVERAGE.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Using cell references in formulas means results update automatically when data change.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Key advantage.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.3.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "A canteen records sales in Excel: column A = Item, B = Quantity, C = Unit price (GH₵), D = Amount, rows 2 to 6. (a) Write the formula for D2 and explain how to copy it to D3:D6. (b) Write formulas for: the total amount in D7; the average unit price; the highest quantity sold; the number of items listed. (c) If B2 = 3 and C2 = 45, what is D2? (d) Explain the difference between =B2+C2*2 and =(B2+C2)*2 when B2 = 3 and C2 = 45. (e) Name two error messages and their causes.",
+          "options": [],
+          "answer": "(a) =B2*C2; select D2 and drag the fill handle down to D6 (references change to B3*C3, etc.). (b) Total: =SUM(D2:D6); average price: =AVERAGE(C2:C6); highest quantity: =MAX(B2:B6); number of items: =COUNTA(A2:A6) or =COUNT(B2:B6) for numeric quantities. (c) 3 × 45 = 135, so D2 = GH₵135. (d) =B2+C2*2 = 3 + 90 = 93 (multiplication first); =(B2+C2)*2 = 48 × 2 = 96 (brackets first). (e) #DIV/0! – dividing by zero or an empty cell; #NAME? – misspelled function; #VALUE! – text used in a calculation; ###### – column too narrow.",
+          "explanation": "Correct formulas, results and error explanations.",
+          "difficulty": "hard",
+          "keywords": [
+            "=B2*C2",
+            "fill handle",
+            "=SUM",
+            "=AVERAGE",
+            "=MAX",
+            "COUNT",
+            "135",
+            "93",
+            "96",
+            "error messages"
+          ],
+          "indicator_code": "JHS1.2.3.3.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which function adds a range?",
+        "options": [
+          "SUM",
+          "MAX",
+          "COUNT",
+          "MIN"
+        ],
+        "answer": "SUM",
+        "explanation": "Total.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which symbol is used for division?",
+        "options": [
+          "/",
+          "\\",
+          "÷",
+          ":"
+        ],
+        "answer": "/",
+        "explanation": "Forward slash.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which function finds the lowest value?",
+        "options": [
+          "MIN",
+          "MAX",
+          "LOW",
+          "LEAST"
+        ],
+        "answer": "MIN",
+        "explanation": "Minimum.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Result of =(2+3)*4?",
+        "options": [],
+        "answer": "20",
+        "explanation": "Brackets first.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Error shown when a column is too narrow?",
+        "options": [],
+        "answer": "######",
+        "explanation": "Widen the column.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Typing SUM(A1:A5) without = still calculates.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Needs =.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The AutoSum button inserts the SUM function.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Σ button.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Scores 60, 70 and 80 are in A1:A3. Give a formula for the average and its result.",
+        "options": [],
+        "answer": "=AVERAGE(A1:A3); result 70",
+        "explanation": "210 ÷ 3.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

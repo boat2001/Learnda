@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_4_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Introduction to artificial intelligence",
+    "content_standard_code": "JHS1.4.4.1",
+    "indicator_codes": [
+      "JHS1.4.4.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 51–51)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:57:54.171Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Introduction to Artificial Intelligence",
+      "description": "Discuss applications of artificial intelligence, including machine learning and artificial neural networks, and immersive technologies such as virtual, augmented and mixed reality and gamification, with their benefits and risks.",
+      "objectives": [
+        "Explain what artificial intelligence is.",
+        "Describe machine learning and artificial neural networks with examples.",
+        "Distinguish virtual, augmented and mixed reality, and explain gamification.",
+        "Discuss benefits, risks and responsible use of AI."
+      ],
+      "chunks": [
+        {
+          "heading": "What is artificial intelligence?",
+          "paragraphs": [
+            "<p><strong>Artificial intelligence (AI)</strong> is the ability of computer systems to perform tasks that normally need human intelligence – recognising speech and images, understanding language, making decisions, translating and learning from experience.</p><p>Everyday examples: voice assistants; face unlock on phones; translation apps; spam filters; recommendations on YouTube; chatbots that answer questions; navigation apps predicting traffic.</p>"
+          ]
+        },
+        {
+          "heading": "Machine learning and neural networks",
+          "paragraphs": [
+            "<p><strong>Machine learning (ML)</strong> is a branch of AI in which computers learn patterns from data instead of being given every rule. Example: a system shown thousands of photos of healthy and diseased cassava leaves learns to identify the disease from a farmer's phone photo.</p><p><strong>Artificial neural networks (ANNs)</strong> are ML models loosely inspired by the brain: layers of connected \"neurons\" (input, hidden and output layers) adjust their connections as they learn. Deep learning uses many layers and powers image recognition, speech recognition and large language models (chatbots).</p><p>Uses: detecting mobile money fraud; medical image analysis; weather and crop-yield prediction; speech-to-text in local languages; self-driving technology.</p>"
+          ]
+        },
+        {
+          "heading": "Virtual, augmented and mixed reality; gamification",
+          "paragraphs": [
+            "<ul><li><strong>Virtual reality (VR):</strong> a fully computer-generated world experienced through a headset – e.g. a virtual tour of a science lab or of Cape Coast Castle.</li><li><strong>Augmented reality (AR):</strong> digital images placed on top of the real world through a phone or glasses – e.g. pointing a phone at a textbook page to see a 3-D heart, or AR filters on social media.</li><li><strong>Mixed reality (MR):</strong> digital objects that interact with the real environment in real time – e.g. a virtual engine that a trainee can walk around and \"take apart\" on a real table.</li><li><strong>Gamification:</strong> using game features (points, badges, levels, leaderboards, challenges) in non-game activities like learning or fitness to increase motivation – as in quiz apps and learning platforms.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Benefits, risks and responsible use",
+          "paragraphs": [
+            "<p><strong>Benefits:</strong> faster, more accurate services; personalised learning; better health diagnosis; support for farmers; accessibility tools (e.g. text-to-speech); safer training through simulations.</p><p><strong>Risks:</strong> bias when trained on unfair data; mistakes stated confidently (AI can be wrong); privacy and data misuse; deepfakes and misinformation; job changes; over-dependence; cheating in schoolwork.</p><p><strong>Responsible use:</strong> check AI answers against reliable sources; do not submit AI-generated work as your own; protect personal data; question fairness; use AI as a helper, not a replacement for thinking.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Artificial intelligence",
+          "meaning": "Computer systems performing tasks that need human-like intelligence."
+        },
+        {
+          "term": "Machine learning",
+          "meaning": "AI that learns patterns from data."
+        },
+        {
+          "term": "Neural network",
+          "meaning": "A layered model of connected nodes inspired by the brain."
+        },
+        {
+          "term": "Augmented reality",
+          "meaning": "Digital content overlaid on the real world."
+        },
+        {
+          "term": "Gamification",
+          "meaning": "Adding game elements to non-game activities."
+        }
+      ],
+      "summary_points": [
+        "AI performs tasks like recognising images and language.",
+        "Machine learning learns from data; neural networks use layers of nodes.",
+        "VR is fully virtual, AR overlays the real world, MR blends and interacts; gamification motivates with game features.",
+        "Use AI responsibly: verify, avoid cheating, protect data, watch for bias."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A system that learns to spot cassava disease from thousands of leaf photos uses:",
+          "options": [
+            "machine learning",
+            "a plotter",
+            "word processing",
+            "a bus topology"
+          ],
+          "answer": "machine learning",
+          "explanation": "Learning from data."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Pointing a phone at a textbook to see a 3-D model appear on the page is:",
+          "options": [
+            "augmented reality",
+            "virtual reality",
+            "a spreadsheet",
+            "piracy"
+          ],
+          "answer": "augmented reality",
+          "explanation": "Overlay on real world."
+        },
+        {
+          "type": "true_false",
+          "prompt": "AI systems can make mistakes and show bias.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Verify outputs."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name one game feature used in gamification.",
+          "options": [],
+          "answer": "Points (or badges, levels, leaderboards)",
+          "explanation": "Motivation."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A headset that places you in a completely computer-generated world provides:",
+          "options": [
+            "virtual reality",
+            "augmented reality",
+            "a LAN",
+            "an email"
+          ],
+          "answer": "virtual reality",
+          "explanation": "Fully virtual."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Artificial Intelligence",
+      "description": "Ten questions on AI applications, ML, neural networks, VR/AR/MR and gamification.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an everyday example of AI?",
+          "options": [
+            "A spam filter that learns which emails are junk",
+            "A pencil",
+            "A stapler",
+            "A paper map"
+          ],
+          "answer": "A spam filter that learns which emails are junk",
+          "explanation": "Pattern learning.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Artificial neural networks are loosely inspired by the:",
+          "options": [
+            "human brain",
+            "human heart",
+            "solar system",
+            "printer"
+          ],
+          "answer": "human brain",
+          "explanation": "Neurons.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The layers of a neural network include input, hidden and:",
+          "options": [
+            "output layers",
+            "printer layers",
+            "keyboard layers",
+            "cable layers"
+          ],
+          "answer": "output layers",
+          "explanation": "Structure.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How can machine learning help mobile money companies?",
+          "options": [
+            "By detecting unusual transactions that may be fraud",
+            "By printing cash",
+            "By building roads",
+            "By replacing phones"
+          ],
+          "answer": "By detecting unusual transactions that may be fraud",
+          "explanation": "Fraud detection.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trainee mechanic sees a virtual engine on a real table and can walk around it and move its parts. This is:",
+          "options": [
+            "mixed reality",
+            "virtual reality only",
+            "a spreadsheet",
+            "email"
+          ],
+          "answer": "mixed reality",
+          "explanation": "Digital interacts with real.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A learning app awards badges and shows a leaderboard. This is an example of:",
+          "options": [
+            "gamification",
+            "piracy",
+            "abstraction",
+            "encryption"
+          ],
+          "answer": "gamification",
+          "explanation": "Game elements.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why can an AI system trained on unfair data be harmful?",
+          "options": [
+            "It may produce biased decisions",
+            "It becomes faster",
+            "It deletes itself",
+            "It stops using electricity"
+          ],
+          "answer": "It may produce biased decisions",
+          "explanation": "Bias.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is a deepfake?",
+          "options": [
+            "A realistic fake video or audio created with AI",
+            "A deep swimming pool",
+            "A type of printer",
+            "A secure password"
+          ],
+          "answer": "A realistic fake video or audio created with AI",
+          "explanation": "Misinformation risk.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Submitting an AI chatbot's essay as your own work is academic dishonesty.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Responsible use.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Define artificial intelligence and give three everyday examples. (b) Explain machine learning and artificial neural networks, with one Ghanaian application. (c) Distinguish virtual reality, augmented reality and mixed reality, giving an educational use of each. (d) Explain gamification with an example. (e) Discuss two benefits, two risks and two rules for responsible use of AI by JHS pupils.",
+          "options": [],
+          "answer": "(a) AI is the ability of computer systems to perform tasks that normally require human intelligence, such as recognising images and language and making decisions. Examples: voice assistants; face unlock; translation apps; spam filters; video recommendations; chatbots. (b) Machine learning – computers learn patterns from data rather than following only programmed rules. Neural networks – layers of connected nodes (input, hidden, output) that adjust connections while learning; deep learning uses many layers. Ghanaian application: diagnosing crop diseases from phone photos; detecting mobile money fraud; speech recognition in local languages; weather prediction for farmers. (c) VR – fully computer-generated world via a headset, e.g. a virtual tour of a science lab or Cape Coast Castle. AR – digital content overlaid on the real world, e.g. a 3-D heart appearing on a textbook page. MR – digital objects interact with the real environment, e.g. assembling a virtual engine on a real table. (d) Gamification uses game elements (points, badges, levels, leaderboards) in non-game activities to increase motivation, e.g. a quiz app awarding badges for revision streaks. (e) Benefits: personalised learning; quick access to explanations; accessibility tools. Risks: incorrect or biased answers; privacy loss; cheating; deepfakes. Rules: verify AI answers with reliable sources; never submit AI work as your own; protect personal information; use AI to support, not replace, thinking.",
+          "explanation": "Accurate definitions, distinctions, examples and responsible-use guidance.",
+          "difficulty": "hard",
+          "keywords": [
+            "AI definition",
+            "examples",
+            "machine learning",
+            "neural network layers",
+            "VR",
+            "AR",
+            "MR",
+            "gamification",
+            "benefits",
+            "risks",
+            "responsible use"
+          ],
+          "indicator_code": "JHS1.4.4.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "AI stands for:",
+        "options": [
+          "Artificial intelligence",
+          "Automatic internet",
+          "Advanced input",
+          "Audio interface"
+        ],
+        "answer": "Artificial intelligence",
+        "explanation": "AI.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which overlays digital images on the real world?",
+        "options": [
+          "AR",
+          "VR",
+          "LAN",
+          "CPU"
+        ],
+        "answer": "AR",
+        "explanation": "Augmented reality.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Learning patterns from data is called:",
+        "options": [
+          "machine learning",
+          "word processing",
+          "networking",
+          "formatting"
+        ],
+        "answer": "machine learning",
+        "explanation": "ML.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "VR stands for?",
+        "options": [],
+        "answer": "Virtual reality",
+        "explanation": "Immersive.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Fake AI-made video of a real person?",
+        "options": [],
+        "answer": "Deepfake",
+        "explanation": "Misinformation.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "AI answers are always correct.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Verify.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Leaderboards and badges are features of gamification.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Game elements.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A video shows a famous footballer saying something shocking, but no news site reports it. What might it be and what should you do?",
+        "options": [],
+        "answer": "It may be a deepfake; don't share it and check trusted news sources",
+        "explanation": "Media literacy.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

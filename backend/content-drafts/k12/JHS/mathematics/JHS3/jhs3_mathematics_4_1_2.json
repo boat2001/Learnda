@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_4_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Analysing and interpreting data",
+    "content_standard_code": "JHS3.4.1.2",
+    "indicator_codes": [
+      "JHS3.4.1.2.1",
+      "JHS3.4.1.2.2",
+      "JHS3.4.1.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 245–248)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:38:57.637Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Analysing and Interpreting Data",
+      "description": "Plan fair data collection that avoids bias, use descriptive statistics to answer questions, and see how extreme values affect the mean, median and mode.",
+      "objectives": [
+        "Choose a data collection method and identify sources of bias: wording, ethics, cost, time and timing, privacy and cultural sensitivity.",
+        "Organise data and find the minimum, maximum, range, mean, median and mode.",
+        "Interpret descriptive statistics to answer a question.",
+        "Show the effect of an extreme value on the mean, median and mode."
+      ],
+      "chunks": [
+        {
+          "heading": "Bias in data collection",
+          "paragraphs": [
+            "<p><strong>Bias</strong> is anything that makes data unfair or unrepresentative. Watch for:</p><ul><li><strong>Language:</strong> \"Don't you agree the new canteen food is excellent?\" pushes people to agree. Ask \"How would you rate the canteen food?\" instead.</li><li><strong>Timing:</strong> surveying lateness only at 7:00 a.m. misses learners who arrive later.</li><li><strong>Privacy and ethics:</strong> asking learners to write their name next to their family income makes people hide the truth. Use anonymous forms and ask permission.</li><li><strong>Cultural sensitivity:</strong> questions that disrespect religious or cultural practices, such as about food or dress, can offend and give unreliable answers.</li><li><strong>Cost and time:</strong> you may not reach everyone, so choose a fair sample, for example every fifth name on the register.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Descriptive statistics",
+          "paragraphs": [
+            "<p>Weekly pocket money (GH₵) of 9 learners, in order: 10, 12, 12, 15, 15, 15, 18, 20, 23.</p><ul><li>Minimum 10, maximum 23, range 13.</li><li>Mean $= 140 \\div 9 \\approx 15.56$.</li><li>Median: the 5th value, 15.</li><li>Mode: 15.</li></ul>",
+            "<p>Interpretation: a typical learner gets about GH₵15 a week, and amounts vary by GH₵13 from the least to the most.</p>"
+          ]
+        },
+        {
+          "heading": "The effect of an extreme value",
+          "paragraphs": [
+            "<p>Now add a tenth learner who gets GH₵100. Ordered: 10, 12, 12, 15, 15, 15, 18, 20, 23, 100.</p><ul><li>Mean $= 240 \\div 10 = 24$: up from 15.56.</li><li>Median: 5th and 6th values are 15 and 15, so still 15.</li><li>Mode: still 15.</li><li>Range: $100 - 10 = 90$: much larger.</li></ul>",
+            "<p>An extreme value pulls the <strong>mean</strong> and the <strong>range</strong> strongly, but hardly changes the <strong>median</strong> or <strong>mode</strong>. So when there are extreme values, the median gives a fairer \"typical\" value.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Bias",
+          "meaning": "Something that makes data unfair or unrepresentative."
+        },
+        {
+          "term": "Leading question",
+          "meaning": "A question worded to push a particular answer."
+        },
+        {
+          "term": "Sample",
+          "meaning": "A smaller group chosen to represent a whole population."
+        },
+        {
+          "term": "Anonymous",
+          "meaning": "Collected without names, to protect privacy."
+        },
+        {
+          "term": "Extreme value (outlier)",
+          "meaning": "A value far from the rest of the data."
+        }
+      ],
+      "summary_points": [
+        "Avoid bias from wording, timing, privacy, ethics, culture, cost and time.",
+        "Report minimum, maximum, range and the averages, then interpret them.",
+        "Extreme values move the mean and range but not the median or mode much.",
+        "Use the median for a typical value when there are extreme values."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which question is biased?",
+          "options": [
+            "Don't you agree the new canteen food is excellent?",
+            "How would you rate the canteen food?",
+            "How many times a week do you buy from the canteen?",
+            "Which canteen meal do you buy most often?"
+          ],
+          "answer": "Don't you agree the new canteen food is excellent?",
+          "explanation": "Its wording pushes people to agree."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A survey in a mainly Muslim community asks how often people eat pork. Which kind of bias is the main concern?",
+          "options": [
+            "Cultural sensitivity",
+            "Cost",
+            "Timing",
+            "Sample size only"
+          ],
+          "answer": "Cultural sensitivity",
+          "explanation": "The question ignores religious practice and may offend, giving unreliable data."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Making a questionnaire anonymous can reduce bias in questions about private matters.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "People answer more honestly when they cannot be identified."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find the median of 3, 7, 8, 12, 40.",
+          "options": [],
+          "answer": "8",
+          "explanation": "The middle of five ordered values."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Adding one very large value to a data set changes which of these the most?",
+          "options": [
+            "The range",
+            "The mode",
+            "The median",
+            "None of them"
+          ],
+          "answer": "The range",
+          "explanation": "The maximum jumps, so the range grows a lot."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Analysing and Interpreting Data",
+      "description": "Ten questions, including BECE-style items, on bias, descriptive statistics and extreme values.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which question is a leading question?",
+          "options": [
+            "Surely you agree that homework should be banned?",
+            "How many hours of homework do you do each week?",
+            "Which subject gives you the most homework?",
+            "Do you do homework at home or at school?"
+          ],
+          "answer": "Surely you agree that homework should be banned?",
+          "explanation": "It tells the person what to think.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "To study lateness, a prefect records arrivals only between 6:30 a.m. and 7:00 a.m. What kind of bias is this?",
+          "options": [
+            "Timing",
+            "Language",
+            "Privacy",
+            "Cultural sensitivity"
+          ],
+          "answer": "Timing",
+          "explanation": "Learners arriving after 7:00 a.m. are never recorded.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A survey asks learners to write their name and their parents' monthly income. What is the best way to reduce bias?",
+          "options": [
+            "Make the survey anonymous",
+            "Ask only boys",
+            "Ask the question aloud in class",
+            "Add more questions"
+          ],
+          "answer": "Make the survey anonymous",
+          "explanation": "Privacy concerns make named answers unreliable.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Pocket money (GH₵): 10, 12, 12, 15, 15, 15, 18, 20, 23. Find the range.",
+          "options": [
+            "10",
+            "13",
+            "15",
+            "23"
+          ],
+          "answer": "13",
+          "explanation": "$23 - 10 = 13$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For the same data, find the mean correct to 2 decimal places.",
+          "options": [
+            "GH₵15.00",
+            "GH₵15.56",
+            "GH₵14.00",
+            "GH₵16.11"
+          ],
+          "answer": "GH₵15.56",
+          "explanation": "$140 \\div 9 = 15.555\\ldots$",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For the same data, find the median.",
+          "options": [
+            "GH₵12",
+            "GH₵15",
+            "GH₵15.56",
+            "GH₵18"
+          ],
+          "answer": "GH₵15",
+          "explanation": "The 5th of 9 ordered values.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A tenth learner who receives GH₵100 is added to the same data. What is the new mean?",
+          "options": [
+            "GH₵15.56",
+            "GH₵20",
+            "GH₵24",
+            "GH₵25"
+          ],
+          "answer": "GH₵24",
+          "explanation": "$(140 + 100) \\div 10 = 24$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Adding the extreme value GH₵100 to the data changes the median a lot.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The median stays at GH₵15.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which measure is most affected by an extreme value?",
+          "options": [
+            "Mean",
+            "Median",
+            "Mode",
+            "They are equally affected"
+          ],
+          "answer": "Mean",
+          "explanation": "The extreme value is added into the total.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "You want to find out how much time JHS3 learners in your school spend on phones each day. (a) Choose a data collection method and justify it. (b) Name two possible sources of bias and say how you would reduce each. (c) Which statistics would you report, and why might the median be better than the mean here?",
+          "options": [],
+          "answer": "(a) An anonymous questionnaire to a fair sample (e.g. every third learner on each class register), because it is quick, cheap and reaches many learners. (b) Wording: avoid questions like \"Don't you spend too long on your phone?\"; privacy: no names, so learners answer honestly. (Timing, e.g. surveying just after exams, is another.) (c) Minimum, maximum, range, mean, median and mode; the median is better if a few learners report very long times that would pull the mean up.",
+          "explanation": "A good plan names the method, its reasons, real sources of bias with fixes, and suitable statistics.",
+          "difficulty": "hard",
+          "keywords": [
+            "anonymous questionnaire",
+            "fair sample",
+            "two biases with fixes",
+            "median less affected by extremes"
+          ],
+          "indicator_code": "JHS3.4.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Asking only your friends what they think of the school is biased because:",
+        "options": [
+          "The sample is not representative",
+          "The questions are too long",
+          "It costs too much",
+          "It is anonymous"
+        ],
+        "answer": "The sample is not representative",
+        "explanation": "Friends may think alike and differ from other learners.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Find the mode of 4, 6, 6, 8, 100.",
+        "options": [
+          "4",
+          "6",
+          "8",
+          "24.8"
+        ],
+        "answer": "6",
+        "explanation": "6 appears twice.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Find the mean of 4, 6, 6, 8, 100.",
+        "options": [
+          "6",
+          "24.8",
+          "20",
+          "8"
+        ],
+        "answer": "24.8",
+        "explanation": "$124 \\div 5$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Range of 5, 9, 2, 14?",
+        "options": [],
+        "answer": "12",
+        "explanation": "$14 - 2$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Median of 2, 4, 6, 8?",
+        "options": [],
+        "answer": "5",
+        "explanation": "$(4 + 6) \\div 2$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A random sample helps reduce bias.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Everyone has a fair chance of being chosen.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Extreme values have no effect on the range.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "The range uses the maximum and minimum, so it changes a lot.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Five workers earn GH₵1,200, GH₵1,300, GH₵1,300, GH₵1,400 and GH₵9,800 a month. Which average best shows a typical wage, and what is it?",
+        "options": [],
+        "answer": "The median, GH₵1,300",
+        "explanation": "GH₵9,800 is extreme and pulls the mean up to GH₵3,000.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

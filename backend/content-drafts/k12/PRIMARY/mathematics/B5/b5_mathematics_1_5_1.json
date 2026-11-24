@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_1_5_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Percentage of a number",
+    "content_standard_code": "B5.1.5.1",
+    "indicator_codes": [
+      "B5.1.5.1.1",
+      "B5.1.5.1.2",
+      "B5.1.5.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 102–104)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:37:25.552Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Percentage of a Quantity",
+      "description": "Find a percentage of a quantity and find what percent one number is of another, use benchmark percentages like 10%, 25% and 50% to estimate, and solve real-life percent problems.",
+      "objectives": [
+        "Find a percentage of a whole-number quantity.",
+        "Express one quantity as a percentage of another.",
+        "Use benchmark percentages to estimate.",
+        "Solve real-life problems involving percent."
+      ],
+      "chunks": [
+        {
+          "heading": "Finding a percentage of a quantity",
+          "paragraphs": [
+            "<p>Percent means 'out of 100', so 30% of 80 = $\\tfrac{30}{100} \\times 80 = 24$.</p><p>A quick way: find 1% (divide by 100) or 10% (divide by 10), then multiply.</p><ul><li>10% of 60 = 6, so 30% of 60 = 18.</li><li>1% of 40 = 0.4, so 15% of 40 = 6.</li><li>5% is half of 10%: 5% of 80 = 4.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Benchmarks and the reverse",
+          "paragraphs": [
+            "<table><tr><th>Benchmark</th><th>Fraction</th><th>Of 48</th></tr><tr><td>50%</td><td>½</td><td>24</td></tr><tr><td>25%</td><td>¼</td><td>12</td></tr><tr><td>75%</td><td>¾</td><td>36</td></tr><tr><td>10%</td><td>1/10</td><td>4.8</td></tr><tr><td>20%</td><td>1/5</td><td>9.6</td></tr></table><p><strong>Estimate</strong>: 26% of 39 ≈ 25% of 40 = 10.</p><p><strong>Reverse</strong> – what percent is 18 of 24? $\\tfrac{18}{24} = \\tfrac{3}{4} = 75\\%$. What percent is 7 of 20? $\\tfrac{7}{20} = \\tfrac{35}{100} = 35\\%$.</p><p>If 25% of a number is 9, the number is $9 \\times 4 = 36$.</p>"
+          ]
+        },
+        {
+          "heading": "Percent in real life",
+          "paragraphs": [
+            "<ul><li><strong>Tests</strong>: Akosua scores 42 out of 50 → $\\tfrac{42}{50} = \\tfrac{84}{100} = 84\\%$.</li><li><strong>Discounts</strong>: a GH₵80 pair of shoes is reduced by 25%. Discount = GH₵20, new price GH₵60.</li><li><strong>Attendance</strong>: 36 of 40 learners came to school → 90%.</li><li><strong>Savings interest</strong>: GH₵50 earns 10% interest → GH₵5 more.</li><li><strong>Phone battery</strong>: 75% charged means three-quarters full.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "percentage",
+          "meaning": "a number out of 100, shown with %"
+        },
+        {
+          "term": "benchmark percent",
+          "meaning": "an easy percent such as 10%, 25%, 50% or 75%"
+        },
+        {
+          "term": "discount",
+          "meaning": "an amount taken off a price"
+        },
+        {
+          "term": "estimate",
+          "meaning": "a close, rounded answer"
+        },
+        {
+          "term": "of",
+          "meaning": "means multiply: 20% of 50 = 20/100 × 50"
+        }
+      ],
+      "summary_points": [
+        "x% of a quantity = x/100 × the quantity.",
+        "Find 10% by dividing by 10, then build other percents from it.",
+        "50% = ½, 25% = ¼, 75% = ¾, 20% = ⅕.",
+        "To find what percent A is of B, write A/B with denominator 100.",
+        "Percent is used for marks, discounts, interest and attendance."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 20% of 45?",
+          "options": [
+            "9",
+            "20",
+            "4.5",
+            "25"
+          ],
+          "answer": "9",
+          "explanation": "⅕ of 45."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What percent is 12 of 48?",
+          "options": [
+            "25%",
+            "12%",
+            "40%",
+            "4%"
+          ],
+          "answer": "25%",
+          "explanation": "12/48 = ¼."
+        },
+        {
+          "type": "true_false",
+          "prompt": "75% of 60 is 45.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "¾ × 60."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Estimate 49% of 82.",
+          "options": [],
+          "answer": "About 41",
+          "explanation": "≈ 50% of 82."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Percentage of a Quantity",
+      "description": "Ten questions on percentages of quantities, benchmarks and real-life percent.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 30% of 70?",
+          "options": [
+            "21",
+            "30",
+            "7",
+            "40"
+          ],
+          "answer": "21",
+          "explanation": "10% = 7, × 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What percent is 9 of 36?",
+          "options": [
+            "25%",
+            "9%",
+            "36%",
+            "75%"
+          ],
+          "answer": "25%",
+          "explanation": "9/36 = ¼.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "If 10% of a number is 8, the number is 80.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "8 × 10.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which benchmark is closest to 48%?",
+          "options": [
+            "50%",
+            "25%",
+            "75%",
+            "10%"
+          ],
+          "answer": "50%",
+          "explanation": "Close to half.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Estimate 24% of 81.",
+          "options": [
+            "About 20",
+            "About 40",
+            "About 8",
+            "About 60"
+          ],
+          "answer": "About 20",
+          "explanation": "25% of 80.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\tfrac{3}{4}$ as a benchmark percent is:",
+          "options": [
+            "75%",
+            "34%",
+            "43%",
+            "25%"
+          ],
+          "answer": "75%",
+          "explanation": "75/100.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kojo scored 33 out of 50 in a test. What is his percentage?",
+          "options": [
+            "66%",
+            "33%",
+            "50%",
+            "83%"
+          ],
+          "answer": "66%",
+          "explanation": "33/50 = 66/100.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A GH₵60 dress has a 20% discount. What is the sale price?",
+          "options": [
+            "GH₵48",
+            "GH₵12",
+            "GH₵40",
+            "GH₵50"
+          ],
+          "answer": "GH₵48",
+          "explanation": "60 − 12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a class of 40, 35% are boys. How many girls are there?",
+          "options": [
+            "26",
+            "14",
+            "35",
+            "5"
+          ],
+          "answer": "26",
+          "explanation": "14 boys; 40 − 14.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.5.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Find 15% of 80 using the 10% method and explain each step. (b) Estimate 52% of 61 and 9% of 98 using benchmarks. (c) A shop sells a GH₵90 radio. In a sale the price drops by 30%. Kofi pays with GH₵70. How much change does he get?",
+          "options": [],
+          "answer": "(a) 10% of 80 = 8; 5% = half of 8 = 4; 15% = 8 + 4 = 12. (b) About 50% of 60 = 30; about 10% of 100 = 10. (c) 30% of 90 = 27; sale price 90 − 27 = GH₵63; change 70 − 63 = GH₵7.",
+          "explanation": "Correct method, estimates and the multi-step answer earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "10%",
+            "8",
+            "12",
+            "30",
+            "10",
+            "GH₵63",
+            "GH₵7"
+          ],
+          "indicator_code": "B5.1.5.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "50% of 90?",
+        "options": [
+          "45",
+          "50",
+          "40",
+          "9"
+        ],
+        "answer": "45",
+        "explanation": "Half.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "10% of 250?",
+        "options": [
+          "25",
+          "2.5",
+          "10",
+          "50"
+        ],
+        "answer": "25",
+        "explanation": "÷ 10.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What percent is 3 of 10?",
+        "options": [
+          "30%",
+          "3%",
+          "13%",
+          "70%"
+        ],
+        "answer": "30%",
+        "explanation": "30/100.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "25% of 64?",
+        "options": [],
+        "answer": "16",
+        "explanation": "¼.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "100% of 37?",
+        "options": [],
+        "answer": "37",
+        "explanation": "The whole.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "5% of 200 is 10.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Half of 20.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "40 out of 50 is 40%.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is 80%.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A farmer had 80 chickens. 15% were sold and 10% more were given away. How many are left?",
+        "options": [
+          "60",
+          "68",
+          "72",
+          "20"
+        ],
+        "answer": "60",
+        "explanation": "25% of 80 = 20; 80 − 20.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

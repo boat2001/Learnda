@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_english_3_3_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 2",
+    "topic_title": "Pronouns",
+    "content_standard_code": "B6.3.3.1",
+    "indicator_codes": [
+      "B6.3.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 208–208)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "ENGLISHTRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISHTRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "ENGLISHTRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISHTRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T03:26:41.260Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Pronouns: Relative, Reflexive, Emphatic and Reciprocal",
+      "description": "Identify and use relative pronouns (who, whom, whose, which, that), reflexive and emphatic pronouns (myself, themselves) and reciprocal pronouns (each other, one another) to join ideas and avoid repetition.",
+      "objectives": [
+        "Use relative pronouns to join sentences and describe nouns.",
+        "Choose who/whom/whose for people and which/that for things.",
+        "Tell reflexive pronouns from emphatic pronouns.",
+        "Use each other and one another correctly."
+      ],
+      "chunks": [
+        {
+          "heading": "Relative pronouns",
+          "paragraphs": [
+            "<p><strong>Relative pronouns</strong> introduce a clause that tells us more about a noun.</p><table><tr><th>Pronoun</th><th>Use</th><th>Example</th></tr><tr><td>who</td><td>people (subject)</td><td>The nurse <strong>who</strong> treated me is kind.</td></tr><tr><td>whom</td><td>people (object, formal)</td><td>The man <strong>whom</strong> we met is the chief.</td></tr><tr><td>whose</td><td>possession</td><td>The girl <strong>whose</strong> bag was stolen is crying.</td></tr><tr><td>which</td><td>things, animals</td><td>The bus, <strong>which</strong> was late, finally arrived.</td></tr><tr><td>that</td><td>people or things (defining)</td><td>The book <strong>that</strong> I borrowed is interesting.</td></tr></table><p>Joining: <em>'I met a farmer. He grows pineapples.' → 'I met a farmer <strong>who</strong> grows pineapples.'</em></p>"
+          ]
+        },
+        {
+          "heading": "Reflexive and emphatic pronouns",
+          "paragraphs": [
+            "<p>Forms: <em>myself, yourself, himself, herself, itself, ourselves, yourselves, themselves</em>.</p><ul><li><strong>Reflexive</strong> – the subject and object are the same person: <em>Kofi cut <strong>himself</strong> with a knife.</em> (needed for meaning)</li><li><strong>Emphatic</strong> – adds emphasis; can be removed: <em>The headteacher <strong>herself</strong> congratulated us.</em> / <em>I painted the wall <strong>myself</strong>.</em></li></ul><p>Avoid errors: ✗ <em>hisself, theirselves</em>; ✗ <em>Myself and Ama went</em> → ✓ <em>Ama and I went</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Reciprocal pronouns",
+          "paragraphs": [
+            "<p><strong>Reciprocal pronouns</strong> show an action done by two or more people to each other:</p><ul><li><strong>each other</strong> – often for two: <em>Esi and Ama helped <strong>each other</strong> with homework.</em></li><li><strong>one another</strong> – often for more than two: <em>The players congratulated <strong>one another</strong> after the match.</em></li></ul><p>Compare: <em>'They blamed themselves'</em> (each blamed himself/herself) vs <em>'They blamed each other'</em> (each blamed the other).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "relative pronoun",
+          "meaning": "who, whom, whose, which, that – introducing a clause about a noun"
+        },
+        {
+          "term": "reflexive pronoun",
+          "meaning": "a -self/-selves pronoun when subject and object are the same"
+        },
+        {
+          "term": "emphatic pronoun",
+          "meaning": "a -self/-selves pronoun used for emphasis"
+        },
+        {
+          "term": "reciprocal pronoun",
+          "meaning": "each other or one another"
+        },
+        {
+          "term": "relative clause",
+          "meaning": "a clause beginning with a relative pronoun"
+        }
+      ],
+      "summary_points": [
+        "who/whom/whose for people; which for things; that for both.",
+        "Relative pronouns join two sentences.",
+        "Reflexive: needed for meaning; emphatic: adds emphasis.",
+        "Never hisself or theirselves.",
+        "each other (two), one another (more than two)."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The nurse ___ treated me is kind.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "whom"
+          ],
+          "answer": "who",
+          "explanation": "Person, subject."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The girl ___ bag was stolen is crying.",
+          "options": [
+            "whose",
+            "who",
+            "which",
+            "whom"
+          ],
+          "answer": "whose",
+          "explanation": "Possession."
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Kofi cut himself' uses a reflexive pronoun.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Same person."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Reciprocal pronoun for two people?",
+          "options": [],
+          "answer": "each other",
+          "explanation": "Reciprocal."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Pronouns",
+      "description": "Ten questions on relative, reflexive, emphatic and reciprocal pronouns.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The bus, ___ was late, finally arrived.",
+          "options": [
+            "which",
+            "who",
+            "whose",
+            "whom"
+          ],
+          "answer": "which",
+          "explanation": "Thing.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The man ___ we met yesterday is the chief.",
+          "options": [
+            "whom",
+            "whose",
+            "which",
+            "who's"
+          ],
+          "answer": "whom",
+          "explanation": "Object.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Join: 'I met a farmer. He grows pineapples.'",
+          "options": [
+            "I met a farmer who grows pineapples.",
+            "I met a farmer which grows pineapples.",
+            "I met a farmer whose grows pineapples.",
+            "I met a farmer he grows pineapples."
+          ],
+          "answer": "I met a farmer who grows pineapples.",
+          "explanation": "Relative clause.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'The headteacher herself congratulated us.' 'Herself' is:",
+          "options": [
+            "emphatic",
+            "reflexive",
+            "relative",
+            "reciprocal"
+          ],
+          "answer": "emphatic",
+          "explanation": "Can be removed.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is correct?",
+          "options": [
+            "They enjoyed themselves at the beach.",
+            "They enjoyed theirselves at the beach.",
+            "They enjoyed themself at the beach.",
+            "They enjoyed their at the beach."
+          ],
+          "answer": "They enjoyed themselves at the beach.",
+          "explanation": "Correct form.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is correct formal English?",
+          "options": [
+            "Ama and I went to the market.",
+            "Myself and Ama went to the market.",
+            "Me and Ama went to the market.",
+            "Ama and myself went to the market."
+          ],
+          "answer": "Ama and I went to the market.",
+          "explanation": "Subject pronoun.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The eleven players congratulated ___ after the match.",
+          "options": [
+            "one another",
+            "themself",
+            "each others",
+            "theirselves"
+          ],
+          "answer": "one another",
+          "explanation": "More than two.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'They blamed each other' means each person blamed the other.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Reciprocal.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The book ___ I borrowed is interesting.",
+          "options": [
+            "that",
+            "who",
+            "whose",
+            "whom"
+          ],
+          "answer": "that",
+          "explanation": "Thing, defining.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Join each pair using a relative pronoun: 'This is the boy. His father is a pilot.' / 'We visited the castle. It was built in 1482.' / 'The teacher praised the pupils. They had cleaned the classroom.' (b) Write one sentence with a reflexive pronoun and one with an emphatic pronoun, and explain the difference. (c) Explain the difference between 'They hurt themselves' and 'They hurt each other'.",
+          "options": [],
+          "answer": "(a) This is the boy whose father is a pilot. We visited the castle, which was built in 1482. The teacher praised the pupils who had cleaned the classroom. (b) Reflexive: 'Esi taught herself to sew.' – needed for meaning. Emphatic: 'The chief himself attended the clean-up.' – adds emphasis and could be removed. (c) 'They hurt themselves' means each person injured his or her own body; 'They hurt each other' means each person injured the other.",
+          "explanation": "Correct joins, contrasting examples and a clear explanation earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "whose",
+            "which",
+            "who",
+            "reflexive",
+            "emphatic",
+            "themselves",
+            "each other"
+          ],
+          "indicator_code": "B6.3.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Relative pronoun for possession:",
+        "options": [
+          "whose",
+          "who",
+          "which",
+          "that"
+        ],
+        "answer": "whose",
+        "explanation": "Possession.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Reflexive for 'we':",
+        "options": [
+          "ourselves",
+          "ourself",
+          "us",
+          "ours"
+        ],
+        "answer": "ourselves",
+        "explanation": "Reflexive.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Each other' is a ___ pronoun.",
+        "options": [
+          "reciprocal",
+          "relative",
+          "reflexive",
+          "possessive"
+        ],
+        "answer": "reciprocal",
+        "explanation": "Type.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Relative pronoun for animals and things?",
+        "options": [],
+        "answer": "which",
+        "explanation": "Things.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Reflexive for 'he'?",
+        "options": [],
+        "answer": "himself",
+        "explanation": "Reflexive.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "'Hisself' is correct English.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "himself.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "'Who' is used for people.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Rule.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Choose the correct pair: 'The pupils ___ won the quiz praised ___.'",
+        "options": [
+          "who … one another",
+          "which … each others",
+          "whose … themself",
+          "whom … theirselves"
+        ],
+        "answer": "who … one another",
+        "explanation": "Relative + reciprocal.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      }
+    ]
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_science_2_1_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 1",
+    "topic_title": "How rain forms",
+    "content_standard_code": "B6.2.1.2",
+    "indicator_codes": [
+      "B6.2.1.2.1",
+      "B6.2.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 58–58)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:32:34.480Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "How Rain Forms and the Carbon and Nitrogen Cycles",
+      "description": "Explain how rain falls from clouds, and understand how carbon and nitrogen are recycled in nature through living things, the air and the soil.",
+      "objectives": [
+        "Explain how cloud droplets grow and fall as rain.",
+        "Describe the carbon cycle.",
+        "Describe the nitrogen cycle.",
+        "Explain why these cycles are important for life."
+      ],
+      "chunks": [
+        {
+          "heading": "How rain falls from clouds",
+          "paragraphs": [
+            "<p>Clouds are made of billions of tiny water droplets formed by condensation. They are so small and light that air keeps them floating.</p><ol><li>Inside the cloud, droplets bump into each other and <strong>join together</strong> (coalesce) to form bigger drops.</li><li>As more vapour condenses, drops keep growing.</li><li>When the drops become too <strong>heavy</strong> for rising air to hold up, gravity pulls them down as <strong>rain</strong>.</li></ol><p>Dark clouds contain many large drops, so rain is likely. In Ghana, warm moist winds from the Atlantic Ocean bring the rainy seasons.</p>"
+          ]
+        },
+        {
+          "heading": "The carbon cycle",
+          "paragraphs": [
+            "<ul><li>Plants take in <strong>carbon dioxide</strong> from the air for photosynthesis and store carbon in their bodies (food, wood).</li><li>Animals eat plants, taking in carbon.</li><li>Plants and animals <strong>respire</strong>, releasing carbon dioxide back to the air.</li><li>When they die, <strong>decomposers</strong> (bacteria, fungi) break them down, releasing carbon dioxide.</li><li><strong>Burning</strong> wood, charcoal and fossil fuels (made from ancient plants) also releases carbon dioxide.</li></ul><p>So carbon moves round and round between air, living things and the ground.</p>"
+          ]
+        },
+        {
+          "heading": "The nitrogen cycle",
+          "paragraphs": [
+            "<p>Air is about 78% nitrogen, but plants cannot use nitrogen gas directly. They need <strong>nitrates</strong> from the soil to make proteins.</p><ul><li><strong>Nitrogen-fixing bacteria</strong> in root nodules of legumes (beans, groundnuts, cowpea, soya) turn nitrogen gas into compounds plants can use. Lightning also fixes some nitrogen.</li><li>Plants absorb nitrates through roots; animals get nitrogen by eating plants.</li><li>Dead matter and animal wastes are broken down by decomposers into ammonia and then nitrates.</li><li><strong>Denitrifying bacteria</strong> return some nitrogen gas to the air.</li></ul><p>Farmers rotate crops with legumes or add manure to keep soil rich in nitrogen.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "coalescence",
+          "meaning": "small droplets joining to form bigger drops"
+        },
+        {
+          "term": "carbon cycle",
+          "meaning": "the movement of carbon between air, living things and the earth"
+        },
+        {
+          "term": "nitrogen cycle",
+          "meaning": "the movement of nitrogen between air, soil and living things"
+        },
+        {
+          "term": "nitrate",
+          "meaning": "a nitrogen compound in soil that plants absorb"
+        },
+        {
+          "term": "nitrogen-fixing bacteria",
+          "meaning": "bacteria that turn nitrogen gas into usable compounds"
+        },
+        {
+          "term": "legume",
+          "meaning": "a plant in the bean family with root nodules"
+        }
+      ],
+      "summary_points": [
+        "Cloud droplets join and grow until too heavy, then fall as rain.",
+        "Photosynthesis takes carbon dioxide in; respiration, decay and burning release it.",
+        "Plants need nitrogen as nitrates from the soil.",
+        "Bacteria in legume root nodules fix nitrogen.",
+        "These cycles keep air and soil supplied for life."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Rain falls when cloud drops become:",
+          "options": [
+            "too heavy to stay up",
+            "very small",
+            "frozen forever",
+            "dry"
+          ],
+          "answer": "too heavy to stay up",
+          "explanation": "Gravity."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which process removes carbon dioxide from the air?",
+          "options": [
+            "Photosynthesis",
+            "Burning",
+            "Respiration",
+            "Decay"
+          ],
+          "answer": "Photosynthesis",
+          "explanation": "Plants."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Bacteria in groundnut roots help fix nitrogen.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Root nodules."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "In what form do plants take in nitrogen?",
+          "options": [],
+          "answer": "Nitrates",
+          "explanation": "From soil."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Rain, Carbon and Nitrogen Cycles",
+      "description": "Ten questions on rain formation and nutrient cycles.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Inside a cloud, small droplets:",
+          "options": [
+            "join to form bigger drops",
+            "turn into sand",
+            "disappear",
+            "become gas only"
+          ],
+          "answer": "join to form bigger drops",
+          "explanation": "Coalescence.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which force pulls raindrops down?",
+          "options": [
+            "Gravity",
+            "Friction",
+            "Magnetism",
+            "Wind only"
+          ],
+          "answer": "Gravity",
+          "explanation": "Weight.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Dark clouds often bring rain because they have many large drops.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Heavy drops.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ghana's rain-bearing winds come mainly from the:",
+          "options": [
+            "Atlantic Ocean",
+            "Sahara Desert",
+            "Indian Ocean",
+            "Mediterranean Sea"
+          ],
+          "answer": "Atlantic Ocean",
+          "explanation": "South-west monsoon.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which releases carbon dioxide into the air?",
+          "options": [
+            "Respiration",
+            "Photosynthesis",
+            "Planting trees",
+            "Nitrogen fixing"
+          ],
+          "answer": "Respiration",
+          "explanation": "Carbon cycle.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What do decomposers do in the carbon cycle?",
+          "options": [
+            "Break down dead matter, releasing carbon dioxide",
+            "Make sunlight",
+            "Absorb nitrogen gas",
+            "Make rain"
+          ],
+          "answer": "Break down dead matter, releasing carbon dioxide",
+          "explanation": "Decay.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do farmers grow beans or groundnuts between maize seasons?",
+          "options": [
+            "Their root bacteria add nitrogen to the soil",
+            "They remove nitrogen",
+            "They block the sun",
+            "They need no water"
+          ],
+          "answer": "Their root bacteria add nitrogen to the soil",
+          "explanation": "Legumes.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Plants can use nitrogen gas directly from the air.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "They need nitrates.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "About what percentage of air is nitrogen?",
+          "options": [
+            "78%",
+            "21%",
+            "1%",
+            "50%"
+          ],
+          "answer": "78%",
+          "explanation": "Most of air.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.2.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain step by step how rain falls from clouds. (b) Describe the carbon cycle, naming three processes. (c) Describe the nitrogen cycle and explain how legumes help farmers.",
+          "options": [],
+          "answer": "(a) Water vapour condenses into tiny droplets that form clouds; droplets collide and join, growing bigger as more vapour condenses; when they are too heavy for the rising air to hold, gravity pulls them down as rain. (b) Plants take in CO₂ by photosynthesis and store carbon; animals eat plants; respiration by plants and animals, decay by decomposers and burning of fuels release CO₂ back to the air. (c) Nitrogen gas in air is fixed by bacteria in legume root nodules (and by lightning) into compounds; plants absorb nitrates; animals eat plants; decomposers turn wastes and dead matter into nitrates; denitrifying bacteria return nitrogen gas to the air. Legumes add nitrogen to soil, so the next crop grows better with less fertiliser.",
+          "explanation": "Clear steps for rain and both cycles earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "join",
+            "heavy",
+            "gravity",
+            "photosynthesis",
+            "respiration",
+            "nitrates",
+            "legumes",
+            "bacteria"
+          ],
+          "indicator_code": "B6.2.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Clouds are made of:",
+        "options": [
+          "tiny water droplets",
+          "cotton",
+          "smoke only",
+          "dust only"
+        ],
+        "answer": "tiny water droplets",
+        "explanation": "Condensed vapour.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Bean roots have nodules containing:",
+        "options": [
+          "nitrogen-fixing bacteria",
+          "seeds",
+          "water only",
+          "fungi only"
+        ],
+        "answer": "nitrogen-fixing bacteria",
+        "explanation": "Fix nitrogen.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Burning charcoal releases:",
+        "options": [
+          "carbon dioxide",
+          "nitrates",
+          "oxygen only",
+          "water only"
+        ],
+        "answer": "carbon dioxide",
+        "explanation": "Combustion.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Nitrogen compound plants absorb?",
+        "options": [],
+        "answer": "Nitrate",
+        "explanation": "From soil.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name a legume.",
+        "options": [],
+        "answer": "Beans (or groundnut, cowpea, soya)",
+        "explanation": "Bean family.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Lightning can fix some nitrogen.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "High energy.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Respiration removes carbon dioxide from the air.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It releases CO₂.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A farm grows maize every year with no legumes or manure, and yields fall. Most likely reason?",
+        "options": [
+          "Soil nitrogen has been used up",
+          "Too much rain",
+          "Too many legumes",
+          "The sun is weaker"
+        ],
+        "answer": "Soil nitrogen has been used up",
+        "explanation": "Nutrient loss.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_science_5_3_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 3",
+    "topic_title": "Science and Industry",
+    "content_standard_code": "B6.5.3.1",
+    "indicator_codes": [],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 67–67)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:43:00.980Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Science Behind Local Industries",
+      "description": "Recognise the impact of science and technology on society by exploring the scientific principles behind some Ghanaian industries – soap making, salt production, gari and pito, cocoa processing and gold refining.",
+      "objectives": [
+        "Explain how science and technology support industries.",
+        "Identify the scientific principle behind soap making.",
+        "Identify the principles behind salt, gari and pito production.",
+        "Describe the science in cocoa processing and gold refining."
+      ],
+      "chunks": [
+        {
+          "heading": "Soap and salt",
+          "paragraphs": [
+            "<p><strong>Soap making</strong> (e.g. local 'alata samina' / black soap): oil or fat (palm oil, palm kernel oil, shea butter) reacts with an alkali (from wood or plantain-peel ash, or caustic soda) when heated and stirred. This chemical reaction is called <strong>saponification</strong>, and it makes soap and glycerine – an <em>irreversible</em> change.</p><p><strong>Salt production</strong> (Ada, Keta, Elmina): sea water is let into shallow pans; the sun's heat causes <strong>evaporation</strong> of the water, leaving salt crystals – a separation of a mixture.</p>"
+          ]
+        },
+        {
+          "heading": "Gari, pito and cocoa",
+          "paragraphs": [
+            "<p><strong>Gari</strong>: grated cassava is <em>pressed</em> to remove water (filtration), <strong>fermented</strong> by microbes that sour it and help break down harmful substances, then <strong>roasted</strong> (heat removes water so it keeps longer).</p><p><strong>Pito</strong> (northern millet or sorghum drink): grains are soaked and allowed to sprout (germination turns starch into sugar), dried, ground and boiled; then <strong>yeast fermentation</strong> turns sugar into alcohol and carbon dioxide.</p><p><strong>Cocoa processing</strong>: beans are <strong>fermented</strong> under plantain leaves for about 6 days (develops flavour), <strong>sun-dried</strong> (evaporation), then in factories roasted, ground and <strong>pressed</strong> to separate cocoa butter from cocoa powder – used for chocolate.</p>"
+          ]
+        },
+        {
+          "heading": "Gold and the impact of science",
+          "paragraphs": [
+            "<p><strong>Gold mining and refining</strong> (Obuasi, Tarkwa): ore is crushed (increasing surface area), gold is separated using its high density and chemical methods, then melted at a very high temperature (about 1,064 °C) and poured into moulds as bars – a reversible change of state.</p><p><strong>Impact of science and technology on society</strong>:</p><ul><li>Jobs and income; better, safer and faster production (machines, quality control).</li><li>Longer-lasting, more hygienic products (packaging, preservation).</li><li>But also harms if misused – pollution from mining chemicals such as mercury in galamsey, smoke from factories – so science must be used responsibly.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "saponification",
+          "meaning": "the reaction of fat or oil with an alkali to make soap"
+        },
+        {
+          "term": "fermentation",
+          "meaning": "microbes such as yeast changing sugars into acids, alcohol or gas"
+        },
+        {
+          "term": "evaporation",
+          "meaning": "a liquid changing to vapour, leaving dissolved solids"
+        },
+        {
+          "term": "alkali",
+          "meaning": "a substance like caustic soda or ash solution that reacts with fats"
+        },
+        {
+          "term": "technology",
+          "meaning": "using scientific knowledge to make tools and processes"
+        },
+        {
+          "term": "refining",
+          "meaning": "making a substance purer"
+        }
+      ],
+      "summary_points": [
+        "Soap making uses saponification: oil + alkali → soap.",
+        "Salt is produced by evaporating sea water.",
+        "Gari and pito use fermentation; gari is roasted to dry it.",
+        "Cocoa beans are fermented, dried and pressed into butter and powder.",
+        "Science brings jobs and better products, but must be used responsibly."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Soap is made when oil reacts with an:",
+          "options": [
+            "alkali",
+            "acid rain",
+            "sugar",
+            "salt crystal"
+          ],
+          "answer": "alkali",
+          "explanation": "Saponification."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Salt at Ada is obtained by:",
+          "options": [
+            "evaporation of sea water",
+            "fermentation",
+            "melting rocks",
+            "freezing"
+          ],
+          "answer": "evaporation of sea water",
+          "explanation": "Sun's heat."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Yeast fermentation is used in making pito.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Sugar to alcohol."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is pressed out of roasted, ground cocoa?",
+          "options": [],
+          "answer": "Cocoa butter",
+          "explanation": "Separation."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Science Behind Local Industries",
+      "description": "Ten questions on the science of Ghanaian industries.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The reaction that makes soap is called:",
+          "options": [
+            "saponification",
+            "evaporation",
+            "germination",
+            "condensation"
+          ],
+          "answer": "saponification",
+          "explanation": "Oil + alkali.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Local black soap uses alkali obtained from:",
+          "options": [
+            "ash of plantain peels or cocoa pods",
+            "sugar",
+            "sand",
+            "clay"
+          ],
+          "answer": "ash of plantain peels or cocoa pods",
+          "explanation": "Traditional alkali.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "true_false",
+          "prompt": "Making soap is an irreversible change.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "New substance.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are cocoa beans fermented before drying?",
+          "options": [
+            "To develop their chocolate flavour",
+            "To make them heavier",
+            "To turn them into salt",
+            "To make soap"
+          ],
+          "answer": "To develop their chocolate flavour",
+          "explanation": "Fermentation.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which scientific process removes water from cassava pulp in gari making?",
+          "options": [
+            "Pressing (filtration)",
+            "Freezing",
+            "Melting",
+            "Saponification"
+          ],
+          "answer": "Pressing (filtration)",
+          "explanation": "Separation.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In pito making, sprouting the grain first turns starch into:",
+          "options": [
+            "sugar",
+            "salt",
+            "soap",
+            "gold"
+          ],
+          "answer": "sugar",
+          "explanation": "Germination.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Gold is melted and poured into bars. Melting gold is:",
+          "options": [
+            "a reversible change of state",
+            "fermentation",
+            "saponification",
+            "evaporation"
+          ],
+          "answer": "a reversible change of state",
+          "explanation": "Solid ↔ liquid.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "true_false",
+          "prompt": "Science and technology can also harm society if misused, e.g. mercury pollution from galamsey.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Responsible use.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a benefit of science in industry?",
+          "options": [
+            "Faster, safer and more hygienic production",
+            "More pollution only",
+            "Fewer jobs always",
+            "Lower quality products"
+          ],
+          "answer": "Faster, safer and more hygienic production",
+          "explanation": "Impact.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": ""
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the scientific principle behind soap making and salt production. (b) Explain the role of fermentation in two Ghanaian industries. (c) Give two benefits and one danger of science and technology in industry.",
+          "options": [],
+          "answer": "(a) Soap: oil or fat reacts with an alkali (ash solution or caustic soda) on heating – saponification – making soap and glycerine (irreversible). Salt: sea water in shallow pans is heated by the sun, the water evaporates and salt crystals are left. (b) Gari – fermentation by microbes sours the cassava and helps break down harmful substances; pito – yeast ferments sugar from sprouted grain into alcohol and CO₂; cocoa – fermentation develops flavour. (c) Benefits: jobs and income; faster, safer, more hygienic production; products last longer. Danger: pollution, e.g. mercury from mining or smoke from factories.",
+          "explanation": "Correct principles, fermentation examples and impacts earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "saponification",
+            "alkali",
+            "evaporation",
+            "fermentation",
+            "yeast",
+            "jobs",
+            "pollution"
+          ],
+          "indicator_code": ""
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Microbes changing sugar to alcohol:",
+        "options": [
+          "fermentation",
+          "evaporation",
+          "filtration",
+          "melting"
+        ],
+        "answer": "fermentation",
+        "explanation": "Yeast.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Pito is made from:",
+        "options": [
+          "millet or sorghum",
+          "cassava",
+          "cocoa",
+          "gold"
+        ],
+        "answer": "millet or sorghum",
+        "explanation": "Northern drink.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Cocoa beans are fermented under:",
+        "options": [
+          "plantain leaves",
+          "sand",
+          "water",
+          "metal sheets"
+        ],
+        "answer": "plantain leaves",
+        "explanation": "Traditional.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Process that leaves salt behind from sea water?",
+        "options": [],
+        "answer": "Evaporation",
+        "explanation": "Sun.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name an oil used in local soap making.",
+        "options": [],
+        "answer": "Palm kernel oil (or palm oil, shea butter)",
+        "explanation": "Fat.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Roasting gari removes water so it lasts longer.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Drying.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Technology is using scientific knowledge to make tools and processes.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Definition.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "100 kg of dried cocoa beans gives about 45 kg of cocoa butter. How much butter from 400 kg?",
+        "options": [
+          "180 kg",
+          "45 kg",
+          "445 kg",
+          "90 kg"
+        ],
+        "answer": "180 kg",
+        "explanation": "4 × 45.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

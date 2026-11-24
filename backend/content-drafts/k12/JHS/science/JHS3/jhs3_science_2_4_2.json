@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_2_4_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "Feeding domestic and commercial animals",
+    "content_standard_code": "JHS3.2.4.2",
+    "indicator_codes": [
+      "JHS3.2.4.2.1",
+      "JHS3.2.4.2.2",
+      "JHS3.2.4.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 137–138)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:05:47.099Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Feeding Domestic and Commercial Animals",
+      "description": "Select appropriate feeds for different animals and growth stages, and carry out feeding correctly.",
+      "objectives": [
+        "Select appropriate feed for different domestic and commercial animals.",
+        "Differentiate feeds for different stages of growth and production.",
+        "Describe good feeding practices.",
+        "Carry out feeding of animals safely and hygienically."
+      ],
+      "chunks": [
+        {
+          "heading": "Choosing the right feed",
+          "paragraphs": [
+            "<p>Feed is chosen by the animal's <strong>type</strong> (digestive system), <strong>age</strong>, and <strong>purpose</strong> (growth, eggs, milk, meat or work).</p><ul><li><strong>Ruminants</strong> (cattle, sheep, goats): mainly roughage (grass, legume leaves, hay, silage) with mineral licks; extra concentrate when milking or fattening.</li><li><strong>Pigs:</strong> mainly concentrates of energy and protein, plus some greens.</li><li><strong>Poultry:</strong> compounded mash or grains, grit, and greens.</li><li><strong>Rabbits and grasscutters:</strong> fresh grasses and leaves plus some pellets or grain.</li><li><strong>Fish (tilapia, catfish):</strong> floating pellet feed in ponds or cages.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Feeds for different stages",
+          "paragraphs": [
+            "<table><tr><th>Animal</th><th>Stage</th><th>Feed</th></tr><tr><td rowspan=\"3\">Chickens</td><td>Chicks (first weeks)</td><td>Chick or broiler starter: high protein, fine mash</td></tr><tr><td>Growing birds</td><td>Grower mash: less protein</td></tr><tr><td>Laying hens</td><td>Layer mash: extra calcium</td></tr><tr><td rowspan=\"3\">Pigs</td><td>Piglets</td><td>Sow's milk, then creep feed (high protein)</td></tr><tr><td>Growers and finishers</td><td>Grower and finisher rations</td></tr><tr><td>Pregnant and nursing sows</td><td>Sow ration with more nutrients</td></tr><tr><td rowspan=\"2\">Goats and sheep</td><td>Kids and lambs</td><td>Mother's milk (colostrum first), then tender grass</td></tr><tr><td>Milking does</td><td>Good roughage plus concentrate</td></tr></table>",
+            "<p>Young animals need more protein for growth; producing animals need more energy, protein and minerals. Change feeds <strong>gradually</strong> over several days.</p>"
+          ]
+        },
+        {
+          "heading": "Good feeding practices",
+          "paragraphs": [
+            "<ul><li>Feed at regular times each day, in the right amount; avoid waste.</li><li>Use clean feeders and drinkers placed so animals cannot dirty them.</li><li>Provide clean, fresh water at all times.</li><li>Give enough feeder space so weaker animals are not pushed away.</li><li>Check feed for mould and store it dry.</li><li>Watch the animals: good appetite, steady growth and production show feeding is working.</li><li>Wash hands before and after handling feed and animals.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Performing feeding",
+          "paragraphs": [
+            "<p>A typical routine for layers: in the morning clean and refill drinkers, remove old wet feed, fill feeders about one-third full (to reduce spillage), check for sick birds, and collect eggs; top up feed in the afternoon.</p>",
+            "<p>For goats: provide fresh cut grass and legume leaves in a raised rack (not on the ground, to avoid worm infection), a mineral lick and clean water.</p>",
+            "<p>Record the amount of feed given each day; comparing it with growth or egg numbers helps the farmer manage costs.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Starter feed",
+          "meaning": "High-protein feed for very young animals."
+        },
+        {
+          "term": "Layer mash",
+          "meaning": "Feed for laying hens with extra calcium."
+        },
+        {
+          "term": "Creep feed",
+          "meaning": "High-protein feed for piglets that only they can reach."
+        },
+        {
+          "term": "Colostrum",
+          "meaning": "The first milk after birth, rich in antibodies."
+        },
+        {
+          "term": "Feeding regime",
+          "meaning": "A planned schedule of what, how much and when to feed."
+        }
+      ],
+      "summary_points": [
+        "Choose feed by animal type, age and purpose.",
+        "Young animals need high-protein starter feeds; layers need extra calcium.",
+        "Feed regularly with clean equipment and always provide clean water.",
+        "Change feeds gradually and keep records."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which feed should day-old chicks receive?",
+          "options": [
+            "Chick starter",
+            "Layer mash",
+            "Dry grass",
+            "Whole maize"
+          ],
+          "answer": "Chick starter",
+          "explanation": "High protein for fast growth."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is colostrum?",
+          "options": [
+            "The first milk after birth, rich in antibodies",
+            "A type of grass",
+            "Layer feed",
+            "A mineral lick"
+          ],
+          "answer": "The first milk after birth, rich in antibodies",
+          "explanation": "It protects newborns from disease."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Goat fodder should be placed in a raised rack rather than on the ground.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "This reduces worm infection and waste."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Why do laying hens need layer mash rather than grower mash?",
+          "options": [],
+          "answer": "Layer mash has extra calcium for eggshells",
+          "explanation": "Egg production needs calcium."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should feeders be filled only about one-third full for poultry?",
+          "options": [
+            "To reduce spillage and waste",
+            "To starve the birds",
+            "To make feed last longer than needed",
+            "It makes no difference"
+          ],
+          "answer": "To reduce spillage and waste",
+          "explanation": "Birds scratch feed out of full feeders."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Feeding Animals",
+      "description": "Ten questions, including BECE-style items, on selecting feeds and feeding practice.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which feed is most suitable for goats?",
+          "options": [
+            "Fresh grass and legume leaves",
+            "Layer mash",
+            "Fishmeal only",
+            "Creep feed"
+          ],
+          "answer": "Fresh grass and legume leaves",
+          "explanation": "Ruminants thrive on roughage.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Tilapia in fish cages are usually fed:",
+          "options": [
+            "Floating pellet feed",
+            "Hay",
+            "Silage",
+            "Oyster shell only"
+          ],
+          "answer": "Floating pellet feed",
+          "explanation": "Formulated for fish.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Pigs are fed mainly on concentrates of energy and protein.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "They are monogastric.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which young animals need creep feed?",
+          "options": [
+            "Piglets",
+            "Calves on grass only",
+            "Adult goats",
+            "Laying hens"
+          ],
+          "answer": "Piglets",
+          "explanation": "Extra protein while still suckling.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Compared with grower mash, chick starter has:",
+          "options": [
+            "More protein",
+            "Less protein",
+            "No protein",
+            "Only fibre"
+          ],
+          "answer": "More protein",
+          "explanation": "Chicks grow very fast.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should a farmer change from grower to layer mash gradually?",
+          "options": [
+            "To avoid upsetting the birds' digestion",
+            "To save money",
+            "To make birds lazy",
+            "It must be sudden"
+          ],
+          "answer": "To avoid upsetting the birds' digestion",
+          "explanation": "Sudden changes can reduce laying.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A milking goat needs, in addition to good roughage:",
+          "options": [
+            "Some concentrate",
+            "No water",
+            "Only salt",
+            "Layer mash"
+          ],
+          "answer": "Some concentrate",
+          "explanation": "Milk production needs extra nutrients.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What should be done first in a morning poultry feeding routine?",
+          "options": [
+            "Clean and refill the drinkers",
+            "Leave old wet feed",
+            "Close all ventilation",
+            "Skip water"
+          ],
+          "answer": "Clean and refill the drinkers",
+          "explanation": "Clean water is essential.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should there be enough feeder space for all animals?",
+          "options": [
+            "So weaker animals are not pushed away",
+            "To use more feed",
+            "To make animals fight",
+            "It is not necessary"
+          ],
+          "answer": "So weaker animals are not pushed away",
+          "explanation": "All animals must eat.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.4.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A school farm keeps chicks, laying hens and goats. (a) Select a suitable feed for each and explain your choice. (b) Explain how feed for chicks differs from feed for layers. (c) Describe a daily feeding routine for the layers, including hygiene.",
+          "options": [],
+          "answer": "(a) Chicks: chick starter, high in protein for rapid growth. Layers: layer mash, with extra calcium for eggshells. Goats: fresh grass, legume leaves or hay with a mineral lick, because ruminants digest roughage. (b) Chick starter is a fine mash with more protein; layer mash has less protein than starter but much more calcium. (c) Wash hands; clean and refill drinkers; remove old wet feed; fill feeders about one-third full with layer mash; check birds for illness; collect eggs; top up feed in the afternoon; record feed used and eggs collected; wash hands afterwards.",
+          "explanation": "Feeds matched to type and stage, and a hygienic routine.",
+          "difficulty": "hard",
+          "keywords": [
+            "chick starter",
+            "layer mash calcium",
+            "roughage for goats",
+            "clean water",
+            "feeder one-third",
+            "records"
+          ],
+          "indicator_code": "JHS3.2.4.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Newborn animals should first receive:",
+        "options": [
+          "Colostrum",
+          "Hay",
+          "Layer mash",
+          "Salt"
+        ],
+        "answer": "Colostrum",
+        "explanation": "Rich in antibodies.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which feed has extra calcium?",
+        "options": [
+          "Layer mash",
+          "Chick starter",
+          "Creep feed",
+          "Grower mash"
+        ],
+        "answer": "Layer mash",
+        "explanation": "For eggshells.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which animal eats mainly roughage?",
+        "options": [
+          "Sheep",
+          "Broiler",
+          "Piglet",
+          "Catfish"
+        ],
+        "answer": "Sheep",
+        "explanation": "A ruminant.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Feed for piglets?",
+        "options": [],
+        "answer": "Creep feed",
+        "explanation": "High protein.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What must always be available besides feed?",
+        "options": [],
+        "answer": "Clean water",
+        "explanation": "Essential for life.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Young animals need more protein than adults.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "For rapid growth.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Feeding animals at random times is good practice.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Regular times are better.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A farmer feeds his layers grower mash and egg numbers stay low with thin shells. What should he change?",
+        "options": [],
+        "answer": "Switch gradually to layer mash (with extra calcium)",
+        "explanation": "Layers need more calcium.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

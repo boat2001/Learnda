@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_2_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Linear relations, graphs and gradient",
+    "content_standard_code": "JHS2.2.1.1",
+    "indicator_codes": [
+      "JHS2.2.1.1.1",
+      "JHS2.2.1.1.2",
+      "JHS2.2.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 142–146)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:43:23.987Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Linear Relations, Graphs and Gradient",
+      "description": "Calculate the gradient of a line, write its equation as y = mx + c, read missing values from graphs and model real situations.",
+      "objectives": [
+        "Calculate the gradient of a line from two points.",
+        "Write the equation of a line in the form $y = mx + c$.",
+        "Use a graph or equation of a linear relation to find missing values in ordered pairs.",
+        "Use linear graphs and equations to solve real-life problems."
+      ],
+      "chunks": [
+        {
+          "heading": "Gradient: how steep a line is",
+          "paragraphs": [
+            "<p>The <strong>gradient</strong> of a line measures its steepness: how much $y$ changes for each 1 unit increase in $x$.</p><p>$$m = \\frac{\\text{change in } y}{\\text{change in } x} = \\frac{y_2 - y_1}{x_2 - x_1}$$</p>",
+            "<p>Through (1, 3) and (4, 9): $m = \\frac{9 - 3}{4 - 1} = \\frac{6}{3} = 2$. Through (−2, 5) and (2, −3): $m = \\frac{-3 - 5}{2 - (-2)} = \\frac{-8}{4} = -2$.</p>",
+            "<p>A line rising from left to right has a <strong>positive</strong> gradient; a falling line has a <strong>negative</strong> gradient; a horizontal line has gradient 0.</p>"
+          ]
+        },
+        {
+          "heading": "The equation $y = mx + c$",
+          "paragraphs": [
+            "<p>Every straight line (except vertical ones) can be written as $y = mx + c$, where $m$ is the gradient and $c$ is the <strong>$y$-intercept</strong>, the point where the line crosses the $y$-axis.</p>",
+            "<p>To find the equation through (1, 3) and (4, 9): $m = 2$, so $y = 2x + c$. Substitute (1, 3): $3 = 2 + c$, so $c = 1$. The equation is $y = 2x + 1$.</p>",
+            "<p>For the line through (−2, 5) and (2, −3): $m = -2$; $5 = -2(-2) + c$ gives $c = 1$; so $y = -2x + 1$.</p>"
+          ]
+        },
+        {
+          "heading": "Finding missing values",
+          "paragraphs": [
+            "<p>Once you have the equation or graph, you can complete any ordered pair. For $y = 3x - 2$:</p><ul><li>If $x = 4$, then $y = 12 - 2 = 10$, giving (4, 10).</li><li>If $y = 7$, then $3x - 2 = 7$, so $x = 3$, giving (3, 7).</li></ul>",
+            "<p>On the graph, go up from the $x$-value to the line and across to read $y$, or across from the $y$-value and down to read $x$.</p>"
+          ]
+        },
+        {
+          "heading": "Linear models in real life",
+          "paragraphs": [
+            "<p>Many charges have a fixed part plus a rate. A taxi charges GH₵11 for 2 km and GH₵20 for 5 km. Gradient $= \\frac{20 - 11}{5 - 2} = 3$ (GH₵3 per km). Then $11 = 3(2) + c$ gives $c = 5$, the fixed starting charge. Fare: $F = 3d + 5$.</p>",
+            "<p>An electricity bill of $C = 1.2u + 15$ means GH₵15 fixed plus GH₵1.20 per unit. For 50 units, $C = 60 + 15 = $ GH₵75.</p>",
+            "<p>In a model, $m$ is the rate of change and $c$ is the starting value. A negative $m$ means something is decreasing, like water draining from a tank.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Gradient ($m$)",
+          "meaning": "The change in $y$ divided by the change in $x$ along a line."
+        },
+        {
+          "term": "$y$-intercept ($c$)",
+          "meaning": "The $y$-value where a line crosses the $y$-axis."
+        },
+        {
+          "term": "Linear relation",
+          "meaning": "A relation whose graph is a straight line."
+        },
+        {
+          "term": "Ordered pair",
+          "meaning": "A point written $(x, y)$."
+        },
+        {
+          "term": "Rate of change",
+          "meaning": "How fast one quantity changes compared with another; the gradient."
+        }
+      ],
+      "summary_points": [
+        "$m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+        "In $y = mx + c$, $m$ is the gradient and $c$ the $y$-intercept.",
+        "Find $c$ by substituting a known point.",
+        "In real models, $m$ is the rate and $c$ the fixed or starting amount."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the gradient of the line through (1, 2) and (3, 8).",
+          "options": [
+            "2",
+            "3",
+            "6",
+            "$\\frac{1}{3}$"
+          ],
+          "answer": "3",
+          "explanation": "$\\frac{8 - 2}{3 - 1} = \\frac{6}{2} = 3$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For $y = -x + 4$, what are the gradient and $y$-intercept?",
+          "options": [
+            "$m = -1$, $c = 4$",
+            "$m = 4$, $c = -1$",
+            "$m = 1$, $c = 4$",
+            "$m = -1$, $c = -4$"
+          ],
+          "answer": "$m = -1$, $c = 4$",
+          "explanation": "Compare with $y = mx + c$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A horizontal line has a gradient of 0.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$y$ does not change as $x$ increases."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "For $y = 2x + 5$, find $y$ when $x = 3$.",
+          "options": [],
+          "answer": "11",
+          "explanation": "$2 \\times 3 + 5 = 11$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A taxi fare is $F = 3d + 5$. What does the 5 represent?",
+          "options": [
+            "A fixed starting charge of GH₵5",
+            "GH₵5 per kilometre",
+            "5 kilometres",
+            "The total fare"
+          ],
+          "answer": "A fixed starting charge of GH₵5",
+          "explanation": "It is the fare when $d = 0$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Linear Relations and Gradient",
+      "description": "Ten questions on gradient, $y = mx + c$, missing values and linear models.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the gradient of the line through (0, 1) and (2, 7).",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "answer": "3",
+          "explanation": "$\\frac{7 - 1}{2 - 0} = 3$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the gradient of the line through (−2, 5) and (2, −3).",
+          "options": [
+            "2",
+            "−2",
+            "$-\\frac{1}{2}$",
+            "−8"
+          ],
+          "answer": "−2",
+          "explanation": "$\\frac{-3 - 5}{2 - (-2)} = \\frac{-8}{4} = -2$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A line has gradient 2 and passes through (1, 3). What is its equation?",
+          "options": [
+            "$y = 2x + 3$",
+            "$y = 2x + 1$",
+            "$y = 3x + 2$",
+            "$y = x + 2$"
+          ],
+          "answer": "$y = 2x + 1$",
+          "explanation": "$3 = 2(1) + c$, so $c = 1$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the equation of the line through (2, 1) and (6, 9).",
+          "options": [
+            "$y = 2x - 3$",
+            "$y = 2x + 1$",
+            "$y = 4x - 7$",
+            "$y = \\frac{1}{2}x$"
+          ],
+          "answer": "$y = 2x - 3$",
+          "explanation": "$m = \\frac{8}{4} = 2$; $1 = 4 + c$, so $c = -3$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The line $y = 5x - 4$ has gradient 5 and $y$-intercept −4.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Compare with $y = mx + c$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The point $(4, \\square)$ lies on $y = 3x - 2$. What is the missing value?",
+          "options": [
+            "10",
+            "12",
+            "14",
+            "2"
+          ],
+          "answer": "10",
+          "explanation": "$3 \\times 4 - 2 = 10$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The point $(\\square, 7)$ lies on $y = 3x - 2$. What is the missing value?",
+          "options": [
+            "2",
+            "3",
+            "19",
+            "$\\frac{5}{3}$"
+          ],
+          "answer": "3",
+          "explanation": "$3x - 2 = 7$ gives $x = 3$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A taxi charges GH₵11 for a 2 km trip and GH₵20 for a 5 km trip. What is the fixed starting charge?",
+          "options": [
+            "GH₵3",
+            "GH₵5",
+            "GH₵9",
+            "GH₵11"
+          ],
+          "answer": "GH₵5",
+          "explanation": "Rate $= \\frac{20 - 11}{5 - 2} = 3$; $11 = 3(2) + c$, so $c = 5$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An electricity bill is $C = 1.2u + 15$ cedis for $u$ units. How many units give a bill of GH₵75?",
+          "options": [
+            "45",
+            "50",
+            "62.5",
+            "75"
+          ],
+          "answer": "50",
+          "explanation": "$1.2u = 60$, so $u = 50$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A water vendor's tank holds 500 litres. She sells 40 litres every hour, so the volume left is $V = 500 - 40t$ after $t$ hours. (a) Make a table of $V$ for $t = 0, 1, 2, 3, 4$. (b) What do the gradient and intercept mean? (c) After how many hours is the tank empty?",
+          "options": [],
+          "answer": "(a) 500, 460, 420, 380, 340. (b) The gradient −40 means the volume falls by 40 litres each hour; the intercept 500 is the starting volume. (c) $500 - 40t = 0$ gives $t = 12.5$ hours.",
+          "explanation": "Substitute values; interpret $m$ and $c$; solve $V = 0$.",
+          "difficulty": "hard",
+          "keywords": [
+            "500, 460, 420, 380, 340",
+            "−40 per hour",
+            "500 litres at start",
+            "12.5 hours"
+          ],
+          "indicator_code": "JHS2.2.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the gradient of $y = 7x$?",
+        "options": [
+          "0",
+          "1",
+          "7",
+          "$\\frac{1}{7}$"
+        ],
+        "answer": "7",
+        "explanation": "$m$ is the coefficient of $x$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the $y$-intercept of $y = 2x - 9$?",
+        "options": [
+          "2",
+          "9",
+          "−9",
+          "−2"
+        ],
+        "answer": "−9",
+        "explanation": "$c = -9$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which line passes through the origin?",
+        "options": [
+          "$y = 4x$",
+          "$y = 4x + 1$",
+          "$y = x - 4$",
+          "$y = 4$"
+        ],
+        "answer": "$y = 4x$",
+        "explanation": "When $x = 0$, $y = 0$ only for $y = 4x$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "For $y = x + 3$, find $y$ when $x = 2$.",
+        "options": [],
+        "answer": "5",
+        "explanation": "$2 + 3 = 5$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Gradient of $y = -3x + 1$?",
+        "options": [],
+        "answer": "−3",
+        "explanation": "The coefficient of $x$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A line sloping down from left to right has a positive gradient.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It has a negative gradient.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Parallel lines have equal gradients.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They are equally steep.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Abena has GH₵50 of phone credit and uses GH₵3.50 each day. Write her credit $C$ after $d$ days, and find how much is left after 8 days.",
+        "options": [],
+        "answer": "$C = 50 - 3.5d$; GH₵22",
+        "explanation": "$50 - 3.5 \\times 8 = 50 - 28 = 22$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_4_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Introduction to robotics",
+    "content_standard_code": "JHS1.4.3.1",
+    "indicator_codes": [
+      "JHS1.4.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 51–51)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:57:53.626Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Introduction to Robotics",
+      "description": "Explain what robots are, their main parts, and review the applications of robotic machines in industry, health, agriculture, homes, security and exploration, including benefits and concerns.",
+      "objectives": [
+        "Define a robot and describe its main components.",
+        "Classify types of robots.",
+        "Review applications of robots in different sectors of society.",
+        "Discuss benefits and concerns of robotics, including in Ghana."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a robot?",
+          "paragraphs": [
+            "<p>A <strong>robot</strong> is a programmable machine that can sense its surroundings, process information and carry out actions automatically or with little human control. <strong>Robotics</strong> combines computing, electronics and mechanical engineering.</p><p><strong>Main components:</strong></p><ul><li><strong>Sensors</strong> – detect light, distance, touch, temperature, sound (e.g. ultrasonic distance sensors, cameras).</li><li><strong>Controller</strong> – the \"brain\": a microcontroller or computer running a program (e.g. Arduino, Raspberry Pi).</li><li><strong>Actuators</strong> – motors and servos that create movement.</li><li><strong>Power supply</strong> – batteries or mains.</li><li><strong>Body/frame</strong> and <strong>end effectors</strong> (grippers, tools).</li></ul>"
+          ]
+        },
+        {
+          "heading": "Types of robots",
+          "paragraphs": [
+            "<ul><li><strong>Industrial robots</strong> – robotic arms that weld, paint and assemble in factories.</li><li><strong>Service robots</strong> – vacuum-cleaning robots, delivery robots, hotel and restaurant robots.</li><li><strong>Medical robots</strong> – assist in precise surgery, rehabilitation and hospital deliveries.</li><li><strong>Drones (unmanned aerial vehicles)</strong> – fly to take photos, survey land, spray crops or deliver items.</li><li><strong>Humanoid robots</strong> – shaped like humans for research and interaction.</li><li><strong>Educational robots</strong> – kits used in schools to learn coding and engineering.</li><li><strong>Exploration robots</strong> – Mars rovers, underwater robots, bomb-disposal robots.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Applications in society",
+          "paragraphs": [
+            "<ul><li><strong>Manufacturing:</strong> fast, accurate, tireless assembly of cars, electronics and packaged foods.</li><li><strong>Health:</strong> robot-assisted surgery; drones delivering blood and medical supplies to remote areas – a service that has operated in Ghana since 2019.</li><li><strong>Agriculture:</strong> drones for crop monitoring and spraying; automated irrigation; harvesting robots.</li><li><strong>Security and safety:</strong> bomb disposal, surveillance, firefighting robots, search and rescue.</li><li><strong>Homes and services:</strong> robot vacuum cleaners, automated warehouses and deliveries.</li><li><strong>Exploration:</strong> space rovers, deep-sea and mine inspection.</li><li><strong>Education:</strong> robotics clubs and competitions (Ghanaian pupils have taken part in international robotics competitions) build STEM skills.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Benefits and concerns",
+          "paragraphs": [
+            "<p><strong>Benefits:</strong> precision and consistency; work in dangerous or dirty places; work continuously; higher productivity; access to remote areas; new jobs in designing, programming and maintaining robots.</p><p><strong>Concerns:</strong> replacement of some human jobs; high cost; need for maintenance and skilled technicians; safety if robots malfunction; privacy (drones with cameras); dependence on electricity and technology.</p><p>To benefit, Ghana needs STEM education, technical training and policies for safe and fair use of robots.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Robot",
+          "meaning": "A programmable machine that senses, processes and acts."
+        },
+        {
+          "term": "Sensor",
+          "meaning": "A device that detects conditions such as light or distance."
+        },
+        {
+          "term": "Actuator",
+          "meaning": "A part, such as a motor, that produces movement."
+        },
+        {
+          "term": "Drone",
+          "meaning": "An unmanned aerial vehicle controlled remotely or by a program."
+        },
+        {
+          "term": "Microcontroller",
+          "meaning": "A small computer on a chip that controls a device."
+        }
+      ],
+      "summary_points": [
+        "Robots sense, process and act using sensors, controllers and actuators.",
+        "Types: industrial, service, medical, drones, humanoid, educational, exploration.",
+        "Applications: manufacturing, health (medical drones in Ghana), agriculture, security, homes, space.",
+        "Benefits include precision and safety; concerns include jobs, cost and privacy."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part of a robot detects distance or light?",
+          "options": [
+            "Sensor",
+            "Actuator",
+            "Frame",
+            "Battery"
+          ],
+          "answer": "Sensor",
+          "explanation": "Detects conditions."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A motor that moves a robot's arm is an:",
+          "options": [
+            "actuator",
+            "sensor",
+            "input device",
+            "operating system"
+          ],
+          "answer": "actuator",
+          "explanation": "Creates movement."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Drones have been used in Ghana to deliver medical supplies.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Since 2019."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name one use of robots in agriculture.",
+          "options": [],
+          "answer": "Crop spraying/monitoring with drones (or automated irrigation, harvesting)",
+          "explanation": "Agri-robotics."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a concern about robotics?",
+          "options": [
+            "Some human jobs may be replaced",
+            "Robots never break",
+            "Robots are always cheap",
+            "Robots cannot be programmed"
+          ],
+          "answer": "Some human jobs may be replaced",
+          "explanation": "Job displacement."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Robotics",
+      "description": "Ten questions reviewing robot components and applications in society.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the \"brain\" of a robot?",
+          "options": [
+            "Controller (microcontroller)",
+            "Wheel",
+            "Battery",
+            "Frame"
+          ],
+          "answer": "Controller (microcontroller)",
+          "explanation": "Runs the program.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Robotic arms that weld car bodies are examples of:",
+          "options": [
+            "industrial robots",
+            "humanoid robots",
+            "drones",
+            "search engines"
+          ],
+          "answer": "industrial robots",
+          "explanation": "Factory use.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are robots used for bomb disposal?",
+          "options": [
+            "They keep humans away from danger",
+            "They are cheaper than bread",
+            "They like explosions",
+            "They cannot be damaged"
+          ],
+          "answer": "They keep humans away from danger",
+          "explanation": "Safety.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How do medical delivery drones benefit rural Ghana?",
+          "options": [
+            "They deliver blood and medicines quickly to remote health facilities",
+            "They replace all doctors",
+            "They build roads",
+            "They grow crops"
+          ],
+          "answer": "They deliver blood and medicines quickly to remote health facilities",
+          "explanation": "Access to care.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which robot is used to explore the surface of Mars?",
+          "options": [
+            "A rover",
+            "A robot vacuum",
+            "A welding arm",
+            "A delivery bike"
+          ],
+          "answer": "A rover",
+          "explanation": "Exploration robot.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A robot vacuum cleaner avoids walls using:",
+          "options": [
+            "sensors",
+            "a printer",
+            "a spreadsheet",
+            "a projector"
+          ],
+          "answer": "sensors",
+          "explanation": "Obstacle detection.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which new job is created by robotics?",
+          "options": [
+            "Robot programmer/technician",
+            "Town crier",
+            "Typewriter repairer",
+            "Telegram messenger"
+          ],
+          "answer": "Robot programmer/technician",
+          "explanation": "New careers.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why might drones with cameras raise concerns?",
+          "options": [
+            "They can invade people's privacy",
+            "They improve privacy",
+            "They have no cameras",
+            "They are illegal everywhere"
+          ],
+          "answer": "They can invade people's privacy",
+          "explanation": "Surveillance risk.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Robotics combines computing, electronics and mechanical engineering.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Interdisciplinary.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Define a robot and describe four of its main components. (b) Review the application of robots in four sectors of society, giving an example in each. (c) Discuss three benefits and three concerns of robots in Ghana. (d) Suggest two things Ghana can do to benefit from robotics.",
+          "options": [],
+          "answer": "(a) A robot is a programmable machine that senses its environment, processes information and acts automatically. Components: sensors (detect light, distance, touch); controller/microcontroller (runs the program); actuators/motors (produce movement); power supply; frame and end effectors (grippers). (b) Manufacturing – robotic arms assembling cars; health – robot-assisted surgery or drones delivering blood to remote clinics in Ghana; agriculture – drones spraying or monitoring crops; security – bomb-disposal/surveillance robots; exploration – Mars rovers; homes – robot vacuums; education – robotics kits in clubs. (c) Benefits: precision and productivity; working in dangerous places; reaching remote areas; new technical jobs. Concerns: job losses in some areas; high cost and maintenance; need for skilled technicians; safety and privacy risks; dependence on reliable electricity. (d) Invest in STEM and technical education and robotics clubs; support local innovation and start-ups; create policies for safe use and retraining of workers.",
+          "explanation": "Accurate components, applications and balanced evaluation.",
+          "difficulty": "hard",
+          "keywords": [
+            "definition",
+            "sensors",
+            "controller",
+            "actuators",
+            "four sectors",
+            "examples",
+            "benefits",
+            "concerns",
+            "STEM education"
+          ],
+          "indicator_code": "JHS1.4.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "An unmanned flying robot is a:",
+        "options": [
+          "drone",
+          "rover",
+          "arm",
+          "tablet"
+        ],
+        "answer": "drone",
+        "explanation": "UAV.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which board is popular for building school robots?",
+        "options": [
+          "Arduino",
+          "Excel",
+          "Chrome",
+          "Word"
+        ],
+        "answer": "Arduino",
+        "explanation": "Microcontroller.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Robots are especially useful for tasks that are:",
+        "options": [
+          "dangerous or repetitive",
+          "always creative",
+          "emotional only",
+          "impossible to program"
+        ],
+        "answer": "dangerous or repetitive",
+        "explanation": "Strengths.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Part that produces movement?",
+        "options": [],
+        "answer": "Actuator (motor)",
+        "explanation": "Movement.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Robot shaped like a human?",
+        "options": [],
+        "answer": "Humanoid robot",
+        "explanation": "Human form.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Robots must always be controlled by a person at every moment.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They can be autonomous.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Robots need maintenance by skilled technicians.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Upkeep.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Design idea: name the sensor and actuator a robot needs to stop before hitting a wall.",
+        "options": [],
+        "answer": "An ultrasonic (distance) sensor and motors (actuators) controlled to stop the wheels",
+        "explanation": "Sense–process–act.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

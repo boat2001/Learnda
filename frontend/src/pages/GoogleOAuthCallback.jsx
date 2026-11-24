@@ -23,6 +23,7 @@ function readReturnPayload() {
     return {
       returnPath: typeof parsed.returnPath === 'string' ? parsed.returnPath : '/',
       intent: parsed.intent === 'register' ? 'register' : 'login',
+      learnerIdentity: parsed.intent === 'register' ? parsed.learnerIdentity : undefined,
     };
   } catch {
     return { returnPath: '/', intent: 'login' };
@@ -107,7 +108,7 @@ export default function GoogleOAuthCallback() {
       trackEvent('google_oauth_callback_attempt', { intent: returnPayload.intent });
 
       try {
-        const result = await loginWithGoogle({ authorizationCode: code, redirectUri });
+        const result = await loginWithGoogle({ authorizationCode: code, redirectUri, learnerIdentity: returnPayload.learnerIdentity });
 
         clearGoogleOauthSession();
 
@@ -148,7 +149,7 @@ export default function GoogleOAuthCallback() {
         }
 
         const dest =
-          returnPayload.returnPath &&
+          returnPayload.intent === 'register' ? '/learn' : returnPayload.returnPath &&
           returnPayload.returnPath !== '/auth/google/callback'
             ? returnPayload.returnPath
             : '/';
@@ -168,7 +169,7 @@ export default function GoogleOAuthCallback() {
           <div>
             <span className="auth-google-callback__tag">Learnda</span>
             <h1>Learn together, wherever you are.</h1>
-            <p>Your courses, resources, practice, and progress in one calm learning space.</p>
+            <p>Your subjects, lessons, practice, and progress in one learning space.</p>
           </div>
         </section>
         <section className="auth-google-callback__preview-grid">

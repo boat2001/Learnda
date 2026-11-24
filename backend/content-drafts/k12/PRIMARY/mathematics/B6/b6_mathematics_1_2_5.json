@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_2_5",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Word problems as number sentences",
+    "content_standard_code": "B6.1.2.5",
+    "indicator_codes": [
+      "B6.1.2.5.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 148–148)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:56:33.376Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Multi-Step Word Problems",
+      "description": "Solve multi-step word problems with the four operations by writing them as number sentences, using the order of operations, and checking answers.",
+      "objectives": [
+        "Identify the steps and operations in a multi-step problem.",
+        "Write a problem as a number sentence with brackets.",
+        "Apply BODMAS to work out the number sentence.",
+        "Check that the answer is reasonable."
+      ],
+      "chunks": [
+        {
+          "heading": "Plan: understand, plan, solve, check",
+          "paragraphs": [
+            "<ol><li><strong>Understand</strong>: What do I know? What must I find?</li><li><strong>Plan</strong>: Which operations, in what order? Write a number sentence.</li><li><strong>Solve</strong>: Use BODMAS – Brackets, Of, Division/Multiplication, Addition/Subtraction.</li><li><strong>Check</strong>: Estimate or work backwards.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Worked examples",
+          "paragraphs": [
+            "<p><strong>1.</strong> A school buys 12 footballs at GH₵85 each and 8 volleyballs at GH₵60 each. It pays with GH₵2,000. What is the change?</p><p>$2{,}000 - (12 \\times 85 + 8 \\times 60) = 2{,}000 - (1{,}020 + 480) = 2{,}000 - 1{,}500 = $ <strong>GH₵500</strong>.</p><p><strong>2.</strong> A farmer harvests 1,248 tubers of yam. He sells 375 and shares the rest equally among his 9 workers. How many does each get?</p><p>$(1{,}248 - 375) \\div 9 = 873 \\div 9 = $ <strong>97</strong>.</p><p><strong>3.</strong> Ama earns GH₵1,350 a month. She spends $\\tfrac{1}{3}$ on rent and GH₵420 on food. How much is left?</p><p>$1{,}350 - (1{,}350 \\div 3 + 420) = 1{,}350 - (450 + 420) = $ <strong>GH₵480</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Checking and common errors",
+          "paragraphs": [
+            "<p>Check example 1: $1{,}500 + 500 = 2{,}000$ ✓. Check example 2: $97 \\times 9 + 375 = 873 + 375 = 1{,}248$ ✓.</p><p>Common errors:</p><ul><li>Ignoring brackets: $2{,}000 - 12 \\times 85 + 8 \\times 60$ without brackets gives the wrong answer.</li><li>Stopping after the first step.</li><li>Using the wrong operation for words like <em>each</em>, <em>shared</em>, <em>left</em>, <em>altogether</em>.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "multi-step problem",
+          "meaning": "a problem that needs more than one operation"
+        },
+        {
+          "term": "number sentence",
+          "meaning": "a calculation written with numbers and symbols"
+        },
+        {
+          "term": "BODMAS",
+          "meaning": "the order: Brackets, Of, Division, Multiplication, Addition, Subtraction"
+        },
+        {
+          "term": "brackets",
+          "meaning": "( ) group the parts to work out first"
+        },
+        {
+          "term": "reasonable",
+          "meaning": "sensible and close to an estimate"
+        }
+      ],
+      "summary_points": [
+        "Understand, plan, solve, check.",
+        "Write one number sentence with brackets for the whole problem.",
+        "Follow BODMAS.",
+        "Work backwards to check.",
+        "Answer the actual question with the right unit."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$500 - (24 \\times 15) = $ ?",
+          "options": [
+            "140",
+            "360",
+            "7,140",
+            "240"
+          ],
+          "answer": "140",
+          "explanation": "500 − 360."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$(456 + 264) \\div 8 = $ ?",
+          "options": [
+            "90",
+            "720",
+            "80",
+            "489"
+          ],
+          "answer": "90",
+          "explanation": "720 ÷ 8."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$40 + 60 \\div 4 = 25$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "40 + 15 = 55."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Kojo buys 5 books at GH₵36 and pays GH₵200. Change?",
+          "options": [],
+          "answer": "GH₵20",
+          "explanation": "200 − 180."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Multi-Step Word Problems",
+      "description": "Ten multi-step problems using all four operations.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A crate holds 24 bottles. A shop orders 15 crates and 9 bottles break. How many good bottles?",
+          "options": [
+            "351",
+            "360",
+            "369",
+            "336"
+          ],
+          "answer": "351",
+          "explanation": "360 − 9.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "3 classes have 42, 38 and 45 learners. They are split into teams of 5. How many teams?",
+          "options": [
+            "25",
+            "24",
+            "26",
+            "125"
+          ],
+          "answer": "25",
+          "explanation": "125 ÷ 5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$(7 + 8) \\times 4 - 10 = 50$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "60 − 10.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Mr Asante buys 6 bags of cement at GH₵98 and pays a GH₵45 transport fee. Total cost?",
+          "options": [
+            "GH₵633",
+            "GH₵588",
+            "GH₵643",
+            "GH₵598"
+          ],
+          "answer": "GH₵633",
+          "explanation": "588 + 45.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trader had 1,500 oranges. She sold 438 on Monday and 562 on Tuesday, then packed the rest in bags of 20. How many bags?",
+          "options": [
+            "25",
+            "50",
+            "75",
+            "500"
+          ],
+          "answer": "25",
+          "explanation": "500 ÷ 20.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Esi saves GH₵45 a week for 16 weeks, then buys a phone for GH₵590. How much is left?",
+          "options": [
+            "GH₵130",
+            "GH₵720",
+            "GH₵110",
+            "GH₵150"
+          ],
+          "answer": "GH₵130",
+          "explanation": "720 − 590.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number sentence solves: 'A bus carries 52 passengers per trip. How many trips for 3 schools of 312, 284 and 236 learners?'",
+          "options": [
+            "(312 + 284 + 236) ÷ 52",
+            "312 + 284 + 236 ÷ 52",
+            "52 × (312 + 284 + 236)",
+            "(312 + 284) ÷ 52 + 236"
+          ],
+          "answer": "(312 + 284 + 236) ÷ 52",
+          "explanation": "832 ÷ 52 = 16.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In 'Kofi had GH₵800, spent ¼ on books and GH₵150 on shoes', he has GH₵450 left.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "800 − (200 + 150).",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A hall rents for GH₵350 per day plus GH₵4 per chair. For 2 days with 120 chairs each day, what is the cost?",
+          "options": [
+            "GH₵1,660",
+            "GH₵1,180",
+            "GH₵830",
+            "GH₵1,400"
+          ],
+          "answer": "GH₵1,660",
+          "explanation": "2 × (350 + 480).",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.2.5.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "A school has GH₵5,000. It buys 15 desks at GH₵185 each and 20 chairs at GH₵65 each. The rest is shared equally among 4 classes for books. (a) Write one number sentence. (b) Work out how much each class gets. (c) Check your answer.",
+          "options": [],
+          "answer": "(a) (5,000 − (15 × 185 + 20 × 65)) ÷ 4. (b) 15 × 185 = 2,775; 20 × 65 = 1,300; total 4,075; 5,000 − 4,075 = 925; 925 ÷ 4 = 231.25 → GH₵231.25 each. (c) 231.25 × 4 + 4,075 = 925 + 4,075 = 5,000 ✓.",
+          "explanation": "A correct sentence, BODMAS working and a check earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "15 × 185",
+            "2,775",
+            "1,300",
+            "925",
+            "231.25",
+            "5,000"
+          ],
+          "indicator_code": "B6.1.2.5.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$12 + 8 \\times 5 = $ ?",
+        "options": [
+          "52",
+          "100",
+          "60",
+          "45"
+        ],
+        "answer": "52",
+        "explanation": "12 + 40.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$(12 + 8) \\times 5 = $ ?",
+        "options": [
+          "100",
+          "52",
+          "60",
+          "25"
+        ],
+        "answer": "100",
+        "explanation": "20 × 5.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$90 \\div (3 \\times 5) = $ ?",
+        "options": [
+          "6",
+          "150",
+          "30",
+          "18"
+        ],
+        "answer": "6",
+        "explanation": "90 ÷ 15.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$1{,}000 - 4 \\times 125$?",
+        "options": [],
+        "answer": "500",
+        "explanation": "1,000 − 500.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$(50 + 70) \\div 6$?",
+        "options": [],
+        "answer": "20",
+        "explanation": "120 ÷ 6.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$100 - 20 - 30 = 100 - (20 + 30)$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Both 50.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$8 + 2 \\times 0 = 0$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "8 + 0 = 8.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Tickets: adults GH₵25, children GH₵15. A group of 4 adults and 7 children pays with GH₵250. Change?",
+        "options": [
+          "GH₵45",
+          "GH₵55",
+          "GH₵205",
+          "GH₵35"
+        ],
+        "answer": "GH₵45",
+        "explanation": "250 − (100 + 105).",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

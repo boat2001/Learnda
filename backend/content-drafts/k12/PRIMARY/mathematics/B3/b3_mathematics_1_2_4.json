@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b3_mathematics_1_2_4",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Estimating sums and differences",
+    "content_standard_code": "B3.1.2.4",
+    "indicator_codes": [
+      "B3.1.2.4.1",
+      "B3.1.2.4.2",
+      "B3.1.2.4.3",
+      "B3.1.2.4.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS LOWER PRIMARY B1-B3 (pages 71–74)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:41:00.574Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Estimating Sums and Differences",
+      "description": "Use personal and standard strategies to add and subtract within 1000, estimate answers by rounding, and see that the order of adding does not change the total.",
+      "objectives": [
+        "Add within 1000 using your own strategies, such as adding hundreds first.",
+        "Choose a personal or standard strategy to solve addition and subtraction problems.",
+        "Round numbers to the nearest ten or hundred to estimate an answer.",
+        "Show that swapping the order of two numbers does not change their sum."
+      ],
+      "chunks": [
+        {
+          "heading": "Personal strategies",
+          "paragraphs": [
+            "<p>345 + 238: hundreds 300 + 200 = 500, tens 40 + 30 = 70, ones 5 + 8 = 13. Total 500 + 70 + 13 = <strong>583</strong>.</p><p>Or jump on a number line: 345 + 200 = 545, + 30 = 575, + 8 = 583.</p>"
+          ]
+        },
+        {
+          "heading": "Solving problems",
+          "paragraphs": [
+            "<p>A school library has 512 books. 168 are borrowed. How many are on the shelves?</p><p>Standard: column subtraction 512 − 168 = 344. Personal: count up 168 → 200 (32), 200 → 512 (312), total 344.</p>"
+          ]
+        },
+        {
+          "heading": "Estimating by rounding",
+          "paragraphs": [
+            "<p>Round to the nearest hundred: 389 → 400, 214 → 200. Estimate 389 + 214 ≈ 600. Exact: 603. Close!</p><p>Estimates help you check if an answer is sensible.</p>"
+          ]
+        },
+        {
+          "heading": "Order does not matter in adding",
+          "paragraphs": [
+            "<p><strong>Commutative property</strong>: 250 + 175 = 175 + 250. Both are 425.</p><p>This does not work for subtraction: 9 − 4 ≠ 4 − 9.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "estimate",
+          "meaning": "a close, sensible answer found quickly"
+        },
+        {
+          "term": "round",
+          "meaning": "change a number to the nearest ten or hundred"
+        },
+        {
+          "term": "≈",
+          "meaning": "means “is about”"
+        },
+        {
+          "term": "commutative",
+          "meaning": "the order of adding does not change the sum"
+        },
+        {
+          "term": "strategy",
+          "meaning": "a way of solving a problem"
+        }
+      ],
+      "summary_points": [
+        "Add hundreds, tens and ones separately or jump on a number line.",
+        "Choose a method that fits the numbers.",
+        "Round to estimate and check answers.",
+        "a + b = b + a, but subtraction order matters."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Round 467 to the nearest hundred.",
+          "options": [
+            "400",
+            "470",
+            "500",
+            "460"
+          ],
+          "answer": "500",
+          "explanation": "67 ≥ 50 rounds up."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Estimate 298 + 403.",
+          "options": [
+            "700",
+            "600",
+            "800",
+            "500"
+          ],
+          "answer": "700",
+          "explanation": "300 + 400."
+        },
+        {
+          "type": "true_false",
+          "prompt": "123 + 456 = 456 + 123",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Commutative."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is 230 + 145?",
+          "options": [],
+          "answer": "375",
+          "explanation": "Hundreds, tens, ones."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Estimating Sums and Differences",
+      "description": "10 questions on estimating sums and differences.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Kofi works out 426 + 152 as 400 + 100, 20 + 50, 6 + 2. What is the total?",
+          "options": [
+            "568",
+            "588",
+            "578",
+            "478"
+          ],
+          "answer": "578",
+          "explanation": "500 + 70 + 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 365 + 247?",
+          "options": [
+            "602",
+            "512",
+            "612",
+            "622"
+          ],
+          "answer": "612",
+          "explanation": "Carry twice.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trader had 600 bags of rice and sold 238. How many bags are left?",
+          "options": [
+            "438",
+            "372",
+            "362",
+            "838"
+          ],
+          "answer": "362",
+          "explanation": "600 − 238.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A kente weaver made 145 strips in May and 186 in June. How many strips altogether?",
+          "options": [
+            "331",
+            "321",
+            "231",
+            "341"
+          ],
+          "answer": "331",
+          "explanation": "145 + 186.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "841 − 299 = 542",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "841 − 300 + 1.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Round 352 to the nearest ten.",
+          "options": [
+            "360",
+            "300",
+            "350",
+            "400"
+          ],
+          "answer": "350",
+          "explanation": "2 rounds down.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best estimate of 512 − 189?",
+          "options": [
+            "200",
+            "400",
+            "700",
+            "300"
+          ],
+          "answer": "300",
+          "explanation": "500 − 200.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Esi says 395 + 412 = 1,007. Use estimation to check. What do you find?",
+          "options": [
+            "Correct",
+            "Wrong: it should be about 800",
+            "Wrong: about 600",
+            "Wrong: about 1,200"
+          ],
+          "answer": "Wrong: it should be about 800",
+          "explanation": "400 + 400 = 800.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the same as 380 + 245?",
+          "options": [
+            "380 − 245",
+            "245 + 380",
+            "245 − 380",
+            "380 + 254"
+          ],
+          "answer": "245 + 380",
+          "explanation": "Swap order.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B3.1.2.4.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "Show that 160 + 75 and 75 + 160 give the same answer. Does this work for 160 − 75 and 75 − 160?",
+          "options": [],
+          "answer": "Both additions give 235. For subtraction, 160 − 75 = 85 but 75 − 160 is not 85, so order matters for subtraction.",
+          "explanation": "Addition is commutative; subtraction is not.",
+          "difficulty": "hard",
+          "keywords": [
+            "235",
+            "order",
+            "subtraction"
+          ],
+          "indicator_code": "B3.1.2.4.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "short_answer",
+        "prompt": "Round 84 to nearest ten.",
+        "options": [],
+        "answer": "80",
+        "explanation": "4 rounds down.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Round 750 to nearest hundred.",
+        "options": [],
+        "answer": "800",
+        "explanation": "50 rounds up.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Estimate 610 + 290.",
+        "options": [
+          "800",
+          "1000",
+          "900",
+          "300"
+        ],
+        "answer": "900",
+        "explanation": "600 + 300.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "7 − 3 = 3 − 7",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Order matters in subtraction.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "45 + 30 = 30 + 45",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Commutative.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 199 + 201?",
+        "options": [
+          "390",
+          "400",
+          "410",
+          "300"
+        ],
+        "answer": "400",
+        "explanation": "200 + 200.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A family needs GH₵900 for school fees. They have saved GH₵485 and get GH₵270 more. About how much more do they need?",
+        "options": [
+          "about GH₵400",
+          "about GH₵50",
+          "about GH₵150",
+          "about GH₵700"
+        ],
+        "answer": "about GH₵150",
+        "explanation": "485 + 270 = 755; 900 − 755 = 145.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

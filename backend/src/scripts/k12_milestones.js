@@ -1,0 +1,135 @@
+'use strict';
+/**
+ * Progress of K12 content generation against curriculum/content-milestones.json.
+ *
+ *   node src/scripts/k12_milestones.js                  status table; rewrites curriculum/content-milestones.md
+ *   node src/scripts/k12_milestones.js next --milestone=M1 [--limit=5]
+ *                                                       topics still to write, in teaching order
+ *
+ * A topic counts as done when its draft passed validation (status "draft");
+ * "needs_review" drafts are counted separately. Every aligned offering in the
+ * topic map must belong to exactly one milestone, so nothing is left out.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const BACKEND_ROOT = path.resolve(__dirname, '../..');
+const CURRICULUM = path.resolve(BACKEND_ROOT, '../curriculum');
+const DRAFT_ROOT = path.join(BACKEND_ROOT, 'content-drafts', 'k12');
+const CLASS_ORDER = ['KG1', 'KG2', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'JHS1', 'JHS2', 'JHS3', 'SHS1', 'SHS2', 'SHS3'];
+const termIndex = (term) => Number(/\d+/.exec(term || '')?.[0] || 0);
+
+function parseArgs(argv) {
+  const args = { command: argv[0] && !argv[0].startsWith('--') ? argv[0] : 'status' };
+  for (const arg of argv) {
+    const match = /^--([^=]+)=(.*)$/.exec(arg);
+    if (match) args[match[1]] = match[2];
+  }
+  return args;
+}
+
+const inScope = (scope, offering) => offering.level_group === scope.level
+  && (!scope.subjects || scope.subjects.includes(offering.subject_slug))
+  && (!scope.classes || scope.classes.includes(offering.class_level_code));
+
+function draftStatus(offering, topic) {
+  const file = path.join(DRAFT_ROOT, offering.level_group, offering.subject_slug, offering.class_level_code, `${topic.id}.json`);
+  if (!fs.existsSync(file)) return null;
+  return JSON.parse(fs.readFileSync(file, 'utf8')).status;
+}
+
+function load() {
+  const { milestones } = JSON.parse(fs.readFileSync(path.join(CURRICULUM, 'content-milestones.json'), 'utf8'));
+  const map = JSON.parse(fs.readFileSync(path.join(CURRICULUM, 'topic-map.json'), 'utf8'));
+  // Same selection rule as generate_k12_content.js: only officially aligned offerings.
+  const offerings = map.offerings.filter((offering) => offering.sequence_status !== 'proposed');
+  const owners = new Map();
+  for (const offering of offerings) {
+    const key = `${offering.level_group}:${offering.subject_slug}:${offering.class_level_code}:${offering.term}`;
+    const matched = milestones.filter((m) => m.scope.some((scope) => inScope(scope, offering))).map((m) => m.id);
+    if (matched.length !== 1) throw new Error(`${key} belongs to ${matched.length ? matched.join(', ') : 'no milestone'}`);
+    owners.set(offering, matched[0]);
+  }
+  return milestones.map((milestone) => {
+    const items = offerings
+      .filter((offering) => owners.get(offering) === milestone.id)
+      .sort((a, b) => CLASS_ORDER.indexOf(a.class_level_code) - CLASS_ORDER.indexOf(b.class_level_code)
+        || a.subject_slug.localeCompare(b.subject_slug) || termIndex(a.term) - termIndex(b.term))
+      .flatMap((offering) => [...offering.topics].sort((a, b) => a.sort_order - b.sort_order)
+        .map((topic) => ({ offering, topic, status: draftStatus(offering, topic) })));
+    return { ...milestone, items };
+  });
+}
+
+function summarise(milestone) {
+  const total = milestone.items.length;
+  const done = milestone.items.filter((i) => i.status === 'draft').length;
+  const review = milestone.items.filter((i) => i.status === 'needs_review').length;
+  const subjects = [...new Set(milestone.items.map((i) => `${i.offering.subject_slug}`))];
+  const classes = [...new Set(milestone.items.map((i) => i.offering.class_level_code))];
+  const state = milestone.blocked_by ? 'blocked' : done === total ? 'done' : done || review ? 'in progress' : 'not started';
+  return { total, done, review, subjects, classes, state };
+}
+
+function writeMarkdown(milestones) {
+  const rows = milestones.map((m) => {
+    const s = summarise(m);
+    return `| ${m.id} | ${m.title} | ${s.classes[0]}–${s.classes[s.classes.length - 1]} | ${s.done} / ${s.total} | ${s.state} |`;
+  });
+  const total = milestones.reduce((n, m) => n + m.items.length, 0);
+  const done = milestones.reduce((n, m) => n + summarise(m).done, 0);
+  const details = milestones.map((m) => {
+    const s = summarise(m);
+    const lines = [`### ${m.id}. ${m.title}`, '', m.goal, ''];
+    if (m.blocked_by) lines.push(`**Blocked:** ${m.blocked_by}`, '');
+    const bySubject = {};
+    for (const item of m.items) {
+      const key = item.offering.subject_name;
+      bySubject[key] = bySubject[key] || { done: 0, total: 0 };
+      bySubject[key].total += 1;
+      if (item.status === 'draft') bySubject[key].done += 1;
+    }
+    lines.push(...Object.entries(bySubject).map(([name, c]) => `- ${name}: ${c.done} / ${c.total}`));
+    if (s.review) lines.push('', `${s.review} drafts need review.`);
+    return lines.join('\n');
+  });
+  const md = [
+    '# K12 content milestones',
+    '',
+    'Generated by `backend/src/scripts/k12_milestones.js` from `content-milestones.json` and the drafts in `backend/content-drafts/k12`. Do not edit by hand.',
+    '',
+    'Each topic gets a lesson, a practice set (none in Kindergarten) and Arena items.',
+    '',
+    `**Overall: ${done} / ${total} topics.**`,
+    '',
+    '| # | Milestone | Classes | Topics done | State |',
+    '|---|---|---|---|---|',
+    ...rows,
+    '',
+    ...details.flatMap((d) => [d, '']),
+  ].join('\n');
+  fs.writeFileSync(path.join(CURRICULUM, 'content-milestones.md'), md);
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const milestones = load();
+  if (args.command === 'next') {
+    const milestone = milestones.find((m) => m.id === (args.milestone || '').toUpperCase())
+      || milestones.find((m) => !m.blocked_by && summarise(m).state !== 'done');
+    const pending = milestone.items.filter((i) => i.status !== 'draft').slice(0, Number(args.limit || 10));
+    console.log(`${milestone.id}. ${milestone.title}: ${summarise(milestone).done} / ${milestone.items.length} done`);
+    for (const { offering, topic, status } of pending) {
+      console.log(`  ${topic.id}  ${offering.class_level_code} ${offering.term}  ${topic.title}${status ? ` (${status})` : ''}`);
+    }
+    return;
+  }
+  for (const m of milestones) {
+    const s = summarise(m);
+    console.log(`${m.id.padEnd(4)} ${m.title.padEnd(52)} ${String(s.done).padStart(4)} / ${String(s.total).padEnd(5)} ${s.state}`);
+  }
+  writeMarkdown(milestones);
+  console.log('Wrote curriculum/content-milestones.md');
+}
+
+main();

@@ -10,12 +10,13 @@ import {
   FiBookOpen
 } from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth';
+import { getClassLabel } from '../../constants/education';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import api, { resolveUploadUrl } from '../../services/api';
 import { APP_STATE_SCOPES, emitStateChanged } from '../../utils/appEvents';
 import { getUserDisplayContact, isPhonePlaceholderEmail } from '../../utils/displayContact';
+import AdminClassSwitcher from './AdminClassSwitcher';
 const AvatarCropModal = lazy(() => import('../../components/AvatarCropModal'));
-import ConfirmModal from '../../components/common/ConfirmModal';
 import './Settings.css';
 
 export default function Profile() {
@@ -23,7 +24,7 @@ export default function Profile() {
   const { trackEvent } = useAnalytics();
   const avatarInputRef = useRef(null);
 
-  const [profileForm, setProfileForm] = useState({ full_name: '' });
+  const [profileForm, setProfileForm] = useState({ full_name: '', learner_name: '', account_type: 'learner' });
   const [loading, setLoading] = useState(false);
   const [avatarLoading, setAvatarLoading] = useState(false);
   const [success, setSuccess] = useState('');
@@ -34,10 +35,7 @@ export default function Profile() {
 
   useEffect(() => {
     if (user) {
-      setProfileForm({ full_name: user.full_name || '' });
-      setAcademicForm({
-        level: user.level || '',
-      });
+      setProfileForm({ full_name: user.full_name || '', learner_name: user.learner_name || '', account_type: user.account_type || 'learner' });
     }
   }, [user]);
 
@@ -66,6 +64,8 @@ export default function Profile() {
     try {
       const result = await updateUser({
         full_name: profileForm.full_name.trim(),
+        account_type: profileForm.account_type,
+        learner_name: profileForm.account_type === 'guardian' ? profileForm.learner_name.trim() : null,
       });
 
       if (result.success) {
@@ -196,10 +196,17 @@ export default function Profile() {
       <form onSubmit={handleSubmit} className="profile-form">
         <div className="settings-form-section">
           <h3 className="settings-section-title">Personal</h3>
+          <div className="settings-form-group">
+            <label htmlFor="account_type">Who is this learning profile for?</label>
+            <select id="account_type" name="account_type" value={profileForm.account_type || 'learner'} onChange={handleChange} disabled={loading}>
+              <option value="learner">Me — I manage my own learning</option>
+              <option value="guardian">My child — I manage their sign-in</option>
+            </select>
+          </div>
 
           <div className="settings-form-row">
             <div className="settings-form-group">
-              <label htmlFor="full_name" className="settings-label">Full Name *</label>
+              <label htmlFor="full_name" className="settings-label">{profileForm.account_type === 'guardian' ? 'Parent / guardian name *' : 'Full name *'}</label>
               <input
                 type="text"
                 id="full_name"
@@ -219,6 +226,17 @@ export default function Profile() {
           </div>
         </div>
 
+        {profileForm.account_type === 'guardian' && (
+          <div className="settings-form-section">
+            <h3 className="settings-section-title">Your learner</h3>
+            <div className="settings-form-group">
+              <label htmlFor="learner_name">Child’s first name or nickname</label>
+              <input id="learner_name" name="learner_name" value={profileForm.learner_name || ''}
+                onChange={handleChange} maxLength={80} required disabled={loading} />
+            </div>
+            <p className="settings-note">You manage the sign-in. Lessons and progress belong to this learner profile.</p>
+          </div>
+        )}
         {/* Class placement is read-only (§1.4, §6.4): a learner cannot change
             their own class, and their subjects follow from it (§5). An editable
             "Academic Standing" and a "Your Courses" picker used to live here. */}
@@ -238,20 +256,22 @@ export default function Profile() {
               </div>
             )}
           </div>
-          <p className="settings-note settings-note--info">
-            You move up a class automatically at the start of each school year.
-            If your class is wrong, ask a parent or your school to correct it.
-          </p>
+          {user?.role === 'admin' ? <AdminClassSwitcher /> : (
+            <p className="settings-note settings-note--info">
+              You move up a class automatically at the start of each school year.
+              If the class is wrong, contact Learnda support for a correction.
+            </p>
+          )}
         </div>
 
         {success && (
-          <div className="settings-success-message">
+          <div className="settings-success-message" role="status">
             <span className="success-icon"><FiCheckCircle /></span> {success}
           </div>
         )}
 
         {errors.submit && (
-          <div className="settings-error-message">
+          <div className="settings-error-message" role="alert">
             <span className="error-icon"><FiAlertCircle /></span> {errors.submit}
           </div>
         )}
@@ -264,15 +284,6 @@ export default function Profile() {
         </div>
       </form>
     </div>
-    <ConfirmModal
-      isOpen={showAcademicConfirm}
-      title="Update Academic Standing"
-      message="Save these changes to your profile?"
-      confirmLabel="Yes, Update"
-      cancelLabel="Cancel"
-      onConfirm={handleAcademicSubmit}
-      onCancel={() => setShowAcademicConfirm(false)}
-    />
     </>
   );
 }

@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_2_4",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Dividing by 1- and 2-digit numbers",
+    "content_standard_code": "B6.1.2.4",
+    "indicator_codes": [
+      "B6.1.2.4.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 148–148)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:54:34.247Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Dividing by 1- and 2-Digit Numbers",
+      "description": "Divide 3- and 4-digit numbers by 1-digit numbers using short division, and by 2-digit numbers using long division, then interpret remainders and check answers.",
+      "objectives": [
+        "Divide 3- and 4-digit numbers by a 1-digit number using short division.",
+        "Divide by a 2-digit number using long division.",
+        "Write remainders as whole numbers, fractions or by rounding as the problem needs.",
+        "Check answers using multiplication."
+      ],
+      "chunks": [
+        {
+          "heading": "Short division",
+          "paragraphs": [
+            "<p>$5{,}832 \\div 8$:</p><ol><li>$58 \\div 8 = 7$ r 2 → write 7, carry 2 → 23.</li><li>$23 \\div 8 = 2$ r 7 → write 2, carry 7 → 72.</li><li>$72 \\div 8 = 9$ → write 9.</li></ol><p>Answer: <strong>729</strong>. Check: $729 \\times 8 = 5{,}832$ ✓.</p><p>$906 \\div 3$: $9 \\div 3 = 3$; $0 \\div 3 = 0$ (write the 0!); $6 \\div 3 = 2$ → <strong>302</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Long division by a 2-digit number",
+          "paragraphs": [
+            "<p>$864 \\div 24$ – use Divide, Multiply, Subtract, Bring down (DMSB):</p><ol><li>$86 \\div 24 = 3$ (since $24 \\times 3 = 72$). Subtract: $86 - 72 = 14$. Bring down 4 → 144.</li><li>$144 \\div 24 = 6$ ($24 \\times 6 = 144$). Subtract → 0.</li></ol><p>Answer: <strong>36</strong>.</p><p>Tip: list a few multiples of the divisor first: 24, 48, 72, 96, 120, 144…</p><p>$1{,}000 \\div 32$: $100 \\div 32 = 3$ r 4 → bring down 0 → $40 \\div 32 = 1$ r 8. Answer <strong>31 r 8</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Remainders and checking",
+          "paragraphs": [
+            "<p>$1{,}000 \\div 32 = 31$ r 8 can also be written $31\\tfrac{8}{32} = 31\\tfrac{1}{4}$.</p><ul><li>Round up: 1,000 learners in buses of 32 → 32 buses.</li><li>Ignore: GH₵1,000 buys 31 tickets at GH₵32.</li><li>Fraction: 1,000 kg shared among 32 farmers → $31\\tfrac{1}{4}$ kg each.</li></ul><p>Check: $31 \\times 32 + 8 = 992 + 8 = 1{,}000$ ✓.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "long division",
+          "meaning": "a written method for dividing by numbers with two or more digits"
+        },
+        {
+          "term": "DMSB",
+          "meaning": "Divide, Multiply, Subtract, Bring down – the long division cycle"
+        },
+        {
+          "term": "remainder",
+          "meaning": "what is left over after dividing"
+        },
+        {
+          "term": "quotient",
+          "meaning": "the answer to a division"
+        },
+        {
+          "term": "dividend",
+          "meaning": "the number being divided"
+        }
+      ],
+      "summary_points": [
+        "Short division: divide, write, carry the remainder.",
+        "Write a 0 in the quotient when a digit cannot be divided.",
+        "Long division: Divide, Multiply, Subtract, Bring down – repeat.",
+        "A remainder can be rounded up, ignored or written as a fraction.",
+        "Check: quotient × divisor + remainder = dividend."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$936 \\div 4 = $ ?",
+          "options": [
+            "234",
+            "224",
+            "244",
+            "233"
+          ],
+          "answer": "234",
+          "explanation": "4 × 234 = 936."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$672 \\div 21 = $ ?",
+          "options": [
+            "32",
+            "31",
+            "33",
+            "42"
+          ],
+          "answer": "32",
+          "explanation": "21 × 32 = 672."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$815 \\div 5 = 163$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "5 × 163."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "$500 \\div 16$ as a mixed number?",
+          "options": [],
+          "answer": "31 1/4",
+          "explanation": "31 r 4 = 31 4/16."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Dividing by 1- and 2-Digit Numbers",
+      "description": "Ten questions on short and long division and remainders.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$3{,}456 \\div 6 = $ ?",
+          "options": [
+            "576",
+            "566",
+            "586",
+            "476"
+          ],
+          "answer": "576",
+          "explanation": "6 × 576.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$812 \\div 4 = $ ?",
+          "options": [
+            "203",
+            "23",
+            "213",
+            "230"
+          ],
+          "answer": "203",
+          "explanation": "Note the 0.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$745 \\div 7 = 106$ r 3",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "742 + 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$936 \\div 18 = $ ?",
+          "options": [
+            "52",
+            "51",
+            "48",
+            "62"
+          ],
+          "answer": "52",
+          "explanation": "18 × 52.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$2{,}500 \\div 25 = $ ?",
+          "options": [
+            "100",
+            "10",
+            "1,000",
+            "125"
+          ],
+          "answer": "100",
+          "explanation": "25 × 100.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$1{,}000 \\div 45 = $ ?",
+          "options": [
+            "22 r 10",
+            "22 r 5",
+            "21 r 45",
+            "23"
+          ],
+          "answer": "22 r 10",
+          "explanation": "990 + 10.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In long division, after 'Subtract' the next step is:",
+          "options": [
+            "Bring down the next digit",
+            "Divide again by 10",
+            "Multiply by the dividend",
+            "Stop"
+          ],
+          "answer": "Bring down the next digit",
+          "explanation": "DMSB.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "570 learners travel in buses of 48 seats. How many buses are needed?",
+          "options": [
+            "12",
+            "11",
+            "11 r 42",
+            "13"
+          ],
+          "answer": "12",
+          "explanation": "11 r 42 → round up.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "650 kg of rice is shared equally among 20 families. How much does each get?",
+          "options": [
+            "32 1/2 kg",
+            "32 kg",
+            "33 kg",
+            "32 r 10 kg"
+          ],
+          "answer": "32 1/2 kg",
+          "explanation": "32 r 10 = 32 10/20.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.2.4.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Work out $4{,}235 \\div 7$ by short division. (b) Work out $1{,}725 \\div 23$ by long division, showing each DMSB step. (c) A farmer has 1,000 seedlings to plant in rows of 36. How many full rows are there, how many seedlings are left over, and how would you check?",
+          "options": [],
+          "answer": "(a) 42 ÷ 7 = 6; 3 ÷ 7 = 0 r 3 → 35 ÷ 7 = 5; answer 605. (b) 172 ÷ 23 = 7 (161), 172 − 161 = 11, bring down 5 → 115; 115 ÷ 23 = 5 (115), remainder 0; answer 75. (c) 36 × 27 = 972, 1,000 − 972 = 28 → 27 full rows, 28 left over; check 27 × 36 + 28 = 1,000.",
+          "explanation": "Correct quotients with working and a checked remainder earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "605",
+            "75",
+            "161",
+            "115",
+            "27 full rows",
+            "28"
+          ],
+          "indicator_code": "B6.1.2.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$600 \\div 12 = $ ?",
+        "options": [
+          "50",
+          "5",
+          "500",
+          "60"
+        ],
+        "answer": "50",
+        "explanation": "12 × 50.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$999 \\div 9 = $ ?",
+        "options": [
+          "111",
+          "110",
+          "101",
+          "119"
+        ],
+        "answer": "111",
+        "explanation": "Each digit ÷ 9.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$448 \\div 14 = $ ?",
+        "options": [
+          "32",
+          "34",
+          "31",
+          "42"
+        ],
+        "answer": "32",
+        "explanation": "14 × 32.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$1{,}200 \\div 25$?",
+        "options": [],
+        "answer": "48",
+        "explanation": "1,200 ÷ 100 × 4.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$505 \\div 5$?",
+        "options": [],
+        "answer": "101",
+        "explanation": "500 ÷ 5 + 1.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$888 \\div 24 = 37$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "24 × 37 = 888.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A remainder can be bigger than the divisor.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Always smaller.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "GH₵3,600 is shared so that each of 15 workers gets an equal share, then each pays GH₵40 tax. How much does each keep?",
+        "options": [
+          "GH₵200",
+          "GH₵240",
+          "GH₵180",
+          "GH₵220"
+        ],
+        "answer": "GH₵200",
+        "explanation": "240 − 40.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

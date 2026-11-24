@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_1_1_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Prime, composite, even and odd numbers",
+    "content_standard_code": "B5.1.1.3",
+    "indicator_codes": [
+      "B5.1.1.3.1",
+      "B5.1.1.3.2",
+      "B5.1.1.3.3",
+      "B5.1.1.3.4",
+      "B5.1.1.3.5"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 81–85)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:30:32.318Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Prime, Composite, Even and Odd Numbers",
+      "description": "Find factors of numbers up to 100, sort numbers into prime and composite, even and odd, find the HCF of two or three numbers by prime factorisation, and connect factors with multiples.",
+      "objectives": [
+        "List the factors of whole numbers from 1 to 100.",
+        "Identify prime and composite numbers between 1 and 100.",
+        "Identify even and odd numbers using arrays of twos.",
+        "Find the HCF of two or three numbers by prime factorisation.",
+        "Explain how factors and multiples are related."
+      ],
+      "chunks": [
+        {
+          "heading": "Factors, primes and composites",
+          "paragraphs": [
+            "<p>Factors of 60 in pairs: 1 × 60, 2 × 30, 3 × 20, 4 × 15, 5 × 12, 6 × 10 → {1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60}.</p><p>A <strong>prime number</strong> has exactly two factors: 1 and itself. Examples: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.</p><p>A <strong>composite number</strong> has more than two factors: 4, 6, 8, 9, 10, 12…</p><p>1 is neither prime nor composite (it has only one factor). 2 is the only even prime.</p><p>There are 25 primes between 1 and 100. Find them with the <em>sieve</em>: cross out 1, then cross out multiples of 2, 3, 5 and 7 (but not the numbers themselves); what is left is prime.</p>"
+          ]
+        },
+        {
+          "heading": "Even and odd numbers",
+          "paragraphs": [
+            "<p>Arrange counters in rows of two.</p><ul><li>If every counter has a partner, the number is <strong>even</strong>: 8 → ●● ●● ●● ●●.</li><li>If one counter is left over, the number is <strong>odd</strong>: 9 → ●● ●● ●● ●● ●.</li></ul><p>Even numbers end in 0, 2, 4, 6 or 8; odd numbers end in 1, 3, 5, 7 or 9. Even + even = even; odd + odd = even; even + odd = odd.</p>"
+          ]
+        },
+        {
+          "heading": "HCF by prime factorisation; factors and multiples",
+          "paragraphs": [
+            "<p>Write each number as a product of primes using a factor tree or repeated division.</p><p>$36 = 2 \\times 2 \\times 3 \\times 3$; $48 = 2 \\times 2 \\times 2 \\times 2 \\times 3$.</p><p>Common primes: $2 \\times 2 \\times 3 = 12$. So HCF(36, 48) = <strong>12</strong>.</p><p>Three numbers: $18 = 2 \\times 3 \\times 3$; $30 = 2 \\times 3 \\times 5$; $42 = 2 \\times 3 \\times 7$. Common: $2 \\times 3$ → HCF = <strong>6</strong>.</p><p><strong>Factors and multiples</strong>: since $7 \\times 8 = 56$, 7 and 8 are factors of 56, and 56 is a multiple of both 7 and 8.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "prime number",
+          "meaning": "a number with exactly two factors: 1 and itself"
+        },
+        {
+          "term": "composite number",
+          "meaning": "a number with more than two factors"
+        },
+        {
+          "term": "even number",
+          "meaning": "a number that can be arranged in twos with none left over"
+        },
+        {
+          "term": "odd number",
+          "meaning": "a number that leaves one over when arranged in twos"
+        },
+        {
+          "term": "prime factorisation",
+          "meaning": "writing a number as a product of prime numbers"
+        },
+        {
+          "term": "HCF",
+          "meaning": "highest common factor"
+        }
+      ],
+      "summary_points": [
+        "Primes have exactly 2 factors; composites have more than 2.",
+        "1 is neither prime nor composite; 2 is the only even prime.",
+        "Even numbers pair up in twos; odd numbers leave one over.",
+        "HCF = product of the prime factors shared by all the numbers.",
+        "If a × b = c, then a and b are factors of c, and c is a multiple of a and b."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a prime number?",
+          "options": [
+            "23",
+            "21",
+            "27",
+            "25"
+          ],
+          "answer": "23",
+          "explanation": "Only 1 and 23."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 24 as a product of primes.",
+          "options": [
+            "2 × 2 × 2 × 3",
+            "4 × 6",
+            "2 × 12",
+            "3 × 8"
+          ],
+          "answer": "2 × 2 × 2 × 3",
+          "explanation": "All factors prime."
+        },
+        {
+          "type": "true_false",
+          "prompt": "15 is an odd composite number.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Factors 1, 3, 5, 15."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "HCF of 20 and 30 by prime factors?",
+          "options": [],
+          "answer": "10",
+          "explanation": "2 × 5."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Primes, Composites, Even and Odd",
+      "description": "Twelve questions on factors, primes, composites, even and odd numbers, and HCF.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many factors does 48 have?",
+          "options": [
+            "10",
+            "8",
+            "6",
+            "12"
+          ],
+          "answer": "10",
+          "explanation": "1, 2, 3, 4, 6, 8, 12, 16, 24, 48.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number is a factor of 91?",
+          "options": [
+            "7",
+            "3",
+            "9",
+            "11"
+          ],
+          "answer": "7",
+          "explanation": "7 × 13.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which list contains only prime numbers?",
+          "options": [
+            "2, 3, 5, 7",
+            "1, 3, 5, 7",
+            "3, 9, 11, 13",
+            "2, 4, 6, 8"
+          ],
+          "answer": "2, 3, 5, 7",
+          "explanation": "1 and 9 are not prime.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "51 is a prime number.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "51 = 3 × 17.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is composite?",
+          "options": [
+            "49",
+            "47",
+            "43",
+            "41"
+          ],
+          "answer": "49",
+          "explanation": "7 × 7.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "17 counters are put in rows of two. What happens?",
+          "options": [
+            "One counter is left over, so 17 is odd",
+            "All pair up, so 17 is even",
+            "Two are left over",
+            "None can pair"
+          ],
+          "answer": "One counter is left over, so 17 is odd",
+          "explanation": "Odd.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Odd + odd always gives:",
+          "options": [
+            "an even number",
+            "an odd number",
+            "a prime number",
+            "zero"
+          ],
+          "answer": "an even number",
+          "explanation": "e.g. 3 + 5 = 8.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the HCF of 24 and 60 by prime factorisation.",
+          "options": [
+            "12",
+            "6",
+            "4",
+            "24"
+          ],
+          "answer": "12",
+          "explanation": "24 = 2³ × 3; 60 = 2² × 3 × 5 → 2 × 2 × 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "HCF of 12, 18 and 30?",
+          "options": [
+            "6",
+            "3",
+            "2",
+            "12"
+          ],
+          "answer": "6",
+          "explanation": "Common 2 × 3.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Because 9 × 6 = 54, 54 is a multiple of 9 and 6 is a factor of 54.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Factor–multiple link.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number is both a multiple of 4 and a factor of 40?",
+          "options": [
+            "8",
+            "6",
+            "12",
+            "16"
+          ],
+          "answer": "8",
+          "explanation": "4 × 2 and 40 ÷ 8 = 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.5"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) List all prime numbers between 20 and 50. (b) Use prime factorisation to find the HCF of 36, 54 and 90. (c) Explain, using arrays of twos, why 26 is even and 35 is odd, and say whether each is prime or composite.",
+          "options": [],
+          "answer": "(a) 23, 29, 31, 37, 41, 43, 47. (b) 36 = 2 × 2 × 3 × 3; 54 = 2 × 3 × 3 × 3; 90 = 2 × 3 × 3 × 5; common 2 × 3 × 3 = 18. (c) 26 counters make 13 pairs with none left – even; 35 makes 17 pairs with one left – odd. Both are composite: 26 = 2 × 13, 35 = 5 × 7.",
+          "explanation": "Complete list, correct HCF and clear explanations earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "23",
+            "47",
+            "18",
+            "2 × 3 × 3",
+            "13 pairs",
+            "composite"
+          ],
+          "indicator_code": "B5.1.1.3.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The only even prime is:",
+        "options": [
+          "2",
+          "4",
+          "0",
+          "1"
+        ],
+        "answer": "2",
+        "explanation": "Factors 1 and 2.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Is 1 prime?",
+        "options": [
+          "No, it is neither prime nor composite",
+          "Yes",
+          "It is composite",
+          "It is even"
+        ],
+        "answer": "No, it is neither prime nor composite",
+        "explanation": "One factor only.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is odd?",
+        "options": [
+          "77",
+          "70",
+          "74",
+          "78"
+        ],
+        "answer": "77",
+        "explanation": "Ends in 7.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Next prime after 31?",
+        "options": [],
+        "answer": "37",
+        "explanation": "32–36 are composite.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "HCF of 14 and 21?",
+        "options": [],
+        "answer": "7",
+        "explanation": "Common factor.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Every prime except 2 is odd.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Even numbers > 2 have factor 2.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "57 is prime.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "3 × 19.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many prime numbers are there between 1 and 20?",
+        "options": [
+          "8",
+          "9",
+          "7",
+          "10"
+        ],
+        "answer": "8",
+        "explanation": "2, 3, 5, 7, 11, 13, 17, 19.",
+        "round": "problem",
+        "time_limit_seconds": 35
+      }
+    ]
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_mathematics_1_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Place value, comparing and rounding large numbers",
+    "content_standard_code": "JHS1.1.1.1",
+    "indicator_codes": [
+      "JHS1.1.1.1.1",
+      "JHS1.1.1.1.2",
+      "JHS1.1.1.1.3",
+      "JHS1.1.1.1.4",
+      "JHS1.1.1.1.5"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 32–36)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T02:39:07.724Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Place Value, Comparing and Rounding Large Numbers",
+      "description": "Read, write, compare and round numbers in the billions, and round decimals to decimal places and significant figures.",
+      "objectives": [
+        "Represent numbers greater than one billion using place value, expanded form and money models.",
+        "Compare and order whole numbers greater than one billion using >, < and =.",
+        "Round whole numbers to the nearest ten, hundred, thousand, ten thousand and hundred thousand, and tell rounding up, down and off apart.",
+        "Round decimals to the nearest tenth, hundredth and thousandth.",
+        "Write numbers correct to a given number of decimal places and significant figures."
+      ],
+      "chunks": [
+        {
+          "heading": "Place value in the billions",
+          "paragraphs": [
+            "<p>Every digit in a number has a <strong>value</strong> that depends on its <strong>position</strong>. Moving one place to the left makes a digit worth ten times more. After the millions come the <strong>billions</strong>: one billion is $1\\,000\\,000\\,000$, which is a thousand millions.</p>",
+            "<p>Here is the number <strong>2,405,030,700</strong> in a place value table:</p><table><tr><th>B</th><th>HM</th><th>TM</th><th>M</th><th>HTh</th><th>TTh</th><th>Th</th><th>H</th><th>T</th><th>O</th></tr><tr><td>2</td><td>4</td><td>0</td><td>5</td><td>0</td><td>3</td><td>0</td><td>7</td><td>0</td><td>0</td></tr></table>",
+            "<p>In <strong>expanded form</strong> it is $2 \\times 1\\,000\\,000\\,000 + 4 \\times 100\\,000\\,000 + 5 \\times 1\\,000\\,000 + 3 \\times 10\\,000 + 7 \\times 100$. In words: <em>two billion, four hundred and five million, thirty thousand, seven hundred</em>. The zeros are place holders: they keep the other digits in their correct places.</p>",
+            "<p>Money helps us picture large numbers. Ama's district receives a road grant of GH₵1,000,000,000. If it were paid in GH₵200 notes, how many notes would that be? $1\\,000\\,000\\,000 \\div 200 = 5\\,000\\,000$, so five million notes!</p>"
+          ]
+        },
+        {
+          "heading": "Comparing and ordering large numbers",
+          "paragraphs": [
+            "<p>To compare two whole numbers, first count the digits: the number with more digits is greater. If they have the same number of digits, compare the digits from the <strong>left</strong>, place by place, until you find two that differ.</p>",
+            "<p><strong>Example:</strong> compare 5,203,418,000 and 5,230,418,000. The billions (5) and hundred millions (2) are the same. In the ten millions place we have 0 and 3. Since $0 < 3$, we write $5\\,203\\,418\\,000 < 5\\,230\\,418\\,000$.</p>",
+            "<p>Remember the symbols: <strong>&gt;</strong> means \"is greater than\", <strong>&lt;</strong> means \"is less than\" and <strong>=</strong> means \"is equal to\". The open side of &gt; or &lt; always faces the bigger number.</p>",
+            "<p>To <strong>order</strong> a list from smallest to largest (ascending), compare the numbers in pairs using the same rule. For example, 1,090,000,000; 1,009,000,000; 1,900,000,000 in ascending order is 1,009,000,000; 1,090,000,000; 1,900,000,000.</p>"
+          ]
+        },
+        {
+          "heading": "Rounding whole numbers",
+          "paragraphs": [
+            "<p>To <strong>round off</strong> a number to a place, look at the digit just to the right of that place. If it is 5 or more, add 1 to the place digit; if it is 4 or less, keep the place digit. All digits to the right become zeros.</p>",
+            "<p><strong>Example:</strong> round 3,482,615,947.</p><ul><li>Nearest hundred thousand: the digit after 6 is 1, so 3,482,600,000.</li><li>Nearest ten thousand: the digit after 1 is 5, so 3,482,620,000.</li><li>Nearest thousand: the digit after 5 is 9, so 3,482,616,000.</li><li>Nearest ten: the ones digit is 7, so 3,482,615,950.</li></ul>",
+            "<p><strong>Rounding up</strong> always moves to the next multiple above the number; <strong>rounding down</strong> always moves to the multiple below, whatever the next digit is. To the nearest thousand, 3,482,615,947 rounds up to 3,482,616,000 and down to 3,482,615,000. Rounding off chooses whichever is nearer.</p>"
+          ]
+        },
+        {
+          "heading": "Rounding decimals",
+          "paragraphs": [
+            "<p>Decimal places to the right of the point are tenths, hundredths, thousandths and so on. We round decimals with the same rule: look at the next digit to the right.</p>",
+            "<p><strong>Example:</strong> Kofi weighs a bag of gari as 52.6849 kg.</p><ul><li>Nearest tenth: the hundredths digit is 8, so 52.7 kg.</li><li>Nearest hundredth: the thousandths digit is 4, so 52.68 kg.</li><li>Nearest thousandth: the next digit is 9, so 52.685 kg.</li></ul>",
+            "<p>Rounding to the nearest tenth is the same as writing the number correct to <strong>one decimal place</strong> (1 d.p.), the nearest hundredth is 2 d.p., and so on. So 18.4562 is 18.5 (1 d.p.), 18.46 (2 d.p.) and 18.456 (3 d.p.).</p>"
+          ]
+        },
+        {
+          "heading": "Significant figures",
+          "paragraphs": [
+            "<p><strong>Significant figures</strong> (s.f.) are counted from the first non-zero digit on the left. Zeros at the start of a decimal, as in 0.004072, are not significant; zeros between non-zero digits, like the 0 in 4072, are significant.</p>",
+            "<p><strong>Examples:</strong></p><ul><li>0.004072 to 3 s.f. is 0.00407, and to 2 s.f. is 0.0041.</li><li>6,385,214 to 3 s.f. is 6,390,000, and to 2 s.f. is 6,400,000. The zeros keep the number the right size.</li></ul>",
+            "<p>A zero at the end of a decimal answer can be significant. If a length is given as 0.540 m to 3 s.f., the final 0 tells us the measurement was made to the nearest thousandth of a metre.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Place value",
+          "meaning": "The value a digit has because of its position in a number."
+        },
+        {
+          "term": "Billion",
+          "meaning": "One thousand million, written 1,000,000,000."
+        },
+        {
+          "term": "Expanded form",
+          "meaning": "A number written as the sum of the values of its digits."
+        },
+        {
+          "term": "Round off",
+          "meaning": "Replace a number with the nearest value at a chosen place."
+        },
+        {
+          "term": "Decimal place (d.p.)",
+          "meaning": "A digit position after the decimal point."
+        },
+        {
+          "term": "Significant figure (s.f.)",
+          "meaning": "A digit counted from the first non-zero digit that shows how precise a number is."
+        }
+      ],
+      "summary_points": [
+        "Each place is worth ten times the place to its right; one billion is a thousand millions.",
+        "Compare large numbers by counting digits, then comparing from the left.",
+        "When rounding off, a next digit of 5 or more rounds up; 4 or less keeps the digit.",
+        "Rounding up and rounding down ignore the next digit and always go above or below.",
+        "Significant figures start at the first non-zero digit."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the value of the digit 4 in 2,405,030,700?",
+          "options": [
+            "400,000",
+            "4,000,000",
+            "40,000,000",
+            "400,000,000"
+          ],
+          "answer": "400,000,000",
+          "explanation": "The 4 is in the hundred millions place, so its value is 4 × 100,000,000 = 400,000,000."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which symbol makes this true? 7,108,500,000 ___ 7,180,500,000",
+          "options": [
+            ">",
+            "<",
+            "=",
+            "≥"
+          ],
+          "answer": "<",
+          "explanation": "The numbers first differ in the ten millions place: 0 is less than 8, so the first number is smaller."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Round 4,627,381,509 to the nearest ten thousand.",
+          "options": [
+            "4,627,380,000",
+            "4,627,390,000",
+            "4,627,400,000",
+            "4,627,381,000"
+          ],
+          "answer": "4,627,380,000",
+          "explanation": "The ten thousands digit is 8 and the next digit is 1, which is less than 5, so the 8 stays: 4,627,380,000."
+        },
+        {
+          "type": "true_false",
+          "prompt": "9.3765 rounded to the nearest hundredth is 9.38.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The hundredths digit is 7 and the next digit is 6, so the 7 becomes 8: 9.38."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write 0.0050819 correct to 3 significant figures.",
+          "options": [],
+          "answer": "0.00508",
+          "explanation": "The first significant figure is 5; counting 5, 0, 8 gives three figures, and the next digit 1 is less than 5, so the answer is 0.00508."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Place Value and Rounding",
+      "description": "Ten questions on large numbers, comparing, rounding, decimal places and significant figures.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How is 3,060,000,450 written in words?",
+          "options": [
+            "Three billion, sixty million, four hundred and fifty",
+            "Three billion, six million, four hundred and fifty",
+            "Three million, sixty thousand, four hundred and fifty",
+            "Three billion, sixty thousand, four hundred and fifty"
+          ],
+          "answer": "Three billion, sixty million, four hundred and fifty",
+          "explanation": "3 is in the billions, 060 gives sixty million, the thousands period is 000, and 450 is four hundred and fifty.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many GH₵50 notes make GH₵2,000,000?",
+          "options": [
+            "4,000",
+            "40,000",
+            "400,000",
+            "100,000"
+          ],
+          "answer": "40,000",
+          "explanation": "2,000,000 ÷ 50 = 40,000.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "6,999,999,999 > 7,000,000,000",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Both have ten digits; in the billions place 6 is less than 7, so 6,999,999,999 is the smaller number.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which list is in ascending order?",
+          "options": [
+            "2,301,000,000; 2,310,000,000; 2,103,000,000",
+            "2,103,000,000; 2,301,000,000; 2,310,000,000",
+            "2,310,000,000; 2,301,000,000; 2,103,000,000",
+            "2,103,000,000; 2,310,000,000; 2,301,000,000"
+          ],
+          "answer": "2,103,000,000; 2,301,000,000; 2,310,000,000",
+          "explanation": "Compare hundred millions first (1 < 3), then ten millions for the two starting 2,3… (0 < 1).",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Round 6,214,587,032 to the nearest hundred thousand.",
+          "options": [
+            "6,214,500,000",
+            "6,214,600,000",
+            "6,215,000,000",
+            "6,214,590,000"
+          ],
+          "answer": "6,214,600,000",
+          "explanation": "The hundred thousands digit is 5 and the next digit is 8, so 5 becomes 6: 6,214,600,000.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A stadium sold 3,517,480 tickets in a season. What is this number rounded DOWN to the nearest ten thousand?",
+          "options": [
+            "3,510,000",
+            "3,520,000",
+            "3,517,000",
+            "3,500,000"
+          ],
+          "answer": "3,510,000",
+          "explanation": "Rounding down to the nearest ten thousand takes the multiple of 10,000 just below the number: 2,840,000.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Round 273.4185 to the nearest thousandth.",
+          "options": [
+            "273.418",
+            "273.419",
+            "273.42",
+            "273.4"
+          ],
+          "answer": "273.419",
+          "explanation": "The thousandths digit is 8 and the next digit is 5, so 8 becomes 9: 486.369.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "0.0965 rounded to the nearest hundredth is 0.10.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The hundredths digit is 9 and the next digit is 6, so 9 becomes 10, carrying into the tenths: 0.10.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 318.5463 correct to two decimal places.",
+          "options": [
+            "318.54",
+            "318.55",
+            "318.60",
+            "318.546"
+          ],
+          "answer": "318.55",
+          "explanation": "The second decimal place holds 4 and the next digit is 6, so 4 becomes 5: 318.55.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.5"
+        },
+        {
+          "type": "theory",
+          "prompt": "Yaw weighed some sugar and recorded 0.38 kg, correct to 2 decimal places. (a) What are the smallest and largest masses he could have weighed? (b) How many significant figures does 0.38 have? Explain.",
+          "options": [],
+          "answer": "(a) Any mass from 0.375 kg up to (but not including) 0.385 kg rounds to 0.38 kg. (b) Two significant figures, 3 and 8; the leading zero is not significant.",
+          "explanation": "Masses from 0.375 round up to 0.38 and anything below 0.385 rounds down to 0.38; zeros before the first non-zero digit are not significant.",
+          "difficulty": "hard",
+          "keywords": [
+            "0.375",
+            "0.385",
+            "two significant figures",
+            "leading zero not significant"
+          ],
+          "indicator_code": "JHS1.1.1.1.5"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "How many millions make one billion?",
+        "options": [
+          "10",
+          "100",
+          "1,000",
+          "10,000"
+        ],
+        "answer": "1,000",
+        "explanation": "1,000 × 1,000,000 = 1,000,000,000.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many significant figures are in 0.04050?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "4",
+        "explanation": "Start at the 4: the figures 4, 0, 5 and the final 0 are significant, so there are four.",
+        "round": "general",
+        "time_limit_seconds": 45
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 8,451,972 correct to 2 significant figures?",
+        "options": [
+          "8,400,000",
+          "8,500,000",
+          "8,450,000",
+          "85"
+        ],
+        "answer": "8,500,000",
+        "explanation": "The first two figures are 8 and 4; the next digit is 5, so 84 becomes 85, giving 8,500,000.",
+        "round": "general",
+        "time_limit_seconds": 45
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Round 3.14159 to 1 decimal place.",
+        "options": [],
+        "answer": "3.1",
+        "explanation": "The next digit after 1 is 4, so the 1 stays.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many zeros are in one billion written in figures?",
+        "options": [],
+        "answer": "9",
+        "explanation": "1,000,000,000 has nine zeros.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Rounding 7,201 down to the nearest hundred gives 7,200.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Rounding down takes the hundred just below the number: 7,200.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "In 5,032,000,000 the digit 3 is in the ten millions place.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Reading from the left: 5 billions, 0 hundred millions, 3 ten millions.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A company made a profit of GH₵2,365,480,000. Write this to the nearest hundred million, then write the answer in words.",
+        "options": [],
+        "answer": "GH₵2,400,000,000 (two billion, four hundred million cedis)",
+        "explanation": "The hundred millions digit is 3 and the next digit is 6, so 3 becomes 4: GH₵2,400,000,000.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

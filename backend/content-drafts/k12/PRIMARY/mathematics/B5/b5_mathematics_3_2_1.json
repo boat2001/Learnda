@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_3_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Perimeter and area in cm and m",
+    "content_standard_code": "B5.3.2.1",
+    "indicator_codes": [
+      "B5.3.2.1.1",
+      "B5.3.2.1.2",
+      "B5.3.2.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 118–120)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:41:41.234Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Perimeter and Area in cm and m",
+      "description": "Estimate perimeters with referents for centimetres and metres and compare them with measured values, calculate the perimeter of different shapes, and calculate the surface area of rectangles, squares and composite shapes.",
+      "objectives": [
+        "Estimate perimeter using referents for cm and m.",
+        "Calculate actual perimeter and compare it with the estimate.",
+        "Calculate the perimeter of regular, irregular and composite shapes.",
+        "Calculate the area of rectangles, squares and composite shapes in cm² and m²."
+      ],
+      "chunks": [
+        {
+          "heading": "Estimating with referents",
+          "paragraphs": [
+            "<p><strong>Referents</strong> are familiar lengths: the width of your little finger ≈ 1 cm; a long stride ≈ 1 m; the height of a door ≈ 2 m.</p><p>Estimate the perimeter of a classroom door: height about 2 m, width about 1 m → perimeter ≈ $2 + 1 + 2 + 1 = 6$ m. Measured: 2.1 m and 0.9 m → $2 \\times (2.1 + 0.9) = 6$ m. The estimate was close.</p><p>Difference = actual − estimate. A good estimate is within a small amount of the real value.</p>"
+          ]
+        },
+        {
+          "heading": "Calculating perimeter",
+          "paragraphs": [
+            "<ul><li><strong>Square</strong>: $P = 4s$. Side 7.5 m → 30 m.</li><li><strong>Rectangle</strong>: $P = 2(l + w)$. 14 cm by 9 cm → 46 cm.</li><li><strong>Regular polygon</strong>: number of sides × side length. A regular hexagon of side 6 cm → 36 cm.</li><li><strong>Composite (L-shape)</strong>: add all outside edges, working out any missing ones. An L-shape 10 m by 8 m with a 4 m by 3 m corner removed has sides 10, 5, 6, 3, 4, 8 → $P = 36$ m (the same as the full 10 × 8 rectangle!).</li></ul><p>Remember 100 cm = 1 m. Change to the same unit before adding: 2 m + 45 cm = 245 cm.</p>"
+          ]
+        },
+        {
+          "heading": "Calculating area",
+          "paragraphs": [
+            "<p><strong>Rectangle</strong>: $A = l \\times w$. <strong>Square</strong>: $A = s \\times s$.</p><p><strong>Composite shapes</strong>: split into rectangles, find each area, then add (or find the big rectangle and subtract the missing part).</p><p>The L-shape above: whole rectangle $10 \\times 8 = 80$ m², minus the corner $4 \\times 3 = 12$ m² → <strong>68 m²</strong>.</p><p>Example: A classroom floor is 9 m by 7 m. Area = 63 m². If each floor tile covers 1 m² and costs GH₵25, tiling costs GH₵1,575.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "perimeter",
+          "meaning": "the distance around a shape"
+        },
+        {
+          "term": "area",
+          "meaning": "the amount of surface covered, in square units"
+        },
+        {
+          "term": "referent",
+          "meaning": "a familiar object used to estimate a unit"
+        },
+        {
+          "term": "composite shape",
+          "meaning": "a shape made of two or more simple shapes"
+        },
+        {
+          "term": "estimate",
+          "meaning": "a sensible guess before measuring"
+        }
+      ],
+      "summary_points": [
+        "Finger width ≈ 1 cm; stride ≈ 1 m.",
+        "Compare an estimate with the measured value to improve estimating.",
+        "P (square) = 4s; P (rectangle) = 2(l + w).",
+        "A (rectangle) = l × w; split composite shapes into rectangles.",
+        "Use the same unit for every side before calculating."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Perimeter of a rectangle 12 m by 7 m?",
+          "options": [
+            "38 m",
+            "19 m",
+            "84 m",
+            "26 m"
+          ],
+          "answer": "38 m",
+          "explanation": "2 × 19."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Area of a square of side 9 cm?",
+          "options": [
+            "81 cm²",
+            "36 cm²",
+            "18 cm²",
+            "81 cm"
+          ],
+          "answer": "81 cm²",
+          "explanation": "9 × 9."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A long stride is a good referent for 1 m.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "About 1 m."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Perimeter of a regular pentagon with side 8 cm?",
+          "options": [],
+          "answer": "40 cm",
+          "explanation": "5 × 8."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Perimeter and Area",
+      "description": "Ten questions on estimating and calculating perimeter and area.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Using strides of about 1 m, Kofi counts 14 strides along a field and 9 across. Estimate the perimeter.",
+          "options": [
+            "About 46 m",
+            "About 23 m",
+            "About 126 m",
+            "About 32 m"
+          ],
+          "answer": "About 46 m",
+          "explanation": "2 × (14 + 9).",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ama estimated a table's perimeter as 5 m. She measured 4.6 m. What is the difference?",
+          "options": [
+            "0.4 m",
+            "4 m",
+            "1.4 m",
+            "9.6 m"
+          ],
+          "answer": "0.4 m",
+          "explanation": "5 − 4.6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The width of a fingertip is a good referent for 1 m.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It is about 1 cm.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A rectangle is 2 m long and 75 cm wide. What is its perimeter in cm?",
+          "options": [
+            "550 cm",
+            "154 cm",
+            "277 cm",
+            "1,500 cm"
+          ],
+          "answer": "550 cm",
+          "explanation": "2 × (200 + 75).",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An irregular shape has sides 3.5 cm, 6 cm, 4.2 cm and 5.3 cm. Perimeter?",
+          "options": [
+            "19 cm",
+            "18 cm",
+            "19.5 cm",
+            "20 cm"
+          ],
+          "answer": "19 cm",
+          "explanation": "Add all sides.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An L-shape is a 10 m by 8 m rectangle with a 4 m by 3 m corner cut away. What is its perimeter?",
+          "options": [
+            "36 m",
+            "29 m",
+            "43 m",
+            "68 m"
+          ],
+          "answer": "36 m",
+          "explanation": "Same as the full rectangle.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Area of a room 6.5 m by 4 m?",
+          "options": [
+            "26 m²",
+            "21 m²",
+            "10.5 m²",
+            "24 m²"
+          ],
+          "answer": "26 m²",
+          "explanation": "6.5 × 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Area of the L-shape (10 m × 8 m with a 4 m × 3 m corner removed)?",
+          "options": [
+            "68 m²",
+            "80 m²",
+            "12 m²",
+            "92 m²"
+          ],
+          "answer": "68 m²",
+          "explanation": "80 − 12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A square of side 4 m has the same area as a rectangle 8 m by 2 m.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Both 16 m².",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.2.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A school garden is shaped like a rectangle 15 m by 10 m with a 5 m by 4 m square-cornered shed area removed from one corner. (a) Estimate how many strides it would take to walk round it. (b) Calculate the actual perimeter. (c) Calculate the area of the garden and the cost of grass at GH₵4 per m².",
+          "options": [],
+          "answer": "(a) About 50 strides (1 stride ≈ 1 m). (b) Removing a corner does not change the outside total: 2 × (15 + 10) = 50 m. (c) 15 × 10 = 150 m²; minus 5 × 4 = 20 m² → 130 m²; cost 130 × 4 = GH₵520.",
+          "explanation": "A sensible estimate, the correct perimeter, area and cost earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "50 strides",
+            "50 m",
+            "150",
+            "20",
+            "130 m²",
+            "GH₵520"
+          ],
+          "indicator_code": "B5.3.2.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Perimeter of a 20 cm square?",
+        "options": [
+          "80 cm",
+          "40 cm",
+          "400 cm",
+          "60 cm"
+        ],
+        "answer": "80 cm",
+        "explanation": "4 × 20.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Area of a 12 m by 5 m field?",
+        "options": [
+          "60 m²",
+          "34 m²",
+          "17 m²",
+          "60 m"
+        ],
+        "answer": "60 m²",
+        "explanation": "12 × 5.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "350 cm = ?",
+        "options": [
+          "3.5 m",
+          "35 m",
+          "0.35 m",
+          "350 m"
+        ],
+        "answer": "3.5 m",
+        "explanation": "÷ 100.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Area 48 m², length 8 m. Width?",
+        "options": [],
+        "answer": "6 m",
+        "explanation": "48 ÷ 8.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Perimeter of a regular octagon with side 3 cm?",
+        "options": [],
+        "answer": "24 cm",
+        "explanation": "8 × 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Area is measured in metres (m).",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "In m².",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A 10 m by 10 m square has area 100 m².",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "10 × 10.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A rectangle has perimeter 30 cm and length 9 cm. What is its area?",
+        "options": [
+          "54 cm²",
+          "45 cm²",
+          "63 cm²",
+          "81 cm²"
+        ],
+        "answer": "54 cm²",
+        "explanation": "Width 6; 9 × 6.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_2_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Change of subject, substitution and factorisation",
+    "content_standard_code": "JHS3.2.2.1",
+    "indicator_codes": [
+      "JHS3.2.2.1.1",
+      "JHS3.2.2.1.2",
+      "JHS3.2.2.1.3",
+      "JHS3.2.2.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 213–217)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:32:32.032Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Change of Subject, Substitution and Factorisation",
+      "description": "Rearrange formulae to change the subject, substitute values into formulae, and factorise expressions to simplify and solve problems.",
+      "objectives": [
+        "Change the subject of a formula using inverse operations.",
+        "Substitute values into formulae and evaluate them.",
+        "Factorise expressions using common factors, the difference of two squares and simple trinomials.",
+        "Use factorisation to simplify calculations and solve real problems."
+      ],
+      "chunks": [
+        {
+          "heading": "Changing the subject of a formula",
+          "paragraphs": [
+            "<p>The <strong>subject</strong> of a formula is the variable on its own on one side, like $v$ in $v = u + at$. To make another variable the subject, undo the operations around it in reverse order, doing the same to both sides.</p>",
+            "<p>$v = u + at$: subtract $u$, then divide by $t$: $a = \\frac{v - u}{t}$.</p><p>$A = \\frac{1}{2}bh$: multiply by 2, then divide by $b$: $h = \\frac{2A}{b}$.</p>",
+            "<p>$F = \\frac{9C}{5} + 32$: subtract 32, multiply by 5, divide by 9: $C = \\frac{5(F - 32)}{9}$.</p>"
+          ]
+        },
+        {
+          "heading": "Substitution",
+          "paragraphs": [
+            "<p>Replace each letter with its value, then follow BODMAS.</p>",
+            "<p>$v = u + at$ with $u = 5$, $a = 2$, $t = 3$: $v = 5 + 2 \\times 3 = 11$.</p><p>Area of a trapezium $A = \\frac{1}{2}(a + b)h$ with $a = 6$, $b = 10$, $h = 4$: $A = \\frac{1}{2} \\times 16 \\times 4 = 32$.</p>",
+            "<p>Often you change the subject first and then substitute. From $I = \\frac{PRT}{100}$, $R = \\frac{100I}{PT}$. If $I = 450$, $P = 2500$ and $T = 3$, then $R = \\frac{45\\,000}{7500} = 6$, so the rate is 6%.</p>"
+          ]
+        },
+        {
+          "heading": "Factorising",
+          "paragraphs": [
+            "<p><strong>Common factor:</strong> $2x^2 + 6x = 2x(x + 3)$.</p>",
+            "<p><strong>Difference of two squares:</strong> $a^2 - b^2 = (a - b)(a + b)$. So $x^2 - 9 = (x - 3)(x + 3)$. Note that $x^2 + 9$ does not factorise this way.</p>",
+            "<p><strong>Simple trinomials</strong> $x^2 + bx + c$: find two numbers that multiply to $c$ and add to $b$. For $x^2 + 5x + 6$: 2 and 3, so $(x + 2)(x + 3)$. For $x^2 - x - 12$: −4 and 3, so $(x - 4)(x + 3)$.</p>",
+            "<p>Check every factorisation by expanding.</p>"
+          ]
+        },
+        {
+          "heading": "Factorising to solve problems",
+          "paragraphs": [
+            "<p>The difference of two squares makes some calculations easy: $53^2 - 47^2 = (53 - 47)(53 + 47) = 6 \\times 100 = 600$, and $99^2 - 1 = 98 \\times 100 = 9800$.</p>",
+            "<p>A square garden of side 12 m has a square pond of side 8 m in it. The grass area is $12^2 - 8^2 = (12 - 8)(12 + 8) = 4 \\times 20 = 80 \\text{ m}^2$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Subject of a formula",
+          "meaning": "The variable standing alone on one side of a formula."
+        },
+        {
+          "term": "Inverse operation",
+          "meaning": "An operation that undoes another."
+        },
+        {
+          "term": "Factorise",
+          "meaning": "Write an expression as a product of factors."
+        },
+        {
+          "term": "Difference of two squares",
+          "meaning": "$a^2 - b^2 = (a - b)(a + b)$."
+        },
+        {
+          "term": "Trinomial",
+          "meaning": "An expression with three terms, such as $x^2 + 5x + 6$."
+        }
+      ],
+      "summary_points": [
+        "To change the subject, undo operations in reverse order on both sides.",
+        "Substitute carefully and follow BODMAS.",
+        "Factorise with common factors, $a^2 - b^2$, or two numbers that multiply to $c$ and add to $b$.",
+        "Use $a^2 - b^2 = (a - b)(a + b)$ to calculate quickly."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Make $r$ the subject of $C = 2\\pi r$.",
+          "options": [
+            "$r = \\frac{C}{2\\pi}$",
+            "$r = 2\\pi C$",
+            "$r = C - 2\\pi$",
+            "$r = \\frac{2\\pi}{C}$"
+          ],
+          "answer": "$r = \\frac{C}{2\\pi}$",
+          "explanation": "Divide both sides by $2\\pi$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $A = \\frac{1}{2}(a + b)h$ when $a = 6$, $b = 10$, $h = 4$.",
+          "options": [
+            "16",
+            "32",
+            "64",
+            "40"
+          ],
+          "answer": "32",
+          "explanation": "$\\frac{1}{2} \\times 16 \\times 4 = 32$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "To make $C$ the subject of $F = \\frac{9C}{5} + 32$, the first step is to subtract 32 from both sides.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Undo the last operation (adding 32) first."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Factorise $x^2 - 16$.",
+          "options": [],
+          "answer": "$(x - 4)(x + 4)$",
+          "explanation": "Difference of two squares with $b = 4$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Use factorisation to evaluate $99^2 - 1$.",
+          "options": [
+            "9,800",
+            "9,801",
+            "9,999",
+            "9,700"
+          ],
+          "answer": "9,800",
+          "explanation": "$(99 - 1)(99 + 1) = 98 \\times 100$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Formulae and Factorisation",
+      "description": "Ten questions, including BECE-style items, on changing the subject, substitution and factorising.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Make $a$ the subject of $v = u + at$.",
+          "options": [
+            "$a = \\frac{v - u}{t}$",
+            "$a = \\frac{v + u}{t}$",
+            "$a = vt - u$",
+            "$a = \\frac{v}{t} - u$"
+          ],
+          "answer": "$a = \\frac{v - u}{t}$",
+          "explanation": "Subtract $u$, then divide by $t$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Make $h$ the subject of $A = \\frac{1}{2}bh$.",
+          "options": [
+            "$h = \\frac{2A}{b}$",
+            "$h = \\frac{A}{2b}$",
+            "$h = 2Ab$",
+            "$h = \\frac{b}{2A}$"
+          ],
+          "answer": "$h = \\frac{2A}{b}$",
+          "explanation": "Multiply by 2, then divide by $b$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Make $C$ the subject of $F = \\frac{9C}{5} + 32$.",
+          "options": [
+            "$C = \\frac{5(F - 32)}{9}$",
+            "$C = \\frac{5F - 32}{9}$",
+            "$C = \\frac{9(F - 32)}{5}$",
+            "$C = \\frac{5F}{9} + 32$"
+          ],
+          "answer": "$C = \\frac{5(F - 32)}{9}$",
+          "explanation": "Subtract 32, multiply by 5, divide by 9.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $v$ in $v = u + at$ when $u = 5$, $a = 2$, $t = 3$.",
+          "options": [
+            "10",
+            "11",
+            "21",
+            "30"
+          ],
+          "answer": "11",
+          "explanation": "$5 + 6 = 11$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $F$ in $F = \\frac{9C}{5} + 32$ when $C = 25$.",
+          "options": [
+            "45",
+            "57",
+            "77",
+            "82"
+          ],
+          "answer": "77",
+          "explanation": "$\\frac{9 \\times 25}{5} + 32 = 45 + 32$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Factorise $2x^2 + 6x$.",
+          "options": [
+            "$2x(x + 3)$",
+            "$2(x^2 + 3)$",
+            "$x(2x + 3)$",
+            "$6x(x + 1)$"
+          ],
+          "answer": "$2x(x + 3)$",
+          "explanation": "The HCF of the terms is $2x$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$x^2 - 9 = (x - 3)(x + 3)$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Difference of two squares.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Factorise $x^2 + 5x + 6$.",
+          "options": [
+            "$(x + 2)(x + 3)$",
+            "$(x + 1)(x + 6)$",
+            "$(x - 2)(x - 3)$",
+            "$(x + 5)(x + 1)$"
+          ],
+          "answer": "$(x + 2)(x + 3)$",
+          "explanation": "2 and 3 multiply to 6 and add to 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $53^2 - 47^2$ without a calculator.",
+          "options": [
+            "36",
+            "600",
+            "6,000",
+            "100"
+          ],
+          "answer": "600",
+          "explanation": "$(53 - 47)(53 + 47) = 6 \\times 100$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.2.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "The simple interest formula is $I = \\frac{PRT}{100}$. (a) Make $R$ the subject. (b) Find the rate if GH₵3,000 earns GH₵540 interest in 2 years. (c) A square plot of side 15 m has a square well of side 5 m in it. Use factorisation to find the area of land around the well.",
+          "options": [],
+          "answer": "(a) $R = \\frac{100I}{PT}$. (b) $R = \\frac{100 \\times 540}{3000 \\times 2} = \\frac{54\\,000}{6000} = 9$, so 9% per year. (c) $15^2 - 5^2 = (15 - 5)(15 + 5) = 10 \\times 20 = 200 \\text{ m}^2$.",
+          "explanation": "Multiply by 100 and divide by $PT$; then use the difference of two squares.",
+          "difficulty": "hard",
+          "keywords": [
+            "R = 100I/PT",
+            "9%",
+            "(15 − 5)(15 + 5)",
+            "200 m²"
+          ],
+          "indicator_code": "JHS3.2.2.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Make $x$ the subject of $y = x + 7$.",
+        "options": [
+          "$x = y - 7$",
+          "$x = y + 7$",
+          "$x = 7y$",
+          "$x = 7 - y$"
+        ],
+        "answer": "$x = y - 7$",
+        "explanation": "Subtract 7.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Factorise $x^2 - 25$.",
+        "options": [
+          "$(x - 5)(x + 5)$",
+          "$(x - 5)^2$",
+          "$(x - 25)(x + 1)$",
+          "$x(x - 25)$"
+        ],
+        "answer": "$(x - 5)(x + 5)$",
+        "explanation": "Difference of two squares.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Make $w$ the subject of $P = 2l + 2w$.",
+        "options": [
+          "$w = \\frac{P - 2l}{2}$",
+          "$w = P - 2l$",
+          "$w = \\frac{P}{2} + l$",
+          "$w = 2P - l$"
+        ],
+        "answer": "$w = \\frac{P - 2l}{2}$",
+        "explanation": "Subtract $2l$, then divide by 2.",
+        "round": "general",
+        "time_limit_seconds": 40
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$A = lw$; find $A$ when $l = 7$, $w = 6$.",
+        "options": [],
+        "answer": "42",
+        "explanation": "$7 \\times 6$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$21^2 - 19^2 = ?$",
+        "options": [],
+        "answer": "80",
+        "explanation": "$(2)(40) = 80$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$x^2 + 9 = (x + 3)(x - 3)$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$(x + 3)(x - 3) = x^2 - 9$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$x^2 - x - 12 = (x - 4)(x + 3)$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$-4 \\times 3 = -12$ and $-4 + 3 = -1$.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Convert 30 °C to °F using $F = \\frac{9C}{5} + 32$.",
+        "options": [],
+        "answer": "86 °F",
+        "explanation": "$54 + 32 = 86$.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

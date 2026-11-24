@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_3_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Parallel lines and angles in triangles",
+    "content_standard_code": "JHS2.3.1.1",
+    "indicator_codes": [
+      "JHS2.3.1.1.1",
+      "JHS2.3.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 153–154)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:46:00.186Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Parallel Lines and Angles in Triangles",
+      "description": "Find corresponding, alternate and co-interior angles at parallel lines, and use triangle angle facts to find unknown angles.",
+      "objectives": [
+        "Identify and draw corresponding, alternate and co-interior angles.",
+        "Use angle facts for parallel lines to find unknown angles.",
+        "Use the angle sum of a triangle and the exterior angle property.",
+        "Use properties of isosceles and equilateral triangles to find angles."
+      ],
+      "chunks": [
+        {
+          "heading": "Parallel lines and a transversal",
+          "paragraphs": [
+            "<p>A <strong>transversal</strong> is a line that crosses two or more other lines. When it crosses two <strong>parallel</strong> lines, it makes eight angles that are linked in special ways.</p>",
+            "<p><strong>Corresponding angles</strong> are in matching positions at each crossing, making an F shape. They are <strong>equal</strong>: if one is 65°, so is the other.</p>",
+            "<p><strong>Alternate angles</strong> are on opposite sides of the transversal, between the parallel lines, making a Z shape. They are <strong>equal</strong>: if one is 112°, so is the other.</p>",
+            "<p><strong>Co-interior (allied) angles</strong> are on the same side of the transversal, between the parallel lines, making a C shape. They <strong>add up to 180°</strong>: if one is 70°, the other is 110°.</p>"
+          ]
+        },
+        {
+          "heading": "Using parallel-line facts",
+          "paragraphs": [
+            "<p>Always give a reason with each step, for example \"alternate angles\" or \"angles on a straight line\".</p>",
+            "<p><strong>Example:</strong> two corresponding angles are $x$ and $(2x - 40)°$. Corresponding angles are equal, so $2x - 40 = x$, giving $x = 40°$.</p>",
+            "<p>Railway tracks, the lines of an exercise book and the edges of a ruler are everyday parallel lines; a road crossing a railway acts as a transversal.</p>"
+          ]
+        },
+        {
+          "heading": "Angles in a triangle",
+          "paragraphs": [
+            "<p>The interior angles of every triangle add up to <strong>180°</strong>. You can show this by drawing a line through one vertex parallel to the opposite side: the two alternate angles and the top angle sit on a straight line.</p>",
+            "<p><strong>Example:</strong> two angles are 47° and 68°. The third is $180° - 47° - 68° = 65°$.</p>",
+            "<p>An <strong>exterior angle</strong> (made by extending one side) equals the <strong>sum of the two interior opposite angles</strong>. If the exterior angle is 130° and one opposite angle is 55°, the other is $130° - 55° = 75°$.</p>"
+          ]
+        },
+        {
+          "heading": "Special triangles",
+          "paragraphs": [
+            "<p>An <strong>isosceles</strong> triangle has two equal sides and two equal base angles. If the angle between the equal sides is 40°, each base angle is $(180° - 40°) \\div 2 = 70°$.</p>",
+            "<p>An <strong>equilateral</strong> triangle has three equal sides and three angles of 60° each.</p>",
+            "<p>Angles given as expressions: if a triangle's angles are $x$, $2x$ and $3x$, then $6x = 180°$, so $x = 30°$ and the angles are 30°, 60° and 90°.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Transversal",
+          "meaning": "A line that crosses two or more lines."
+        },
+        {
+          "term": "Corresponding angles",
+          "meaning": "Angles in matching positions at parallel lines (F shape); they are equal."
+        },
+        {
+          "term": "Alternate angles",
+          "meaning": "Angles on opposite sides of a transversal between parallel lines (Z shape); they are equal."
+        },
+        {
+          "term": "Co-interior angles",
+          "meaning": "Angles on the same side between parallel lines (C shape); they sum to 180°."
+        },
+        {
+          "term": "Exterior angle",
+          "meaning": "The angle between one side of a triangle and the extension of the next side."
+        },
+        {
+          "term": "Isosceles triangle",
+          "meaning": "A triangle with two equal sides and two equal angles."
+        }
+      ],
+      "summary_points": [
+        "Corresponding (F) and alternate (Z) angles are equal; co-interior (C) angles add to 180°.",
+        "Angles in a triangle add to 180°.",
+        "An exterior angle equals the sum of the two interior opposite angles.",
+        "Isosceles: equal base angles; equilateral: all angles 60°."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which letter shape shows corresponding angles?",
+          "options": [
+            "F",
+            "Z",
+            "C",
+            "X"
+          ],
+          "answer": "F",
+          "explanation": "Corresponding angles sit in matching positions, like the arms of an F."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A triangle has angles of 90° and 35°. Find the third angle.",
+          "options": [
+            "45°",
+            "55°",
+            "65°",
+            "125°"
+          ],
+          "answer": "55°",
+          "explanation": "$180 - 90 - 35 = 55$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Co-interior angles between parallel lines add up to 180°.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "They are supplementary."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is the size of each angle in an equilateral triangle?",
+          "options": [],
+          "answer": "60°",
+          "explanation": "$180° \\div 3 = 60°$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two alternate angles between parallel lines: one is 112°. What is the other?",
+          "options": [
+            "68°",
+            "112°",
+            "248°",
+            "90°"
+          ],
+          "answer": "112°",
+          "explanation": "Alternate angles are equal."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Parallel Lines and Triangles",
+      "description": "Ten questions on angle facts at parallel lines and in triangles.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A transversal crosses two parallel lines. One angle is 65°. What is the corresponding angle?",
+          "options": [
+            "25°",
+            "65°",
+            "115°",
+            "295°"
+          ],
+          "answer": "65°",
+          "explanation": "Corresponding angles are equal.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Alternate angles are found in which letter shape?",
+          "options": [
+            "F",
+            "Z",
+            "C",
+            "T"
+          ],
+          "answer": "Z",
+          "explanation": "They lie inside the Z formed by the parallel lines and the transversal.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "One of two co-interior angles is 70°. Find the other.",
+          "options": [
+            "20°",
+            "70°",
+            "110°",
+            "290°"
+          ],
+          "answer": "110°",
+          "explanation": "Co-interior angles add to 180°.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Alternate angles between parallel lines add up to 180°.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Alternate angles are equal; co-interior angles add to 180°.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two corresponding angles at parallel lines are $x$ and $(2x - 40)°$. Find $x$.",
+          "options": [
+            "20°",
+            "40°",
+            "60°",
+            "80°"
+          ],
+          "answer": "40°",
+          "explanation": "$2x - 40 = x$, so $x = 40$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two angles of a triangle are 47° and 68°. Find the third.",
+          "options": [
+            "55°",
+            "65°",
+            "75°",
+            "115°"
+          ],
+          "answer": "65°",
+          "explanation": "$180 - 47 - 68 = 65$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In an isosceles triangle, the angle between the equal sides is 40°. Find each base angle.",
+          "options": [
+            "40°",
+            "70°",
+            "80°",
+            "140°"
+          ],
+          "answer": "70°",
+          "explanation": "$(180 - 40) \\div 2 = 70$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An exterior angle of a triangle is 130°. One interior opposite angle is 55°. Find the other interior opposite angle.",
+          "options": [
+            "50°",
+            "75°",
+            "125°",
+            "185°"
+          ],
+          "answer": "75°",
+          "explanation": "Exterior angle = sum of interior opposite angles: $130 - 55 = 75$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The angles of a triangle are $x$, $2x$ and $3x$. What is the largest angle?",
+          "options": [
+            "60°",
+            "75°",
+            "90°",
+            "120°"
+          ],
+          "answer": "90°",
+          "explanation": "$6x = 180$, $x = 30$; largest $= 3x = 90°$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "In triangle PQR, side PQ is extended to S. Angle RQS $= 118°$, angle P $= 2y$ and angle R $= (y + 13)°$. (a) Find $y$, giving a reason. (b) Find all three interior angles and check they add to 180°.",
+          "options": [],
+          "answer": "(a) The exterior angle equals the sum of the interior opposite angles: $2y + y + 13 = 118$, so $3y = 105$ and $y = 35$. (b) P $= 70°$, R $= 48°$, PQR $= 180° - 118° = 62°$; $70 + 48 + 62 = 180$. ✔",
+          "explanation": "Use the exterior angle property, then angles on a straight line.",
+          "difficulty": "hard",
+          "keywords": [
+            "exterior angle = sum of interior opposite",
+            "y = 35",
+            "70°, 48°, 62°",
+            "180°"
+          ],
+          "indicator_code": "JHS2.3.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The angles of a triangle add up to:",
+        "options": [
+          "90°",
+          "180°",
+          "270°",
+          "360°"
+        ],
+        "answer": "180°",
+        "explanation": "This is true for every triangle.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Each base angle of a right-angled isosceles triangle is:",
+        "options": [
+          "30°",
+          "45°",
+          "60°",
+          "90°"
+        ],
+        "answer": "45°",
+        "explanation": "$(180 - 90) \\div 2 = 45$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is each exterior angle of an equilateral triangle?",
+        "options": [
+          "60°",
+          "90°",
+          "120°",
+          "180°"
+        ],
+        "answer": "120°",
+        "explanation": "$180° - 60° = 120°$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A triangle has angles 60° and 70°. Third angle?",
+        "options": [],
+        "answer": "50°",
+        "explanation": "$180 - 130 = 50$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "The corresponding angle to 80° at parallel lines?",
+        "options": [],
+        "answer": "80°",
+        "explanation": "Corresponding angles are equal.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A triangle can have two right angles.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Two right angles already make 180°, leaving nothing for the third angle.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Vertically opposite angles are equal.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They are both supplementary to the same angle.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A roof truss is an isosceles triangle. The angle at the top, between the two equal rafters, is 110°. What angle does each rafter make with the horizontal beam?",
+        "options": [],
+        "answer": "35°",
+        "explanation": "$(180 - 110) \\div 2 = 35$.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

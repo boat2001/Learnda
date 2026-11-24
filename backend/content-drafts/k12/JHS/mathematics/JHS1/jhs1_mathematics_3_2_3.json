@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_mathematics_3_2_3",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Bearings and vectors",
+    "content_standard_code": "JHS1.3.2.3",
+    "indicator_codes": [
+      "JHS1.3.2.3.1",
+      "JHS1.3.2.3.2",
+      "JHS1.3.2.3.3",
+      "JHS1.3.2.3.4",
+      "JHS1.3.2.3.5"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 97–101)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T02:41:05.119Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Bearings and Vectors",
+      "description": "Describe directions with three-figure bearings, find back bearings, and write vectors in column and magnitude–bearing form.",
+      "objectives": [
+        "Describe the bearing of one point from another as a three-figure bearing.",
+        "Find the back bearing of a given bearing.",
+        "Distinguish between scalar and vector quantities.",
+        "Write a vector in column form and find its magnitude and direction.",
+        "Convert between column form and magnitude–bearing form."
+      ],
+      "chunks": [
+        {
+          "heading": "Three-figure bearings",
+          "paragraphs": [
+            "<p>A <strong>bearing</strong> gives a direction as an angle measured <strong>clockwise from north</strong>. It is always written with three figures, so 45° is written 045°.</p><table><tr><th>Direction</th><th>Bearing</th></tr><tr><td>North</td><td>000°</td></tr><tr><td>North-east</td><td>045°</td></tr><tr><td>East</td><td>090°</td></tr><tr><td>South-east</td><td>135°</td></tr><tr><td>South</td><td>180°</td></tr><tr><td>South-west</td><td>225°</td></tr><tr><td>West</td><td>270°</td></tr><tr><td>North-west</td><td>315°</td></tr></table>",
+            "<p>To find the bearing of B <em>from</em> A: stand at A, draw a north line, and measure clockwise from north to the line AB. The word <em>from</em> tells you where to stand.</p>"
+          ]
+        },
+        {
+          "heading": "Back bearings",
+          "paragraphs": [
+            "<p>The <strong>back bearing</strong> is the direction for the return journey: the bearing of A from B. It points the opposite way, so it differs by 180°.</p>",
+            "<p>If the bearing is <strong>less than 180°</strong>, add 180°: the back bearing of 060° is 240°. If the bearing is <strong>more than 180°</strong>, subtract 180°: the back bearing of 300° is 120°.</p>",
+            "<p>A fishing boat leaves Elmina on a bearing of 135°. To sail straight back, it must steer on $135° + 180° = 315°$.</p>"
+          ]
+        },
+        {
+          "heading": "Scalars and vectors",
+          "paragraphs": [
+            "<p>A <strong>scalar</strong> has size (magnitude) only: mass (50 kg), time (3 hours), distance (12 km), speed (60 km/h) and temperature (30 °C).</p>",
+            "<p>A <strong>vector</strong> has size <em>and</em> direction: displacement (12 km on a bearing of 090°), velocity (60 km/h due north) and force (a push of 20 newtons downwards).</p>",
+            "<p>Distance is a scalar, but displacement is a vector: walking 2 km to the market and 2 km back is a distance of 4 km but a displacement of zero, because you end where you started.</p>"
+          ]
+        },
+        {
+          "heading": "Column vectors and magnitude",
+          "paragraphs": [
+            "<p>A <strong>column vector</strong> $\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ means: move $x$ units across (right if positive, left if negative) and $y$ units up (down if negative). So $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ is 3 right and 4 up.</p>",
+            "<p>The <strong>magnitude</strong> (length) of $\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ is $\\sqrt{x^2 + y^2}$, because the vector is the slanting side of a right-angled triangle. For $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$: $\\sqrt{9 + 16} = \\sqrt{25} = 5$. For $\\begin{pmatrix} -6 \\\\ 8 \\end{pmatrix}$: $\\sqrt{36 + 64} = 10$.</p>",
+            "<p>The <strong>direction</strong> can be given as a bearing, measured clockwise from north (straight up the page). On a scale drawing, $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ measures about 037° with a protractor.</p>"
+          ]
+        },
+        {
+          "heading": "Magnitude–bearing form",
+          "paragraphs": [
+            "<p>A vector can also be written as (magnitude, bearing). Vectors along the axes are easy to convert:</p><ul><li>$\\begin{pmatrix} 0 \\\\ 5 \\end{pmatrix} = (5, 000°)$</li><li>$\\begin{pmatrix} 10 \\\\ 0 \\end{pmatrix} = (10, 090°)$</li><li>$\\begin{pmatrix} 0 \\\\ -6 \\end{pmatrix} = (6, 180°)$</li><li>$\\begin{pmatrix} -3 \\\\ 0 \\end{pmatrix} = (3, 270°)$</li></ul>",
+            "<p>To go back, draw the vector at the given bearing and length, then read off how far across and up it goes. For example $(7, 180°)$ is 7 units straight down, which is $\\begin{pmatrix} 0 \\\\ -7 \\end{pmatrix}$.</p>",
+            "<p>A vector such as $\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}$ goes equally right and up, so its bearing is 045°, and its magnitude is $\\sqrt{32} \\approx 5.66$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Bearing",
+          "meaning": "A direction measured clockwise from north, written with three figures."
+        },
+        {
+          "term": "Back bearing",
+          "meaning": "The bearing for the opposite direction; it differs by 180°."
+        },
+        {
+          "term": "Scalar",
+          "meaning": "A quantity with size only."
+        },
+        {
+          "term": "Vector",
+          "meaning": "A quantity with size and direction."
+        },
+        {
+          "term": "Column vector",
+          "meaning": "A vector written $\\begin{pmatrix} x \\\\ y \\end{pmatrix}$, giving movement across and up."
+        },
+        {
+          "term": "Magnitude",
+          "meaning": "The size or length of a vector, $\\sqrt{x^2 + y^2}$."
+        }
+      ],
+      "summary_points": [
+        "Bearings are measured clockwise from north and written with three figures.",
+        "Back bearing: add 180° if the bearing is under 180°, subtract 180° if over.",
+        "Scalars have size only; vectors have size and direction.",
+        "The magnitude of $\\begin{pmatrix} x \\\\ y \\end{pmatrix}$ is $\\sqrt{x^2 + y^2}$.",
+        "Axis vectors convert directly: up is 000°, right 090°, down 180°, left 270°."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the three-figure bearing of due east?",
+          "options": [
+            "000°",
+            "090°",
+            "180°",
+            "270°"
+          ],
+          "answer": "090°",
+          "explanation": "East is a quarter turn clockwise from north."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the back bearing of 300°?",
+          "options": [
+            "060°",
+            "120°",
+            "480°",
+            "240°"
+          ],
+          "answer": "120°",
+          "explanation": "300° is more than 180°, so subtract 180°."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Force is a vector quantity.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "A force has a size and a direction."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find the magnitude of $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$.",
+          "options": [],
+          "answer": "5",
+          "explanation": "$\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write $(10, 090°)$ as a column vector.",
+          "options": [
+            "$\\begin{pmatrix} 0 \\\\ 10 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 10 \\\\ 0 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -10 \\\\ 0 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 0 \\\\ -10 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 10 \\\\ 0 \\end{pmatrix}$",
+          "explanation": "A bearing of 090° is due east: 10 units right, 0 up."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Bearings and Vectors",
+      "description": "Ten questions on bearings, back bearings, scalars and vectors.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the three-figure bearing of due west?",
+          "options": [
+            "090°",
+            "180°",
+            "270°",
+            "360°"
+          ],
+          "answer": "270°",
+          "explanation": "West is three quarter turns clockwise from north.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Town B is south-east of town A. What is the bearing of B from A?",
+          "options": [
+            "045°",
+            "135°",
+            "225°",
+            "315°"
+          ],
+          "answer": "135°",
+          "explanation": "South-east is halfway between east (090°) and south (180°).",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the back bearing of 060°?",
+          "options": [
+            "120°",
+            "240°",
+            "300°",
+            "030°"
+          ],
+          "answer": "240°",
+          "explanation": "060° is less than 180°, so add 180°.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The bearing of A from B is 290°. What is the bearing of B from A?",
+          "options": [
+            "070°",
+            "110°",
+            "200°",
+            "470°"
+          ],
+          "answer": "110°",
+          "explanation": "290° is more than 180°, so subtract 180°.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is a vector quantity?",
+          "options": [
+            "Mass",
+            "Time",
+            "Displacement",
+            "Temperature"
+          ],
+          "answer": "Displacement",
+          "explanation": "Displacement has both a size and a direction.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Speed is a scalar quantity.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Speed has size only; velocity is the vector.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the magnitude of $\\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}$.",
+          "options": [
+            "10",
+            "14",
+            "48",
+            "100"
+          ],
+          "answer": "10",
+          "explanation": "$\\sqrt{36 + 64} = \\sqrt{100} = 10$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the magnitude of $\\begin{pmatrix} -5 \\\\ 12 \\end{pmatrix}$.",
+          "options": [
+            "7",
+            "13",
+            "17",
+            "169"
+          ],
+          "answer": "13",
+          "explanation": "$\\sqrt{25 + 144} = \\sqrt{169} = 13$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write $\\begin{pmatrix} 0 \\\\ -7 \\end{pmatrix}$ in magnitude–bearing form.",
+          "options": [
+            "$(7, 000°)$",
+            "$(7, 090°)$",
+            "$(7, 180°)$",
+            "$(-7, 000°)$"
+          ],
+          "answer": "$(7, 180°)$",
+          "explanation": "It points straight down (south), with length 7.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.2.3.5"
+        },
+        {
+          "type": "theory",
+          "prompt": "A cyclist rides 6 km on a bearing of 090°, then 8 km on a bearing of 000°. (a) Write each stage as a column vector. (b) Find the total displacement as a column vector. (c) Find the distance from the start to the finish. (d) What is the back bearing of the first stage?",
+          "options": [],
+          "answer": "(a) $\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}$ and $\\begin{pmatrix} 0 \\\\ 8 \\end{pmatrix}$. (b) $\\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}$. (c) $\\sqrt{36 + 64} = 10$ km. (d) $090° + 180° = 270°$.",
+          "explanation": "East is $+x$ and north is $+y$; add the vectors, then use $\\sqrt{x^2 + y^2}$.",
+          "difficulty": "hard",
+          "keywords": [
+            "(6, 0) and (0, 8)",
+            "(6, 8)",
+            "10 km",
+            "270°"
+          ],
+          "indicator_code": "JHS1.3.2.3.5"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the bearing of south-west?",
+        "options": [
+          "135°",
+          "180°",
+          "225°",
+          "315°"
+        ],
+        "answer": "225°",
+        "explanation": "Halfway between south (180°) and west (270°).",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which of these is a scalar?",
+        "options": [
+          "Velocity",
+          "Force",
+          "Time",
+          "Displacement"
+        ],
+        "answer": "Time",
+        "explanation": "Time has size only.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the magnitude of $\\begin{pmatrix} 0 \\\\ 9 \\end{pmatrix}$?",
+        "options": [
+          "0",
+          "9",
+          "81",
+          "3"
+        ],
+        "answer": "9",
+        "explanation": "It moves 9 units straight up.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Bearing of due north?",
+        "options": [],
+        "answer": "000°",
+        "explanation": "North is the starting direction.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Back bearing of 180°?",
+        "options": [],
+        "answer": "000°",
+        "explanation": "The opposite of south is north.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Bearings are measured anticlockwise from north.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Bearings are measured clockwise from north.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The vector $\\begin{pmatrix} -2 \\\\ 0 \\end{pmatrix}$ points due west.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "A negative $x$ with no $y$ moves left, which is west.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A canoe leaves Ada on a bearing of 045° to reach an island. On what bearing must it travel to come straight back?",
+        "options": [],
+        "answer": "225°",
+        "explanation": "045° is less than 180°, so the back bearing is $045° + 180° = 225°$.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

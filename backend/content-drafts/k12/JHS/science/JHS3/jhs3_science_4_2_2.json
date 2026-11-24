@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_4_2_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Forward and reverse bias",
+    "content_standard_code": "JHS3.4.2.2",
+    "indicator_codes": [
+      "JHS3.4.2.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 146–146)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:13:39.751Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Forward and Reverse Bias",
+      "description": "Describe forward and reverse bias of diodes and LEDs, and explain how resistors, diodes, LEDs and capacitors work together in electronic circuits.",
+      "objectives": [
+        "Describe a diode and an LED and identify their terminals.",
+        "Explain forward bias and reverse bias.",
+        "Explain the roles of resistors and capacitors in a circuit.",
+        "Calculate a suitable series resistor for an LED."
+      ],
+      "chunks": [
+        {
+          "heading": "Diodes and LEDs",
+          "paragraphs": [
+            "<p>A <strong>diode</strong> is a semiconductor component that lets current flow in <strong>one direction only</strong>, like a one-way valve. It has two terminals: the <strong>anode</strong> (+, p-side) and the <strong>cathode</strong> (−, n-side), marked by a band on the body. Its symbol is an arrow pointing to a bar; current flows in the direction of the arrow.</p>",
+            "<p>A <strong>light-emitting diode (LED)</strong> is a diode that gives out light when current flows through it. Its longer leg is usually the anode, and the flat edge on the rim marks the cathode. LEDs are used in torches, indicator lights, traffic lights, screens and street lamps because they are efficient and last long.</p>"
+          ]
+        },
+        {
+          "heading": "Forward bias and reverse bias",
+          "paragraphs": [
+            "<ul><li><strong>Forward bias:</strong> anode connected towards the positive terminal and cathode towards the negative. The diode has low resistance and <strong>conducts</strong>; an LED lights up. A silicon diode needs about 0.7 V across it to start conducting; a red LED about 2 V.</li><li><strong>Reverse bias:</strong> anode towards negative and cathode towards positive. The diode has very high resistance and almost <strong>no current</strong> flows; an LED stays off.</li></ul>",
+            "<p>Uses of this one-way behaviour: protecting circuits if a battery is put in the wrong way, and <strong>rectification</strong>, changing alternating current (AC) to direct current (DC) in phone chargers and power supplies.</p>"
+          ]
+        },
+        {
+          "heading": "Resistors and capacitors",
+          "paragraphs": [
+            "<ul><li>A <strong>resistor</strong> limits current. An LED must always have a resistor in series; otherwise too much current flows and it burns out.</li><li>A <strong>capacitor</strong> stores electric charge. It charges up when connected to a supply and can release the charge later. Once charged, it blocks steady DC but lets changing signals pass. Uses: smoothing the output of rectifiers, camera flashes, timing circuits (a capacitor charging through a resistor sets a delay).</li><li>An <strong>electrolytic capacitor</strong> has + and − leads and must be connected the right way round.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Working together: choosing an LED resistor",
+          "paragraphs": [
+            "<p>In a simple indicator circuit, a battery, a resistor and an LED are in series, with the LED forward-biased. The resistor takes the extra voltage:</p><p>$$R = \\frac{V_{\\text{supply}} - V_{\\text{LED}}}{I}$$</p><p><strong>Example:</strong> a 9 V battery, an LED needing 2 V and a safe current of 0.02 A (20 mA): $R = \\dfrac{9 - 2}{0.02} = 350$ Ω. Choose the nearest standard value above, e.g. 390 Ω.</p>",
+            "<p>Adding a capacitor across the LED makes it fade out slowly after the switch is opened, as the capacitor discharges through it.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Diode",
+          "meaning": "A component allowing current in one direction only."
+        },
+        {
+          "term": "Forward bias",
+          "meaning": "Anode to positive, cathode to negative; the diode conducts."
+        },
+        {
+          "term": "Reverse bias",
+          "meaning": "Anode to negative, cathode to positive; the diode blocks current."
+        },
+        {
+          "term": "Capacitor",
+          "meaning": "A component that stores electric charge."
+        },
+        {
+          "term": "Rectification",
+          "meaning": "Converting AC to DC using diodes."
+        }
+      ],
+      "summary_points": [
+        "Diodes conduct only when forward-biased; LEDs then give light.",
+        "Reverse bias gives very high resistance and almost no current.",
+        "A series resistor protects an LED: $R = (V_{\\text{supply}} - V_{\\text{LED}}) \\div I$.",
+        "Capacitors store charge and are used for smoothing, flashes and timing."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In forward bias, the anode is connected towards the:",
+          "options": [
+            "Positive terminal",
+            "Negative terminal",
+            "Earth only",
+            "Capacitor"
+          ],
+          "answer": "Positive terminal",
+          "explanation": "Then the diode conducts."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why does an LED need a series resistor?",
+          "options": [
+            "To limit the current so it does not burn out",
+            "To make it brighter than possible",
+            "To store charge",
+            "To change AC to DC"
+          ],
+          "answer": "To limit the current so it does not burn out",
+          "explanation": "LEDs have low resistance when on."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A reverse-biased LED lights brightly.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Almost no current flows."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the component that stores electric charge.",
+          "options": [],
+          "answer": "Capacitor",
+          "explanation": "Used in flashes and smoothing."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Changing AC to DC is called:",
+          "options": [
+            "Rectification",
+            "Amplification",
+            "Refraction",
+            "Resistance"
+          ],
+          "answer": "Rectification",
+          "explanation": "Done with diodes."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Forward and Reverse Bias",
+      "description": "Ten questions, including BECE-style items, on diodes, LEDs, resistors and capacitors.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A diode allows current to flow:",
+          "options": [
+            "In one direction only",
+            "In both directions equally",
+            "Only when it is cold",
+            "Only with AC"
+          ],
+          "answer": "In one direction only",
+          "explanation": "Like a one-way valve.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On a diode, the cathode is usually marked by:",
+          "options": [
+            "A band on the body",
+            "A longer leg",
+            "A red colour",
+            "A small hole"
+          ],
+          "answer": "A band on the body",
+          "explanation": "The band shows the cathode end.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An LED in a torch does not light although the battery is new. The most likely reason is:",
+          "options": [
+            "The LED is reverse-biased",
+            "The LED is forward-biased",
+            "The resistor is too small",
+            "The battery has too much energy"
+          ],
+          "answer": "The LED is reverse-biased",
+          "explanation": "Reverse it and it will light.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 5 V supply powers an LED that needs 2 V at 0.015 A. What series resistance is required?",
+          "options": [
+            "200 Ω",
+            "333 Ω",
+            "133 Ω",
+            "75 Ω"
+          ],
+          "answer": "200 Ω",
+          "explanation": "$R = (5 - 2) \\div 0.015 = 200$ Ω.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A forward-biased diode has low resistance.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It conducts.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "About what voltage must be across a silicon diode before it conducts well?",
+          "options": [
+            "0.7 V",
+            "7 V",
+            "70 V",
+            "0.007 V"
+          ],
+          "answer": "0.7 V",
+          "explanation": "Its forward voltage.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which component smooths the output of a rectifier in a phone charger?",
+          "options": [
+            "Capacitor",
+            "LED",
+            "Switch",
+            "Fuse"
+          ],
+          "answer": "Capacitor",
+          "explanation": "It stores and releases charge.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A capacitor is connected across an LED. When the switch is opened, the LED:",
+          "options": [
+            "Fades out slowly",
+            "Goes off instantly and cannot relight",
+            "Becomes brighter forever",
+            "Explodes"
+          ],
+          "answer": "Fades out slowly",
+          "explanation": "The capacitor discharges through it.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A diode can protect a circuit if a battery is inserted the wrong way round.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It blocks reverse current.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Using a battery, a switch, a resistor and an LED, describe circuits that show forward bias and reverse bias, stating what you would observe in each. (b) Explain why the resistor is necessary and calculate a suitable value for a 6 V battery and an LED needing 2 V at 0.02 A. (c) State one use each of a diode and a capacitor.",
+          "options": [],
+          "answer": "(a) Forward bias: connect the battery, switch, resistor and LED in series with the LED's anode (longer leg) towards the positive terminal; when the switch is closed the LED lights. Reverse bias: turn the LED round so the anode is towards the negative terminal; the LED does not light because almost no current flows. (b) The resistor limits the current; without it the LED would draw too much current and burn out. $R = (6 - 2) \\div 0.02 = 200$ Ω. (c) Diode: rectifying AC to DC in a charger (or reverse-polarity protection). Capacitor: smoothing DC, camera flash or a timing circuit.",
+          "explanation": "Correct circuits, observations, calculation and uses.",
+          "difficulty": "hard",
+          "keywords": [
+            "anode to positive",
+            "lights",
+            "reversed does not light",
+            "limit current",
+            "200 Ω",
+            "rectifier",
+            "smoothing"
+          ],
+          "indicator_code": "JHS3.4.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "LED stands for:",
+        "options": [
+          "Light-emitting diode",
+          "Low-energy device",
+          "Light electric detector",
+          "Long-end diode"
+        ],
+        "answer": "Light-emitting diode",
+        "explanation": "It gives light.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The longer leg of an LED is usually the:",
+        "options": [
+          "Anode",
+          "Cathode",
+          "Earth",
+          "Gate"
+        ],
+        "answer": "Anode",
+        "explanation": "Connect it towards +.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which component limits current?",
+        "options": [
+          "Resistor",
+          "Capacitor",
+          "LED",
+          "Cell"
+        ],
+        "answer": "Resistor",
+        "explanation": "It opposes current.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Bias in which a diode conducts?",
+        "options": [],
+        "answer": "Forward bias",
+        "explanation": "Anode to +.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Converting AC to DC?",
+        "options": [],
+        "answer": "Rectification",
+        "explanation": "Uses diodes.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Electrolytic capacitors can be connected either way round.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They have + and − leads.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A diode is like a one-way valve for current.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "It conducts one way.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A 12 V supply, LED needing 2 V, safe current 0.025 A. Find the series resistor.",
+        "options": [],
+        "answer": "400 Ω",
+        "explanation": "$(12 - 2) \\div 0.025 = 400$.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

@@ -4,6 +4,8 @@
   .landing-hero > .bee-lesson { width: calc(100% + 1rem); max-width: 30rem; }
   .bee-lesson > svg { aspect-ratio: 480 / 340; }
 }
+[data-theme="dark"] .bee-lesson__speech-text { fill: #fff; }
+.bee-lesson__speech-text { animation: greet-word-in .4s ease-out; }
 .bee-lesson__trail { fill: none; stroke: var(--brand-amber); stroke-width: 3; stroke-dasharray: 4 9; stroke-linecap: round; }
 .bee-lesson__bee { animation: bee-lesson-hover 3s ease-in-out infinite; }
 .bee-lesson__wing { transform-box: fill-box; transform-origin: center; animation: bee-lesson-flutter .24s ease-in-out infinite alternate; }

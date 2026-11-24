@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_4_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Probability of two independent events",
+    "content_standard_code": "JHS2.4.2.1",
+    "indicator_codes": [
+      "JHS2.4.2.1.1",
+      "JHS2.4.2.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 191–193)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:52:37.016Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Probability of Two Independent Events",
+      "description": "Carry out experiments with two independent events, list the sample space, and find probabilities using tables and tree diagrams.",
+      "objectives": [
+        "Explain what independent events are and what \"with replacement\" means.",
+        "List the sample space of two events using a list, table or tree diagram.",
+        "Calculate probabilities of combined events and express them as fractions, decimals, percentages or ratios."
+      ],
+      "chunks": [
+        {
+          "heading": "Independent events",
+          "paragraphs": [
+            "<p>Two events are <strong>independent</strong> if the result of one does not affect the other. Tossing a coin and rolling a die are independent: the coin landing on heads does not change the chance of rolling a 6.</p>",
+            "<p>In a bag of 3 red and 2 blue bottle tops, drawing <strong>with replacement</strong> means the first top is put back before the second draw. The bag is the same each time, so the two draws are independent.</p>"
+          ]
+        },
+        {
+          "heading": "Listing the sample space",
+          "paragraphs": [
+            "<p>The <strong>sample space</strong> is the list of all possible outcomes. For two coins: $\\{HH, HT, TH, TT\\}$, which is 4 outcomes.</p>",
+            "<p>A table (outcome grid) is clearest for a coin and a die: 2 rows × 6 columns = 12 outcomes, from H1, H2, …, H6 to T1, …, T6. For two dice there are $6 \\times 6 = 36$ outcomes.</p>",
+            "<p>When outcomes are equally likely, $P = \\frac{\\text{favourable outcomes}}{\\text{total outcomes}}$. Two coins: $P(TT) = \\frac{1}{4}$, $P(\\text{exactly one head}) = \\frac{2}{4} = \\frac{1}{2}$. Coin and die: $P(H \\text{ and } 6) = \\frac{1}{12}$.</p>"
+          ]
+        },
+        {
+          "heading": "The multiplication rule and tree diagrams",
+          "paragraphs": [
+            "<p>For independent events, $P(A \\text{ and } B) = P(A) \\times P(B)$. Check: $P(H) \\times P(6) = \\frac{1}{2} \\times \\frac{1}{6} = \\frac{1}{12}$. ✔</p>",
+            "<p>A <strong>tree diagram</strong> shows each stage as a set of branches labelled with probabilities. For two draws from the bag (3 red, 2 blue, with replacement), each draw has branches R ($\\frac{3}{5}$) and B ($\\frac{2}{5}$). Multiply along a path:</p><ul><li>$P(R, R) = \\frac{3}{5} \\times \\frac{3}{5} = \\frac{9}{25}$</li><li>$P(B, B) = \\frac{2}{5} \\times \\frac{2}{5} = \\frac{4}{25}$</li><li>$P(\\text{one of each}) = P(R, B) + P(B, R) = \\frac{6}{25} + \\frac{6}{25} = \\frac{12}{25}$</li></ul>",
+            "<p>Check: $\\frac{9}{25} + \\frac{4}{25} + \\frac{12}{25} = 1$. The probabilities of all the paths always add up to 1.</p>"
+          ]
+        },
+        {
+          "heading": "Expressing probabilities",
+          "paragraphs": [
+            "<p>$P(R, R) = \\frac{9}{25} = 0.36 = 36\\%$, or the ratio $9 : 25$ of favourable to all outcomes. $P(\\text{one of each}) = \\frac{12}{25} = 0.48 = 48\\%$.</p>",
+            "<p>With two dice, 6 of the 36 outcomes have a sum of 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), so $P(\\text{sum } 7) = \\frac{6}{36} = \\frac{1}{6}$. Only (6, 6) sums to 12, so $P(\\text{sum } 12) = \\frac{1}{36}$.</p>",
+            "<p>An experiment lets you compare theory with results: draw a bottle top, record it, replace it, draw again, and repeat 50 times. The fraction of RR results should come close to 0.36.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Independent events",
+          "meaning": "Events where the outcome of one does not affect the other."
+        },
+        {
+          "term": "With replacement",
+          "meaning": "Putting an item back before the next draw, so the probabilities stay the same."
+        },
+        {
+          "term": "Sample space",
+          "meaning": "The set of all possible outcomes of an experiment."
+        },
+        {
+          "term": "Tree diagram",
+          "meaning": "A branching diagram showing the outcomes and probabilities at each stage."
+        },
+        {
+          "term": "Combined event",
+          "meaning": "An event made of two or more outcomes, such as \"head and 6\"."
+        }
+      ],
+      "summary_points": [
+        "Independent: one result does not affect the other.",
+        "List the sample space with a list, table or tree diagram.",
+        "$P(A \\text{ and } B) = P(A) \\times P(B)$ for independent events.",
+        "Multiply along branches; add the paths you want; all paths total 1."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many outcomes are there when two dice are rolled?",
+          "options": [
+            "12",
+            "18",
+            "36",
+            "64"
+          ],
+          "answer": "36",
+          "explanation": "$6 \\times 6 = 36$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two coins are tossed. What is $P(\\text{two tails})$?",
+          "options": [
+            "$\\frac{1}{2}$",
+            "$\\frac{1}{3}$",
+            "$\\frac{1}{4}$",
+            "$\\frac{3}{4}$"
+          ],
+          "answer": "$\\frac{1}{4}$",
+          "explanation": "TT is one of 4 outcomes."
+        },
+        {
+          "type": "true_false",
+          "prompt": "For independent events, $P(A \\text{ and } B) = P(A) \\times P(B)$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "This is the multiplication rule."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A bag has 3 red and 2 blue tops. Two are drawn with replacement. Find $P(\\text{blue, blue})$.",
+          "options": [],
+          "answer": "$\\frac{4}{25}$",
+          "explanation": "$\\frac{2}{5} \\times \\frac{2}{5}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two dice are rolled. What is the probability that the sum is 12?",
+          "options": [
+            "$\\frac{1}{6}$",
+            "$\\frac{1}{12}$",
+            "$\\frac{1}{36}$",
+            "$\\frac{2}{36}$"
+          ],
+          "answer": "$\\frac{1}{36}$",
+          "explanation": "Only (6, 6) gives 12."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Two Independent Events",
+      "description": "Ten questions on sample spaces, tree diagrams and combined probabilities.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A coin is tossed and a die is rolled. How many outcomes are in the sample space?",
+          "options": [
+            "6",
+            "8",
+            "12",
+            "36"
+          ],
+          "answer": "12",
+          "explanation": "$2 \\times 6 = 12$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the sample space for tossing two coins?",
+          "options": [
+            "$\\{HH, HT, TH, TT\\}$",
+            "$\\{HH, TT\\}$",
+            "$\\{H, T\\}$",
+            "$\\{HH, HT, TT\\}$"
+          ],
+          "answer": "$\\{HH, HT, TH, TT\\}$",
+          "explanation": "HT and TH are different outcomes.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Bottle tops are drawn from a bag \"with replacement\". What does this mean?",
+          "options": [
+            "Each top is put back before the next draw, so the draws are independent",
+            "The top is kept, so the bag changes",
+            "A new bag is used each time",
+            "Two tops are drawn at once"
+          ],
+          "answer": "Each top is put back before the next draw, so the draws are independent",
+          "explanation": "Replacing keeps the bag, and so the probabilities, the same.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A coin is tossed and a die rolled. Find $P(\\text{head and } 6)$.",
+          "options": [
+            "$\\frac{1}{6}$",
+            "$\\frac{1}{8}$",
+            "$\\frac{1}{12}$",
+            "$\\frac{2}{3}$"
+          ],
+          "answer": "$\\frac{1}{12}$",
+          "explanation": "$\\frac{1}{2} \\times \\frac{1}{6}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bag has 3 red and 2 blue tops. Two are drawn with replacement. Find $P(\\text{red, red})$.",
+          "options": [
+            "$\\frac{9}{25}$",
+            "$\\frac{6}{25}$",
+            "$\\frac{3}{5}$",
+            "$\\frac{6}{10}$"
+          ],
+          "answer": "$\\frac{9}{25}$",
+          "explanation": "$\\frac{3}{5} \\times \\frac{3}{5}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "With the same bag, what is the probability of getting one red and one blue (in either order), as a percentage?",
+          "options": [
+            "24%",
+            "36%",
+            "48%",
+            "50%"
+          ],
+          "answer": "48%",
+          "explanation": "$\\frac{6}{25} + \\frac{6}{25} = \\frac{12}{25} = 48\\%$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When two coins are tossed, the probability of exactly one head is 0.5.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "HT and TH are 2 of the 4 outcomes.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two dice are rolled. What is the probability that the sum is 7?",
+          "options": [
+            "$\\frac{1}{6}$",
+            "$\\frac{7}{36}$",
+            "$\\frac{1}{12}$",
+            "$\\frac{1}{7}$"
+          ],
+          "answer": "$\\frac{1}{6}$",
+          "explanation": "6 of the 36 outcomes sum to 7.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two dice are rolled. What is the probability of a double (both dice the same), to 1 decimal place as a percentage?",
+          "options": [
+            "8.3%",
+            "16.7%",
+            "33.3%",
+            "6.0%"
+          ],
+          "answer": "16.7%",
+          "explanation": "6 doubles out of 36: $\\frac{1}{6} \\approx 16.7\\%$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A spinner has three equal sections coloured red, green and yellow. It is spun and a coin is tossed. (a) List the sample space. (b) Describe a tree diagram for this experiment. (c) Find $P(\\text{red and head})$ as a fraction and a percentage. (d) Find $P(\\text{not green and tail})$ as a fraction and a decimal.",
+          "options": [],
+          "answer": "(a) RH, RT, GH, GT, YH, YT (6 outcomes). (b) Three first branches (R, G, Y, each $\\frac{1}{3}$), each followed by two branches (H, T, each $\\frac{1}{2}$). (c) $\\frac{1}{3} \\times \\frac{1}{2} = \\frac{1}{6} \\approx 16.7\\%$. (d) $\\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{3} \\approx 0.33$.",
+          "explanation": "List all pairs; multiply along branches.",
+          "difficulty": "hard",
+          "keywords": [
+            "6 outcomes",
+            "branches 1/3 and 1/2",
+            "1/6",
+            "1/3"
+          ],
+          "indicator_code": "JHS2.4.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Two coins are tossed. What is $P(HH)$?",
+        "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{1}{3}$",
+          "$\\frac{1}{4}$",
+          "1"
+        ],
+        "answer": "$\\frac{1}{4}$",
+        "explanation": "$\\frac{1}{2} \\times \\frac{1}{2}$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A die is rolled twice. What is $P(6 \\text{ then } 6)$?",
+        "options": [
+          "$\\frac{1}{6}$",
+          "$\\frac{1}{12}$",
+          "$\\frac{1}{36}$",
+          "$\\frac{2}{6}$"
+        ],
+        "answer": "$\\frac{1}{36}$",
+        "explanation": "$\\frac{1}{6} \\times \\frac{1}{6}$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many outcomes are there when three coins are tossed?",
+        "options": [
+          "3",
+          "6",
+          "8",
+          "9"
+        ],
+        "answer": "8",
+        "explanation": "$2 \\times 2 \\times 2 = 8$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Probability of a tail on one fair coin, as a percentage?",
+        "options": [],
+        "answer": "50%",
+        "explanation": "$\\frac{1}{2} = 50\\%$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Coin and die together: how many outcomes?",
+        "options": [],
+        "answer": "12",
+        "explanation": "$2 \\times 6$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Drawing without replacement keeps the probabilities the same for the second draw.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Without replacement the bag changes, so the probabilities change.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "true_false",
+        "prompt": "The probabilities on branches coming from one point of a tree diagram add up to 1.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They cover every possible outcome of that stage.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "The probability that a school bus is late on any day is 0.2, independently of other days. What is the probability it is on time on both Monday and Tuesday?",
+        "options": [],
+        "answer": "0.64",
+        "explanation": "On time each day: $1 - 0.2 = 0.8$; $0.8 \\times 0.8 = 0.64$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

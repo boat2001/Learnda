@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_2_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Algebraic Expressions",
+    "content_standard_code": "B5.2.2.1",
+    "indicator_codes": [
+      "B5.2.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 111–111)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:39:26.372Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Algebraic Expressions",
+      "description": "Understand algebraic expressions as mathematical phrases made of letters standing for numbers, numbers and operation signs. Write expressions from word phrases and work out their values.",
+      "objectives": [
+        "Explain what a variable and an algebraic expression are.",
+        "Write expressions from word phrases.",
+        "Find the value of an expression when the letter is given.",
+        "Tell an expression apart from an equation."
+      ],
+      "chunks": [
+        {
+          "heading": "Letters stand for numbers",
+          "paragraphs": [
+            "<p>A <strong>variable</strong> is a letter that stands for a number we do not know or that can change. An <strong>algebraic expression</strong> is a mathematical phrase with variables, numbers and operation signs – but <em>no equals sign</em>.</p><ul><li>$n + 5$ — 'a number plus 5'</li><li>$3k$ — '3 times k' (we leave out the × sign)</li><li>$\\tfrac{m}{4}$ or $m \\div 4$ — 'm shared by 4'</li><li>$2x - 1$ — 'one less than twice x'</li></ul><p>An expression like $3k$ has a <strong>coefficient</strong> 3 (the number multiplying the letter). In $2x - 1$, the 1 is a <strong>constant</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "From words to expressions",
+          "paragraphs": [
+            "<table><tr><th>Words</th><th>Expression</th></tr><tr><td>Seven more than p</td><td>$p + 7$</td></tr><tr><td>Four less than y</td><td>$y - 4$</td></tr><tr><td>Twice a number n</td><td>$2n$</td></tr><tr><td>A number t divided by 3</td><td>$\\tfrac{t}{3}$</td></tr><tr><td>Three times b, plus 2</td><td>$3b + 2$</td></tr><tr><td>The cost of x pens at GH₵2 each</td><td>$2x$</td></tr><tr><td>Ama's age in 5 years if she is a years now</td><td>$a + 5$</td></tr></table><p>Careful: 'four less than y' is $y - 4$, not $4 - y$.</p>"
+          ]
+        },
+        {
+          "heading": "Working out the value",
+          "paragraphs": [
+            "<p><strong>Substitute</strong>: replace the letter with the number, then calculate.</p><ul><li>If $n = 6$: $n + 5 = 11$; $3n = 18$; $2n - 1 = 11$; $\\tfrac{n}{2} = 3$.</li><li>If $x = 4$ and $y = 3$: $x + y = 7$; $2x + y = 11$; $xy = 12$.</li></ul><p>Example: A taxi charges GH₵5 to start plus GH₵3 per km. Expression for $k$ km: $5 + 3k$. For 6 km: $5 + 18 = $ GH₵23.</p><p><strong>Expression or equation?</strong> $3n + 2$ is an expression. $3n + 2 = 14$ is an equation (it has =).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "variable",
+          "meaning": "a letter that stands for a number"
+        },
+        {
+          "term": "algebraic expression",
+          "meaning": "a phrase with letters, numbers and operations but no equals sign"
+        },
+        {
+          "term": "coefficient",
+          "meaning": "the number multiplying a variable, e.g. 3 in 3k"
+        },
+        {
+          "term": "constant",
+          "meaning": "a number on its own in an expression"
+        },
+        {
+          "term": "substitute",
+          "meaning": "replace a letter with a number"
+        }
+      ],
+      "summary_points": [
+        "Letters (variables) stand for numbers.",
+        "3k means 3 × k; m/4 means m ÷ 4.",
+        "'Four less than y' is y − 4.",
+        "Substitute the value of the letter, then calculate.",
+        "An expression has no equals sign; an equation does."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 'eight more than m'.",
+          "options": [
+            "m + 8",
+            "8m",
+            "m − 8",
+            "8 − m"
+          ],
+          "answer": "m + 8",
+          "explanation": "More → add."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $k = 4$, what is $5k$?",
+          "options": [
+            "20",
+            "9",
+            "54",
+            "1"
+          ],
+          "answer": "20",
+          "explanation": "5 × 4."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$2x + 3$ is an equation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "No equals sign."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write 'six less than y'.",
+          "options": [],
+          "answer": "y − 6",
+          "explanation": "Take 6 from y."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Algebraic Expressions",
+      "description": "Ten questions on writing and evaluating algebraic expressions.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an algebraic expression?",
+          "options": [
+            "4n − 1",
+            "4n − 1 = 7",
+            "12",
+            "5 + 3 = 8"
+          ],
+          "answer": "4n − 1",
+          "explanation": "Letters and numbers, no =.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 'three times a number p'.",
+          "options": [
+            "3p",
+            "p + 3",
+            "p − 3",
+            "p/3"
+          ],
+          "answer": "3p",
+          "explanation": "Times.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 'a number h divided by 5, then add 2'.",
+          "options": [
+            "h/5 + 2",
+            "5h + 2",
+            "(h + 2)/5",
+            "h − 5 + 2"
+          ],
+          "answer": "h/5 + 2",
+          "explanation": "Divide, then add.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In $7y + 4$, the coefficient of y is 7.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "7 multiplies y.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $a = 9$, what is $a - 4$?",
+          "options": [
+            "5",
+            "13",
+            "36",
+            "−5"
+          ],
+          "answer": "5",
+          "explanation": "9 − 4.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $n = 7$, what is $3n + 2$?",
+          "options": [
+            "23",
+            "12",
+            "37",
+            "21"
+          ],
+          "answer": "23",
+          "explanation": "21 + 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $x = 5$ and $y = 2$, what is $2x + 3y$?",
+          "options": [
+            "16",
+            "10",
+            "13",
+            "25"
+          ],
+          "answer": "16",
+          "explanation": "10 + 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Pencils cost GH₵3 each. Which expression gives the cost of p pencils and a GH₵10 bag?",
+          "options": [
+            "3p + 10",
+            "3 + p + 10",
+            "10p + 3",
+            "13p"
+          ],
+          "answer": "3p + 10",
+          "explanation": "Pencils plus bag.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kofi is k years old. His father is 4 times as old plus 2 years. Which expression gives the father's age?",
+          "options": [
+            "4k + 2",
+            "k + 4 + 2",
+            "4(k + 2)",
+            "2k + 4"
+          ],
+          "answer": "4k + 2",
+          "explanation": "Times 4, plus 2.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.2.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the difference between an expression and an equation with one example each. (b) Write expressions for: 'nine less than w'; 'half of m'; 'five times t, minus 3'. (c) A phone plan costs GH₵15 a month plus GH₵2 for each GB of data. Write an expression for the cost with d GB and find the cost when d = 8.",
+          "options": [],
+          "answer": "(a) An expression has letters, numbers and operations but no equals sign, e.g. 2n + 5; an equation states that two things are equal, e.g. 2n + 5 = 11. (b) w − 9; m/2; 5t − 3. (c) 15 + 2d; when d = 8: 15 + 16 = GH₵31.",
+          "explanation": "Clear definitions, correct expressions and evaluation earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "no equals sign",
+            "w − 9",
+            "m/2",
+            "5t − 3",
+            "15 + 2d",
+            "GH₵31"
+          ],
+          "indicator_code": "B5.2.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "If $y = 3$, $4y = $ ?",
+        "options": [
+          "12",
+          "7",
+          "43",
+          "1"
+        ],
+        "answer": "12",
+        "explanation": "4 × 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Double x' is:",
+        "options": [
+          "2x",
+          "x + 2",
+          "x²",
+          "x/2"
+        ],
+        "answer": "2x",
+        "explanation": "× 2.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "If $m = 10$, $\\tfrac{m}{2} + 1 = $ ?",
+        "options": [
+          "6",
+          "5",
+          "11",
+          "21"
+        ],
+        "answer": "6",
+        "explanation": "5 + 1.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write 'p plus q'.",
+        "options": [],
+        "answer": "p + q",
+        "explanation": "Add.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "If $n = 0$, what is $5n + 7$?",
+        "options": [],
+        "answer": "7",
+        "explanation": "0 + 7.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "'Three less than x' is $3 - x$.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is x − 3.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$ab$ means a × b.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Multiplication sign left out.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A rectangle is (l) cm long and 3 cm wide. Which expression gives its perimeter?",
+        "options": [
+          "2l + 6",
+          "3l",
+          "l + 3",
+          "6l"
+        ],
+        "answer": "2l + 6",
+        "explanation": "2 × (l + 3).",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

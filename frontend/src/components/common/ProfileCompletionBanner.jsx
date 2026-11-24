@@ -58,7 +58,7 @@ export default function ProfileCompletionBanner() {
     <div className="supporter-banner" role="complementary" aria-label="Complete your profile">
       <div className="supporter-banner__inner">
         <p className="supporter-banner__text">
-          Tell us <strong>which class you are in</strong> to see your lessons.
+          Tell us <strong>{user?.account_type === 'guardian' ? 'your child’s class' : 'which class you are in'}</strong> to open the right lessons.
         </p>
         <button type="button" className="supporter-banner__cta" onClick={handleAdd}>
           Choose class

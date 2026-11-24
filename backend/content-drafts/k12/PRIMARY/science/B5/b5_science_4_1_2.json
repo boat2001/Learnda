@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_science_4_1_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 3",
+    "topic_title": "Heat and temperature",
+    "content_standard_code": "B5.4.1.2",
+    "indicator_codes": [
+      "B5.4.1.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 48–48)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:24:19.973Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Heat and Temperature",
+      "description": "Understand the difference and relationship between heat (a form of energy that flows) and temperature (how hot or cold something is), measure temperature with a thermometer, and see how heat flows from hot to cold.",
+      "objectives": [
+        "Explain the meaning of heat and temperature.",
+        "Describe the relationship between heat and temperature.",
+        "Measure temperature using a thermometer.",
+        "Explain that heat flows from hotter to colder objects."
+      ],
+      "chunks": [
+        {
+          "heading": "Heat versus temperature",
+          "paragraphs": [
+            "<p><strong>Heat</strong> is a form of energy that flows from a hotter object to a colder one. Its unit is the <em>joule (J)</em>.</p><p><strong>Temperature</strong> is a measure of how hot or cold something is. It is measured with a <strong>thermometer</strong> in degrees Celsius (°C).</p><p><strong>Relationship</strong>: when an object gains heat, its temperature usually rises; when it loses heat, its temperature falls. A big pot of water needs much more heat than a small cup to reach the same temperature – so heat and temperature are linked but not the same.</p>"
+          ]
+        },
+        {
+          "heading": "Measuring temperature",
+          "paragraphs": [
+            "<p>A liquid-in-glass thermometer has a thin glass tube with a liquid (alcohol or mercury) in a bulb. When heated, the liquid expands and rises up the scale.</p><ul><li>Hold the thermometer by the top, not the bulb.</li><li>Put the bulb in the substance; wait until the level stops moving.</li><li>Read at eye level.</li></ul><p>Useful temperatures: water freezes 0 °C; normal body temperature about 37 °C; a hot afternoon in Tamale about 38 °C; water boils 100 °C. A clinical thermometer measures body temperature; a fever is above about 37.5 °C.</p>"
+          ]
+        },
+        {
+          "heading": "Heat flows from hot to cold",
+          "paragraphs": [
+            "<ul><li>A hot cup of tea left on a table cools down – heat flows into the cooler air.</li><li>Ice in a drink melts – heat flows from the drink into the ice, so the drink gets colder.</li><li>Holding a cold bottle makes your hand feel cold – heat leaves your hand.</li></ul><p>Heat stops flowing when both objects reach the <strong>same temperature</strong>.</p><p>Experiment: put a hot water bottle and a cold one in contact. Measure both every 2 minutes: the hot one cools and the cold one warms until they are equal.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "heat",
+          "meaning": "energy that flows from a hotter to a colder object"
+        },
+        {
+          "term": "temperature",
+          "meaning": "a measure of how hot or cold something is"
+        },
+        {
+          "term": "thermometer",
+          "meaning": "an instrument for measuring temperature"
+        },
+        {
+          "term": "degree Celsius (°C)",
+          "meaning": "the unit used to measure temperature"
+        },
+        {
+          "term": "joule (J)",
+          "meaning": "the unit of energy, including heat"
+        }
+      ],
+      "summary_points": [
+        "Heat is energy; temperature is how hot or cold.",
+        "Adding heat usually raises temperature.",
+        "Thermometers measure temperature in °C.",
+        "Heat flows from hot to cold until temperatures are equal.",
+        "Body temperature is about 37 °C."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Temperature is measured with a:",
+          "options": [
+            "thermometer",
+            "ruler",
+            "scale",
+            "clock"
+          ],
+          "answer": "thermometer",
+          "explanation": "Instrument."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Heat flows from:",
+          "options": [
+            "hot to cold",
+            "cold to hot",
+            "nowhere",
+            "only up"
+          ],
+          "answer": "hot to cold",
+          "explanation": "Direction."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Heat and temperature mean exactly the same thing.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Energy vs measure."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Normal human body temperature?",
+          "options": [],
+          "answer": "About 37 °C",
+          "explanation": "Healthy."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Heat and Temperature",
+      "description": "Ten questions on heat, temperature and heat flow.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The unit of temperature is:",
+          "options": [
+            "degree Celsius",
+            "joule",
+            "metre",
+            "litre"
+          ],
+          "answer": "degree Celsius",
+          "explanation": "°C.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When water in a pot gains heat, its temperature:",
+          "options": [
+            "rises",
+            "falls",
+            "stays at zero",
+            "disappears"
+          ],
+          "answer": "rises",
+          "explanation": "Relationship.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A hot cup of tea cools because heat flows from it into the air.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Hot to cold.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why does a big pot of water take longer to boil than a cup?",
+          "options": [
+            "It needs more heat to reach the same temperature",
+            "It has a lower boiling point",
+            "Big pots are cold",
+            "Cups boil at 50 °C"
+          ],
+          "answer": "It needs more heat to reach the same temperature",
+          "explanation": "More water.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When does heat stop flowing between two objects?",
+          "options": [
+            "When they reach the same temperature",
+            "When one is very cold",
+            "After one second",
+            "Never"
+          ],
+          "answer": "When they reach the same temperature",
+          "explanation": "Equilibrium.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should you hold a thermometer by the top?",
+          "options": [
+            "So your hand's heat does not affect the reading",
+            "It is lighter there",
+            "The bulb is sharp",
+            "To make it hotter"
+          ],
+          "answer": "So your hand's heat does not affect the reading",
+          "explanation": "Accurate reading.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Ice in a drink gets heat from the drink, making the drink colder.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Heat flows to ice.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A child's temperature reads 39 °C. This suggests:",
+          "options": [
+            "a fever",
+            "normal health",
+            "very cold body",
+            "a broken thermometer"
+          ],
+          "answer": "a fever",
+          "explanation": "Above 37.5 °C.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Water at 80 °C is mixed with an equal amount at 20 °C. About what is the final temperature?",
+          "options": [
+            "50 °C",
+            "100 °C",
+            "20 °C",
+            "60 °C"
+          ],
+          "answer": "50 °C",
+          "explanation": "Average of equal amounts.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the difference between heat and temperature, with their units. (b) Describe how to use a thermometer correctly. (c) Explain, with an example, what happens when a hot object touches a cold object.",
+          "options": [],
+          "answer": "(a) Heat is energy that flows from hotter to colder objects, measured in joules; temperature is how hot or cold something is, measured in °C with a thermometer. (b) Hold by the top; place the bulb in the substance; wait until the level stops; read at eye level. (c) Heat flows from the hot object to the cold one; the hot one cools and the cold one warms until they reach the same temperature, e.g. a hot drink cools in a room, or ice cools a drink.",
+          "explanation": "A clear distinction, correct method and heat-flow explanation earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "energy",
+            "joules",
+            "°C",
+            "thermometer",
+            "eye level",
+            "hot to cold",
+            "same temperature"
+          ],
+          "indicator_code": "B5.4.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Water boils at:",
+        "options": [
+          "100 °C",
+          "0 °C",
+          "37 °C",
+          "50 °C"
+        ],
+        "answer": "100 °C",
+        "explanation": "Sea level.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Unit of heat energy:",
+        "options": [
+          "joule",
+          "°C",
+          "metre",
+          "kilogram"
+        ],
+        "answer": "joule",
+        "explanation": "J.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Liquid in a thermometer rises when it:",
+        "options": [
+          "expands on heating",
+          "freezes",
+          "evaporates",
+          "dissolves"
+        ],
+        "answer": "expands on heating",
+        "explanation": "Expansion.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Freezing point of water?",
+        "options": [],
+        "answer": "0 °C",
+        "explanation": "Ice.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Instrument for body temperature?",
+        "options": [],
+        "answer": "Clinical thermometer",
+        "explanation": "Medical.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Heat can flow from a cold object to a hot one by itself.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Hot to cold.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Temperature tells how hot or cold something is.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Definition.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Morning temperature 24 °C rises to 35 °C at 2 pm. By how many degrees did it rise?",
+        "options": [
+          "11 °C",
+          "59 °C",
+          "9 °C",
+          "13 °C"
+        ],
+        "answer": "11 °C",
+        "explanation": "35 − 24.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

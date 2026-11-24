@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_1_2_5",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Word problems as number sentences",
+    "content_standard_code": "B5.1.2.5",
+    "indicator_codes": [
+      "B5.1.2.5.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 91–91)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:35:17.609Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Word Problems as Number Sentences",
+      "description": "Turn multi-step word problems into number sentences with brackets, follow the order of operations, and solve problems that use all four operations.",
+      "objectives": [
+        "Write a multi-step word problem as a single number sentence.",
+        "Use brackets to show which step comes first.",
+        "Follow the order of operations to work out a number sentence.",
+        "Solve and check multi-step word problems."
+      ],
+      "chunks": [
+        {
+          "heading": "Order of operations",
+          "paragraphs": [
+            "<p>When a number sentence has more than one operation, work in this order:</p><ol><li><strong>B</strong>rackets first</li><li>then <strong>D</strong>ivision and <strong>M</strong>ultiplication (left to right)</li><li>then <strong>A</strong>ddition and <strong>S</strong>ubtraction (left to right)</li></ol><p>Remember <strong>BODMAS</strong>.</p><ul><li>$20 + 5 \\times 4 = 20 + 20 = 40$ (not 100)</li><li>$(20 + 5) \\times 4 = 25 \\times 4 = 100$</li><li>$36 \\div 4 - 2 = 9 - 2 = 7$</li></ul>"
+          ]
+        },
+        {
+          "heading": "Writing number sentences",
+          "paragraphs": [
+            "<p><strong>Problem</strong>: Kofi buys 4 exercise books at GH₵12 each and a pen for GH₵5. He pays with GH₵60. What is his change?</p><p>Number sentence: $60 - (4 \\times 12 + 5)$ = $60 - (48 + 5)$ = $60 - 53$ = <strong>GH₵7</strong>.</p><p><strong>Problem</strong>: A school has 3 classes of 42 learners and 2 classes of 38. They sit in groups of 8. How many groups?</p><p>$(3 \\times 42 + 2 \\times 38) \\div 8 = (126 + 76) \\div 8 = 202 \\div 8 = 25$ r 2 → <strong>26 groups</strong> (the last group has 2).</p>"
+          ]
+        },
+        {
+          "heading": "Checking",
+          "paragraphs": [
+            "<p>Check by working backwards or estimating.</p><p>Kofi: books + pen + change should equal 60: $48 + 5 + 7 = 60$ ✓.</p><p>Common mistakes:</p><ul><li>Working left to right without BODMAS: $60 - 4 \\times 12$ is not $56 \\times 12$.</li><li>Forgetting brackets around the total cost.</li><li>Not answering the actual question (e.g. giving the total cost instead of the change).</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "number sentence",
+          "meaning": "a calculation written with numbers and symbols"
+        },
+        {
+          "term": "brackets",
+          "meaning": "( ) – show the part to work out first"
+        },
+        {
+          "term": "BODMAS",
+          "meaning": "the order of operations: brackets, of, division, multiplication, addition, subtraction"
+        },
+        {
+          "term": "multi-step",
+          "meaning": "needing two or more operations"
+        },
+        {
+          "term": "change",
+          "meaning": "money returned after paying"
+        }
+      ],
+      "summary_points": [
+        "Do brackets first, then × and ÷, then + and −.",
+        "Use brackets to group a total before subtracting it.",
+        "Write the whole problem as one number sentence.",
+        "Decide what to do with any remainder.",
+        "Check by working backwards."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$15 + 3 \\times 5 = $ ?",
+          "options": [
+            "30",
+            "90",
+            "23",
+            "45"
+          ],
+          "answer": "30",
+          "explanation": "15 + 15."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$(15 + 3) \\times 5 = $ ?",
+          "options": [
+            "90",
+            "30",
+            "23",
+            "75"
+          ],
+          "answer": "90",
+          "explanation": "18 × 5."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$48 \\div (6 + 2) = 6$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "48 ÷ 8."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write a number sentence: 5 bags of 20 oranges shared among 4 people.",
+          "options": [],
+          "answer": "(5 × 20) ÷ 4 = 25",
+          "explanation": "100 ÷ 4."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Number Sentences for Word Problems",
+      "description": "Ten multi-step word problems and order-of-operations questions.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$50 - 8 \\times 5 = $ ?",
+          "options": [
+            "10",
+            "210",
+            "42",
+            "45"
+          ],
+          "answer": "10",
+          "explanation": "50 − 40.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$(50 - 8) \\times 5 = $ ?",
+          "options": [
+            "210",
+            "10",
+            "42",
+            "250"
+          ],
+          "answer": "210",
+          "explanation": "42 × 5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$100 \\div 4 + 6 = 31$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "25 + 6.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Esi buys 3 tins of milk at GH₵9 each and bread for GH₵15. Which sentence gives her total cost?",
+          "options": [
+            "3 × 9 + 15",
+            "(3 + 9) × 15",
+            "3 + 9 + 15",
+            "3 × (9 + 15)"
+          ],
+          "answer": "3 × 9 + 15",
+          "explanation": "27 + 15 = 42.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the sentence above, what change does Esi get from GH₵50?",
+          "options": [
+            "GH₵8",
+            "GH₵42",
+            "GH₵12",
+            "GH₵18"
+          ],
+          "answer": "GH₵8",
+          "explanation": "50 − 42.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A farmer harvests 245 tubers of yam on Monday and 175 on Tuesday. He packs them in bags of 20. How many bags?",
+          "options": [
+            "21",
+            "20",
+            "42",
+            "19"
+          ],
+          "answer": "21",
+          "explanation": "(245 + 175) ÷ 20 = 420 ÷ 20.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "4 friends share GH₵180 equally. Each then spends GH₵18. How much does each have left?",
+          "options": [
+            "GH₵27",
+            "GH₵45",
+            "GH₵162",
+            "GH₵36"
+          ],
+          "answer": "GH₵27",
+          "explanation": "180 ÷ 4 − 18.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$6 + 4 \\times 3 - 2 = 28$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "6 + 12 − 2 = 16.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bus carries 48 learners per trip. 3 schools send 125, 97 and 114 learners. How many trips are needed?",
+          "options": [
+            "7",
+            "6",
+            "8",
+            "336"
+          ],
+          "answer": "7",
+          "explanation": "336 ÷ 48 = 7.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.5.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Mr Owusu buys 6 bags of cement at GH₵95 each and 4 bundles of rods at GH₵140 each. He pays GH₵1,000 now and the rest later. (a) Write one number sentence for the amount still owed. (b) Work it out using the order of operations. (c) Check your answer.",
+          "options": [],
+          "answer": "(a) (6 × 95 + 4 × 140) − 1,000. (b) 6 × 95 = 570; 4 × 140 = 560; 570 + 560 = 1,130; 1,130 − 1,000 = 130, so he still owes GH₵130. (c) 1,000 + 130 = 1,130 = 570 + 560 ✓.",
+          "explanation": "A correct sentence, correct BODMAS working and a check earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "6 × 95",
+            "4 × 140",
+            "570",
+            "560",
+            "1,130",
+            "GH₵130"
+          ],
+          "indicator_code": "B5.1.2.5.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$8 + 2 \\times 3 = $ ?",
+        "options": [
+          "14",
+          "30",
+          "13",
+          "24"
+        ],
+        "answer": "14",
+        "explanation": "8 + 6.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$(8 + 2) \\times 3 = $ ?",
+        "options": [
+          "30",
+          "14",
+          "24",
+          "13"
+        ],
+        "answer": "30",
+        "explanation": "10 × 3.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$24 \\div 4 \\times 2 = $ ?",
+        "options": [
+          "12",
+          "3",
+          "48",
+          "8"
+        ],
+        "answer": "12",
+        "explanation": "Left to right: 6 × 2.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$100 - 10 \\times 5$?",
+        "options": [],
+        "answer": "50",
+        "explanation": "100 − 50.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$(9 + 6) \\div 3$?",
+        "options": [],
+        "answer": "5",
+        "explanation": "15 ÷ 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "In BODMAS, addition always comes before multiplication.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "× before +.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$7 \\times (4 - 4) = 0$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "7 × 0.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ticket prices: adults GH₵20, children GH₵12. A family of 2 adults and 3 children pays with GH₵100. Change?",
+        "options": [
+          "GH₵24",
+          "GH₵36",
+          "GH₵76",
+          "GH₵64"
+        ],
+        "answer": "GH₵24",
+        "explanation": "100 − (40 + 36).",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

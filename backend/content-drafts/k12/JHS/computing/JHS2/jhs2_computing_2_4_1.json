@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_computing_2_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 2",
+    "topic_title": "Spreadsheets: functions and complex formulas",
+    "content_standard_code": "JHS2.2.4.1",
+    "indicator_codes": [
+      "JHS2.2.4.1.1",
+      "JHS2.2.4.1.2",
+      "JHS2.2.4.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 61–61)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-22T04:38:32.241Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Spreadsheets: Functions, Complex Formulas and References",
+      "description": "Use built-in functions including IF, ROUND, COUNTIF and SUMIF, build complex formulas with brackets and several operations, and copy formulas correctly using relative, absolute and mixed references.",
+      "objectives": [
+        "Use built-in functions for calculation, counting, rounding and decisions.",
+        "Build complex formulas that combine several operations and functions.",
+        "Explain relative, absolute and mixed cell references.",
+        "Copy formulas correctly using the fill handle."
+      ],
+      "chunks": [
+        {
+          "heading": "Built-in functions",
+          "paragraphs": [
+            "<table><tr><th>Function</th><th>Purpose</th><th>Example</th></tr><tr><td>SUM, AVERAGE, MAX, MIN</td><td>Total, mean, highest, lowest</td><td><code>=AVERAGE(C2:C41)</code></td></tr><tr><td>COUNT / COUNTA</td><td>Count numbers / non-empty cells</td><td><code>=COUNTA(A2:A41)</code></td></tr><tr><td>ROUND</td><td>Round to a number of decimal places</td><td><code>=ROUND(22.567,1)</code> gives 22.6</td></tr><tr><td>IF</td><td>Choose between two results based on a condition</td><td><code>=IF(E2&gt;=50,\"Pass\",\"Fail\")</code></td></tr><tr><td>COUNTIF</td><td>Count cells that meet a condition</td><td><code>=COUNTIF(E2:E41,\"&gt;=50\")</code></td></tr><tr><td>SUMIF</td><td>Add cells that meet a condition</td><td><code>=SUMIF(B2:B20,\"Rice\",D2:D20)</code></td></tr><tr><td>TODAY</td><td>Today's date</td><td><code>=TODAY()</code></td></tr></table><p>Use the <strong>Insert Function (fx)</strong> button or the Formulas tab to browse functions.</p>"
+          ]
+        },
+        {
+          "heading": "Complex formulas",
+          "paragraphs": [
+            "<p>Complex formulas combine several operators and functions. Excel follows BODMAS, so use brackets to control the order.</p><ul><li><strong>Weighted score:</strong> class score worth 30% and exam worth 70%: <code>=C2*0.3+D2*0.7</code>. If C2 = 80 and D2 = 60, the result is 24 + 42 = <strong>66</strong>.</li><li><strong>Average of two tests:</strong> <code>=(B2+C2)/2</code> – without brackets, <code>=B2+C2/2</code> would divide only C2.</li><li><strong>Function inside a formula:</strong> <code>=ROUND(AVERAGE(B2:F2),1)</code> rounds an average to one decimal place.</li><li><strong>Grade with IF:</strong> <code>=IF(G2&gt;=80,\"A\",IF(G2&gt;=60,\"B\",\"C\"))</code> (a nested IF).</li></ul>"
+          ]
+        },
+        {
+          "heading": "Relative, absolute and mixed references",
+          "paragraphs": [
+            "<ul><li><strong>Relative reference</strong> (e.g. <code>B2</code>): changes when copied. Copying <code>=B2*C2</code> down one row gives <code>=B3*C3</code>.</li><li><strong>Absolute reference</strong> (e.g. <code>$F$1</code>): the dollar signs lock the column and row so the reference does not change when copied. Use it for a single fixed value such as a tax rate or exchange rate stored in one cell.</li><li><strong>Mixed reference</strong> (e.g. <code>$F1</code> or <code>F$1</code>): locks only the column or only the row.</li></ul><p>Press <strong>F4</strong> after typing a reference to cycle through these types.</p><p><strong>Example:</strong> an example VAT rate of 0.15 is stored in F1. In D2 type <code>=B2*$F$1</code> and fill down. Each row uses its own price (B3, B4…) but always the same rate in F1. If B2 = 200, D2 = 30. Without the dollar signs, copying would wrongly change F1 to F2, F3…, giving zero or errors.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Function",
+          "meaning": "A built-in formula such as SUM or IF."
+        },
+        {
+          "term": "IF function",
+          "meaning": "Returns one value if a condition is true and another if false."
+        },
+        {
+          "term": "Relative reference",
+          "meaning": "A cell reference that changes when the formula is copied."
+        },
+        {
+          "term": "Absolute reference",
+          "meaning": "A cell reference locked with dollar signs so it stays fixed when copied."
+        },
+        {
+          "term": "Nested function",
+          "meaning": "A function used inside another function."
+        }
+      ],
+      "summary_points": [
+        "Functions: SUM, AVERAGE, MAX, MIN, COUNT, COUNTA, ROUND, IF, COUNTIF, SUMIF, TODAY.",
+        "Complex formulas combine operations; use brackets to control order.",
+        "Relative references change when copied; absolute references stay fixed; mixed lock one part.",
+        "Press F4 to switch reference types; use the fill handle to copy formulas."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which function counts how many pupils scored 50 or more?",
+          "options": [
+            "COUNTIF",
+            "SUM",
+            "ROUND",
+            "TODAY"
+          ],
+          "answer": "COUNTIF",
+          "explanation": "Conditional count."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does =ROUND(22.567,1) return?",
+          "options": [
+            "22.6",
+            "22.5",
+            "23",
+            "22.57"
+          ],
+          "answer": "22.6",
+          "explanation": "One decimal place."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A relative reference changes when a formula is copied to another row.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Adjusts."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which key cycles through relative, absolute and mixed references?",
+          "options": [],
+          "answer": "F4",
+          "explanation": "Toggle references."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which formula correctly averages B2 and C2?",
+          "options": [
+            "=(B2+C2)/2",
+            "=B2+C2/2",
+            "=B2/2+C2",
+            "=SUM(B2)/C2"
+          ],
+          "answer": "=(B2+C2)/2",
+          "explanation": "Brackets first."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Functions, Complex Formulas and References",
+      "description": "Ten BECE-style questions on built-in functions, complex formulas and copying references.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "If E2 contains 47, what does =IF(E2>=50,\"Pass\",\"Fail\") display?",
+          "options": [
+            "Fail",
+            "Pass",
+            "47",
+            "TRUE"
+          ],
+          "answer": "Fail",
+          "explanation": "47 is less than 50.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which function counts non-empty cells, including names?",
+          "options": [
+            "COUNTA",
+            "COUNT",
+            "SUM",
+            "MAX"
+          ],
+          "answer": "COUNTA",
+          "explanation": "Counts text too.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A shop list has item names in B2:B20 and amounts in D2:D20. Which formula totals the amounts for \"Rice\" only?",
+          "options": [
+            "=SUMIF(B2:B20,\"Rice\",D2:D20)",
+            "=SUM(D2:D20)",
+            "=COUNTIF(D2:D20,\"Rice\")",
+            "=IF(B2=\"Rice\")"
+          ],
+          "answer": "=SUMIF(B2:B20,\"Rice\",D2:D20)",
+          "explanation": "Conditional sum.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Class score C2 = 45 (30%) and exam D2 = 70 (70%). What does =C2*0.3+D2*0.7 give?",
+          "options": [
+            "62.5",
+            "115",
+            "57.5",
+            "34.5"
+          ],
+          "answer": "62.5",
+          "explanation": "13.5 + 49.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "B2 = 40 and C2 = 60. What does =B2+C2/2 give?",
+          "options": [
+            "70",
+            "50",
+            "100",
+            "35"
+          ],
+          "answer": "70",
+          "explanation": "Division first: 40 + 30.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does =IF(G2>=80,\"A\",IF(G2>=60,\"B\",\"C\")) return when G2 = 72?",
+          "options": [
+            "B",
+            "A",
+            "C",
+            "72"
+          ],
+          "answer": "B",
+          "explanation": "Not ≥80 but ≥60.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an absolute reference?",
+          "options": [
+            "\\$F\\$1",
+            "F1",
+            "\\$F1",
+            "F\\$1"
+          ],
+          "answer": "\\$F\\$1",
+          "explanation": "Both column and row are locked.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "D2 contains =B2*\\$F\\$1. After copying it to D5, the formula becomes:",
+          "options": [
+            "=B5*\\$F\\$1",
+            "=B5*\\$F\\$4",
+            "=B2*\\$F\\$1",
+            "=B5*F4"
+          ],
+          "answer": "=B5*\\$F\\$1",
+          "explanation": "B2 is relative; the locked F1 stays fixed.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Absolute references are useful for a single fixed value, such as a tax rate stored in one cell.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Locked reference.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A class mark sheet has names in A2:A31, class scores (out of 100) in B2:B31 and exam scores in C2:C31. (a) Write a formula in D2 for a final score worth 30% class and 70% exam, rounded to one decimal place. (b) Write formulas for: the class average of D2:D31; the highest final score; the number of pupils with a final score of 50 or more; a remark in E2 showing \"Pass\" or \"Fail\". (c) Suppose the 30% weight is stored in G1 and the 70% weight in H1. Rewrite the D2 formula using absolute references so it can be copied down, and explain why the dollar signs are needed. (d) If B2 = 80 and C2 = 60, calculate D2.",
+          "options": [],
+          "answer": "(a) =ROUND(B2*0.3+C2*0.7,1). (b) =AVERAGE(D2:D31); =MAX(D2:D31); =COUNTIF(D2:D31,\">=50\"); =IF(D2>=50,\"Pass\",\"Fail\"). (c) =ROUND(B2*\\$G\\$1+C2*\\$H\\$1,1). When copied down, B2 and C2 change to B3, C3… for each pupil, but the weights in G1 and H1 must stay fixed; the dollar signs lock them. Without them the references would move to G2, H2… (empty), giving wrong results. (d) 80 × 0.3 + 60 × 0.7 = 24 + 42 = 66.",
+          "explanation": "Correct functions, complex formula, references and calculation.",
+          "difficulty": "hard",
+          "keywords": [
+            "ROUND",
+            "weights 0.3/0.7",
+            "AVERAGE",
+            "MAX",
+            "COUNTIF",
+            "IF",
+            "absolute reference",
+            "copy down",
+            "66"
+          ],
+          "indicator_code": "JHS2.2.4.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which function returns today's date?",
+        "options": [
+          "TODAY()",
+          "DATE()",
+          "NOW_DAY()",
+          "CALENDAR()"
+        ],
+        "answer": "TODAY()",
+        "explanation": "Current date.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A function used inside another function is:",
+        "options": [
+          "nested",
+          "merged",
+          "absolute",
+          "relative"
+        ],
+        "answer": "nested",
+        "explanation": "Nesting.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which reference changes when copied?",
+        "options": [
+          "Relative",
+          "Absolute",
+          "Locked",
+          "Frozen"
+        ],
+        "answer": "Relative",
+        "explanation": "Adjusts.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "=ROUND(7.25,0)?",
+        "options": [],
+        "answer": "7",
+        "explanation": "Nearest whole number.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "=MAX of 12, 45, 33?",
+        "options": [],
+        "answer": "45",
+        "explanation": "Highest.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "COUNT counts cells containing text names.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Use COUNTA.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Brackets can change the result of a formula.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Order of operations.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Price B2 = 1,500 and an example tax rate of 5% is in F1. Write a formula for the price including tax that can be copied down, and give the result for B2.",
+        "options": [],
+        "answer": "=B2*(1+\\$F\\$1); GH₵1,575",
+        "explanation": "1,500 × 1.05.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

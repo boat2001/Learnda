@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_science_1_2_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 1",
+    "topic_title": "Forming and separating mixtures",
+    "content_standard_code": "B5.1.2.3",
+    "indicator_codes": [
+      "B5.1.2.3.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 41–41)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:16:58.637Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Forming and Separating Mixtures",
+      "description": "Form solid–liquid and liquid–liquid mixtures and separate them using filtration, decanting, evaporation, a separating funnel and distillation.",
+      "objectives": [
+        "Explain what a mixture is.",
+        "Form solid–liquid and liquid–liquid mixtures.",
+        "Choose a suitable method to separate a mixture.",
+        "Describe filtration, evaporation, decanting and using a separating funnel."
+      ],
+      "chunks": [
+        {
+          "heading": "Making mixtures",
+          "paragraphs": [
+            "<p>A <strong>mixture</strong> is two or more substances mixed together but not chemically joined, so they can be separated.</p><ul><li><strong>Solid–liquid, insoluble</strong>: sand in water, chalk dust in water, rice grains in water. The solid does not dissolve.</li><li><strong>Solid–liquid, soluble</strong>: salt or sugar in water forms a <em>solution</em> – the solid dissolves and cannot be seen.</li><li><strong>Liquid–liquid, immiscible</strong>: oil and water form layers.</li><li><strong>Liquid–liquid, miscible</strong>: alcohol and water mix completely.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Separating solid–liquid mixtures",
+          "paragraphs": [
+            "<ul><li><strong>Decanting</strong>: let heavy solids settle (sand in water), then pour off the liquid.</li><li><strong>Filtration</strong>: pour through filter paper or cloth in a funnel. The solid (residue) stays on the paper; the liquid (filtrate) passes through. Used for sand in water, or straining koko through a cloth.</li><li><strong>Evaporation</strong>: to get a dissolved solid back, heat the solution so the water evaporates. Salt is made from sea water this way in salt pans at Ada and Keta.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Separating liquid–liquid mixtures",
+          "paragraphs": [
+            "<ul><li><strong>Separating funnel</strong> (immiscible): let oil and water form layers, open the tap to drain the bottom layer (water), close it when the oil arrives.</li><li><strong>Distillation</strong> (miscible): heat alcohol and water; the alcohol boils first (lower boiling point), its vapour is cooled in a condenser and collected.</li></ul><table><tr><th>Mixture</th><th>Best method</th></tr><tr><td>Sand + water</td><td>filtration or decanting</td></tr><tr><td>Salt + water (to keep salt)</td><td>evaporation</td></tr><tr><td>Oil + water</td><td>separating funnel</td></tr><tr><td>Alcohol + water</td><td>distillation</td></tr></table>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "mixture",
+          "meaning": "substances mixed but not chemically joined"
+        },
+        {
+          "term": "solution",
+          "meaning": "a mixture where a solid has dissolved in a liquid"
+        },
+        {
+          "term": "filtration",
+          "meaning": "separating an insoluble solid from a liquid with a filter"
+        },
+        {
+          "term": "residue",
+          "meaning": "solid left on the filter paper"
+        },
+        {
+          "term": "filtrate",
+          "meaning": "liquid that passes through the filter"
+        },
+        {
+          "term": "evaporation",
+          "meaning": "heating a solution to remove the liquid and leave the solid"
+        }
+      ],
+      "summary_points": [
+        "Mixtures can be separated because substances are not joined.",
+        "Insoluble solid + liquid: decant or filter.",
+        "Dissolved solid: evaporate the liquid.",
+        "Immiscible liquids: separating funnel.",
+        "Miscible liquids: distillation."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Best way to separate sand from water?",
+          "options": [
+            "Filtration",
+            "Distillation",
+            "Magnetism",
+            "Freezing"
+          ],
+          "answer": "Filtration",
+          "explanation": "Insoluble solid."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How is salt obtained from sea water at Ada?",
+          "options": [
+            "Evaporation",
+            "Filtration",
+            "Decanting",
+            "Sieving"
+          ],
+          "answer": "Evaporation",
+          "explanation": "Salt pans."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The liquid that passes through filter paper is the filtrate.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Definition."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Method to separate oil and water?",
+          "options": [],
+          "answer": "Separating funnel (or decanting)",
+          "explanation": "Layers."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Forming and Separating Mixtures",
+      "description": "Ten questions on mixtures and separation methods.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Salt stirred into water forms a:",
+          "options": [
+            "solution",
+            "suspension of sand",
+            "layer",
+            "precipitate"
+          ],
+          "answer": "solution",
+          "explanation": "Dissolves.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solid left on filter paper is the:",
+          "options": [
+            "residue",
+            "filtrate",
+            "solvent",
+            "vapour"
+          ],
+          "answer": "residue",
+          "explanation": "Stays behind.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Sand dissolves in water.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Insoluble.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Straining koko through a cloth is an example of:",
+          "options": [
+            "filtration",
+            "evaporation",
+            "distillation",
+            "melting"
+          ],
+          "answer": "filtration",
+          "explanation": "Cloth filter.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "To separate alcohol from water you use:",
+          "options": [
+            "distillation",
+            "filtration",
+            "sieving",
+            "decanting"
+          ],
+          "answer": "distillation",
+          "explanation": "Miscible liquids.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why can't filtration separate salt from water?",
+          "options": [
+            "The salt is dissolved and passes through the filter",
+            "Salt is too big",
+            "Water is solid",
+            "Filter paper melts"
+          ],
+          "answer": "The salt is dissolved and passes through the filter",
+          "explanation": "Particles too small.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Muddy water is left to stand and the clear water is poured off. This is:",
+          "options": [
+            "decanting",
+            "distillation",
+            "evaporation",
+            "condensation"
+          ],
+          "answer": "decanting",
+          "explanation": "Pour off.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a separating funnel holding oil and water, water is drained first.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Bottom layer.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A mixture of sand, salt and water. Which order gets both solids back?",
+          "options": [
+            "Filter to remove sand, then evaporate to get salt",
+            "Evaporate first, then filter",
+            "Distil only",
+            "Use a magnet"
+          ],
+          "answer": "Filter to remove sand, then evaporate to get salt",
+          "explanation": "Two steps.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.3.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the difference between a soluble and an insoluble solid in water, with examples. (b) Describe how to separate sand from water by filtration, naming the residue and filtrate. (c) Describe how salt is obtained from sea water.",
+          "options": [],
+          "answer": "(a) A soluble solid dissolves to form a solution (salt, sugar); an insoluble solid does not dissolve and can be seen (sand, chalk). (b) Fold filter paper into a funnel over a beaker; pour the mixture in; sand stays on the paper (residue) and water passes through (filtrate). (c) Sea water is let into shallow pans; the sun's heat evaporates the water; salt crystals are left and collected (e.g. at Ada and Keta).",
+          "explanation": "Clear explanations with correct terms earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "dissolves",
+            "solution",
+            "filter paper",
+            "residue",
+            "filtrate",
+            "evaporates"
+          ],
+          "indicator_code": "B5.1.2.3.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Sugar in water is:",
+        "options": [
+          "soluble",
+          "insoluble",
+          "immiscible",
+          "magnetic"
+        ],
+        "answer": "soluble",
+        "explanation": "Dissolves.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which liquids are immiscible?",
+        "options": [
+          "Oil and water",
+          "Alcohol and water",
+          "Milk and water",
+          "Juice and water"
+        ],
+        "answer": "Oil and water",
+        "explanation": "Layers.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Evaporation removes the:",
+        "options": [
+          "liquid",
+          "solid",
+          "filter",
+          "funnel"
+        ],
+        "answer": "liquid",
+        "explanation": "Leaves solid.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Liquid that passes through a filter?",
+        "options": [],
+        "answer": "Filtrate",
+        "explanation": "Term.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Method to get salt from salt water?",
+        "options": [],
+        "answer": "Evaporation",
+        "explanation": "Heat.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Mixtures can be separated by physical methods.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Not joined.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Distillation is used to separate sand from water.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Filtration is used.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Iron filings are mixed with sand. Quickest way to separate them?",
+        "options": [
+          "Use a magnet",
+          "Evaporation",
+          "Distillation",
+          "Separating funnel"
+        ],
+        "answer": "Use a magnet",
+        "explanation": "Iron is magnetic.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

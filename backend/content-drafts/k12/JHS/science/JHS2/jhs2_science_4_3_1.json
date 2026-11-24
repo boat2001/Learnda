@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_4_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Energy conservation and the environment",
+    "content_standard_code": "JHS2.4.3.1",
+    "indicator_codes": [
+      "JHS2.4.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 110–110)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:20:48.824Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Energy Conservation and the Environment",
+      "description": "Calculate the energy used by appliances, compare savings from efficient choices, and explain why energy conservation matters for households and the environment.",
+      "objectives": [
+        "Calculate electrical energy used from power and time in kilowatt-hours.",
+        "Compare the energy and cost of efficient and inefficient appliances.",
+        "Carry out a simple home or school energy audit.",
+        "Explain the importance of energy conversion and conservation in daily life and for the environment."
+      ],
+      "chunks": [
+        {
+          "heading": "Measuring energy use",
+          "paragraphs": [
+            "<p>The <strong>power</strong> of an appliance, in watts (W), tells how fast it uses energy. Energy used depends on power and time:</p><p>$$\\text{energy (kWh)} = \\text{power (kW)} \\times \\text{time (h)}$$</p>",
+            "<p>Electricity bills use the <strong>kilowatt-hour (kWh)</strong>, often called a \"unit\". A 100 W bulb (0.1 kW) on for 10 hours uses $0.1 \\times 10 = 1$ kWh.</p>"
+          ]
+        },
+        {
+          "heading": "Efficient choices save energy and money",
+          "paragraphs": [
+            "<p>An LED bulb giving similar light might use only 10 W. Over 10 hours it uses $0.01 \\times 10 = 0.1$ kWh, a tenth of the old bulb.</p>",
+            "<p>Suppose electricity costs GH₵1.50 per kWh. The old bulb costs GH₵1.50 for 10 hours; the LED costs GH₵0.15. Over a month of 10 hours a day (300 hours), the old bulb uses 30 kWh (GH₵45) and the LED uses 3 kWh (GH₵4.50): a saving of GH₵40.50 for one bulb.</p>",
+            "<p>Appliances on standby also use energy; switching them off at the socket saves more.</p>"
+          ]
+        },
+        {
+          "heading": "A simple energy audit",
+          "paragraphs": [
+            "<p>An <strong>energy audit</strong> checks where energy is used and wasted. List each appliance, its power (on its label) and the hours used per day, then calculate kWh per day.</p><table><tr><th>Appliance</th><th>Power</th><th>Hours/day</th><th>kWh/day</th></tr><tr><td>Fridge (average)</td><td>150 W</td><td>24</td><td>3.6</td></tr><tr><td>TV</td><td>100 W</td><td>5</td><td>0.5</td></tr><tr><td>Fan</td><td>60 W</td><td>8</td><td>0.48</td></tr><tr><td>4 LED bulbs</td><td>40 W total</td><td>6</td><td>0.24</td></tr></table>",
+            "<p>The biggest users show where savings matter most, for example keeping the fridge door closed and the seals clean.</p>"
+          ]
+        },
+        {
+          "heading": "Why conservation matters",
+          "paragraphs": [
+            "<ul><li><strong>Households</strong> pay lower bills.</li><li><strong>The nation</strong> needs fewer new power stations and less imported fuel.</li><li><strong>The environment</strong>: less fuel burned means less carbon dioxide and air pollution, and fewer trees cut for firewood and charcoal.</li><li><strong>The future</strong>: limited fuels last longer.</li></ul>",
+            "<p>Energy conversion makes energy useful; conservation makes sure we waste as little as possible in that conversion.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Power",
+          "meaning": "The rate at which energy is used, in watts."
+        },
+        {
+          "term": "Kilowatt-hour (kWh)",
+          "meaning": "The energy used by a 1 kW appliance in 1 hour; one electricity unit."
+        },
+        {
+          "term": "Energy conservation",
+          "meaning": "Using less energy by avoiding waste and choosing efficient devices."
+        },
+        {
+          "term": "Energy audit",
+          "meaning": "A check of where energy is used and wasted."
+        },
+        {
+          "term": "Standby",
+          "meaning": "When an appliance is off but still drawing a little power."
+        }
+      ],
+      "summary_points": [
+        "Energy (kWh) = power (kW) × time (h).",
+        "Efficient appliances such as LED bulbs give the same service for far less energy.",
+        "An energy audit shows the biggest users so savings can be targeted.",
+        "Saving energy lowers bills, reduces pollution and protects resources."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How much energy does a 2 kW iron use in 3 hours?",
+          "options": [
+            "6 kWh",
+            "5 kWh",
+            "1.5 kWh",
+            "0.67 kWh"
+          ],
+          "answer": "6 kWh",
+          "explanation": "$2 \\times 3 = 6$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is one \"unit\" of electricity on a bill?",
+          "options": [
+            "1 kilowatt-hour",
+            "1 watt",
+            "1 joule",
+            "1 volt"
+          ],
+          "answer": "1 kilowatt-hour",
+          "explanation": "Bills use kWh."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Appliances left on standby use no energy.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "They still draw a little power."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A 60 W fan runs for 10 hours. How many kWh does it use?",
+          "options": [],
+          "answer": "0.6 kWh",
+          "explanation": "$0.06 \\times 10 = 0.6$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an environmental benefit of saving electricity?",
+          "options": [
+            "Less fuel burned, so less carbon dioxide",
+            "More forests cut",
+            "More smoke",
+            "Higher bills"
+          ],
+          "answer": "Less fuel burned, so less carbon dioxide",
+          "explanation": "Less generation is needed."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Energy Conservation",
+      "description": "Ten questions on calculating energy use and the importance of saving energy.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A 100 W bulb is on for 10 hours. How much energy does it use?",
+          "options": [
+            "1 kWh",
+            "10 kWh",
+            "1,000 kWh",
+            "0.1 kWh"
+          ],
+          "answer": "1 kWh",
+          "explanation": "$0.1 \\times 10 = 1$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Electricity costs GH₵1.50 per kWh (suppose). What is the cost of using 4 kWh?",
+          "options": [
+            "GH₵6.00",
+            "GH₵4.00",
+            "GH₵1.50",
+            "GH₵5.50"
+          ],
+          "answer": "GH₵6.00",
+          "explanation": "$4 \\times 1.50$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 10 W LED replaces a 100 W bulb, each used 300 hours a month. How many kWh are saved per month?",
+          "options": [
+            "27 kWh",
+            "30 kWh",
+            "3 kWh",
+            "90 kWh"
+          ],
+          "answer": "27 kWh",
+          "explanation": "$30 - 3 = 27$ kWh.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 150 W fridge runs 24 hours a day. How much energy does it use per day?",
+          "options": [
+            "3.6 kWh",
+            "36 kWh",
+            "0.36 kWh",
+            "150 kWh"
+          ],
+          "answer": "3.6 kWh",
+          "explanation": "$0.15 \\times 24 = 3.6$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Keeping the fridge door closed as much as possible saves energy.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Less warm air enters, so it works less.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the purpose of an energy audit?",
+          "options": [
+            "To find where energy is used and wasted",
+            "To increase energy use",
+            "To build power stations",
+            "To measure rainfall"
+          ],
+          "answer": "To find where energy is used and wasted",
+          "explanation": "It guides savings.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How does saving electricity help the nation?",
+          "options": [
+            "Fewer new power stations and less fuel are needed",
+            "It raises fuel imports",
+            "It increases blackouts",
+            "It has no effect"
+          ],
+          "answer": "Fewer new power stations and less fuel are needed",
+          "explanation": "Demand is lower.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which appliance usually uses the most energy per day in a home audit?",
+          "options": [
+            "A fridge running all day",
+            "A phone charger",
+            "One LED bulb",
+            "A clock"
+          ],
+          "answer": "A fridge running all day",
+          "explanation": "It runs 24 hours.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Energy conservation means using no energy at all.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It means avoiding waste.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "A household uses four 100 W bulbs for 5 hours every evening. (a) Calculate their daily energy use. (b) If they are replaced with 10 W LED bulbs, calculate the new daily use and the saving per 30-day month. (c) Suppose electricity costs GH₵1.50 per kWh: find the money saved per month. (d) Give two environmental reasons for making this change.",
+          "options": [],
+          "answer": "(a) $4 \\times 0.1 \\times 5 = 2$ kWh per day. (b) $4 \\times 0.01 \\times 5 = 0.2$ kWh per day; saving $= 1.8$ kWh per day, or $1.8 \\times 30 = 54$ kWh per month. (c) $54 \\times 1.50 = $ GH₵81. (d) Less fuel burned at power stations means less carbon dioxide and air pollution; limited fuels and resources last longer (also fewer new power stations or dams needed).",
+          "explanation": "Use kWh = kW × h consistently.",
+          "difficulty": "hard",
+          "keywords": [
+            "2 kWh per day",
+            "0.2 kWh per day",
+            "54 kWh",
+            "GH₵81",
+            "two environmental reasons"
+          ],
+          "indicator_code": "JHS2.4.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Power is measured in:",
+        "options": [
+          "Watts",
+          "Joules",
+          "Volts",
+          "Metres"
+        ],
+        "answer": "Watts",
+        "explanation": "Rate of energy use.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "1 kW equals:",
+        "options": [
+          "1,000 W",
+          "100 W",
+          "10 W",
+          "1 W"
+        ],
+        "answer": "1,000 W",
+        "explanation": "Kilo means thousand.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which bulb uses least energy for similar light?",
+        "options": [
+          "LED",
+          "Filament",
+          "Halogen",
+          "Candle"
+        ],
+        "answer": "LED",
+        "explanation": "Most efficient.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "1 kW for 5 hours = ? kWh",
+        "options": [],
+        "answer": "5 kWh",
+        "explanation": "$1 \\times 5$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "500 W for 2 hours = ? kWh",
+        "options": [],
+        "answer": "1 kWh",
+        "explanation": "$0.5 \\times 2$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Switching off appliances at the socket saves standby energy.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "No power is drawn.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A 2,000 W heater uses less energy per hour than a 60 W fan.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Higher power uses more energy per hour.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A school leaves 20 fans of 60 W running for 2 extra hours a day after classes. How many kWh are wasted per day?",
+        "options": [],
+        "answer": "2.4 kWh",
+        "explanation": "$20 \\times 0.06 \\times 2 = 2.4$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

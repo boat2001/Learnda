@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_science_4_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 3",
+    "topic_title": "Electricity and Electronics",
+    "content_standard_code": "B5.4.2.1",
+    "indicator_codes": [
+      "B5.4.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 49–49)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:24:20.310Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Electric Circuit Components and Their Functions",
+      "description": "Identify components of electric circuits – cells, wires, switches, bulbs, buzzers, fuses, resistors – state their functions, and build and test simple circuits including conductors and insulators.",
+      "objectives": [
+        "Identify the components of an electric circuit.",
+        "State the function of each component.",
+        "Build a simple circuit and explain why it works.",
+        "Use a circuit to test conductors and insulators."
+      ],
+      "chunks": [
+        {
+          "heading": "Components and functions",
+          "paragraphs": [
+            "<table><tr><th>Component</th><th>Function</th></tr><tr><td>Cell / battery</td><td>supplies electrical energy</td></tr><tr><td>Connecting wire</td><td>conducts current between components</td></tr><tr><td>Switch</td><td>opens or closes the circuit</td></tr><tr><td>Bulb / lamp</td><td>gives light</td></tr><tr><td>Buzzer / bell</td><td>gives sound</td></tr><tr><td>Motor</td><td>produces movement</td></tr><tr><td>Fuse</td><td>a thin wire that melts if too much current flows, protecting the circuit and preventing fires</td></tr><tr><td>Resistor</td><td>reduces the current flowing</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Building a simple circuit",
+          "paragraphs": [
+            "<ol><li>Connect a wire from the + end of the cell to one side of the switch.</li><li>Connect the other side of the switch to the bulb holder.</li><li>Connect the bulb holder back to the − end of the cell.</li><li>Close the switch: the bulb lights because the circuit is a complete loop.</li></ol><p>Adding more cells (in a line) makes the bulb brighter; adding more bulbs in the same loop makes each dimmer.</p>"
+          ]
+        },
+        {
+          "heading": "Conductors and insulators",
+          "paragraphs": [
+            "<p>Leave a gap in the circuit and place different objects across it.</p><ul><li><strong>Conductors</strong> let current pass – the bulb lights: copper wire, iron nail, aluminium foil, coins, graphite (pencil lead), salty water.</li><li><strong>Insulators</strong> do not – the bulb stays off: plastic, rubber, wood, glass, paper, cloth.</li></ul><p>This is why wires are copper inside (conductor) and plastic outside (insulator), and why electricians wear rubber-soled shoes and use tools with plastic handles.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "fuse",
+          "meaning": "a safety device that melts to break the circuit if current is too high"
+        },
+        {
+          "term": "resistor",
+          "meaning": "a component that reduces current"
+        },
+        {
+          "term": "conductor",
+          "meaning": "a material that allows current to flow"
+        },
+        {
+          "term": "insulator",
+          "meaning": "a material that does not allow current to flow"
+        },
+        {
+          "term": "complete circuit",
+          "meaning": "an unbroken path for current"
+        }
+      ],
+      "summary_points": [
+        "Cells supply energy; wires carry current; switches control it.",
+        "Bulbs, buzzers and motors change electricity into light, sound and movement.",
+        "Fuses protect against too much current.",
+        "Metals conduct; plastic, rubber, wood and glass insulate.",
+        "More cells → brighter bulb; more bulbs → dimmer bulbs."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which component protects a circuit from too much current?",
+          "options": [
+            "Fuse",
+            "Bulb",
+            "Switch",
+            "Buzzer"
+          ],
+          "answer": "Fuse",
+          "explanation": "Melts."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which material is a conductor?",
+          "options": [
+            "Copper",
+            "Plastic",
+            "Rubber",
+            "Wood"
+          ],
+          "answer": "Copper",
+          "explanation": "Metal."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Adding another cell makes a bulb brighter.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "More energy."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What does a resistor do?",
+          "options": [],
+          "answer": "Reduces the current",
+          "explanation": "Resistance."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Circuit Components",
+      "description": "Ten questions on components, building circuits and conductors.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which component changes electricity into sound?",
+          "options": [
+            "Buzzer",
+            "Bulb",
+            "Motor",
+            "Fuse"
+          ],
+          "answer": "Buzzer",
+          "explanation": "Sound.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The source of energy in a circuit is the:",
+          "options": [
+            "cell",
+            "wire",
+            "switch",
+            "bulb"
+          ],
+          "answer": "cell",
+          "explanation": "Battery.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A switch can open or close a circuit.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Control.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A coin placed in the gap of a test circuit makes the bulb light. The coin is a(n):",
+          "options": [
+            "conductor",
+            "insulator",
+            "fuse",
+            "switch"
+          ],
+          "answer": "conductor",
+          "explanation": "Metal.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which object would NOT light the bulb in a test circuit?",
+          "options": [
+            "Plastic ruler",
+            "Iron nail",
+            "Aluminium foil",
+            "Copper wire"
+          ],
+          "answer": "Plastic ruler",
+          "explanation": "Insulator.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do electricians use screwdrivers with plastic handles?",
+          "options": [
+            "Plastic is an insulator and prevents shocks",
+            "Plastic is heavy",
+            "Plastic conducts well",
+            "It looks nice"
+          ],
+          "answer": "Plastic is an insulator and prevents shocks",
+          "explanation": "Safety.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two bulbs are connected in one loop with one cell. Compared to one bulb, they are:",
+          "options": [
+            "dimmer",
+            "brighter",
+            "the same",
+            "off forever"
+          ],
+          "answer": "dimmer",
+          "explanation": "Energy shared.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A fuse is a thin wire that melts if the current is too large.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Safety device.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Pencil 'lead' (graphite) placed in the gap makes the bulb glow dimly. This shows graphite is:",
+          "options": [
+            "a conductor, though not as good as copper",
+            "an insulator",
+            "a fuse",
+            "a cell"
+          ],
+          "answer": "a conductor, though not as good as copper",
+          "explanation": "Non-metal conductor.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name five circuit components and their functions. (b) Describe how to build a circuit with a cell, switch and bulb and explain why the bulb lights. (c) Describe how to use the circuit to sort materials into conductors and insulators, giving two examples of each.",
+          "options": [],
+          "answer": "(a) Cell – energy; wire – carries current; switch – opens/closes; bulb – light; buzzer – sound; motor – movement; fuse – protects from high current; resistor – reduces current. (b) Join the cell's + end to the switch, the switch to the bulb, and the bulb back to the − end; closing the switch makes a complete loop so current flows and the bulb lights. (c) Leave a gap in the circuit, place each material across it; if the bulb lights it is a conductor (copper, iron nail, foil), if not it is an insulator (plastic, rubber, wood).",
+          "explanation": "Correct functions, a working circuit and the test earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "cell",
+            "switch",
+            "fuse",
+            "complete loop",
+            "gap",
+            "conductor",
+            "insulator"
+          ],
+          "indicator_code": "B5.4.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Rubber is a(n):",
+        "options": [
+          "insulator",
+          "conductor",
+          "cell",
+          "fuse"
+        ],
+        "answer": "insulator",
+        "explanation": "No current.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which makes movement?",
+        "options": [
+          "Motor",
+          "Bulb",
+          "Buzzer",
+          "Fuse"
+        ],
+        "answer": "Motor",
+        "explanation": "Turns.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Inside a wire is usually:",
+        "options": [
+          "copper",
+          "plastic",
+          "wood",
+          "glass"
+        ],
+        "answer": "copper",
+        "explanation": "Conductor.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Safety device that melts?",
+        "options": [],
+        "answer": "Fuse",
+        "explanation": "Protection.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name an insulator.",
+        "options": [],
+        "answer": "Plastic (or rubber, wood, glass)",
+        "explanation": "Blocks current.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Salty water can conduct electricity.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Conducts.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Glass is a good conductor.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Insulator.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A torch bulb is too dim. Which change makes it brighter?",
+        "options": [
+          "Add another cell",
+          "Add another bulb",
+          "Use a plastic wire",
+          "Open the switch"
+        ],
+        "answer": "Add another cell",
+        "explanation": "More energy.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

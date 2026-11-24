@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_french_1_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "french",
+    "subject_name": "French",
+    "learning_unit_key": "JHS:french",
+    "term": "Term 1",
+    "topic_title": "Décrire quelqu’un",
+    "content_standard_code": "JHS1.1.4.1",
+    "indicator_codes": [
+      "JHS1.1.4.1.1",
+      "JHS1.1.4.1.2",
+      "JHS1.1.4.1.3",
+      "JHS1.1.4.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "FRENCH LANGUAGE (pages 47–49)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/FRENCH-LANGUAGE.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-28T23:14:29.598Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Décrire quelqu'un: Describing People",
+      "description": "Learn French adjectives to describe someone's physical appearance and character, how adjectives agree with masculine and feminine nouns, and how to describe a friend or family member.",
+      "objectives": [
+        "Understand a description of someone's appearance and character.",
+        "Describe the physical and moral characteristics of a person orally.",
+        "Read and understand a text describing a person.",
+        "Write a short description of someone, with correct adjective agreement."
+      ],
+      "chunks": [
+        {
+          "heading": "Physical description (le physique)",
+          "paragraphs": [
+            "<table><tr><th>Masculine</th><th>Feminine</th><th>English</th></tr><tr><td>grand</td><td>grande</td><td>tall</td></tr><tr><td>petit</td><td>petite</td><td>short, small</td></tr><tr><td>gros</td><td>grosse</td><td>fat, big</td></tr><tr><td>mince</td><td>mince</td><td>slim</td></tr><tr><td>beau</td><td>belle</td><td>handsome / beautiful</td></tr><tr><td>jeune</td><td>jeune</td><td>young</td></tr><tr><td>vieux</td><td>vieille</td><td>old</td></tr></table>",
+            "<p>Hair and eyes use <strong>avoir</strong>: <em>Il a les cheveux courts et noirs</em> (He has short black hair). <em>Elle a les yeux marron</em> (She has brown eyes). <em>Elle a les cheveux tressés</em> (She has braided hair).</p>"
+          ]
+        },
+        {
+          "heading": "Character (le caractère)",
+          "paragraphs": [
+            "<table><tr><th>Masculine</th><th>Feminine</th><th>English</th></tr><tr><td>gentil</td><td>gentille</td><td>kind</td></tr><tr><td>intelligent</td><td>intelligente</td><td>intelligent</td></tr><tr><td>travailleur</td><td>travailleuse</td><td>hard-working</td></tr><tr><td>paresseux</td><td>paresseuse</td><td>lazy</td></tr><tr><td>sérieux</td><td>sérieuse</td><td>serious</td></tr><tr><td>drôle</td><td>drôle</td><td>funny</td></tr><tr><td>timide</td><td>timide</td><td>shy</td></tr><tr><td>sympathique (sympa)</td><td>sympathique (sympa)</td><td>nice, friendly</td></tr></table>",
+            "<p>Adjectives that already end in <strong>-e</strong> (mince, jeune, drôle, timide) do not change for girls. Adjectives ending in <strong>-eux</strong> become <strong>-euse</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Putting a description together",
+          "paragraphs": [
+            "<p>Use <strong>être</strong> (to be): <em>il est, elle est, ils sont, elles sont</em>. Most adjectives come <em>after</em> the noun (<em>un garçon intelligent</em>), but some short ones such as <em>grand, petit, beau, jeune, vieux</em> come <em>before</em> (<em>une belle fille</em>).</p>",
+            "<p><em>Voici mon frère Kwabena. Il a quinze ans. Il est grand et mince. Il a les cheveux courts et les yeux noirs. Il est très gentil et travailleur, mais un peu timide.</em></p>",
+            "<p><em>Ma meilleure amie s'appelle Esi. Elle est petite et belle. Elle a les cheveux tressés. Elle est intelligente et drôle. Elle n'est pas paresseuse !</em></p>",
+            "<p>Ask: <strong>Il est comment ?</strong> / <strong>Elle est comment ?</strong> (What is he / she like?)</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "grand / grande",
+          "meaning": "tall"
+        },
+        {
+          "term": "petit / petite",
+          "meaning": "short, small"
+        },
+        {
+          "term": "gentil / gentille",
+          "meaning": "kind"
+        },
+        {
+          "term": "travailleur / travailleuse",
+          "meaning": "hard-working"
+        },
+        {
+          "term": "les cheveux",
+          "meaning": "hair"
+        },
+        {
+          "term": "les yeux",
+          "meaning": "eyes"
+        },
+        {
+          "term": "Il est comment ?",
+          "meaning": "What is he like?"
+        }
+      ],
+      "summary_points": [
+        "Physical adjectives include grand, petit, mince, beau/belle, jeune, vieux/vieille.",
+        "Character adjectives include gentil, intelligent, travailleur, paresseux, drôle, timide.",
+        "Feminine adjectives usually add -e; -eux becomes -euse; adjectives ending in -e do not change.",
+        "Use être for adjectives and avoir for hair and eyes.",
+        "Ask Il/Elle est comment ? to request a description."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The feminine of « gentil » is:",
+          "options": [
+            "gentille",
+            "gentile",
+            "gentilles",
+            "gentil"
+          ],
+          "answer": "gentille",
+          "explanation": "Gentil doubles the l and adds -e."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Elle a les yeux marron » means:",
+          "options": [
+            "She has brown eyes",
+            "She has brown hair",
+            "She is brown",
+            "She has big eyes"
+          ],
+          "answer": "She has brown eyes",
+          "explanation": "Les yeux = the eyes."
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Timide » stays the same for boys and girls.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It already ends in -e."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Give the feminine form of « paresseux ».",
+          "options": [],
+          "answer": "Paresseuse",
+          "explanation": "-eux becomes -euse."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Décrire quelqu'un",
+      "description": "Ten questions on describing people's appearance and character in French.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "« Il est grand » means:",
+          "options": [
+            "He is tall",
+            "He is small",
+            "He is fat",
+            "He is old"
+          ],
+          "answer": "He is tall",
+          "explanation": "Grand = tall.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which adjective describes character?",
+          "options": [
+            "intelligent",
+            "grand",
+            "mince",
+            "petit"
+          ],
+          "answer": "intelligent",
+          "explanation": "The others describe appearance.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Travailleur » means 'lazy'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It means hard-working; lazy is paresseux.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Complete: « Ma sœur est ___. » (kind)",
+          "options": [
+            "gentille",
+            "gentil",
+            "gentils",
+            "gentilles"
+          ],
+          "answer": "gentille",
+          "explanation": "Sœur is feminine singular.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen: « — Il est comment, ton professeur ? — Il est grand, sérieux et très gentil. » Which is NOT said about the teacher?",
+          "options": [
+            "He is funny",
+            "He is tall",
+            "He is serious",
+            "He is kind"
+          ],
+          "answer": "He is funny",
+          "explanation": "Drôle (funny) is not mentioned.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose the correct sentence:",
+          "options": [
+            "Elle a les cheveux longs.",
+            "Elle est les cheveux longs.",
+            "Elle a longs cheveux les.",
+            "Elle sont les cheveux longs."
+          ],
+          "answer": "Elle a les cheveux longs.",
+          "explanation": "Hair uses avoir: elle a…",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read: « Abla est petite et mince. Elle a les cheveux tressés. Elle est drôle et sympa. » Which statement is true?",
+          "options": [
+            "Abla is short and funny.",
+            "Abla is tall and serious.",
+            "Abla is lazy.",
+            "Abla has short hair."
+          ],
+          "answer": "Abla is short and funny.",
+          "explanation": "Petite = short; drôle = funny.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Une belle fille » is correct because beau becomes belle and comes before the noun.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Beau is a short adjective placed before the noun.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kwame and Yaw are both hard-working. Complete: « Ils sont ___. »",
+          "options": [
+            "travailleurs",
+            "travailleur",
+            "travailleuse",
+            "travailleuses"
+          ],
+          "answer": "travailleurs",
+          "explanation": "Masculine plural adds -s.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.4.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write a short description (5–6 sentences) in French of your best friend: name, age, two physical features, hair or eyes, and two character qualities.",
+          "options": [],
+          "answer": "Example: Mon meilleur ami s'appelle Kojo. Il a douze ans. Il est grand et mince. Il a les cheveux courts et les yeux noirs. Il est intelligent et drôle. Il n'est pas paresseux.",
+          "explanation": "Use être + adjectives with correct agreement, and avoir for hair and eyes.",
+          "difficulty": "hard",
+          "keywords": [
+            "s'appelle",
+            "il/elle est",
+            "grand",
+            "cheveux",
+            "yeux",
+            "gentil"
+          ],
+          "indicator_code": "JHS1.1.4.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "« Les cheveux » means:",
+        "options": [
+          "hair",
+          "eyes",
+          "horses",
+          "hands"
+        ],
+        "answer": "hair",
+        "explanation": "Cheveux = hair.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The feminine of « vieux » is:",
+        "options": [
+          "vieille",
+          "vieuxe",
+          "vieuse",
+          "vielle"
+        ],
+        "answer": "vieille",
+        "explanation": "Irregular feminine.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "« Drôle » means:",
+        "options": [
+          "funny",
+          "sad",
+          "tall",
+          "lazy"
+        ],
+        "answer": "funny",
+        "explanation": "Drôle = funny.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "French for 'eyes'?",
+        "options": [],
+        "answer": "Les yeux",
+        "explanation": "Singular is l'œil.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "French for 'slim'?",
+        "options": [],
+        "answer": "Mince",
+        "explanation": "Same for boys and girls.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« Grand » is used for 'tall' and « petit » for 'short'.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They are opposites.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "« Il est les yeux noirs » is correct French.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Say « Il a les yeux noirs ».",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word does NOT fit with the others?",
+        "options": [
+          "paresseux",
+          "gentil",
+          "intelligent",
+          "travailleur"
+        ],
+        "answer": "paresseux",
+        "explanation": "It is the only negative quality.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

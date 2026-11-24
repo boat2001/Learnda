@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_science_4_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 2",
+    "topic_title": "Electric circuits and conductors",
+    "content_standard_code": "B6.4.2.1",
+    "indicator_codes": [
+      "B6.4.2.1.1",
+      "B6.4.2.1.2",
+      "B6.4.2.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 63–63)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:38:33.519Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Electric Circuits, Symbols, Conductors and Semiconductors",
+      "description": "Construct electric circuits and know the functions of their components, identify circuit symbols in circuit diagrams, and classify materials as conductors, semiconductors and insulators.",
+      "objectives": [
+        "Construct a simple electric circuit.",
+        "State the functions of circuit components.",
+        "Identify and draw standard circuit symbols.",
+        "Distinguish conductors, semiconductors and insulators."
+      ],
+      "chunks": [
+        {
+          "heading": "Constructing a circuit",
+          "paragraphs": [
+            "<p>Components: a <strong>cell or battery</strong> (energy source), <strong>connecting wires</strong> (carry current), a <strong>switch</strong> (controls flow), a <strong>bulb</strong> or other load (uses energy), and sometimes a <strong>fuse</strong> (safety), <strong>resistor</strong> (limits current), <strong>ammeter</strong> (measures current) or <strong>voltmeter</strong> (measures voltage).</p><p>Steps: connect the cell's positive terminal to the switch; the switch to the bulb; the bulb back to the negative terminal. Close the switch – the circuit is complete and the bulb lights.</p>"
+          ]
+        },
+        {
+          "heading": "Circuit symbols",
+          "paragraphs": [
+            "<table><tr><th>Component</th><th>Symbol description</th></tr><tr><td>Cell</td><td>a long thin line (+) and a short thick line (−)</td></tr><tr><td>Battery</td><td>two or more cell symbols joined</td></tr><tr><td>Wire</td><td>a straight line</td></tr><tr><td>Bulb / lamp</td><td>a circle with a cross (X) inside</td></tr><tr><td>Open switch / closed switch</td><td>a line with a raised gap / the gap closed</td></tr><tr><td>Resistor</td><td>a small rectangle</td></tr><tr><td>Fuse</td><td>a rectangle with a line running through it</td></tr><tr><td>Ammeter / voltmeter</td><td>a circle with A / a circle with V</td></tr><tr><td>Motor</td><td>a circle with M</td></tr><tr><td>LED</td><td>a triangle pointing to a bar, with two small arrows pointing out</td></tr></table><p>Circuit diagrams are drawn with a ruler, straight lines and square corners.</p>"
+          ]
+        },
+        {
+          "heading": "Conductors, semiconductors and insulators",
+          "paragraphs": [
+            "<ul><li><strong>Conductors</strong> let electricity flow easily: metals such as copper, aluminium, iron and silver; graphite; salty water.</li><li><strong>Insulators</strong> do not let electricity flow: plastic, rubber, glass, dry wood, porcelain, paper.</li><li><strong>Semiconductors</strong> conduct electricity only partly – better than insulators but less than conductors – and their conduction can be controlled: <strong>silicon</strong> and <strong>germanium</strong>. They are used to make transistors, diodes, LEDs, solar cells and computer chips in phones and laptops.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "circuit diagram",
+          "meaning": "a drawing of a circuit using symbols"
+        },
+        {
+          "term": "conductor",
+          "meaning": "a material that allows electric current to flow"
+        },
+        {
+          "term": "insulator",
+          "meaning": "a material that does not allow current to flow"
+        },
+        {
+          "term": "semiconductor",
+          "meaning": "a material that partly conducts, e.g. silicon"
+        },
+        {
+          "term": "ammeter",
+          "meaning": "an instrument that measures current"
+        },
+        {
+          "term": "resistor",
+          "meaning": "a component that reduces current"
+        }
+      ],
+      "summary_points": [
+        "A complete loop of cell, wires, switch and load lets current flow.",
+        "Bulb symbol: circle with X; resistor: rectangle; cell: long and short lines.",
+        "Metals and graphite are conductors.",
+        "Plastic, rubber, glass and dry wood are insulators.",
+        "Silicon and germanium are semiconductors used in chips, LEDs and solar cells."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The symbol 'a circle with A inside' is a(n):",
+          "options": [
+            "ammeter",
+            "bulb",
+            "motor",
+            "voltmeter"
+          ],
+          "answer": "ammeter",
+          "explanation": "Measures current."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Silicon is a:",
+          "options": [
+            "semiconductor",
+            "good conductor",
+            "insulator",
+            "metal wire"
+          ],
+          "answer": "semiconductor",
+          "explanation": "Partly conducts."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Rubber is an insulator.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "No current."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is the symbol for a resistor?",
+          "options": [],
+          "answer": "A small rectangle",
+          "explanation": "Standard."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Circuits, Symbols and Materials",
+      "description": "Ten questions on building circuits, symbols and types of materials.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which component supplies energy in a circuit?",
+          "options": [
+            "Cell",
+            "Resistor",
+            "Switch",
+            "Bulb"
+          ],
+          "answer": "Cell",
+          "explanation": "Source.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which component protects a circuit from too much current?",
+          "options": [
+            "Fuse",
+            "Bulb",
+            "Motor",
+            "Ammeter"
+          ],
+          "answer": "Fuse",
+          "explanation": "Melts.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Closing a switch completes a circuit.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Loop closed.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The bulb symbol is:",
+          "options": [
+            "a circle with a cross inside",
+            "a rectangle",
+            "a circle with M",
+            "two parallel lines"
+          ],
+          "answer": "a circle with a cross inside",
+          "explanation": "Lamp.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A circle with V inside represents a:",
+          "options": [
+            "voltmeter",
+            "bulb",
+            "motor",
+            "battery"
+          ],
+          "answer": "voltmeter",
+          "explanation": "Measures voltage.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a cell symbol, which line is the positive terminal?",
+          "options": [
+            "The long thin line",
+            "The short thick line",
+            "Both",
+            "Neither"
+          ],
+          "answer": "The long thin line",
+          "explanation": "Convention.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a conductor?",
+          "options": [
+            "Aluminium foil",
+            "Glass",
+            "Plastic",
+            "Dry wood"
+          ],
+          "answer": "Aluminium foil",
+          "explanation": "Metal.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Semiconductors are used to make:",
+          "options": [
+            "computer chips and solar cells",
+            "rubber gloves",
+            "glass windows",
+            "wooden handles"
+          ],
+          "answer": "computer chips and solar cells",
+          "explanation": "Electronics.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Germanium is an example of a semiconductor.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "With silicon.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.4.2.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Describe how to construct a circuit with a battery, switch and bulb, and state the function of each component. (b) Describe the circuit symbols for a cell, bulb, switch and resistor. (c) Explain the difference between conductors, semiconductors and insulators with two examples each.",
+          "options": [],
+          "answer": "(a) Connect the battery's + terminal to the switch, the switch to the bulb, and the bulb back to the − terminal with wires; closing the switch completes the circuit. Battery – supplies energy; wires – carry current; switch – opens/closes the circuit; bulb – changes electrical energy to light. (b) Cell – a long thin and a short thick line; bulb – a circle with a cross; switch – a line with a gap (open) or joined (closed); resistor – a small rectangle. (c) Conductors let current flow easily (copper, iron, graphite); semiconductors conduct partly and can be controlled (silicon, germanium); insulators do not conduct (plastic, rubber, glass, dry wood).",
+          "explanation": "Construction, symbols and classification earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "battery",
+            "switch",
+            "bulb",
+            "circle with a cross",
+            "rectangle",
+            "silicon",
+            "plastic"
+          ],
+          "indicator_code": "B6.4.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "An ammeter measures:",
+        "options": [
+          "current",
+          "temperature",
+          "length",
+          "mass"
+        ],
+        "answer": "current",
+        "explanation": "Amps.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is an insulator?",
+        "options": [
+          "Porcelain",
+          "Copper",
+          "Silver",
+          "Iron"
+        ],
+        "answer": "Porcelain",
+        "explanation": "No current.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Symbol 'circle with M':",
+        "options": [
+          "motor",
+          "meter",
+          "magnet",
+          "mains"
+        ],
+        "answer": "motor",
+        "explanation": "Movement.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name a semiconductor.",
+        "options": [],
+        "answer": "Silicon (or germanium)",
+        "explanation": "Electronics.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Instrument that measures voltage?",
+        "options": [],
+        "answer": "Voltmeter",
+        "explanation": "Volts.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Graphite conducts electricity.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Non-metal conductor.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Circuit diagrams should be drawn with wavy lines.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Straight lines.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A circuit diagram shows two cell symbols joined, a closed switch and two bulb symbols in one loop. How many components are shown (count each cell and bulb)?",
+        "options": [
+          "5",
+          "3",
+          "4",
+          "6"
+        ],
+        "answer": "5",
+        "explanation": "2 cells + switch + 2 bulbs.",
+        "round": "problem",
+        "time_limit_seconds": 35
+      }
+    ]
+  }
+}

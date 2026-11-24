@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_french_1_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "french",
+    "subject_name": "French",
+    "learning_unit_key": "PRIMARY:french",
+    "term": "Term 1",
+    "topic_title": "Présenter quelqu’un",
+    "content_standard_code": "B6.1.3",
+    "indicator_codes": [
+      "B6.1.3.1.1",
+      "B6.1.3.2.1",
+      "B6.1.3.3.1",
+      "B6.1.3.4.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "FRENCH B4 – B6 (pages 94–94)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T03:26:20.719Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Présenter quelqu'un: Portraits and Biographies",
+      "description": "Present another person in French with date and place of birth, address and phone number; read the biography of a historical figure such as Kwame Nkrumah; and write a postcard presenting someone.",
+      "objectives": [
+        "Understand a text in which someone is presented.",
+        "Present someone by giving date and place of birth, address and phone number.",
+        "Read and understand the biography of a historical person.",
+        "Write a postcard presenting someone with these details."
+      ],
+      "chunks": [
+        {
+          "heading": "Presenting someone's details",
+          "paragraphs": [
+            "<p><em>Je te présente ma sœur aînée, Adjoa. <strong>Elle est née le</strong> 15 janvier 2009 <strong>à</strong> Sunyani. <strong>Elle habite</strong> maintenant à Accra, 8, rue Oxford, Osu. <strong>Son numéro</strong> est le 055 66 77 88 99.</em></p><p><strong>Quand est-il né ?</strong> – When was he born? <strong>Où est-elle née ?</strong> – Where was she born? <strong>Quel est son numéro ?</strong> – What is his/her number?</p><p><strong>aîné(e)</strong> = older; <strong>cadet / cadette</strong> = younger.</p>"
+          ]
+        },
+        {
+          "heading": "Biography: Kwame Nkrumah",
+          "paragraphs": [
+            "<p><em>Kwame Nkrumah est né le 21 septembre 1909 à Nkroful, dans l'ouest du Ghana. Il a étudié à Achimota puis aux États-Unis et en Grande-Bretagne. En 1949, il a fondé le CPP. Le 6 mars 1957, il a proclamé l'indépendance du Ghana. Il est devenu le premier président de la République en 1960. Il est mort le 27 avril 1972 à Bucarest. On l'appelle « Osagyefo ».</em></p><p>Biographies use past tenses: <strong>est né</strong> (was born), <strong>a étudié</strong> (studied), <strong>a fondé</strong> (founded), <strong>est devenu</strong> (became), <strong>est mort</strong> (died).</p>"
+          ]
+        },
+        {
+          "heading": "Postcard presenting someone",
+          "paragraphs": [
+            "<p><em>Chère Inès,<br>Je te présente mon cousin Nii. Il est né le 2 octobre 2013 à Tema. Il habite 3, rue du Port, Tema. Son numéro de téléphone est le 027 12 12 34 34. Il aime le basket. Tu peux lui écrire !<br>Bisous, Naa</em></p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Il/Elle est né(e) le…",
+          "meaning": "he/she was born on…"
+        },
+        {
+          "term": "aîné(e)",
+          "meaning": "older (sibling)"
+        },
+        {
+          "term": "la biographie",
+          "meaning": "biography"
+        },
+        {
+          "term": "a fondé",
+          "meaning": "founded"
+        },
+        {
+          "term": "est devenu",
+          "meaning": "became"
+        },
+        {
+          "term": "son numéro",
+          "meaning": "his/her number"
+        }
+      ],
+      "summary_points": [
+        "Il/Elle est né(e) le … à …",
+        "Il/Elle habite … ; Son numéro est le …",
+        "Biographies use past forms: est né, a étudié, a fondé, est devenu.",
+        "Nkrumah: born 21 Sept 1909 at Nkroful; independence 1957; president 1960."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "'He was born in Tema':",
+          "options": [
+            "Il est né à Tema.",
+            "Il est née à Tema.",
+            "Il a né Tema.",
+            "Il né est Tema."
+          ],
+          "answer": "Il est né à Tema.",
+          "explanation": "Né for a boy."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Kwame Nkrumah was born at Nkroful.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "In 1909."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write the French for 'his/her phone number'.",
+          "options": [],
+          "answer": "son numéro de téléphone",
+          "explanation": "Son for his or her."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« aînée » means:",
+          "options": [
+            "older",
+            "younger",
+            "tall",
+            "only"
+          ],
+          "answer": "older",
+          "explanation": "Older sibling."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Portraits and Biographies",
+      "description": "Present people with their details and read a biography.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen/read: « Je te présente ma sœur aînée, Adjoa. Elle est née à Sunyani. » Adjoa is:",
+          "options": [
+            "my older sister, born in Sunyani",
+            "my younger sister, born in Accra",
+            "my cousin from Sunyani",
+            "my aunt"
+          ],
+          "answer": "my older sister, born in Sunyani",
+          "explanation": "Aînée, née à Sunyani.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Present your brother, born 1 June 2016 in Ho:",
+          "options": [
+            "Il est né le 1er juin 2016 à Ho.",
+            "Il est née le 1er juin à Ho.",
+            "Elle est né à Ho.",
+            "Il a né Ho juin."
+          ],
+          "answer": "Il est né le 1er juin 2016 à Ho.",
+          "explanation": "Né le … à …",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Quel est son numéro ? » (your mother's)",
+          "options": [
+            "Son numéro est le 024 33 44 55 66.",
+            "Sa numéro est le 024.",
+            "Elle est le 024.",
+            "Son numéro habite 024."
+          ],
+          "answer": "Son numéro est le 024 33 44 55 66.",
+          "explanation": "Son numéro (masculine noun).",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read the biography: When was Kwame Nkrumah born?",
+          "options": [
+            "21 September 1909",
+            "6 March 1957",
+            "27 April 1972",
+            "1 July 1960"
+          ],
+          "answer": "21 September 1909",
+          "explanation": "Né le 21 septembre 1909.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which party did Nkrumah found in 1949?",
+          "options": [
+            "the CPP",
+            "the UGCC",
+            "the NPP",
+            "the NDC"
+          ],
+          "answer": "the CPP",
+          "explanation": "Il a fondé le CPP.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "« est devenu » means 'became'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Devenir.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read Naa's postcard: Where does Nii live?",
+          "options": [
+            "3, rue du Port, Tema",
+            "Osu, Accra",
+            "Nkroful",
+            "Sunyani"
+          ],
+          "answer": "3, rue du Port, Tema",
+          "explanation": "From the postcard.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.4.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write a postcard presenting a family member: date and place of birth, address and phone number.",
+          "options": [],
+          "answer": "E.g. Cher Lucas, je te présente ma mère. Elle est née le 5 mai 1985 à Koforidua. Elle habite 6, rue de la Gare, Accra. Son numéro est le 020 11 22 33 44. Bisous, Esi.",
+          "explanation": "Marks for each detail with né(e)/son.",
+          "difficulty": "hard",
+          "keywords": [
+            "est né",
+            "à",
+            "habite",
+            "son numéro"
+          ],
+          "indicator_code": "B6.1.3.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Nkrumah's birthplace:",
+        "options": [
+          "Nkroful",
+          "Kumasi",
+          "Accra",
+          "Bucarest"
+        ],
+        "answer": "Nkroful",
+        "explanation": "Western Ghana.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« cadette » means younger (girl).",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Younger sister.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Founded':",
+        "options": [
+          "a fondé",
+          "est né",
+          "est mort",
+          "a étudié"
+        ],
+        "answer": "a fondé",
+        "explanation": "Fonder.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'She was born':",
+        "options": [
+          "elle est née",
+          "elle a né",
+          "elle est né",
+          "elle née"
+        ],
+        "answer": "elle est née",
+        "explanation": "Être + née.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Nkrumah became President in 1957.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "President in 1960 (PM in 1957).",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A pen pal asks how old your sister is. She was born in 2010; it is 2026. Write:",
+        "options": [
+          "Elle a seize ans.",
+          "Elle a dix ans.",
+          "Elle est née seize.",
+          "Elle a vingt ans."
+        ],
+        "answer": "Elle a seize ans.",
+        "explanation": "2026 − 2010 = 16.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      }
+    ]
+  }
+}

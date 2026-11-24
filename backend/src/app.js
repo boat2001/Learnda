@@ -18,6 +18,7 @@ const paymentRoutes = require('./routes/payment');
 const gptRoutes = require('./routes/gpt');
 const revenueRoutes = require('./routes/revenue');
 const subjectsRoutes = require('./routes/subjects');
+const arenaRoutes = require('./routes/arena');
 const plsRoutes = require('./routes/pls');
 const studyGroupsRoutes = require('./routes/studyGroups');
 const gamificationRoutes = require('./routes/gamification');
@@ -141,6 +142,7 @@ app.use('/payment', paymentRoutes);
 app.use('/gpt', gptRoutes);
 app.use('/revenue', revenueRoutes);
 app.use('/subjects', subjectsRoutes);
+app.use('/arena', arenaRoutes);
 app.use('/pls', plsRoutes);
 app.use('/study-groups', studyGroupsRoutes);
 if (config.features.enableGamification) {
@@ -177,6 +179,7 @@ app.use('/api/payment', paymentRoutes);
 app.use('/api/gpt', gptRoutes);
 app.use('/api/revenue', revenueRoutes);
 app.use('/api/subjects', subjectsRoutes);
+app.use('/api/arena', arenaRoutes);
 app.use('/api/pls', plsRoutes);
 app.use('/api/study-groups', studyGroupsRoutes);
 if (config.features.enableGamification) {

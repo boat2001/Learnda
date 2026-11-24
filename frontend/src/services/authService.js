@@ -74,7 +74,7 @@ export const authService = {
 
       if (response.success && response.token) {
         // Track login event
-        await safeTrackEvent('user_login', {
+        void safeTrackEvent('user_login', {
           userId: response.user.id,
           email: response.user.email,
           plan: response.user.subscription_plan,
@@ -104,7 +104,7 @@ export const authService = {
 
       if (response.success && response.token) {
         // Track registration event
-        await safeTrackEvent('user_registered', {
+        void safeTrackEvent('user_registered', {
           userId: response.user.id,
           email: response.user.email,
           userType: response.user.role,
@@ -119,7 +119,7 @@ export const authService = {
     }
   },
 
-  verifyRegisterOtp: async ({ contact, otp, challenge_token, password, full_name }) => {
+  verifyRegisterOtp: async ({ contact, otp, challenge_token, password, full_name, account_type, learner_name }) => {
     try {
       const response = persistSession(
         await api.auth.verifyRegisterOtp({
@@ -128,12 +128,14 @@ export const authService = {
           challenge_token,
           password,
           full_name: full_name ? String(full_name).trim() : undefined,
+          account_type,
+          learner_name,
           client_context: collectClientContext(),
         })
       );
 
       if (response.success && response.token) {
-        await safeTrackEvent('user_registered', {
+        void safeTrackEvent('user_registered', {
           userId: response.user.id,
           email: response.user.email,
           method: 'identity_otp',
@@ -251,7 +253,13 @@ export const authService = {
 
       if (response.success && response.token) {
 
-        await safeTrackEvent('user_login', {
+        if (googlePayload?.learnerIdentity && !response.user?.has_class_placement) {
+          const updated = await api.me.updateProfile(googlePayload.learnerIdentity);
+          response.user = { ...response.user, ...updated.user };
+          localStorage.setItem('user', JSON.stringify(response.user));
+        }
+
+        void safeTrackEvent('user_login', {
           userId: response.user.id,
           email: response.user.email,
           method: 'google'
@@ -267,10 +275,11 @@ export const authService = {
 
   // Logout user
   logout: async () => {
+    api.loggingOut = true;
     try {
       // Track logout event
       const user = JSON.parse(localStorage.getItem('user') || '{}');
-      await safeTrackEvent('user_logout', {
+      void safeTrackEvent('user_logout', {
         userId: user.id,
       });
 
@@ -284,6 +293,7 @@ export const authService = {
       localStorage.removeItem('refreshToken');
       localStorage.removeItem('user');
       localStorage.removeItem('auth-storage');
+      api.loggingOut = false;
     }
   },
 
@@ -329,7 +339,7 @@ export const authService = {
         user.email_verified = true;
         localStorage.setItem('user', JSON.stringify(user));
         
-        await safeTrackEvent('email_verified', {
+        void safeTrackEvent('email_verified', {
           userId: user.id,
         });
       }
@@ -348,7 +358,7 @@ export const authService = {
       const response = await api.auth.forgotPassword(normalizedEmail);
       
       if (response.success) {
-        await safeTrackEvent('password_reset_requested', { email: normalizedEmail });
+        void safeTrackEvent('password_reset_requested', { email: normalizedEmail });
       }
       
       return response;
@@ -360,11 +370,11 @@ export const authService = {
 
   forgotPasswordOtp: async (email) => {
     try {
-      const normalizedEmail = sanitizeEmailAddress(email);
+      const normalizedEmail = sanitizeAuthContact(email);
       const response = await api.auth.forgotPasswordOtp(normalizedEmail);
 
       if (response.success) {
-        await safeTrackEvent('password_reset_otp_requested', { email: normalizedEmail });
+        void safeTrackEvent('password_reset_otp_requested', { email: normalizedEmail });
       }
 
       return response;
@@ -380,7 +390,7 @@ export const authService = {
       const response = await api.auth.resetPassword(token, newPassword);
       
       if (response.success) {
-        await safeTrackEvent('password_reset_completed');
+        void safeTrackEvent('password_reset_completed');
       }
       
       return response;
@@ -392,7 +402,7 @@ export const authService = {
 
   resetPasswordWithOtp: async ({ email, otp, challenge_token, newPassword }) => {
     try {
-      const normalizedEmail = sanitizeEmailAddress(email);
+      const normalizedEmail = sanitizeAuthContact(email);
       const response = await api.auth.resetPasswordWithOtp({
         email: normalizedEmail,
         otp,
@@ -401,7 +411,7 @@ export const authService = {
       });
 
       if (response.success) {
-        await safeTrackEvent('password_reset_otp_completed', { email: normalizedEmail });
+        void safeTrackEvent('password_reset_otp_completed', { email: normalizedEmail });
       }
 
       return response;
@@ -424,7 +434,7 @@ export const authService = {
         localStorage.setItem('user', JSON.stringify(response.user));
         
         // Track profile view
-        await safeTrackEvent('profile_viewed', {
+        void safeTrackEvent('profile_viewed', {
           userId: response.user.id,
         });
       }
@@ -439,16 +449,16 @@ export const authService = {
   // Update user profile
   updateProfile: async (userData) => {
     try {
-      const response = await api.user.updateProfile(userData);
+      const response = await api.me.updateProfile(userData);
       
       if (response.success) {
         // Update local user data
         const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
-        const updatedUser = { ...currentUser, ...userData };
+        const updatedUser = { ...currentUser, ...(response.user || userData) };
         localStorage.setItem('user', JSON.stringify(updatedUser));
         
         // Track profile update
-        await safeTrackEvent('profile_updated', {
+        void safeTrackEvent('profile_updated', {
           userId: updatedUser.id,
           fields_updated: Object.keys(userData),
         });
@@ -506,7 +516,7 @@ export const authService = {
       const response = await api.user.changePassword(currentPassword, newPassword);
       
       if (response.success) {
-        await safeTrackEvent('password_changed');
+        void safeTrackEvent('password_changed');
       }
       
       return response;
@@ -530,7 +540,7 @@ export const authService = {
         localStorage.removeItem('user');
         localStorage.removeItem('auth-storage');
         
-        await safeTrackEvent('account_deleted', {
+        void safeTrackEvent('account_deleted', {
           userId: user.id,
         });
       }

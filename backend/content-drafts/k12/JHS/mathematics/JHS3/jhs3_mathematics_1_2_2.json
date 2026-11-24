@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_1_2_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Operations on decimals",
+    "content_standard_code": "JHS3.1.2.2",
+    "indicator_codes": [
+      "JHS3.1.2.2.1",
+      "JHS3.1.2.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 199–199)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:26:41.459Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Operations on Decimals",
+      "description": "Solve multi-step word problems with decimals using all four operations, and round answers to a sensible number of decimal places or significant figures.",
+      "objectives": [
+        "Add, subtract, multiply and divide decimals accurately.",
+        "Solve multi-step word problems involving decimals.",
+        "Round answers to 2 decimal places or a given number of significant figures.",
+        "Choose a sensible degree of accuracy for the context."
+      ],
+      "chunks": [
+        {
+          "heading": "Adding and subtracting decimals",
+          "paragraphs": [
+            "<p>Line up the decimal points and fill empty places with zeros.</p>",
+            "<p>A tailor cuts pieces of 2.35 m, 1.875 m and 0.95 m from a 6 m roll. Used: $2.350 + 1.875 + 0.950 = 5.175$ m. Left: $6.000 - 5.175 = 0.825$ m.</p>"
+          ]
+        },
+        {
+          "heading": "Multiplying and dividing decimals",
+          "paragraphs": [
+            "<p><strong>Multiply</strong> as whole numbers, then place the point so the answer has as many decimal places as the two numbers together: $0.36 \\times 0.25$: $36 \\times 25 = 900$, 4 d.p. gives $0.0900 = 0.09$.</p>",
+            "<p><strong>Divide</strong> by first making the divisor a whole number: $4.8 \\div 0.06 = 480 \\div 6 = 80$.</p>",
+            "<p>For a fraction of decimals, work out the top first: $\\frac{0.0144 \\times 2.5}{0.12} = \\frac{0.036}{0.12} = \\frac{3.6}{12} = 0.3$.</p>"
+          ]
+        },
+        {
+          "heading": "Rounding answers",
+          "paragraphs": [
+            "<p>Many divisions do not end: $1000 \\div 7 = 142.857\\ldots$. Shared money is given to 2 d.p.: GH₵142.86.</p>",
+            "<p>A car travels 312.5 km on 23.4 litres. Fuel use $= 312.5 \\div 23.4 = 13.3547\\ldots$, which is 13.35 km per litre (2 d.p.) or 13.4 km per litre (3 s.f.).</p>",
+            "<p>Round only at the <strong>end</strong>. Rounding in the middle of a calculation can make the final answer wrong.</p>"
+          ]
+        },
+        {
+          "heading": "Multi-step problems",
+          "paragraphs": [
+            "<p><strong>Electricity:</strong> a household uses 245.6 kWh at GH₵1.7834 per kWh. Bill $= 245.6 \\times 1.7834 = 438.003\\ldots$, so GH₵438.00.</p>",
+            "<p><strong>Better buy:</strong> 1.5 litres of oil for GH₵12.90 is $12.90 \\div 1.5 = $ GH₵8.60 per litre; 0.75 litres for GH₵6.75 is GH₵9.00 per litre. The 1.5 litre bottle is better value.</p>",
+            "<p>Plan the steps: what is given, what is asked, which operations, in what order. Then estimate to check: $245.6 \\times 1.7834 \\approx 250 \\times 1.8 = 450$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Decimal point",
+          "meaning": "The dot separating whole numbers from tenths, hundredths and so on."
+        },
+        {
+          "term": "Recurring/non-terminating decimal",
+          "meaning": "A decimal that does not end, such as 142.857…"
+        },
+        {
+          "term": "Unit price",
+          "meaning": "The cost of one unit, used to compare offers."
+        },
+        {
+          "term": "Degree of accuracy",
+          "meaning": "How precisely an answer is rounded."
+        }
+      ],
+      "summary_points": [
+        "Line up points to add and subtract; count decimal places to multiply.",
+        "Make the divisor whole before dividing.",
+        "Round only at the end, to 2 d.p. for money or the s.f. asked.",
+        "Estimate first to check your answer is sensible."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $0.75 \\times 0.4$.",
+          "options": [
+            "0.03",
+            "0.3",
+            "3",
+            "0.0300"
+          ],
+          "answer": "0.3",
+          "explanation": "$75 \\times 4 = 300$; 3 d.p. gives 0.300."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $2.7 \\div 0.09$.",
+          "options": [
+            "0.3",
+            "3",
+            "30",
+            "300"
+          ],
+          "answer": "30",
+          "explanation": "$270 \\div 9 = 30$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "142.857 correct to 2 decimal places is 142.86.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The third decimal digit 7 rounds the 5 up to 6."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Meat costs GH₵9.60 per kg. How much do 1.5 kg cost?",
+          "options": [],
+          "answer": "GH₵14.40",
+          "explanation": "$9.60 \\times 1.5 = 9.60 + 4.80$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 13.3547 correct to 3 significant figures.",
+          "options": [
+            "13.3",
+            "13.4",
+            "13.35",
+            "13.36"
+          ],
+          "answer": "13.4",
+          "explanation": "The fourth figure is 5, so 13.3 rounds up to 13.4."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Operations on Decimals",
+      "description": "Ten questions, including BECE-style items, on decimal word problems and rounding.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $1.65 + 2.075 + 0.8$.",
+          "options": [
+            "3.525",
+            "4.525",
+            "4.455",
+            "2.155"
+          ],
+          "answer": "4.525",
+          "explanation": "$1.650 + 2.075 + 0.800 = 4.525$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "4.525 m of wire is cut from a 5 m coil. How much is left?",
+          "options": [
+            "0.475 m",
+            "0.525 m",
+            "1.475 m",
+            "0.575 m"
+          ],
+          "answer": "0.475 m",
+          "explanation": "$5.000 - 4.525 = 0.475$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 1.5 litre bottle of oil costs GH₵12.90. What is the price per litre?",
+          "options": [
+            "GH₵8.60",
+            "GH₵8.90",
+            "GH₵19.35",
+            "GH₵11.40"
+          ],
+          "answer": "GH₵8.60",
+          "explanation": "$12.90 \\div 1.5 = 8.60$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $0.36 \\times 0.25$.",
+          "options": [
+            "0.9",
+            "0.09",
+            "0.009",
+            "0.61"
+          ],
+          "answer": "0.09",
+          "explanation": "$36 \\times 25 = 900$; 4 d.p. gives 0.0900.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$4.8 \\div 0.06 = 80$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$480 \\div 6 = 80$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "GH₵1,000 is shared equally among 7 people. How much does each get, correct to 2 decimal places?",
+          "options": [
+            "GH₵142.85",
+            "GH₵142.86",
+            "GH₵142.9",
+            "GH₵143.00"
+          ],
+          "answer": "GH₵142.86",
+          "explanation": "$1000 \\div 7 = 142.857\\ldots$",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A car travels 312.5 km on 23.4 litres of fuel. Find the distance per litre correct to 3 significant figures.",
+          "options": [
+            "13.3 km",
+            "13.4 km",
+            "13.35 km",
+            "134 km"
+          ],
+          "answer": "13.4 km",
+          "explanation": "$312.5 \\div 23.4 = 13.3547\\ldots$",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A household uses 245.6 kWh of electricity at GH₵1.7834 per kWh. Find the bill correct to 2 decimal places.",
+          "options": [
+            "GH₵437.17",
+            "GH₵438.00",
+            "GH₵438.03",
+            "GH₵436.80"
+          ],
+          "answer": "GH₵438.00",
+          "explanation": "$245.6 \\times 1.7834 = 438.003\\ldots$",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\frac{0.0144 \\times 2.5}{0.12}$.",
+          "options": [
+            "0.03",
+            "0.3",
+            "3",
+            "0.036"
+          ],
+          "answer": "0.3",
+          "explanation": "$\\frac{0.036}{0.12} = \\frac{3.6}{12} = 0.3$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A trader buys 12.5 kg of tomatoes at GH₵14.40 per kg. 0.75 kg spoil, and she sells the rest at GH₵18.90 per kg. (a) Find her cost. (b) Find her takings. (c) Find her profit, correct to 2 decimal places. (d) Find the profit as a percentage of the cost, correct to 2 decimal places.",
+          "options": [],
+          "answer": "(a) $12.5 \\times 14.40 = $ GH₵180.00. (b) $11.75 \\times 18.90 = 222.075$, so GH₵222.08. (c) $222.075 - 180 = 42.075$, so GH₵42.08. (d) $\\frac{42.075}{180} \\times 100 = 23.375\\%$, so 23.38%.",
+          "explanation": "Keep full values until the final rounding.",
+          "difficulty": "hard",
+          "keywords": [
+            "GH₵180",
+            "11.75 kg sold",
+            "GH₵42.08",
+            "23.38%"
+          ],
+          "indicator_code": "JHS3.1.2.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Evaluate $0.2 \\times 0.3$.",
+        "options": [
+          "0.6",
+          "0.06",
+          "0.006",
+          "6"
+        ],
+        "answer": "0.06",
+        "explanation": "Two decimal places in total.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Evaluate $1.2 \\div 0.4$.",
+        "options": [
+          "0.3",
+          "3",
+          "30",
+          "0.03"
+        ],
+        "answer": "3",
+        "explanation": "$12 \\div 4 = 3$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Write 7.0049 correct to 2 decimal places.",
+        "options": [
+          "7.00",
+          "7.01",
+          "7.0",
+          "7.05"
+        ],
+        "answer": "7.00",
+        "explanation": "The third decimal digit is 4, so round down; keep both zeros.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$10 - 3.75 = ?$",
+        "options": [],
+        "answer": "6.25",
+        "explanation": "$10.00 - 3.75$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$2.5 \\times 8 = ?$",
+        "options": [],
+        "answer": "20",
+        "explanation": "$2.5 \\times 8 = 20$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "You should round in the middle of a calculation to keep it simple.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Round only at the end to keep the answer accurate.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$0.5 \\div 0.5 = 1$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Any non-zero number divided by itself is 1.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Three friends share a GH₵100 bill equally. How much does each pay, correct to 2 decimal places, and how much is left over (or short) after rounding?",
+        "options": [],
+        "answer": "GH₵33.33 each; they are 1 pesewa short",
+        "explanation": "$100 \\div 3 = 33.333\\ldots$; $3 \\times 33.33 = 99.99$, which is GH₵0.01 short.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

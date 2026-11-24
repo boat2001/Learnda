@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_4_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Frequency tables and histograms",
+    "content_standard_code": "JHS3.4.1.1",
+    "indicator_codes": [
+      "JHS3.4.1.1.1",
+      "JHS3.4.1.1.2",
+      "JHS3.4.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 241–245)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:38:03.360Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Frequency Tables and Histograms",
+      "description": "Choose data collection methods, find descriptive statistics from frequency tables, and draw and read histograms to find the modal class.",
+      "objectives": [
+        "Select and justify a method for collecting data.",
+        "Find the minimum, maximum, range, mean, median and mode from a frequency table.",
+        "Estimate the mean of grouped data using class midpoints.",
+        "Draw a histogram and use it to find the modal class and answer questions."
+      ],
+      "chunks": [
+        {
+          "heading": "Choosing a method",
+          "paragraphs": [
+            "<p>Choose the method that gives accurate data for your question. Learners' masses need <strong>measurement</strong> with a scale. Rainfall in a town over ten years comes from <strong>records</strong> kept by a weather station. Opinions need a <strong>questionnaire</strong> or <strong>interview</strong>.</p>",
+            "<p>Justify the choice: is it accurate, affordable and quick enough, and does it reach the right people?</p>"
+          ]
+        },
+        {
+          "heading": "Statistics from a frequency table",
+          "paragraphs": [
+            "<p>Goals scored in 20 school matches:</p><table><tr><th>Goals ($x$)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Matches ($f$)</th><td>3</td><td>5</td><td>7</td><td>4</td><td>1</td></tr></table>",
+            "<ul><li><strong>Minimum</strong> 0, <strong>maximum</strong> 4, <strong>range</strong> $4 - 0 = 4$.</li><li><strong>Mode:</strong> 2 (highest frequency).</li><li><strong>Mean:</strong> $\\frac{\\sum fx}{\\sum f} = \\frac{0 + 5 + 14 + 12 + 4}{20} = \\frac{35}{20} = 1.75$.</li><li><strong>Median:</strong> the 10th and 11th values. Running totals are 3, 8, 15, …, so both are 2: median $= 2$.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Grouped data and the estimated mean",
+          "paragraphs": [
+            "<p>Masses (kg) of 40 learners:</p><table><tr><th>Mass</th><th>Frequency</th><th>Midpoint</th></tr><tr><td>40–44</td><td>5</td><td>42</td></tr><tr><td>45–49</td><td>9</td><td>47</td></tr><tr><td>50–54</td><td>14</td><td>52</td></tr><tr><td>55–59</td><td>8</td><td>57</td></tr><tr><td>60–64</td><td>4</td><td>62</td></tr></table>",
+            "<p>We do not know each exact mass, so use the <strong>midpoint</strong> of each class. $\\sum fx = 210 + 423 + 728 + 456 + 248 = 2065$, so the estimated mean is $2065 \\div 40 \\approx 51.6$ kg.</p>"
+          ]
+        },
+        {
+          "heading": "Histograms and the modal class",
+          "paragraphs": [
+            "<p>A <strong>histogram</strong> shows grouped continuous data. The classes go along the horizontal axis and frequency up the side. The bars <strong>touch</strong>, with no gaps, because the data are continuous.</p>",
+            "<p>The tallest bar shows the <strong>modal class</strong>: 50–54 kg for the masses above. Read the histogram to answer questions: learners of 55 kg or more number $8 + 4 = 12$, which is 30% of the 40.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Frequency table",
+          "meaning": "A table showing each value or class and how often it occurs."
+        },
+        {
+          "term": "Range",
+          "meaning": "Maximum minus minimum."
+        },
+        {
+          "term": "Midpoint",
+          "meaning": "The middle value of a class, used to estimate the mean."
+        },
+        {
+          "term": "Histogram",
+          "meaning": "A bar graph of grouped continuous data with touching bars."
+        },
+        {
+          "term": "Modal class",
+          "meaning": "The class with the highest frequency."
+        }
+      ],
+      "summary_points": [
+        "Mean from a table $= \\frac{\\sum fx}{\\sum f}$.",
+        "Use running totals to find the median position.",
+        "For grouped data, estimate the mean with class midpoints.",
+        "On a histogram, the tallest bar is the modal class."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How does a histogram differ from an ordinary bar chart?",
+          "options": [
+            "Its bars touch because the data are continuous",
+            "Its bars are always horizontal",
+            "It has no axes",
+            "It shows categories only"
+          ],
+          "answer": "Its bars touch because the data are continuous",
+          "explanation": "Grouped continuous data have no gaps between classes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the midpoint of the class 45–49?",
+          "options": [
+            "45",
+            "46",
+            "47",
+            "49"
+          ],
+          "answer": "47",
+          "explanation": "$(45 + 49) \\div 2 = 47$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The modal class is the class with the highest frequency.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It is the most common class."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find the range of 3, 9, 4 and 12.",
+          "options": [],
+          "answer": "9",
+          "explanation": "$12 - 3 = 9$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Goals: 0 (3 matches), 1 (5), 2 (7), 3 (4), 4 (1). What is $\\sum fx$?",
+          "options": [
+            "20",
+            "35",
+            "10",
+            "40"
+          ],
+          "answer": "35",
+          "explanation": "$0 + 5 + 14 + 12 + 4 = 35$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Frequency Tables and Histograms",
+      "description": "Ten questions, including BECE-style items, on frequency tables, averages and histograms.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which method best gives a town's monthly rainfall for the past 10 years?",
+          "options": [
+            "Records from a weather station",
+            "A questionnaire to learners",
+            "Measuring rainfall for one day",
+            "Interviewing traders"
+          ],
+          "answer": "Records from a weather station",
+          "explanation": "The data already exist and were measured accurately.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A nurse wants the masses of all JHS3 learners. Which method should she use?",
+          "options": [
+            "Weigh each learner on a scale",
+            "Ask learners to guess their mass",
+            "Use last year's records",
+            "Observe them walking"
+          ],
+          "answer": "Weigh each learner on a scale",
+          "explanation": "Measurement gives accurate, current data.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Goals: 0 (3 matches), 1 (5), 2 (7), 3 (4), 4 (1). What is the mode?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "7"
+          ],
+          "answer": "2",
+          "explanation": "2 goals has the highest frequency, 7.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the same table, find the mean number of goals.",
+          "options": [
+            "1.5",
+            "1.75",
+            "2",
+            "7"
+          ],
+          "answer": "1.75",
+          "explanation": "$35 \\div 20 = 1.75$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the same table, find the median number of goals.",
+          "options": [
+            "1",
+            "1.5",
+            "2",
+            "2.5"
+          ],
+          "answer": "2",
+          "explanation": "The 10th and 11th values are both 2 (running totals 3, 8, 15).",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the same table, find the range.",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "answer": "4",
+          "explanation": "Maximum 4 minus minimum 0.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Masses of 40 learners: 40–44 (5), 45–49 (9), 50–54 (14), 55–59 (8), 60–64 (4). Using midpoints, estimate the mean mass to 1 decimal place.",
+          "options": [
+            "50.0 kg",
+            "51.6 kg",
+            "52.0 kg",
+            "53.4 kg"
+          ],
+          "answer": "51.6 kg",
+          "explanation": "$\\sum fx = 2065$; $2065 \\div 40 = 51.625$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a histogram of the masses above, which class has the tallest bar?",
+          "options": [
+            "45–49",
+            "50–54",
+            "55–59",
+            "60–64"
+          ],
+          "answer": "50–54",
+          "explanation": "It has the highest frequency, 14.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The bars of a histogram for continuous data have no gaps between them.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "One class runs straight into the next.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "The times (in minutes) that 30 learners take to walk to school are grouped as: 0–9: 4, 10–19: 11, 20–29: 9, 30–39: 6. (a) Describe how to draw a histogram of these data. (b) State the modal class. (c) What percentage of learners take 20 minutes or more? (d) Pose one question the school could investigate using this histogram.",
+          "options": [],
+          "answer": "(a) Time classes along the horizontal axis (0–39 min), frequency up the vertical axis; draw touching bars of heights 4, 11, 9 and 6. (b) 10–19 minutes. (c) $\\frac{9 + 6}{30} = 50\\%$. (d) For example: \"Should school start later for learners who walk 30 minutes or more?\"",
+          "explanation": "Tallest bar is the modal class; add the frequencies needed and divide by the total.",
+          "difficulty": "hard",
+          "keywords": [
+            "touching bars",
+            "10–19",
+            "50%",
+            "a sensible question"
+          ],
+          "indicator_code": "JHS3.4.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the midpoint of the class 20–29?",
+        "options": [
+          "24",
+          "24.5",
+          "25",
+          "29"
+        ],
+        "answer": "24.5",
+        "explanation": "$(20 + 29) \\div 2 = 24.5$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Find the range of 15, 22, 8, 30.",
+        "options": [
+          "15",
+          "22",
+          "30",
+          "38"
+        ],
+        "answer": "22",
+        "explanation": "$30 - 8 = 22$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Values 1, 2, 3 have frequencies 2, 2, 1. What is the mean?",
+        "options": [
+          "1.8",
+          "2",
+          "2.2",
+          "1.5"
+        ],
+        "answer": "1.8",
+        "explanation": "$\\frac{2 + 4 + 3}{5} = 1.8$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Total frequency of 4, 7, 9?",
+        "options": [],
+        "answer": "20",
+        "explanation": "$4 + 7 + 9$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Maximum 50, minimum 12. Range?",
+        "options": [],
+        "answer": "38",
+        "explanation": "$50 - 12$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The mean of grouped data found with midpoints is an estimate.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "We do not know the exact values in each class.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The mode of a data set is always its largest value.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "The mode is the most frequent value.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "In a histogram of 50 learners' heights, the bars for 150–159 cm and 160–169 cm have heights 18 and 12. What percentage of the learners are in these two classes together?",
+        "options": [],
+        "answer": "60%",
+        "explanation": "$\\frac{30}{50} = 60\\%$.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

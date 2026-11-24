@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_3_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Pythagoras, trigonometric ratios and the area of a circle",
+    "content_standard_code": "JHS2.3.2.1",
+    "indicator_codes": [
+      "JHS2.3.2.1.1",
+      "JHS2.3.2.1.2",
+      "JHS2.3.2.1.3",
+      "JHS2.3.2.1.4",
+      "JHS2.3.2.1.5"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 172–176)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:47:56.939Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Pythagoras, Trigonometric Ratios and the Area of a Circle",
+      "description": "Deduce the area of a circle, use Pythagoras' theorem in right-angled triangles, and meet sine, cosine and tangent.",
+      "objectives": [
+        "Deduce and use the formula $A = \\pi r^2$ for the area of a circle.",
+        "State Pythagoras' theorem $a^2 + b^2 = c^2$ for right-angled triangles.",
+        "Use Pythagoras' theorem to find unknown sides and solve problems.",
+        "Use Pythagoras' theorem to find heights and areas of triangles.",
+        "Define sine, cosine and tangent and use them to solve right-angled triangles."
+      ],
+      "chunks": [
+        {
+          "heading": "The area of a circle",
+          "paragraphs": [
+            "<p>Cut a circle into many thin equal sectors and arrange them top-to-tail. They form a shape close to a rectangle. Its length is half the circumference, $\\pi r$, and its height is the radius $r$. So the area is $\\pi r \\times r$:</p><p>$$A = \\pi r^2$$</p>",
+            "<p>A circle of radius 7 cm has area $\\frac{22}{7} \\times 7^2 = 154 \\text{ cm}^2$. A circle of diameter 10 cm has $r = 5$ cm and area $3.14 \\times 25 = 78.5 \\text{ cm}^2$.</p>",
+            "<p>Working backwards: if $A = 616 \\text{ cm}^2$, then $r^2 = 616 \\times \\frac{7}{22} = 196$, so $r = 14$ cm.</p>"
+          ]
+        },
+        {
+          "heading": "Pythagoras' theorem",
+          "paragraphs": [
+            "<p>In a right-angled triangle, the side opposite the right angle is the <strong>hypotenuse</strong>, $c$; it is always the longest side. Draw squares on all three sides of a 3-4-5 triangle: $9 + 16 = 25$. The two smaller squares together equal the largest square.</p><p>$$a^2 + b^2 = c^2$$</p>",
+            "<p>Sets of whole numbers that fit, such as (3, 4, 5), (6, 8, 10), (5, 12, 13) and (8, 15, 17), are called <strong>Pythagorean triples</strong>. The theorem works only for right-angled triangles.</p>"
+          ]
+        },
+        {
+          "heading": "Solving problems with Pythagoras",
+          "paragraphs": [
+            "<p><strong>Finding the hypotenuse:</strong> legs 5 cm and 12 cm. $c^2 = 25 + 144 = 169$, so $c = 13$ cm.</p>",
+            "<p><strong>Finding a shorter side:</strong> $c = 17$, $a = 8$. $b^2 = 289 - 64 = 225$, so $b = 15$.</p>",
+            "<p><strong>Ladder:</strong> a 10 m ladder leans against a wall with its foot 6 m from the wall. Height reached $= \\sqrt{100 - 36} = \\sqrt{64} = 8$ m.</p>",
+            "<p><strong>Area of a triangle:</strong> an isosceles triangle has sides 13 cm, 13 cm and base 10 cm. The height splits the base into 5 cm halves, so height $= \\sqrt{169 - 25} = 12$ cm and area $= \\frac{1}{2} \\times 10 \\times 12 = 60 \\text{ cm}^2$.</p>"
+          ]
+        },
+        {
+          "heading": "Sine, cosine and tangent",
+          "paragraphs": [
+            "<p>For an angle $\\theta$ in a right-angled triangle, name the sides relative to $\\theta$: <strong>opposite</strong>, <strong>adjacent</strong> (next to $\\theta$, not the hypotenuse) and <strong>hypotenuse</strong>.</p><p>$$\\sin \\theta = \\frac{\\text{opp}}{\\text{hyp}}, \\quad \\cos \\theta = \\frac{\\text{adj}}{\\text{hyp}}, \\quad \\tan \\theta = \\frac{\\text{opp}}{\\text{adj}}$$</p><p>Remember <strong>SOH CAH TOA</strong>.</p>",
+            "<p>In a 3-4-5 triangle, for the angle opposite the 3: $\\sin = \\frac{3}{5} = 0.6$, $\\cos = \\frac{4}{5} = 0.8$, $\\tan = \\frac{3}{4} = 0.75$.</p>",
+            "<p><strong>Finding a side:</strong> the hypotenuse is 12 cm and the angle is 30°. Since $\\sin 30° = 0.5$, the opposite side is $12 \\times 0.5 = 6$ cm. <strong>Heights:</strong> standing 20 m from a tree, the angle up to its top is 45°. $\\tan 45° = 1$, so the tree is about 20 m tall (above eye level).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Hypotenuse",
+          "meaning": "The longest side of a right-angled triangle, opposite the right angle."
+        },
+        {
+          "term": "Pythagoras' theorem",
+          "meaning": "In a right-angled triangle, $a^2 + b^2 = c^2$."
+        },
+        {
+          "term": "Pythagorean triple",
+          "meaning": "Three whole numbers that fit $a^2 + b^2 = c^2$, such as 3, 4, 5."
+        },
+        {
+          "term": "Sine, cosine, tangent",
+          "meaning": "The ratios $\\frac{\\text{opp}}{\\text{hyp}}$, $\\frac{\\text{adj}}{\\text{hyp}}$ and $\\frac{\\text{opp}}{\\text{adj}}$ for an angle."
+        },
+        {
+          "term": "Angle of elevation",
+          "meaning": "The angle looking up from the horizontal to an object."
+        }
+      ],
+      "summary_points": [
+        "Area of a circle: $A = \\pi r^2$.",
+        "Pythagoras: $a^2 + b^2 = c^2$, with $c$ the hypotenuse.",
+        "To find a shorter side, subtract: $b^2 = c^2 - a^2$.",
+        "SOH CAH TOA links angles and sides of right-angled triangles."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the area of a circle with diameter 10 cm. Use $\\pi = 3.14$.",
+          "options": [
+            "31.4 cm²",
+            "78.5 cm²",
+            "314 cm²",
+            "15.7 cm²"
+          ],
+          "answer": "78.5 cm²",
+          "explanation": "$r = 5$; $3.14 \\times 25 = 78.5$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A right-angled triangle has legs 6 cm and 8 cm. Find the hypotenuse.",
+          "options": [
+            "7 cm",
+            "10 cm",
+            "12 cm",
+            "14 cm"
+          ],
+          "answer": "10 cm",
+          "explanation": "$\\sqrt{36 + 64} = \\sqrt{100} = 10$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Pythagoras' theorem applies only to right-angled triangles.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It depends on the right angle."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "In a 3-4-5 right-angled triangle, find $\\cos$ of the angle opposite the side of length 3.",
+          "options": [],
+          "answer": "0.8",
+          "explanation": "Adjacent 4, hypotenuse 5: $\\frac{4}{5} = 0.8$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $\\tan 45°$?",
+          "options": [
+            "0",
+            "0.5",
+            "1",
+            "45"
+          ],
+          "answer": "1",
+          "explanation": "In a right-angled isosceles triangle the opposite and adjacent sides are equal."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Pythagoras, Trigonometry and Circles",
+      "description": "Ten questions on the area of a circle, Pythagoras' theorem and trigonometric ratios.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the area of a circle of radius 7 cm. Use $\\pi = \\frac{22}{7}$.",
+          "options": [
+            "44 cm²",
+            "154 cm²",
+            "308 cm²",
+            "22 cm²"
+          ],
+          "answer": "154 cm²",
+          "explanation": "$\\frac{22}{7} \\times 49 = 154$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A circle has area 616 cm². Find its radius. Use $\\pi = \\frac{22}{7}$.",
+          "options": [
+            "7 cm",
+            "14 cm",
+            "28 cm",
+            "196 cm"
+          ],
+          "answer": "14 cm",
+          "explanation": "$r^2 = 616 \\times \\frac{7}{22} = 196$, so $r = 14$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which set of lengths is a Pythagorean triple?",
+          "options": [
+            "4, 5, 6",
+            "6, 8, 10",
+            "5, 10, 15",
+            "2, 3, 4"
+          ],
+          "answer": "6, 8, 10",
+          "explanation": "$36 + 64 = 100$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A right-angled triangle has legs 5 cm and 12 cm. Find the hypotenuse.",
+          "options": [
+            "13 cm",
+            "17 cm",
+            "7 cm",
+            "60 cm"
+          ],
+          "answer": "13 cm",
+          "explanation": "$\\sqrt{25 + 144} = 13$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 10 m ladder leans against a wall with its foot 6 m from the wall. How high up the wall does it reach?",
+          "options": [
+            "4 m",
+            "8 m",
+            "11.7 m",
+            "16 m"
+          ],
+          "answer": "8 m",
+          "explanation": "$\\sqrt{100 - 36} = 8$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The hypotenuse of a right-angled triangle is 17 cm and one leg is 8 cm. Find the other leg.",
+          "options": [
+            "9 cm",
+            "15 cm",
+            "18.8 cm",
+            "25 cm"
+          ],
+          "answer": "15 cm",
+          "explanation": "$\\sqrt{289 - 64} = \\sqrt{225} = 15$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An isosceles triangle has sides 13 cm, 13 cm and a base of 10 cm. Find its area.",
+          "options": [
+            "60 cm²",
+            "65 cm²",
+            "120 cm²",
+            "130 cm²"
+          ],
+          "answer": "60 cm²",
+          "explanation": "Height $= \\sqrt{169 - 25} = 12$; area $= \\frac{1}{2} \\times 10 \\times 12 = 60$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a right-angled triangle, $\\tan \\theta = \\frac{\\text{opposite}}{\\text{adjacent}}$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "TOA: tangent = opposite over adjacent.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A right-angled triangle has a hypotenuse of 12 cm and an angle of 30°. Given $\\sin 30° = 0.5$, find the side opposite the 30° angle.",
+          "options": [
+            "6 cm",
+            "24 cm",
+            "10.4 cm",
+            "0.5 cm"
+          ],
+          "answer": "6 cm",
+          "explanation": "$\\text{opp} = 12 \\times \\sin 30° = 6$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.1.5"
+        },
+        {
+          "type": "theory",
+          "prompt": "Yaw stands 20 m from the foot of a tall palm tree on level ground. The angle of elevation of the top from ground level is 35°. (a) Using $\\tan 35° \\approx 0.70$, find the height of the tree. (b) Use Pythagoras' theorem to find the straight-line distance from Yaw's feet to the top of the tree, to 1 decimal place.",
+          "options": [],
+          "answer": "(a) $h = 20 \\times \\tan 35° \\approx 20 \\times 0.70 = 14$ m. (b) $\\sqrt{20^2 + 14^2} = \\sqrt{400 + 196} = \\sqrt{596} \\approx 24.4$ m.",
+          "explanation": "The tree, the ground and the line of sight form a right-angled triangle.",
+          "difficulty": "hard",
+          "keywords": [
+            "tan = opp/adj",
+            "14 m",
+            "√596",
+            "24.4 m"
+          ],
+          "indicator_code": "JHS2.3.2.1.5"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the area of a circle of radius 1 unit?",
+        "options": [
+          "1",
+          "2",
+          "$\\pi$",
+          "$2\\pi$"
+        ],
+        "answer": "$\\pi$",
+        "explanation": "$\\pi \\times 1^2 = \\pi$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Complete the triple: 5, 12, __",
+        "options": [
+          "13",
+          "14",
+          "15",
+          "17"
+        ],
+        "answer": "13",
+        "explanation": "$25 + 144 = 169 = 13^2$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which ratio is $\\frac{\\text{adjacent}}{\\text{hypotenuse}}$?",
+        "options": [
+          "Sine",
+          "Cosine",
+          "Tangent",
+          "Pi"
+        ],
+        "answer": "Cosine",
+        "explanation": "CAH.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Legs 3 and 4: hypotenuse?",
+        "options": [],
+        "answer": "5",
+        "explanation": "$\\sqrt{9 + 16} = 5$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Legs 8 and 15: hypotenuse?",
+        "options": [],
+        "answer": "17",
+        "explanation": "$\\sqrt{64 + 225} = \\sqrt{289} = 17$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The hypotenuse is the longest side of a right-angled triangle.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "It is opposite the largest angle, 90°.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The area of a circle is $2\\pi r$.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$2\\pi r$ is the circumference; the area is $\\pi r^2$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A round table top has a diameter of 1.4 m. Covering it costs GH₵50 per square metre. How much does it cost to cover? Use $\\pi = \\frac{22}{7}$.",
+        "options": [],
+        "answer": "GH₵77",
+        "explanation": "$r = 0.7$; area $= \\frac{22}{7} \\times 0.49 = 1.54 \\text{ m}^2$; cost $= 1.54 \\times 50 = 77$.",
+        "round": "problem",
+        "time_limit_seconds": 90
+      }
+    ]
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_2_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Multiplying 2- and 3-digit numbers",
+    "content_standard_code": "B6.1.2.2",
+    "indicator_codes": [
+      "B6.1.2.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 146–146)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:54:32.311Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Multiplying by 2- and 3-Digit Numbers",
+      "description": "Multiply multi-digit numbers by 2- and 3-digit numbers using the column method with placeholder zeros, check with estimates, and solve real problems.",
+      "objectives": [
+        "Multiply multi-digit numbers by 2-digit numbers.",
+        "Multiply multi-digit numbers by 3-digit numbers.",
+        "Use placeholder zeros correctly for tens and hundreds.",
+        "Estimate to check products and solve word problems."
+      ],
+      "chunks": [
+        {
+          "heading": "Multiplying by a 3-digit number",
+          "paragraphs": [
+            "<p>$436 \\times 125$:</p><ol><li>Ones: $436 \\times 5 = 2{,}180$.</li><li>Tens: $436 \\times 20 = 8{,}720$ (one placeholder zero).</li><li>Hundreds: $436 \\times 100 = 43{,}600$ (two placeholder zeros).</li><li>Add: $2{,}180 + 8{,}720 + 43{,}600 = 54{,}500$.</li></ol><p>Box method alternative: split 436 = 400 + 30 + 6 and 125 = 100 + 20 + 5, multiply each pair (9 boxes) and add.</p>"
+          ]
+        },
+        {
+          "heading": "More examples",
+          "paragraphs": [
+            "<ul><li>$2{,}307 \\times 46$: $2{,}307 \\times 6 = 13{,}842$; $2{,}307 \\times 40 = 92{,}280$; total $106{,}122$.</li><li>$508 \\times 203$: $508 \\times 3 = 1{,}524$; $508 \\times 0$ tens = 0; $508 \\times 200 = 101{,}600$; total $103{,}124$.</li></ul><p>When a digit is 0, that partial product is 0 – you can skip the row, but keep the place values correct.</p>"
+          ]
+        },
+        {
+          "heading": "Estimating and problems",
+          "paragraphs": [
+            "<p>Estimate: $436 \\times 125 \\approx 400 \\times 125 = 50{,}000$. Our answer 54,500 is close ✓.</p><p>Problem: A cocoa cooperative fills 248 bags, each weighing 64 kg. Total = $248 \\times 64 = 992 + 14{,}880 = 15{,}872$ kg.</p><p>Problem: A stadium has 135 rows with 212 seats each. Seats = $135 \\times 212 = 270 + 1{,}350 + 27{,}000 = 28{,}620$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "long multiplication",
+          "meaning": "a column method for multiplying by numbers with two or more digits"
+        },
+        {
+          "term": "partial product",
+          "meaning": "the product from one digit of the multiplier"
+        },
+        {
+          "term": "placeholder zero",
+          "meaning": "zeros written to keep tens or hundreds in the right place"
+        },
+        {
+          "term": "multiplier",
+          "meaning": "the number you multiply by"
+        },
+        {
+          "term": "estimate",
+          "meaning": "a rounded answer used to check"
+        }
+      ],
+      "summary_points": [
+        "Multiply by the ones, then tens (one zero), then hundreds (two zeros).",
+        "Add all partial products.",
+        "A 0 digit gives a partial product of 0.",
+        "Estimate by rounding to check the size of the answer.",
+        "Write answers with units in word problems."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$214 \\times 32 = $ ?",
+          "options": [
+            "6,848",
+            "6,748",
+            "6,488",
+            "7,848"
+          ],
+          "answer": "6,848",
+          "explanation": "428 + 6,420."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In $317 \\times 245$, what is the hundreds partial product?",
+          "options": [
+            "63,400",
+            "6,340",
+            "12,680",
+            "1,585"
+          ],
+          "answer": "63,400",
+          "explanation": "317 × 200."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$125 \\times 120 = 15{,}000$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "125 × 12 × 10."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Estimate $398 \\times 205$.",
+          "options": [],
+          "answer": "80,000",
+          "explanation": "400 × 200."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Multiplying by 2- and 3-Digit Numbers",
+      "description": "Ten questions on long multiplication.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$356 \\times 24 = $ ?",
+          "options": [
+            "8,544",
+            "8,444",
+            "7,544",
+            "8,554"
+          ],
+          "answer": "8,544",
+          "explanation": "1,424 + 7,120.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$123 \\times 321 = $ ?",
+          "options": [
+            "39,483",
+            "38,483",
+            "39,383",
+            "36,963"
+          ],
+          "answer": "39,483",
+          "explanation": "123 + 2,460 + 36,900.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When multiplying by the hundreds digit, you write two placeholder zeros.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "× 100.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$405 \\times 106 = $ ?",
+          "options": [
+            "42,930",
+            "42,530",
+            "4,293",
+            "43,930"
+          ],
+          "answer": "42,930",
+          "explanation": "2,430 + 40,500.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$1{,}250 \\times 48 = $ ?",
+          "options": [
+            "60,000",
+            "6,000",
+            "50,000",
+            "62,500"
+          ],
+          "answer": "60,000",
+          "explanation": "10,000 + 50,000.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Best estimate for $612 \\times 189$?",
+          "options": [
+            "120,000",
+            "12,000",
+            "1,200,000",
+            "60,000"
+          ],
+          "answer": "120,000",
+          "explanation": "600 × 200.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A hall has 125 rows of 36 chairs. How many chairs?",
+          "options": [
+            "4,500",
+            "4,000",
+            "3,600",
+            "4,250"
+          ],
+          "answer": "4,500",
+          "explanation": "750 + 3,750.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A farmer sells 245 crates of tomatoes at GH₵115 each. How much does she receive?",
+          "options": [
+            "GH₵28,175",
+            "GH₵27,175",
+            "GH₵28,075",
+            "GH₵24,500"
+          ],
+          "answer": "GH₵28,175",
+          "explanation": "1,225 + 2,450 + 24,500.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$999 \\times 11 = 10{,}989$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "9,990 + 999.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Work out $527 \\times 134$, showing the three partial products. (b) Estimate the product to check your answer. (c) A school buys 134 copies of a textbook costing GH₵527 each. It has a budget of GH₵70,000. Is the budget enough? Explain.",
+          "options": [],
+          "answer": "(a) 527 × 4 = 2,108; 527 × 30 = 15,810; 527 × 100 = 52,700; total 70,618. (b) 500 × 130 = 65,000 (or 530 × 130 ≈ 68,900) – close to 70,618 ✓. (c) The cost is GH₵70,618, which is GH₵618 more than GH₵70,000, so the budget is not enough.",
+          "explanation": "Correct partial products, a sensible estimate and the budget decision earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "2,108",
+            "15,810",
+            "52,700",
+            "70,618",
+            "estimate",
+            "not enough"
+          ],
+          "indicator_code": "B6.1.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$100 \\times 365 = $ ?",
+        "options": [
+          "36,500",
+          "3,650",
+          "365,000",
+          "465"
+        ],
+        "answer": "36,500",
+        "explanation": "Two zeros.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$21 \\times 21 = $ ?",
+        "options": [
+          "441",
+          "421",
+          "442",
+          "401"
+        ],
+        "answer": "441",
+        "explanation": "420 + 21.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$250 \\times 40 = $ ?",
+        "options": [
+          "10,000",
+          "1,000",
+          "100,000",
+          "290"
+        ],
+        "answer": "10,000",
+        "explanation": "25 × 4 = 100.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$111 \\times 11$?",
+        "options": [],
+        "answer": "1,221",
+        "explanation": "1,110 + 111.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$200 \\times 300$?",
+        "options": [],
+        "answer": "60,000",
+        "explanation": "6 + four zeros.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$32 \\times 125 = 4{,}000$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "4 × 1,000.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$202 \\times 101 = 20{,}402$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "20,200 + 202.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A worker earns GH₵145 a day and works 22 days a month for 12 months. Yearly pay?",
+        "options": [
+          "GH₵38,280",
+          "GH₵3,190",
+          "GH₵38,180",
+          "GH₵34,800"
+        ],
+        "answer": "GH₵38,280",
+        "explanation": "145 × 264.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

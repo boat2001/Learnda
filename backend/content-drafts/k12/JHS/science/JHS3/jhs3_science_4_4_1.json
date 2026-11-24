@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_4_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 3",
+    "topic_title": "Pressure",
+    "content_standard_code": "JHS3.4.4.1",
+    "indicator_codes": [
+      "JHS3.4.4.1.1",
+      "JHS3.4.4.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 148–149)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:15:49.613Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Pressure and Action–Reaction",
+      "description": "Explain pressure and how it depends on force and area, apply it to everyday situations, and demonstrate Newton's Third Law of motion.",
+      "objectives": [
+        "Define pressure and calculate it using $P = \\dfrac{F}{A}$.",
+        "Explain how changing area or force changes pressure.",
+        "Describe everyday activities that apply pressure, including liquid and air pressure.",
+        "State and demonstrate Newton's Third Law with everyday examples."
+      ],
+      "chunks": [
+        {
+          "heading": "Pressure, force and area",
+          "paragraphs": [
+            "<p><strong>Pressure</strong> is the force acting at right angles on a unit area of a surface:</p><p>$$P = \\frac{F}{A}$$</p><p>Force $F$ is in newtons (N), area $A$ in square metres (m²) and pressure in <strong>pascals (Pa)</strong>, where $1 \\text{ Pa} = 1 \\text{ N/m}^2$.</p><ul><li>For the same force, a <strong>smaller area</strong> gives a <strong>larger pressure</strong>.</li><li>For the same area, a <strong>larger force</strong> gives a <strong>larger pressure</strong>.</li></ul>",
+            "<p><strong>Example:</strong> a man weighing 720 N stands on both feet with a total area of 0.04 m². $P = \\dfrac{720}{0.04} = 18\\,000$ Pa. On one foot (0.02 m²), the pressure doubles to 36 000 Pa.</p>"
+          ]
+        },
+        {
+          "heading": "Pressure in daily life",
+          "paragraphs": [
+            "<ul><li><strong>Small area, high pressure:</strong> sharp knives and cutlasses, needles, drawing pins and nails, the pointed tips of hoes and pickaxes.</li><li><strong>Large area, low pressure:</strong> wide tyres on tractors and trucks, flat shoes on sand, the wide base of a building's foundation, school bag straps that are broad, camels' wide feet.</li></ul>",
+            "<p><strong>Liquid pressure</strong> increases with depth: dam walls are thicker at the bottom, and water spurts furthest from the lowest hole in a tank. <strong>Air pressure</strong> lets us drink through a straw and makes suction hooks stick.</p>"
+          ]
+        },
+        {
+          "heading": "Newton's Third Law",
+          "paragraphs": [
+            "<p><strong>Newton's Third Law:</strong> for every action there is an equal and opposite reaction. When body A pushes on body B, B pushes back on A with a force of the same size in the opposite direction. The two forces act on <em>different</em> bodies.</p>",
+            "<ul><li><strong>Walking:</strong> your foot pushes backwards on the ground; the ground pushes you forwards.</li><li><strong>Swimming and paddling a canoe:</strong> pushing water backwards drives you forwards.</li><li><strong>Rockets and jets:</strong> hot gases are pushed out backwards; the gases push the rocket forwards.</li><li><strong>Gun recoil:</strong> the bullet goes forward and the gun kicks back.</li><li>Jumping off a small boat pushes the boat backwards.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Demonstrations",
+          "paragraphs": [
+            "<ol><li><strong>Balloon rocket:</strong> thread a straw on a string stretched across the room; tape an inflated balloon to the straw and release the neck. Air rushes back; the balloon shoots forward.</li><li><strong>Pressure in sand or clay:</strong> press a brick into sand on its largest face and then on its smallest face; the smallest face sinks deeper.</li><li><strong>Two spring balances:</strong> hook them together and pull; both read the same force.</li></ol>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Pressure",
+          "meaning": "Force per unit area acting at right angles to a surface."
+        },
+        {
+          "term": "Pascal (Pa)",
+          "meaning": "The unit of pressure: 1 N/m²."
+        },
+        {
+          "term": "Newton's Third Law",
+          "meaning": "Every action has an equal and opposite reaction."
+        },
+        {
+          "term": "Action–reaction pair",
+          "meaning": "Two equal, opposite forces acting on two different bodies."
+        },
+        {
+          "term": "Recoil",
+          "meaning": "Backward movement of a gun when fired."
+        }
+      ],
+      "summary_points": [
+        "$P = F \\div A$, measured in pascals.",
+        "Small area → high pressure (knives, nails); large area → low pressure (wide tyres).",
+        "Liquid pressure increases with depth.",
+        "Action and reaction are equal, opposite and act on different bodies."
+      ],
+      "exercises": [
+        {
+          "type": "short_answer",
+          "prompt": "A force of 50 N acts on 2 m². What is the pressure?",
+          "options": [],
+          "answer": "25 Pa",
+          "explanation": "$50 \\div 2$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is a knife sharpened?",
+          "options": [
+            "To reduce the area and increase pressure",
+            "To increase the area",
+            "To make it heavier",
+            "To reduce the force"
+          ],
+          "answer": "To reduce the area and increase pressure",
+          "explanation": "It cuts more easily."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Dam walls are thicker at the bottom because water pressure increases with depth.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Pressure is greatest at the bottom."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When you walk, the ground pushes you:",
+          "options": [
+            "Forwards",
+            "Backwards",
+            "Downwards",
+            "Not at all"
+          ],
+          "answer": "Forwards",
+          "explanation": "Reaction to your backward push."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "State Newton's Third Law.",
+          "options": [],
+          "answer": "For every action there is an equal and opposite reaction",
+          "explanation": "Forces come in pairs."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Pressure and Newton's Third Law",
+      "description": "Ten questions, including BECE-style calculations, on pressure and action–reaction.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A box weighing 200 N rests on an area of 0.5 m². What pressure does it exert?",
+          "options": [
+            "400 Pa",
+            "100 Pa",
+            "200.5 Pa",
+            "1000 Pa"
+          ],
+          "answer": "400 Pa",
+          "explanation": "$200 \\div 0.5 = 400$ Pa.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A brick weighing 30 N measures 0.2 m × 0.1 m × 0.05 m. What is the greatest pressure it can exert when resting on one face?",
+          "options": [
+            "6000 Pa",
+            "1500 Pa",
+            "3000 Pa",
+            "300 Pa"
+          ],
+          "answer": "6000 Pa",
+          "explanation": "Smallest face $0.1 \\times 0.05 = 0.005$ m²; $30 \\div 0.005 = 6000$ Pa.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the least pressure the same brick can exert?",
+          "options": [
+            "1500 Pa",
+            "6000 Pa",
+            "3000 Pa",
+            "600 Pa"
+          ],
+          "answer": "1500 Pa",
+          "explanation": "Largest face $0.2 \\times 0.1 = 0.02$ m²; $30 \\div 0.02 = 1500$ Pa.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do tractors have very wide tyres?",
+          "options": [
+            "To spread their weight and reduce pressure on soft ground",
+            "To increase pressure",
+            "To go faster",
+            "To use less fuel only"
+          ],
+          "answer": "To spread their weight and reduce pressure on soft ground",
+          "explanation": "They sink less.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Water spurts furthest from the lowest hole in the side of a full tank.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Pressure is greatest at the bottom.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Drinking through a straw works because of:",
+          "options": [
+            "Air pressure pushing the liquid up",
+            "Liquid pulling itself",
+            "Gravity pulling liquid up",
+            "Heat in the mouth"
+          ],
+          "answer": "Air pressure pushing the liquid up",
+          "explanation": "Sucking lowers pressure in the straw.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A canoe paddler pushes water backwards. The canoe moves:",
+          "options": [
+            "Forwards",
+            "Backwards",
+            "Sideways",
+            "Not at all"
+          ],
+          "answer": "Forwards",
+          "explanation": "Equal and opposite reaction.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which statement about an action–reaction pair is correct?",
+          "options": [
+            "The forces act on different bodies",
+            "The forces act on the same body",
+            "The reaction is always smaller",
+            "The forces act in the same direction"
+          ],
+          "answer": "The forces act on different bodies",
+          "explanation": "That is why they do not cancel.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When a gun is fired, it recoils because of Newton's Third Law.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The bullet pushes back on the gun.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Define pressure and state its SI unit. (b) A woman weighing 600 N stands on sand. Each of her flat shoes has an area of 0.015 m². Calculate the pressure when she stands on both feet. Explain why she would sink deeper in narrow high heels. (c) State Newton's Third Law and describe how a balloon rocket demonstrates it.",
+          "options": [],
+          "answer": "(a) Pressure is the force acting perpendicularly per unit area; unit: pascal (Pa) or N/m². (b) Total area $= 2 \\times 0.015 = 0.03$ m²; $P = 600 \\div 0.03 = 20\\,000$ Pa. High heels have a much smaller area, so the same weight gives a much greater pressure, pushing her deeper into the sand. (c) For every action there is an equal and opposite reaction. In a balloon rocket, the stretched balloon pushes air out backwards through the neck (action); the air pushes the balloon forwards (reaction), so it moves along the string.",
+          "explanation": "Correct definition, calculation and explanation.",
+          "difficulty": "hard",
+          "keywords": [
+            "force per unit area",
+            "pascal",
+            "0.03 m²",
+            "20 000 Pa",
+            "smaller area greater pressure",
+            "equal and opposite",
+            "air backwards balloon forwards"
+          ],
+          "indicator_code": "JHS3.4.4.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The SI unit of pressure is the:",
+        "options": [
+          "Pascal",
+          "Newton",
+          "Joule",
+          "Watt"
+        ],
+        "answer": "Pascal",
+        "explanation": "1 Pa = 1 N/m².",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which tool works by high pressure from a small area?",
+        "options": [
+          "Drawing pin",
+          "Snowshoe",
+          "Wide tyre",
+          "Flat sandal"
+        ],
+        "answer": "Drawing pin",
+        "explanation": "Sharp point.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A rocket moves forward because:",
+        "options": [
+          "Gases pushed backward push the rocket forward",
+          "Air pulls it",
+          "Gravity pushes it up",
+          "It has wings"
+        ],
+        "answer": "Gases pushed backward push the rocket forward",
+        "explanation": "Third Law.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Pressure of 90 N on 3 m²?",
+        "options": [],
+        "answer": "30 Pa",
+        "explanation": "$90 \\div 3$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Does liquid pressure rise or fall with depth?",
+        "options": [],
+        "answer": "Rises",
+        "explanation": "More water above.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Halving the area under the same force doubles the pressure.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Pressure is inversely proportional to area.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Action and reaction forces cancel out because they act on the same object.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They act on different objects.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Kojo jumps from a small canoe onto the riverbank, and the canoe drifts away from the bank. Explain.",
+        "options": [],
+        "answer": "He pushes the canoe backwards as he jumps forward; by Newton's Third Law the canoe receives an equal and opposite force and moves away",
+        "explanation": "Action–reaction.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

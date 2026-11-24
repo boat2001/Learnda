@@ -10,6 +10,40 @@ const logger = require('../config/logger');
 afterEach(() => jest.restoreAllMocks());
 afterAll(() => db.sequelize.close());
 
+describe('authentication delivery and recovery', () => {
+  beforeEach(() => jest.spyOn(app, 'init').mockResolvedValue());
+  it('reports unavailable verification before creating a registration challenge', async () => {
+    const email = require('../services/emailService');
+    jest.spyOn(email, 'isConfigured').mockReturnValue(false);
+    const lookup = jest.spyOn(db.User, 'findOne');
+    const previous = config.features.disableRegistrationOtpVerification;
+    config.features.disableRegistrationOtpVerification = false;
+    try {
+      const result = await request(app).post('/auth/register').send({ contact: 'review@example.invalid' });
+      expect(result.status).toBe(503);
+      expect(result.body.dev_otp).toBeUndefined();
+      expect(lookup).not.toHaveBeenCalled();
+    } finally { config.features.disableRegistrationOtpVerification = previous; }
+  });
+
+  it('delivers and verifies phone password recovery using the phone identity', async () => {
+    const sms = require('../services/smsService');
+    jest.spyOn(sms, 'isConfigured').mockReturnValue(true);
+    const send = jest.spyOn(sms, 'sendOtpSms').mockResolvedValue({ success: true });
+    jest.spyOn(analyticsService, 'trackEvent').mockResolvedValue(null);
+    const user = { id: 1, phone_number: '+233241234567', preferences: {}, save: jest.fn().mockResolvedValue() };
+    const lookup = jest.spyOn(db.User, 'findOne').mockResolvedValue(user);
+    const issued = await request(app).post('/auth/forgot-password/otp').send({ email: '0241234567' });
+    expect(issued.status).toBe(202);
+    expect(lookup).toHaveBeenLastCalledWith({ where: { phone_number: '+233241234567' } });
+    const otp = send.mock.calls[0][1];
+    const completed = await request(app).post('/auth/reset-password/otp').send({ email: '0241234567', otp, challenge_token: issued.body.challenge_token, newPassword: 'Temporary-test-only!' });
+    expect(completed.status).toBe(200);
+    expect(completed.body.success).toBe(true);
+    expect(user.password_hash).toBe('Temporary-test-only!');
+  });
+});
+
 describe('API request wiring', () => {
   beforeEach(() => {
     jest.spyOn(app, 'init').mockResolvedValue();

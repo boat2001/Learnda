@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_1_2_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Operations on whole numbers and decimals",
+    "content_standard_code": "JHS2.1.2.2",
+    "indicator_codes": [
+      "JHS2.1.2.2.1",
+      "JHS2.1.2.2.2",
+      "JHS2.1.2.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 125–129)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:40:25.776Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Operations on Whole Numbers and Decimals",
+      "description": "Add and subtract large numbers, multiply and divide by 2- and 3-digit numbers, and solve decimal story problems.",
+      "objectives": [
+        "Add and subtract numbers with more than four digits.",
+        "Multiply multi-digit numbers by 2- and 3-digit numbers using long multiplication.",
+        "Divide multi-digit numbers by 2- and 3-digit numbers, including answers with remainders.",
+        "Create and solve story problems with decimals using all four operations."
+      ],
+      "chunks": [
+        {
+          "heading": "Adding and subtracting large numbers",
+          "paragraphs": [
+            "<p>Line up digits by place value and work from the ones. Regroup (carry) when a column adds to 10 or more.</p>",
+            "<p>$48\\,357 + 26\\,968 = 75\\,325$. A quick check by compensation: $48\\,357 + 27\\,000 = 75\\,357$, then subtract 32 to get 75,325.</p>",
+            "<p>For subtraction across zeros, regroup step by step: $80\\,005 - 37\\,568$. Think $80\\,005 - 37\\,000 = 43\\,005$, then $43\\,005 - 568 = 42\\,437$. Check by adding: $42\\,437 + 37\\,568 = 80\\,005$. ✔</p>"
+          ]
+        },
+        {
+          "heading": "Long multiplication",
+          "paragraphs": [
+            "<p>Multiply by each digit of the multiplier in turn, then add the partial products. $347 \\times 26$: $347 \\times 20 = 6940$ and $347 \\times 6 = 2082$; total $= 9022$.</p>",
+            "<p>A 3-digit multiplier gives three partial products. $1254 \\times 135$: $1254 \\times 100 = 125\\,400$, $1254 \\times 30 = 37\\,620$, $1254 \\times 5 = 6270$. Total $= 169\\,290$.</p>",
+            "<p>Estimate first: $1254 \\times 135 \\approx 1250 \\times 140 = 175\\,000$, so 169,290 is reasonable.</p>"
+          ]
+        },
+        {
+          "heading": "Long division",
+          "paragraphs": [
+            "<p>Divide, multiply, subtract, bring down, and repeat. $9672 \\div 24$: 24 goes into 96 four times; bring down 7: 24 goes into 7 zero times; bring down 2: 24 goes into 72 three times. Answer: 403.</p>",
+            "<p>Dividing by a 3-digit number works the same way: $45\\,756 \\div 123 = 372$. Check: $123 \\times 372 = 45\\,756$. ✔</p>",
+            "<p>If the division is not exact, there is a <strong>remainder</strong>: $5000 \\div 36 = 138$ remainder 32, because $36 \\times 138 = 4968$ and $5000 - 4968 = 32$.</p>"
+          ]
+        },
+        {
+          "heading": "Story problems with decimals",
+          "paragraphs": [
+            "<p><strong>Example 1:</strong> a seamstress buys 2.75 m of cloth at GH₵18.40 per metre. Cost $= 18.40 \\times 2.75 = $ GH₵50.60.</p>",
+            "<p><strong>Example 2:</strong> 12.6 kg of groundnuts are packed into 0.35 kg packets. Number of packets $= 12.6 \\div 0.35 = 1260 \\div 35 = 36$.</p>",
+            "<p>To write your own story problem, choose a real setting (market, school, farm), give the numbers with units, and ask one clear question.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Partial product",
+          "meaning": "The result of multiplying by one digit of the multiplier in long multiplication."
+        },
+        {
+          "term": "Quotient",
+          "meaning": "The answer to a division."
+        },
+        {
+          "term": "Remainder",
+          "meaning": "The amount left over when a division is not exact."
+        },
+        {
+          "term": "Estimate",
+          "meaning": "A rough answer used to check a calculation."
+        }
+      ],
+      "summary_points": [
+        "Line up place values; regroup carefully across zeros.",
+        "Long multiplication: one partial product per digit, then add.",
+        "Long division: divide, multiply, subtract, bring down.",
+        "Check answers with inverse operations and estimates."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $34\\,786 + 19\\,457$?",
+          "options": [
+            "53,243",
+            "54,243",
+            "54,233",
+            "54,343"
+          ],
+          "answer": "54,243",
+          "explanation": "$34\\,786 + 19\\,500 = 54\\,286$, then subtract 43."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $218 \\times 34$?",
+          "options": [
+            "7,412",
+            "7,312",
+            "6,540",
+            "7,422"
+          ],
+          "answer": "7,412",
+          "explanation": "$218 \\times 30 = 6540$ and $218 \\times 4 = 872$; total 7,412."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$6048 \\div 42 = 144$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Check: $42 \\times 144 = 6048$."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Cloth costs GH₵24.60 per metre. How much do 1.5 m cost?",
+          "options": [],
+          "answer": "GH₵36.90",
+          "explanation": "$24.60 \\times 1.5 = 24.60 + 12.30 = 36.90$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $60\\,000 - 24\\,837$?",
+          "options": [
+            "35,163",
+            "36,163",
+            "35,173",
+            "45,163"
+          ],
+          "answer": "35,163",
+          "explanation": "Check: $35\\,163 + 24\\,837 = 60\\,000$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Operations on Whole Numbers and Decimals",
+      "description": "Ten questions on large-number arithmetic and decimal story problems.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $56\\,089 + 27\\,946$?",
+          "options": [
+            "83,035",
+            "84,035",
+            "84,025",
+            "84,135"
+          ],
+          "answer": "84,035",
+          "explanation": "$56\\,089 + 28\\,000 = 84\\,089$, then subtract 54.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $70\\,000 - 28\\,365$?",
+          "options": [
+            "41,635",
+            "42,635",
+            "41,645",
+            "52,365"
+          ],
+          "answer": "41,635",
+          "explanation": "Check: $41\\,635 + 28\\,365 = 70\\,000$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $236 \\times 14$?",
+          "options": [
+            "3,204",
+            "3,304",
+            "3,314",
+            "2,604"
+          ],
+          "answer": "3,304",
+          "explanation": "$2360 + 944 = 3304$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $408 \\times 125$?",
+          "options": [
+            "5,100",
+            "50,100",
+            "51,000",
+            "51,200"
+          ],
+          "answer": "51,000",
+          "explanation": "$408 \\times 1000 \\div 8 = 408\\,000 \\div 8 = 51\\,000$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $8184 \\div 31$?",
+          "options": [
+            "244",
+            "254",
+            "264",
+            "274"
+          ],
+          "answer": "264",
+          "explanation": "Check: $31 \\times 264 = 8184$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $29\\,925 \\div 105$?",
+          "options": [
+            "275",
+            "285",
+            "295",
+            "305"
+          ],
+          "answer": "285",
+          "explanation": "Check: $105 \\times 285 = 28\\,500 + 1425 = 29\\,925$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$5000 \\div 36 = 138$ remainder 32.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$36 \\times 138 = 4968$ and $5000 - 4968 = 32$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A generator uses 2.5 litres of fuel per hour. How much fuel does it use in 3.6 hours?",
+          "options": [
+            "6.1 litres",
+            "9 litres",
+            "9.6 litres",
+            "0.9 litres"
+          ],
+          "answer": "9 litres",
+          "explanation": "$2.5 \\times 3.6 = 9$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "12.6 kg of groundnuts are packed into 0.35 kg packets. How many packets are made?",
+          "options": [
+            "3.6",
+            "36",
+            "360",
+            "44"
+          ],
+          "answer": "36",
+          "explanation": "$12.6 \\div 0.35 = 1260 \\div 35 = 36$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Esi earns GH₵1,250.50 a month. Each month she pays GH₵438.75 for rent and GH₵312.40 for food, and saves the rest. (a) How much does she save each month? (b) How much does she save in 6 months?",
+          "options": [],
+          "answer": "(a) Spending $= 438.75 + 312.40 = 751.15$; savings $= 1250.50 - 751.15 = $ GH₵499.35. (b) $499.35 \\times 6 = $ GH₵2,996.10.",
+          "explanation": "Add the spending, subtract from income, then multiply by 6.",
+          "difficulty": "hard",
+          "keywords": [
+            "751.15",
+            "GH₵499.35",
+            "× 6",
+            "GH₵2,996.10"
+          ],
+          "indicator_code": "JHS2.1.2.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $25 \\times 44$?",
+        "options": [
+          "1,000",
+          "1,100",
+          "1,040",
+          "1,200"
+        ],
+        "answer": "1,100",
+        "explanation": "$100 \\times 11 = 1100$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $10\\,000 - 1$?",
+        "options": [
+          "999",
+          "9,999",
+          "9,990",
+          "1,000"
+        ],
+        "answer": "9,999",
+        "explanation": "One less than ten thousand.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $144 \\div 12$?",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "answer": "12",
+        "explanation": "$12 \\times 12 = 144$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$300 \\times 20 = ?$",
+        "options": [],
+        "answer": "6,000",
+        "explanation": "$3 \\times 2 = 6$, then add three zeros.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$4.5 + 5.5 = ?$",
+        "options": [],
+        "answer": "10",
+        "explanation": "The halves make a whole.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$1000 \\times 100 = 100\\,000$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Add the zeros: 3 + 2 = 5.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$0.5 \\times 0.5 = 2.5$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$0.5 \\times 0.5 = 0.25$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A school buys 145 desks at GH₵385 each. What is the total cost?",
+        "options": [],
+        "answer": "GH₵55,825",
+        "explanation": "$145 \\times 400 = 58\\,000$, minus $145 \\times 15 = 2175$, gives 55,825.",
+        "round": "problem",
+        "time_limit_seconds": 90
+      }
+    ]
+  }
+}

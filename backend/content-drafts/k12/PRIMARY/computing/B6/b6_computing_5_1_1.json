@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_computing_5_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 2",
+    "topic_title": "Databases, algorithms and programming",
+    "content_standard_code": "B6.5.1.1",
+    "indicator_codes": [
+      "B6.5.1.1.1",
+      "B6.5.1.1.2",
+      "B6.5.1.1.3",
+      "B6.5.1.1.5",
+      "B6.5.1.1.6",
+      "B6.5.1.1.7",
+      "B6.5.1.1.8",
+      "B6.5.1.1.9"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 60–61)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T02:40:55.474Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Databases, Relational Models and Basic SQL",
+      "description": "Go deeper into databases: data structures, key concepts, the relational model, simple logical design, the basic operations of relational algebra, and simple SQL commands to query and change data.",
+      "objectives": [
+        "Describe a database and a DBMS.",
+        "Identify databases and simple data structures such as tables, lists and arrays.",
+        "Explain fields, records, primary keys and foreign keys.",
+        "Describe the relational data model.",
+        "Design simple linked tables for a school.",
+        "Illustrate select, project and join in relational algebra.",
+        "Write basic SQL statements: SELECT, INSERT, UPDATE and DELETE."
+      ],
+      "chunks": [
+        {
+          "heading": "Databases and data structures",
+          "paragraphs": [
+            "<p>A <strong>database</strong> is an organised collection of related data; a <strong>DBMS</strong> (e.g. MS Access, MySQL, PostgreSQL, SQLite) creates and manages it. Examples: a school's pupil records, a pharmacy's drug stock, NHIS membership records.</p><p><strong>Data structures</strong> are ways of organising data: a <strong>list/array</strong> (items in order, e.g. names in a register), a <strong>table</strong> (rows and columns), a <strong>tree</strong> (hierarchy, e.g. folders), and a <strong>queue</strong> (first in, first out – like people at a bank).</p>"
+          ]
+        },
+        {
+          "heading": "Key concepts and the relational model",
+          "paragraphs": [
+            "<ul><li><strong>Table (relation)</strong>, <strong>field (attribute/column)</strong>, <strong>record (tuple/row)</strong>.</li><li><strong>Primary key</strong> – unique field for each record (e.g. <em>PupilID</em>).</li><li><strong>Foreign key</strong> – a field in one table that refers to the primary key of another table, linking them.</li><li><strong>Relationship</strong> – one-to-one, one-to-many (one class has many pupils), many-to-many.</li></ul><p>In the <strong>relational model</strong>, all data is stored in tables, each row is unique, and tables are linked by keys.</p>"
+          ]
+        },
+        {
+          "heading": "Logical database design",
+          "paragraphs": [
+            "<p>Steps: (1) decide what the database is for; (2) list the <strong>entities</strong> (things) – Pupils, Classes, Subjects; (3) list each entity's fields; (4) choose primary keys; (5) link tables with foreign keys; (6) avoid repeating data.</p><table><tr><th colspan=\"3\">Classes</th></tr><tr><td><strong>ClassID</strong> (PK)</td><td>ClassName</td><td>Teacher</td></tr><tr><td>C6A</td><td>B6 Gold</td><td>Mr Addo</td></tr></table><table><tr><th colspan=\"4\">Pupils</th></tr><tr><td><strong>PupilID</strong> (PK)</td><td>Name</td><td>Age</td><td>ClassID (FK)</td></tr><tr><td>P101</td><td>Akua Sarpong</td><td>11</td><td>C6A</td></tr><tr><td>P102</td><td>Selasi Agbeko</td><td>12</td><td>C6A</td></tr></table><p>The teacher's name is stored once in Classes, not repeated for every pupil.</p>"
+          ]
+        },
+        {
+          "heading": "Relational algebra basics",
+          "paragraphs": [
+            "<ul><li><strong>Select (σ)</strong> – choose <em>rows</em> that meet a condition: pupils with Age = 12.</li><li><strong>Project (π)</strong> – choose <em>columns</em>: show only Name and Age.</li><li><strong>Join (⋈)</strong> – combine two tables on a common field: Pupils joined with Classes on ClassID to show each pupil with the teacher's name.</li><li><strong>Union</strong> – combine rows from two similar tables.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Basic SQL",
+          "paragraphs": [
+            "<p><strong>SQL</strong> (Structured Query Language) talks to relational databases.</p><ul><li>Query: <code>SELECT Name, Age FROM Pupils WHERE Age = 12;</code></li><li>Sort: <code>SELECT * FROM Pupils ORDER BY Name;</code> (* means all columns)</li><li>Add: <code>INSERT INTO Pupils VALUES ('P103', 'Kojo Antwi', 11, 'C6A');</code></li><li>Change: <code>UPDATE Pupils SET Age = 12 WHERE PupilID = 'P103';</code></li><li>Remove: <code>DELETE FROM Pupils WHERE PupilID = 'P103';</code></li></ul><p>Always use <code>WHERE</code> with UPDATE and DELETE, or every row will change.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "data structure",
+          "meaning": "a way of organising data, e.g. list, table or tree"
+        },
+        {
+          "term": "foreign key",
+          "meaning": "a field that refers to the primary key of another table"
+        },
+        {
+          "term": "relational model",
+          "meaning": "storing data in linked tables"
+        },
+        {
+          "term": "entity",
+          "meaning": "a thing about which data is stored, e.g. Pupil"
+        },
+        {
+          "term": "select (σ)",
+          "meaning": "relational operation that picks rows meeting a condition"
+        },
+        {
+          "term": "project (π)",
+          "meaning": "relational operation that picks certain columns"
+        },
+        {
+          "term": "SQL",
+          "meaning": "Structured Query Language for working with databases"
+        }
+      ],
+      "summary_points": [
+        "A DBMS manages organised data; tables, lists, trees and queues are data structures.",
+        "Primary keys identify records; foreign keys link tables.",
+        "Relational design stores each fact once in linked tables.",
+        "Select picks rows, project picks columns, join combines tables.",
+        "SQL: SELECT queries, INSERT adds, UPDATE changes, DELETE removes."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which SQL word adds a new record?",
+          "options": [
+            "INSERT",
+            "SELECT",
+            "DELETE",
+            "WHERE"
+          ],
+          "answer": "INSERT",
+          "explanation": "INSERT INTO."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A foreign key links one table to another.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It refers to another table's primary key."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which relational operation picks only certain columns?",
+          "options": [],
+          "answer": "Project",
+          "explanation": "Projection."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In SQL, * after SELECT means:",
+          "options": [
+            "all columns",
+            "multiply",
+            "delete all",
+            "no rows"
+          ],
+          "answer": "all columns",
+          "explanation": "SELECT * = everything."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Databases and Basic SQL",
+      "description": "Twelve questions on databases, data structures, keys, relational design, relational algebra and SQL.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Software such as MySQL that creates and manages databases is a:",
+          "options": [
+            "DBMS",
+            "web browser",
+            "spreadsheet",
+            "operating system"
+          ],
+          "answer": "DBMS",
+          "explanation": "Database management system.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Customers served in the order they arrived at the bank form which data structure?",
+          "options": [
+            "Queue",
+            "Tree",
+            "Table",
+            "Pie chart"
+          ],
+          "answer": "Queue",
+          "explanation": "First in, first out.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Folders inside folders on a computer form a tree structure.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Hierarchy.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a Pupils table, ClassID refers to the Classes table's primary key. ClassID in Pupils is a:",
+          "options": [
+            "foreign key",
+            "primary key",
+            "record",
+            "query"
+          ],
+          "answer": "foreign key",
+          "explanation": "It links to another table.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "One class has many pupils. This is a … relationship.",
+          "options": [
+            "one-to-many",
+            "one-to-one",
+            "many-to-none",
+            "zero"
+          ],
+          "answer": "one-to-many",
+          "explanation": "One class, many pupils.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.5"
+        },
+        {
+          "type": "theory",
+          "prompt": "Describe the relational data model in two sentences.",
+          "options": [],
+          "answer": "In the relational model, data is stored in tables (relations) made of rows (records) and columns (fields). Each row is unique, identified by a primary key, and tables are linked using foreign keys.",
+          "explanation": "Tables, rows/columns, keys linking.",
+          "difficulty": "hard",
+          "keywords": [
+            "tables",
+            "rows",
+            "columns",
+            "primary key",
+            "foreign key"
+          ],
+          "indicator_code": "B6.5.1.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should the teacher's name be stored once in a Classes table rather than for every pupil?",
+          "options": [
+            "To avoid repeating data",
+            "To make the database slower",
+            "To hide the teacher",
+            "Because names cannot repeat"
+          ],
+          "answer": "To avoid repeating data",
+          "explanation": "Good logical design.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.6"
+        },
+        {
+          "type": "theory",
+          "prompt": "List the steps in designing a simple database for a school library.",
+          "options": [],
+          "answer": "Decide its purpose; identify entities such as Books, Members and Loans; list fields for each; choose primary keys such as BookID and MemberID; link tables with foreign keys in Loans; avoid repeated data.",
+          "explanation": "Purpose, entities, fields, keys, links.",
+          "difficulty": "hard",
+          "keywords": [
+            "purpose",
+            "entities",
+            "fields",
+            "primary key",
+            "foreign key"
+          ],
+          "indicator_code": "B6.5.1.1.6"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Showing only pupils whose Age is 11 from the Pupils table is which operation?",
+          "options": [
+            "Select (σ)",
+            "Project (π)",
+            "Join",
+            "Delete"
+          ],
+          "answer": "Select (σ)",
+          "explanation": "Select picks rows.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.7"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Combining Pupils and Classes on ClassID to show each pupil with their teacher is a:",
+          "options": [
+            "join",
+            "project",
+            "union of numbers",
+            "sort"
+          ],
+          "answer": "join",
+          "explanation": "Join combines tables.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.7"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which SQL lists the names of pupils in class C6A?",
+          "options": [
+            "SELECT Name FROM Pupils WHERE ClassID = 'C6A';",
+            "DELETE Name FROM Pupils;",
+            "INSERT C6A INTO Name;",
+            "UPDATE Classes SET Name;"
+          ],
+          "answer": "SELECT Name FROM Pupils WHERE ClassID = 'C6A';",
+          "explanation": "SELECT … WHERE.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.8"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kojo's age is wrong. Which SQL correctly changes only his record?",
+          "options": [
+            "UPDATE Pupils SET Age = 12 WHERE PupilID = 'P103';",
+            "UPDATE Pupils SET Age = 12;",
+            "DELETE FROM Pupils;",
+            "SELECT Age = 12;"
+          ],
+          "answer": "UPDATE Pupils SET Age = 12 WHERE PupilID = 'P103';",
+          "explanation": "WHERE limits it to one row.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.5.1.1.9"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "SQL word that removes records:",
+        "options": [
+          "DELETE",
+          "SELECT",
+          "INSERT",
+          "ORDER"
+        ],
+        "answer": "DELETE",
+        "explanation": "DELETE.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "UPDATE without WHERE changes every row.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Be careful.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "SQL stands for Structured … Language.",
+        "options": [
+          "Query",
+          "Quick",
+          "Quality",
+          "Queue"
+        ],
+        "answer": "Query",
+        "explanation": "Query.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Project (π) picks rows.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It picks columns.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "SQL clause to sort results: ORDER …?",
+        "options": [],
+        "answer": "BY",
+        "explanation": "ORDER BY.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A thing we store data about (Pupil, Book):",
+        "options": [
+          "entity",
+          "query",
+          "cookie",
+          "router"
+        ],
+        "answer": "entity",
+        "explanation": "Entity.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Show all columns of Books sorted by Title:",
+        "options": [
+          "SELECT * FROM Books ORDER BY Title;",
+          "DELETE * FROM Books;",
+          "INSERT Books Title;",
+          "SELECT Title DELETE;"
+        ],
+        "answer": "SELECT * FROM Books ORDER BY Title;",
+        "explanation": "SELECT * ORDER BY.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Best primary key for a Books table:",
+        "options": [
+          "BookID",
+          "Author",
+          "Colour",
+          "Shelf"
+        ],
+        "answer": "BookID",
+        "explanation": "Unique for each book.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

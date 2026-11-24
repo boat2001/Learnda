@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_1_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Problems with fractions of quantities",
+    "content_standard_code": "JHS2.1.3.1",
+    "indicator_codes": [
+      "JHS2.1.3.1.1",
+      "JHS2.1.3.1.2",
+      "JHS2.1.3.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 132–134)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:43:22.666Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Problems with Fractions of Quantities",
+      "description": "Revise the four operations on fractions, apply the order of operations to fraction expressions, and solve multi-step word problems.",
+      "objectives": [
+        "Add, subtract, multiply and divide fractions and mixed numbers.",
+        "Apply the order of operations (BODMAS) to expressions with fractions.",
+        "Solve multi-step word problems involving fractions of quantities."
+      ],
+      "chunks": [
+        {
+          "heading": "Review: the four operations",
+          "paragraphs": [
+            "<p><strong>Add or subtract:</strong> use a common denominator. $\\frac{2}{3} + \\frac{3}{4} = \\frac{8}{12} + \\frac{9}{12} = \\frac{17}{12} = 1\\frac{5}{12}$.</p>",
+            "<p><strong>Multiply:</strong> change mixed numbers to improper fractions, then multiply tops and bottoms. $2\\frac{1}{2} \\times 1\\frac{1}{3} = \\frac{5}{2} \\times \\frac{4}{3} = \\frac{20}{6} = 3\\frac{1}{3}$.</p>",
+            "<p><strong>Divide:</strong> multiply by the reciprocal. $3\\frac{3}{4} \\div 1\\frac{1}{4} = \\frac{15}{4} \\times \\frac{4}{5} = 3$.</p>"
+          ]
+        },
+        {
+          "heading": "Order of operations with fractions",
+          "paragraphs": [
+            "<p><strong>BODMAS</strong> (Brackets, Orders/indices, Division and Multiplication, Addition and Subtraction) applies to fractions just as to whole numbers.</p>",
+            "<p>$\\frac{1}{2} + \\frac{1}{3} \\times \\frac{3}{4}$: multiply first, $\\frac{1}{3} \\times \\frac{3}{4} = \\frac{1}{4}$; then add, $\\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}$.</p>",
+            "<p>Brackets change the order: $\\left(\\frac{1}{2} + \\frac{1}{3}\\right) \\times \\frac{3}{4} = \\frac{5}{6} \\times \\frac{3}{4} = \\frac{5}{8}$.</p>",
+            "<p>Division before subtraction: $\\frac{3}{4} \\div \\frac{1}{2} - \\frac{1}{3} = \\frac{3}{2} - \\frac{1}{3} = \\frac{7}{6} = 1\\frac{1}{6}$.</p>"
+          ]
+        },
+        {
+          "heading": "Fractions of a remainder",
+          "paragraphs": [
+            "<p>Many problems take a fraction of <em>what is left</em>, not of the whole. Read carefully.</p>",
+            "<p><strong>Example:</strong> a farmer gives $\\frac{1}{3}$ of his 24-acre farm to his son and $\\frac{1}{4}$ of the remainder to his daughter. The son gets 8 acres, leaving 16. The daughter gets $\\frac{1}{4} \\times 16 = 4$ acres. The farmer keeps $16 - 4 = 12$ acres, which is $\\frac{1}{2}$ of the farm.</p>",
+            "<p>As fractions of the whole: daughter $= \\frac{1}{4} \\times \\frac{2}{3} = \\frac{1}{6}$; kept $= 1 - \\frac{1}{3} - \\frac{1}{6} = \\frac{1}{2}$.</p>"
+          ]
+        },
+        {
+          "heading": "Working back to the whole",
+          "paragraphs": [
+            "<p>If you know what a fraction of the whole is worth, divide by the fraction to find the whole.</p>",
+            "<p><strong>Example:</strong> a water tank is $\\frac{3}{5}$ full and holds 45 litres. One fifth is $45 \\div 3 = 15$ litres, so the full tank holds $5 \\times 15 = 75$ litres. (Or $45 \\div \\frac{3}{5} = 75$.)</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "BODMAS",
+          "meaning": "The order of operations: Brackets, Orders, Division/Multiplication, Addition/Subtraction."
+        },
+        {
+          "term": "Reciprocal",
+          "meaning": "A fraction turned upside down; dividing by a fraction means multiplying by its reciprocal."
+        },
+        {
+          "term": "Improper fraction",
+          "meaning": "A fraction whose numerator is greater than its denominator."
+        },
+        {
+          "term": "Remainder",
+          "meaning": "The part left after some has been taken away."
+        }
+      ],
+      "summary_points": [
+        "Change mixed numbers to improper fractions before multiplying or dividing.",
+        "Follow BODMAS: multiplication and division come before addition and subtraction.",
+        "Check whether a fraction is of the whole or of the remainder.",
+        "To find the whole, divide the known amount by its fraction."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $\\frac{2}{3} + \\frac{3}{4}$.",
+          "options": [
+            "$\\frac{5}{7}$",
+            "$1\\frac{5}{12}$",
+            "$1\\frac{1}{12}$",
+            "$\\frac{6}{12}$"
+          ],
+          "answer": "$1\\frac{5}{12}$",
+          "explanation": "$\\frac{8}{12} + \\frac{9}{12} = \\frac{17}{12}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $2\\frac{1}{2} \\times 1\\frac{1}{3}$.",
+          "options": [
+            "$2\\frac{1}{6}$",
+            "$3\\frac{1}{3}$",
+            "$3\\frac{5}{6}$",
+            "$2\\frac{2}{3}$"
+          ],
+          "answer": "$3\\frac{1}{3}$",
+          "explanation": "$\\frac{5}{2} \\times \\frac{4}{3} = \\frac{20}{6}$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\frac{1}{2} + \\frac{1}{3} \\times \\frac{3}{4} = \\frac{5}{8}$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Multiply first: $\\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}$. The answer $\\frac{5}{8}$ needs brackets."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Work out $3\\frac{3}{4} \\div 1\\frac{1}{4}$.",
+          "options": [],
+          "answer": "3",
+          "explanation": "$\\frac{15}{4} \\times \\frac{4}{5} = 3$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $\\frac{3}{4}$ of $\\frac{2}{3}$ of GH₵60.",
+          "options": [
+            "GH₵20",
+            "GH₵30",
+            "GH₵40",
+            "GH₵45"
+          ],
+          "answer": "GH₵30",
+          "explanation": "$\\frac{2}{3}$ of 60 is 40, and $\\frac{3}{4}$ of 40 is 30."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Fractions and the Order of Operations",
+      "description": "Ten questions on fraction operations, BODMAS and multi-step problems.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $\\frac{3}{5} + \\frac{1}{4}$.",
+          "options": [
+            "$\\frac{4}{9}$",
+            "$\\frac{17}{20}$",
+            "$\\frac{3}{20}$",
+            "$\\frac{7}{20}$"
+          ],
+          "answer": "$\\frac{17}{20}$",
+          "explanation": "$\\frac{12}{20} + \\frac{5}{20} = \\frac{17}{20}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $1\\frac{2}{3} \\times 2\\frac{1}{4}$.",
+          "options": [
+            "$2\\frac{1}{6}$",
+            "$3\\frac{3}{4}$",
+            "$3\\frac{11}{12}$",
+            "$2\\frac{3}{4}$"
+          ],
+          "answer": "$3\\frac{3}{4}$",
+          "explanation": "$\\frac{5}{3} \\times \\frac{9}{4} = \\frac{45}{12} = \\frac{15}{4}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $2\\frac{2}{5} \\div 1\\frac{1}{5}$.",
+          "options": [
+            "2",
+            "$1\\frac{1}{2}$",
+            "$2\\frac{2}{25}$",
+            "$\\frac{1}{2}$"
+          ],
+          "answer": "2",
+          "explanation": "$\\frac{12}{5} \\times \\frac{5}{6} = 2$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $\\frac{1}{2} + \\frac{1}{3} \\times \\frac{3}{4}$.",
+          "options": [
+            "$\\frac{5}{8}$",
+            "$\\frac{3}{4}$",
+            "$\\frac{1}{4}$",
+            "$1\\frac{1}{4}$"
+          ],
+          "answer": "$\\frac{3}{4}$",
+          "explanation": "Multiply first: $\\frac{1}{4}$; then $\\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $\\left(\\frac{1}{2} + \\frac{1}{3}\\right) \\times \\frac{3}{4}$.",
+          "options": [
+            "$\\frac{3}{4}$",
+            "$\\frac{5}{8}$",
+            "$\\frac{5}{6}$",
+            "$\\frac{1}{2}$"
+          ],
+          "answer": "$\\frac{5}{8}$",
+          "explanation": "$\\frac{5}{6} \\times \\frac{3}{4} = \\frac{15}{24} = \\frac{5}{8}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $\\left(\\frac{2}{3} - \\frac{1}{4}\\right) \\div \\frac{5}{6}$.",
+          "options": [
+            "$\\frac{1}{2}$",
+            "$\\frac{25}{72}$",
+            "$\\frac{5}{12}$",
+            "2"
+          ],
+          "answer": "$\\frac{1}{2}$",
+          "explanation": "$\\frac{5}{12} \\times \\frac{6}{5} = \\frac{1}{2}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\frac{3}{4} \\div \\frac{1}{2} - \\frac{1}{3} = 1\\frac{1}{6}$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$\\frac{3}{2} - \\frac{1}{3} = \\frac{9}{6} - \\frac{2}{6} = \\frac{7}{6}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A tank is $\\frac{3}{5}$ full and holds 45 litres. How much does it hold when full?",
+          "options": [
+            "27 litres",
+            "60 litres",
+            "75 litres",
+            "90 litres"
+          ],
+          "answer": "75 litres",
+          "explanation": "One fifth is 15 litres; five fifths are 75 litres.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A farmer gives $\\frac{1}{3}$ of his 24-acre farm to his son and $\\frac{1}{4}$ of the remainder to his daughter. How many acres does he keep?",
+          "options": [
+            "6",
+            "10",
+            "12",
+            "16"
+          ],
+          "answer": "12",
+          "explanation": "Son 8, remainder 16; daughter 4; kept $16 - 4 = 12$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.3.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Kofi spends $\\frac{2}{5}$ of his salary on rent and $\\frac{1}{3}$ of the remainder on food. He saves the rest, which is GH₵600. (a) What fraction of his salary does he save? (b) Find his salary.",
+          "options": [],
+          "answer": "(a) After rent, $\\frac{3}{5}$ is left; food is $\\frac{1}{3} \\times \\frac{3}{5} = \\frac{1}{5}$; savings $= \\frac{3}{5} - \\frac{1}{5} = \\frac{2}{5}$. (b) $\\frac{2}{5}$ of salary = 600, so salary $= 600 \\div \\frac{2}{5} = $ GH₵1,500.",
+          "explanation": "Take the food fraction of the remainder, then work back from the savings.",
+          "difficulty": "hard",
+          "keywords": [
+            "3/5 remainder",
+            "1/5 on food",
+            "2/5 saved",
+            "GH₵1,500"
+          ],
+          "indicator_code": "JHS2.1.3.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is half of a half?",
+        "options": [
+          "1",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{2}$",
+          "2"
+        ],
+        "answer": "$\\frac{1}{4}$",
+        "explanation": "$\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $\\frac{1}{2} \\div \\frac{1}{4}$?",
+        "options": [
+          "$\\frac{1}{8}$",
+          "$\\frac{1}{2}$",
+          "2",
+          "4"
+        ],
+        "answer": "2",
+        "explanation": "Two quarters fit into a half.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $1 - \\frac{1}{3} - \\frac{1}{6}$?",
+        "options": [
+          "$\\frac{1}{2}$",
+          "$\\frac{1}{3}$",
+          "$\\frac{2}{3}$",
+          "$\\frac{1}{6}$"
+        ],
+        "answer": "$\\frac{1}{2}$",
+        "explanation": "$\\frac{6}{6} - \\frac{2}{6} - \\frac{1}{6} = \\frac{3}{6}$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\frac{1}{4} + \\frac{1}{4} = ?$",
+        "options": [],
+        "answer": "$\\frac{1}{2}$",
+        "explanation": "Two quarters make a half.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\frac{2}{3} \\times 3 = ?$",
+        "options": [],
+        "answer": "2",
+        "explanation": "Three lots of two thirds make 2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\frac{1}{2} + \\frac{1}{2} \\times 2 = 2$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Multiply first: $\\frac{1}{2} + 1 = 1\\frac{1}{2}$.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "true_false",
+        "prompt": "Dividing by $\\frac{1}{3}$ gives the same answer as multiplying by 3.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The reciprocal of $\\frac{1}{3}$ is 3.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "One pipe fills $\\frac{1}{6}$ of a tank each hour and another fills $\\frac{1}{3}$ each hour. Working together, how many hours do they take to fill the empty tank?",
+        "options": [],
+        "answer": "2 hours",
+        "explanation": "Together they fill $\\frac{1}{6} + \\frac{1}{3} = \\frac{1}{2}$ of the tank per hour.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

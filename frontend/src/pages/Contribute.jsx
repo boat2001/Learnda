@@ -27,7 +27,7 @@ const getInitials = (name) => {
 const IMPACT_AREAS = [
   {
     title: 'Domain & Hosting',
-    description: 'Keeps learnda.app online and fast, every day of the semester — exam week included.',
+    description: 'Keeps learnda.app online and fast, every day of the school term — exam week included.',
     icon: FiGlobe,
     color: '#2b62c4',
     num: '01',
@@ -130,7 +130,7 @@ export default function Contribute() {
         setProcessing(false);
         navigate('/contribute', { replace: true });
       });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   const numericAmount = Number(formState.amount || 0);
 
@@ -341,7 +341,7 @@ export default function Contribute() {
             </svg>
             <p>Learnda runs on real costs &mdash; domain, hosting, storage, SSL, content design and development.</p>
             <p>A handful of people have carried those costs so far. Now anyone who finds Learnda useful can share the load, at whatever amount works for them.</p>
-            <p className="cost-reality-banner__cta">Your contribution keeps Learnda online, free to start, and getting better each semester.</p>
+            <p className="cost-reality-banner__cta">Your contribution keeps Learnda online, free to start, and getting better each term.</p>
           </div>
           <CelebrationContributors contributors={supporters} totalAmount={1888} />
         </section>

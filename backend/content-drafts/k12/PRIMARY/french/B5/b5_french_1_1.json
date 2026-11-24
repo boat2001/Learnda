@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_french_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "french",
+    "subject_name": "French",
+    "learning_unit_key": "PRIMARY:french",
+    "term": "Term 1",
+    "topic_title": "Saluer et prendre congé",
+    "content_standard_code": "B5.1.1",
+    "indicator_codes": [
+      "B5.1.1.1.1",
+      "B5.1.1.2.1",
+      "B5.1.1.3.1",
+      "B5.1.1.4.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "FRENCH B4 – B6 (pages 56–56)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T03:15:42.205Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Saluer et prendre congé: Polite Greetings and Farewells",
+      "description": "Build on basic greetings: choose formal or informal French for different people, ask about someone's family, respect social customs when greeting, read a greeting scene and write a short greeting message.",
+      "objectives": [
+        "Understand a conversation in which people greet each other formally and informally.",
+        "Greet and reply, choosing tu or vous to respect social customs.",
+        "Read a short scene of people greeting and answer questions.",
+        "Write a short message to greet someone."
+      ],
+      "chunks": [
+        {
+          "heading": "Formal or informal?",
+          "paragraphs": [
+            "<table><tr><th>Formal (vous) – elders, teachers, strangers</th><th>Informal (tu) – friends, brothers, sisters</th></tr><tr><td>Bonjour, Monsieur le Directeur.</td><td>Salut, Kwame !</td></tr><tr><td>Comment allez-vous ?</td><td>Comment vas-tu ? / Ça va ?</td></tr><tr><td>Je vais bien, merci. Et vous ?</td><td>Ça va, et toi ?</td></tr><tr><td>Au revoir, Madame. Bonne journée.</td><td>Ciao ! / À plus !</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Asking about the family and good wishes",
+          "paragraphs": [
+            "<p><strong>Et la famille, ça va ?</strong> – And the family, are they well?<br><strong>Comment va ta mère ?</strong> – How is your mother? <strong>Elle va bien, merci.</strong><br><strong>Bonne fête !</strong> (Happy festival!) <strong>Bonne année !</strong> (Happy New Year!) <strong>Bon week-end !</strong> <strong>Bon appétit !</strong><br><strong>Je vous en prie / De rien</strong> – You're welcome.</p>"
+          ]
+        },
+        {
+          "heading": "Respecting customs",
+          "paragraphs": [
+            "<p>In Ghana we greet elders first, often with the right hand, and sometimes bow slightly. In France people shake hands or, among family and friends, give <strong>la bise</strong> (light kisses on the cheeks). In both cultures we stand up when an elder enters, use titles (Monsieur, Madame) and never greet with the left hand in Ghana. Good manners are part of language.</p>"
+          ]
+        },
+        {
+          "heading": "A scene and a message",
+          "paragraphs": [
+            "<p><em>Au marché de Kejetia, Abena rencontre Madame Adu, sa voisine.<br>Abena : Bonjour, Madame Adu ! Comment allez-vous ?<br>Mme Adu : Très bien, ma fille. Et ta maman ?<br>Abena : Elle va bien, merci. Bonne journée, Madame !</em></p><p><em>Message : Bonjour Tantie Efua ! Comment vas-tu ? Toute la famille te salue. Bisous, Abena.</em></p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "saluer",
+          "meaning": "to greet"
+        },
+        {
+          "term": "prendre congé",
+          "meaning": "to take leave, say goodbye"
+        },
+        {
+          "term": "Comment allez-vous ?",
+          "meaning": "how are you? (formal)"
+        },
+        {
+          "term": "Je vous en prie",
+          "meaning": "you're welcome (formal)"
+        },
+        {
+          "term": "la bise",
+          "meaning": "greeting kiss on the cheek (France)"
+        },
+        {
+          "term": "Bonne journée",
+          "meaning": "have a nice day"
+        }
+      ],
+      "summary_points": [
+        "Use vous and titles for elders and strangers; tu for friends.",
+        "Ask about family: Et la famille, ça va ?",
+        "Good wishes: Bonne journée, Bonne année, Bon week-end.",
+        "Respect customs: greet elders first, use the right hand in Ghana.",
+        "Short messages: greeting + question + closing."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Greet the headmaster formally:",
+          "options": [
+            "Bonjour, Monsieur le Directeur. Comment allez-vous ?",
+            "Salut ! Ça va ?",
+            "Ciao !",
+            "À plus !"
+          ],
+          "answer": "Bonjour, Monsieur le Directeur. Comment allez-vous ?",
+          "explanation": "Formal with vous."
+        },
+        {
+          "type": "true_false",
+          "prompt": "« De rien » means you're welcome.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Reply to merci."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write the French wish for 'Happy New Year'.",
+          "options": [],
+          "answer": "Bonne année !",
+          "explanation": "Said in January."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Comment va ta mère ? » asks:",
+          "options": [
+            "How is your mother?",
+            "Where is your mother?",
+            "Who is your mother?",
+            "What does your mother do?"
+          ],
+          "answer": "How is your mother?",
+          "explanation": "Asking about family."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Polite Greetings and Farewells",
+      "description": "Formal and informal greetings, customs and messages.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen/read: « — Salut, Kwame ! Ça va ? — Ça va, et toi ? » This conversation is:",
+          "options": [
+            "informal, between friends",
+            "formal, with a teacher",
+            "a phone call to a doctor",
+            "a goodbye to an elder"
+          ],
+          "answer": "informal, between friends",
+          "explanation": "Salut and tu forms.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen/read: « Bonne journée, Madame ! » The speaker is:",
+          "options": [
+            "taking leave",
+            "arriving",
+            "asking a question",
+            "saying sorry"
+          ],
+          "answer": "taking leave",
+          "explanation": "A farewell wish.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An old man greets you in the street. Respectfully you reply:",
+          "options": [
+            "Bonjour, Monsieur. Comment allez-vous ?",
+            "Salut, toi !",
+            "Ça va, mec ?",
+            "Ciao !"
+          ],
+          "answer": "Bonjour, Monsieur. Comment allez-vous ?",
+          "explanation": "Vous and a title for elders.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In Ghana it is polite to greet an elder with the left hand.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Use the right hand.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Someone says « Merci beaucoup ! ». Politely you answer:",
+          "options": [
+            "Je vous en prie.",
+            "Bonne nuit.",
+            "Comment allez-vous ?",
+            "Allô."
+          ],
+          "answer": "Je vous en prie.",
+          "explanation": "You're welcome.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read the Kejetia scene: Who does Abena meet?",
+          "options": [
+            "her neighbour Madame Adu",
+            "her teacher",
+            "her mother",
+            "a trader from Togo"
+          ],
+          "answer": "her neighbour Madame Adu",
+          "explanation": "Sa voisine.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the same scene, Madame Adu asks about:",
+          "options": [
+            "Abena's mother",
+            "Abena's school",
+            "the price of tomatoes",
+            "the time"
+          ],
+          "answer": "Abena's mother",
+          "explanation": "« Et ta maman ? »",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best short message to greet your uncle?",
+          "options": [
+            "Bonjour Tonton ! Comment vas-tu ? Bisous, Esi.",
+            "Tonton allô pas là.",
+            "Bonne nuit au revoir bonjour.",
+            "Je m'appelle Tonton."
+          ],
+          "answer": "Bonjour Tonton ! Comment vas-tu ? Bisous, Esi.",
+          "explanation": "Greeting, question, closing.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.4.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write a three-line message greeting your pen pal and asking about his or her family.",
+          "options": [],
+          "answer": "E.g. Salut Léa ! Comment vas-tu ? Et ta famille, ça va ? À bientôt, Kofi.",
+          "explanation": "Marks for greeting, family question and farewell.",
+          "difficulty": "hard",
+          "keywords": [
+            "salut",
+            "comment vas-tu",
+            "famille",
+            "à bientôt"
+          ],
+          "indicator_code": "B5.1.1.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Formal 'How are you?':",
+        "options": [
+          "Comment allez-vous ?",
+          "Ça va ?",
+          "Comment vas-tu ?",
+          "Salut ?"
+        ],
+        "answer": "Comment allez-vous ?",
+        "explanation": "Vous form.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« Bon appétit ! » is said before eating.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Enjoy your meal.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Have a nice day':",
+        "options": [
+          "Bonne journée",
+          "Bonne nuit",
+          "Bonne année",
+          "Bon appétit"
+        ],
+        "answer": "Bonne journée",
+        "explanation": "Day wish.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Informal 'See you later':",
+        "options": [
+          "À plus !",
+          "Je vous en prie.",
+          "Comment allez-vous ?",
+          "Bonsoir, Madame."
+        ],
+        "answer": "À plus !",
+        "explanation": "Between friends.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "We use « tu » with the headmistress.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Use vous.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "It is 1st January. You meet your grandmother. You say:",
+        "options": [
+          "Bonne année, Grand-mère !",
+          "Bon week-end, toi !",
+          "Bonne nuit, Grand-mère !",
+          "À plus, Grand-mère !"
+        ],
+        "answer": "Bonne année, Grand-mère !",
+        "explanation": "New Year wish.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

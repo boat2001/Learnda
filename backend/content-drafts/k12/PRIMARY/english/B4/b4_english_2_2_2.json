@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_english_2_2_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 1",
+    "topic_title": "Word recognition cues",
+    "content_standard_code": "B4.2.2.2",
+    "indicator_codes": [
+      "B4.2.2.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 42–42)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L1.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T16:04:28.875Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Word Recognition Cues: Beginnings, Endings and Pictures",
+      "description": "Read unfamiliar words using cues such as prefixes at the beginning, suffixes and root words, picture clues and the meaning of the sentence.",
+      "objectives": [
+        "Break a long word into a prefix, root and suffix.",
+        "Use the beginning of a word to guess its meaning.",
+        "Use sentence and picture clues to check a word you have read.",
+        "Read new words aloud correctly using these cues."
+      ],
+      "chunks": [
+        {
+          "heading": "Cue 1: Look at the beginning (prefix)",
+          "paragraphs": [
+            "<p>A <strong>prefix</strong> is a small part added to the <strong>start</strong> of a word that changes its meaning.</p><table><tr><th>Prefix</th><th>Meaning</th><th>Examples</th></tr><tr><td>un-</td><td>not</td><td>unhappy, unkind, unlock</td></tr><tr><td>re-</td><td>again</td><td>redo, rewrite, refill</td></tr><tr><td>dis-</td><td>not / opposite</td><td>dislike, disagree</td></tr><tr><td>pre-</td><td>before</td><td>preschool, preview</td></tr><tr><td>mis-</td><td>wrongly</td><td>misspell, misplace</td></tr></table><p>Cover the prefix, read the <strong>root word</strong>, then add the prefix back: <em>un + tidy → untidy</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Cue 2: Look at the ending and root",
+          "paragraphs": [
+            "<p>Endings (<strong>suffixes</strong>) also help: <em>-ing, -ed, -ful, -less, -ly, -er</em>.</p><ul><li><em>help<strong>ful</strong></em> = full of help</li><li><em>care<strong>less</strong></em> = without care</li><li><em>quick<strong>ly</strong></em> = in a quick way</li><li><em>teach<strong>er</strong></em> = a person who teaches</li></ul><p>Long word? Find the root in the middle: <em>un<strong>help</strong>ful</em> → un + help + ful = not full of help.</p>"
+          ]
+        },
+        {
+          "heading": "Cue 3: Use the sentence and pictures",
+          "paragraphs": [
+            "<p>If you still are not sure, ask: <em>Does it make sense? Does it look right? Does it sound right?</em></p><p><em>Kwesi was so <strong>exhausted</strong> after the long walk from the farm that he fell asleep at once.</em></p><p>Clues: 'long walk', 'fell asleep' → <em>exhausted</em> means very tired.</p><p>A picture of a boy sleeping on a mat would confirm it. Always reread the sentence with the word to check.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "prefix",
+          "meaning": "letters added to the beginning of a word, e.g. un-"
+        },
+        {
+          "term": "suffix",
+          "meaning": "letters added to the end of a word, e.g. -ful"
+        },
+        {
+          "term": "root word",
+          "meaning": "the main part of a word before anything is added"
+        },
+        {
+          "term": "cue",
+          "meaning": "a clue that helps you read or understand"
+        },
+        {
+          "term": "context",
+          "meaning": "the words and sentences around a word"
+        }
+      ],
+      "summary_points": [
+        "Prefixes at the start change meaning: un-, re-, dis-, pre-, mis-.",
+        "Suffixes at the end: -ful, -less, -ly, -er, -ing, -ed.",
+        "Find the root word in the middle.",
+        "Check: does it make sense, look right, sound right?",
+        "Sentence and picture clues confirm meaning."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does the prefix 're-' mean in 'rewrite'?",
+          "options": [
+            "again",
+            "not",
+            "before",
+            "wrongly"
+          ],
+          "answer": "again",
+          "explanation": "Write again."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the root word in 'unkind'?",
+          "options": [
+            "kind",
+            "un",
+            "kin",
+            "unk"
+          ],
+          "answer": "kind",
+          "explanation": "un + kind."
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Careless' means without care.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "-less = without."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Add a prefix to 'like' to mean 'not like'.",
+          "options": [],
+          "answer": "dislike",
+          "explanation": "dis-."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Word Recognition Cues",
+      "description": "Ten questions on prefixes, suffixes and context cues.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does 'unhappy' mean?",
+          "options": [
+            "not happy",
+            "very happy",
+            "happy again",
+            "happy before"
+          ],
+          "answer": "not happy",
+          "explanation": "un = not.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which word means 'to fill again'?",
+          "options": [
+            "refill",
+            "unfill",
+            "disfill",
+            "prefill"
+          ],
+          "answer": "refill",
+          "explanation": "re = again.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'Misspell' means to spell:",
+          "options": [
+            "wrongly",
+            "again",
+            "before",
+            "well"
+          ],
+          "answer": "wrongly",
+          "explanation": "mis = wrongly.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Preschool' is the school children attend before primary school.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "pre = before.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Break 'unhelpful' into parts:",
+          "options": [
+            "un + help + ful",
+            "unh + elp + ful",
+            "un + helpf + ul",
+            "u + nhelp + ful"
+          ],
+          "answer": "un + help + ful",
+          "explanation": "Prefix, root, suffix.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'Kwesi was so exhausted after the long walk that he fell asleep.' 'Exhausted' means:",
+          "options": [
+            "very tired",
+            "very happy",
+            "very hungry",
+            "very fast"
+          ],
+          "answer": "very tired",
+          "explanation": "Context clues.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 'teacher' is a person who teaches. What is a 'farmer'?",
+          "options": [
+            "a person who farms",
+            "a big farm",
+            "a farm animal",
+            "a farm tool"
+          ],
+          "answer": "a person who farms",
+          "explanation": "-er = person.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Rereading a sentence helps check whether a word makes sense.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Check.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which word means 'the opposite of agree'?",
+          "options": [
+            "disagree",
+            "reagree",
+            "preagree",
+            "agreeful"
+          ],
+          "answer": "disagree",
+          "explanation": "dis-.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.2.2.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name four prefixes and give one word and its meaning for each. (b) Explain, step by step, how you would read and understand the word 'unbreakable'. (c) Explain how context clues helped you understand 'exhausted'.",
+          "options": [],
+          "answer": "(a) un- (unlock = open), re- (redo = do again), dis- (dislike = not like), pre- (preview = see before), mis- (misplace = put in the wrong place). (b) Cover 'un' and 'able' to find the root 'break'; read 'break'; add 'able' = can be broken; add 'un' = not; so unbreakable means cannot be broken. (c) The words 'long walk' and 'fell asleep at once' show he was very tired.",
+          "explanation": "Prefixes, a clear word-breaking strategy and context explanation earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "un",
+            "re",
+            "dis",
+            "root",
+            "break",
+            "context",
+            "tired"
+          ],
+          "indicator_code": "B4.2.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Letters added to the start of a word:",
+        "options": [
+          "prefix",
+          "suffix",
+          "root",
+          "digraph"
+        ],
+        "answer": "prefix",
+        "explanation": "Start.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Letters added to the end of a word:",
+        "options": [
+          "suffix",
+          "prefix",
+          "vowel",
+          "title"
+        ],
+        "answer": "suffix",
+        "explanation": "End.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Unlock' means:",
+        "options": [
+          "open the lock",
+          "lock again",
+          "lock before",
+          "a big lock"
+        ],
+        "answer": "open the lock",
+        "explanation": "Opposite.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Root word of 'quickly'?",
+        "options": [],
+        "answer": "quick",
+        "explanation": "Root.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Prefix meaning 'again'?",
+        "options": [],
+        "answer": "re",
+        "explanation": "re-.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "'Helpful' means full of help.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "-ful.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "'Dis-' means 'again'.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "not / opposite.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word has BOTH a prefix and a suffix?",
+        "options": [
+          "unkindly",
+          "kindly",
+          "unkind",
+          "kind"
+        ],
+        "answer": "unkindly",
+        "explanation": "un + kind + ly.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      }
+    ]
+  }
+}

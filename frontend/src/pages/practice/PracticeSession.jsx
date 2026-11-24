@@ -58,6 +58,7 @@ import {
 import { stripPracticeCourseTitleSuffix } from '../../utils/practiceCourseTitle';
 import { findSamplePracticeById } from '../../utils/samplePracticePapers';
 import { FEATURE_FLAGS } from '../../config/featureFlags';
+import MathText from '../../components/common/MathText';
 import '../learn/LessonViewer.css';
 import './PracticeSession.css';
 
@@ -1122,7 +1123,7 @@ export default function PracticeSession() {
               <div className="lesson-assessment-head practice-session-assessment-head">
                 <div className="lesson-assessment-copy">
                   <span>{`Question ${currentQuestionIndex + 1} of ${practiceQuestions.length}`}</span>
-                  <h3>{currentQuestion.exercise?.prompt}</h3>
+                  <MathText as="h3" text={currentQuestion.exercise?.prompt} />
                 </div>
               </div>
 
@@ -1157,7 +1158,7 @@ export default function PracticeSession() {
                             disabled={isCurrentChecked}
                           />
                           <span className="practice-session-choice-marker">{optionLabel}</span>
-                          <span className="practice-session-choice-copy">{option}</span>
+                          <MathText className="practice-session-choice-copy" text={option} />
                           <span className="lesson-choice-state" aria-hidden="true" />
                         </label>
                       );
@@ -1192,13 +1193,13 @@ export default function PracticeSession() {
                     {!currentImmediateEval.result.correct && currentImmediateEval.result.expectedAnswer && (
                       <div className="practice-feedback-expected">
                         <span>Expected answer</span>
-                        <p>{currentImmediateEval.result.expectedAnswer}</p>
+                        <MathText as="p" text={currentImmediateEval.result.expectedAnswer} />
                       </div>
                     )}
                     {currentImmediateEval.result.explanation && (
                       <div className="practice-feedback-explanation">
                         <span>Explanation</span>
-                        <p>{currentImmediateEval.result.explanation}</p>
+                        <MathText as="p" text={currentImmediateEval.result.explanation} />
                       </div>
                     )}
                   </div>
@@ -1352,7 +1353,7 @@ export default function PracticeSession() {
               <div className="lesson-assessment-head practice-session-assessment-head">
                 <div className="lesson-assessment-copy">
                   <span>{currentEvaluation?.result?.correct ? 'Correct' : currentEvaluation?.result?.missing ? 'Unanswered' : 'Incorrect'}</span>
-                  <h3>{currentQuestion.exercise?.prompt}</h3>
+                  <MathText as="h3" text={currentQuestion.exercise?.prompt} />
                   <p>Use the expected answer and explanation to spot the exact gap before you retake the session.</p>
                 </div>
                 <div className="lesson-assessment-meta">
@@ -1373,7 +1374,7 @@ export default function PracticeSession() {
                           className={`lesson-choice-card practice-session-choice review ${isSelected ? 'is-selected' : ''} ${isCorrect ? 'is-correct' : ''}`.trim()}
                         >
                           <span className="practice-session-choice-marker">{optionLabel}</span>
-                          <span className="practice-session-choice-copy">{option}</span>
+                          <MathText className="practice-session-choice-copy" text={option} />
                           <span className="lesson-choice-state" aria-hidden="true" />
                         </div>
                       );
@@ -1389,7 +1390,7 @@ export default function PracticeSession() {
                   </div>
                   <div>
                     <span>Expected answer</span>
-                    <p>{currentEvaluation?.result?.expectedAnswer || 'No answer supplied.'}</p>
+                    <MathText as="p" text={currentEvaluation?.result?.expectedAnswer || 'No answer supplied.'} />
                   </div>
                 </div>
               )}
@@ -1397,11 +1398,11 @@ export default function PracticeSession() {
               <div className="practice-session-review-block">
                 <div>
                   <span>Expected answer</span>
-                  <p>{currentEvaluation?.result?.expectedAnswer || 'Review guidance unavailable.'}</p>
+                  <MathText as="p" text={currentEvaluation?.result?.expectedAnswer || 'Review guidance unavailable.'} />
                 </div>
                 <div>
                   <span>Explanation</span>
-                  <p>{currentEvaluation?.result?.explanation || 'No explanation was attached to this item.'}</p>
+                  <MathText as="p" text={currentEvaluation?.result?.explanation || 'No explanation was attached to this item.'} />
                 </div>
               </div>
             </div>

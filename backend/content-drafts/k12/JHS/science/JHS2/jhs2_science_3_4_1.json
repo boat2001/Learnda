@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_3_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Crop, animal and land combinations",
+    "content_standard_code": "JHS2.3.4.1",
+    "indicator_codes": [
+      "JHS2.3.4.1.1",
+      "JHS2.3.4.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 105–105)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:16:26.800Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Crop, Animal and Land Combinations",
+      "description": "Identify how crops, animals and trees are combined in different farming systems and discuss the usefulness of each component.",
+      "objectives": [
+        "Describe farming systems that combine crops, animals and trees.",
+        "Identify suitable crop and animal combinations.",
+        "Explain how each component benefits the others.",
+        "Discuss the usefulness of these combinations to farmers and the environment."
+      ],
+      "chunks": [
+        {
+          "heading": "Combining crops",
+          "paragraphs": [
+            "<p><strong>Intercropping</strong> grows two or more crops together in a planned arrangement, e.g. maize with cowpea, or cassava with maize. A <strong>cereal</strong> such as maize uses nitrogen, while a <strong>legume</strong> such as cowpea or groundnut adds nitrogen to the soil through bacteria in its root nodules.</p>",
+            "<p>Tall and short crops, or deep- and shallow-rooted crops, can share land without competing too strongly for light and nutrients.</p>"
+          ]
+        },
+        {
+          "heading": "Combining crops and animals",
+          "paragraphs": [
+            "<p>In <strong>mixed farming</strong>, crops and livestock support each other:</p><ul><li>Animal dung becomes manure for the crops.</li><li>Crop residues (maize stalks, groundnut haulms, cassava peels) become animal feed.</li><li>Bullocks can pull ploughs or carts.</li><li>Two sources of income reduce risk if one fails.</li></ul>",
+            "<p><strong>Integrated fish farming</strong> links fish ponds with poultry or pigs: animal droppings fertilise the pond, encouraging tiny organisms that fish eat, and pond mud can fertilise vegetable beds.</p>"
+          ]
+        },
+        {
+          "heading": "Combining trees, crops and animals",
+          "paragraphs": [
+            "<ul><li><strong>Agroforestry / alley cropping:</strong> rows of trees such as gliricidia or leucaena with food crops grown in the alleys between. The tree prunings are used as mulch, green manure or fodder.</li><li><strong>Silvopastoral systems:</strong> trees with grazing animals; the trees give shade and fodder.</li><li><strong>Agrosilvopastoral systems:</strong> trees, crops and livestock together on the same land.</li><li><strong>Taungya:</strong> food crops grown between young forest trees.</li><li>Cocoa is often grown under shade trees, and plantain is planted to shade young cocoa.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Usefulness of the combinations",
+          "paragraphs": [
+            "<ul><li><strong>Soil fertility:</strong> legumes fix nitrogen; manure and leaf litter add organic matter.</li><li><strong>Soil protection:</strong> trees and cover crops reduce erosion and keep moisture.</li><li><strong>Efficient land use:</strong> more produce from the same area.</li><li><strong>Food and income security:</strong> several products and spread of risk.</li><li><strong>Environment:</strong> trees store carbon, provide firewood and habitats.</li></ul>",
+            "<p>Combinations need careful planning: poorly managed animals can damage crops, and trees can shade crops too much if not pruned.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Intercropping",
+          "meaning": "Growing two or more crops together in a planned pattern."
+        },
+        {
+          "term": "Legume",
+          "meaning": "A plant such as cowpea or groundnut whose root nodules fix nitrogen."
+        },
+        {
+          "term": "Alley cropping",
+          "meaning": "Growing crops between rows of trees or shrubs."
+        },
+        {
+          "term": "Silvopastoral system",
+          "meaning": "Combining trees with grazing livestock."
+        },
+        {
+          "term": "Integrated fish farming",
+          "meaning": "Linking fish ponds with livestock or crops so wastes are reused."
+        }
+      ],
+      "summary_points": [
+        "Intercrop cereals with legumes to share and improve soil nutrients.",
+        "In mixed farming, manure feeds crops and residues feed animals.",
+        "Agroforestry, silvopastoral and agrosilvopastoral systems add trees.",
+        "Combinations improve soil, use land well and spread risk."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which crop adds nitrogen to the soil when intercropped with maize?",
+          "options": [
+            "Cowpea",
+            "Cassava",
+            "Yam",
+            "Rice"
+          ],
+          "answer": "Cowpea",
+          "explanation": "Legumes fix nitrogen."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In mixed farming, how do crops help livestock?",
+          "options": [
+            "Crop residues are used as feed",
+            "Crops produce milk",
+            "Crops guard animals",
+            "Crops make manure"
+          ],
+          "answer": "Crop residues are used as feed",
+          "explanation": "Maize stalks and haulms feed animals."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Silvopastoral systems combine trees with grazing animals.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Trees give shade and fodder."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the system in which crops grow between rows of trees such as gliricidia.",
+          "options": [],
+          "answer": "Alley cropping",
+          "explanation": "A form of agroforestry."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In integrated fish farming, how do poultry help the fish?",
+          "options": [
+            "Droppings fertilise the pond, increasing fish food",
+            "Chickens catch fish",
+            "Chickens clean the water",
+            "They do not help"
+          ],
+          "answer": "Droppings fertilise the pond, increasing fish food",
+          "explanation": "Tiny organisms multiply and fish eat them."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Crop, Animal and Land Combinations",
+      "description": "Ten questions on combining crops, animals and trees.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Growing maize and groundnut together in rows on the same field is:",
+          "options": [
+            "Intercropping",
+            "Mono-cropping",
+            "Nomadic herding",
+            "Shifting cultivation"
+          ],
+          "answer": "Intercropping",
+          "explanation": "Two crops in a planned pattern.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A system combining trees, crops and livestock on the same land is called:",
+          "options": [
+            "Agrosilvopastoral",
+            "Monoculture",
+            "Hydroponics",
+            "Plantation"
+          ],
+          "answer": "Agrosilvopastoral",
+          "explanation": "Agro = crops, silvo = trees, pastoral = animals.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is plantain often planted with young cocoa?",
+          "options": [
+            "To provide shade for the young cocoa",
+            "To kill cocoa pests",
+            "To replace cocoa",
+            "To make the soil acidic"
+          ],
+          "answer": "To provide shade for the young cocoa",
+          "explanation": "Young cocoa needs shade.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Taungya involves growing food crops between young forest trees.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Farmers tend the trees while getting food.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which pairing is a good cereal–legume intercrop?",
+          "options": [
+            "Sorghum and cowpea",
+            "Maize and rice",
+            "Cassava and yam",
+            "Sorghum and millet"
+          ],
+          "answer": "Sorghum and cowpea",
+          "explanation": "The legume adds nitrogen.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How do trees in alley cropping help the crops?",
+          "options": [
+            "Prunings are used as mulch and green manure",
+            "Trees take all the water",
+            "Trees attract more weeds",
+            "Trees replace the crops"
+          ],
+          "answer": "Prunings are used as mulch and green manure",
+          "explanation": "They add organic matter and nutrients.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a benefit of having two sources of income in mixed farming?",
+          "options": [
+            "If one fails, the farmer still has the other",
+            "It needs no labour",
+            "It removes all pests",
+            "It guarantees rain"
+          ],
+          "answer": "If one fails, the farmer still has the other",
+          "explanation": "Risk is spread.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a possible problem in mixing crops and animals?",
+          "options": [
+            "Poorly managed animals may damage crops",
+            "Animals always increase crop yield",
+            "Manure kills crops",
+            "Crops eat animals"
+          ],
+          "answer": "Poorly managed animals may damage crops",
+          "explanation": "Fencing and control are needed.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Trees on farms can reduce soil erosion.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Roots hold the soil and canopy breaks rain.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Plan a small farm that combines crops, animals and trees. (a) Name the crops, animals and trees you would include. (b) Explain how each part benefits at least one other part. (c) State two benefits of your plan to the environment.",
+          "options": [],
+          "answer": "(a) Example: maize and cowpea (intercropped), goats and poultry, and rows of gliricidia trees. (b) Cowpea fixes nitrogen for the maize; goat and poultry manure fertilises the crops; maize stalks and cowpea haulms feed the goats; gliricidia prunings feed the goats and act as mulch and green manure; trees give shade to animals. (c) Trees and cover crops reduce soil erosion; trees store carbon and provide habitats (also less need for chemical fertiliser, recycling of wastes).",
+          "explanation": "A coherent plan with real linkages and environmental benefits.",
+          "difficulty": "hard",
+          "keywords": [
+            "crops, animals and trees named",
+            "legume fixes nitrogen",
+            "manure for crops",
+            "residues for feed",
+            "two environmental benefits"
+          ],
+          "indicator_code": "JHS2.3.4.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Root nodules of legumes contain bacteria that fix:",
+        "options": [
+          "Nitrogen",
+          "Oxygen",
+          "Carbon",
+          "Iron"
+        ],
+        "answer": "Nitrogen",
+        "explanation": "They enrich the soil.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a legume?",
+        "options": [
+          "Groundnut",
+          "Maize",
+          "Cassava",
+          "Sorghum"
+        ],
+        "answer": "Groundnut",
+        "explanation": "It has root nodules.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Silvo- in silvopastoral refers to:",
+        "options": [
+          "Trees",
+          "Fish",
+          "Crops",
+          "Water"
+        ],
+        "answer": "Trees",
+        "explanation": "From the Latin for forest.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Combining fish ponds with poultry is called?",
+        "options": [],
+        "answer": "Integrated fish farming",
+        "explanation": "Wastes are reused.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Growing crops and trees together?",
+        "options": [],
+        "answer": "Agroforestry",
+        "explanation": "Includes alley cropping.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Crop residues can be used as animal feed.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "E.g. groundnut haulms.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Intercropping always reduces total yield from a field.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Well-planned intercrops often give more total produce.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A farmer's soil is losing fertility and she keeps sheep. Suggest one crop and one animal-related practice to improve the soil.",
+        "options": [],
+        "answer": "Plant a legume such as cowpea or groundnut, and spread sheep manure on the fields",
+        "explanation": "Both add nutrients.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

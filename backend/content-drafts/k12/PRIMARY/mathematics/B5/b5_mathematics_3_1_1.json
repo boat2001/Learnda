@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_3_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Lines and Shapes",
+    "content_standard_code": "B5.3.1.1",
+    "indicator_codes": [
+      "B5.3.1.1.1",
+      "B5.3.1.1.2",
+      "B5.3.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 115–117)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:41:40.249Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Properties of Squares, Rectangles and Regular Polygons",
+      "description": "Explore the sides, angles and diagonals of squares and rectangles by measuring and paper folding, and prove whether a polygon is regular by measuring or by folding and superimposing.",
+      "objectives": [
+        "Describe the properties of the sides, angles and diagonals of squares and rectangles.",
+        "Use paper folding to investigate these properties.",
+        "Explain what makes a polygon regular.",
+        "Prove that a polygon is or is not regular by measuring or folding."
+      ],
+      "chunks": [
+        {
+          "heading": "Squares and rectangles",
+          "paragraphs": [
+            "<table><tr><th>Property</th><th>Square</th><th>Rectangle</th></tr><tr><td>Sides</td><td>4 equal sides; opposite sides parallel</td><td>Opposite sides equal and parallel</td></tr><tr><td>Angles</td><td>4 right angles (90°)</td><td>4 right angles (90°)</td></tr><tr><td>Diagonals</td><td>Equal in length, bisect each other, cross at right angles, bisect the corner angles (45° each)</td><td>Equal in length and bisect each other, but do not cross at right angles (unless it is a square)</td></tr><tr><td>Lines of symmetry</td><td>4</td><td>2</td></tr></table><p>A square is a special rectangle with all sides equal.</p>"
+          ]
+        },
+        {
+          "heading": "Investigating by paper folding",
+          "paragraphs": [
+            "<ol><li>Cut out a square. Fold it in half edge to edge: the edges match, so opposite sides are equal. Fold corner to corner: the corners match exactly, so the diagonal is a line of symmetry and cuts the right angle into two 45° angles.</li><li>Fold both diagonals and open the sheet. Measure from the centre to each corner: all four are equal, so the diagonals bisect each other and are equal.</li><li>Cut out a rectangle and fold corner to corner: the corners do <em>not</em> match, so a rectangle's diagonal is not a line of symmetry. But measuring shows its two diagonals are still equal.</li><li>Place each corner on the corner of a book: every corner fits – each is a right angle.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Regular polygons",
+          "paragraphs": [
+            "<p>A polygon is <strong>regular</strong> when <em>all sides are equal</em> and <em>all angles are equal</em>. Both conditions are needed.</p><ul><li>A rhombus has equal sides but unequal angles → not regular.</li><li>A rectangle has equal angles but unequal sides → not regular.</li><li>A square has both → regular.</li></ul><p><strong>Prove it</strong>:</p><ul><li><em>By measuring</em>: use a ruler on every side and a protractor on every angle. An equilateral triangle: sides 5 cm, 5 cm, 5 cm; angles 60°, 60°, 60° → regular.</li><li><em>By folding and superimposing</em>: fold the shape along each line of symmetry or place a traced copy over it, turning it each time. If every side and corner lands exactly on another, the polygon is regular.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "diagonal",
+          "meaning": "a line joining two opposite corners of a polygon"
+        },
+        {
+          "term": "bisect",
+          "meaning": "cut into two equal parts"
+        },
+        {
+          "term": "right angle",
+          "meaning": "an angle of 90°"
+        },
+        {
+          "term": "parallel",
+          "meaning": "always the same distance apart and never meeting"
+        },
+        {
+          "term": "regular polygon",
+          "meaning": "a polygon with all sides equal and all angles equal"
+        },
+        {
+          "term": "superimpose",
+          "meaning": "place one shape exactly on top of another"
+        }
+      ],
+      "summary_points": [
+        "Squares and rectangles have 4 right angles and opposite sides equal and parallel.",
+        "Both have equal diagonals that bisect each other.",
+        "Only the square's diagonals meet at right angles.",
+        "A regular polygon has all sides AND all angles equal.",
+        "Prove regularity by measuring, or by folding and superimposing."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many right angles does a rectangle have?",
+          "options": [
+            "4",
+            "2",
+            "0",
+            "1"
+          ],
+          "answer": "4",
+          "explanation": "All corners are 90°."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is true of a square's diagonals?",
+          "options": [
+            "They are equal and cross at right angles",
+            "They are unequal",
+            "They are parallel",
+            "They never meet"
+          ],
+          "answer": "They are equal and cross at right angles",
+          "explanation": "Square property."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A rhombus is a regular polygon.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Angles not all equal."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the regular quadrilateral.",
+          "options": [],
+          "answer": "Square",
+          "explanation": "Equal sides and angles."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Squares, Rectangles and Regular Polygons",
+      "description": "Ten questions on properties, paper folding and proving regularity.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A rectangle is 8 cm by 5 cm. One diagonal is 9.4 cm. How long is the other diagonal?",
+          "options": [
+            "9.4 cm",
+            "8 cm",
+            "5 cm",
+            "13 cm"
+          ],
+          "answer": "9.4 cm",
+          "explanation": "Diagonals of a rectangle are equal.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which property do squares have but rectangles (non-square) do NOT?",
+          "options": [
+            "All four sides equal",
+            "Four right angles",
+            "Opposite sides parallel",
+            "Equal diagonals"
+          ],
+          "answer": "All four sides equal",
+          "explanation": "Rectangles have unequal adjacent sides.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The diagonals of a square bisect each other.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "They cut each other in half.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You fold a square corner to corner. The two halves match exactly. What does this show?",
+          "options": [
+            "The diagonal is a line of symmetry",
+            "The square has no symmetry",
+            "The sides are unequal",
+            "The angles are 60°"
+          ],
+          "answer": "The diagonal is a line of symmetry",
+          "explanation": "Folding test.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You fold a rectangle corner to corner and the corners do NOT meet. What does this show?",
+          "options": [
+            "A rectangle's diagonal is not a line of symmetry",
+            "The rectangle is a square",
+            "Its angles are not right angles",
+            "Its diagonals are unequal"
+          ],
+          "answer": "A rectangle's diagonal is not a line of symmetry",
+          "explanation": "Halves do not match.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Folding a square along both diagonals shows that each corner angle is split into two 45° angles.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "90° ÷ 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A hexagon has six sides of 4 cm but its angles are 100°, 140°, 120°, 100°, 140°, 120°. Is it regular?",
+          "options": [
+            "No, the angles are not all equal",
+            "Yes, the sides are equal",
+            "Yes, it has six sides",
+            "No, the sides are unequal"
+          ],
+          "answer": "No, the angles are not all equal",
+          "explanation": "Both conditions are needed.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A triangle measures 6 cm, 6 cm, 6 cm with angles 60°, 60°, 60°. What can you conclude?",
+          "options": [
+            "It is a regular polygon",
+            "It is a right-angled triangle",
+            "It is irregular",
+            "It is a quadrilateral"
+          ],
+          "answer": "It is a regular polygon",
+          "explanation": "Equal sides and angles.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which method proves a pentagon is regular by superimposing?",
+          "options": [
+            "Trace it, turn the tracing and check every side and corner fits exactly each time",
+            "Count its sides",
+            "Colour it in",
+            "Measure only one side"
+          ],
+          "answer": "Trace it, turn the tracing and check every side and corner fits exactly each time",
+          "explanation": "Superimposing test.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) List four properties shared by squares and rectangles and one property only squares have. (b) Describe a paper-folding activity that shows the diagonals of a square are equal and meet at right angles. (c) Explain why a rectangle is not a regular polygon even though all its angles are equal.",
+          "options": [],
+          "answer": "(a) Shared: four right angles; opposite sides equal; opposite sides parallel; equal diagonals that bisect each other. Only squares: all four sides equal (or diagonals meet at right angles, or 4 lines of symmetry). (b) Cut out a square, fold along both diagonals and open it; the creases cross at the centre and the angles there fit a book corner (right angles); fold one diagonal onto the other or measure – they are the same length. (c) A regular polygon needs all sides equal as well as all angles equal; a rectangle's length and width differ.",
+          "explanation": "Correct properties, a clear folding method and the reason earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "right angles",
+            "parallel",
+            "equal diagonals",
+            "fold",
+            "sides equal",
+            "regular"
+          ],
+          "indicator_code": "B5.3.1.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Each angle of a square is:",
+        "options": [
+          "90°",
+          "45°",
+          "60°",
+          "180°"
+        ],
+        "answer": "90°",
+        "explanation": "Right angle.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Lines of symmetry in a rectangle:",
+        "options": [
+          "2",
+          "4",
+          "1",
+          "0"
+        ],
+        "answer": "2",
+        "explanation": "Through midpoints.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A regular triangle is called:",
+        "options": [
+          "equilateral",
+          "isosceles",
+          "scalene",
+          "right-angled"
+        ],
+        "answer": "equilateral",
+        "explanation": "All equal.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many diagonals does a rectangle have?",
+        "options": [],
+        "answer": "2",
+        "explanation": "Corner to corner.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Sum of the angles in a rectangle?",
+        "options": [],
+        "answer": "360°",
+        "explanation": "4 × 90°.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "All squares are rectangles.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Special rectangle.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "All rectangles are squares.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Sides may differ.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The diagonals of a square of side 10 cm cross at the centre. What angle do they make?",
+        "options": [
+          "90°",
+          "45°",
+          "60°",
+          "180°"
+        ],
+        "answer": "90°",
+        "explanation": "Perpendicular diagonals.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

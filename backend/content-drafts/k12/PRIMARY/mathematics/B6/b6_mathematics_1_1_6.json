@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_1_6",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Comparing and ordering integers",
+    "content_standard_code": "B6.1.1.6",
+    "indicator_codes": [
+      "B6.1.1.6.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 149–149)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:52:28.707Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Comparing and Ordering Integers",
+      "description": "Locate integers on a number line, compare them using < and >, and order sets of positive and negative integers from least to greatest and greatest to least.",
+      "objectives": [
+        "Locate positive and negative integers on a number line.",
+        "Compare two integers using < and >.",
+        "Order a set of integers in ascending and descending order.",
+        "Apply comparing and ordering to real situations."
+      ],
+      "chunks": [
+        {
+          "heading": "Integers on a number line",
+          "paragraphs": [
+            "<p>$-6 \\quad -5 \\quad -4 \\quad -3 \\quad -2 \\quad -1 \\quad 0 \\quad 1 \\quad 2 \\quad 3 \\quad 4 \\quad 5 \\quad 6$</p><p>Numbers increase from left to right. Negative integers are to the left of 0, positive integers to the right.</p><p>The <strong>opposite</strong> of an integer is the same distance from 0 on the other side: the opposite of 4 is −4.</p>"
+          ]
+        },
+        {
+          "heading": "Comparing integers",
+          "paragraphs": [
+            "<p>The integer further to the <strong>right</strong> is greater.</p><ul><li>$3 > -5$ (any positive is greater than any negative)</li><li>$-2 > -7$ (−2 is closer to 0)</li><li>$0 > -1$</li><li>$-10 < -9$</li></ul><p>Tip: for negatives, the one with the <em>bigger number part</em> is actually <em>smaller</em>: −8 < −3.</p>"
+          ]
+        },
+        {
+          "heading": "Ordering and real life",
+          "paragraphs": [
+            "<p>Order 4, −3, 0, −8, 7, −1:</p><ul><li>Ascending (least to greatest): −8, −3, −1, 0, 4, 7</li><li>Descending (greatest to least): 7, 4, 0, −1, −3, −8</li></ul><p>Real example – lowest temperatures recorded in a week (°C) in a highland town abroad: Mon −2, Tue 1, Wed −5, Thu 0, Fri −1. Coldest: Wednesday (−5). Warmest: Tuesday (1). Order from coldest: −5, −2, −1, 0, 1.</p><p>Another: account balances (GH₵) of four traders: 120, −40, −15, 60. Highest debt: −40.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "integer",
+          "meaning": "a positive or negative whole number, or zero"
+        },
+        {
+          "term": "ascending order",
+          "meaning": "from least to greatest"
+        },
+        {
+          "term": "descending order",
+          "meaning": "from greatest to least"
+        },
+        {
+          "term": "opposite",
+          "meaning": "a number the same distance from 0 on the other side"
+        },
+        {
+          "term": "greater than (>)",
+          "meaning": "further to the right on a number line"
+        }
+      ],
+      "summary_points": [
+        "Further right on the number line means greater.",
+        "Every positive integer is greater than every negative integer.",
+        "Among negatives, the one closer to 0 is greater: −2 > −7.",
+        "Ascending = least first; descending = greatest first.",
+        "Use comparisons for temperatures, debts and heights."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is greater: −4 or −9?",
+          "options": [
+            "−4",
+            "−9",
+            "Equal",
+            "Cannot tell"
+          ],
+          "answer": "−4",
+          "explanation": "Closer to 0."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ascending order of 2, −6, 0, −1:",
+          "options": [
+            "−6, −1, 0, 2",
+            "2, 0, −1, −6",
+            "−1, −6, 0, 2",
+            "0, −1, 2, −6"
+          ],
+          "answer": "−6, −1, 0, 2",
+          "explanation": "Least first."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$-3 < 1$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Negative < positive."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is the opposite of −7?",
+          "options": [],
+          "answer": "7",
+          "explanation": "Same distance from 0."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Comparing and Ordering Integers",
+      "description": "Ten questions on locating, comparing and ordering integers.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which integer is 3 places to the left of 1 on a number line?",
+          "options": [
+            "−2",
+            "4",
+            "−3",
+            "2"
+          ],
+          "answer": "−2",
+          "explanation": "1 − 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sign makes this true? −8 ___ −5",
+          "options": [
+            "<",
+            ">",
+            "=",
+            "+"
+          ],
+          "answer": "<",
+          "explanation": "−8 is further left.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "0 is greater than every negative integer.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Negatives are left of 0.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the smallest?",
+          "options": [
+            "−12",
+            "−3",
+            "0",
+            "−10"
+          ],
+          "answer": "−12",
+          "explanation": "Furthest left.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Descending order of −2, 5, −7, 3, 0:",
+          "options": [
+            "5, 3, 0, −2, −7",
+            "−7, −2, 0, 3, 5",
+            "5, 3, −2, 0, −7",
+            "0, −2, 3, 5, −7"
+          ],
+          "answer": "5, 3, 0, −2, −7",
+          "explanation": "Greatest first.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which integer lies between −4 and −1?",
+          "options": [
+            "−3",
+            "−5",
+            "0",
+            "2"
+          ],
+          "answer": "−3",
+          "explanation": "−4 < −3 < −1.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Temperatures: −2 °C, 4 °C, −6 °C, 0 °C. Which was the coldest?",
+          "options": [
+            "−6 °C",
+            "−2 °C",
+            "0 °C",
+            "4 °C"
+          ],
+          "answer": "−6 °C",
+          "explanation": "Smallest.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In ascending order, −15 comes after −10.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "−15 comes first.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Four traders' balances: GH₵30, −GH₵45, −GH₵10, GH₵5. Which list orders them from the most in debt to the most money?",
+          "options": [
+            "−45, −10, 5, 30",
+            "30, 5, −10, −45",
+            "−10, −45, 5, 30",
+            "5, −10, 30, −45"
+          ],
+          "answer": "−45, −10, 5, 30",
+          "explanation": "Ascending.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.1.6.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Draw or describe a number line from −8 to 8 and mark −6, −1, 3 and 7. (b) Write three true statements using < or > about these numbers. (c) Arrange 9, −4, −11, 0, 2, −5 in ascending and descending order.",
+          "options": [],
+          "answer": "(a) A line with 0 in the middle, negatives to the left and positives to the right; −6 is 6 places left of 0, −1 one place left, 3 three places right, 7 seven places right. (b) e.g. −6 < −1; 3 > −1; 7 > −6. (c) Ascending: −11, −5, −4, 0, 2, 9. Descending: 9, 2, 0, −4, −5, −11.",
+          "explanation": "A correct number line, true statements and both orders earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "number line",
+            "−6 < −1",
+            "−11, −5, −4, 0, 2, 9",
+            "9, 2, 0, −4, −5, −11"
+          ],
+          "indicator_code": "B6.1.1.6.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Greatest of −1, −5, −20?",
+        "options": [
+          "−1",
+          "−5",
+          "−20",
+          "All equal"
+        ],
+        "answer": "−1",
+        "explanation": "Closest to 0.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Opposite of 12?",
+        "options": [
+          "−12",
+          "12",
+          "0",
+          "1/12"
+        ],
+        "answer": "−12",
+        "explanation": "Other side of 0.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is true?",
+        "options": [
+          "−3 > −4",
+          "−3 < −4",
+          "−3 = −4",
+          "−4 > 0"
+        ],
+        "answer": "−3 > −4",
+        "explanation": "−3 is right of −4.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Smallest of 0, −9, 4?",
+        "options": [],
+        "answer": "−9",
+        "explanation": "Furthest left.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Integer just left of −6?",
+        "options": [],
+        "answer": "−7",
+        "explanation": "One less.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "−100 < 1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Negative < positive.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Descending order starts with the smallest number.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It starts with the greatest.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many integers are strictly between −4 and 3?",
+        "options": [
+          "6",
+          "7",
+          "5",
+          "8"
+        ],
+        "answer": "6",
+        "explanation": "−3, −2, −1, 0, 1, 2.",
+        "round": "problem",
+        "time_limit_seconds": 35
+      }
+    ]
+  }
+}

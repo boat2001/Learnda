@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_3_2_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Volume of 3-D shapes",
+    "content_standard_code": "B5.3.2.2",
+    "indicator_codes": [
+      "B5.3.2.2.1",
+      "B5.3.2.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 114–118)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:41:42.249Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Volume of Boxes",
+      "description": "Understand volume as the amount of space an object takes up, measured in cubic units such as cm³ and m³, link 1 m³ to 1,000 litres, and find different boxes that have the same volume.",
+      "objectives": [
+        "Explain volume as the space a solid occupies.",
+        "Use cubic units (cm³ and m³) and relate 1 m³ to 1,000 litres.",
+        "Calculate the volume of a cuboid as length × width × height.",
+        "Find different boxes with the same volume."
+      ],
+      "chunks": [
+        {
+          "heading": "What is volume?",
+          "paragraphs": [
+            "<p><strong>Volume</strong> is the amount of space a solid object takes up. We measure it in <strong>cubic units</strong>.</p><ul><li>1 cm³ is a cube 1 cm × 1 cm × 1 cm – about the size of a dice from a board game.</li><li>1 m³ is a cube 1 m × 1 m × 1 m – about the size of a large water tank.</li></ul><p>Link to capacity: a 1 m³ tank holds <strong>1,000 litres</strong> of water. A Polytank of 2,000 litres has an inside space of about 2 m³.</p>"
+          ]
+        },
+        {
+          "heading": "Volume of a cuboid",
+          "paragraphs": [
+            "<p>Build a box from 1 cm cubes: 4 cubes long, 3 wide → one layer of 12 cubes. Stack 2 layers → 24 cubes. Volume = <strong>24 cm³</strong>.</p><p>Formula: $V = l \\times w \\times h$.</p><ul><li>A box 10 cm × 6 cm × 5 cm: $V = 300$ cm³.</li><li>A cube of side 4 cm: $V = 4 \\times 4 \\times 4 = 64$ cm³.</li><li>A tank 2 m × 1 m × 1.5 m: $V = 3$ m³ = 3,000 litres.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Same volume, different boxes",
+          "paragraphs": [
+            "<p>Many cuboids can have the same volume. For 24 cm³, find three numbers that multiply to 24:</p><table><tr><th>Length</th><th>Width</th><th>Height</th><th>Volume</th></tr><tr><td>24</td><td>1</td><td>1</td><td>24 cm³</td></tr><tr><td>12</td><td>2</td><td>1</td><td>24 cm³</td></tr><tr><td>6</td><td>4</td><td>1</td><td>24 cm³</td></tr><tr><td>4</td><td>3</td><td>2</td><td>24 cm³</td></tr><tr><td>6</td><td>2</td><td>2</td><td>24 cm³</td></tr><tr><td>8</td><td>3</td><td>1</td><td>24 cm³</td></tr></table><p>Try it with 24 cubes – each arrangement uses all 24.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "volume",
+          "meaning": "the amount of space a solid takes up"
+        },
+        {
+          "term": "cubic centimetre (cm³)",
+          "meaning": "the volume of a cube with 1 cm edges"
+        },
+        {
+          "term": "cubic metre (m³)",
+          "meaning": "the volume of a cube with 1 m edges; holds 1,000 litres"
+        },
+        {
+          "term": "cuboid",
+          "meaning": "a box shape with six rectangular faces"
+        },
+        {
+          "term": "capacity",
+          "meaning": "how much a container can hold"
+        }
+      ],
+      "summary_points": [
+        "Volume is measured in cubic units: cm³ or m³.",
+        "1 m³ holds 1,000 litres.",
+        "V = length × width × height.",
+        "Count one layer of cubes, then multiply by the number of layers.",
+        "Different boxes can have the same volume."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Volume of a box 5 cm × 4 cm × 3 cm?",
+          "options": [
+            "60 cm³",
+            "12 cm³",
+            "47 cm³",
+            "60 cm²"
+          ],
+          "answer": "60 cm³",
+          "explanation": "5 × 4 × 3."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many litres does a 1 m³ tank hold?",
+          "options": [
+            "1,000",
+            "100",
+            "10",
+            "10,000"
+          ],
+          "answer": "1,000",
+          "explanation": "1 m³ = 1,000 L."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A 2 × 3 × 4 box and a 6 × 4 × 1 box have the same volume.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Both 24."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Volume of a cube with edge 5 cm?",
+          "options": [],
+          "answer": "125 cm³",
+          "explanation": "5 × 5 × 5."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Volume of Boxes",
+      "description": "Ten questions on volume, cubic units, litres and same-volume boxes.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which unit measures volume?",
+          "options": [
+            "cm³",
+            "cm²",
+            "cm",
+            "kg"
+          ],
+          "answer": "cm³",
+          "explanation": "Cubic units.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A tank measures 2 m × 1 m × 1 m. How many litres can it hold?",
+          "options": [
+            "2,000",
+            "200",
+            "20",
+            "2"
+          ],
+          "answer": "2,000",
+          "explanation": "2 m³ × 1,000.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Volume is the space an object takes up.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A box has a bottom layer of 6 × 5 cubes and is 4 layers high. What is its volume?",
+          "options": [
+            "120 cm³",
+            "30 cm³",
+            "15 cm³",
+            "60 cm³"
+          ],
+          "answer": "120 cm³",
+          "explanation": "30 × 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A water tank holds 3,500 litres. What is its volume in m³?",
+          "options": [
+            "3.5 m³",
+            "35 m³",
+            "350 m³",
+            "0.35 m³"
+          ],
+          "answer": "3.5 m³",
+          "explanation": "÷ 1,000.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which box has the same volume as a 6 cm × 2 cm × 3 cm box?",
+          "options": [
+            "9 cm × 2 cm × 2 cm",
+            "6 cm × 6 cm × 6 cm",
+            "5 cm × 2 cm × 3 cm",
+            "4 cm × 4 cm × 2 cm"
+          ],
+          "answer": "9 cm × 2 cm × 2 cm",
+          "explanation": "Both 36 cm³.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many different boxes can be made using exactly 12 one-centimetre cubes with whole-number sides (ignoring turning)?",
+          "options": [
+            "4",
+            "2",
+            "6",
+            "12"
+          ],
+          "answer": "4",
+          "explanation": "12×1×1, 6×2×1, 4×3×1, 3×2×2.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A 4 × 4 × 4 cube and an 8 × 4 × 2 box have the same volume.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Both 64.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A box has volume 60 cm³, length 5 cm and width 4 cm. What is its height?",
+          "options": [
+            "3 cm",
+            "4 cm",
+            "51 cm",
+            "15 cm"
+          ],
+          "answer": "3 cm",
+          "explanation": "60 ÷ 20.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.2.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the meaning of 1 m³ and how it links to litres. (b) Find the volume of a cuboid 8 cm by 5 cm by 3 cm. (c) List three other cuboids with whole-number sides that have the same volume as your answer to (b).",
+          "options": [],
+          "answer": "(a) 1 m³ is the space inside a cube with 1 m edges; it holds 1,000 litres of water. (b) 8 × 5 × 3 = 120 cm³. (c) e.g. 10 × 4 × 3; 6 × 5 × 4; 12 × 10 × 1; 2 × 6 × 10; 15 × 8 × 1.",
+          "explanation": "A clear explanation, the correct volume and three valid boxes earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "1,000 litres",
+            "1 m edges",
+            "120 cm³",
+            "10 × 4 × 3",
+            "6 × 5 × 4"
+          ],
+          "indicator_code": "B5.3.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Volume of a 3 cm cube?",
+        "options": [
+          "27 cm³",
+          "9 cm³",
+          "18 cm³",
+          "12 cm³"
+        ],
+        "answer": "27 cm³",
+        "explanation": "3 × 3 × 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "2 m³ = ? litres",
+        "options": [
+          "2,000",
+          "200",
+          "20",
+          "20,000"
+        ],
+        "answer": "2,000",
+        "explanation": "× 1,000.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Volume of 10 × 2 × 5 box?",
+        "options": [
+          "100",
+          "17",
+          "50",
+          "1,000"
+        ],
+        "answer": "100",
+        "explanation": "Multiply.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "One layer has 20 cubes. 3 layers?",
+        "options": [],
+        "answer": "60",
+        "explanation": "20 × 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "500 litres in m³?",
+        "options": [],
+        "answer": "0.5 m³",
+        "explanation": "÷ 1,000.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "cm² is a unit of volume.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is area.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A cube has all edges equal.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Definition.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A tank 2 m long, 1.5 m wide and 1 m high is half full. How many litres are in it?",
+        "options": [
+          "1,500",
+          "3,000",
+          "750",
+          "1,000"
+        ],
+        "answer": "1,500",
+        "explanation": "3 m³ = 3,000 L; half.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

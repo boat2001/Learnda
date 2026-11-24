@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_4_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Line graphs",
+    "content_standard_code": "B6.4.1.1",
+    "indicator_codes": [
+      "B6.4.1.1.1",
+      "B6.4.1.1.2",
+      "B6.4.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 172–174)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T10:03:35.861Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Line Graphs",
+      "description": "Draw line graphs with a title, labelled axes and suitable intervals, decide whether data is continuous (a line graph) or discrete (separate points), and use line graphs to answer questions.",
+      "objectives": [
+        "Identify the features of a line graph: title, axes, labels and intervals.",
+        "Draw a line graph from a table of values.",
+        "Decide whether data is continuous or discrete and choose the right display.",
+        "Read and interpret a line graph to answer questions."
+      ],
+      "chunks": [
+        {
+          "heading": "Features and drawing",
+          "paragraphs": [
+            "<p>Table – Temperature of water as it is heated:</p><table><tr><th>Time (minutes)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr><tr><th>Temperature (°C)</th><td>25</td><td>40</td><td>55</td><td>70</td><td>85</td><td>100</td></tr></table><ol><li><strong>Title</strong>: <em>Temperature of water while heating</em>.</li><li><strong>Horizontal axis</strong>: Time (minutes), intervals of 2.</li><li><strong>Vertical axis</strong>: Temperature (°C), intervals of 10 or 20, starting at 0.</li><li>Plot each pair as a point: (0, 25), (2, 40), …</li><li>Join the points with straight lines.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Continuous or discrete?",
+          "paragraphs": [
+            "<p><strong>Continuous data</strong> can take any value between points – time, temperature, height, distance. Values between the points have meaning, so we <strong>join the points</strong> in a line graph.</p><p><strong>Discrete data</strong> can only take separate values – number of learners, goals scored, cars sold. Values in between have no meaning (you cannot have 2.5 learners), so we show <strong>separate points</strong> (or bars), not a joining line.</p><ul><li>A baby's mass each month → continuous → line graph.</li><li>Number of books sold each day → discrete → series of points / bar graph.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Reading line graphs",
+          "paragraphs": [
+            "<p>From the water graph:</p><ul><li>Temperature at 5 minutes? Halfway between 55 and 70 → about 62.5 °C.</li><li>When did it reach 80 °C? Between 6 and 8 minutes – about 7.3 minutes.</li><li>Rate: it rises 15 °C every 2 minutes (7.5 °C per minute).</li><li>A steeper line means a faster change; a flat line means no change.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "line graph",
+          "meaning": "a graph where plotted points are joined by lines to show change"
+        },
+        {
+          "term": "interval",
+          "meaning": "the equal step between numbers on an axis"
+        },
+        {
+          "term": "continuous data",
+          "meaning": "data that can take any value in a range"
+        },
+        {
+          "term": "discrete data",
+          "meaning": "data that can only take separate values"
+        },
+        {
+          "term": "plot",
+          "meaning": "mark a point on a graph"
+        },
+        {
+          "term": "trend",
+          "meaning": "the general direction of change"
+        }
+      ],
+      "summary_points": [
+        "Every line graph needs a title, labelled axes and even intervals.",
+        "Plot points from the table, then join them for continuous data.",
+        "Continuous: time, temperature, length – join points.",
+        "Discrete: counts – show separate points or bars.",
+        "Read between points for continuous data; steeper means faster change."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which data should be shown with a joined line graph?",
+          "options": [
+            "A plant's height each week",
+            "Number of goals per match",
+            "Learners per class",
+            "Cars sold per day"
+          ],
+          "answer": "A plant's height each week",
+          "explanation": "Continuous."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the water table, what is the temperature at 6 minutes?",
+          "options": [
+            "70 °C",
+            "55 °C",
+            "85 °C",
+            "60 °C"
+          ],
+          "answer": "70 °C",
+          "explanation": "From the table."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Number of learners is continuous data.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It is discrete."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Estimate the temperature at 3 minutes.",
+          "options": [],
+          "answer": "About 47.5 °C",
+          "explanation": "Halfway between 40 and 55."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Line Graphs",
+      "description": "Ten questions on drawing, choosing and reading line graphs.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Values on the vertical axis go 0, 20, 40, 60. What is the interval?",
+          "options": [
+            "20",
+            "10",
+            "60",
+            "40"
+          ],
+          "answer": "20",
+          "explanation": "Equal steps.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a suitable title for a graph of rainfall each month in Kumasi?",
+          "options": [
+            "Monthly rainfall in Kumasi",
+            "Months",
+            "Rain",
+            "Graph 1"
+          ],
+          "answer": "Monthly rainfall in Kumasi",
+          "explanation": "Says what is shown.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "On a line graph, points are plotted using pairs of values from the table.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "(x, y) pairs.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which data is discrete?",
+          "options": [
+            "Number of chickens on a farm each month",
+            "Temperature each hour",
+            "Height of a child each year",
+            "Distance a car travels over time"
+          ],
+          "answer": "Number of chickens on a farm each month",
+          "explanation": "Whole counts.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should we NOT join the points for 'goals scored in each match'?",
+          "options": [
+            "Values between matches have no meaning",
+            "The graph would be too long",
+            "Goals are continuous",
+            "Lines are not allowed in graphs"
+          ],
+          "answer": "Values between matches have no meaning",
+          "explanation": "Discrete data.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The mass of a baby measured every month is continuous data.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Can be any value.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A car's distance: 0 h – 0 km, 1 h – 60 km, 2 h – 120 km, 3 h – 180 km. From the line graph, distance at 2.5 h?",
+          "options": [
+            "150 km",
+            "125 km",
+            "140 km",
+            "160 km"
+          ],
+          "answer": "150 km",
+          "explanation": "Halfway between 120 and 180.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A line graph of a plant's height is flat between week 4 and week 6. What does this mean?",
+          "options": [
+            "The plant did not grow in those weeks",
+            "The plant grew fastest",
+            "The plant died at week 4",
+            "The data is wrong"
+          ],
+          "answer": "The plant did not grow in those weeks",
+          "explanation": "No change.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Water heats from 25 °C by 15 °C every 2 minutes. When does it reach 85 °C?",
+          "options": [
+            "8 minutes",
+            "6 minutes",
+            "10 minutes",
+            "4 minutes"
+          ],
+          "answer": "8 minutes",
+          "explanation": "From the table.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A learner recorded the temperature outside the classroom: 7 am – 22 °C, 9 am – 25 °C, 11 am – 29 °C, 1 pm – 32 °C, 3 pm – 30 °C. (a) Describe how to draw a complete line graph of this data. (b) Is this data continuous or discrete? Should the points be joined? Explain. (c) From the graph, estimate the temperature at 12 noon and state when it was hottest.",
+          "options": [],
+          "answer": "(a) Title 'Temperature outside the classroom'; horizontal axis 'Time of day' from 7 am to 3 pm in 2-hour intervals; vertical axis 'Temperature (°C)' from 20 to 34 in steps of 2; plot the five points; join them with straight lines. (b) Continuous – temperature changes smoothly through the day and has values between readings, so join the points. (c) About 30.5 °C (halfway between 29 and 32); hottest at 1 pm (32 °C).",
+          "explanation": "A complete graph description, the correct data type and readings earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "title",
+            "Time of day",
+            "Temperature",
+            "continuous",
+            "join",
+            "30.5",
+            "1 pm"
+          ],
+          "indicator_code": "B6.4.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Height over time is:",
+        "options": [
+          "continuous",
+          "discrete",
+          "neither",
+          "categories"
+        ],
+        "answer": "continuous",
+        "explanation": "Any value.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Number of pupils present each day is:",
+        "options": [
+          "discrete",
+          "continuous",
+          "a line",
+          "a trend"
+        ],
+        "answer": "discrete",
+        "explanation": "Whole numbers.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A steep upward line shows:",
+        "options": [
+          "fast increase",
+          "no change",
+          "decrease",
+          "slow increase"
+        ],
+        "answer": "fast increase",
+        "explanation": "Steep = quick change.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Halfway between 40 and 60?",
+        "options": [],
+        "answer": "50",
+        "explanation": "Average.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Axis values 0, 5, 10, 15. Interval?",
+        "options": [],
+        "answer": "5",
+        "explanation": "Step.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "A downward-sloping line shows decrease.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Going down.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Line graphs never need axis labels.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Labels are needed.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A tank empties from 600 L to 0 L at a steady rate over 30 minutes. How much is left after 12 minutes?",
+        "options": [
+          "360 L",
+          "240 L",
+          "300 L",
+          "420 L"
+        ],
+        "answer": "360 L",
+        "explanation": "20 L/min; 600 − 240.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

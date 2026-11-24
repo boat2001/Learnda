@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_science_5_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 3",
+    "topic_title": "Diseases",
+    "content_standard_code": "B5.5.2.1",
+    "indicator_codes": [
+      "B5.5.2.1.1",
+      "B5.5.2.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 52–53)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:27:36.340Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Chickenpox and Cholera",
+      "description": "Explain the cause, symptoms and control of chickenpox, and identify the causes, symptoms and prevention of cholera.",
+      "objectives": [
+        "State the cause and symptoms of chickenpox.",
+        "Describe how chickenpox spreads and is controlled.",
+        "State the cause and symptoms of cholera.",
+        "Describe ways to prevent cholera."
+      ],
+      "chunks": [
+        {
+          "heading": "Chickenpox",
+          "paragraphs": [
+            "<p><strong>Cause</strong>: the <em>varicella-zoster virus</em>.</p><p><strong>Spread</strong>: very easily through coughs and sneezes, and by touching fluid from the blisters of an infected person.</p><p><strong>Symptoms</strong>: mild fever, tiredness, headache and loss of appetite; then an <strong>itchy rash</strong> of red spots that turn into fluid-filled blisters, then scabs. Spots often start on the chest, back and face.</p><p><strong>Control</strong>:</p><ul><li>Keep the sick child at home (isolation) until all blisters have scabbed – usually about a week.</li><li>Do not scratch; cut fingernails short; use calamine lotion to ease itching.</li><li>Drink plenty of fluids and rest; see a health worker.</li><li>Wash hands; do not share towels and clothes.</li><li>A vaccine can prevent chickenpox.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Cholera",
+          "paragraphs": [
+            "<p><strong>Cause</strong>: the bacterium <em>Vibrio cholerae</em>, found in water or food contaminated with faeces of infected people.</p><p><strong>Spread</strong>: drinking unsafe water; eating uncovered or unwashed food; flies carrying germs from faeces to food; poor toilets and open defecation, especially after floods.</p><p><strong>Symptoms</strong>: sudden <strong>severe watery diarrhoea</strong> (like rice water), vomiting, leg cramps, and fast <strong>dehydration</strong> – sunken eyes, dry mouth, weakness. It can kill within hours without treatment.</p>"
+          ]
+        },
+        {
+          "heading": "Preventing and treating cholera",
+          "paragraphs": [
+            "<ul><li>Drink safe water – boiled, chlorinated or treated tap water.</li><li>Wash hands with soap after using the toilet and before eating or cooking.</li><li>Cook food well and eat it hot; cover food from flies.</li><li>Wash fruits and vegetables with clean water.</li><li>Use toilets and latrines; stop open defecation.</li><li>Keep gutters clean, especially during the rainy season.</li><li>Cholera vaccines are used in outbreaks.</li></ul><p><strong>Treatment</strong>: give <strong>ORS</strong> immediately and rush the person to a health facility.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "virus",
+          "meaning": "a tiny germ that causes diseases like chickenpox"
+        },
+        {
+          "term": "bacterium (bacteria)",
+          "meaning": "tiny living germs; one kind causes cholera"
+        },
+        {
+          "term": "blister",
+          "meaning": "a small bubble of fluid on the skin"
+        },
+        {
+          "term": "isolation",
+          "meaning": "keeping a sick person apart to stop spread"
+        },
+        {
+          "term": "dehydration",
+          "meaning": "losing too much water from the body"
+        },
+        {
+          "term": "ORS",
+          "meaning": "oral rehydration solution that replaces lost water and salts"
+        }
+      ],
+      "summary_points": [
+        "Chickenpox: caused by a virus; itchy blisters; spreads by air and touch.",
+        "Control chickenpox by isolation, not scratching and vaccination.",
+        "Cholera: caused by bacteria in contaminated water and food.",
+        "Cholera causes severe watery diarrhoea and dehydration.",
+        "Prevent cholera with safe water, handwashing and clean toilets; treat with ORS."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What causes chickenpox?",
+          "options": [
+            "A virus",
+            "Bacteria in water",
+            "Mosquitoes",
+            "Eating sugar"
+          ],
+          "answer": "A virus",
+          "explanation": "Varicella-zoster."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The main symptom of cholera is:",
+          "options": [
+            "severe watery diarrhoea",
+            "itchy blisters",
+            "sneezing",
+            "red eyes only"
+          ],
+          "answer": "severe watery diarrhoea",
+          "explanation": "Cholera."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Scratching chickenpox blisters can cause infection and scars.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Avoid scratching."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What should be given to someone with cholera immediately?",
+          "options": [],
+          "answer": "ORS",
+          "explanation": "Rehydration."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Chickenpox and Cholera",
+      "description": "Ten questions on causes, symptoms and control.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Chickenpox spreads through:",
+          "options": [
+            "coughs, sneezes and touching blister fluid",
+            "mosquito bites only",
+            "eating meat",
+            "sunlight"
+          ],
+          "answer": "coughs, sneezes and touching blister fluid",
+          "explanation": "Highly contagious.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a symptom of chickenpox?",
+          "options": [
+            "Itchy red spots that become blisters",
+            "Rice-water diarrhoea",
+            "Yellow eyes",
+            "Broken bones"
+          ],
+          "answer": "Itchy red spots that become blisters",
+          "explanation": "Rash.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A child with chickenpox should stay at home until the blisters scab.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Isolation.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Calamine lotion is used for chickenpox to:",
+          "options": [
+            "ease itching",
+            "kill the virus",
+            "make blisters bigger",
+            "stop fever"
+          ],
+          "answer": "ease itching",
+          "explanation": "Comfort.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What causes cholera?",
+          "options": [
+            "Bacteria in contaminated water or food",
+            "A virus spread by coughing",
+            "Cold weather",
+            "Mosquito bites"
+          ],
+          "answer": "Bacteria in contaminated water or food",
+          "explanation": "Vibrio cholerae.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are cholera outbreaks common after floods?",
+          "options": [
+            "Floods mix sewage with drinking water",
+            "Floods kill all germs",
+            "Rain is clean",
+            "People drink less"
+          ],
+          "answer": "Floods mix sewage with drinking water",
+          "explanation": "Contamination.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a sign of dehydration?",
+          "options": [
+            "Sunken eyes and dry mouth",
+            "Shiny skin",
+            "Extra energy",
+            "Fast hair growth"
+          ],
+          "answer": "Sunken eyes and dry mouth",
+          "explanation": "Water loss.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Boiling drinking water helps prevent cholera.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Kills bacteria.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A community has a cholera outbreak. Which action is MOST important at once?",
+          "options": [
+            "Give ORS to the sick and take them to a clinic, and make sure drinking water is safe",
+            "Close the market forever",
+            "Tell people to scratch",
+            "Ignore it"
+          ],
+          "answer": "Give ORS to the sick and take them to a clinic, and make sure drinking water is safe",
+          "explanation": "Treat and stop spread.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.5.2.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) State the cause, three symptoms and three ways to control chickenpox. (b) State the cause and three symptoms of cholera. (c) Describe four ways to prevent cholera and explain what to do for a person who has it.",
+          "options": [],
+          "answer": "(a) Cause: varicella-zoster virus. Symptoms: fever, tiredness, itchy red spots turning to blisters and scabs. Control: isolation until scabbed; avoid scratching/cut nails; calamine lotion; fluids and rest; do not share towels; vaccination. (b) Cause: Vibrio cholerae bacteria in contaminated water/food. Symptoms: severe watery diarrhoea, vomiting, leg cramps, dehydration (sunken eyes, dry mouth). (c) Drink safe water; wash hands with soap; cook food well and cover it; wash fruits; use toilets; clear gutters. Give ORS immediately and take the person to a health facility.",
+          "explanation": "Correct causes, symptoms, control and treatment earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "virus",
+            "blisters",
+            "isolation",
+            "bacteria",
+            "diarrhoea",
+            "safe water",
+            "ORS"
+          ],
+          "indicator_code": "B5.5.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Cholera germs are found in:",
+        "options": [
+          "faeces-contaminated water",
+          "fresh air",
+          "clean boiled water",
+          "sunlight"
+        ],
+        "answer": "faeces-contaminated water",
+        "explanation": "Source.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Keeping a sick person apart is:",
+        "options": [
+          "isolation",
+          "vaccination",
+          "dehydration",
+          "excretion"
+        ],
+        "answer": "isolation",
+        "explanation": "Stops spread.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Chickenpox blisters contain:",
+        "options": [
+          "fluid",
+          "air only",
+          "blood only",
+          "sand"
+        ],
+        "answer": "fluid",
+        "explanation": "Infectious.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Germ type causing chickenpox?",
+        "options": [],
+        "answer": "Virus",
+        "explanation": "Varicella.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Germ type causing cholera?",
+        "options": [],
+        "answer": "Bacteria",
+        "explanation": "Vibrio.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Cholera can kill quickly through dehydration.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Severe water loss.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Sharing towels helps stop chickenpox.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Spreads it.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Esi has an itchy rash with blisters on her back and a mild fever, but no diarrhoea. Most likely:",
+        "options": [
+          "Chickenpox",
+          "Cholera",
+          "Typhoid",
+          "Food poisoning"
+        ],
+        "answer": "Chickenpox",
+        "explanation": "Blister rash.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

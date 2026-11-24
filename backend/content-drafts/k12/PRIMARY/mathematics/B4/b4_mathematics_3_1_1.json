@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_3_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "2-D and 3-D shapes",
+    "content_standard_code": "B4.3.1.1",
+    "indicator_codes": [
+      "B4.3.1.1.1",
+      "B4.3.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 57–58)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:11:44.828Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Symmetry in 2-D Shapes",
+      "description": "Find lines of symmetry in regular and irregular triangles and quadrilaterals, and complete drawings so that they are symmetrical.",
+      "objectives": [
+        "Explain what a line of symmetry is.",
+        "Find the lines of symmetry of triangles and quadrilaterals.",
+        "Tell regular shapes from irregular ones by their symmetry.",
+        "Complete a drawing so that it becomes symmetrical."
+      ],
+      "chunks": [
+        {
+          "heading": "What is symmetry?",
+          "paragraphs": [
+            "<p>A shape has <strong>line symmetry</strong> if you can fold it along a line so that one half fits exactly on top of the other. That fold line is the <strong>line of symmetry</strong> (or mirror line).</p><p>Test it: cut out the shape and fold it, or stand a small mirror on the line. If the reflection completes the shape, the line is a line of symmetry.</p><p>Everyday examples: a butterfly, the letter A, the Ghana flag's black star, many kente and adinkra designs.</p>"
+          ]
+        },
+        {
+          "heading": "Triangles and quadrilaterals",
+          "paragraphs": [
+            "<table><tr><th>Shape</th><th>Lines of symmetry</th></tr><tr><td>Equilateral triangle (3 equal sides – regular)</td><td>3</td></tr><tr><td>Isosceles triangle (2 equal sides)</td><td>1</td></tr><tr><td>Scalene triangle (no equal sides)</td><td>0</td></tr><tr><td>Square (regular quadrilateral)</td><td>4</td></tr><tr><td>Rectangle</td><td>2</td></tr><tr><td>Rhombus</td><td>2 (along the diagonals)</td></tr><tr><td>Kite</td><td>1</td></tr><tr><td>Parallelogram (not a rectangle or rhombus)</td><td>0</td></tr></table><p>A <strong>regular</strong> shape has all sides and all angles equal. A regular shape with n sides has n lines of symmetry. Note: a rectangle's diagonals are <em>not</em> lines of symmetry.</p>"
+          ]
+        },
+        {
+          "heading": "Completing symmetrical drawings",
+          "paragraphs": [
+            "<p>On squared paper, draw the mirror line. For each corner of the half shape:</p><ol><li>Count how many squares it is from the mirror line.</li><li>Count the same number of squares on the other side, straight across.</li><li>Mark the new point, then join the points.</li></ol><p>Example: a point 3 squares left of a vertical mirror line goes 3 squares to the right. A point on the line stays where it is.</p><p>Check: fold the paper along the line; the two halves should match.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "line of symmetry",
+          "meaning": "a line that divides a shape into two matching halves"
+        },
+        {
+          "term": "symmetrical",
+          "meaning": "having at least one line of symmetry"
+        },
+        {
+          "term": "regular shape",
+          "meaning": "a shape with all sides and angles equal"
+        },
+        {
+          "term": "irregular shape",
+          "meaning": "a shape whose sides or angles are not all equal"
+        },
+        {
+          "term": "quadrilateral",
+          "meaning": "a shape with four straight sides"
+        },
+        {
+          "term": "mirror line",
+          "meaning": "another name for a line of symmetry"
+        }
+      ],
+      "summary_points": [
+        "Fold or use a mirror to test for symmetry.",
+        "Equilateral triangle: 3 lines; isosceles: 1; scalene: 0.",
+        "Square: 4 lines; rectangle: 2; kite: 1; parallelogram: 0.",
+        "A regular shape with n sides has n lines of symmetry.",
+        "To complete a drawing, count squares from the mirror line on each side."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many lines of symmetry does a square have?",
+          "options": [
+            "4",
+            "2",
+            "1",
+            "0"
+          ],
+          "answer": "4",
+          "explanation": "2 through middles, 2 diagonals."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which triangle has exactly 1 line of symmetry?",
+          "options": [
+            "Isosceles",
+            "Equilateral",
+            "Scalene",
+            "None"
+          ],
+          "answer": "Isosceles",
+          "explanation": "Two equal sides."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The diagonal of a rectangle is a line of symmetry.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The halves do not match when folded."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A point is 4 squares left of a vertical mirror line. Where is its reflection?",
+          "options": [],
+          "answer": "4 squares to the right of the line",
+          "explanation": "Same distance, other side."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Symmetry in 2-D Shapes",
+      "description": "Ten questions on lines of symmetry and completing symmetrical drawings.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A half-shape is drawn next to a mirror line. To complete it you should:",
+          "options": [
+            "Reflect each point the same distance across the line",
+            "Copy it in the same place",
+            "Rotate it upside down",
+            "Make it bigger"
+          ],
+          "answer": "Reflect each point the same distance across the line",
+          "explanation": "Mirror image.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Half of a heart shape is drawn on the left of a vertical line. What does the finished drawing look like?",
+          "options": [
+            "A full heart, same on both sides",
+            "Two left halves side by side",
+            "A circle",
+            "A heart turned upside down"
+          ],
+          "answer": "A full heart, same on both sides",
+          "explanation": "Symmetrical completion.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A point on the mirror line stays in the same place when reflected.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Distance 0.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A corner is 2 squares above a horizontal mirror line. Where does its reflection go?",
+          "options": [
+            "2 squares below the line",
+            "2 squares above",
+            "4 squares below",
+            "On the line"
+          ],
+          "answer": "2 squares below the line",
+          "explanation": "Straight across.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many lines of symmetry does an equilateral triangle have?",
+          "options": [
+            "3",
+            "1",
+            "0",
+            "6"
+          ],
+          "answer": "3",
+          "explanation": "Regular with 3 sides.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many lines of symmetry does a rectangle (not a square) have?",
+          "options": [
+            "2",
+            "4",
+            "1",
+            "0"
+          ],
+          "answer": "2",
+          "explanation": "Through the middles of opposite sides.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which shape has NO line of symmetry?",
+          "options": [
+            "Scalene triangle",
+            "Kite",
+            "Square",
+            "Isosceles triangle"
+          ],
+          "answer": "Scalene triangle",
+          "explanation": "No equal sides.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A kite has exactly one line of symmetry.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Along its long diagonal.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A regular hexagon has 6 equal sides. How many lines of symmetry does it have?",
+          "options": [
+            "6",
+            "3",
+            "2",
+            "12"
+          ],
+          "answer": "6",
+          "explanation": "Regular n-gon has n lines.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.3.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name one triangle and one quadrilateral with exactly 1 line of symmetry, and one with none. (b) Explain why a square has more lines of symmetry than a rectangle. (c) Describe step by step how to complete a symmetrical drawing on squared paper.",
+          "options": [],
+          "answer": "(a) 1 line: isosceles triangle, kite; none: scalene triangle or a parallelogram. (b) A square is regular: all 4 sides are equal, so its two diagonals are also lines of symmetry (4 in total), while a rectangle has unequal sides and only 2. (c) Draw the mirror line; for each corner count the squares to the line; count the same number on the other side straight across; mark the point; join the points; fold to check.",
+          "explanation": "Correct shapes, a clear reason and the steps earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "isosceles",
+            "kite",
+            "scalene",
+            "diagonals",
+            "count",
+            "fold"
+          ],
+          "indicator_code": "B4.3.1.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Lines of symmetry in a circle?",
+        "options": [
+          "Infinitely many",
+          "1",
+          "2",
+          "0"
+        ],
+        "answer": "Infinitely many",
+        "explanation": "Any diameter.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which capital letter has a vertical line of symmetry?",
+        "options": [
+          "A",
+          "F",
+          "G",
+          "R"
+        ],
+        "answer": "A",
+        "explanation": "Left matches right.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A rhombus has how many lines of symmetry?",
+        "options": [
+          "2",
+          "4",
+          "1",
+          "0"
+        ],
+        "answer": "2",
+        "explanation": "Its diagonals.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Lines of symmetry in a scalene triangle?",
+        "options": [],
+        "answer": "0",
+        "explanation": "No equal sides.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Another name for a line of symmetry?",
+        "options": [],
+        "answer": "Mirror line",
+        "explanation": "Reflection.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A parallelogram that is not a rectangle has 2 lines of symmetry.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It has 0.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Folding along a line of symmetry makes the halves match.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Definition.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A regular pentagon has 5 equal sides. A square has 4. How many lines of symmetry do they have altogether?",
+        "options": [
+          "9",
+          "10",
+          "8",
+          "20"
+        ],
+        "answer": "9",
+        "explanation": "5 + 4.",
+        "round": "problem",
+        "time_limit_seconds": 35
+      }
+    ]
+  }
+}

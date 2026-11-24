@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_computing_4_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Flowcharts and pseudocode",
+    "content_standard_code": "JHS3.4.2.1",
+    "indicator_codes": [
+      "JHS3.4.2.1.1",
+      "JHS3.4.2.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 83–83)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-27T23:43:18.562Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Flowcharts and Pseudocode with Sequence, Selection and Iteration",
+      "description": "Write algorithms for real-world problems using flowcharts and pseudocode that include sequence, selection and iteration, and translate algorithms from flowchart to pseudocode and from pseudocode to flowchart.",
+      "objectives": [
+        "Identify the standard flowchart symbols and pseudocode keywords.",
+        "Write algorithms that use sequence, selection and iteration to solve problems.",
+        "Translate a flowchart into pseudocode.",
+        "Translate pseudocode into a flowchart and trace it with test data."
+      ],
+      "chunks": [
+        {
+          "heading": "Algorithms, flowcharts and pseudocode",
+          "paragraphs": [
+            "<p>An <strong>algorithm</strong> is a precise, step-by-step procedure for solving a problem. Before writing a program, programmers express the algorithm as a <strong>flowchart</strong> (a diagram) or <strong>pseudocode</strong> (structured English that looks like code but follows no single language's rules).</p><table><tr><th>Flowchart symbol</th><th>Shape</th><th>Use</th></tr><tr><td>Terminator</td><td>Oval / rounded rectangle</td><td>START and STOP</td></tr><tr><td>Input/Output</td><td>Parallelogram</td><td>INPUT data or OUTPUT results</td></tr><tr><td>Process</td><td>Rectangle</td><td>A calculation or assignment, e.g. total ← total + price</td></tr><tr><td>Decision</td><td>Diamond</td><td>A yes/no question with two exits</td></tr><tr><td>Flow line</td><td>Arrow</td><td>Shows the order of steps</td></tr></table>",
+            "<p>Common pseudocode keywords: <code>START</code>, <code>STOP</code>, <code>INPUT</code>, <code>OUTPUT</code>, <code>SET</code> or <code>←</code> for assignment, <code>IF … THEN … ELSE … ENDIF</code>, <code>WHILE … DO … ENDWHILE</code>, <code>FOR … TO … NEXT</code> and <code>REPEAT … UNTIL</code>. Indent the lines inside IF and loop blocks.</p>"
+          ]
+        },
+        {
+          "heading": "Sequence and selection",
+          "paragraphs": [
+            "<p><strong>Sequence</strong> means steps run one after another. <strong>Selection</strong> means choosing a path depending on a condition. <strong>Example problem:</strong> a trotro mate charges GH₵8 per adult and half price for children under 12. Input the age and output the fare.</p><pre>START\n  INPUT age\n  IF age &lt; 12 THEN\n    fare ← 4\n  ELSE\n    fare ← 8\n  ENDIF\n  OUTPUT \"Fare: GH₵\", fare\nSTOP</pre>",
+            "<p>In the flowchart, <em>INPUT age</em> is a parallelogram, then a diamond asks <em>age &lt; 12?</em>. The <strong>Yes</strong> arrow goes to a rectangle <em>fare ← 4</em>; the <strong>No</strong> arrow goes to <em>fare ← 8</em>. Both arrows join again before the parallelogram <em>OUTPUT fare</em>, then the STOP oval. <strong>Test:</strong> age 9 → fare 4; age 30 → fare 8; age 12 → fare 8 (because 12 is not less than 12).</p>"
+          ]
+        },
+        {
+          "heading": "Iteration",
+          "paragraphs": [
+            "<p><strong>Iteration</strong> means repeating steps. <strong>Example problem:</strong> input the scores of 5 learners and output their total and average.</p><pre>START\n  total ← 0\n  FOR count ← 1 TO 5\n    INPUT score\n    total ← total + score\n  NEXT count\n  average ← total / 5\n  OUTPUT total, average\nSTOP</pre>",
+            "<p>When the number of repeats is not known, use a condition-controlled loop. This algorithm keeps asking for a PIN until the correct one, 4821, is entered:</p><pre>START\n  INPUT pin\n  WHILE pin ≠ 4821 DO\n    OUTPUT \"Wrong PIN, try again\"\n    INPUT pin\n  ENDWHILE\n  OUTPUT \"Access granted\"\nSTOP</pre><p>In a flowchart, a loop is drawn as a decision diamond with an arrow that goes <strong>back up</strong> to an earlier step. For the PIN example: the diamond asks <em>pin ≠ 4821?</em>; <strong>Yes</strong> leads to the 'Wrong PIN' output and a new input, then loops back to the diamond; <strong>No</strong> leads to 'Access granted'.</p>"
+          ]
+        },
+        {
+          "heading": "Translating between flowcharts and pseudocode",
+          "paragraphs": [
+            "<p>Each flowchart shape has a matching pseudocode line, so you can translate either way:</p><table><tr><th>Flowchart</th><th>Pseudocode</th></tr><tr><td>Oval START / STOP</td><td>START / STOP</td></tr><tr><td>Parallelogram</td><td>INPUT … or OUTPUT …</td></tr><tr><td>Rectangle</td><td>variable ← expression</td></tr><tr><td>Diamond with two paths that rejoin</td><td>IF … THEN … ELSE … ENDIF</td></tr><tr><td>Diamond with an arrow looping back</td><td>WHILE … ENDWHILE or REPEAT … UNTIL</td></tr></table>",
+            "<p><strong>Worked translation (flowchart → pseudocode):</strong> a flowchart shows START → <em>INPUT n</em> → <em>i ← 1</em> → diamond <em>i ≤ n?</em>; Yes → <em>OUTPUT i × 3</em> → <em>i ← i + 1</em> → back to the diamond; No → STOP. Pseudocode:</p><pre>START\n  INPUT n\n  i ← 1\n  WHILE i ≤ n DO\n    OUTPUT i * 3\n    i ← i + 1\n  ENDWHILE\nSTOP</pre><p>For n = 4 it outputs 3, 6, 9, 12 – the first four multiples of 3. To go from pseudocode to flowchart, draw one shape per line, use a diamond for every IF or loop condition, and label its arrows Yes and No.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Algorithm",
+          "meaning": "A precise sequence of steps to solve a problem."
+        },
+        {
+          "term": "Flowchart",
+          "meaning": "A diagram of an algorithm using standard shapes joined by arrows."
+        },
+        {
+          "term": "Pseudocode",
+          "meaning": "A structured, English-like way of writing an algorithm."
+        },
+        {
+          "term": "Sequence",
+          "meaning": "Steps carried out one after another in order."
+        },
+        {
+          "term": "Selection",
+          "meaning": "Choosing between paths depending on a condition (IF … THEN … ELSE)."
+        },
+        {
+          "term": "Iteration",
+          "meaning": "Repeating a set of steps (FOR, WHILE, REPEAT … UNTIL)."
+        },
+        {
+          "term": "Decision symbol",
+          "meaning": "The diamond-shaped flowchart symbol for a yes/no question."
+        }
+      ],
+      "summary_points": [
+        "Flowcharts use ovals (start/stop), parallelograms (input/output), rectangles (process) and diamonds (decision).",
+        "Pseudocode uses keywords such as INPUT, OUTPUT, IF … THEN … ELSE, FOR … NEXT and WHILE … ENDWHILE.",
+        "Sequence runs steps in order; selection chooses a path; iteration repeats steps.",
+        "A loop in a flowchart is a decision with an arrow returning to an earlier step.",
+        "Translate by matching each shape to one pseudocode line, and test algorithms with sample data."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which flowchart symbol is used for a decision?",
+          "options": [
+            "Diamond",
+            "Rectangle",
+            "Parallelogram",
+            "Oval"
+          ],
+          "answer": "Diamond",
+          "explanation": "A diamond holds a yes/no question with two exits."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "In the trotro fare algorithm, what fare is output for a passenger aged 12?",
+          "options": [],
+          "answer": "8",
+          "explanation": "12 is not less than 12, so the ELSE branch sets the fare to 8."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which pseudocode structure is used when you know a loop must run exactly 5 times?",
+          "options": [
+            "FOR … TO … NEXT",
+            "IF … THEN … ELSE",
+            "INPUT … OUTPUT",
+            "START … STOP"
+          ],
+          "answer": "FOR … TO … NEXT",
+          "explanation": "A FOR loop is a count-controlled loop."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a flowchart, a loop is shown by an arrow returning to an earlier step.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The backward arrow makes the steps repeat."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A parallelogram in a flowchart translates to which pseudocode keyword?",
+          "options": [
+            "INPUT or OUTPUT",
+            "IF",
+            "WHILE",
+            "STOP"
+          ],
+          "answer": "INPUT or OUTPUT",
+          "explanation": "Parallelograms show data coming in or results going out."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Flowcharts and Pseudocode",
+      "description": "Ten questions, some in BECE style, on writing and translating flowchart and pseudocode algorithms with sequence, selection and iteration.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which flowchart symbol represents a calculation such as total ← total + price?",
+          "options": [
+            "Rectangle",
+            "Diamond",
+            "Oval",
+            "Parallelogram"
+          ],
+          "answer": "Rectangle",
+          "explanation": "Process steps are drawn in rectangles.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the output of this pseudocode? x ← 5; y ← 3; z ← x * y − 4; OUTPUT z",
+          "options": [
+            "11",
+            "15",
+            "-5",
+            "4"
+          ],
+          "answer": "11",
+          "explanation": "5 × 3 = 15, and 15 − 4 = 11.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "IF mark ≥ 50 THEN OUTPUT \"Pass\" ELSE OUTPUT \"Fail\" ENDIF. What is output when mark is 50?",
+          "options": [
+            "Pass",
+            "Fail",
+            "Nothing",
+            "50"
+          ],
+          "answer": "Pass",
+          "explanation": "50 is greater than or equal to 50, so the condition is true.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "total ← 0; FOR k ← 1 TO 4: total ← total + k; NEXT k; OUTPUT total. What is output?",
+          "options": [
+            "10",
+            "4",
+            "6",
+            "24"
+          ],
+          "answer": "10",
+          "explanation": "1 + 2 + 3 + 4 = 10.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "n ← 2; WHILE n < 40 DO n ← n * 2 ENDWHILE; OUTPUT n. What is output?",
+          "options": [
+            "64",
+            "32",
+            "40",
+            "16"
+          ],
+          "answer": "64",
+          "explanation": "n becomes 4, 8, 16, 32, then 64; 64 is not less than 40, so the loop stops.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A flowchart diamond asks 'Is it raining?'. Yes leads to 'Take umbrella', No leads to 'Wear cap', and both paths rejoin. Which pseudocode matches?",
+          "options": [
+            "IF raining THEN take umbrella ELSE wear cap ENDIF",
+            "WHILE raining DO wear cap ENDWHILE",
+            "FOR raining TO umbrella NEXT",
+            "INPUT umbrella OUTPUT cap"
+          ],
+          "answer": "IF raining THEN take umbrella ELSE wear cap ENDIF",
+          "explanation": "Two paths that rejoin represent selection with IF … ELSE.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When translating pseudocode to a flowchart, the line OUTPUT average should be drawn as a:",
+          "options": [
+            "parallelogram",
+            "diamond",
+            "rectangle",
+            "oval"
+          ],
+          "answer": "parallelogram",
+          "explanation": "Input and output use the parallelogram.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A WHILE loop in pseudocode is drawn in a flowchart as a decision diamond with an arrow going back to the condition.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The condition is tested each time round the loop.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A shop gives a 10% discount when a customer spends more than GH₵200. Write pseudocode that inputs the amount spent, works out the discount (0 if none) and outputs the amount to pay. Test it with GH₵250 and GH₵150.",
+          "options": [],
+          "answer": "START; INPUT amount; IF amount > 200 THEN discount ← amount * 0.1 ELSE discount ← 0 ENDIF; pay ← amount − discount; OUTPUT pay; STOP. Test: 250 → discount 25, pay 225. 150 → discount 0, pay 150.",
+          "explanation": "The algorithm uses sequence and selection; test data checks both branches.",
+          "difficulty": "medium",
+          "keywords": [
+            "INPUT",
+            "IF",
+            "THEN",
+            "ELSE",
+            "ENDIF",
+            "OUTPUT",
+            "225"
+          ],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Describe the flowchart for this pseudocode, naming each symbol in order: START; count ← 1; WHILE count ≤ 3 DO OUTPUT \"Hello\"; count ← count + 1 ENDWHILE; STOP. How many times is Hello output?",
+          "options": [],
+          "answer": "Oval: START → rectangle: count ← 1 → diamond: count ≤ 3? → Yes: parallelogram OUTPUT \"Hello\" → rectangle: count ← count + 1 → arrow back to the diamond; No: oval STOP. Hello is output 3 times (count = 1, 2, 3).",
+          "explanation": "Each pseudocode line becomes one symbol, and the WHILE becomes a diamond with a loop-back arrow.",
+          "difficulty": "hard",
+          "keywords": [
+            "oval",
+            "rectangle",
+            "diamond",
+            "parallelogram",
+            "arrow back",
+            "3 times"
+          ],
+          "indicator_code": "JHS3.4.2.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which flowchart symbol marks START and STOP?",
+        "options": [
+          "Oval",
+          "Diamond",
+          "Rectangle",
+          "Parallelogram"
+        ],
+        "answer": "Oval",
+        "explanation": "Terminators are ovals or rounded rectangles.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Choosing between two paths based on a condition is called:",
+        "options": [
+          "selection",
+          "sequence",
+          "iteration",
+          "compilation"
+        ],
+        "answer": "selection",
+        "explanation": "Selection uses IF … THEN … ELSE.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which keyword ends an IF block in pseudocode?",
+        "options": [
+          "ENDIF",
+          "NEXT",
+          "UNTIL",
+          "STOP"
+        ],
+        "answer": "ENDIF",
+        "explanation": "ENDIF closes the selection block.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Repeating steps in an algorithm is called ____.",
+        "options": [],
+        "answer": "Iteration",
+        "explanation": "Iteration means looping.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many exits does a decision diamond have?",
+        "options": [],
+        "answer": "2",
+        "explanation": "Yes and No.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Pseudocode must follow the exact rules of one programming language.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Pseudocode is language-independent structured English.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "FOR i ← 1 TO 6 runs its loop body 6 times.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "i takes the values 1, 2, 3, 4, 5 and 6.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "x ← 1; REPEAT x ← x + 3 UNTIL x > 10; OUTPUT x. What is output?",
+        "options": [
+          "13",
+          "10",
+          "11",
+          "16"
+        ],
+        "answer": "13",
+        "explanation": "x becomes 4, 7, 10, then 13; 13 > 10 so the loop ends.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

@@ -181,6 +181,7 @@ class ApiService {
     const url = `${API_BASE_URL}${endpoint}`;
     const isRefreshRequest = endpoint === '/auth/refresh';
     const hadSession = Boolean(this.token || localStorage.getItem('refreshToken'));
+    const requestToken = this.token;
     const requestMethod = String(requestOptions.method || 'GET').toUpperCase();
     const canUseCache =
       requestMethod === 'GET' &&
@@ -246,6 +247,12 @@ class ApiService {
       
       // Handle 401 Unauthorized
       if (response.status === 401) {
+        // A request from before sign-out (or a different signed-in account)
+        // must not clear the current session or show a false device conflict.
+        if (this.loggingOut || requestToken !== this.token) {
+          const staleError = await readJsonBody();
+          throw buildRequestError(staleError.error || 'Session ended', staleError, response.status);
+        }
         if (!_retry && !isRefreshRequest) {
           try {
             const nextToken = await this.refreshAccessToken();
@@ -747,7 +754,7 @@ class ApiService {
         method: 'PUT',
         body: JSON.stringify(payload),
       }).then((response) => {
-        this.invalidateCache(['/me', '/subjects', '/study-groups/current', '/pls']);
+        this.invalidateCache(['/me', '/subjects', '/resources/files', '/study-groups/current', '/pls']);
         return response;
       }),
 
@@ -1326,6 +1333,30 @@ class ApiService {
       this.request(`/subjects/pathways?is_stem_school=${isStemSchool ? 'true' : 'false'}`, {
         cacheTtlMs: 300000,
       }),
+  };
+
+  // Arena: timed rounds scored on the server. Like subjects, class scope comes
+  // from the learner's academic profile, never from the client. Match state is
+  // never cached: every read may serve the next question and start its clock.
+  arena = {
+    getOverview: () => this.request('/arena'),
+    getLeaderboard: (period = 'week') => this.request(`/arena/leaderboard?period=${encodeURIComponent(period)}`),
+    getMatches: (limit = 20) => this.request(`/arena/matches?limit=${encodeURIComponent(limit)}`),
+    startMatch: ({ mode = 'training', subjectSlug = null, round = null } = {}) =>
+      this.request('/arena/matches', {
+        method: 'POST',
+        body: JSON.stringify({ mode, subject_slug: subjectSlug, round }),
+      }),
+    getMatch: (matchId) => this.request(`/arena/matches/${encodeURIComponent(matchId)}`),
+    answer: (matchId, { itemId, answer }) =>
+      this.request(`/arena/matches/${encodeURIComponent(matchId)}/answer`, {
+        method: 'POST',
+        body: JSON.stringify({ item_id: itemId, answer }),
+      }),
+    forfeit: (matchId) => this.request(`/arena/matches/${encodeURIComponent(matchId)}/forfeit`, { method: 'POST' }),
+    shareChallenge: (matchId) => this.request(`/arena/matches/${encodeURIComponent(matchId)}/challenge`, { method: 'POST' }),
+    getChallenge: (code) => this.request(`/arena/challenges/${encodeURIComponent(code)}`),
+    acceptChallenge: (code) => this.request(`/arena/challenges/${encodeURIComponent(code)}/accept`, { method: 'POST' }),
   };
 
   studyGroups = {

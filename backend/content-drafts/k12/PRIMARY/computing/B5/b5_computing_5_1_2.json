@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_computing_5_1_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 2",
+    "topic_title": "Electronic spreadsheets",
+    "content_standard_code": "B5.5.1.2",
+    "indicator_codes": [
+      "B5.5.1.2.1",
+      "B5.5.1.2.2",
+      "B5.5.1.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 41–41)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T14:21:28.738Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Electronic Spreadsheets",
+      "description": "Find out what an electronic spreadsheet is, why people use one, and the parts of the Microsoft Excel window – rows, columns, cells, the formula bar and sheet tabs.",
+      "objectives": [
+        "Explain what an electronic spreadsheet is and name examples.",
+        "Give uses of spreadsheets at school, at home and in business.",
+        "State advantages of electronic spreadsheets over paper.",
+        "Name the main parts of the Excel window."
+      ],
+      "chunks": [
+        {
+          "heading": "What is an electronic spreadsheet?",
+          "paragraphs": [
+            "<p>An <strong>electronic spreadsheet</strong> is a program that arranges numbers and text in a grid of <strong>rows</strong> and <strong>columns</strong> and can calculate with them automatically. Examples: <strong>Microsoft Excel</strong>, <strong>Google Sheets</strong>, <strong>LibreOffice Calc</strong>, <strong>Apple Numbers</strong>.</p><p>A file in Excel is called a <strong>workbook</strong>; each page inside is a <strong>worksheet</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Uses and importance",
+          "paragraphs": [
+            "<ul><li><strong>School</strong>: class mark sheets, attendance registers, school fees records.</li><li><strong>Home</strong>: family budget – income and spending on food, water, electricity.</li><li><strong>Business</strong>: a provisions shop records stock and daily sales; a farmer records bags harvested.</li><li><strong>Charts</strong>: turn numbers into bar or pie charts.</li></ul><p><strong>Why it is important</strong>: calculations are fast and accurate; when a number changes, totals update automatically; data can be sorted, copied and printed; work is saved and easy to correct.</p>"
+          ]
+        },
+        {
+          "heading": "The Excel interface",
+          "paragraphs": [
+            "<ul><li><strong>Title bar</strong> – shows the workbook name, e.g. <em>Book1</em>.</li><li><strong>Ribbon</strong> – tabs such as File, Home, Insert, Formulas, Data.</li><li><strong>Name box</strong> – shows the address of the selected cell, e.g. <strong>B3</strong>.</li><li><strong>Formula bar</strong> – shows and edits what is in the cell.</li><li><strong>Columns</strong> are labelled with letters (A, B, C…); <strong>rows</strong> with numbers (1, 2, 3…).</li><li>A <strong>cell</strong> is where a column and row meet; its <strong>cell address</strong> is the column letter then row number, e.g. <strong>C5</strong>.</li><li>The <strong>active cell</strong> has a thick green border.</li><li><strong>Sheet tabs</strong> at the bottom – Sheet1, Sheet2; click <strong>+</strong> to add one.</li><li><strong>Status bar</strong> and <strong>zoom slider</strong> at the bottom right.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "spreadsheet",
+          "meaning": "a program that arranges data in rows and columns and calculates"
+        },
+        {
+          "term": "workbook",
+          "meaning": "an Excel file that holds one or more worksheets"
+        },
+        {
+          "term": "worksheet",
+          "meaning": "a single grid page in a workbook"
+        },
+        {
+          "term": "cell",
+          "meaning": "the box where a row and column meet"
+        },
+        {
+          "term": "cell address",
+          "meaning": "the column letter and row number of a cell, e.g. D4"
+        },
+        {
+          "term": "formula bar",
+          "meaning": "the bar that shows and edits the contents of the active cell"
+        },
+        {
+          "term": "name box",
+          "meaning": "the box that shows the address of the selected cell"
+        }
+      ],
+      "summary_points": [
+        "Spreadsheets such as Excel organise data in rows and columns.",
+        "They are used for mark sheets, budgets, sales and charts.",
+        "They calculate quickly and update totals automatically.",
+        "Columns have letters, rows have numbers; a cell address is like B3.",
+        "The name box, formula bar and sheet tabs are key parts of Excel."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Columns in Excel are labelled with:",
+          "options": [
+            "letters",
+            "numbers",
+            "colours",
+            "pictures"
+          ],
+          "answer": "letters",
+          "explanation": "A, B, C…"
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write the address of the cell in column D, row 7.",
+          "options": [],
+          "answer": "D7",
+          "explanation": "Column letter then row number."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Google Sheets is an electronic spreadsheet.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It is an online spreadsheet."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An Excel file is called a:",
+          "options": [
+            "workbook",
+            "slide",
+            "folder",
+            "document"
+          ],
+          "answer": "workbook",
+          "explanation": "Workbook."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Electronic Spreadsheets",
+      "description": "Ten questions on what spreadsheets are, why they matter and the Excel interface.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is an electronic spreadsheet program?",
+          "options": [
+            "Microsoft Excel",
+            "Microsoft Paint",
+            "Windows Media Player",
+            "Notepad"
+          ],
+          "answer": "Microsoft Excel",
+          "explanation": "Excel is a spreadsheet.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Madam Esi wants to record and total the marks of 40 pupils in four subjects. The best program is a:",
+          "options": [
+            "spreadsheet",
+            "drawing program",
+            "music player",
+            "web browser"
+          ],
+          "answer": "spreadsheet",
+          "explanation": "Spreadsheets total figures.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Give two uses of an electronic spreadsheet in a provisions shop.",
+          "options": [],
+          "answer": "Recording stock of goods; recording daily sales and totals; calculating profit; drawing charts of sales.",
+          "explanation": "Any two uses.",
+          "difficulty": "medium",
+          "keywords": [
+            "stock",
+            "sales",
+            "total",
+            "profit",
+            "chart"
+          ],
+          "indicator_code": "B5.5.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When one number in a spreadsheet changes, a total calculated by a formula updates automatically.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That is a key advantage.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an advantage of a spreadsheet over a paper record book?",
+          "options": [
+            "Calculations are fast and accurate",
+            "It needs no electricity",
+            "It never needs saving",
+            "It cannot be printed"
+          ],
+          "answer": "Calculations are fast and accurate",
+          "explanation": "The computer calculates.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Explain two reasons why a family might keep its monthly budget in a spreadsheet.",
+          "options": [],
+          "answer": "It adds up spending automatically and accurately; it is easy to change and correct; it can make a chart to show where money goes; it can be saved and compared month to month.",
+          "explanation": "Two reasons.",
+          "difficulty": "hard",
+          "keywords": [
+            "automatic",
+            "accurate",
+            "chart",
+            "save",
+            "change"
+          ],
+          "indicator_code": "B5.5.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The box at the top left that shows 'B3' when cell B3 is selected is the:",
+          "options": [
+            "name box",
+            "formula bar",
+            "sheet tab",
+            "status bar"
+          ],
+          "answer": "name box",
+          "explanation": "Name box shows the address.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.1.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where do you click to move from Sheet1 to Sheet2?",
+          "options": [
+            "The sheet tabs at the bottom",
+            "The title bar",
+            "The zoom slider",
+            "The name box"
+          ],
+          "answer": "The sheet tabs at the bottom",
+          "explanation": "Sheet tabs.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The box where column C meets row 4 is called:",
+          "options": [
+            "cell C4",
+            "row C",
+            "column 4",
+            "sheet C4"
+          ],
+          "answer": "cell C4",
+          "explanation": "Column letter then row number.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.2.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The formula bar shows the contents of the active cell.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "You can edit it there.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.1.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Rows in Excel are labelled with:",
+        "options": [
+          "numbers",
+          "letters",
+          "symbols",
+          "colours"
+        ],
+        "answer": "numbers",
+        "explanation": "1, 2, 3…",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A workbook can hold more than one worksheet.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Yes.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Cell in column A, row 1?",
+        "options": [],
+        "answer": "A1",
+        "explanation": "A1.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The selected cell is called the … cell.",
+        "options": [
+          "active",
+          "dead",
+          "empty",
+          "locked"
+        ],
+        "answer": "active",
+        "explanation": "Active cell.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Excel is mainly used for editing photographs.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is for data and calculations.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is NOT a spreadsheet program?",
+        "options": [
+          "PowerPoint",
+          "Excel",
+          "Google Sheets",
+          "LibreOffice Calc"
+        ],
+        "answer": "PowerPoint",
+        "explanation": "PowerPoint makes slides.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Cell directly to the right of B2 is:",
+        "options": [
+          "C2",
+          "B3",
+          "A2",
+          "C3"
+        ],
+        "answer": "C2",
+        "explanation": "Next column, same row.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Cell directly below D5 is:",
+        "options": [
+          "D6",
+          "E5",
+          "D4",
+          "C5"
+        ],
+        "answer": "D6",
+        "explanation": "Same column, next row.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

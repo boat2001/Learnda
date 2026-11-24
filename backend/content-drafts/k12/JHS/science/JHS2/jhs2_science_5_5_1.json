@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_5_5_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 3",
+    "topic_title": "Soils and plant parts",
+    "content_standard_code": "JHS2.5.5.1",
+    "indicator_codes": [
+      "JHS2.5.5.1.1",
+      "JHS2.5.5.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 121–122)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:26:59.958Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Physical Properties of Soils",
+      "description": "Investigate soil texture, structure, porosity and water-holding capacity, and explain how these properties affect crop production.",
+      "objectives": [
+        "Describe the physical properties of soil: texture, structure, colour, porosity, drainage and water-holding capacity.",
+        "Compare sandy, clay and loamy soils through simple experiments.",
+        "Describe the forms of soil water and which are available to plants.",
+        "Explain the importance of soil physical properties in crop production."
+      ],
+      "chunks": [
+        {
+          "heading": "Soil texture and particle size",
+          "paragraphs": [
+            "<p>Soil is made of mineral particles, organic matter (humus), water, air and living organisms. <strong>Texture</strong> describes the proportions of particles of different sizes:</p><ul><li><strong>Sand:</strong> large particles, feels gritty.</li><li><strong>Silt:</strong> medium particles, feels smooth like flour.</li><li><strong>Clay:</strong> very small particles, feels sticky when wet.</li></ul>",
+            "<p><strong>Loam</strong> is a mixture of sand, silt and clay with humus. It is the best soil for most crops.</p>",
+            "<p><strong>Sedimentation test:</strong> shake soil with water in a clear jar and leave it to settle. Gravel and sand settle first at the bottom, then silt, then clay on top; humus floats.</p>"
+          ]
+        },
+        {
+          "heading": "Other physical properties",
+          "paragraphs": [
+            "<ul><li><strong>Structure:</strong> how particles group into crumbs or clods. A crumb structure lets air and water move freely.</li><li><strong>Porosity:</strong> the amount of pore space between particles.</li><li><strong>Permeability / drainage:</strong> how fast water passes through.</li><li><strong>Water-holding capacity:</strong> how much water the soil keeps.</li><li><strong>Colour:</strong> dark soils usually have more humus; reddish soils often contain iron compounds.</li><li><strong>Aeration:</strong> how much air is in the soil, needed by roots and soil organisms.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Comparing soils: the water experiment",
+          "paragraphs": [
+            "<p>Place equal amounts of dry sand, clay and loam in three funnels lined with cotton wool over measuring cylinders. Pour the same volume of water into each and record how much drains through in 10 minutes.</p>",
+            "<table><tr><th>Property</th><th>Sandy soil</th><th>Clay soil</th><th>Loamy soil</th></tr><tr><td>Drainage</td><td>Very fast</td><td>Very slow</td><td>Moderate</td></tr><tr><td>Water held</td><td>Least</td><td>Most</td><td>Good amount</td></tr><tr><td>Aeration</td><td>Good</td><td>Poor, can waterlog</td><td>Good</td></tr><tr><td>Ease of tilling</td><td>Easy</td><td>Hard when dry, sticky when wet</td><td>Easy</td></tr></table>",
+            "<p>Water in soil exists as <strong>gravitational water</strong> (drains away quickly), <strong>capillary water</strong> (held in small pores and <em>available</em> to plants) and <strong>hygroscopic water</strong> (a thin film held tightly on particles, <em>not</em> available to plants).</p>"
+          ]
+        },
+        {
+          "heading": "Importance in crop production",
+          "paragraphs": [
+            "<ul><li>Loam suits most crops such as maize, vegetables and cocoa.</li><li>Sandy soils suit groundnuts and sweet potatoes, which are easy to harvest, but need frequent watering and manure.</li><li>Clay soils hold water well and suit lowland rice, but need drainage for most other crops.</li></ul>",
+            "<p>Farmers improve soils by adding organic matter (manure, compost), which helps sandy soils hold water and helps clay soils drain; by mulching to keep moisture; by drainage in waterlogged clay; and by irrigation in dry sandy soils.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Soil texture",
+          "meaning": "The proportions of sand, silt and clay in a soil."
+        },
+        {
+          "term": "Loam",
+          "meaning": "A fertile mixture of sand, silt, clay and humus."
+        },
+        {
+          "term": "Porosity",
+          "meaning": "The amount of pore space in soil."
+        },
+        {
+          "term": "Water-holding capacity",
+          "meaning": "How much water a soil can keep."
+        },
+        {
+          "term": "Capillary water",
+          "meaning": "Water held in small pores that plants can use."
+        },
+        {
+          "term": "Humus",
+          "meaning": "Decayed organic matter in soil."
+        }
+      ],
+      "summary_points": [
+        "Sand is gritty and coarse; silt smooth; clay sticky and fine; loam is a balanced mix.",
+        "Sandy soil drains fast and holds little water; clay drains slowly and holds most.",
+        "Plants use capillary water, not hygroscopic water.",
+        "Adding organic matter improves both sandy and clay soils."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which soil feels gritty?",
+          "options": [
+            "Sandy soil",
+            "Clay soil",
+            "Silty soil",
+            "Humus"
+          ],
+          "answer": "Sandy soil",
+          "explanation": "Sand particles are large."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which soil holds the most water?",
+          "options": [
+            "Clay",
+            "Sand",
+            "Gravel",
+            "Loam with stones"
+          ],
+          "answer": "Clay",
+          "explanation": "Its tiny pores hold water tightly."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Loam is a mixture of sand, silt, clay and humus.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It is the best soil for most crops."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which form of soil water is available to plants?",
+          "options": [],
+          "answer": "Capillary water",
+          "explanation": "Held in small pores."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a sedimentation jar, which settles first at the bottom?",
+          "options": [
+            "Sand and gravel",
+            "Clay",
+            "Humus",
+            "Silt"
+          ],
+          "answer": "Sand and gravel",
+          "explanation": "Heavier particles settle first."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Physical Properties of Soils",
+      "description": "Ten questions on soil texture, water and crop production.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which soil particles are the smallest?",
+          "options": [
+            "Clay",
+            "Silt",
+            "Sand",
+            "Gravel"
+          ],
+          "answer": "Clay",
+          "explanation": "Clay particles are very fine.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does a dark soil colour usually indicate?",
+          "options": [
+            "More humus",
+            "No nutrients",
+            "Only sand",
+            "Too much salt"
+          ],
+          "answer": "More humus",
+          "explanation": "Organic matter darkens soil.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A crumb structure is good because:",
+          "options": [
+            "Air and water move freely through it",
+            "It is very hard",
+            "It stops roots growing",
+            "It holds no water"
+          ],
+          "answer": "Air and water move freely through it",
+          "explanation": "Crumbs leave pore spaces.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Porosity describes the amount of pore space in soil.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Pores hold air and water.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the funnel experiment, which soil lets water drain through fastest?",
+          "options": [
+            "Sandy soil",
+            "Clay soil",
+            "Loam",
+            "They are equal"
+          ],
+          "answer": "Sandy soil",
+          "explanation": "Large pores let water through quickly.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is hygroscopic water not available to plants?",
+          "options": [
+            "It is held too tightly on soil particles",
+            "It drains away",
+            "It is salty",
+            "It is frozen"
+          ],
+          "answer": "It is held too tightly on soil particles",
+          "explanation": "Roots cannot pull it off.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which crop is well suited to clay soil that holds water?",
+          "options": [
+            "Lowland rice",
+            "Groundnut",
+            "Cassava",
+            "Sweet potato"
+          ],
+          "answer": "Lowland rice",
+          "explanation": "Rice tolerates waterlogged conditions.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How does adding compost help a sandy soil?",
+          "options": [
+            "It increases water-holding capacity",
+            "It makes it drain faster",
+            "It removes all nutrients",
+            "It turns it into rock"
+          ],
+          "answer": "It increases water-holding capacity",
+          "explanation": "Organic matter holds water like a sponge.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Clay soils often need drainage for crops such as maize.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "They can become waterlogged.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.5.5.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Describe an experiment to compare the water-holding capacity of sandy, clay and loamy soils, and state the expected results. (b) Explain why loam is the best soil for most crops. (c) Suggest how a farmer can improve a sandy soil and a clay soil.",
+          "options": [],
+          "answer": "(a) Put equal amounts of dry sand, clay and loam in three funnels lined with cotton wool over measuring cylinders; pour the same volume of water into each; after a set time measure the water collected. Sand lets most water through (holds least); clay lets least through (holds most); loam is in between. (b) Loam drains well but still holds enough water, has good aeration and a crumb structure, is easy to till and contains humus with nutrients. (c) Sandy: add compost or manure and mulch to hold water and nutrients; irrigate when dry. Clay: add organic matter to improve structure and drainage; make ridges or drains to avoid waterlogging.",
+          "explanation": "A fair method, correct results and suitable improvements.",
+          "difficulty": "hard",
+          "keywords": [
+            "equal amounts and water",
+            "sand holds least",
+            "clay holds most",
+            "loam balanced",
+            "organic matter",
+            "drainage"
+          ],
+          "indicator_code": "JHS2.5.5.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which soil feels sticky when wet?",
+        "options": [
+          "Clay",
+          "Sand",
+          "Gravel",
+          "Dry loam"
+        ],
+        "answer": "Clay",
+        "explanation": "Fine particles.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Decayed organic matter in soil is:",
+        "options": [
+          "Humus",
+          "Gravel",
+          "Silt",
+          "Rock"
+        ],
+        "answer": "Humus",
+        "explanation": "It adds nutrients.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Water that drains away quickly after rain is:",
+        "options": [
+          "Gravitational water",
+          "Hygroscopic water",
+          "Capillary water",
+          "Groundwater only"
+        ],
+        "answer": "Gravitational water",
+        "explanation": "Pulled down by gravity.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Best soil for most crops?",
+        "options": [],
+        "answer": "Loam",
+        "explanation": "A balanced mixture.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Soil that drains fastest?",
+        "options": [],
+        "answer": "Sandy soil",
+        "explanation": "Large pores.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Plant roots need air from the soil.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "For respiration.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Sandy soil holds water better than clay.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Clay holds more.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A farmer's maize on clay soil turns yellow and dies after heavy rains. Explain why and suggest a solution.",
+        "options": [],
+        "answer": "The clay is waterlogged, so roots lack air; plant on ridges or dig drains and add organic matter",
+        "explanation": "Improve drainage and aeration.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_science_3_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Food and digestion",
+    "content_standard_code": "JHS1.3.1.1",
+    "indicator_codes": [
+      "JHS1.3.1.1.1",
+      "JHS1.3.1.1.2",
+      "JHS1.3.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 53–55)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T08:06:08.730Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Food and Digestion",
+      "description": "Explain why we need food, follow food through the digestive system, and name the end products of digestion and how they are absorbed.",
+      "objectives": [
+        "Explain what food is and why humans need to eat.",
+        "Describe what happens to food at each stage of the digestive system.",
+        "Name the end products of the digestion of starch, protein and fats.",
+        "Explain how digested food is absorbed in the small intestine."
+      ],
+      "chunks": [
+        {
+          "heading": "Why we eat",
+          "paragraphs": [
+            "<p><strong>Food</strong> is any substance that, when eaten and digested, gives the body energy, materials for growth and repair, and substances that keep it healthy.</p>",
+            "<p>The main food classes are <strong>carbohydrates</strong> (energy: rice, yam, kenkey), <strong>proteins</strong> (growth and repair: beans, fish, eggs), <strong>fats and oils</strong> (stored energy and warmth: palm oil, groundnuts), <strong>vitamins</strong> and <strong>minerals</strong> (health: fruits, vegetables), and <strong>water</strong>. Fibre (roughage) keeps food moving through the gut.</p>",
+            "<p>Most food is made of large molecules that are too big to pass into the blood, so the body must break them down. This is <strong>digestion</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "The journey: mouth to stomach",
+          "paragraphs": [
+            "<p><strong>Mouth:</strong> teeth cut and grind food into small pieces (mechanical digestion). Saliva moistens it and contains the enzyme <strong>salivary amylase</strong>, which begins turning starch into a sugar called maltose. That is why bread tastes slightly sweet if you chew it for a long time.</p>",
+            "<p><strong>Oesophagus (gullet):</strong> muscles squeeze the food down to the stomach in waves called <strong>peristalsis</strong>.</p>",
+            "<p><strong>Stomach:</strong> churns food with gastric juice. Hydrochloric acid kills many germs, and the enzyme <strong>pepsin</strong> starts breaking proteins down.</p>"
+          ]
+        },
+        {
+          "heading": "The small intestine: finishing the job",
+          "paragraphs": [
+            "<p>In the first part of the small intestine (the duodenum), two juices are added:</p><ul><li><strong>Bile</strong>, made in the liver and stored in the gall bladder, breaks fats into tiny droplets (emulsification).</li><li><strong>Pancreatic juice</strong> contains enzymes for all three: amylase (starch), trypsin (protein) and lipase (fats).</li></ul>",
+            "<p>Digestion is completed further along. The <strong>end products</strong> are:</p><table><tr><th>Food</th><th>End product</th></tr><tr><td>Starch (carbohydrate)</td><td>Glucose</td></tr><tr><td>Protein</td><td>Amino acids</td></tr><tr><td>Fats and oils</td><td>Fatty acids and glycerol</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Absorption and egestion",
+          "paragraphs": [
+            "<p>The inner wall of the small intestine is covered with millions of tiny finger-like <strong>villi</strong>. They give a huge surface area and have thin walls with many blood capillaries.</p>",
+            "<p>Glucose and amino acids pass through the villi into the <strong>blood</strong>. Fatty acids and glycerol pass into small vessels called <strong>lacteals</strong>. The blood carries nutrients to every cell, where they are used (assimilation).</p>",
+            "<p>Undigested food moves into the <strong>large intestine</strong>, where water is absorbed. The remaining waste (faeces) leaves through the anus: this is <strong>egestion</strong>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Digestion",
+          "meaning": "Breaking large food molecules into small, soluble ones."
+        },
+        {
+          "term": "Enzyme",
+          "meaning": "A substance that speeds up the breakdown of food."
+        },
+        {
+          "term": "Peristalsis",
+          "meaning": "Waves of muscle contraction that push food along the gut."
+        },
+        {
+          "term": "Villi",
+          "meaning": "Finger-like projections in the small intestine that absorb food."
+        },
+        {
+          "term": "Absorption",
+          "meaning": "Digested food passing into the blood."
+        },
+        {
+          "term": "Egestion",
+          "meaning": "Removal of undigested waste as faeces."
+        }
+      ],
+      "summary_points": [
+        "We eat for energy, growth, repair and health.",
+        "Digestion starts in the mouth, continues in the stomach and finishes in the small intestine.",
+        "Starch → glucose; protein → amino acids; fats → fatty acids and glycerol.",
+        "Villi absorb digested food; the large intestine absorbs water."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which enzyme in saliva starts the digestion of starch?",
+          "options": [
+            "Salivary amylase",
+            "Pepsin",
+            "Lipase",
+            "Trypsin"
+          ],
+          "answer": "Salivary amylase",
+          "explanation": "It changes starch to maltose."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the end product of protein digestion?",
+          "options": [
+            "Amino acids",
+            "Glucose",
+            "Fatty acids",
+            "Maltose"
+          ],
+          "answer": "Amino acids",
+          "explanation": "Proteins are built from amino acids."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Bile digests fats into fatty acids and glycerol by itself.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Bile emulsifies fats; the enzyme lipase digests them."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the finger-like structures in the small intestine that absorb food.",
+          "options": [],
+          "answer": "Villi",
+          "explanation": "They give a large surface for absorption."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where is most water absorbed from undigested food?",
+          "options": [
+            "Large intestine",
+            "Mouth",
+            "Stomach",
+            "Oesophagus"
+          ],
+          "answer": "Large intestine",
+          "explanation": "Water is taken back before egestion."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Food and Digestion",
+      "description": "Ten questions on food, the digestive system and absorption.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which food class mainly provides energy?",
+          "options": [
+            "Carbohydrates",
+            "Vitamins",
+            "Minerals",
+            "Water"
+          ],
+          "answer": "Carbohydrates",
+          "explanation": "Rice, yam and kenkey are energy foods.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why must food be digested before the body can use it?",
+          "options": [
+            "Large molecules are too big to pass into the blood",
+            "Food is too cold",
+            "Food has no nutrients until digested",
+            "Teeth need exercise"
+          ],
+          "answer": "Large molecules are too big to pass into the blood",
+          "explanation": "Digestion makes small, soluble molecules.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which food is a good source of protein?",
+          "options": [
+            "Beans",
+            "Kenkey",
+            "Sugar",
+            "Cassava"
+          ],
+          "answer": "Beans",
+          "explanation": "Beans, fish and eggs are rich in protein.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does hydrochloric acid in the stomach do?",
+          "options": [
+            "Kills many germs and helps pepsin work",
+            "Digests starch",
+            "Absorbs water",
+            "Makes bile"
+          ],
+          "answer": "Kills many germs and helps pepsin work",
+          "explanation": "Pepsin works best in acid.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Food is pushed down the oesophagus by:",
+          "options": [
+            "Peristalsis",
+            "Gravity alone",
+            "Saliva",
+            "Bile"
+          ],
+          "answer": "Peristalsis",
+          "explanation": "Muscle waves push the food.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Chewing bread for a long time makes it taste slightly sweet because starch is changed to sugar.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Salivary amylase produces maltose.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which organ makes bile?",
+          "options": [
+            "Liver",
+            "Stomach",
+            "Pancreas",
+            "Gall bladder"
+          ],
+          "answer": "Liver",
+          "explanation": "The gall bladder only stores it.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Starch is finally digested into:",
+          "options": [
+            "Glucose",
+            "Amino acids",
+            "Glycerol",
+            "Protein"
+          ],
+          "answer": "Glucose",
+          "explanation": "Glucose is absorbed into the blood.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Into which vessels do fatty acids and glycerol pass in the villi?",
+          "options": [
+            "Lacteals",
+            "Arteries",
+            "Veins of the leg",
+            "Bronchi"
+          ],
+          "answer": "Lacteals",
+          "explanation": "Glucose and amino acids go into blood capillaries.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Ama eats a meal of rice, fish and palm-oil stew. (a) Name the main food class in each item. (b) State the end product of digestion of each. (c) Explain how these end products get into her blood.",
+          "options": [],
+          "answer": "(a) Rice: carbohydrate (starch); fish: protein; palm oil: fat/oil. (b) Starch → glucose; protein → amino acids; oil → fatty acids and glycerol. (c) In the small intestine they pass through the thin walls of the villi: glucose and amino acids into blood capillaries, fatty acids and glycerol into lacteals; the large surface area of the villi speeds absorption.",
+          "explanation": "Link each food to its class, end product and absorption route.",
+          "difficulty": "hard",
+          "keywords": [
+            "carbohydrate, protein, fat",
+            "glucose",
+            "amino acids",
+            "fatty acids and glycerol",
+            "villi"
+          ],
+          "indicator_code": "JHS1.3.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Where does digestion begin?",
+        "options": [
+          "Mouth",
+          "Stomach",
+          "Small intestine",
+          "Large intestine"
+        ],
+        "answer": "Mouth",
+        "explanation": "Chewing and saliva start digestion.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which enzyme digests fats?",
+        "options": [
+          "Lipase",
+          "Amylase",
+          "Pepsin",
+          "Trypsin"
+        ],
+        "answer": "Lipase",
+        "explanation": "Lipase breaks fats into fatty acids and glycerol.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which organ stores bile?",
+        "options": [
+          "Gall bladder",
+          "Liver",
+          "Pancreas",
+          "Spleen"
+        ],
+        "answer": "Gall bladder",
+        "explanation": "The liver makes bile; the gall bladder stores it.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Removal of undigested waste is called?",
+        "options": [],
+        "answer": "Egestion",
+        "explanation": "Faeces leave through the anus.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "End product of starch digestion?",
+        "options": [],
+        "answer": "Glucose",
+        "explanation": "Starch is built from glucose units.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Most food is absorbed in the stomach.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Most absorption happens in the small intestine.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Fibre helps food move through the gut.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Roughage prevents constipation.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Kofi often has constipation. He eats mostly white bread and meat. What change to his diet would help, and why?",
+        "options": [],
+        "answer": "Eat more fibre (vegetables, fruits, beans, whole grains) and drink more water, because fibre helps food move through the gut",
+        "explanation": "Roughage adds bulk for peristalsis.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

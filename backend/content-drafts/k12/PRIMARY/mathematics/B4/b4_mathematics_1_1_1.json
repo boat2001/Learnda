@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_1_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Place value to 100,000",
+    "content_standard_code": "B4.1.1.1",
+    "indicator_codes": [
+      "B4.1.1.1.1",
+      "B4.1.1.1.2",
+      "B4.1.1.1.3",
+      "B4.1.1.1.4",
+      "B4.1.1.1.5",
+      "B4.1.1.1.6"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 23–27)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T08:57:33.520Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Place Value to 100,000",
+      "description": "Learn the value of each digit in numbers up to 100,000, read and write them in figures and words, find neighbours on a number chart, compare and order numbers, round them, and skip count in 50s and 100s.",
+      "objectives": [
+        "Show the value of each digit in a number up to 100,000.",
+        "Read and write numbers up to 100,000 in figures and in words.",
+        "Find the numbers around a given number on a number chart.",
+        "Compare and order numbers using <, = and >.",
+        "Round numbers to the nearest ten, hundred or thousand.",
+        "Skip count forwards and backwards in 50s and 100s."
+      ],
+      "chunks": [
+        {
+          "heading": "Place value",
+          "paragraphs": [
+            "<p>Every digit has a value that depends on its <strong>place</strong>. Look at the number 47,365:</p><table><tr><th>Ten thousands</th><th>Thousands</th><th>Hundreds</th><th>Tens</th><th>Ones</th></tr><tr><td>4</td><td>7</td><td>3</td><td>6</td><td>5</td></tr><tr><td>40,000</td><td>7,000</td><td>300</td><td>60</td><td>5</td></tr></table><p>Expanded form: $47{,}365 = 40{,}000 + 7{,}000 + 300 + 60 + 5$.</p><p>In words: <em>forty-seven thousand, three hundred and sixty-five</em>.</p><p>You can model numbers with multi-base blocks or graph sheets: a big square of 100 small squares is one hundred, ten hundreds make one thousand.</p>",
+            "<p>More examples:</p><ul><li>$80{,}402$ → eighty thousand, four hundred and two (the 0s hold empty places).</li><li>Twenty-nine thousand and fifty → $29{,}050$.</li><li>$100{,}000$ → one hundred thousand (ten ten-thousands).</li></ul>"
+          ]
+        },
+        {
+          "heading": "Number charts, comparing and ordering",
+          "paragraphs": [
+            "<p>On a number chart that counts in ones, each row has 10 numbers. Around 4,537:</p><table><tr><td>4,526</td><td>4,527</td><td>4,528</td></tr><tr><td>4,536</td><td><strong>4,537</strong></td><td>4,538</td></tr><tr><td>4,546</td><td>4,547</td><td>4,548</td></tr></table><p>Left is 1 less, right is 1 more, above is 10 less, below is 10 more.</p>",
+            "<p><strong>Comparing:</strong> start from the biggest place. $6{,}482$ and $6{,}428$: thousands are equal (6), hundreds are equal (4), tens: 8 > 2, so $6{,}482 > 6{,}428$.</p><p><strong>Ordering</strong> from least to greatest: 3,905; 3,590; 9,035; 3,950 → $3{,}590 < 3{,}905 < 3{,}950 < 9{,}035$.</p>"
+          ]
+        },
+        {
+          "heading": "Rounding and skip counting",
+          "paragraphs": [
+            "<p><strong>Rounding</strong>: look at the digit to the right of the place you are rounding to. If it is 5 or more, round <em>up</em>; if it is 4 or less, round <em>down</em>.</p><ul><li>$7{,}462$ to the nearest ten → 7,460 (the ones digit 2 is less than 5).</li><li>$7{,}462$ to the nearest hundred → 7,500 (the tens digit 6 is 5 or more).</li><li>$7{,}462$ to the nearest thousand → 7,000 (the hundreds digit 4 is less than 5).</li></ul><p>Example: A school has 2,846 pupils. About how many, to the nearest hundred? 2,800.</p>",
+            "<p><strong>Skip counting</strong>:</p><ul><li>Forwards in 50s from 2,300: 2,350, 2,400, 2,450, 2,500…</li><li>Backwards in 100s from 9,700: 9,600, 9,500, 9,400, 9,300…</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "place value",
+          "meaning": "the value a digit has because of its position"
+        },
+        {
+          "term": "digit",
+          "meaning": "one of the symbols 0 to 9"
+        },
+        {
+          "term": "expanded form",
+          "meaning": "a number written as the sum of its place values"
+        },
+        {
+          "term": "round",
+          "meaning": "change a number to a nearby, simpler number"
+        },
+        {
+          "term": "greater than (>)",
+          "meaning": "more than"
+        },
+        {
+          "term": "less than (<)",
+          "meaning": "smaller than"
+        }
+      ],
+      "summary_points": [
+        "The places are ones, tens, hundreds, thousands and ten thousands.",
+        "Zeros hold empty places, as in 80,402.",
+        "Compare numbers starting from the biggest place.",
+        "Round up if the next digit is 5 or more; round down if it is 4 or less.",
+        "Skip counting in 50s or 100s means adding or taking away the same amount each time."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the value of 7 in 47,365?",
+          "options": [
+            "7,000",
+            "700",
+            "70,000",
+            "70"
+          ],
+          "answer": "7,000",
+          "explanation": "7 is in the thousands place."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 'fifty-two thousand and six' in figures.",
+          "options": [
+            "52,006",
+            "52,060",
+            "5,206",
+            "52,600"
+          ],
+          "answer": "52,006",
+          "explanation": "Zeros in the hundreds and tens places."
+        },
+        {
+          "type": "true_false",
+          "prompt": "6,482 > 6,428",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Tens: 8 > 2."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Round 3,749 to the nearest hundred.",
+          "options": [],
+          "answer": "3,700",
+          "explanation": "Tens digit 4 → round down."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Count back in 100s: 5,400, 5,300, ___",
+          "options": [],
+          "answer": "5,200",
+          "explanation": "Take away 100."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Place Value to 100,000",
+      "description": "Twelve questions on place value, reading and writing numbers, number charts, comparing, rounding and skip counting.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number is shown by 3 ten-thousands, 5 thousands, 0 hundreds, 2 tens and 8 ones?",
+          "options": [
+            "35,028",
+            "35,280",
+            "3,528",
+            "350,28"
+          ],
+          "answer": "35,028",
+          "explanation": "30,000 + 5,000 + 20 + 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the value of 4 in 64,019?",
+          "options": [
+            "4,000",
+            "400",
+            "40,000",
+            "40"
+          ],
+          "answer": "4,000",
+          "explanation": "Thousands place.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How do you write 90,315 in words?",
+          "options": [
+            "Ninety thousand, three hundred and fifteen",
+            "Nine thousand, three hundred and fifteen",
+            "Ninety thousand and thirty-fifteen",
+            "Nine hundred and three thousand"
+          ],
+          "answer": "Ninety thousand, three hundred and fifteen",
+          "explanation": "Read the thousands, then the rest.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.2"
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write 'seventy-one thousand, two hundred and four' in figures.",
+          "options": [],
+          "answer": "71,204",
+          "explanation": "0 holds the tens place.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On a number chart counting in ones, which number is directly below 2,358?",
+          "options": [
+            "2,368",
+            "2,348",
+            "2,359",
+            "2,458"
+          ],
+          "answer": "2,368",
+          "explanation": "Below is 10 more.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On the same chart, which number is directly to the left of 6,100?",
+          "options": [
+            "6,099",
+            "6,101",
+            "6,090",
+            "6,110"
+          ],
+          "answer": "6,099",
+          "explanation": "Left is 1 less.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sign makes this true? 8,075 ___ 8,507",
+          "options": [
+            "<",
+            ">",
+            "=",
+            "+"
+          ],
+          "answer": "<",
+          "explanation": "Hundreds: 0 < 5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Order from least to greatest: 4,210; 4,021; 4,201; 4,102",
+          "options": [
+            "4,021; 4,102; 4,201; 4,210",
+            "4,210; 4,201; 4,102; 4,021",
+            "4,102; 4,021; 4,201; 4,210",
+            "4,021; 4,201; 4,102; 4,210"
+          ],
+          "answer": "4,021; 4,102; 4,201; 4,210",
+          "explanation": "Compare hundreds, then tens.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Round 5,682 to the nearest thousand.",
+          "options": [
+            "6,000",
+            "5,000",
+            "5,700",
+            "5,680"
+          ],
+          "answer": "6,000",
+          "explanation": "Hundreds digit 6 → round up.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trader sold 1,247 oranges. Rounded to the nearest ten, about how many is that?",
+          "options": [
+            "1,250",
+            "1,240",
+            "1,200",
+            "1,300"
+          ],
+          "answer": "1,250",
+          "explanation": "Ones digit 7 → round up.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Skip count in 50s: 3,850, 3,900, 3,950, ___",
+          "options": [
+            "4,000",
+            "3,960",
+            "4,050",
+            "4,100"
+          ],
+          "answer": "4,000",
+          "explanation": "3,950 + 50.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.6"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Write 58,406 in expanded form and in words. (b) Round 58,406 to the nearest ten, hundred and thousand. (c) Count backwards in 100s from 7,250, writing four numbers.",
+          "options": [],
+          "answer": "(a) 50,000 + 8,000 + 400 + 6; fifty-eight thousand, four hundred and six. (b) Nearest ten: 58,410; nearest hundred: 58,400; nearest thousand: 58,000. (c) 7,150; 7,050; 6,950; 6,850.",
+          "explanation": "Correct expanded form, words, three roundings and counting earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "50,000",
+            "fifty-eight thousand",
+            "58,410",
+            "58,400",
+            "58,000",
+            "7,150"
+          ],
+          "indicator_code": "B4.1.1.1.5"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the value of 9 in 29,341?",
+        "options": [
+          "9,000",
+          "900",
+          "90,000",
+          "90"
+        ],
+        "answer": "9,000",
+        "explanation": "Thousands place.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is the greatest?",
+        "options": [
+          "9,010",
+          "9,001",
+          "9,100",
+          "9,000"
+        ],
+        "answer": "9,100",
+        "explanation": "Hundreds: 1.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Round 4,449 to the nearest hundred.",
+        "options": [
+          "4,400",
+          "4,500",
+          "4,450",
+          "4,000"
+        ],
+        "answer": "4,400",
+        "explanation": "Tens digit 4 → down.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many thousands make ten thousand?",
+        "options": [],
+        "answer": "10",
+        "explanation": "10 × 1,000.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What is 6,300 + 100?",
+        "options": [],
+        "answer": "6,400",
+        "explanation": "Skip count in 100s.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "In 30,705 the digit 7 is worth 700.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Hundreds place.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "5,000 < 4,999",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "5,000 is greater.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Use the digits 3, 8, 1, 6, 0 once each. What is the largest 5-digit number you can make?",
+        "options": [
+          "86,310",
+          "83,610",
+          "68,310",
+          "10,368"
+        ],
+        "answer": "86,310",
+        "explanation": "Biggest digits first.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

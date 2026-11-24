@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_computing_3_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Searching the web effectively",
+    "content_standard_code": "JHS2.3.4.1",
+    "indicator_codes": [
+      "JHS2.3.4.1.1",
+      "JHS2.3.4.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 65–65)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-22T04:43:12.359Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Searching the Web Effectively",
+      "description": "Use search techniques and operators to find accurate information quickly, and compare results from more than one search engine.",
+      "objectives": [
+        "Plan a search by choosing good keywords.",
+        "Use search operators and filters effectively.",
+        "Compare results from different search engines.",
+        "Record and evaluate sources found online."
+      ],
+      "chunks": [
+        {
+          "heading": "Planning a search",
+          "paragraphs": [
+            "<ol><li><strong>Define the question:</strong> e.g. \"What causes coastal erosion at Keta?\"</li><li><strong>Pick key words:</strong> nouns and specific terms – <em>coastal erosion Keta causes</em>. Leave out small words like <em>what, the, is</em>.</li><li><strong>Think of synonyms:</strong> erosion / sea encroachment.</li><li><strong>Search, scan results, refine.</strong> If there are too many results, add words; if too few, remove or broaden words.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Search operators and tools",
+          "paragraphs": [
+            "<table><tr><th>Technique</th><th>Example</th><th>Effect</th></tr><tr><td>Quotation marks</td><td>\"Year of Return\"</td><td>Exact phrase</td></tr><tr><td>Minus sign</td><td>python -snake</td><td>Exclude a word</td></tr><tr><td>OR</td><td>kenkey OR banku recipe</td><td>Either word</td></tr><tr><td>site:</td><td>BECE timetable site:gov.gh</td><td>Search one website or domain</td></tr><tr><td>filetype:</td><td>photosynthesis filetype:pdf</td><td>Find a file type</td></tr><tr><td>Asterisk wildcard</td><td>\"the * of Ghana\"</td><td>Fill in unknown words</td></tr></table><p><strong>Filters:</strong> Images, Videos, News, Maps, Books; <strong>Tools</strong> → time range (past year) to get recent information. <strong>Advanced Search</strong> pages combine these options.</p>"
+          ]
+        },
+        {
+          "heading": "Using more than one search engine",
+          "paragraphs": [
+            "<p>Different search engines (Google, Bing, DuckDuckGo, Yahoo, Ecosia) use different methods to rank pages, so results differ. Comparing them:</p><ul><li>finds information one engine may miss;</li><li>helps confirm facts that appear in several reliable sources;</li><li>offers different features – e.g. DuckDuckGo does not track your searches; Ecosia uses profits to plant trees; Bing shows image and video previews.</li></ul><p>Remember that <strong>ads</strong> (\"Sponsored\") often appear at the top – they are paid, not necessarily the best results.</p>"
+          ]
+        },
+        {
+          "heading": "Recording and evaluating sources",
+          "paragraphs": [
+            "<p>Bookmark useful pages, note the URL, title, author and date. Evaluate each page for accuracy, credibility, content, currency and functionality, and prefer official (.gov.gh), educational (.edu) and reputable news sources. Never copy text without citing it.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Keyword",
+          "meaning": "An important word used in a search query."
+        },
+        {
+          "term": "Search operator",
+          "meaning": "A symbol or word that refines a search, e.g. quotation marks or site:."
+        },
+        {
+          "term": "Sponsored result",
+          "meaning": "A paid advert shown among search results."
+        },
+        {
+          "term": "Search filter",
+          "meaning": "An option to show only images, news, recent results, etc."
+        },
+        {
+          "term": "Advanced search",
+          "meaning": "A form combining several search options."
+        }
+      ],
+      "summary_points": [
+        "Plan searches with specific keywords and synonyms.",
+        "Use quotes, minus, OR, site:, filetype: and filters.",
+        "Compare search engines to confirm facts and find more sources.",
+        "Record and evaluate sources; watch out for sponsored results."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which search finds only PDF files about photosynthesis?",
+          "options": [
+            "photosynthesis filetype:pdf",
+            "\"photosynthesis pdf\"",
+            "photosynthesis -pdf",
+            "site:pdf photosynthesis"
+          ],
+          "answer": "photosynthesis filetype:pdf",
+          "explanation": "filetype operator."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Results labelled \"Sponsored\" are:",
+          "options": [
+            "paid adverts",
+            "always the most accurate",
+            "government pages",
+            "deleted pages"
+          ],
+          "answer": "paid adverts",
+          "explanation": "Ads."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Different search engines may give different results for the same query.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Different ranking."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which operator excludes a word from results?",
+          "options": [],
+          "answer": "The minus sign (-)",
+          "explanation": "Exclusion."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which search engine is known for not tracking users' searches?",
+          "options": [
+            "DuckDuckGo",
+            "Excel",
+            "Paint",
+            "Publisher"
+          ],
+          "answer": "DuckDuckGo",
+          "explanation": "Privacy-focused."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Effective Web Searching",
+      "description": "Ten questions on keywords, operators, filters and comparing search engines.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which query is best for finding the causes of malaria in Ghana?",
+          "options": [
+            "malaria causes Ghana",
+            "what is the thing that makes people sick",
+            "malaria",
+            "Ghana"
+          ],
+          "answer": "malaria causes Ghana",
+          "explanation": "Specific keywords.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which query searches for the exact phrase \"Year of Return\"?",
+          "options": [
+            "\"Year of Return\"",
+            "Year -of Return",
+            "Year OR Return",
+            "site:Year Return"
+          ],
+          "answer": "\"Year of Return\"",
+          "explanation": "Quotation marks.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You want only results from Ghana government websites about scholarships. Use:",
+          "options": [
+            "scholarships site:gov.gh",
+            "scholarships -gov",
+            "\"scholarships gov\"",
+            "scholarships filetype:gov"
+          ],
+          "answer": "scholarships site:gov.gh",
+          "explanation": "site: operator.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Searching \"jaguar\" returns many car adverts, but you want the animal. Which query helps?",
+          "options": [
+            "jaguar -car",
+            "jaguar car",
+            "\"jaguar car\"",
+            "jaguar OR car"
+          ],
+          "answer": "jaguar -car",
+          "explanation": "Exclude car.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Your search gives millions of results. What should you do?",
+          "options": [
+            "Add more specific keywords",
+            "Remove all keywords",
+            "Use only one letter",
+            "Stop searching"
+          ],
+          "answer": "Add more specific keywords",
+          "explanation": "Narrow the search.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which tool shows only results from the past year?",
+          "options": [
+            "Tools → time range filter",
+            "Images tab",
+            "Maps tab",
+            "Shopping tab"
+          ],
+          "answer": "Tools → time range filter",
+          "explanation": "Recency.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should you compare results from more than one search engine?",
+          "options": [
+            "To find more sources and confirm facts",
+            "To use more electricity",
+            "Because one engine is illegal",
+            "To avoid reading"
+          ],
+          "answer": "To find more sources and confirm facts",
+          "explanation": "Verification.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which search engine uses its profits to plant trees?",
+          "options": [
+            "Ecosia",
+            "Bing",
+            "Yahoo",
+            "Google"
+          ],
+          "answer": "Ecosia",
+          "explanation": "Tree planting.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A fact found on several reliable sites is more likely to be correct.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Corroboration.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.4.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "You are researching \"how mobile money is regulated in Ghana\" for a class project. (a) Write three different search queries using at least three different operators and explain what each does. (b) Explain how you would use filters to find recent news and official PDF documents. (c) Describe how you would compare results from two search engines and decide which sources to use. (d) State two things to record about each source.",
+          "options": [],
+          "answer": "Sample: (a) \"mobile money\" regulation Ghana – exact phrase plus keywords; mobile money guidelines site:bog.gov.gh – limits results to the Bank of Ghana site; \"electronic money\" Ghana filetype:pdf – finds official PDF documents; mobile money Ghana -scam – excludes scam stories. (b) Use the News filter and Tools → Past year for recent reports; use filetype:pdf or the Advanced Search file-type option for official documents. (c) Run the same queries on Google and Bing (or DuckDuckGo); list sources that appear in both; ignore sponsored ads; check each page for accuracy, credibility (e.g. Bank of Ghana, reputable news), content, currency and functionality; choose official and well-supported sources. (d) URL, title, author/organisation, date published or accessed.",
+          "explanation": "Effective queries, filters, comparison and recording.",
+          "difficulty": "hard",
+          "keywords": [
+            "quotation marks",
+            "site:",
+            "filetype:",
+            "minus",
+            "News filter",
+            "time range",
+            "two engines",
+            "evaluation",
+            "record URL/date"
+          ],
+          "indicator_code": "JHS2.3.4.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Operator to search within one website:",
+        "options": [
+          "site:",
+          "filetype:",
+          "OR",
+          "-"
+        ],
+        "answer": "site:",
+        "explanation": "Domain limit.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Quotation marks in a search mean:",
+        "options": [
+          "exact phrase",
+          "exclude words",
+          "any word",
+          "images only"
+        ],
+        "answer": "exact phrase",
+        "explanation": "Exact match.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a search engine?",
+        "options": [
+          "Ecosia",
+          "Firefox",
+          "Windows",
+          "Publisher"
+        ],
+        "answer": "Ecosia",
+        "explanation": "Search engine.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Wildcard symbol for unknown words?",
+        "options": [],
+        "answer": "Asterisk (*)",
+        "explanation": "Fill-in.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Operator to find either of two words?",
+        "options": [],
+        "answer": "OR",
+        "explanation": "Either term.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Sponsored results are always the most reliable.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They are paid ads.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Removing words can broaden a search that returns too few results.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Broaden.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write a query to find PDF past-question-style practice on fractions from Ghanaian education sites.",
+        "options": [],
+        "answer": "fractions practice filetype:pdf site:edu.gh (or site:gov.gh)",
+        "explanation": "Combine operators.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

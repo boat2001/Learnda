@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_science_4_2_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 3",
+    "topic_title": "Building an electronic circuit",
+    "content_standard_code": "B6.4.2.2",
+    "indicator_codes": [
+      "B6.4.2.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 64–64)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:38:33.836Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Building a Simple LED Circuit",
+      "description": "Construct an electronic circuit using a battery, connecting wires and an LED (light-emitting diode), connect it the right way round, and protect it with a resistor.",
+      "objectives": [
+        "Describe what an LED is and its two legs.",
+        "Construct an LED circuit with a battery and wires.",
+        "Explain why an LED only lights one way round.",
+        "Explain why a resistor is used with an LED."
+      ],
+      "chunks": [
+        {
+          "heading": "What is an LED?",
+          "paragraphs": [
+            "<p>An <strong>LED (light-emitting diode)</strong> is a small electronic component made from a <em>semiconductor</em>. It gives out light when current flows through it in the correct direction. LEDs are used in torches, phone screens, traffic lights, TV remotes and energy-saving bulbs because they use very little electricity and last long.</p><p>An LED has two legs:</p><ul><li><strong>Anode (+)</strong> – the <strong>longer leg</strong>.</li><li><strong>Cathode (−)</strong> – the <strong>shorter leg</strong>; the rim of the LED is often flat on this side.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Building the circuit",
+          "paragraphs": [
+            "<p>You need: a 3 V battery (two 1.5 V cells) in a holder, an LED, a resistor (about 100 Ω), connecting wires (crocodile clips help), and an optional switch.</p><ol><li>Connect the battery's <strong>positive (+)</strong> terminal to one end of the resistor.</li><li>Connect the other end of the resistor to the LED's <strong>long leg (anode)</strong>.</li><li>Connect the LED's <strong>short leg (cathode)</strong> back to the battery's <strong>negative (−)</strong> terminal.</li><li>Add a switch in the loop if you want to turn it on and off.</li></ol><p>The LED glows. Diagram: battery → resistor → LED → back to battery.</p>"
+          ]
+        },
+        {
+          "heading": "Direction and protection",
+          "paragraphs": [
+            "<p><strong>One way only</strong>: a diode lets current flow in one direction. If the LED is put in backwards (long leg to negative), it will not light. Turn it round and it works – it is usually not damaged by this at low voltage.</p><p><strong>Why a resistor?</strong> An LED can only take a small current. Without a resistor, too much current from the battery may burn it out. The resistor limits the current.</p><p><strong>Troubleshooting</strong>: check the LED's direction; check all clips are firmly connected; check the battery is not flat.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "LED",
+          "meaning": "light-emitting diode: a component that gives light when current flows one way"
+        },
+        {
+          "term": "diode",
+          "meaning": "a component that lets current flow in only one direction"
+        },
+        {
+          "term": "anode",
+          "meaning": "the positive (longer) leg of an LED"
+        },
+        {
+          "term": "cathode",
+          "meaning": "the negative (shorter) leg of an LED"
+        },
+        {
+          "term": "resistor",
+          "meaning": "a component that limits current"
+        },
+        {
+          "term": "electronic circuit",
+          "meaning": "a circuit containing components like LEDs, diodes or transistors"
+        }
+      ],
+      "summary_points": [
+        "An LED is a semiconductor that gives light.",
+        "Long leg = anode (+); short leg = cathode (−).",
+        "Circuit: battery + → resistor → long leg; short leg → battery −.",
+        "An LED lights only when connected the right way round.",
+        "A resistor stops too much current burning out the LED."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does LED stand for?",
+          "options": [
+            "Light-emitting diode",
+            "Long electric device",
+            "Low energy dial",
+            "Light electric display"
+          ],
+          "answer": "Light-emitting diode",
+          "explanation": "Name."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The longer leg of an LED is the:",
+          "options": [
+            "anode (+)",
+            "cathode (−)",
+            "resistor",
+            "switch"
+          ],
+          "answer": "anode (+)",
+          "explanation": "Positive."
+        },
+        {
+          "type": "true_false",
+          "prompt": "An LED placed backwards will not light.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "One direction."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which component protects the LED from too much current?",
+          "options": [],
+          "answer": "Resistor",
+          "explanation": "Limits current."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Building an LED Circuit",
+      "description": "Ten questions on constructing and troubleshooting an LED circuit.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The LED's long leg should connect towards the battery's:",
+          "options": [
+            "positive terminal",
+            "negative terminal",
+            "case",
+            "nothing"
+          ],
+          "answer": "positive terminal",
+          "explanation": "Anode to +.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which items are needed for a simple LED circuit?",
+          "options": [
+            "Battery, wires, LED (and a resistor)",
+            "Bulb, magnet, wood",
+            "Glass, rubber, plastic",
+            "Water, sand, salt"
+          ],
+          "answer": "Battery, wires, LED (and a resistor)",
+          "explanation": "Components.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "LEDs use very little electricity.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Efficient.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An LED circuit is built but the LED does not light. The first thing to check is:",
+          "options": [
+            "whether the LED is the right way round",
+            "the colour of the wires",
+            "the weather",
+            "the size of the table"
+          ],
+          "answer": "whether the LED is the right way round",
+          "explanation": "Direction.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is a resistor connected in series with the LED?",
+          "options": [
+            "To limit the current and protect the LED",
+            "To make it brighter than possible",
+            "To change its colour",
+            "To store electricity"
+          ],
+          "answer": "To limit the current and protect the LED",
+          "explanation": "Protection.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A diode allows current to flow:",
+          "options": [
+            "in one direction only",
+            "in both directions equally",
+            "never",
+            "only in water"
+          ],
+          "answer": "in one direction only",
+          "explanation": "Diode property.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The cathode is usually on the side where the LED rim is flat.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Identifying legs.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which everyday item uses LEDs?",
+          "options": [
+            "Traffic lights",
+            "Wooden spoon",
+            "Clay pot",
+            "Cotton cloth"
+          ],
+          "answer": "Traffic lights",
+          "explanation": "Common use.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the correct order of a working LED circuit loop?",
+          "options": [
+            "battery + → resistor → LED long leg → LED short leg → battery −",
+            "battery − → LED long leg → battery +",
+            "LED → LED → battery",
+            "resistor → battery → nothing"
+          ],
+          "answer": "battery + → resistor → LED long leg → LED short leg → battery −",
+          "explanation": "Complete loop.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.2.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain what an LED is and how to identify its legs. (b) Describe step by step how to build a circuit with a 3 V battery, a resistor, an LED and wires. (c) Explain why the LED may not light when first connected and how to fix it.",
+          "options": [],
+          "answer": "(a) A light-emitting diode – a semiconductor component that gives light when current flows through it in one direction; the longer leg is the anode (+) and the shorter leg (flat rim side) is the cathode (−). (b) Connect the battery's + terminal to the resistor; the resistor to the LED's long leg; the LED's short leg back to the battery's − terminal; add a switch if needed; the LED glows. (c) It may be in backwards (diodes conduct one way) – turn it round; a clip may be loose – tighten connections; the battery may be flat – replace it; without a resistor it may have burnt out – use a new LED with a resistor.",
+          "explanation": "Correct explanation, steps and troubleshooting earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "light-emitting diode",
+            "long leg",
+            "anode",
+            "resistor",
+            "positive",
+            "backwards",
+            "loose"
+          ],
+          "indicator_code": "B6.4.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The short leg of an LED is the:",
+        "options": [
+          "cathode (−)",
+          "anode (+)",
+          "resistor",
+          "fuse"
+        ],
+        "answer": "cathode (−)",
+        "explanation": "Negative.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "LEDs are made from:",
+        "options": [
+          "semiconductors",
+          "rubber",
+          "wood",
+          "glass only"
+        ],
+        "answer": "semiconductors",
+        "explanation": "Electronics.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A component that lets current flow one way:",
+        "options": [
+          "diode",
+          "resistor",
+          "switch",
+          "wire"
+        ],
+        "answer": "diode",
+        "explanation": "One direction.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Positive leg of an LED?",
+        "options": [],
+        "answer": "Anode (long leg)",
+        "explanation": "+.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Two 1.5 V cells together give?",
+        "options": [],
+        "answer": "3 V",
+        "explanation": "1.5 + 1.5.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "An LED lights whichever way you connect it.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "One way only.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "LED bulbs save electricity in homes.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Efficient.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "An LED torch uses 0.1 W and a filament torch 1 W. How many times more energy does the filament torch use?",
+        "options": [
+          "10",
+          "0.1",
+          "100",
+          "1"
+        ],
+        "answer": "10",
+        "explanation": "1 ÷ 0.1.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

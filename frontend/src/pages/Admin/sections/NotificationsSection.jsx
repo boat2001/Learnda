@@ -11,7 +11,7 @@ const TRIGGERS = [
         id: 'sem1_start',
         label: 'First Semester Begins',
         icon: '🎓',
-        template: "Hey {name}! Semester 1 is here! 📚 Your courses are ready — dive into lessons, join study groups, and stay ahead of the pack. Let's make this semester count!",
+        template: "Hey {name}! Term 1 is here! 📚 Your subjects are ready — dive into lessons, join study groups, and stay ahead of the pack. Let's make this term count!",
         cta: 'Start Learning',
       },
       {
@@ -25,7 +25,7 @@ const TRIGGERS = [
         id: 'sem1_end',
         label: 'First Semester Ends',
         icon: '🏁',
-        template: "Hey {name}! Semester 1 is wrapping up! ✅ Great work this semester. Review your progress, take a final test, and get ready for the break — you've earned it.",
+        template: "Hey {name}! Term 1 is wrapping up! ✅ Great work this term. Review your progress, take a final test, and get ready for the break — you've earned it.",
         cta: 'Review Progress',
       },
       {
@@ -39,7 +39,7 @@ const TRIGGERS = [
         id: 'semester_switch',
         label: 'Semester Switch',
         icon: '🔄',
-        template: "Hey {name}! Your college has switched to the new semester. 🔄 Your courses and learning space are ready — jump back in and keep the momentum going!",
+        template: "Hey {name}! Your school has switched to the new term. 🔄 Your subjects and learning space are ready — jump back in and keep the momentum going!",
         cta: 'View Courses',
       },
     ],
@@ -72,7 +72,7 @@ const TRIGGERS = [
         id: 'exams_end',
         label: 'End-of-Semester Exams Over',
         icon: '🥳',
-        template: "Hey {name}! Exams are done — breathe! 🥳 Explore edutainment, join a community, or start prepping for next semester. Keep growing even on break.",
+        template: "Hey {name}! Exams are done — breathe! 🥳 Explore edutainment, join a community, or start prepping for next term. Keep growing even on break.",
         cta: 'Explore Content',
       },
     ],
@@ -82,9 +82,9 @@ const TRIGGERS = [
     items: [
       {
         id: 'vacation_sem1',
-        label: 'Semester 1 Break',
+        label: 'Term 1 Break',
         icon: '🌴',
-        template: "Hey {name}! Semester break is here! 🌴 Use this time wisely — explore edutainment, get ahead on next semester's topics, or just enjoy the Learnda community.",
+        template: "Hey {name}! Semester break is here! 🌴 Use this time wisely — explore edutainment, get ahead on next term's topics, or just enjoy the Learnda community.",
         cta: 'Stay Engaged',
       },
       {
@@ -105,7 +105,7 @@ const TRIGGERS = [
         id: 'vacation_ending',
         label: 'Vacation Ending Soon',
         icon: '⏰',
-        template: "Hey {name}! Vacation ends in {days} days. ⏰ Ease back in now — review your courses, reopen your study groups, and get ready for the next academic stretch.",
+        template: "Hey {name}! Vacation ends in {days} days. ⏰ Ease back in now — review your subjects, reopen your study groups, and get ready for the next academic stretch.",
         cta: 'Prepare Now',
       },
     ],
@@ -117,7 +117,7 @@ const TRIGGERS = [
         id: 'level_begin',
         label: 'New Level / Year Begins',
         icon: '🆙',
-        template: "Hey {name}! Level up! 🆙 Your college has moved you into a new academic year — welcome to your next level. Find your new courses, connect with classmates, and start strong.",
+        template: "Hey {name}! Level up! 🆙 Your school has moved you into a new academic year — welcome to your next level. Find your new subjects, connect with classmates, and start strong.",
         cta: 'Find My Subjects',
       },
       {
@@ -165,7 +165,7 @@ const DEFAULT_SETTINGS = {
   channels: { email: true, sms: false, push: true },
   messageTemplateId: 'gentle_comeback',
   messageTemplate:
-    'Hey {name}, your courses and saved progress are still here whenever you are ready. No rush — pick up one lesson today and keep moving.',
+    'Hey {name}, your subjects and saved progress are still here whenever you are ready. No rush — pick up one lesson today and keep moving.',
   ctaLabel: 'Open your personal learning space',
   ctaPath: '/pls',
 };
@@ -619,7 +619,7 @@ function ReengagementSection() {
                 value={settings.ctaPath || '/pls'}
                 onChange={(e) => setSettings((s) => ({ ...s, ctaPath: e.target.value }))}
               >
-                <option value="/pls">Personal Learning Space (/pls)</option>
+                <option value="/my-space">My Space (/my-space)</option>
                 <option value="/learn">Learn (/learn)</option>
                 <option value="/practice">Practice (/practice)</option>
                 <option value="/">Home (/)</option>
@@ -853,7 +853,7 @@ function ReengagementSection() {
 }
 
 const TIP_CTA_OPTIONS = [
-  { value: '/pls', label: 'Personal Learning Space (/pls)' },
+  { value: '/my-space', label: 'My Space (/my-space)' },
   { value: '/learn', label: 'Learn (/learn)' },
   { value: '/practice', label: 'Practice (/practice)' },
   { value: '/progress', label: 'Progress (/progress)' },

@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_2_6",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Operations with integers",
+    "content_standard_code": "B6.1.2.6",
+    "indicator_codes": [
+      "B6.1.2.6.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 149–151)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:56:34.213Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Adding and Subtracting Integers",
+      "description": "Add positive and negative integers and subtract positive integers using number lines and counters, and solve everyday problems with temperatures, money and heights.",
+      "objectives": [
+        "Add integers with the same and different signs.",
+        "Subtract a positive integer from any integer.",
+        "Model integer operations with a number line or counters.",
+        "Solve real-life problems with integers."
+      ],
+      "chunks": [
+        {
+          "heading": "Using counters",
+          "paragraphs": [
+            "<p>Use yellow counters for +1 and red counters for −1. A yellow and a red together make a <strong>zero pair</strong> (they cancel).</p><ul><li>$5 + (-3)$: 5 yellow + 3 red → 3 zero pairs cancel → 2 yellow left = <strong>2</strong>.</li><li>$-6 + 4$: 6 red + 4 yellow → 4 zero pairs cancel → 2 red left = <strong>−2</strong>.</li><li>$-2 + (-5)$: 2 red + 5 red = 7 red = <strong>−7</strong>.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Rules for adding",
+          "paragraphs": [
+            "<ul><li><strong>Same signs</strong>: add the number parts and keep the sign. $-8 + (-4) = -12$; $7 + 6 = 13$.</li><li><strong>Different signs</strong>: subtract the smaller number part from the larger and use the sign of the larger. $-9 + 5 = -4$; $11 + (-3) = 8$.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Subtracting a positive integer",
+          "paragraphs": [
+            "<p>Subtracting a positive number means moving <strong>left</strong> on the number line.</p><ul><li>$4 - 9$: start at 4, move 9 left → <strong>−5</strong>.</li><li>$-3 - 6$: start at −3, move 6 left → <strong>−9</strong>.</li><li>$-10 - 2 = -12$.</li></ul><p>Problems:</p><ul><li>Temperature −4 °C falls by 7 degrees: $-4 - 7 = -11$ °C.</li><li>A bank balance of −GH₵50 receives a deposit of GH₵120: $-50 + 120 = $ GH₵70.</li><li>A submarine at −80 m rises 35 m: $-80 + 35 = -45$ m.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "integer",
+          "meaning": "a positive or negative whole number, or zero"
+        },
+        {
+          "term": "zero pair",
+          "meaning": "a +1 and a −1 that cancel to 0"
+        },
+        {
+          "term": "same signs",
+          "meaning": "both positive or both negative"
+        },
+        {
+          "term": "different signs",
+          "meaning": "one positive and one negative"
+        },
+        {
+          "term": "balance",
+          "meaning": "the amount of money in or owed on an account"
+        }
+      ],
+      "summary_points": [
+        "A +1 and a −1 make a zero pair.",
+        "Same signs: add and keep the sign.",
+        "Different signs: subtract and take the sign of the larger number part.",
+        "Subtracting a positive number moves left on the number line.",
+        "Integers describe temperatures, money and heights."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$-7 + 10 = $ ?",
+          "options": [
+            "3",
+            "−3",
+            "17",
+            "−17"
+          ],
+          "answer": "3",
+          "explanation": "Larger part positive."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$-5 + (-6) = $ ?",
+          "options": [
+            "−11",
+            "11",
+            "1",
+            "−1"
+          ],
+          "answer": "−11",
+          "explanation": "Same signs."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$3 - 8 = -5$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Move 8 left."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "$-12 + 4$?",
+          "options": [],
+          "answer": "−8",
+          "explanation": "12 − 4, negative."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Adding and Subtracting Integers",
+      "description": "Ten questions on integer addition and subtraction.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$8 + (-13) = $ ?",
+          "options": [
+            "−5",
+            "5",
+            "21",
+            "−21"
+          ],
+          "answer": "−5",
+          "explanation": "13 − 8, negative.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$-9 + (-9) = $ ?",
+          "options": [
+            "−18",
+            "0",
+            "18",
+            "−81"
+          ],
+          "answer": "−18",
+          "explanation": "Same signs.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$-6 + 6 = 0$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Zero pairs.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$-4 - 11 = $ ?",
+          "options": [
+            "−15",
+            "7",
+            "−7",
+            "15"
+          ],
+          "answer": "−15",
+          "explanation": "Move 11 left.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using counters, $-8 + 3$ leaves:",
+          "options": [
+            "5 red (−5)",
+            "5 yellow (5)",
+            "11 red",
+            "3 yellow"
+          ],
+          "answer": "5 red (−5)",
+          "explanation": "3 zero pairs cancel.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$15 - 22 + 4 = $ ?",
+          "options": [
+            "−3",
+            "3",
+            "−11",
+            "41"
+          ],
+          "answer": "−3",
+          "explanation": "−7 + 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A freezer is at −18 °C. It warms by 25 degrees. New temperature?",
+          "options": [
+            "7 °C",
+            "−7 °C",
+            "43 °C",
+            "−43 °C"
+          ],
+          "answer": "7 °C",
+          "explanation": "−18 + 25.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Musah's balance is GH₵35. He spends GH₵60 using credit. What is his balance?",
+          "options": [
+            "−GH₵25",
+            "GH₵25",
+            "GH₵95",
+            "−GH₵95"
+          ],
+          "answer": "−GH₵25",
+          "explanation": "35 − 60.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A diver at −24 m rises 9 m, then dives 15 m. Where is she?",
+          "options": [
+            "−30 m",
+            "−18 m",
+            "−48 m",
+            "0 m"
+          ],
+          "answer": "−30 m",
+          "explanation": "−24 + 9 − 15.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.2.6.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Use counters to explain $-7 + 4$ and $5 + (-9)$. (b) State the rule for adding integers with different signs. (c) The temperature at 5 am was −6 °C. It rose 14 degrees by noon and fell 10 degrees by midnight. Find the noon and midnight temperatures.",
+          "options": [],
+          "answer": "(a) −7 + 4: 7 red and 4 yellow make 4 zero pairs, leaving 3 red = −3. 5 + (−9): 5 yellow and 9 red make 5 zero pairs, leaving 4 red = −4. (b) Subtract the smaller number part from the larger and use the sign of the number with the larger part. (c) Noon: −6 + 14 = 8 °C; midnight: 8 − 10 = −2 °C.",
+          "explanation": "Correct models, the rule and both temperatures earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "zero pairs",
+            "−3",
+            "−4",
+            "larger",
+            "8 °C",
+            "−2 °C"
+          ],
+          "indicator_code": "B6.1.2.6.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$-3 + 8 = $ ?",
+        "options": [
+          "5",
+          "−5",
+          "11",
+          "−11"
+        ],
+        "answer": "5",
+        "explanation": "8 − 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$-2 - 5 = $ ?",
+        "options": [
+          "−7",
+          "3",
+          "−3",
+          "7"
+        ],
+        "answer": "−7",
+        "explanation": "Left 5.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$10 + (-10) = $ ?",
+        "options": [
+          "0",
+          "20",
+          "−20",
+          "100"
+        ],
+        "answer": "0",
+        "explanation": "Opposites.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$-15 + 20$?",
+        "options": [],
+        "answer": "5",
+        "explanation": "20 − 15.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$0 - 13$?",
+        "options": [],
+        "answer": "−13",
+        "explanation": "Left 13.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$-4 + (-4) = 0$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "−8.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$-1 - 1 = -2$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Left 1.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A lift at floor 3 goes down 5 floors, up 2, then down 4. Which floor?",
+        "options": [
+          "−4",
+          "−2",
+          "4",
+          "0"
+        ],
+        "answer": "−4",
+        "explanation": "3 − 5 + 2 − 4.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

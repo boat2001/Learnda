@@ -1,0 +1,22 @@
+﻿.class-resources { display: grid; gap: 1.25rem; min-width: 0; }
+.class-resources > .btn { justify-self: start; }
+.class-resources__categories { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.class-resources__categories a { padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-md); color: var(--ink-soft); background: var(--surface); font-size: 0.85rem; text-decoration: none; }
+.class-resources__categories a[aria-current] { color: var(--ink-blue); background: var(--tint-blue); border-color: var(--primary-color); font-weight: 700; }
+.class-resources__filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; }
+.class-resources__filters label { display: grid; gap: 0.4rem; color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; }
+.class-resources__filters input, .class-resources__filters select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); padding: 0.65rem 0.8rem; }
+.class-resources__empty { display: grid; justify-items: center; text-align: center; gap: 0.75rem; padding: 2rem 1.25rem; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); }
+.class-resources__empty > svg { font-size: 2rem; color: var(--ink-blue); }
+.class-resources__empty h2 { font-size: 1.15rem; margin: 0; }
+.class-resources__empty p { max-width: 32rem; margin: 0; color: var(--ink-soft); }
+.class-resources__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.class-resource { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0.8rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.class-resource > svg { color: var(--ink-blue); font-size: 1.5rem; flex: none; }
+.class-resource > div { flex: 1; min-width: 0; }
+.class-resource h2 { font-size: 1rem; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+.class-resource p { font-size: 0.85rem; color: var(--ink-soft); margin: 0.4rem 0 0; }
+.class-resource .btn { margin-left: auto; font-size: 0.85rem; min-height: 44px; }
+.class-resources__error { color: var(--color-error); }
+.class-resources__count { color: var(--ink-soft); font-size: 0.85rem; margin: 0; }
+@media (max-width: 560px) { .class-resources__filters { grid-template-columns: 1fr; gap: 0.75rem; } }

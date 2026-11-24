@@ -22,12 +22,12 @@ const PRIMARY_ITEMS = [
   { key: "home", name: "Home", path: "/", icon: MdOutlineHome, activeIcon: MdHome, end: true },
   { key: "learn", name: "Learn", path: "/learn", icon: MdOutlineMenuBook, activeIcon: MdMenuBook },
   { key: "practice", name: "Practice", path: "/practice", icon: MdEditNote, activeIcon: MdEditNote, feature: "quizzes" },
-  { key: "arena", name: "Arena", path: "/arena", icon: MdOutlineEmojiEvents, activeIcon: MdEmojiEvents },
+  { key: "arena", name: "Arena", path: "/arena", icon: MdOutlineEmojiEvents, activeIcon: MdEmojiEvents, feature: "quizzes" },
 ];
 
 const MORE_ITEMS = [
-  { key: "progress", name: "My progress", path: "/progress", icon: MdInsights, requiresAuth: true },
-  { key: "files", name: "Past Questions", shortName: "Past Qs", path: "/resources", icon: MdFolderOpen },
+  { key: "progress", name: "My progress", path: "/progress", icon: MdInsights, requiresAuth: true, feature: "quizzes" },
+  { key: "files", name: "Past Questions", shortName: "Past Qs", path: "/resources", icon: MdFolderOpen, feature: "exams" },
   { key: "community", name: "Community", path: "/forum", icon: MdForum, feature: "community", flag: "community" },
   { key: "settings", name: "Settings", path: "/settings", icon: MdSettings },
   { key: "help", name: "Help", path: "/user-manual", icon: MdHelpOutline },

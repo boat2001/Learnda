@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_computing_1_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 1",
+    "topic_title": "Advanced file management",
+    "content_standard_code": "JHS3.1.1.2",
+    "indicator_codes": [
+      "JHS3.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 71–71)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-27T23:31:41.819Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Advanced File Management: Drivers and Hardware",
+      "description": "Learn what device drivers are, how to install, update and roll back drivers, how to safely manage hardware and storage drives, and how to keep files organised, backed up and compressed.",
+      "objectives": [
+        "Explain what a device driver is and why hardware needs one.",
+        "Use Device Manager to view, update, disable and roll back drivers.",
+        "Safely remove external drives and check storage space.",
+        "Apply file management techniques: folder structures, naming, compression and backup."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a device driver?",
+          "paragraphs": [
+            "<p>A <strong>device driver</strong> is a small program that lets the operating system talk to a piece of hardware. Windows does not know by itself how every printer, webcam or graphics card works. The driver translates the operating system's general instructions (\"print this page\") into the exact signals that one device understands.</p>",
+            "<p>Without the right driver, a device may not work at all, or may work badly. For example, a new printer may appear as \"Unknown device\", or a screen may be stuck at a low resolution with large, blurred icons until the graphics driver is installed.</p>",
+            "<p>Many devices are <strong>plug and play</strong>: when you connect a mouse or flash drive, Windows finds a suitable driver automatically. Other devices, such as some printers and scanners, come with a driver on a CD or as a download from the maker's website.</p>"
+          ]
+        },
+        {
+          "heading": "Managing drivers with Device Manager",
+          "paragraphs": [
+            "<p>In Windows, <strong>Device Manager</strong> lists every piece of hardware in the computer. Open it by right-clicking the Start button and choosing <em>Device Manager</em>. Devices are grouped: Display adapters, Keyboards, Network adapters, Printers and so on.</p>",
+            "<p>A <strong>yellow triangle with an exclamation mark</strong> beside a device means there is a problem, usually a missing or faulty driver. Right-click the device to see these options:</p><ul><li><strong>Update driver</strong> – search for and install a newer driver.</li><li><strong>Disable device</strong> – switch the device off without removing it.</li><li><strong>Uninstall device</strong> – remove the device and its driver (it may be found again after a restart).</li><li><strong>Properties → Driver → Roll Back Driver</strong> – return to the previous driver if a new one causes problems.</li></ul>",
+            "<p><strong>Worked example:</strong> After an update, the Wi-Fi on Yaw's laptop stops working. He opens Device Manager, expands <em>Network adapters</em>, opens the Wi-Fi adapter's Properties, and on the Driver tab clicks <em>Roll Back Driver</em>. After a restart, the old driver is back and Wi-Fi works again.</p>"
+          ]
+        },
+        {
+          "heading": "Managing drives and storage",
+          "paragraphs": [
+            "<p>Open <strong>File Explorer → This PC</strong> to see all drives: the main drive (usually C:), other partitions, DVD drives, flash drives and external hard disks. Each drive shows a bar of used and free space; a red bar warns that the drive is almost full.</p>",
+            "<p>Good habits with drives:</p><ul><li><strong>Safely remove</strong> a flash drive or external disk before unplugging it: click the USB icon in the notification area and choose <em>Eject</em>. Pulling it out while files are being written can corrupt them.</li><li><strong>Free up space</strong> using Disk Cleanup or Storage settings to delete temporary files and empty the Recycle Bin.</li><li><strong>Scan</strong> external drives with antivirus software before opening files from them.</li><li><strong>Format</strong> a drive only when you want to erase everything on it, because formatting deletes all its files.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Advanced file management techniques",
+          "paragraphs": [
+            "<p>As your files grow, use these techniques to keep them under control:</p><ul><li><strong>Folder structure</strong> – group files into folders and sub-folders, for example <code>Documents\\JHS3\\Computing\\Term1</code>.</li><li><strong>Clear file names</strong> – include the subject, topic and date, such as <code>Science_Project_2026-03-14.docx</code>, so files sort in order.</li><li><strong>Compression</strong> – right-click files and choose <em>Compress to ZIP file</em> to make one smaller file that is easier to email; <em>Extract All</em> opens it again.</li><li><strong>Search and sort</strong> – use the search box in File Explorer and sort by name, date or size to find files quickly.</li><li><strong>Backup</strong> – keep a second copy on a flash drive, external disk or cloud storage, so a broken computer does not mean lost work.</li></ul>",
+            "<p>You can also check a file's <strong>properties</strong> (right-click → Properties) to see its size, type, location and the dates it was created and changed, and to make it <strong>read-only</strong> so it cannot be changed by mistake.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Device driver",
+          "meaning": "A program that lets the operating system communicate with a hardware device."
+        },
+        {
+          "term": "Plug and play",
+          "meaning": "A device that the computer recognises and sets up automatically when connected."
+        },
+        {
+          "term": "Device Manager",
+          "meaning": "The Windows tool that lists hardware and lets you manage drivers."
+        },
+        {
+          "term": "Roll back driver",
+          "meaning": "Return to the previously installed driver when a new one causes problems."
+        },
+        {
+          "term": "Safely remove (eject)",
+          "meaning": "Prepare an external drive for unplugging so no data is damaged."
+        },
+        {
+          "term": "Compression",
+          "meaning": "Making files smaller, for example by putting them in a ZIP file."
+        },
+        {
+          "term": "Backup",
+          "meaning": "An extra copy of files kept in a different place."
+        }
+      ],
+      "summary_points": [
+        "A device driver lets the operating system control a piece of hardware.",
+        "Device Manager shows hardware; a yellow warning sign means a driver problem.",
+        "Drivers can be updated, disabled, uninstalled or rolled back.",
+        "Always eject external drives before unplugging them, and format only to erase.",
+        "Use folders, clear names, ZIP compression and backups to manage files well."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does a device driver do?",
+          "options": [
+            "Lets the operating system communicate with hardware",
+            "Removes viruses",
+            "Makes the screen brighter",
+            "Connects to the Internet"
+          ],
+          "answer": "Lets the operating system communicate with hardware",
+          "explanation": "A driver translates the operating system's instructions for one particular device."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A yellow warning sign beside a device in Device Manager usually means there is a driver problem.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The yellow triangle marks a device that is not working properly, often because of its driver."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which Device Manager option returns a device to its previous driver?",
+          "options": [],
+          "answer": "Roll Back Driver",
+          "explanation": "Roll Back Driver reinstalls the driver that was used before the latest update."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should you eject a flash drive before unplugging it?",
+          "options": [
+            "To avoid corrupting files still being written",
+            "To make it charge",
+            "To delete viruses",
+            "To format it"
+          ],
+          "answer": "To avoid corrupting files still being written",
+          "explanation": "Ejecting finishes all writing so no file is left half-saved."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which action makes several files into one smaller file for emailing?",
+          "options": [
+            "Compress to ZIP file",
+            "Format",
+            "Rename",
+            "Disable device"
+          ],
+          "answer": "Compress to ZIP file",
+          "explanation": "ZIP compression bundles files together and reduces their size."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Drivers, Hardware and File Management",
+      "description": "Ten questions, some in BECE style, on device drivers, Device Manager, drives and file management techniques.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A program that enables an operating system to control a printer is called a:",
+          "options": [
+            "device driver",
+            "compiler",
+            "spreadsheet",
+            "browser"
+          ],
+          "answer": "device driver",
+          "explanation": "Drivers let the operating system send instructions to particular hardware.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which Windows tool is used to see and update hardware drivers?",
+          "options": [
+            "Device Manager",
+            "Paint",
+            "Notepad",
+            "Calculator"
+          ],
+          "answer": "Device Manager",
+          "explanation": "Device Manager lists the hardware and offers driver options.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Formatting a flash drive deletes all the files on it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Formatting prepares the drive afresh and erases everything stored on it.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A mouse works immediately after it is plugged in, without installing anything. This is because it is:",
+          "options": [
+            "plug and play",
+            "read-only",
+            "compressed",
+            "formatted"
+          ],
+          "answer": "plug and play",
+          "explanation": "Plug-and-play devices are detected and set up automatically by the operating system.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "After installing a new graphics driver, Efua's screen flickers. The quickest fix in Device Manager is to:",
+          "options": [
+            "roll back the driver",
+            "format drive C:",
+            "compress the driver",
+            "rename the device"
+          ],
+          "answer": "roll back the driver",
+          "explanation": "Rolling back returns to the driver that worked before the update.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which file name is best for organising and sorting work?",
+          "options": [
+            "Maths_Homework_2026-02-10.docx",
+            "doc1.docx",
+            "new new final.docx",
+            "asdf.docx"
+          ],
+          "answer": "Maths_Homework_2026-02-10.docx",
+          "explanation": "It names the subject, the task and the date, so it is easy to find and sort.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In File Explorer, a drive's storage bar has turned red. This means:",
+          "options": [
+            "the drive is almost full",
+            "the drive has a virus",
+            "the drive is read-only",
+            "the driver is missing"
+          ],
+          "answer": "the drive is almost full",
+          "explanation": "Windows shows the bar in red when free space is running low.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Setting a file to read-only stops it from being changed by mistake.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "A read-only file can be opened but not saved over without removing the setting.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A new printer is connected to the school office computer but it shows as \"Unknown device\" and will not print. (a) What is the likely cause? (b) Describe the steps you would take to fix it.",
+          "options": [],
+          "answer": "(a) The printer's device driver is missing or not installed. (b) Open Device Manager, find the unknown device (marked with a yellow warning), right-click and choose Update driver, or download the correct driver from the printer maker's website or install it from the CD, then restart the computer and print a test page.",
+          "explanation": "An unknown device means the operating system has no driver to control it.",
+          "difficulty": "hard",
+          "keywords": [
+            "driver",
+            "Device Manager",
+            "update driver",
+            "manufacturer website",
+            "restart",
+            "test page"
+          ],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "State four file management techniques that would help a JHS3 learner keep a year's schoolwork safe and easy to find.",
+          "options": [],
+          "answer": "Any four: create folders and sub-folders by subject and term; give files clear names with subject and date; back up files to a flash drive, external disk or cloud storage; compress old files into ZIP files; use search and sorting in File Explorer; delete unwanted files; scan external drives for viruses.",
+          "explanation": "Organising, naming, backing up and compressing all make files safer and easier to find.",
+          "difficulty": "hard",
+          "keywords": [
+            "folders",
+            "file names",
+            "backup",
+            "compress",
+            "search",
+            "sort"
+          ],
+          "indicator_code": "JHS3.1.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A yellow triangle beside a device in Device Manager shows:",
+        "options": [
+          "a problem with the device",
+          "the device is new",
+          "the device is a printer",
+          "the device is switched off"
+        ],
+        "answer": "a problem with the device",
+        "explanation": "The warning sign marks a device that is not working properly.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which action reopens the files inside a ZIP file?",
+        "options": [
+          "Extract All",
+          "Eject",
+          "Format",
+          "Roll Back"
+        ],
+        "answer": "Extract All",
+        "explanation": "Extract All takes the files out of the compressed folder.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where can you usually download the correct driver for a new scanner?",
+        "options": [
+          "The scanner maker's website",
+          "A social media page",
+          "The Recycle Bin",
+          "A spreadsheet"
+        ],
+        "answer": "The scanner maker's website",
+        "explanation": "Manufacturers publish official drivers for their devices.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What is the usual letter of the main Windows drive?",
+        "options": [],
+        "answer": "C",
+        "explanation": "Windows is normally installed on drive C:.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What do we call an extra copy of files kept in another place?",
+        "options": [],
+        "answer": "Backup",
+        "explanation": "A backup protects work if the original is lost.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Every device needs a driver CD before Windows can use it.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Plug-and-play devices are set up automatically without a CD.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Disabling a device in Device Manager switches it off without removing it.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "A disabled device stays listed and can be enabled again.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Kojo has 30 photos (90 MB) to email, but the limit is 25 MB per email. Compressing them to a ZIP file reduces them to about 80 MB. What should he do?",
+        "options": [
+          "Upload them to cloud storage and email a share link",
+          "Format his flash drive",
+          "Roll back his email driver",
+          "Rename the photos"
+        ],
+        "answer": "Upload them to cloud storage and email a share link",
+        "explanation": "Even compressed, the files are too large to attach, so sharing a cloud link is the practical solution.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

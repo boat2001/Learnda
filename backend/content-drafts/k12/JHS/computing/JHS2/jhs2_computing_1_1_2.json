@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_computing_1_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 1",
+    "topic_title": "Desktop features and drive management",
+    "content_standard_code": "JHS2.1.1.2",
+    "indicator_codes": [
+      "JHS2.1.1.2.1",
+      "JHS2.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 54–54)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-22T04:34:09.251Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Desktop Features and Drive Management",
+      "description": "Explore the Charms bar of Windows 8 and its equivalents in current Windows, and practise drive management: viewing drives, checking space, formatting, partitions, cleanup, optimisation and safe removal.",
+      "objectives": [
+        "Describe the Charms bar and where its functions are found in newer Windows versions.",
+        "Identify drives and drive letters and check capacity and free space.",
+        "Explain formatting and partitions and use Disk Management safely.",
+        "Maintain drives with Disk Cleanup and optimisation, and remove USB drives safely."
+      ],
+      "chunks": [
+        {
+          "heading": "The Charms bar",
+          "paragraphs": [
+            "<p>In <strong>Windows 8 and 8.1</strong>, the <strong>Charms bar</strong> appeared on the right edge of the screen (Windows key + C, or swiping in from the right on touchscreens). It had five \"charms\":</p><ul><li><strong>Search</strong> – find apps, files and settings.</li><li><strong>Share</strong> – send content to email or other apps.</li><li><strong>Start</strong> – go to the Start screen.</li><li><strong>Devices</strong> – printers, projectors and second screens.</li><li><strong>Settings</strong> – volume, network, power and PC settings.</li></ul><p>From Windows 10 onward, the Charms bar was removed. Its functions moved to the <strong>Start menu and search box</strong>, the <strong>Share</strong> button inside apps, <strong>Settings</strong> (Windows key + I), <strong>Quick Settings/Action Center</strong> (Wi-Fi, volume, brightness) and <strong>Project</strong> (Windows key + P). Knowing this helps when you meet older computers still running Windows 8.</p>"
+          ]
+        },
+        {
+          "heading": "Drives and drive letters",
+          "paragraphs": [
+            "<p>Open <strong>File Explorer → This PC</strong> to see drives. Each drive gets a <strong>letter</strong>:</p><ul><li><strong>C:</strong> – usually the main drive with Windows and programs.</li><li><strong>D:, E:…</strong> – other partitions, DVD drives, USB flash drives and memory cards.</li></ul><p>Right-click a drive → <strong>Properties</strong> to see total capacity, used space and free space. Example: a 500 GB drive with 375 GB used has 125 GB free, which is 25%. Keep at least 10–15% free so the computer runs smoothly.</p>"
+          ]
+        },
+        {
+          "heading": "Formatting and partitions",
+          "paragraphs": [
+            "<ul><li><strong>Formatting</strong> prepares a drive to store files using a file system (NTFS for Windows drives; FAT32 or exFAT for flash drives used on many devices). <strong>Formatting erases all data</strong> on that drive – back up first.</li><li>A <strong>partition</strong> divides one physical drive into separate sections, each with its own letter (e.g. C: for Windows and D: for data).</li><li><strong>Disk Management</strong> (right-click Start → Disk Management) shows all disks and partitions and lets authorised users create, format, resize or change drive letters. Only do this with teacher supervision – mistakes can delete data.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Maintaining drives",
+          "paragraphs": [
+            "<ul><li><strong>Disk Cleanup / Storage Sense:</strong> removes temporary files, emptied Recycle Bin items and old update files to free space.</li><li><strong>Optimise Drives:</strong> <em>defragments</em> hard disks (rearranges scattered file pieces for faster reading). SSDs are not defragmented; Windows sends them a different optimisation (TRIM).</li><li><strong>Error checking:</strong> Properties → Tools → Check scans for drive errors.</li><li><strong>Safely remove USB drives:</strong> click \"Safely Remove Hardware and Eject Media\" (or right-click the drive → Eject) before unplugging, to avoid corrupting files.</li><li><strong>Back up</strong> important files to another drive or the cloud.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Charms bar",
+          "meaning": "Windows 8 side menu with Search, Share, Start, Devices and Settings."
+        },
+        {
+          "term": "Drive letter",
+          "meaning": "Letter identifying a drive, e.g. C:."
+        },
+        {
+          "term": "Formatting",
+          "meaning": "Preparing a drive with a file system; erases existing data."
+        },
+        {
+          "term": "Partition",
+          "meaning": "A separate section of a physical drive."
+        },
+        {
+          "term": "Defragmentation",
+          "meaning": "Rearranging scattered file pieces on a hard disk for faster access."
+        }
+      ],
+      "summary_points": [
+        "The Charms bar (Windows 8) had Search, Share, Start, Devices and Settings; newer Windows uses Start, Settings and Quick Settings.",
+        "Drives have letters; check space in Properties.",
+        "Formatting erases data; partitions divide drives; use Disk Management carefully.",
+        "Clean up, optimise, check errors, eject USB drives safely and back up."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which shortcut opened the Charms bar in Windows 8?",
+          "options": [
+            "Windows key + C",
+            "Ctrl + C",
+            "Alt + F4",
+            "Windows key + L"
+          ],
+          "answer": "Windows key + C",
+          "explanation": "Charms."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which drive letter usually holds Windows?",
+          "options": [
+            "C:",
+            "A:",
+            "Z:",
+            "E:"
+          ],
+          "answer": "C:",
+          "explanation": "System drive."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Formatting a drive erases the data stored on it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Back up first."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A 256 GB drive has 64 GB free. What percentage is free?",
+          "options": [],
+          "answer": "25%",
+          "explanation": "64 ÷ 256 × 100."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What should you do before unplugging a USB flash drive?",
+          "options": [
+            "Eject it safely",
+            "Format it",
+            "Defragment it",
+            "Rename it"
+          ],
+          "answer": "Eject it safely",
+          "explanation": "Avoid corruption."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Charms Bar and Drive Management",
+      "description": "Ten BECE-style questions on the Charms bar and managing drives.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these was NOT one of the five Windows 8 charms?",
+          "options": [
+            "Print",
+            "Search",
+            "Share",
+            "Devices"
+          ],
+          "answer": "Print",
+          "explanation": "Charms: Search, Share, Start, Devices, Settings.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which charm was used to send output to a projector or printer?",
+          "options": [
+            "Devices",
+            "Share",
+            "Search",
+            "Start"
+          ],
+          "answer": "Devices",
+          "explanation": "Connected devices.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In Windows 10 and 11, which shortcut opens Settings, replacing the Settings charm?",
+          "options": [
+            "Windows key + I",
+            "Windows key + C",
+            "Ctrl + S",
+            "F5"
+          ],
+          "answer": "Windows key + I",
+          "explanation": "Settings app.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The Charms bar is still the main menu in Windows 11.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Removed after Windows 8.1.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where can you see a drive's capacity and free space?",
+          "options": [
+            "Right-click the drive → Properties",
+            "The Recycle Bin",
+            "Notepad",
+            "The taskbar clock"
+          ],
+          "answer": "Right-click the drive → Properties",
+          "explanation": "Drive details.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 1 TB drive (1,024 GB) has 768 GB used. How much is free?",
+          "options": [
+            "256 GB",
+            "768 GB",
+            "232 GB",
+            "1,000 GB"
+          ],
+          "answer": "256 GB",
+          "explanation": "1,024 − 768.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Dividing one physical hard disk into C: and D: is called:",
+          "options": [
+            "partitioning",
+            "defragmenting",
+            "ejecting",
+            "zipping"
+          ],
+          "answer": "partitioning",
+          "explanation": "Sections.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which tool removes temporary files to free space?",
+          "options": [
+            "Disk Cleanup (Storage Sense)",
+            "Disk Management format",
+            "Paint",
+            "Calculator"
+          ],
+          "answer": "Disk Cleanup (Storage Sense)",
+          "explanation": "Free space.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should an SSD not be defragmented like a hard disk?",
+          "options": [
+            "It has no moving parts, so defragmentation gives no speed benefit and causes extra wear",
+            "It is too small",
+            "It has no files",
+            "It uses CDs"
+          ],
+          "answer": "It has no moving parts, so defragmentation gives no speed benefit and causes extra wear",
+          "explanation": "Different optimisation.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name the five charms of the Windows 8 Charms bar and state where each function is found in Windows 10/11. (b) Describe how to check the free space on drive C: and calculate the percentage free if C: is 240 GB and 60 GB is free. (c) Explain formatting and partitioning, and one precaution before each. (d) Describe three ways to keep drives healthy.",
+          "options": [],
+          "answer": "(a) Search – Start menu search box; Share – Share button inside apps/File Explorer; Start – Start button/menu; Devices – Settings → Bluetooth & devices and Project (Windows + P); Settings – Settings app (Windows + I) and Quick Settings. (b) Open File Explorer → This PC, right-click C: → Properties to see capacity and free space. 60 ÷ 240 × 100 = 25% free. (c) Formatting prepares a drive with a file system and erases all its data – back up first. Partitioning divides one physical drive into separate sections with their own letters – back up and get supervision, since errors can delete data. (d) Run Disk Cleanup/Storage Sense; optimise (defragment hard disks, TRIM for SSDs); check for errors; keep 10–15% free space; eject USB drives safely; back up regularly; scan for viruses.",
+          "explanation": "Accurate charms mapping, calculation and maintenance.",
+          "difficulty": "hard",
+          "keywords": [
+            "Search",
+            "Share",
+            "Start",
+            "Devices",
+            "Settings",
+            "Properties",
+            "25%",
+            "format erases",
+            "partition",
+            "Disk Cleanup",
+            "optimise",
+            "eject"
+          ],
+          "indicator_code": "JHS2.1.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The Charms bar first appeared in:",
+        "options": [
+          "Windows 8",
+          "Windows XP",
+          "Windows 11",
+          "Windows 95"
+        ],
+        "answer": "Windows 8",
+        "explanation": "2012.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "File system commonly used for Windows system drives:",
+        "options": [
+          "NTFS",
+          "MP3",
+          "HTML",
+          "JPEG"
+        ],
+        "answer": "NTFS",
+        "explanation": "Windows.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Tool to create or resize partitions:",
+        "options": [
+          "Disk Management",
+          "WordPad",
+          "Snipping Tool",
+          "Calculator"
+        ],
+        "answer": "Disk Management",
+        "explanation": "Drive tool.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Free space on a 100 GB drive with 85 GB used?",
+        "options": [],
+        "answer": "15 GB",
+        "explanation": "100 − 85.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Rearranging scattered file pieces on a hard disk?",
+        "options": [],
+        "answer": "Defragmentation",
+        "explanation": "Optimisation.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Unplugging a USB drive while copying can corrupt files.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Eject first.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Formatting is a safe way to free space without losing files.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It erases data.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A laptop is slow and C: has only 2% free. Suggest two actions.",
+        "options": [],
+        "answer": "Run Disk Cleanup and move or delete unneeded large files (also uninstall unused programs, back up to external drive)",
+        "explanation": "Free space.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_computing_5_3_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 2",
+    "topic_title": "Working in Microsoft Excel",
+    "content_standard_code": "B6.5.3.1",
+    "indicator_codes": [
+      "B6.5.3.1.1",
+      "B6.5.3.1.2",
+      "B6.5.3.1.3",
+      "B6.5.3.1.4",
+      "B6.5.3.1.5",
+      "B6.5.3.1.6",
+      "B6.5.3.1.7"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 62–63)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T02:40:56.117Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Working in Microsoft Excel",
+      "description": "Create and format worksheets in Excel 2016: use the Home ribbon, enter data, write formulas and functions, insert and delete rows and columns, change the look of data, manage workbooks and print.",
+      "objectives": [
+        "Use the Clipboard, Font, Alignment, Number, Styles and Editing groups on the Home ribbon.",
+        "Create a basic worksheet with headings and data.",
+        "Perform calculations with formulas and functions.",
+        "Modify a worksheet by inserting, deleting and resizing rows and columns.",
+        "Change the appearance of data with formatting and conditional formatting.",
+        "Manage workbooks: save, rename and add sheets.",
+        "Set up and print a worksheet."
+      ],
+      "chunks": [
+        {
+          "heading": "The Home ribbon in Excel",
+          "paragraphs": [
+            "<ul><li><strong>Clipboard</strong>: Cut, Copy, Paste, Format Painter.</li><li><strong>Font</strong>: font, size, bold, borders, fill colour, font colour.</li><li><strong>Alignment</strong>: left/centre/right, top/middle/bottom, <strong>Wrap Text</strong>, <strong>Merge &amp; Center</strong>.</li><li><strong>Number</strong>: General, Number, Currency, Percentage, Date, decimal places.</li><li><strong>Styles</strong>: Conditional Formatting, Format as Table, Cell Styles.</li><li><strong>Cells</strong>: Insert, Delete, Format (row height, column width).</li><li><strong>Editing</strong>: AutoSum (Σ), Fill, Clear, Sort &amp; Filter, Find &amp; Select.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Creating a worksheet and calculating",
+          "paragraphs": [
+            "<p>Example: a class tuck-shop sales sheet.</p><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>1</td><td>Item</td><td>Price (GH₵)</td><td>Qty sold</td><td>Amount</td></tr><tr><td>2</td><td>Bread</td><td>5</td><td>12</td><td><code>=B2*C2</code> → 60</td></tr><tr><td>3</td><td>Biscuit</td><td>2</td><td>30</td><td><code>=B3*C3</code> → 60</td></tr><tr><td>4</td><td>Water</td><td>1</td><td>45</td><td><code>=B4*C4</code> → 45</td></tr><tr><td>5</td><td>Total</td><td></td><td><code>=SUM(C2:C4)</code> → 87</td><td><code>=SUM(D2:D4)</code> → 165</td></tr></table><p>Every formula begins with <strong>=</strong>. Operators: + − * / and ^. Functions: <code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>, <code>MIN</code>, <code>COUNT</code>. Drag the <strong>fill handle</strong> (small square at the bottom-right of a cell) to copy a formula down.</p>"
+          ]
+        },
+        {
+          "heading": "Modifying a worksheet and its appearance",
+          "paragraphs": [
+            "<ul><li><strong>Insert</strong> a row or column: right-click the row number or column letter → Insert. <strong>Delete</strong> the same way.</li><li><strong>Resize</strong>: drag the border between column letters, or double-click it to AutoFit.</li><li><strong>Edit</strong> a cell: double-click or press F2.</li><li><strong>Appearance</strong>: bold headings, Merge &amp; Center a title across A1:D1, add borders, fill colour, Currency format for prices, <strong>Conditional Formatting</strong> to colour amounts above 50 green, or <strong>Format as Table</strong>.</li><li><strong>Sort</strong> items from A to Z or largest to smallest.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Managing workbooks and printing",
+          "paragraphs": [
+            "<ul><li><strong>Save</strong> (Ctrl+S) with a clear name, e.g. <em>Tuck shop Term 1.xlsx</em>.</li><li><strong>Sheets</strong>: click <strong>+</strong> to add; double-click a tab to rename (e.g. <em>Week 1</em>); right-click → Delete, Move or Copy, Tab Colour.</li><li><strong>Page Layout</strong> ribbon: Orientation, Margins, Print Area, <strong>Print Titles</strong> (repeat headings), Scale to Fit.</li><li><strong>Print</strong> (Ctrl+P): check the <strong>Print Preview</strong>, choose copies, print active sheet or selection, and use <em>Fit Sheet on One Page</em> if needed.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "formula",
+          "meaning": "a calculation in a cell that starts with ="
+        },
+        {
+          "term": "function",
+          "meaning": "a built-in formula such as SUM or AVERAGE"
+        },
+        {
+          "term": "range",
+          "meaning": "a group of cells, e.g. B2:B10"
+        },
+        {
+          "term": "fill handle",
+          "meaning": "the small square used to copy a cell's content down or across"
+        },
+        {
+          "term": "Merge & Center",
+          "meaning": "joins cells into one and centres the text"
+        },
+        {
+          "term": "conditional formatting",
+          "meaning": "changing a cell's look automatically when it meets a rule"
+        },
+        {
+          "term": "Print Area",
+          "meaning": "the part of a sheet chosen for printing"
+        }
+      ],
+      "summary_points": [
+        "The Home ribbon formats, aligns and edits data.",
+        "Formulas start with =; functions like SUM and AVERAGE work on ranges.",
+        "Insert, delete and resize rows and columns to modify a sheet.",
+        "Borders, Currency format and conditional formatting improve appearance.",
+        "Rename sheets, save often, and check Print Preview before printing."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Every Excel formula begins with:",
+          "options": [
+            "=",
+            "+",
+            "#",
+            "$"
+          ],
+          "answer": "=",
+          "explanation": "Equals sign."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write a formula to add the values in A1 to A5.",
+          "options": [],
+          "answer": "=SUM(A1:A5)",
+          "explanation": "SUM over a range."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Double-clicking a sheet tab lets you rename it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Rename the sheet."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which tool joins A1:D1 into one cell with the title centred?",
+          "options": [
+            "Merge & Center",
+            "Wrap Text",
+            "AutoSum",
+            "Sort"
+          ],
+          "answer": "Merge & Center",
+          "explanation": "Merge & Center."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Working in Excel",
+      "description": "Eleven questions on the Home ribbon, creating and calculating, modifying and formatting, managing workbooks and printing.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which Home ribbon group has Wrap Text and Merge & Center?",
+          "options": [
+            "Alignment",
+            "Font",
+            "Clipboard",
+            "Number"
+          ],
+          "answer": "Alignment",
+          "explanation": "Alignment group.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The Σ AutoSum button is in which group?",
+          "options": [
+            "Editing",
+            "Font",
+            "Styles",
+            "Clipboard"
+          ],
+          "answer": "Editing",
+          "explanation": "Editing.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Describe how to create a worksheet that lists five pupils and their marks in Maths and English.",
+          "options": [],
+          "answer": "Open Excel, type headings Name, Maths, English in A1, B1 and C1; type the five names in A2 to A6 and their marks in columns B and C; make the headings bold; save the workbook with a clear name.",
+          "explanation": "Headings, data, formatting, save.",
+          "difficulty": "medium",
+          "keywords": [
+            "headings",
+            "name",
+            "marks",
+            "cells",
+            "save"
+          ],
+          "indicator_code": "B6.5.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Price is in B2 and quantity in C2. Which formula gives the amount?",
+          "options": [
+            "=B2*C2",
+            "=B2+C2",
+            "B2*C2",
+            "=SUM(B2)"
+          ],
+          "answer": "=B2*C2",
+          "explanation": "Multiply, starting with =.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Marks are in B2:B31. Which formula finds the class average?",
+          "options": [
+            "=AVERAGE(B2:B31)",
+            "=MAX(B2:B31)",
+            "=COUNT(B2)",
+            "=B2/B31"
+          ],
+          "answer": "=AVERAGE(B2:B31)",
+          "explanation": "AVERAGE.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Akosua forgot a pupil between rows 4 and 5. She should right-click row 5 and choose:",
+          "options": [
+            "Insert",
+            "Delete",
+            "Hide",
+            "Clear contents"
+          ],
+          "answer": "Insert",
+          "explanation": "Insert a new row.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Double-clicking the border between column letters AutoFits the column width.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "AutoFit.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The teacher wants all marks below 40 shown in red automatically. She should use:",
+          "options": [
+            "Conditional Formatting",
+            "Merge & Center",
+            "Print Titles",
+            "Rename sheet"
+          ],
+          "answer": "Conditional Formatting",
+          "explanation": "Rule-based formatting.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Prices should show as GH₵5.00. Which Number format?",
+          "options": [
+            "Currency",
+            "Percentage",
+            "Date",
+            "Text"
+          ],
+          "answer": "Currency",
+          "explanation": "Money format.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kwame wants a new sheet for 'Week 2' in the same workbook. He should:",
+          "options": [
+            "Click + and rename the new tab",
+            "Open a new computer",
+            "Delete Sheet1",
+            "Print the workbook"
+          ],
+          "answer": "Click + and rename the new tab",
+          "explanation": "Add and rename sheets.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.6"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A sheet prints on three pages but must fit on one. In Print settings choose:",
+          "options": [
+            "Fit Sheet on One Page",
+            "No Scaling",
+            "Print Comments",
+            "Landscape only with 5 copies"
+          ],
+          "answer": "Fit Sheet on One Page",
+          "explanation": "Scale to fit.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.5.3.1.7"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "B2:B9 is called a:",
+        "options": [
+          "range",
+          "chart",
+          "tab",
+          "ribbon"
+        ],
+        "answer": "range",
+        "explanation": "Range.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The fill handle copies a formula to nearby cells.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Drag it.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Value of =5*4+2 ?",
+        "options": [],
+        "answer": "22",
+        "explanation": "20 + 2.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Function counting cells with numbers:",
+        "options": [
+          "COUNT",
+          "SUM",
+          "MAX",
+          "MIN"
+        ],
+        "answer": "COUNT",
+        "explanation": "COUNT.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Print Preview shows how the sheet will look on paper.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Check before printing.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Key to edit the active cell:",
+        "options": [
+          "F2",
+          "F5",
+          "F12",
+          "Esc"
+        ],
+        "answer": "F2",
+        "explanation": "F2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Highest mark in C2:C40?",
+        "options": [
+          "=MAX(C2:C40)",
+          "=MIN(C2:C40)",
+          "=SUM(C2:C40)",
+          "=C40"
+        ],
+        "answer": "=MAX(C2:C40)",
+        "explanation": "MAX.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Headings should repeat on every printed page. Use:",
+        "options": [
+          "Print Titles",
+          "Merge & Center",
+          "AutoSum",
+          "Wrap Text"
+        ],
+        "answer": "Print Titles",
+        "explanation": "Page Layout → Print Titles.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

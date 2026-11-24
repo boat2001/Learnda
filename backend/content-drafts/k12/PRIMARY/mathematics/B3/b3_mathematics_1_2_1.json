@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b3_mathematics_1_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Adding and subtracting within 1000",
+    "content_standard_code": "B3.1.2.1",
+    "indicator_codes": [
+      "B3.1.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS LOWER PRIMARY B1-B3 (pages 69–69)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "MATHEMATICS TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/MATHEMATICS-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:40:59.802Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Adding and Subtracting within 1000",
+      "description": "Use the column method to add and subtract three-digit numbers, including carrying and borrowing.",
+      "objectives": [
+        "Add three-digit numbers in columns, carrying when needed.",
+        "Subtract three-digit numbers in columns, regrouping when needed.",
+        "Check answers by using the inverse operation."
+      ],
+      "chunks": [
+        {
+          "heading": "Column addition",
+          "paragraphs": [
+            "<p>Line up hundreds, tens and ones.</p><p><code>&nbsp;&nbsp;368<br>+ 457<br>-----<br>&nbsp;&nbsp;825</code></p><p>Ones 8 + 7 = 15: write 5, carry 1. Tens 6 + 5 + 1 = 12: write 2, carry 1. Hundreds 3 + 4 + 1 = 8.</p>"
+          ]
+        },
+        {
+          "heading": "Column subtraction",
+          "paragraphs": [
+            "<p><code>&nbsp;&nbsp;642<br>− 278<br>-----<br>&nbsp;&nbsp;364</code></p><p>2 − 8: borrow a ten → 12 − 8 = 4. Tens now 3 − 7: borrow a hundred → 13 − 7 = 6. Hundreds 5 − 2 = 3.</p>"
+          ]
+        },
+        {
+          "heading": "Checking your answer",
+          "paragraphs": [
+            "<p>Check subtraction by adding: 364 + 278 = 642 ✓.</p><p>Check addition by subtracting: 825 − 457 = 368 ✓.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "column method",
+          "meaning": "writing numbers in place-value columns to calculate"
+        },
+        {
+          "term": "carry",
+          "meaning": "move 10 of a place into the next column"
+        },
+        {
+          "term": "borrow (regroup)",
+          "meaning": "exchange 1 from a bigger place for 10 of the next smaller"
+        },
+        {
+          "term": "inverse",
+          "meaning": "the opposite operation that undoes another"
+        }
+      ],
+      "summary_points": [
+        "Line up digits by place value.",
+        "Start from the ones column.",
+        "Carry when a column adds to 10 or more.",
+        "Borrow when the top digit is smaller.",
+        "Check with the inverse operation."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 245 + 132?",
+          "options": [
+            "367",
+            "387",
+            "377",
+            "113"
+          ],
+          "answer": "377",
+          "explanation": "No carrying."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 500 − 125?",
+          "options": [
+            "425",
+            "375",
+            "385",
+            "625"
+          ],
+          "answer": "375",
+          "explanation": "Borrow twice."
+        },
+        {
+          "type": "true_false",
+          "prompt": "199 + 1 = 200",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Carry through."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is 736 − 214?",
+          "options": [],
+          "answer": "522",
+          "explanation": "No borrowing."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Adding and Subtracting within 1000",
+      "description": "10 questions on adding and subtracting within 1000.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 456 + 278?",
+          "options": [
+            "724",
+            "734",
+            "634",
+            "744"
+          ],
+          "answer": "734",
+          "explanation": "Carry twice.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 389 + 405?",
+          "options": [
+            "794",
+            "784",
+            "894",
+            "704"
+          ],
+          "answer": "794",
+          "explanation": "Carry once.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 803 − 456?",
+          "options": [
+            "453",
+            "357",
+            "347",
+            "447"
+          ],
+          "answer": "347",
+          "explanation": "Borrow across 0.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 925 − 318?",
+          "options": [
+            "607",
+            "617",
+            "613",
+            "707"
+          ],
+          "answer": "607",
+          "explanation": "Borrow a ten.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When the ones add to 14, you write 4 and carry 1 ten.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "14 = 1 ten 4 ones.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which addition checks 610 − 245 = 365?",
+          "options": [
+            "365 − 245",
+            "365 + 245",
+            "610 + 245",
+            "245 − 365"
+          ],
+          "answer": "365 + 245",
+          "explanation": "Inverse.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A school has 487 boys and 395 girls. How many pupils?",
+          "options": [
+            "882",
+            "782",
+            "872",
+            "92"
+          ],
+          "answer": "882",
+          "explanation": "487 + 395.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A farmer harvested 720 oranges and sold 465. How many are left?",
+          "options": [
+            "345",
+            "265",
+            "255",
+            "1185"
+          ],
+          "answer": "255",
+          "explanation": "720 − 465.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "632 − 199 = 433",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "433 + 199 = 632.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B3.1.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Explain each step of 504 − 267.",
+          "options": [],
+          "answer": "Ones: 4 − 7 cannot be done; tens is 0, so borrow from hundreds: 5 hundreds become 4, tens become 10, then borrow a ten: tens 9, ones 14. 14 − 7 = 7, 9 − 6 = 3, 4 − 2 = 2. Answer 237.",
+          "explanation": "Correct regrouping steps.",
+          "difficulty": "hard",
+          "keywords": [
+            "borrow",
+            "237",
+            "hundreds"
+          ],
+          "indicator_code": "B3.1.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "short_answer",
+        "prompt": "300 + 400 = ?",
+        "options": [],
+        "answer": "700",
+        "explanation": "Hundreds.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "1000 − 1 = ?",
+        "options": [],
+        "answer": "999",
+        "explanation": "Count back.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 555 + 445?",
+        "options": [
+          "990",
+          "900",
+          "1100",
+          "1000"
+        ],
+        "answer": "1000",
+        "explanation": "Carry all the way.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 760 − 390?",
+        "options": [
+          "470",
+          "430",
+          "1150",
+          "370"
+        ],
+        "answer": "370",
+        "explanation": "Borrow a hundred.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "248 + 352 = 600",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Carry twice.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "900 − 450 = 550",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "900 − 450 = 450.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Esi had GH₵850. She paid GH₵275 for a bag and GH₵160 for shoes. How much is left?",
+        "options": [
+          "GH₵435",
+          "GH₵575",
+          "GH₵415",
+          "GH₵1285"
+        ],
+        "answer": "GH₵415",
+        "explanation": "275 + 160 = 435; 850 − 435.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

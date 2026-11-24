@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_4_1_3",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Heat and temperature",
+    "content_standard_code": "JHS2.4.1.3",
+    "indicator_codes": [
+      "JHS2.4.1.3.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 108–108)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:18:38.624Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Heat and Temperature",
+      "description": "Distinguish heat from temperature, measure temperature with thermometers, and relate heat and temperature to the environment.",
+      "objectives": [
+        "Define heat and temperature and state their units.",
+        "Explain the difference and relationship between heat and temperature.",
+        "Describe how to measure temperature with laboratory and clinical thermometers.",
+        "Relate heat and temperature to everyday environmental conditions."
+      ],
+      "chunks": [
+        {
+          "heading": "Temperature",
+          "paragraphs": [
+            "<p><strong>Temperature</strong> tells us how hot or cold something is. It measures the average movement (kinetic energy) of the particles: the faster they move, the higher the temperature.</p>",
+            "<p>Temperature is measured with a <strong>thermometer</strong> in degrees Celsius (°C) or in kelvin (K). To convert, add 273: $25\\,°\\text{C} = 298\\text{ K}$. At sea level, pure water freezes at 0 °C and boils at 100 °C; normal human body temperature is about 37 °C.</p>"
+          ]
+        },
+        {
+          "heading": "Heat",
+          "paragraphs": [
+            "<p><strong>Heat</strong> is energy that moves from a hotter object to a colder one because of their temperature difference. It is measured in <strong>joules (J)</strong>.</p>",
+            "<p>The heat energy something holds depends on its temperature <em>and</em> its mass. A full bucket of warm bath water at 40 °C holds more heat energy than a small cup of boiling water at 100 °C, because there is so much more water in the bucket, even though the cup is at a higher temperature.</p>",
+            "<table><tr><th>Heat</th><th>Temperature</th></tr><tr><td>A form of energy</td><td>A measure of hotness</td></tr><tr><td>Unit: joule</td><td>Unit: °C or K</td></tr><tr><td>Depends on mass, material and temperature</td><td>Does not depend on mass</td></tr><tr><td>Measured indirectly (calorimeter)</td><td>Measured with a thermometer</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "How they are related",
+          "paragraphs": [
+            "<p>Adding heat to a substance usually raises its temperature; removing heat lowers it. Heat always flows from higher to lower temperature until both reach the same temperature (thermal equilibrium): a hot pot of soup cools to room temperature.</p>",
+            "<p>When a substance is <strong>changing state</strong> (melting or boiling), heat is added but the temperature stays the same until the change is complete. Water stays at 100 °C while it boils; the heat goes into turning liquid into steam.</p>"
+          ]
+        },
+        {
+          "heading": "Thermometers and the environment",
+          "paragraphs": [
+            "<p>A <strong>laboratory thermometer</strong> (often −10 °C to 110 °C) measures liquids and air. A <strong>clinical thermometer</strong> (about 35 °C to 42 °C) measures body temperature; a narrow kink (constriction) stops the reading falling before it is read. Digital thermometers are now common.</p>",
+            "<p>In the environment: during the <strong>harmattan</strong>, mornings can be cool while afternoons are hot; dark roads and roofs absorb more heat, making cities hotter than the countryside; sea breezes arise from temperature differences between land and sea; high temperatures can stress crops, animals and people.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Temperature",
+          "meaning": "A measure of how hot or cold something is, in °C or K."
+        },
+        {
+          "term": "Heat",
+          "meaning": "Energy transferred because of a temperature difference, in joules."
+        },
+        {
+          "term": "Thermometer",
+          "meaning": "An instrument for measuring temperature."
+        },
+        {
+          "term": "Thermal equilibrium",
+          "meaning": "When objects in contact reach the same temperature."
+        },
+        {
+          "term": "Constriction",
+          "meaning": "A narrow part in a clinical thermometer that holds the reading."
+        }
+      ],
+      "summary_points": [
+        "Temperature measures hotness (°C, K); heat is energy transferred (J).",
+        "Heat content depends on mass as well as temperature.",
+        "Heat flows from hot to cold; temperature stays constant during a change of state.",
+        "Clinical thermometers read about 35–42 °C; body temperature is about 37 °C."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the unit of heat?",
+          "options": [
+            "Joule",
+            "Degree Celsius",
+            "Kelvin",
+            "Metre"
+          ],
+          "answer": "Joule",
+          "explanation": "Heat is energy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the normal human body temperature?",
+          "options": [
+            "About 37 °C",
+            "About 100 °C",
+            "About 0 °C",
+            "About 25 °C"
+          ],
+          "answer": "About 37 °C",
+          "explanation": "Measured with a clinical thermometer."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A bucket of warm water can hold more heat energy than a cup of boiling water.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Heat content depends on mass too."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Convert 27 °C to kelvin.",
+          "options": [],
+          "answer": "300 K",
+          "explanation": "$27 + 273 = 300$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "While water is boiling, its temperature:",
+          "options": [
+            "Stays at 100 °C",
+            "Keeps rising",
+            "Falls",
+            "Drops to 0 °C"
+          ],
+          "answer": "Stays at 100 °C",
+          "explanation": "Heat is used to change the state."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Heat and Temperature",
+      "description": "Ten questions on the difference and relationship between heat and temperature.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Temperature is a measure of:",
+          "options": [
+            "How hot or cold something is",
+            "The total energy in an object",
+            "The mass of an object",
+            "The colour of an object"
+          ],
+          "answer": "How hot or cold something is",
+          "explanation": "It relates to the particles' average kinetic energy.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which instrument measures temperature?",
+          "options": [
+            "Thermometer",
+            "Ammeter",
+            "Barometer",
+            "Balance"
+          ],
+          "answer": "Thermometer",
+          "explanation": "Thermo = heat, meter = measure.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "At what temperature does pure water boil at sea level?",
+          "options": [
+            "100 °C",
+            "0 °C",
+            "37 °C",
+            "273 °C"
+          ],
+          "answer": "100 °C",
+          "explanation": "It freezes at 0 °C.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why does a clinical thermometer have a constriction?",
+          "options": [
+            "To stop the reading falling before it is read",
+            "To make it heavier",
+            "To boil water",
+            "To measure kelvin"
+          ],
+          "answer": "To stop the reading falling before it is read",
+          "explanation": "The thread stays at the maximum.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Heat flows from a cold object to a hot object.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Heat flows from hot to cold.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A large pot and a small cup both contain water at 80 °C. Which holds more heat energy?",
+          "options": [
+            "The large pot",
+            "The small cup",
+            "They hold the same",
+            "Neither holds heat"
+          ],
+          "answer": "The large pot",
+          "explanation": "Same temperature, more mass.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Convert 310 K to degrees Celsius.",
+          "options": [
+            "37 °C",
+            "583 °C",
+            "310 °C",
+            "273 °C"
+          ],
+          "answer": "37 °C",
+          "explanation": "$310 - 273 = 37$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are cities often hotter than nearby villages?",
+          "options": [
+            "Dark roads and roofs absorb and store more heat",
+            "Cities are nearer the Sun",
+            "Villages have no air",
+            "Cities have more rain"
+          ],
+          "answer": "Dark roads and roofs absorb and store more heat",
+          "explanation": "Fewer trees and more concrete trap heat.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ice is heated at 0 °C and melts, but the thermometer stays at 0 °C until all the ice has melted. Why?",
+          "options": [
+            "The heat is used to change the state",
+            "The thermometer is broken",
+            "Ice does not absorb heat",
+            "Heat is destroyed"
+          ],
+          "answer": "The heat is used to change the state",
+          "explanation": "Temperature stays constant during melting.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.3.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) State three differences between heat and temperature. (b) Explain why a bucket of warm water can melt more ice than a cup of boiling water. (c) Describe how you would use a clinical thermometer to take a person's temperature.",
+          "options": [],
+          "answer": "(a) Heat is energy, temperature is a measure of hotness; heat is measured in joules, temperature in °C or K; heat depends on mass while temperature does not. (b) The bucket contains much more water, so although its temperature is lower it holds more total heat energy to give to the ice. (c) Clean the thermometer, shake the reading below 35 °C, place the bulb under the tongue (or in the armpit) for the recommended time, remove it and read the level at eye level; clean it again after use.",
+          "explanation": "Correct distinctions, mass reasoning and a safe procedure.",
+          "difficulty": "hard",
+          "keywords": [
+            "energy vs hotness",
+            "joule vs °C",
+            "depends on mass",
+            "more total heat",
+            "clinical thermometer steps"
+          ],
+          "indicator_code": "JHS2.4.1.3.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Water freezes at:",
+        "options": [
+          "0 °C",
+          "100 °C",
+          "37 °C",
+          "−273 °C"
+        ],
+        "answer": "0 °C",
+        "explanation": "At sea level.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a unit of temperature?",
+        "options": [
+          "Kelvin",
+          "Joule",
+          "Newton",
+          "Watt"
+        ],
+        "answer": "Kelvin",
+        "explanation": "Also degrees Celsius.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Range of a clinical thermometer:",
+        "options": [
+          "About 35 °C to 42 °C",
+          "−10 °C to 110 °C",
+          "0 °C to 1,000 °C",
+          "100 °C to 200 °C"
+        ],
+        "answer": "About 35 °C to 42 °C",
+        "explanation": "Covers human body temperatures.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "0 °C in kelvin?",
+        "options": [],
+        "answer": "273 K",
+        "explanation": "Add 273.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Energy transferred from hot to cold?",
+        "options": [],
+        "answer": "Heat",
+        "explanation": "Measured in joules.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A body temperature of 39 °C suggests a fever.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Normal is about 37 °C.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Temperature depends on the amount of substance.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Heat content does; temperature does not.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A hot cup of tea is left on a table. Describe what happens to its temperature and the room's, and why.",
+        "options": [],
+        "answer": "The tea cools and the room warms very slightly until they reach the same temperature, because heat flows from hot to cold",
+        "explanation": "Thermal equilibrium.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

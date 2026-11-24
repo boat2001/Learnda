@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_1_2_4",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Surds",
+    "content_standard_code": "JHS3.1.2.4",
+    "indicator_codes": [
+      "JHS3.1.2.4.1",
+      "JHS3.1.2.4.2",
+      "JHS3.1.2.4.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 200–201)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:28:37.793Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Surds",
+      "description": "Recognise simple and compound surds, learn the rules for working with them, and simplify surd expressions.",
+      "objectives": [
+        "Identify simple and compound surds.",
+        "State and explain the rules for multiplying, dividing, adding and subtracting surds.",
+        "Simplify surds by taking out square factors.",
+        "Simplify expressions involving surds."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a surd?",
+          "paragraphs": [
+            "<p>A <strong>surd</strong> is the square root of a positive number that is not a perfect square, left in root form: $\\sqrt{2}$, $\\sqrt{7}$, $3\\sqrt{5}$. Its decimal value never ends or repeats, so writing it as a surd keeps it exact.</p>",
+            "<p>$\\sqrt{9} = 3$, $\\sqrt{0.25} = 0.5$ and $\\sqrt{\\frac{4}{9}} = \\frac{2}{3}$ are <em>not</em> surds, because they work out exactly.</p>",
+            "<p>A <strong>simple surd</strong> has one term, such as $\\sqrt{5}$ or $4\\sqrt{3}$. A <strong>compound surd</strong> is a sum or difference involving a surd, such as $2 + \\sqrt{3}$ or $\\sqrt{5} - \\sqrt{2}$.</p>"
+          ]
+        },
+        {
+          "heading": "The rules of surds",
+          "paragraphs": [
+            "<ol><li>$\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}$, e.g. $\\sqrt{6} \\times \\sqrt{3} = \\sqrt{18}$.</li><li>$\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}$, e.g. $\\frac{\\sqrt{20}}{\\sqrt{5}} = \\sqrt{4} = 2$.</li><li>$(\\sqrt{a})^2 = a$, e.g. $(\\sqrt{5})^2 = 5$ and $(2\\sqrt{3})^2 = 4 \\times 3 = 12$.</li><li>$m\\sqrt{c} \\pm n\\sqrt{c} = (m \\pm n)\\sqrt{c}$: only <em>like</em> surds can be added or subtracted, e.g. $3\\sqrt{5} + 2\\sqrt{5} = 5\\sqrt{5}$.</li></ol>",
+            "<p><strong>Warning:</strong> $\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}$. For example $\\sqrt{9 + 16} = 5$, but $\\sqrt{9} + \\sqrt{16} = 7$.</p>"
+          ]
+        },
+        {
+          "heading": "Simplifying a surd",
+          "paragraphs": [
+            "<p>Write the number as a product with the <strong>largest perfect square factor</strong>, then use rule 1.</p><ul><li>$\\sqrt{12} = \\sqrt{4 \\times 3} = 2\\sqrt{3}$</li><li>$\\sqrt{50} = \\sqrt{25 \\times 2} = 5\\sqrt{2}$</li><li>$\\sqrt{72} = \\sqrt{36 \\times 2} = 6\\sqrt{2}$</li></ul>",
+            "<p>A surd is in its simplest form when the number under the root has no perfect square factor other than 1.</p>"
+          ]
+        },
+        {
+          "heading": "Simplifying expressions",
+          "paragraphs": [
+            "<p><strong>Add or subtract</strong> by first simplifying each surd to find like surds: $\\sqrt{8} + \\sqrt{18} = 2\\sqrt{2} + 3\\sqrt{2} = 5\\sqrt{2}$; $\\sqrt{75} - \\sqrt{27} = 5\\sqrt{3} - 3\\sqrt{3} = 2\\sqrt{3}$.</p>",
+            "<p><strong>Multiply</strong> numbers with numbers and roots with roots: $2\\sqrt{3} \\times 4\\sqrt{2} = 8\\sqrt{6}$; $\\sqrt{6} \\times \\sqrt{3} = \\sqrt{18} = 3\\sqrt{2}$.</p>",
+            "<p><strong>Compound surds</strong> are expanded like brackets: $(1 + \\sqrt{2})(1 - \\sqrt{2}) = 1 - \\sqrt{2} + \\sqrt{2} - 2 = -1$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Surd",
+          "meaning": "An irrational square root, such as $\\sqrt{2}$, left in root form."
+        },
+        {
+          "term": "Simple surd",
+          "meaning": "A surd with one term, such as $3\\sqrt{5}$."
+        },
+        {
+          "term": "Compound surd",
+          "meaning": "A sum or difference involving surds, such as $2 + \\sqrt{3}$."
+        },
+        {
+          "term": "Like surds",
+          "meaning": "Surds with the same number under the root, such as $2\\sqrt{3}$ and $5\\sqrt{3}$."
+        },
+        {
+          "term": "Simplest form",
+          "meaning": "A surd with no perfect square factor left under the root."
+        }
+      ],
+      "summary_points": [
+        "$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$ and $\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}$.",
+        "Simplify by taking out the largest square factor.",
+        "Only like surds can be added or subtracted.",
+        "$\\sqrt{a + b}$ is not $\\sqrt{a} + \\sqrt{b}$."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\sqrt{18}$.",
+          "options": [
+            "$2\\sqrt{3}$",
+            "$3\\sqrt{2}$",
+            "$9\\sqrt{2}$",
+            "$6\\sqrt{3}$"
+          ],
+          "answer": "$3\\sqrt{2}$",
+          "explanation": "$\\sqrt{9 \\times 2} = 3\\sqrt{2}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\frac{\\sqrt{20}}{\\sqrt{5}}$.",
+          "options": [
+            "2",
+            "4",
+            "$\\sqrt{15}$",
+            "$2\\sqrt{5}$"
+          ],
+          "answer": "2",
+          "explanation": "$\\sqrt{\\frac{20}{5}} = \\sqrt{4} = 2$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\sqrt{9}$ is a surd.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "$\\sqrt{9} = 3$ exactly."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Simplify $2\\sqrt{3} \\times 4\\sqrt{2}$.",
+          "options": [],
+          "answer": "$8\\sqrt{6}$",
+          "explanation": "$2 \\times 4 = 8$ and $\\sqrt{3} \\times \\sqrt{2} = \\sqrt{6}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $3\\sqrt{5} + 2\\sqrt{5}$.",
+          "options": [
+            "$5\\sqrt{10}$",
+            "$5\\sqrt{5}$",
+            "$6\\sqrt{5}$",
+            "$\\sqrt{25}$"
+          ],
+          "answer": "$5\\sqrt{5}$",
+          "explanation": "Like surds: $(3 + 2)\\sqrt{5}$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Surds",
+      "description": "Ten questions, including BECE-style items, on identifying and simplifying surds.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is a surd?",
+          "options": [
+            "$\\sqrt{16}$",
+            "$\\sqrt{7}$",
+            "$\\sqrt{0.25}$",
+            "$\\sqrt{\\frac{4}{9}}$"
+          ],
+          "answer": "$\\sqrt{7}$",
+          "explanation": "7 is not a perfect square; the others work out exactly.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is a compound surd?",
+          "options": [
+            "$3 + \\sqrt{2}$",
+            "$4\\sqrt{3}$",
+            "$\\sqrt{5}$",
+            "$\\sqrt{36}$"
+          ],
+          "answer": "$3 + \\sqrt{2}$",
+          "explanation": "It is a sum involving a surd.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\sqrt{a + b} = \\sqrt{a} + \\sqrt{b}$ for all positive $a$ and $b$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "$\\sqrt{9 + 16} = 5$ but $\\sqrt{9} + \\sqrt{16} = 7$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\sqrt{6} \\times \\sqrt{3}$.",
+          "options": [
+            "$\\sqrt{9}$",
+            "$3\\sqrt{2}$",
+            "$2\\sqrt{3}$",
+            "$18$"
+          ],
+          "answer": "$3\\sqrt{2}$",
+          "explanation": "$\\sqrt{18} = \\sqrt{9 \\times 2} = 3\\sqrt{2}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\sqrt{12}$.",
+          "options": [
+            "$2\\sqrt{3}$",
+            "$3\\sqrt{2}$",
+            "$4\\sqrt{3}$",
+            "$6\\sqrt{2}$"
+          ],
+          "answer": "$2\\sqrt{3}$",
+          "explanation": "$\\sqrt{4 \\times 3}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\sqrt{50}$.",
+          "options": [
+            "$2\\sqrt{5}$",
+            "$5\\sqrt{2}$",
+            "$25\\sqrt{2}$",
+            "$10\\sqrt{5}$"
+          ],
+          "answer": "$5\\sqrt{2}$",
+          "explanation": "$\\sqrt{25 \\times 2}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\sqrt{8} + \\sqrt{18}$.",
+          "options": [
+            "$\\sqrt{26}$",
+            "$5\\sqrt{2}$",
+            "$6\\sqrt{2}$",
+            "$5\\sqrt{4}$"
+          ],
+          "answer": "$5\\sqrt{2}$",
+          "explanation": "$2\\sqrt{2} + 3\\sqrt{2}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\sqrt{75} - \\sqrt{27}$.",
+          "options": [
+            "$\\sqrt{48}$",
+            "$2\\sqrt{3}$",
+            "$8\\sqrt{3}$",
+            "$4\\sqrt{3}$"
+          ],
+          "answer": "$2\\sqrt{3}$",
+          "explanation": "$5\\sqrt{3} - 3\\sqrt{3}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $(2\\sqrt{3})^2$.",
+          "options": [
+            "$4\\sqrt{3}$",
+            "6",
+            "12",
+            "36"
+          ],
+          "answer": "12",
+          "explanation": "$2^2 \\times (\\sqrt{3})^2 = 4 \\times 3$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.4.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Simplify $\\sqrt{72} + \\sqrt{32} - \\sqrt{50}$, showing each surd in simplest form. (b) Expand and simplify $(1 + \\sqrt{2})(1 - \\sqrt{2})$.",
+          "options": [],
+          "answer": "(a) $6\\sqrt{2} + 4\\sqrt{2} - 5\\sqrt{2} = 5\\sqrt{2}$. (b) $1 - \\sqrt{2} + \\sqrt{2} - 2 = -1$.",
+          "explanation": "Simplify each surd to like surds, then combine; expand the compound surds like brackets.",
+          "difficulty": "hard",
+          "keywords": [
+            "6√2",
+            "4√2",
+            "5√2",
+            "−1"
+          ],
+          "indicator_code": "JHS3.1.2.4.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Simplify $\\sqrt{48}$.",
+        "options": [
+          "$4\\sqrt{3}$",
+          "$3\\sqrt{4}$",
+          "$2\\sqrt{12}$",
+          "$16\\sqrt{3}$"
+        ],
+        "answer": "$4\\sqrt{3}$",
+        "explanation": "$\\sqrt{16 \\times 3}$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $(\\sqrt{7})^2$?",
+        "options": [
+          "$\\sqrt{14}$",
+          "7",
+          "14",
+          "49"
+        ],
+        "answer": "7",
+        "explanation": "Squaring undoes the square root.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Simplify $\\sqrt{2} \\times \\sqrt{8}$.",
+        "options": [
+          "4",
+          "$\\sqrt{10}$",
+          "16",
+          "$2\\sqrt{2}$"
+        ],
+        "answer": "4",
+        "explanation": "$\\sqrt{16} = 4$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$5\\sqrt{3} - 2\\sqrt{3} = ?$",
+        "options": [],
+        "answer": "$3\\sqrt{3}$",
+        "explanation": "Like surds: $(5 - 2)\\sqrt{3}$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Simplify $\\sqrt{20}$.",
+        "options": [],
+        "answer": "$2\\sqrt{5}$",
+        "explanation": "$\\sqrt{4 \\times 5}$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\sqrt{2} + \\sqrt{3} = \\sqrt{5}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Unlike surds cannot be combined; $1.414 + 1.732 \\neq 2.236$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\sqrt{3} \\times \\sqrt{3} = 3$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$(\\sqrt{3})^2 = 3$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A square has sides of $\\sqrt{8}$ cm. Find its perimeter in simplest surd form, and its area.",
+        "options": [],
+        "answer": "Perimeter $8\\sqrt{2}$ cm; area 8 cm²",
+        "explanation": "$4\\sqrt{8} = 4 \\times 2\\sqrt{2} = 8\\sqrt{2}$; area $= (\\sqrt{8})^2 = 8$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

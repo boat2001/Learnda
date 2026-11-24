@@ -12,8 +12,7 @@ import './CommunityForumPicker.css';
  * of Ghanaian institution short names. Learnda groups by class instead: the
  * people worth talking to about JHS 2 Science are other JHS 2 learners.
  *
- * §7 gates this entirely — community is OFF for Kindergarten and Primary, and
- * LIMITED for JHS and SHS. A learner below JHS never sees the picker at all.
+ * Community is available from Primary onward. Kindergarten has no community.
  */
 export default function CommunityForumPicker({ onClose, variant = 'default' }) {
   const [open, setOpen] = useState(false);
@@ -33,8 +32,7 @@ export default function CommunityForumPicker({ onClose, variant = 'default' }) {
     return () => document.removeEventListener('mousedown', onOutside);
   }, [open]);
 
-  // §7: hide rather than disable. A Basic 3 learner should not see a community
-  // entry point at all, so there is nothing to ask about or try to open.
+  // Keep Kindergarten out of community navigation.
   if (getFeatureAccess('community', levelGroup) === 'off') return null;
 
   const classLabel = classLevel ? getClassLabel(classLevel) : null;

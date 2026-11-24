@@ -1,17 +1,17 @@
 import './BeeLesson.css';
 
-export default function BeeLesson() {
+export default function BeeLesson({ greeting }) {
   return (
     <div className="bee-lesson">
       <svg data-bee-scene viewBox="0 0 480 390" preserveAspectRatio="none" role="img" aria-labelledby="bee-lesson-title bee-lesson-desc">
         <title id="bee-lesson-title">Your friendly learning bee</title>
-        <desc id="bee-lesson-desc">A smiling bee says Akwaaba! Welcome! With colourful wings, it teaches that two halves make one whole, beside an open book.</desc>
+        <desc id="bee-lesson-desc">A smiling bee says welcome in Twi, English, Ewe, French, Dagbani and Hausa. With colourful wings, it teaches that two halves make one whole, beside an open book.</desc>
         <circle cx="245" cy="192" r="168" fill="var(--tint-amber)" />
         <g className="bee-lesson__speech" transform="rotate(-4 119 340)">
           <path d="M63 307h63q13-5 23-20-1 13-5 20h31q28 0 28 28v10q0 28-28 28H63q-28 0-28-28v-10q0-28 28-28Z" fill="var(--brand-navy)" opacity=".1" transform="translate(0 5)" />
           <path d="M63 307h63q13-5 23-20-1 13-5 20h31q28 0 28 28v10q0 28-28 28H63q-28 0-28-28v-10q0-28 28-28Z" fill="var(--surface)" stroke="var(--brand-amber)" strokeWidth="3" strokeLinejoin="round" />
           <path d="M52 329q1-12 14-12h21" fill="none" stroke="var(--tint-amber)" strokeWidth="5" strokeLinecap="round" />
-          <text x="119" y="350" textAnchor="middle" fill="var(--brand-navy)" fontSize="26" fontWeight="800">Akwaaba!</text>
+          <text className="bee-lesson__speech-text" x="119" y="350" textAnchor="middle" fill="var(--brand-navy)" fontSize={greeting.text.length > 12 ? 19 : greeting.text.length > 9 ? 22 : 26} fontWeight="800" lang={greeting.lang} key={greeting.text}>{greeting.text}</text>
         </g>
         <path d="M42 243 Q5 154 73 120 Q135 91 128 48" className="bee-lesson__trail" />
         <g className="bee-lesson__sparkles" fill="var(--brand-orange)">

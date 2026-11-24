@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_1_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "Atoms and atomic structure",
+    "content_standard_code": "JHS2.1.1.2",
+    "indicator_codes": [
+      "JHS2.1.1.2.1",
+      "JHS2.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 91–92)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:07:53.734Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Atoms and Atomic Structure",
+      "description": "Describe the particles that make up atoms, use atomic and mass numbers, and explain how protons determine an element's place in the periodic table.",
+      "objectives": [
+        "Describe the proton, neutron and electron and their positions in an atom.",
+        "Use atomic number and mass number to find the numbers of sub-atomic particles.",
+        "Arrange electrons in shells for the first 20 elements.",
+        "Explain how elements are arranged in the periodic table by the number of protons."
+      ],
+      "chunks": [
+        {
+          "heading": "Sub-atomic particles",
+          "paragraphs": [
+            "<p>All matter is made of tiny <strong>atoms</strong>. Each atom has a small, heavy centre called the <strong>nucleus</strong>, surrounded by moving electrons.</p><table><tr><th>Particle</th><th>Charge</th><th>Relative mass</th><th>Where found</th></tr><tr><td>Proton</td><td>+1 (positive)</td><td>1</td><td>Nucleus</td></tr><tr><td>Neutron</td><td>0 (neutral)</td><td>1</td><td>Nucleus</td></tr><tr><td>Electron</td><td>−1 (negative)</td><td>About $\\frac{1}{1840}$ (very small)</td><td>Shells around the nucleus</td></tr></table>",
+            "<p>An atom is electrically <strong>neutral</strong> because it has the same number of electrons as protons: the positive and negative charges cancel.</p>"
+          ]
+        },
+        {
+          "heading": "Atomic number and mass number",
+          "paragraphs": [
+            "<p>The <strong>atomic number (Z)</strong> is the number of protons. Every atom of the same element has the same atomic number; for example, every carbon atom has 6 protons.</p>",
+            "<p>The <strong>mass number (A)</strong> is the number of protons plus neutrons. So: number of neutrons $= A - Z$.</p>",
+            "<p><strong>Example:</strong> sodium has $Z = 11$ and $A = 23$. It has 11 protons, $23 - 11 = 12$ neutrons and 11 electrons. Chlorine-35 ($Z = 17$) has 17 protons, 18 neutrons and 17 electrons.</p>"
+          ]
+        },
+        {
+          "heading": "Electron shells",
+          "paragraphs": [
+            "<p>Electrons occupy <strong>shells</strong> (energy levels) around the nucleus. For the first 20 elements, the first shell holds up to 2 electrons, the second up to 8 and the third up to 8, then the fourth begins.</p>",
+            "<ul><li>Oxygen ($Z = 8$): 2, 6</li><li>Sodium ($Z = 11$): 2, 8, 1</li><li>Chlorine ($Z = 17$): 2, 8, 7</li><li>Calcium ($Z = 20$): 2, 8, 8, 2</li></ul>",
+            "<p>Atoms with a full outer shell, such as neon (2, 8) and argon (2, 8, 8), are very stable. These are the noble gases.</p>"
+          ]
+        },
+        {
+          "heading": "Protons and the periodic table",
+          "paragraphs": [
+            "<p>The periodic table lists elements in order of increasing <strong>atomic number</strong>: hydrogen (1 proton), helium (2), lithium (3), and so on. Adding one proton gives the next element.</p>",
+            "<p>Elements in the same <strong>period</strong> (row) have the same number of occupied shells; elements in the same <strong>group</strong> (column) have the same number of electrons in their outer shell, which is why they behave alike. Lithium (2, 1) and sodium (2, 8, 1) are both in group 1.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Atom",
+          "meaning": "The smallest particle of an element."
+        },
+        {
+          "term": "Nucleus",
+          "meaning": "The central part of an atom containing protons and neutrons."
+        },
+        {
+          "term": "Atomic number",
+          "meaning": "The number of protons in an atom."
+        },
+        {
+          "term": "Mass number",
+          "meaning": "The number of protons plus neutrons."
+        },
+        {
+          "term": "Electron shell",
+          "meaning": "An energy level around the nucleus where electrons are found."
+        }
+      ],
+      "summary_points": [
+        "Protons (+) and neutrons (0) are in the nucleus; electrons (−) are in shells.",
+        "Atomic number = protons; neutrons = mass number − atomic number.",
+        "Shells fill as 2, 8, 8 for the first 20 elements.",
+        "Elements are ordered by atomic number; groups share outer-shell electron numbers."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which particle has a negative charge?",
+          "options": [
+            "Electron",
+            "Proton",
+            "Neutron",
+            "Nucleus"
+          ],
+          "answer": "Electron",
+          "explanation": "Electrons carry −1 charge."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does the atomic number tell you?",
+          "options": [
+            "The number of protons",
+            "The number of neutrons",
+            "The mass of the atom",
+            "The number of shells"
+          ],
+          "answer": "The number of protons",
+          "explanation": "It identifies the element."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A neutral atom has equal numbers of protons and electrons.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The charges cancel."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Sodium has atomic number 11 and mass number 23. How many neutrons does it have?",
+          "options": [],
+          "answer": "12",
+          "explanation": "$23 - 11 = 12$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the electron arrangement of oxygen (atomic number 8)?",
+          "options": [
+            "2, 6",
+            "2, 8",
+            "8",
+            "2, 4, 2"
+          ],
+          "answer": "2, 6",
+          "explanation": "First shell 2, second shell 6."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Atomic Structure",
+      "description": "Ten questions on sub-atomic particles, atomic number and the periodic table.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which particles are found in the nucleus?",
+          "options": [
+            "Protons and neutrons",
+            "Electrons only",
+            "Protons and electrons",
+            "Neutrons and electrons"
+          ],
+          "answer": "Protons and neutrons",
+          "explanation": "Electrons are in shells outside.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which particle has no charge?",
+          "options": [
+            "Neutron",
+            "Proton",
+            "Electron",
+            "Ion"
+          ],
+          "answer": "Neutron",
+          "explanation": "Neutrons are neutral.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which particle has the smallest mass?",
+          "options": [
+            "Electron",
+            "Proton",
+            "Neutron",
+            "They are equal"
+          ],
+          "answer": "Electron",
+          "explanation": "About 1/1840 of a proton.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An atom of chlorine has atomic number 17 and mass number 35. How many neutrons does it have?",
+          "options": [
+            "17",
+            "18",
+            "35",
+            "52"
+          ],
+          "answer": "18",
+          "explanation": "$35 - 17 = 18$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the electron arrangement of sodium (Z = 11)?",
+          "options": [
+            "2, 8, 1",
+            "2, 9",
+            "8, 2, 1",
+            "2, 8, 8"
+          ],
+          "answer": "2, 8, 1",
+          "explanation": "2 + 8 + 1 = 11.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The mass number equals the number of protons plus neutrons.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Electrons add almost no mass.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Elements in the periodic table are arranged in order of increasing:",
+          "options": [
+            "Number of protons",
+            "Number of neutrons",
+            "Mass of electrons",
+            "Size of the atom"
+          ],
+          "answer": "Number of protons",
+          "explanation": "That is the atomic number.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An element has 6 protons. Which element is it?",
+          "options": [
+            "Carbon",
+            "Oxygen",
+            "Nitrogen",
+            "Neon"
+          ],
+          "answer": "Carbon",
+          "explanation": "Carbon's atomic number is 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Lithium (2, 1) and sodium (2, 8, 1) are in the same group because they have the same:",
+          "options": [
+            "Number of outer-shell electrons",
+            "Mass number",
+            "Number of shells",
+            "Number of neutrons"
+          ],
+          "answer": "Number of outer-shell electrons",
+          "explanation": "Both have 1 outer electron.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "An atom of calcium has atomic number 20 and mass number 40. (a) State the numbers of protons, neutrons and electrons. (b) Write its electron arrangement. (c) Explain why calcium comes directly after potassium (Z = 19) in the periodic table.",
+          "options": [],
+          "answer": "(a) 20 protons, $40 - 20 = 20$ neutrons, 20 electrons. (b) 2, 8, 8, 2. (c) Elements are arranged by atomic number; calcium has one more proton (20) than potassium (19), so it is the next element.",
+          "explanation": "Use Z and A, fill shells 2, 8, 8, then apply the ordering rule.",
+          "difficulty": "hard",
+          "keywords": [
+            "20 protons",
+            "20 neutrons",
+            "20 electrons",
+            "2, 8, 8, 2",
+            "one more proton"
+          ],
+          "indicator_code": "JHS2.1.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The charge on a proton is:",
+        "options": [
+          "Positive",
+          "Negative",
+          "Neutral",
+          "Variable"
+        ],
+        "answer": "Positive",
+        "explanation": "+1.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which element has atomic number 1?",
+        "options": [
+          "Hydrogen",
+          "Helium",
+          "Lithium",
+          "Carbon"
+        ],
+        "answer": "Hydrogen",
+        "explanation": "One proton.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Maximum electrons in the first shell:",
+        "options": [
+          "2",
+          "8",
+          "18",
+          "1"
+        ],
+        "answer": "2",
+        "explanation": "The first shell holds 2.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Mass number 16, atomic number 8. Neutrons?",
+        "options": [],
+        "answer": "8",
+        "explanation": "$16 - 8$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Electron arrangement of neon (Z = 10)?",
+        "options": [],
+        "answer": "2, 8",
+        "explanation": "A full outer shell.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Electrons are found in the nucleus.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They are in shells around it.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "All atoms of the same element have the same number of protons.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "That defines the element.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "An atom has electron arrangement 2, 8, 3. What is its atomic number, and how many electrons are in its outer shell?",
+        "options": [],
+        "answer": "13; 3",
+        "explanation": "$2 + 8 + 3 = 13$ (aluminium).",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

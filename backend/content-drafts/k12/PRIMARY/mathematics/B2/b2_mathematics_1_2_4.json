@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b2_mathematics_1_2_4",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Strategies for adding to 100",
+    "content_standard_code": "B2.1.2.4",
+    "indicator_codes": [
+      "B2.1.2.4.1",
+      "B2.1.2.4.2",
+      "B2.1.2.4.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS LOWER PRIMARY B1-B3 (pages 48–49)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L1.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:33:07.542Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Strategies for Adding and Subtracting to 100",
+      "description": "Use the column method and your own strategies to add and subtract within 100, and solve one-step and two-step word problems.",
+      "objectives": [
+        "Add and subtract in columns of tens and ones.",
+        "Use your own strategies, such as jumping on a number line, to add and subtract.",
+        "Solve word problems that need one or two steps."
+      ],
+      "chunks": [
+        {
+          "heading": "The column method",
+          "paragraphs": [
+            "<p>Write tens under tens and ones under ones.</p><p><code>&nbsp;&nbsp;47<br>+ 36<br>----<br>&nbsp;&nbsp;83</code></p><p>7 + 6 = 13: write 3, carry 1 ten. 4 + 3 + 1 = 8 tens.</p>"
+          ]
+        },
+        {
+          "heading": "Your own strategies",
+          "paragraphs": [
+            "<p><strong>Jump on a number line</strong>: 58 + 25 → 58 + 20 = 78, then 78 + 5 = 83.</p><p><strong>Round and adjust</strong>: 46 + 19 → 46 + 20 = 66, then take 1 back → 65.</p><p><strong>Count up to subtract</strong>: 72 − 45 → from 45 to 50 is 5, 50 to 72 is 22, total 27.</p>"
+          ]
+        },
+        {
+          "heading": "Word problems with two steps",
+          "paragraphs": [
+            "<p>Mama Akos had 50 oranges. She sold 18 in the morning and 15 in the afternoon. How many are left?</p><p>Step 1: 18 + 15 = 33 sold. Step 2: 50 − 33 = <strong>17 left</strong>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "column method",
+          "meaning": "writing numbers in tens and ones columns to add or subtract"
+        },
+        {
+          "term": "carry",
+          "meaning": "move a new ten into the tens column"
+        },
+        {
+          "term": "strategy",
+          "meaning": "a way of working out an answer"
+        },
+        {
+          "term": "two-step problem",
+          "meaning": "a problem that needs two calculations"
+        }
+      ],
+      "summary_points": [
+        "Line up tens and ones in the column method.",
+        "Carry a ten when the ones add to 10 or more.",
+        "Number line jumps and round-and-adjust are useful strategies.",
+        "Two-step problems need two calculations."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 38 + 45?",
+          "options": [
+            "73",
+            "713",
+            "93",
+            "83"
+          ],
+          "answer": "83",
+          "explanation": "Carry 1 ten."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 91 − 46?",
+          "options": [
+            "45",
+            "55",
+            "137",
+            "35"
+          ],
+          "answer": "45",
+          "explanation": "Count up from 46."
+        },
+        {
+          "type": "true_false",
+          "prompt": "35 + 29 = 64",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "35 + 30 − 1."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is 62 − 19?",
+          "options": [],
+          "answer": "43",
+          "explanation": "62 − 20 + 1."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Strategies for Adding and Subtracting to 100",
+      "description": "10 questions on strategies for adding and subtracting to 100.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Using columns, what is 56 + 28?",
+          "options": [
+            "74",
+            "84",
+            "714",
+            "94"
+          ],
+          "answer": "84",
+          "explanation": "6 + 8 = 14, carry 1.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using columns, what is 85 − 32?",
+          "options": [
+            "63",
+            "117",
+            "43",
+            "53"
+          ],
+          "answer": "53",
+          "explanation": "5 − 2, 8 − 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In 67 + 25, what do you carry to the tens column?",
+          "options": [
+            "2 tens",
+            "1 ten",
+            "12 ones",
+            "nothing"
+          ],
+          "answer": "1 ten",
+          "explanation": "7 + 5 = 12.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kofi works out 37 + 19 as 37 + 20 − 1. What is his answer?",
+          "options": [
+            "57",
+            "55",
+            "56",
+            "36"
+          ],
+          "answer": "56",
+          "explanation": "57 − 1.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "To find 80 − 54 by counting up, which is right?",
+          "options": [
+            "54 to 60 is 4, so 24",
+            "80 + 54 = 134",
+            "80 − 50 = 30",
+            "54 to 60 is 6, 60 to 80 is 20, so 26"
+          ],
+          "answer": "54 to 60 is 6, 60 to 80 is 20, so 26",
+          "explanation": "6 + 20.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "48 + 30 + 2 = 80",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "78 + 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trotro carried 26 passengers and then picked up 17 more. How many passengers?",
+          "options": [
+            "33",
+            "9",
+            "43",
+            "42"
+          ],
+          "answer": "43",
+          "explanation": "26 + 17.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Yaa had 75 cedis. She spent 28 cedis. How much is left?",
+          "options": [
+            "47 cedis",
+            "53 cedis",
+            "103 cedis",
+            "57 cedis"
+          ],
+          "answer": "47 cedis",
+          "explanation": "75 − 28.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A class has 32 girls and 29 boys. 15 pupils are absent. How many are present?",
+          "options": [
+            "46",
+            "61",
+            "76",
+            "44"
+          ],
+          "answer": "46",
+          "explanation": "61 − 15.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.1.2.4.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Kwesi had 60 marbles. He won 25 and then lost 30. How many marbles does he have now? Show both steps.",
+          "options": [],
+          "answer": "Step 1: 60 + 25 = 85. Step 2: 85 − 30 = 55 marbles.",
+          "explanation": "Two steps.",
+          "difficulty": "hard",
+          "keywords": [
+            "85",
+            "55",
+            "step"
+          ],
+          "indicator_code": "B2.1.2.4.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "short_answer",
+        "prompt": "45 + 45 = ?",
+        "options": [],
+        "answer": "90",
+        "explanation": "Double.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "99 − 50 = ?",
+        "options": [],
+        "answer": "49",
+        "explanation": "Tens.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 27 + 38?",
+        "options": [
+          "55",
+          "515",
+          "64",
+          "65"
+        ],
+        "answer": "65",
+        "explanation": "Carry 1.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 73 − 28?",
+        "options": [
+          "45",
+          "55",
+          "101",
+          "44"
+        ],
+        "answer": "45",
+        "explanation": "73 − 30 + 2.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "64 − 39 = 25",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "25 + 39 = 64.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "18 + 57 = 65",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "18 + 57 = 75.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A seller had 90 sachets of water. She sold 34 and then 27. How many are left?",
+        "options": [
+          "61",
+          "29",
+          "56",
+          "39"
+        ],
+        "answer": "29",
+        "explanation": "34 + 27 = 61; 90 − 61 = 29.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

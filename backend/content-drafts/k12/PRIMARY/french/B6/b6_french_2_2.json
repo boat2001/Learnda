@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_french_2_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "french",
+    "subject_name": "French",
+    "learning_unit_key": "PRIMARY:french",
+    "term": "Term 2",
+    "topic_title": "Parler de son école",
+    "content_standard_code": "B6.2.2",
+    "indicator_codes": [
+      "B6.2.2.1.1",
+      "B6.2.2.2.1",
+      "B6.2.2.2.2",
+      "B6.2.2.2.3",
+      "B6.2.2.3.1",
+      "B6.2.2.4.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "FRENCH B4 – B6 (pages 100–101)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T03:29:50.989Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Parler de son école: School Activities",
+      "description": "Discuss school activities in French – lessons, assembly, clubs, sports and special events – tell your daily school routine, say what you do with classroom objects, read a school leaflet and create slogans and adverts for your school.",
+      "objectives": [
+        "Understand a recording or video about school activities.",
+        "Discuss the different activities of the school.",
+        "Tell your daily activities at school.",
+        "Say what you do with classroom objects.",
+        "Read a text or leaflet about a school and create slogans, adverts or leaflets."
+      ],
+      "chunks": [
+        {
+          "heading": "School activities",
+          "paragraphs": [
+            "<p><strong>le rassemblement</strong> (morning assembly), <strong>les cours</strong> (lessons), <strong>la récréation</strong> (break), <strong>les clubs</strong> (club de français, club de sciences, club de théâtre), <strong>le sport</strong> (football, athlétisme, netball), <strong>la chorale</strong>, <strong>la journée portes ouvertes</strong> (open day), <strong>la fête des sports</strong> (sports day), <strong>le concours de lecture</strong> (reading competition), <strong>la visite d'étude</strong> (excursion).</p>"
+          ]
+        },
+        {
+          "heading": "My school day",
+          "paragraphs": [
+            "<p><em>D'abord, j'arrive à l'école à sept heures et je balaie la classe. Ensuite, nous chantons l'hymne national au rassemblement. De huit heures à midi, nous avons les cours. À dix heures, c'est la récréation : je mange et je joue. L'après-midi, je vais au club de sciences. Enfin, à quinze heures, je rentre à la maison.</em></p>"
+          ]
+        },
+        {
+          "heading": "What we do with classroom objects",
+          "paragraphs": [
+            "<p><em>Avec le dictionnaire, je cherche les mots difficiles. Avec la calculatrice, je fais des calculs. Avec les ciseaux, je découpe des images. Avec le compas, je trace des cercles. Avec l'ordinateur, j'apprends l'informatique. Avec la colle, je colle des images dans mon cahier.</em></p>"
+          ]
+        },
+        {
+          "heading": "Leaflets and slogans",
+          "paragraphs": [
+            "<p><em>DÉPLIANT – École Primaire Méthodiste de Winneba<br>✔ Enseignants qualifiés ✔ Bibliothèque et salle informatique ✔ Club de français et chorale ✔ Grand terrain de sport<br>Inscriptions ouvertes en septembre !</em></p><p>Slogans: <em>« Notre école, notre fierté ! »</em> – <em>« Apprendre aujourd'hui pour réussir demain ! »</em> – <em>« Lire, c'est grandir ! »</em></p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "le rassemblement",
+          "meaning": "morning assembly"
+        },
+        {
+          "term": "la récréation",
+          "meaning": "break time"
+        },
+        {
+          "term": "la fête des sports",
+          "meaning": "sports day"
+        },
+        {
+          "term": "un dépliant",
+          "meaning": "a leaflet"
+        },
+        {
+          "term": "les ciseaux",
+          "meaning": "scissors"
+        },
+        {
+          "term": "les inscriptions",
+          "meaning": "admissions / registration"
+        }
+      ],
+      "summary_points": [
+        "School activities: assembly, lessons, break, clubs, sport, competitions, excursions.",
+        "Tell your day with d'abord, ensuite, enfin and times.",
+        "Avec + object + je + verb: Avec les ciseaux, je découpe.",
+        "Leaflets list a school's strengths; slogans are short and catchy."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Morning assembly is:",
+          "options": [
+            "le rassemblement",
+            "la récréation",
+            "la chorale",
+            "le dépliant"
+          ],
+          "answer": "le rassemblement",
+          "explanation": "Assembly."
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Avec les ciseaux, je découpe des images. »",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Scissors cut."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Complete: Avec le compas, je trace des ______.",
+          "options": [],
+          "answer": "cercles",
+          "explanation": "Circles."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Lire, c'est grandir ! » is a:",
+          "options": [
+            "slogan",
+            "timetable",
+            "phone call",
+            "recipe"
+          ],
+          "answer": "slogan",
+          "explanation": "Catchy saying."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: School Activities",
+      "description": "Activities, routines, objects and school publicity.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen/read: « Vendredi, c'est la fête des sports. Il y a des courses et un match de netball. » What happens on Friday?",
+          "options": [
+            "sports day",
+            "an exam",
+            "open day",
+            "a reading competition"
+          ],
+          "answer": "sports day",
+          "explanation": "Fête des sports.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Quelles activités y a-t-il dans ton école ? »",
+          "options": [
+            "Il y a un club de théâtre, une chorale et du sport.",
+            "Il y a un lit et une armoire.",
+            "Il y a la saison des pluies.",
+            "Il y a mon oncle."
+          ],
+          "answer": "Il y a un club de théâtre, une chorale et du sport.",
+          "explanation": "School activities.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "« La visite d'étude » is a school excursion.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Study trip.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the 'school day' text, what happens at ten o'clock?",
+          "options": [
+            "break time",
+            "assembly",
+            "going home",
+            "science club"
+          ],
+          "answer": "break time",
+          "explanation": "À dix heures, c'est la récréation.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Tell your morning: first you sweep, then assembly.",
+          "options": [
+            "D'abord, je balaie la classe. Ensuite, je vais au rassemblement.",
+            "Enfin je balaie, d'abord rassemblement.",
+            "Je balaie ensuite d'abord.",
+            "Le rassemblement balaie."
+          ],
+          "answer": "D'abord, je balaie la classe. Ensuite, je vais au rassemblement.",
+          "explanation": "Sequence words.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Qu'est-ce que tu fais avec le dictionnaire ? »",
+          "options": [
+            "Je cherche les mots difficiles.",
+            "Je trace des cercles.",
+            "Je découpe des images.",
+            "Je fais des calculs."
+          ],
+          "answer": "Je cherche les mots difficiles.",
+          "explanation": "Dictionary use.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.2.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read the Winneba leaflet: When are admissions open?",
+          "options": [
+            "in September",
+            "in January",
+            "every Friday",
+            "in December"
+          ],
+          "answer": "in September",
+          "explanation": "Inscriptions ouvertes en septembre.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is NOT listed in the leaflet?",
+          "options": [
+            "a swimming pool",
+            "a library",
+            "a French club",
+            "a sports field"
+          ],
+          "answer": "a swimming pool",
+          "explanation": "No piscine is mentioned.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.3.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Create a slogan and a three-point leaflet for your school.",
+          "options": [],
+          "answer": "E.g. Slogan: « Notre école, notre avenir ! » Dépliant: ✔ Bons enseignants ✔ Salle informatique ✔ Club de français.",
+          "explanation": "Marks for slogan and three correct points.",
+          "difficulty": "hard",
+          "keywords": [
+            "slogan",
+            "école",
+            "club",
+            "bibliothèque"
+          ],
+          "indicator_code": "B6.2.2.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "'Break time':",
+        "options": [
+          "la récréation",
+          "le rassemblement",
+          "la rentrée",
+          "la chorale"
+        ],
+        "answer": "la récréation",
+        "explanation": "Break.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« un dépliant » is a leaflet.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Leaflet.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "We do sums with:",
+        "options": [
+          "la calculatrice",
+          "les ciseaux",
+          "la colle",
+          "le compas"
+        ],
+        "answer": "la calculatrice",
+        "explanation": "Calculator.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Scissors':",
+        "options": [
+          "les ciseaux",
+          "la colle",
+          "le compas",
+          "le dictionnaire"
+        ],
+        "answer": "les ciseaux",
+        "explanation": "Scissors.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« la fête des sports » is a reading competition.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is sports day.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "You must stick a picture in your exercise book. You need:",
+        "options": [
+          "la colle",
+          "la calculatrice",
+          "le compas",
+          "l'ordinateur"
+        ],
+        "answer": "la colle",
+        "explanation": "Glue.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

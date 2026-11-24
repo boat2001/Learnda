@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_3_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Fractions",
+    "content_standard_code": "B6.1.3.1",
+    "indicator_codes": [
+      "B6.1.3.1.1",
+      "B6.1.3.1.2",
+      "B6.1.3.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 152–154)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:56:35.122Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Fractions: Comparing, Adding, Subtracting and Multiplying",
+      "description": "Compare and order mixtures of common fractions, decimals and percents; add and subtract unlike fractions and mixed numbers; and use models to multiply fractions by whole numbers and by other fractions.",
+      "objectives": [
+        "Compare and order a mixture of fractions, decimals and percents.",
+        "Add and subtract fractions with unlike denominators.",
+        "Add and subtract mixed numbers.",
+        "Use models to multiply a fraction by a whole number and a whole number by a fraction.",
+        "Use area models to multiply a fraction by a fraction."
+      ],
+      "chunks": [
+        {
+          "heading": "Comparing mixed forms",
+          "paragraphs": [
+            "<p>Change all values to the same form – decimals are often easiest.</p><p>Order $\\tfrac{3}{8}$, 0.4, 35%, $\\tfrac{2}{5}$, 0.375: → 0.375, 0.400, 0.350, 0.400, 0.375.</p><p>Least to greatest: <strong>35% < 3/8 = 0.375 < 0.4 = 2/5</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Adding and subtracting unlike and mixed fractions",
+          "paragraphs": [
+            "<p>Find the LCD, rename, then add or subtract the numerators.</p><ul><li>$\\tfrac{2}{3} + \\tfrac{3}{4} = \\tfrac{8}{12} + \\tfrac{9}{12} = \\tfrac{17}{12} = 1\\tfrac{5}{12}$</li><li>$\\tfrac{5}{6} - \\tfrac{3}{8} = \\tfrac{20}{24} - \\tfrac{9}{24} = \\tfrac{11}{24}$</li><li>$2\\tfrac{1}{4} + 1\\tfrac{2}{3} = 3 + \\tfrac{3}{12} + \\tfrac{8}{12} = 3\\tfrac{11}{12}$</li><li>$4\\tfrac{1}{5} - 1\\tfrac{1}{2} = \\tfrac{42}{10} - \\tfrac{15}{10} = \\tfrac{27}{10} = 2\\tfrac{7}{10}$</li></ul>"
+          ]
+        },
+        {
+          "heading": "Multiplying fractions",
+          "paragraphs": [
+            "<p><strong>Whole × fraction</strong>: $4 \\times \\tfrac{2}{3}$ = four lots of two-thirds = $\\tfrac{8}{3} = 2\\tfrac{2}{3}$.</p><p><strong>Fraction × whole</strong>: $\\tfrac{3}{5} \\times 15$ = three-fifths of 15 = 9.</p><p><strong>Fraction × fraction</strong> – area model: $\\tfrac{2}{3} \\times \\tfrac{3}{4}$. Draw a square; shade $\\tfrac{3}{4}$ of it with vertical strips; then shade $\\tfrac{2}{3}$ of that with horizontal strips. The double-shaded part is 6 of the 12 small rectangles = $\\tfrac{6}{12} = \\tfrac{1}{2}$.</p><p>Rule: multiply the numerators and multiply the denominators: $\\tfrac{2}{3} \\times \\tfrac{3}{4} = \\tfrac{6}{12} = \\tfrac{1}{2}$.</p><p>Note: multiplying by a fraction less than 1 makes the answer <em>smaller</em>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "unlike fractions",
+          "meaning": "fractions with different denominators"
+        },
+        {
+          "term": "LCD",
+          "meaning": "lowest common denominator"
+        },
+        {
+          "term": "mixed number",
+          "meaning": "a whole number and a fraction, e.g. 3⅕"
+        },
+        {
+          "term": "area model",
+          "meaning": "a diagram using overlapping shaded rectangles to show multiplication"
+        },
+        {
+          "term": "product",
+          "meaning": "the answer to a multiplication"
+        }
+      ],
+      "summary_points": [
+        "Change fractions, decimals and percents to one form to compare.",
+        "Use the LCD to add and subtract unlike fractions.",
+        "With mixed numbers, add wholes and parts, or change to improper fractions.",
+        "Fraction × fraction: multiply tops, multiply bottoms.",
+        "The area model shows the overlap as the product."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is greatest?",
+          "options": [
+            "0.65",
+            "3/5",
+            "62%",
+            "5/8"
+          ],
+          "answer": "0.65",
+          "explanation": "0.6, 0.62, 0.625."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\tfrac{1}{2} + \\tfrac{2}{5} = $ ?",
+          "options": [
+            "9/10",
+            "3/7",
+            "3/10",
+            "1"
+          ],
+          "answer": "9/10",
+          "explanation": "5/10 + 4/10."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\tfrac{3}{4} \\times \\tfrac{2}{5} = \\tfrac{3}{10}$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "6/20."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "$3\\tfrac{1}{2} - 1\\tfrac{3}{4}$?",
+          "options": [],
+          "answer": "1 3/4",
+          "explanation": "14/4 − 7/4."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Fractions",
+      "description": "Ten questions on comparing, adding, subtracting and multiplying fractions.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Order from least to greatest: 0.3, $\\tfrac{1}{4}$, 28%",
+          "options": [
+            "1/4, 28%, 0.3",
+            "0.3, 28%, 1/4",
+            "28%, 1/4, 0.3",
+            "1/4, 0.3, 28%"
+          ],
+          "answer": "1/4, 28%, 0.3",
+          "explanation": "0.25, 0.28, 0.3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\tfrac{7}{8} > 0.85$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "0.875 > 0.85.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\tfrac{3}{4} - \\tfrac{1}{6} = $ ?",
+          "options": [
+            "7/12",
+            "2/10",
+            "1/2",
+            "5/12"
+          ],
+          "answer": "7/12",
+          "explanation": "9/12 − 2/12.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$1\\tfrac{2}{3} + 2\\tfrac{3}{5} = $ ?",
+          "options": [
+            "4 4/15",
+            "3 5/8",
+            "4 1/15",
+            "3 4/15"
+          ],
+          "answer": "4 4/15",
+          "explanation": "3 + 10/15 + 9/15 = 3 + 19/15.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$5\\tfrac{1}{3} - 2\\tfrac{5}{6} = $ ?",
+          "options": [
+            "2 1/2",
+            "3 1/2",
+            "2 2/3",
+            "3 1/6"
+          ],
+          "answer": "2 1/2",
+          "explanation": "32/6 − 17/6 = 15/6.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$6 \\times \\tfrac{3}{4} = $ ?",
+          "options": [
+            "4 1/2",
+            "18/24",
+            "6 3/4",
+            "2"
+          ],
+          "answer": "4 1/2",
+          "explanation": "18/4.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\tfrac{2}{5} \\times \\tfrac{5}{6} = $ ?",
+          "options": [
+            "1/3",
+            "7/11",
+            "10/11",
+            "2/30"
+          ],
+          "answer": "1/3",
+          "explanation": "10/30.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In an area model for $\\tfrac{1}{2} \\times \\tfrac{3}{5}$, how many of the small rectangles are double-shaded?",
+          "options": [
+            "3 out of 10",
+            "1 out of 2",
+            "3 out of 5",
+            "4 out of 10"
+          ],
+          "answer": "3 out of 10",
+          "explanation": "3/10.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Multiplying 12 by $\\tfrac{2}{3}$ gives an answer bigger than 12.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "8 – smaller.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Order $\\tfrac{5}{8}$, 0.6, 64% and $\\tfrac{3}{5}$ from greatest to least. (b) A farmer planted maize on $2\\tfrac{3}{4}$ acres and cassava on $1\\tfrac{5}{6}$ acres. How many more acres are maize? (c) Draw or describe an area model for $\\tfrac{3}{4} \\times \\tfrac{2}{3}$ and give the answer in simplest form.",
+          "options": [],
+          "answer": "(a) 64% (0.64), 5/8 (0.625), 0.6 = 3/5. (b) 33/12 − 22/12 = 11/12 acre more maize. (c) Shade 2/3 of a square in one direction and 3/4 in the other; the overlap is 6 of 12 equal parts = 6/12 = 1/2.",
+          "explanation": "Correct ordering, subtraction and model earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "64%",
+            "0.625",
+            "11/12",
+            "6 of 12",
+            "1/2"
+          ],
+          "indicator_code": "B6.1.3.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$\\tfrac{1}{3} + \\tfrac{1}{4} = $ ?",
+        "options": [
+          "7/12",
+          "2/7",
+          "1/12",
+          "2/12"
+        ],
+        "answer": "7/12",
+        "explanation": "4/12 + 3/12.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$\\tfrac{1}{2} \\times \\tfrac{1}{2} = $ ?",
+        "options": [
+          "1/4",
+          "1",
+          "1/2",
+          "2/4"
+        ],
+        "answer": "1/4",
+        "explanation": "1/4.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "0.75 as a fraction:",
+        "options": [
+          "3/4",
+          "7/5",
+          "75/10",
+          "1/4"
+        ],
+        "answer": "3/4",
+        "explanation": "75/100.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\tfrac{2}{3}$ of 27?",
+        "options": [],
+        "answer": "18",
+        "explanation": "9 × 2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$1 - \\tfrac{3}{8}$?",
+        "options": [],
+        "answer": "5/8",
+        "explanation": "8/8 − 3/8.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\tfrac{1}{5} = 20\\%$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "20/100.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\tfrac{2}{3} + \\tfrac{1}{6} = \\tfrac{3}{9}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "5/6.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Half of a class are girls and $\\tfrac{3}{5}$ of the girls wear glasses. What fraction of the class are girls with glasses?",
+        "options": [
+          "3/10",
+          "4/7",
+          "3/5",
+          "1/10"
+        ],
+        "answer": "3/10",
+        "explanation": "½ × ⅗.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

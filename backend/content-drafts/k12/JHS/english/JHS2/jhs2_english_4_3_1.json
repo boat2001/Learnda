@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_english_4_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "JHS:english",
+    "term": "Term 3",
+    "topic_title": "Using information from non-text sources",
+    "content_standard_code": "JHS2.4.3.1",
+    "indicator_codes": [
+      "JHS2.4.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "English Language (pages 102–102)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/English-Language.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-20T02:09:08.426Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Using Information from Non-Text Sources to Support Writing",
+      "description": "Interpret figures, tables, graphs and maps, and use the information as evidence to support ideas and arguments in your writing.",
+      "objectives": [
+        "Interpret bar charts, line graphs, tables and maps accurately.",
+        "Select relevant data to support a point.",
+        "Integrate data smoothly into sentences with appropriate language.",
+        "Acknowledge the source of data and avoid misrepresenting it."
+      ],
+      "chunks": [
+        {
+          "heading": "Interpreting different sources",
+          "paragraphs": [
+            "<ul><li><strong>Bar chart:</strong> compares categories – look for the tallest and shortest bars.</li><li><strong>Line graph:</strong> shows change over time – look for rises, falls, peaks and steady periods.</li><li><strong>Pie chart:</strong> shows parts of a whole – look for the largest and smallest slices.</li><li><strong>Table:</strong> gives exact values – compare rows and columns.</li><li><strong>Map:</strong> shows location – use the title, key (legend), compass (N/S/E/W) and scale.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Example: data as evidence",
+          "paragraphs": [
+            "<p><strong>Illustrative bar chart data – average monthly rainfall in a southern Ghanaian town (mm):</strong></p><table><tr><th>Month</th><th>Jan</th><th>Mar</th><th>May</th><th>Jun</th><th>Aug</th><th>Oct</th><th>Dec</th></tr><tr><td>Rainfall</td><td>10</td><td>80</td><td>180</td><td>220</td><td>60</td><td>150</td><td>20</td></tr></table><p>Interpretation: two rainy seasons – a major peak in June (220 mm) and a minor peak in October (150 mm), with a short dry spell in August and dry months in December–January.</p>",
+            "<p><strong>Using it in writing:</strong> <em>Farmers in the town should plant early in the major season. As the rainfall data show, rain rises sharply from 80 mm in March to a peak of 220 mm in June before dropping to only 60 mm in August, so crops planted late may face a dry spell just as they need water.</em></p>"
+          ]
+        },
+        {
+          "heading": "Language for integrating data",
+          "paragraphs": [
+            "<ul><li>Introducing: <em>According to the table…, As the graph shows…, The map indicates that…, Figure 1 illustrates…</em></li><li>Trends: <em>rose steadily, increased sharply, peaked at, fell dramatically, remained stable, fluctuated</em>.</li><li>Comparisons: <em>twice as many, nearly three times, the highest/lowest, a quarter of, the majority</em>.</li><li>Approximation: <em>roughly, about, just over, nearly</em>.</li></ul><p>Use data to <strong>support</strong> a point (Point – Data – Explanation), not just to list numbers.</p>"
+          ]
+        },
+        {
+          "heading": "Accuracy and honesty",
+          "paragraphs": [
+            "<ul><li>Quote numbers exactly or round them sensibly.</li><li>Mention the source: <em>(Source: school survey, 2025)</em>.</li><li>Do not claim more than the data show: rainfall data show <em>when</em> it rains, not <em>why</em>.</li><li>Check units (mm, %, GH₵) and time periods.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Line graph",
+          "meaning": "A graph showing change over time."
+        },
+        {
+          "term": "Peak",
+          "meaning": "The highest point on a graph."
+        },
+        {
+          "term": "Fluctuate",
+          "meaning": "Rise and fall irregularly."
+        },
+        {
+          "term": "Key (legend)",
+          "meaning": "Explains the symbols or colours on a map or chart."
+        },
+        {
+          "term": "Scale",
+          "meaning": "Shows how map distance relates to real distance."
+        }
+      ],
+      "summary_points": [
+        "Know what each chart type is best at showing.",
+        "Select data that supports your point.",
+        "Integrate data with phrases like \"As the graph shows…\".",
+        "Be accurate, cite sources and don't overclaim."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In the rainfall data, which month has the highest rainfall?",
+          "options": [
+            "June",
+            "October",
+            "May",
+            "January"
+          ],
+          "answer": "June",
+          "explanation": "220 mm."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which chart best shows change over time?",
+          "options": [
+            "Line graph",
+            "Pie chart",
+            "Map",
+            "Table of names"
+          ],
+          "answer": "Line graph",
+          "explanation": "Trends."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The rainfall data explain why rain falls in June.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "They show when, not why."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "By how many millimetres does rainfall fall from June to August?",
+          "options": [],
+          "answer": "160 mm",
+          "explanation": "220 − 60."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which phrase best introduces data in writing?",
+          "options": [
+            "As the table shows,",
+            "Once upon a time,",
+            "Dear Sir,",
+            "In my dream,"
+          ],
+          "answer": "As the table shows,",
+          "explanation": "Integrating data."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Using Data in Writing",
+      "description": "Ten questions on interpreting non-text sources and using them as evidence.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Illustrative line-graph data – households with internet access in a district: 2018 20%; 2020 32%; 2022 45%; 2024 58%. What is the overall trend?",
+          "options": [
+            "A steady increase",
+            "A steady decrease",
+            "No change",
+            "A sharp fall then rise"
+          ],
+          "answer": "A steady increase",
+          "explanation": "Each value is higher.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "By how many percentage points did access rise from 2018 to 2024?",
+          "options": [
+            "38",
+            "58",
+            "20",
+            "78"
+          ],
+          "answer": "38",
+          "explanation": "58 − 20 = 38.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which comparison is accurate for 2024 compared with 2018?",
+          "options": [
+            "Nearly three times as many households had access",
+            "Exactly twice as many households had access",
+            "Fewer households had access",
+            "Ten times as many households had access"
+          ],
+          "answer": "Nearly three times as many households had access",
+          "explanation": "58 ÷ 20 = 2.9.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sentence uses the data best to support the claim that online learning is becoming more possible?",
+          "options": [
+            "As the graph shows, household internet access rose from 20% in 2018 to 58% in 2024, so more pupils can now study online at home.",
+            "The internet is good.",
+            "Everyone has internet now.",
+            "58 is a number."
+          ],
+          "answer": "As the graph shows, household internet access rose from 20% in 2018 to 58% in 2024, so more pupils can now study online at home.",
+          "explanation": "Point–data–explanation.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Writing \"Everyone in the district now has internet\" is supported by the data.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Only 58% do.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On a map, what tells you what each symbol means?",
+          "options": [
+            "The key (legend)",
+            "The scale",
+            "The compass",
+            "The title only"
+          ],
+          "answer": "The key (legend)",
+          "explanation": "Explains symbols.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A map's scale shows 1 cm = 5 km. Two towns are 4 cm apart on the map. How far apart are they?",
+          "options": [
+            "20 km",
+            "9 km",
+            "1.25 km",
+            "45 km"
+          ],
+          "answer": "20 km",
+          "explanation": "4 × 5 = 20.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which word describes values that rise and fall irregularly?",
+          "options": [
+            "fluctuate",
+            "plateau",
+            "peak",
+            "double"
+          ],
+          "answer": "fluctuate",
+          "explanation": "Irregular change.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When using data in writing, you should state where the data came from.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Cite sources.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Using the internet-access data: write a short article paragraph (6–8 sentences) for your school magazine arguing that the school should start a computer club. Use at least three pieces of data accurately with suitable trend and comparison language, cite the source, and avoid overclaiming.",
+          "options": [],
+          "answer": "Sample: Our district is going online fast, and our school must keep up. According to district survey figures, only 20 per cent of households had internet access in 2018. By 2022 this had risen to 45 per cent, and by 2024 it had reached 58 per cent – nearly three times the 2018 level. This steady increase means that more pupils can practise digital skills at home, yet over 40 per cent of households are still not connected. A computer club would give every pupil, connected or not, the chance to learn coding, research and safe internet use. (Source: illustrative district survey.) Let us start the club this term so that no pupil is left behind.",
+          "explanation": "Accurate data, trend language, citation, measured claim.",
+          "difficulty": "hard",
+          "keywords": [
+            "20% 2018",
+            "58% 2024",
+            "nearly three times",
+            "steady increase",
+            "over 40% not connected",
+            "source",
+            "call to action"
+          ],
+          "indicator_code": "JHS2.4.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The highest point on a graph is the:",
+        "options": [
+          "peak",
+          "trough",
+          "axis",
+          "key"
+        ],
+        "answer": "peak",
+        "explanation": "Maximum.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which chart shows parts of a whole?",
+        "options": [
+          "Pie chart",
+          "Line graph",
+          "Timeline",
+          "Map"
+        ],
+        "answer": "Pie chart",
+        "explanation": "Slices.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "On a map, N, S, E and W are shown by the:",
+        "options": [
+          "compass",
+          "scale",
+          "key",
+          "grid"
+        ],
+        "answer": "compass",
+        "explanation": "Directions.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Change from 30% to 45% in percentage points?",
+        "options": [],
+        "answer": "15",
+        "explanation": "45 − 30.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Word for \"stayed the same\" on a graph?",
+        "options": [],
+        "answer": "Remained stable (levelled off)",
+        "explanation": "No change.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A bar chart is good for comparing categories.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Bar heights.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "It is acceptable to change numbers to make your argument stronger.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Be honest.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Map scale 1 cm = 2 km; distance on map 7.5 cm. Real distance?",
+        "options": [],
+        "answer": "15 km",
+        "explanation": "7.5 × 2.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

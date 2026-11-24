@@ -65,7 +65,8 @@ const config = require('../config/env');
 const { buildPaystackCallbackUrl } = require('../utils/callbackUrl');
 const { getFileUrl } = require('../config/upload');
 
-const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientId = /^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(String(process.env.GOOGLE_CLIENT_ID || '').trim())
+  ? process.env.GOOGLE_CLIENT_ID.trim() : null;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 const googleClient = googleClientId ? new OAuth2Client(googleClientId) : null;
 const googleOauthClient = (googleClientId && googleClientSecret)
@@ -1252,7 +1253,7 @@ class AuthController {
     return user;
   }
 
-  async createUserFromIdentityChallenge({ channel, contact, password, fullName = null }, req) {
+  async createUserFromIdentityChallenge({ channel, contact, password, fullName = null, learnerIdentity = null }, req) {
     const email = channel === 'email'
       ? contact
       : buildPhonePlaceholderEmail(contact);
@@ -1289,6 +1290,7 @@ class AuthController {
       selected_plan_id: null,
       plan_status: PLAN_STATUSES.NONE,
       preferences: {
+        ...(learnerIdentity ? { learner_identity: learnerIdentity } : {}),
         registration_identity: {
           primary_channel: channel,
           primary_contact: contact
@@ -1514,6 +1516,10 @@ class AuthController {
         req.body?.contact || req.body?.email || req.body?.phone_number
       );
       const otpVerificationRequired = !config.features.disableRegistrationOtpVerification;
+      const deliveryConfigured = identity.channel === 'phone' ? smsService.isConfigured() : emailService.isConfigured();
+      if (otpVerificationRequired && !deliveryConfigured) {
+        return res.status(503).json({ success: false, error: `${identity.channel === 'phone' ? 'SMS' : 'Email'} verification is not configured. Please contact support or use another sign-in method.` });
+      }
       const challengeToken = this.createSessionToken();
       const otp = this.generateOtpCode();
       const otpExpiry = new Date(Date.now() + EMAIL_REGISTER_OTP_EXPIRY_MINUTES * 60 * 1000);
@@ -1623,7 +1629,7 @@ class AuthController {
         ? smsService.isConfigured()
         : emailService.isConfigured();
       if (otpVerificationRequired) {
-        if (config.isProduction && !canDeliverOtp) {
+        if (!canDeliverOtp) {
           return res.status(503).json({
             success: false,
             error: identity.channel === 'phone'
@@ -1686,12 +1692,6 @@ class AuthController {
           : 'Verification is temporarily skipped. Create your password to continue.'
       };
 
-      if (otpVerificationRequired && !config.isProduction && !canDeliverOtp) {
-        response.dev_otp = otp;
-        response.message = identity.channel === 'phone'
-          ? 'SMS is not configured. Using development OTP response.'
-          : 'Email is not configured. Using development OTP response.';
-      }
 
       res.status(202).json(response);
     } catch (error) {
@@ -1779,7 +1779,7 @@ class AuthController {
       const canDeliverOtp = identity.channel === 'phone'
         ? smsService.isConfigured()
         : emailService.isConfigured();
-      if (config.isProduction && !canDeliverOtp) {
+      if (!canDeliverOtp) {
         return res.status(503).json({
           success: false,
           error: identity.channel === 'phone'
@@ -1816,9 +1816,6 @@ class AuthController {
           : 'A new verification code has been sent to your email.'
       };
 
-      if (!config.isProduction && !canDeliverOtp) {
-        response.dev_otp = nextOtp;
-      }
 
       return res.json(response);
     } catch (error) {
@@ -1832,6 +1829,7 @@ class AuthController {
 
   async verifyRegisterOtp(req, res) {
     try {
+      const learnerIdentity = require('../utils/learnerIdentity').validateLearnerIdentity(req.body || {});
       const otpVerificationRequired = !config.features.disableRegistrationOtpVerification;
       const identity = this.resolveIdentityContact(
         req.body?.contact || req.body?.email || req.body?.phone_number
@@ -1994,7 +1992,8 @@ class AuthController {
         // User.beforeCreate hashes the password; keep the session's stored
         // hash separate so the account password is hashed exactly once.
         password,
-        fullName: fullName || registrationSession.full_name || null
+        fullName: fullName || registrationSession.full_name || null,
+        learnerIdentity
       }, req);
 
       await this.assignDefaultFreePlan(user.id);
@@ -2968,12 +2967,13 @@ class AuthController {
   // Request password reset OTP
   async forgotPasswordOtp(req, res) {
     try {
-      const email = String(req.body?.email || '').trim().toLowerCase();
-      if (!email) {
-        return res.status(400).json({ success: false, error: 'Email is required' });
+      const identity = this.resolveIdentityContact(req.body?.email || req.body?.contact);
+      const canDeliver = identity.channel === 'phone' ? smsService.isConfigured() : emailService.isConfigured();
+      if (!canDeliver) {
+        return res.status(503).json({ success: false, error: `${identity.channel === 'phone' ? 'SMS' : 'Email'} password reset verification is not configured` });
       }
 
-      const user = await User.findOne({ where: { email } });
+      const user = await User.findOne({ where: identity.channel === 'phone' ? { phone_number: identity.phone_number } : { email: identity.email } });
       if (!user) {
         return res.json({
           success: true,
@@ -2994,14 +2994,11 @@ class AuthController {
       });
       await user.save();
 
-      const canSendEmailOtp = emailService.isConfigured();
-      if (config.isProduction && !canSendEmailOtp) {
-        return res.status(503).json({
-          success: false,
-          error: 'Email password reset verification is not configured'
-        });
+      if (identity.channel === 'phone') {
+        await smsService.sendOtpSms(identity.contact, otp, 'password reset', PASSWORD_RESET_OTP_EXPIRY_MINUTES);
+      } else {
+        await emailService.sendPasswordResetOtpEmail(user.email, otp, PASSWORD_RESET_OTP_EXPIRY_MINUTES);
       }
-      await emailService.sendPasswordResetOtpEmail(user.email, otp, PASSWORD_RESET_OTP_EXPIRY_MINUTES);
 
       try {
         await analyticsService.trackEvent({
@@ -3019,15 +3016,10 @@ class AuthController {
         success: true,
         requires_otp: true,
         challenge_token: challengeToken,
-        email: user.email,
+        email: identity.contact,
         expires_in: PASSWORD_RESET_OTP_EXPIRY_MINUTES * 60,
-        message: 'A password reset code has been sent to your email.'
+        message: `A password reset code has been sent to your ${identity.channel === 'phone' ? 'phone' : 'email'}.`
       };
-
-      if (!config.isProduction && !canSendEmailOtp) {
-        response.dev_otp = otp;
-        response.message = 'Email is not configured. Using development OTP response.';
-      }
 
       return res.status(202).json(response);
     } catch (error) {
@@ -3072,7 +3064,7 @@ class AuthController {
   // Reset password with OTP challenge
   async resetPasswordWithOtp(req, res) {
     try {
-      const email = String(req.body?.email || '').trim().toLowerCase();
+      const email = String(req.body?.email || req.body?.contact || '').trim();
       const otp = String(req.body?.otp || '').trim();
       const challengeToken = String(req.body?.challenge_token || '').trim();
       const newPassword = String(req.body?.newPassword || '');
@@ -3098,7 +3090,8 @@ class AuthController {
         });
       }
 
-      const user = await User.findOne({ where: { email } });
+      const identity = this.resolveIdentityContact(email);
+      const user = await User.findOne({ where: identity.channel === 'phone' ? { phone_number: identity.phone_number } : { email: identity.email } });
       const otpState = this.getPasswordResetOtpState(user);
       if (!user || !otpState?.hash || !otpState?.challengeToken) {
         return res.status(401).json({

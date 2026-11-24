@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_4_1_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Double bar graphs",
+    "content_standard_code": "B5.4.1.2",
+    "indicator_codes": [
+      "B5.4.1.2.1",
+      "B5.4.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 129–132)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:46:22.481Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Double Bar Graphs",
+      "description": "Draw double bar graphs with a title, labelled axes and a key to compare two sets of data side by side, interpret them, and recognise double bar graphs in newspapers, magazines and on the internet.",
+      "objectives": [
+        "Explain when a double bar graph is useful.",
+        "Draw a double bar graph with a title, labelled axes, scale and key.",
+        "Interpret a double bar graph to compare two sets of data.",
+        "Identify double bar graphs used in print and electronic media."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a double bar graph?",
+          "paragraphs": [
+            "<p>A <strong>double bar graph</strong> shows <em>two sets of data</em> for the same categories, using pairs of bars side by side in two colours. The <strong>key</strong> (legend) tells which colour is which.</p><p>Data – Learners who walk or take a bus to school:</p><table><tr><th>Class</th><th>Walk</th><th>Bus</th></tr><tr><td>B5A</td><td>24</td><td>12</td></tr><tr><td>B5B</td><td>18</td><td>20</td></tr><tr><td>B5C</td><td>30</td><td>8</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Drawing one",
+          "paragraphs": [
+            "<ol><li>Draw the horizontal axis and label it <em>Class</em>: B5A, B5B, B5C with a gap between each pair.</li><li>Draw the vertical axis and label it <em>Number of learners</em>. Choose a scale that fits the largest value (30): 0, 5, 10, … 35.</li><li>For each class, draw two bars side by side: e.g. blue for <em>Walk</em>, orange for <em>Bus</em>. Keep all bars the same width.</li><li>Add a key: ■ blue = Walk, ■ orange = Bus.</li><li>Write a title: <em>How B5 learners travel to school</em>.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Reading double bar graphs",
+          "paragraphs": [
+            "<ul><li>Which class has the most walkers? B5C (30).</li><li>In which class do more learners take the bus than walk? B5B (20 > 18).</li><li>Total bus users: $12 + 20 + 8 = 40$.</li><li>Difference in B5A: $24 - 12 = 12$ more walk.</li></ul><p><strong>In the media</strong>: newspapers and websites use double bar graphs to compare things like boys' and girls' exam pass rates by year, rainfall in two cities by month, or imports and exports of two products.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "double bar graph",
+          "meaning": "a bar graph comparing two sets of data with pairs of bars"
+        },
+        {
+          "term": "key (legend)",
+          "meaning": "explains what each bar colour stands for"
+        },
+        {
+          "term": "scale",
+          "meaning": "the evenly spaced numbers on the vertical axis"
+        },
+        {
+          "term": "category",
+          "meaning": "a group shown along the horizontal axis"
+        },
+        {
+          "term": "compare",
+          "meaning": "look at how two values are alike or different"
+        }
+      ],
+      "summary_points": [
+        "Use a double bar graph to compare two sets of data for the same categories.",
+        "Pairs of bars stand side by side; a key explains the colours.",
+        "Include a title, axis labels and an even scale.",
+        "Compare within a pair and across categories.",
+        "Double bar graphs often appear in newspapers and on websites."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does the key of a double bar graph show?",
+          "options": [
+            "Which colour stands for which data set",
+            "The title",
+            "The scale",
+            "The categories"
+          ],
+          "answer": "Which colour stands for which data set",
+          "explanation": "Legend."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the data, how many B5B learners walk?",
+          "options": [
+            "18",
+            "20",
+            "24",
+            "30"
+          ],
+          "answer": "18",
+          "explanation": "From the table."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In B5C more learners take the bus than walk.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "30 walk, 8 bus."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "How many learners walk altogether?",
+          "options": [],
+          "answer": "72",
+          "explanation": "24 + 18 + 30."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Double Bar Graphs",
+      "description": "Ten questions on drawing, reading and finding double bar graphs.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A double bar graph compares boys and girls in 3 clubs. How many bars are needed?",
+          "options": [
+            "6",
+            "3",
+            "2",
+            "9"
+          ],
+          "answer": "6",
+          "explanation": "2 bars × 3 clubs.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The largest value is 46. Which vertical scale is best?",
+          "options": [
+            "0, 10, 20, 30, 40, 50",
+            "0, 1, 2, 3, 4, 5",
+            "0, 100, 200",
+            "0, 46, 92"
+          ],
+          "answer": "0, 10, 20, 30, 40, 50",
+          "explanation": "Even steps that fit.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Both bars in a pair should be drawn the same width.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Fair comparison.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the travel data, which class has the greatest difference between walkers and bus users?",
+          "options": [
+            "B5C",
+            "B5A",
+            "B5B",
+            "All equal"
+          ],
+          "answer": "B5C",
+          "explanation": "30 − 8 = 22.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many learners in B5A and B5B take the bus altogether?",
+          "options": [
+            "32",
+            "42",
+            "20",
+            "40"
+          ],
+          "answer": "32",
+          "explanation": "12 + 20.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rainfall (mm) Accra vs Kumasi: May 120/180, June 190/220, July 50/130. In which month is the difference greatest?",
+          "options": [
+            "July",
+            "May",
+            "June",
+            "All equal"
+          ],
+          "answer": "July",
+          "explanation": "80 mm.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where are you most likely to see a double bar graph of boys' and girls' exam results?",
+          "options": [
+            "In a newspaper or on an education website",
+            "On a bus ticket",
+            "On a food label",
+            "On a calendar"
+          ],
+          "answer": "In a newspaper or on an education website",
+          "explanation": "Media use.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A news website shows bars for 'imports' and 'exports' of cocoa for 2022, 2023 and 2024. What kind of graph is this?",
+          "options": [
+            "Double bar graph",
+            "Pictograph",
+            "Single bar graph",
+            "Line of symmetry"
+          ],
+          "answer": "Double bar graph",
+          "explanation": "Two data sets per year.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Double bar graphs are only found in maths textbooks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Common in the media.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Books borrowed from the library – Term 1: fiction 40, science 25, history 15; Term 2: fiction 35, science 30, history 20. (a) Describe how to draw a complete double bar graph of this data. (b) Which type of book was borrowed more in Term 2 than Term 1? (c) Name one place in the media where you might see a double bar graph and what it could compare.",
+          "options": [],
+          "answer": "(a) Horizontal axis 'Type of book' with fiction, science, history; vertical axis 'Number of books' with scale 0, 5, 10, … 45; two bars per type (e.g. green Term 1, yellow Term 2); key showing the colours; title 'Library books borrowed in Terms 1 and 2'. (b) Science (25 → 30) and history (15 → 20). (c) e.g. a newspaper comparing boys' and girls' BECE pass rates by year; a weather website comparing rainfall in two cities.",
+          "explanation": "A complete description, correct comparison and a media example earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "key",
+            "title",
+            "scale",
+            "two bars",
+            "science",
+            "history",
+            "newspaper"
+          ],
+          "indicator_code": "B5.4.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A double bar graph compares how many data sets?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        "answer": "2",
+        "explanation": "Double.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Pairs: 15/20. Difference?",
+        "options": [
+          "5",
+          "35",
+          "15",
+          "20"
+        ],
+        "answer": "5",
+        "explanation": "20 − 15.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Another word for key:",
+        "options": [
+          "legend",
+          "axis",
+          "title",
+          "scale"
+        ],
+        "answer": "legend",
+        "explanation": "Same.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Bars show 18 boys and 22 girls. Total?",
+        "options": [],
+        "answer": "40",
+        "explanation": "Sum.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "4 categories in a double bar graph. Number of bars?",
+        "options": [],
+        "answer": "8",
+        "explanation": "2 × 4.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A double bar graph needs a key.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "To show the colours.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The vertical scale can jump unevenly, like 0, 5, 20, 22.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Use even steps.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Sales of a shop (GH₵): Mon 300/250, Tue 400/350, Wed 200/300 (this week/last week). Total change from last week to this week?",
+        "options": [
+          "No change",
+          "Up GH₵50",
+          "Down GH₵50",
+          "Up GH₵100"
+        ],
+        "answer": "No change",
+        "explanation": "900 vs 900 – no change.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

@@ -273,6 +273,7 @@ export const GamificationProvider = ({ children }) => {
       {children}
 
       {/* Global celebration layers — rendered once at app root */}
+      {user?.level_group !== 'KINDERGARTEN' && <>
       <XpToast toasts={xpToasts} onRemove={_removeToast} />
 
       {levelUpLevel != null && (
@@ -295,6 +296,7 @@ export const GamificationProvider = ({ children }) => {
           onClose={() => setStreakMilestone(null)}
         />
       )}
+      </>}
     </GamificationContext.Provider>
   );
 };

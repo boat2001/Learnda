@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_mathematics_1_2_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Operations on whole numbers and decimals",
+    "content_standard_code": "JHS1.1.2.2",
+    "indicator_codes": [
+      "JHS1.1.2.2.1",
+      "JHS1.1.2.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 39–42)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T02:39:08.666Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Operations on Whole Numbers and Decimals",
+      "description": "Add and subtract four-digit numbers and use all four operations with decimals to solve everyday problems.",
+      "objectives": [
+        "Add and subtract whole numbers with up to four digits, regrouping where needed.",
+        "Add, subtract, multiply and divide decimals correctly.",
+        "Write and solve story problems involving decimals and money."
+      ],
+      "chunks": [
+        {
+          "heading": "Adding and subtracting four-digit numbers",
+          "paragraphs": [
+            "<p>Line the numbers up by place value (thousands under thousands, hundreds under hundreds) and work from the <strong>ones</strong> to the left.</p>",
+            "<p><strong>Addition:</strong> $4786 + 2359$. Ones: $6 + 9 = 15$, write 5 carry 1. Tens: $8 + 5 + 1 = 14$, write 4 carry 1. Hundreds: $7 + 3 + 1 = 11$, write 1 carry 1. Thousands: $4 + 2 + 1 = 7$. Answer: <strong>7,145</strong>.</p>",
+            "<p><strong>Subtraction:</strong> $8003 - 2467$. We cannot take 7 from 3, and the tens and hundreds are 0, so we regroup from the thousands: $8003 = 7000 + 990 + 13$. Then $13 - 7 = 6$, $9 - 6 = 3$, $9 - 4 = 5$, $7 - 2 = 5$. Answer: <strong>5,536</strong>.</p>",
+            "<p>Check subtraction by adding: $5536 + 2467 = 8003$. ✔</p>"
+          ]
+        },
+        {
+          "heading": "Adding and subtracting decimals",
+          "paragraphs": [
+            "<p>Line up the <strong>decimal points</strong>. Fill empty places with zeros so each number has the same number of decimal places.</p>",
+            "<p>$12.5 + 3.75$: write 12.50 + 3.75 = <strong>16.25</strong>.</p><p>$20 - 7.35$: write 20.00 − 7.35 = <strong>12.65</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Multiplying and dividing decimals",
+          "paragraphs": [
+            "<p><strong>Multiplying:</strong> ignore the points and multiply the whole numbers, then count the decimal places in both numbers. $2.4 \\times 1.5$: $24 \\times 15 = 360$; there are 2 decimal places in total, so the answer is 3.60, which is <strong>3.6</strong>.</p>",
+            "<p><strong>Dividing by a whole number:</strong> divide as usual and keep the point in line. $6.3 \\div 3 = 2.1$.</p>",
+            "<p><strong>Dividing by a decimal:</strong> multiply both numbers by 10 (or 100) to make the divisor whole. $7.2 \\div 0.4 = 72 \\div 4 = 18$.</p>"
+          ]
+        },
+        {
+          "heading": "Story problems with decimals",
+          "paragraphs": [
+            "<p>In a story problem, find what is given, what is asked, and which operation links them. Money in cedis and pesewas is a decimal: GH₵14.80 means 14 cedis and 80 pesewas.</p>",
+            "<p><strong>Example 1:</strong> Abena buys 2.5 kg of rice at GH₵14.80 per kg. Cost $= 14.80 \\times 2.5 = $ <strong>GH₵37.00</strong>.</p>",
+            "<p><strong>Example 2:</strong> Three friends share GH₵47.25 equally. Each gets $47.25 \\div 3 = $ <strong>GH₵15.75</strong>.</p>",
+            "<p><strong>Example 3:</strong> A tailor cuts a 1.25 m strip of kente into pieces 0.25 m long. Number of pieces $= 1.25 \\div 0.25 = 125 \\div 25 = $ <strong>5</strong>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Regrouping",
+          "meaning": "Exchanging 10 of one place value for 1 of the next (carrying or borrowing)."
+        },
+        {
+          "term": "Decimal point",
+          "meaning": "The dot that separates whole numbers from tenths, hundredths and so on."
+        },
+        {
+          "term": "Decimal places",
+          "meaning": "The number of digits after the decimal point."
+        },
+        {
+          "term": "Divisor",
+          "meaning": "The number you divide by."
+        }
+      ],
+      "summary_points": [
+        "Line up place values for whole numbers and decimal points for decimals.",
+        "When multiplying decimals, count the total decimal places in the question.",
+        "To divide by a decimal, multiply both numbers by 10 or 100 until the divisor is whole.",
+        "Check answers using the inverse operation."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $2684 + 5937$?",
+          "options": [
+            "8,521",
+            "8,611",
+            "8,621",
+            "7,621"
+          ],
+          "answer": "8,621",
+          "explanation": "Adding column by column with carrying gives 8,621."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $7205 - 3468$?",
+          "options": [
+            "3,737",
+            "3,847",
+            "4,263",
+            "3,743"
+          ],
+          "answer": "3,737",
+          "explanation": "Regroup and subtract: 3,737. Check: $3737 + 3468 = 7205$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$3.2 \\times 0.5 = 1.6$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$32 \\times 5 = 160$ with two decimal places gives 1.60."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Work out $4.8 \\div 0.6$.",
+          "options": [],
+          "answer": "8",
+          "explanation": "Multiply both by 10: $48 \\div 6 = 8$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ama buys 1.5 kg of meat at GH₵60 per kg. How much does she pay?",
+          "options": [
+            "GH₵75",
+            "GH₵80",
+            "GH₵90",
+            "GH₵96"
+          ],
+          "answer": "GH₵90",
+          "explanation": "$60 \\times 1.5 = 90$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Whole Numbers and Decimals",
+      "description": "Ten questions on four-digit addition and subtraction and decimal story problems.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $3568 + 4275$?",
+          "options": [
+            "7,733",
+            "7,843",
+            "7,833",
+            "8,843"
+          ],
+          "answer": "7,843",
+          "explanation": "Ones 13 (carry 1), tens 14 (carry 1), hundreds 8, thousands 7: 7,843.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $6000 - 2748$?",
+          "options": [
+            "3,252",
+            "3,352",
+            "4,748",
+            "3,262"
+          ],
+          "answer": "3,252",
+          "explanation": "Regroup 6000 as 5000 + 990 + 10 and subtract: 3,252.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the missing number: $\\square + 1879 = 5000$",
+          "options": [
+            "3,121",
+            "3,221",
+            "4,121",
+            "3,129"
+          ],
+          "answer": "3,121",
+          "explanation": "$5000 - 1879 = 3121$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$9999 + 1 = 10000$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Adding 1 regroups every place: ten thousand.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $15.6 + 4.75$?",
+          "options": [
+            "19.35",
+            "20.35",
+            "20.31",
+            "62.35"
+          ],
+          "answer": "20.35",
+          "explanation": "Line up the points: 15.60 + 4.75 = 20.35.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $0.6 \\times 0.4$?",
+          "options": [
+            "2.4",
+            "0.24",
+            "0.024",
+            "0.1"
+          ],
+          "answer": "0.24",
+          "explanation": "$6 \\times 4 = 24$ with two decimal places: 0.24.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $9.6 \\div 0.3$?",
+          "options": [
+            "3.2",
+            "32",
+            "320",
+            "0.32"
+          ],
+          "answer": "32",
+          "explanation": "Multiply both by 10: $96 \\div 3 = 32$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kojo buys 3 exercise books at GH₵4.50 each and a pen for GH₵2.75. He pays with a GH₵20 note. What is his change?",
+          "options": [
+            "GH₵3.75",
+            "GH₵4.25",
+            "GH₵16.25",
+            "GH₵2.75"
+          ],
+          "answer": "GH₵3.75",
+          "explanation": "Cost $= 13.50 + 2.75 = 16.25$; change $= 20 - 16.25 = 3.75$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Petrol costs GH₵15.40 per litre. How much do 12.5 litres cost?",
+          "options": [
+            "GH₵184.80",
+            "GH₵192.50",
+            "GH₵190.40",
+            "GH₵27.90"
+          ],
+          "answer": "GH₵192.50",
+          "explanation": "$15.40 \\times 12.5 = 192.50$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write a short story problem that is solved by $18.75 \\div 2.5$, then solve it, showing your working.",
+          "options": [],
+          "answer": "Example: A trader has 18.75 m of cloth and cuts it into pieces 2.5 m long. How many pieces? $18.75 \\div 2.5 = 187.5 \\div 25 = 7.5$, so 7 full pieces and half a piece (7.5).",
+          "explanation": "Any sensible story that divides 18.75 into groups of 2.5 is acceptable; the quotient is 7.5.",
+          "difficulty": "hard",
+          "keywords": [
+            "7.5",
+            "divide",
+            "2.5",
+            "story with units"
+          ],
+          "indicator_code": "JHS1.1.2.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $0.1 + 0.01$?",
+        "options": [
+          "0.02",
+          "0.11",
+          "0.2",
+          "1.1"
+        ],
+        "answer": "0.11",
+        "explanation": "One tenth plus one hundredth is 0.11.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $2.5 \\times 4$?",
+        "options": [
+          "8",
+          "10",
+          "100",
+          "1"
+        ],
+        "answer": "10",
+        "explanation": "$2.5 \\times 4 = 10$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $5000 - 1234$?",
+        "options": [
+          "3,766",
+          "3,866",
+          "4,234",
+          "3,776"
+        ],
+        "answer": "3,766",
+        "explanation": "$5000 - 1234 = 3766$.",
+        "round": "general",
+        "time_limit_seconds": 40
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$500 + 750 = ?$",
+        "options": [],
+        "answer": "1,250",
+        "explanation": "Add the hundreds: 1,250.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$1.5 \\times 2 = ?$",
+        "options": [],
+        "answer": "3",
+        "explanation": "Double 1.5 is 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$0.3 \\times 0.3 = 0.9$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$0.3 \\times 0.3 = 0.09$ (two decimal places).",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$5000 - 1001 = 3999$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$5000 - 1000 = 4000$, then subtract 1 more: 3,999.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A trotro fare is GH₵6.50. The Mensah family of 4 go to town and come back. How much do they pay in all?",
+        "options": [],
+        "answer": "GH₵52.00",
+        "explanation": "There are $4 \\times 2 = 8$ fares: $8 \\times 6.50 = 52$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

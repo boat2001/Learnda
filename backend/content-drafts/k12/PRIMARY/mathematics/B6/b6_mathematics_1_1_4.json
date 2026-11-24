@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_1_4",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Multiplying integers",
+    "content_standard_code": "B6.1.1.4",
+    "indicator_codes": [
+      "B6.1.1.4.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 151–151)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:52:27.967Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Multiplying Integers",
+      "description": "Multiply positive and negative whole numbers using repeated addition on a number line, patterns, and the sign rules, and apply them to simple real-life situations.",
+      "objectives": [
+        "Multiply a positive integer by a negative integer using repeated addition.",
+        "Use patterns to discover the sign rules for multiplication.",
+        "Multiply two negative integers.",
+        "Apply integer multiplication to real situations."
+      ],
+      "chunks": [
+        {
+          "heading": "Positive × negative",
+          "paragraphs": [
+            "<p>$3 \\times (-4)$ means three groups of −4: $(-4) + (-4) + (-4) = -12$.</p><p>On a number line: start at 0, jump 4 to the left three times → −12.</p><p>Real example: a phone loses 5% battery each hour (−5). After 4 hours: $4 \\times (-5) = -20$, so it has dropped by 20%.</p><p>Order does not matter: $(-4) \\times 3 = 3 \\times (-4) = -12$.</p>"
+          ]
+        },
+        {
+          "heading": "Discovering the rules with patterns",
+          "paragraphs": [
+            "<table><tr><th>Pattern 1</th><th>Pattern 2</th></tr><tr><td>$3 \\times 2 = 6$</td><td>$3 \\times (-2) = -6$</td></tr><tr><td>$2 \\times 2 = 4$</td><td>$2 \\times (-2) = -4$</td></tr><tr><td>$1 \\times 2 = 2$</td><td>$1 \\times (-2) = -2$</td></tr><tr><td>$0 \\times 2 = 0$</td><td>$0 \\times (-2) = 0$</td></tr><tr><td>$-1 \\times 2 = -2$</td><td>$-1 \\times (-2) = 2$</td></tr><tr><td>$-2 \\times 2 = -4$</td><td>$-2 \\times (-2) = 4$</td></tr></table><p>In pattern 2 the answers go up by 2 each step, so after 0 they become positive. A negative times a negative is positive.</p>"
+          ]
+        },
+        {
+          "heading": "The sign rules",
+          "paragraphs": [
+            "<table><tr><th>Signs</th><th>Result</th><th>Example</th></tr><tr><td>positive × positive</td><td>positive</td><td>$5 \\times 3 = 15$</td></tr><tr><td>positive × negative</td><td>negative</td><td>$5 \\times (-3) = -15$</td></tr><tr><td>negative × positive</td><td>negative</td><td>$(-5) \\times 3 = -15$</td></tr><tr><td>negative × negative</td><td>positive</td><td>$(-5) \\times (-3) = 15$</td></tr></table><p>Short rule: <strong>same signs → positive; different signs → negative</strong>. Any integer × 0 = 0.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "integer",
+          "meaning": "a whole number that can be positive, negative or zero"
+        },
+        {
+          "term": "product",
+          "meaning": "the result of multiplying"
+        },
+        {
+          "term": "sign",
+          "meaning": "+ or − in front of a number"
+        },
+        {
+          "term": "repeated addition",
+          "meaning": "adding the same number again and again"
+        },
+        {
+          "term": "sign rule",
+          "meaning": "same signs give positive; different signs give negative"
+        }
+      ],
+      "summary_points": [
+        "3 × (−4) is three lots of −4 = −12.",
+        "Positive × negative = negative.",
+        "Negative × negative = positive.",
+        "Same signs → positive; different signs → negative.",
+        "Any number × 0 = 0."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$4 \\times (-6) = $ ?",
+          "options": [
+            "−24",
+            "24",
+            "−10",
+            "2"
+          ],
+          "answer": "−24",
+          "explanation": "Different signs."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$(-7) \\times (-3) = $ ?",
+          "options": [
+            "21",
+            "−21",
+            "−10",
+            "10"
+          ],
+          "answer": "21",
+          "explanation": "Same signs."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$(-8) \\times 0 = 0$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Anything × 0."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "$(-2) \\times 9$?",
+          "options": [],
+          "answer": "−18",
+          "explanation": "Different signs."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Multiplying Integers",
+      "description": "Ten questions on multiplying integers.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$5 \\times (-3) = $ ?",
+          "options": [
+            "−15",
+            "15",
+            "−8",
+            "2"
+          ],
+          "answer": "−15",
+          "explanation": "Positive × negative.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$(-6) \\times (-6) = $ ?",
+          "options": [
+            "36",
+            "−36",
+            "−12",
+            "0"
+          ],
+          "answer": "36",
+          "explanation": "Negative × negative.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$(-9) \\times 4 = -36$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Different signs.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which repeated addition shows $3 \\times (-5)$?",
+          "options": [
+            "(−5) + (−5) + (−5)",
+            "3 + 3 + 3 + 3 + 3",
+            "(−3) + (−3)",
+            "5 + 5 + 5"
+          ],
+          "answer": "(−5) + (−5) + (−5)",
+          "explanation": "Three groups of −5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Continue the pattern: $2 \\times (-3) = -6$, $1 \\times (-3) = -3$, $0 \\times (-3) = 0$, $(-1) \\times (-3) = $ ?",
+          "options": [
+            "3",
+            "−3",
+            "−6",
+            "0"
+          ],
+          "answer": "3",
+          "explanation": "Goes up by 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$(-4) \\times (-5) \\times 2 = $ ?",
+          "options": [
+            "40",
+            "−40",
+            "−18",
+            "18"
+          ],
+          "answer": "40",
+          "explanation": "20 × 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The temperature falls 3 °C every hour for 5 hours. What is the total change?",
+          "options": [
+            "−15 °C",
+            "15 °C",
+            "−8 °C",
+            "−2 °C"
+          ],
+          "answer": "−15 °C",
+          "explanation": "5 × (−3).",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A negative number multiplied by itself is always negative.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Same signs → positive.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kofi withdraws GH₵25 from his account each week for 6 weeks. What is the change in his balance?",
+          "options": [
+            "−GH₵150",
+            "GH₵150",
+            "−GH₵31",
+            "GH₵19"
+          ],
+          "answer": "−GH₵150",
+          "explanation": "6 × (−25).",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.1.4.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Show $4 \\times (-3)$ on a number line and give the answer. (b) Use a pattern to explain why $(-2) \\times (-4) = 8$. (c) State the sign rules for multiplying integers and work out $(-7) \\times 6$ and $(-8) \\times (-5)$.",
+          "options": [],
+          "answer": "(a) Start at 0 and jump 3 to the left four times: −3, −6, −9, −12; answer −12. (b) 2 × (−4) = −8, 1 × (−4) = −4, 0 × (−4) = 0, (−1) × (−4) = 4, (−2) × (−4) = 8 – the results go up by 4 each time. (c) Same signs → positive; different signs → negative. (−7) × 6 = −42; (−8) × (−5) = 40.",
+          "explanation": "A correct model, pattern and rule applications earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "−12",
+            "left",
+            "up by 4",
+            "8",
+            "same signs",
+            "−42",
+            "40"
+          ],
+          "indicator_code": "B6.1.1.4.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$(-3) \\times 7 = $ ?",
+        "options": [
+          "−21",
+          "21",
+          "4",
+          "−10"
+        ],
+        "answer": "−21",
+        "explanation": "Different signs.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$(-10) \\times (-10) = $ ?",
+        "options": [
+          "100",
+          "−100",
+          "0",
+          "−20"
+        ],
+        "answer": "100",
+        "explanation": "Same signs.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$8 \\times (-1) = $ ?",
+        "options": [
+          "−8",
+          "8",
+          "7",
+          "−9"
+        ],
+        "answer": "−8",
+        "explanation": "× −1 changes the sign.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$(-5) \\times (-4)$?",
+        "options": [],
+        "answer": "20",
+        "explanation": "Positive.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$6 \\times (-7)$?",
+        "options": [],
+        "answer": "−42",
+        "explanation": "Negative.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$(-1) \\times (-1) = 1$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Same signs.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$(-2) \\times 3 \\times (-1) = -6$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is +6.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A diver descends 4 m every minute. Where is she after 7 minutes, relative to the surface?",
+        "options": [
+          "−28 m",
+          "28 m",
+          "−11 m",
+          "−3 m"
+        ],
+        "answer": "−28 m",
+        "explanation": "7 × (−4).",
+        "round": "problem",
+        "time_limit_seconds": 35
+      }
+    ]
+  }
+}

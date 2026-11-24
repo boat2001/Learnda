@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_4_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Renewable energy sources",
+    "content_standard_code": "JHS2.4.1.2",
+    "indicator_codes": [
+      "JHS2.4.1.2.1",
+      "JHS2.4.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 107–107)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:16:28.372Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Renewable and Non-renewable Energy Sources",
+      "description": "Distinguish renewable from non-renewable energy sources, weigh their advantages and disadvantages, and learn to manage renewable sources sustainably.",
+      "objectives": [
+        "Define renewable and non-renewable energy sources with examples.",
+        "Compare the advantages and disadvantages of each type.",
+        "Explain why even renewable sources must be managed carefully.",
+        "Demonstrate ways of managing renewable energy sources sustainably."
+      ],
+      "chunks": [
+        {
+          "heading": "Two kinds of energy sources",
+          "paragraphs": [
+            "<p><strong>Renewable</strong> sources are naturally replaced as fast as we use them, or faster: sunlight, wind, flowing water (hydro), biomass (wood, crop residues, dung) when replanted, biogas, and geothermal heat.</p>",
+            "<p><strong>Non-renewable</strong> sources exist in limited amounts and take millions of years to form, so they will run out: crude oil and its products (petrol, diesel, kerosene, LPG), natural gas, coal, and uranium used for nuclear power.</p>"
+          ]
+        },
+        {
+          "heading": "Comparing the sources",
+          "paragraphs": [
+            "<table><tr><th></th><th>Renewable</th><th>Non-renewable</th></tr><tr><td>Advantages</td><td>Will not run out; little or no air pollution while running; often free fuel (Sun, wind)</td><td>Reliable at any time; high energy in small amounts; existing infrastructure</td></tr><tr><td>Disadvantages</td><td>Some depend on weather (no sun at night, low wind, drought for hydro); equipment can be costly at first</td><td>Will run out; burning releases carbon dioxide and pollutants; oil spills; prices rise and fall</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Managing renewable sources sustainably",
+          "paragraphs": [
+            "<p>A source is only renewable if we use it no faster than it is replaced, and protect what produces it.</p><ul><li><strong>Biomass:</strong> wood is renewable only if trees are replanted. Cutting forests for charcoal faster than they regrow destroys the resource. Plant woodlots, use improved stoves and use crop residues and dung.</li><li><strong>Hydro:</strong> protect river catchments and forests so rivers keep flowing; prevent illegal mining (galamsey) that silts and pollutes rivers.</li><li><strong>Solar:</strong> keep panels clean and angled towards the Sun; maintain batteries; dispose of old panels and batteries safely.</li><li><strong>Wind:</strong> site turbines carefully and maintain them.</li><li><strong>Biogas:</strong> feed digesters regularly with dung and waste; use the slurry as fertiliser.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Demonstration: a simple solar water heater",
+          "paragraphs": [
+            "<p>Fill two identical bottles with the same amount of water. Paint one black and leave one clear, and place both in the sun. After an hour, measure the water temperatures. The black bottle's water is warmer because dark surfaces absorb more radiation.</p>",
+            "<p>This shows how free solar energy can heat water, saving gas, electricity or firewood.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Renewable energy",
+          "meaning": "Energy from sources that are naturally replaced, such as sunlight and wind."
+        },
+        {
+          "term": "Non-renewable energy",
+          "meaning": "Energy from limited sources that will run out, such as oil and gas."
+        },
+        {
+          "term": "Biomass",
+          "meaning": "Plant and animal material used as fuel."
+        },
+        {
+          "term": "Sustainable use",
+          "meaning": "Using a resource without using it up or damaging it for the future."
+        },
+        {
+          "term": "Catchment",
+          "meaning": "The land area that drains water into a river."
+        }
+      ],
+      "summary_points": [
+        "Renewable: solar, wind, hydro, biomass, biogas, geothermal.",
+        "Non-renewable: oil, natural gas, coal, uranium.",
+        "Renewables are cleaner but some depend on weather; fossil fuels pollute and will run out.",
+        "Biomass and hydro stay renewable only with replanting and river protection."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which energy source is non-renewable?",
+          "options": [
+            "Natural gas",
+            "Wind",
+            "Sunlight",
+            "Biogas"
+          ],
+          "answer": "Natural gas",
+          "explanation": "It will run out."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is a disadvantage of solar power?",
+          "options": [
+            "It does not work at night without storage",
+            "It causes air pollution",
+            "It will run out soon",
+            "It is a fossil fuel"
+          ],
+          "answer": "It does not work at night without storage",
+          "explanation": "Batteries are needed."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Firewood is renewable only if trees are replanted.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Otherwise forests are used up."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name one renewable energy source used in Ghana.",
+          "options": [],
+          "answer": "Hydro (also solar, biomass, wind)",
+          "explanation": "E.g. Akosombo and solar farms."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How does illegal mining in rivers threaten hydroelectric power?",
+          "options": [
+            "It silts and pollutes rivers",
+            "It adds more water",
+            "It cools the turbines",
+            "It has no effect"
+          ],
+          "answer": "It silts and pollutes rivers",
+          "explanation": "Damaged rivers reduce water quality and flow."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Renewable Energy Sources",
+      "description": "Ten questions on renewable and non-renewable energy and sustainable management.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which list contains only renewable sources?",
+          "options": [
+            "Sun, wind, hydro",
+            "Coal, wind, sun",
+            "Oil, gas, hydro",
+            "Uranium, wind, oil"
+          ],
+          "answer": "Sun, wind, hydro",
+          "explanation": "All are naturally replaced.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are fossil fuels non-renewable?",
+          "options": [
+            "They take millions of years to form",
+            "They are made by factories",
+            "They come from the Sun daily",
+            "They grow back each year"
+          ],
+          "answer": "They take millions of years to form",
+          "explanation": "We use them far faster.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an advantage of fossil fuels?",
+          "options": [
+            "They give reliable energy at any time",
+            "They never run out",
+            "They produce no carbon dioxide",
+            "They are free"
+          ],
+          "answer": "They give reliable energy at any time",
+          "explanation": "They do not depend on weather.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Uranium used in nuclear power stations is a renewable source.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It is mined and limited.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Wind energy is unreliable on some days because:",
+          "options": [
+            "Wind speed varies",
+            "Wind runs out forever",
+            "Wind pollutes the air",
+            "Wind is a fossil fuel"
+          ],
+          "answer": "Wind speed varies",
+          "explanation": "Turbines need steady wind.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which practice keeps charcoal production sustainable?",
+          "options": [
+            "Replanting trees in woodlots",
+            "Cutting all trees in a forest",
+            "Burning bush yearly",
+            "Using more charcoal"
+          ],
+          "answer": "Replanting trees in woodlots",
+          "explanation": "New trees replace those cut.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How can solar panels be kept working well?",
+          "options": [
+            "Keep them clean and facing the Sun",
+            "Cover them with cloth",
+            "Place them under trees",
+            "Paint them white"
+          ],
+          "answer": "Keep them clean and facing the Sun",
+          "explanation": "Dust and shade reduce output.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the bottle experiment, why does water in the black bottle get warmer?",
+          "options": [
+            "Black surfaces absorb more radiation",
+            "Black bottles hold more water",
+            "Clear bottles reflect heat into the black one",
+            "Paint produces heat"
+          ],
+          "answer": "Black surfaces absorb more radiation",
+          "explanation": "Dark surfaces are good absorbers.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Protecting forests around river sources helps keep hydroelectric power renewable.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Healthy catchments keep rivers flowing.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Distinguish renewable from non-renewable energy, with two examples of each. (b) Give one advantage and one disadvantage each of solar energy and diesel. (c) Describe three ways a community can manage its renewable energy sources sustainably.",
+          "options": [],
+          "answer": "(a) Renewable sources are naturally replaced and will not run out (solar, wind, also hydro, biogas); non-renewable sources are limited and will run out (crude oil, natural gas, also coal, uranium). (b) Solar: free and clean / not available at night without batteries. Diesel: reliable at any time / pollutes the air and will run out (price changes). (c) Replant trees to replace those cut for firewood; protect river catchments and stop illegal mining in rivers; maintain solar panels and dispose of batteries safely (also feed biogas digesters, use improved stoves).",
+          "explanation": "Clear definitions, balanced comparison, practical management.",
+          "difficulty": "hard",
+          "keywords": [
+            "naturally replaced vs runs out",
+            "two examples each",
+            "solar pros and cons",
+            "diesel pros and cons",
+            "three management practices"
+          ],
+          "indicator_code": "JHS2.4.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Coal is a:",
+        "options": [
+          "Fossil fuel",
+          "Renewable source",
+          "Biogas",
+          "Wind source"
+        ],
+        "answer": "Fossil fuel",
+        "explanation": "Formed from ancient plants.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Heat from inside the Earth used for energy is:",
+        "options": [
+          "Geothermal energy",
+          "Solar energy",
+          "Tidal energy",
+          "Chemical energy"
+        ],
+        "answer": "Geothermal energy",
+        "explanation": "Geo = Earth, thermal = heat.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "LPG (cooking gas) is:",
+        "options": [
+          "Non-renewable",
+          "Renewable",
+          "Solar",
+          "Wind"
+        ],
+        "answer": "Non-renewable",
+        "explanation": "It comes from petroleum and natural gas.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Plant and animal material used as fuel?",
+        "options": [],
+        "answer": "Biomass",
+        "explanation": "E.g. wood, dung.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Is wind renewable?",
+        "options": [],
+        "answer": "Yes",
+        "explanation": "It is naturally replenished.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Renewable energy sources can never run out, however badly we manage them.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Forests and rivers can be destroyed by misuse.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Burning petrol releases carbon dioxide.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "All fossil fuels do.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A village relies on firewood and its nearby forest is shrinking fast. Suggest two changes to make its energy use sustainable.",
+        "options": [],
+        "answer": "Plant a woodlot to replace trees and use improved cookstoves (also biogas, solar)",
+        "explanation": "Use wood no faster than it regrows.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

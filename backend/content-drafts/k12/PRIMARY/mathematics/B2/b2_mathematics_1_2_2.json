@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b2_mathematics_1_2_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Equal and not equal",
+    "content_standard_code": "B2.1.2.2",
+    "indicator_codes": [
+      "B2.1.2.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS LOWER PRIMARY B1-B3 (pages 45–46)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:33:07.077Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Equal and Not Equal",
+      "description": "Use = and ≠ to check whether two sides of a number sentence have the same value, and find missing numbers in sums up to 100.",
+      "objectives": [
+        "Explain the meaning of = and ≠.",
+        "Decide whether two number expressions are equal.",
+        "Find a missing number to make a sentence balance."
+      ],
+      "chunks": [
+        {
+          "heading": "Two signs",
+          "paragraphs": [
+            "<p><strong>=</strong> means “is equal to”: both sides have the same value.</p><p><strong>≠</strong> means “is not equal to”: the sides have different values.</p><p>20 + 30 = 50. 20 + 30 ≠ 60.</p>"
+          ]
+        },
+        {
+          "heading": "Balancing both sides",
+          "paragraphs": [
+            "<p>Think of a balance scale. 40 + 10 = 25 + 25 balances because both sides are 50.</p><p>35 + 5 ≠ 50 − 5 because 40 is not 45.</p>"
+          ]
+        },
+        {
+          "heading": "Missing numbers",
+          "paragraphs": [
+            "<p>30 + __ = 70: the missing number is 40.</p><p>45 + 15 = 50 + __: the left side is 60, so the missing number is <strong>10</strong>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "equal (=)",
+          "meaning": "having the same value"
+        },
+        {
+          "term": "not equal (≠)",
+          "meaning": "having different values"
+        },
+        {
+          "term": "balance",
+          "meaning": "both sides weigh the same"
+        },
+        {
+          "term": "expression",
+          "meaning": "numbers joined by signs, like 30 + 5"
+        }
+      ],
+      "summary_points": [
+        "= means both sides have the same value.",
+        "≠ means the values are different.",
+        "Work out each side before deciding.",
+        "Find a missing number by making both sides balance."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sign fits? 40 + 20 __ 60",
+          "options": [
+            "≠",
+            "=",
+            ">",
+            "<"
+          ],
+          "answer": "=",
+          "explanation": "Both 60."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sign fits? 50 − 10 __ 30",
+          "options": [
+            "=",
+            "+",
+            "−",
+            "≠"
+          ],
+          "answer": "≠",
+          "explanation": "40 ≠ 30."
+        },
+        {
+          "type": "true_false",
+          "prompt": "25 + 25 = 60 − 10",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Both 50."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "70 + __ = 100",
+          "options": [],
+          "answer": "30",
+          "explanation": "100 − 70."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Equal and Not Equal",
+      "description": "10 questions on equal and not equal.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does ≠ mean?",
+          "options": [
+            "is not equal to",
+            "is equal to",
+            "add",
+            "take away"
+          ],
+          "answer": "is not equal to",
+          "explanation": "Different values.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "35 + 15 = 50",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "35 + 15 = 50.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "60 − 20 = 30",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "60 − 20 = 40.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is true?",
+          "options": [
+            "45 + 5 = 40 + 20",
+            "45 + 5 = 25 + 25",
+            "45 + 5 ≠ 50",
+            "45 + 5 = 55"
+          ],
+          "answer": "45 + 5 = 25 + 25",
+          "explanation": "Both are 50.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is true?",
+          "options": [
+            "80 − 30 = 40",
+            "80 − 30 ≠ 40",
+            "80 − 30 ≠ 50",
+            "80 − 30 = 60"
+          ],
+          "answer": "80 − 30 ≠ 40",
+          "explanation": "80 − 30 = 50.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the missing number: 55 + __ = 90",
+          "options": [
+            "45",
+            "35",
+            "25",
+            "145"
+          ],
+          "answer": "35",
+          "explanation": "90 − 55.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the missing number: 64 − __ = 40",
+          "options": [
+            "14",
+            "34",
+            "104",
+            "24"
+          ],
+          "answer": "24",
+          "explanation": "64 − 24 = 40.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the missing number: 30 + 30 = 20 + __",
+          "options": [
+            "30",
+            "40",
+            "60",
+            "10"
+          ],
+          "answer": "40",
+          "explanation": "Both must be 60.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "12 + 18 ≠ 40 − 10",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Both are 30, so they are equal.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.1.2.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Kojo says 47 + 3 = 60 − 10. Is he right? Explain.",
+          "options": [],
+          "answer": "Yes. 47 + 3 = 50 and 60 − 10 = 50, so both sides are equal.",
+          "explanation": "Work out both sides.",
+          "difficulty": "hard",
+          "keywords": [
+            "50",
+            "equal",
+            "both"
+          ],
+          "indicator_code": "B2.1.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Sign? 90 __ 45 + 45",
+        "options": [
+          "≠",
+          "=",
+          "<",
+          "−"
+        ],
+        "answer": "=",
+        "explanation": "Both 90.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Sign? 33 + 3 __ 39",
+        "options": [
+          "=",
+          "≠",
+          "+",
+          "×"
+        ],
+        "answer": "≠",
+        "explanation": "36 ≠ 39.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "100 = 75 + __",
+        "options": [],
+        "answer": "25",
+        "explanation": "100 − 75.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "50 − __ = 20",
+        "options": [],
+        "answer": "30",
+        "explanation": "50 − 30.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "16 + 4 = 10 + 10",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Both 20.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "70 ≠ 35 + 35",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "35 + 35 = 70.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ama has 40 cedis and Yaw has 25 cedis. How much must Yaw get so they have equal amounts?",
+        "options": [
+          "15 cedis",
+          "25 cedis",
+          "65 cedis",
+          "10 cedis"
+        ],
+        "answer": "15 cedis",
+        "explanation": "25 + 15 = 40.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

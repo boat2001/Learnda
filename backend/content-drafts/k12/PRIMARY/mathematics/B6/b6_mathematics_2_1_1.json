@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_2_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Patterns and relationships",
+    "content_standard_code": "B6.2.1.1",
+    "indicator_codes": [
+      "B6.2.1.1.4",
+      "B6.2.1.1.7",
+      "B6.2.1.1.8"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 159–161)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:58:58.968Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Patterns: Rules and Relationships",
+      "description": "Represent patterns visually to check predictions, write pattern rules in words and in algebra, and describe the relationship in a table with a mathematical expression.",
+      "objectives": [
+        "Draw or build a pattern to verify a predicted term.",
+        "Write a pattern rule in words.",
+        "Write a pattern rule as an algebraic expression.",
+        "Describe a table relationship using an expression."
+      ],
+      "chunks": [
+        {
+          "heading": "Visual patterns",
+          "paragraphs": [
+            "<p>Pattern of 'T' shapes made of tiles:</p><ul><li>Step 1: top bar 3 tiles + stem 1 tile = 4 tiles</li><li>Step 2: top bar 3 + stem 2 = 5 tiles</li><li>Step 3: top bar 3 + stem 3 = 6 tiles</li></ul><p>Prediction for step 10: 3 + 10 = 13 tiles. Verify by drawing step 10: the top bar of 3 tiles stays; the stem has 10 tiles; count 13 ✓.</p><p>Another: squares in a row of matches – 4, 7, 10, 13… Each new square adds 3 matches. Predict 8 squares: $4 + 3 \\times 7 = 25$. Draw 8 squares and count 25 matches ✓.</p>"
+          ]
+        },
+        {
+          "heading": "Rules in words and algebra",
+          "paragraphs": [
+            "<table><tr><th>Pattern</th><th>Rule in words</th><th>Rule in algebra (n = term number)</th></tr><tr><td>4, 5, 6, 7 (T-shapes)</td><td>term number plus 3</td><td>$n + 3$</td></tr><tr><td>4, 7, 10, 13 (matches)</td><td>3 times the term number, plus 1</td><td>$3n + 1$</td></tr><tr><td>5, 10, 15, 20</td><td>5 times the term number</td><td>$5n$</td></tr><tr><td>1, 4, 9, 16</td><td>term number times itself</td><td>$n \\times n$ or $n^2$</td></tr><tr><td>2, 6, 10, 14</td><td>4 times the term number, minus 2</td><td>$4n - 2$</td></tr></table><p>Tip: the step between terms tells you the multiplier of n.</p>"
+          ]
+        },
+        {
+          "heading": "Relationships in tables",
+          "paragraphs": [
+            "<table><tr><th>Number of tricycles (t)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Number of wheels (w)</th><td>3</td><td>6</td><td>9</td><td>12</td></tr></table><p>Relationship: $w = 3t$.</p><table><tr><th>Hours worked (h)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Pay in GH₵ (p)</th><td>25</td><td>40</td><td>55</td><td>70</td></tr></table><p>Pay goes up GH₵15 per hour with a GH₵10 start: $p = 15h + 10$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "term number (n)",
+          "meaning": "the position of a term in a pattern"
+        },
+        {
+          "term": "pattern rule",
+          "meaning": "the instruction that gives each term"
+        },
+        {
+          "term": "algebraic expression",
+          "meaning": "a rule written with letters and numbers"
+        },
+        {
+          "term": "verify",
+          "meaning": "check a prediction is correct"
+        },
+        {
+          "term": "relationship",
+          "meaning": "how one quantity changes with another"
+        }
+      ],
+      "summary_points": [
+        "Build or draw a later step to check a prediction.",
+        "The constant difference becomes the number in front of n.",
+        "Adjust with + or − to match the first term.",
+        "Write table relationships as y = ..., e.g. w = 3t.",
+        "Test a rule on at least two terms."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Rule for 3, 5, 7, 9 in algebra:",
+          "options": [
+            "2n + 1",
+            "n + 2",
+            "3n",
+            "2n − 1"
+          ],
+          "answer": "2n + 1",
+          "explanation": "2 × 1 + 1 = 3."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using $3n + 1$, what is the 12th term?",
+          "options": [
+            "37",
+            "36",
+            "40",
+            "13"
+          ],
+          "answer": "37",
+          "explanation": "36 + 1."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The relationship w = 3t fits tricycles 2 → wheels 6.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "3 × 2."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Rule in words for 6, 12, 18, 24.",
+          "options": [],
+          "answer": "6 times the term number",
+          "explanation": "6n."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Pattern Rules and Relationships",
+      "description": "Ten questions on visual patterns, rules and table relationships.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The T-shape pattern has 4, 5, 6 tiles. To verify that step 7 has 10 tiles, you should:",
+          "options": [
+            "Draw step 7 and count the tiles",
+            "Multiply 7 by 4",
+            "Add 4 + 5 + 6",
+            "Guess"
+          ],
+          "answer": "Draw step 7 and count the tiles",
+          "explanation": "Visual check.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Matches make squares in a row: 4, 7, 10. A drawing of 6 squares should show how many matches?",
+          "options": [
+            "19",
+            "18",
+            "24",
+            "16"
+          ],
+          "answer": "19",
+          "explanation": "3 × 6 + 1.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A drawing can show whether a predicted term is correct.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Verification.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which rule in words fits 7, 11, 15, 19?",
+          "options": [
+            "4 times the term number plus 3",
+            "3 times the term number plus 4",
+            "Add 7 each time",
+            "Term number plus 4"
+          ],
+          "answer": "4 times the term number plus 3",
+          "explanation": "4 × 1 + 3 = 7.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.7"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write the rule for 10, 20, 30, 40 in algebra.",
+          "options": [
+            "10n",
+            "n + 10",
+            "10 + n",
+            "20n − 10"
+          ],
+          "answer": "10n",
+          "explanation": "10 × n.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.7"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write the rule for 1, 6, 11, 16 in algebra.",
+          "options": [
+            "5n − 4",
+            "5n + 1",
+            "n + 5",
+            "6n − 5"
+          ],
+          "answer": "5n − 4",
+          "explanation": "5 × 1 − 4 = 1.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.7"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Bags (b): 1, 2, 3 → Oranges (o): 8, 16, 24. Which expression describes the relationship?",
+          "options": [
+            "o = 8b",
+            "o = b + 8",
+            "b = 8o",
+            "o = 7b + 1"
+          ],
+          "answer": "o = 8b",
+          "explanation": "8 per bag.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.8"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Days (d): 1, 2, 3, 4 → Savings in GH₵ (s): 15, 20, 25, 30. Which expression fits?",
+          "options": [
+            "s = 5d + 10",
+            "s = 15d",
+            "s = d + 14",
+            "s = 5d"
+          ],
+          "answer": "s = 5d + 10",
+          "explanation": "5 × 1 + 10 = 15.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.8"
+        },
+        {
+          "type": "true_false",
+          "prompt": "For x: 2, 4, 6 and y: 1, 2, 3, the relationship is y = x ÷ 2.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Half.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.1.1.8"
+        },
+        {
+          "type": "theory",
+          "prompt": "A taxi charges: 1 km – GH₵12, 2 km – GH₵16, 3 km – GH₵20, 4 km – GH₵24. (a) Describe the relationship in words. (b) Write it as an expression for cost c and distance k. (c) Predict the cost of 15 km and explain how a table or graph could verify it.",
+          "options": [],
+          "answer": "(a) GH₵8 to start plus GH₵4 for every km. (b) c = 4k + 8. (c) c = 4 × 15 + 8 = GH₵68; extending the table in steps of +GH₵4 per km (or plotting the points on a straight-line graph) to 15 km would show GH₵68.",
+          "explanation": "A correct description, expression and verified prediction earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "GH₵4",
+            "start",
+            "c = 4k + 8",
+            "GH₵68",
+            "table"
+          ],
+          "indicator_code": "B6.2.1.1.8"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Rule for 2, 4, 6, 8?",
+        "options": [
+          "2n",
+          "n + 2",
+          "n − 2",
+          "4n"
+        ],
+        "answer": "2n",
+        "explanation": "Even numbers.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "If n = 9, $2n - 3 = $ ?",
+        "options": [
+          "15",
+          "21",
+          "18",
+          "6"
+        ],
+        "answer": "15",
+        "explanation": "18 − 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Next term of $n^2$: 1, 4, 9, 16, …",
+        "options": [
+          "25",
+          "20",
+          "32",
+          "36"
+        ],
+        "answer": "25",
+        "explanation": "5²",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Rule for 9, 18, 27?",
+        "options": [],
+        "answer": "9n",
+        "explanation": "× 9.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Using 3n + 2, 5th term?",
+        "options": [],
+        "answer": "17",
+        "explanation": "15 + 2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The rule n + 5 gives 6, 7, 8, 9.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "1 + 5 = 6.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The rule for 3, 6, 9 is n + 3.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "3n.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Pattern 5, 9, 13, … Which term number equals 81?",
+        "options": [
+          "20th",
+          "19th",
+          "21st",
+          "16th"
+        ],
+        "answer": "20th",
+        "explanation": "4n + 1 = 81.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_computing_6_7_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 3",
+    "topic_title": "Email",
+    "content_standard_code": "B5.6.7.1",
+    "indicator_codes": [
+      "B5.6.7.1.1",
+      "B5.6.7.1.2",
+      "B5.6.7.1.3",
+      "B5.6.7.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 47–47)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T14:26:11.225Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Email",
+      "description": "Learn what email is, name email service providers, read the parts of an email address, create an account, and read, compose and send messages.",
+      "objectives": [
+        "Name common email service providers.",
+        "Identify the parts of an email address.",
+        "Describe the steps for creating an email account.",
+        "Open and read received messages in the Inbox.",
+        "Compose and send a message."
+      ],
+      "chunks": [
+        {
+          "heading": "Email and service providers",
+          "paragraphs": [
+            "<p><strong>Email (electronic mail)</strong> is a way of sending messages, pictures and files from one computer or phone to another over the internet. A company that gives free or paid email accounts is an <strong>email service provider</strong>: <strong>Gmail</strong> (Google), <strong>Yahoo Mail</strong>, <strong>Outlook.com</strong> (Microsoft), <strong>iCloud Mail</strong> (Apple), <strong>Proton Mail</strong>. Schools and companies may give their own addresses, e.g. <em>info@ourschool.edu.gh</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Parts of an email address",
+          "paragraphs": [
+            "<p>Example: <strong>kofi.mensah2015@gmail.com</strong></p><ul><li><strong>Username</strong>: <em>kofi.mensah2015</em> – the name of the account.</li><li><strong>@</strong> (at sign) – separates the username from the domain.</li><li><strong>Domain name</strong>: <em>gmail.com</em> – the provider.</li></ul><p>Rules: no spaces, no commas; each address is unique; letters, numbers, dots, hyphens and underscores are allowed.</p>"
+          ]
+        },
+        {
+          "heading": "Creating an account",
+          "paragraphs": [
+            "<p>With a parent or teacher's help (many providers require users to be 13 or older, or to use a parent-managed account):</p><ol><li>Go to the provider's site, e.g. <em>gmail.com</em> or <em>mail.yahoo.com</em>, and click <strong>Create account / Sign up</strong>.</li><li>Enter first and last name, date of birth and gender.</li><li>Choose a <strong>username</strong> (it suggests one if yours is taken).</li><li>Create a <strong>strong password</strong> – at least 8 characters mixing letters, numbers and symbols – and confirm it.</li><li>Add a recovery phone number or email (a parent's).</li><li>Agree to the terms, then click <strong>Next / Create</strong>.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Reading and composing messages",
+          "paragraphs": [
+            "<p><strong>Folders</strong>: <em>Inbox</em> (received), <em>Sent</em>, <em>Drafts</em> (unfinished), <em>Spam</em> (junk), <em>Trash/Bin</em>. Unread messages appear in <strong>bold</strong>; click one to open it.</p><p><strong>Compose</strong> (or <em>New message</em>):</p><ul><li><strong>To</strong> – the receiver's address.</li><li><strong>Cc</strong> – send a copy to someone else.</li><li><strong>Subject</strong> – a short title, e.g. <em>Science project photos</em>.</li><li><strong>Body</strong> – greeting, message, closing and your name.</li><li><strong>Attach</strong> (📎) – add a file.</li><li>Click <strong>Send</strong>.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "email",
+          "meaning": "electronic messages sent over the internet"
+        },
+        {
+          "term": "email service provider",
+          "meaning": "a company that gives email accounts, e.g. Gmail"
+        },
+        {
+          "term": "username",
+          "meaning": "the part of the address before the @ sign"
+        },
+        {
+          "term": "domain name",
+          "meaning": "the part after the @ sign that names the provider"
+        },
+        {
+          "term": "Inbox",
+          "meaning": "the folder where received emails arrive"
+        },
+        {
+          "term": "compose",
+          "meaning": "to write a new email"
+        },
+        {
+          "term": "subject",
+          "meaning": "a short title that tells what an email is about"
+        }
+      ],
+      "summary_points": [
+        "Gmail, Yahoo Mail and Outlook.com are email service providers.",
+        "An email address is username @ domain, with no spaces.",
+        "Create an account with a strong password and an adult's help.",
+        "Received mail is in the Inbox; unread mail is bold.",
+        "Compose: To, Subject, body, attachment, Send."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In ama.owusu@yahoo.com, the domain name is:",
+          "options": [
+            "yahoo.com",
+            "ama.owusu",
+            "@",
+            "ama"
+          ],
+          "answer": "yahoo.com",
+          "explanation": "After the @."
+        },
+        {
+          "type": "true_false",
+          "prompt": "An email address can contain spaces.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "No spaces allowed."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which folder holds emails you have received?",
+          "options": [],
+          "answer": "Inbox",
+          "explanation": "Inbox."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which button starts a new email?",
+          "options": [
+            "Compose",
+            "Delete",
+            "Spam",
+            "Archive"
+          ],
+          "answer": "Compose",
+          "explanation": "Compose."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Email",
+      "description": "Ten questions on providers, email addresses, creating accounts and sending messages.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an email service provider?",
+          "options": [
+            "Gmail",
+            "Excel",
+            "Paint",
+            "Scratch"
+          ],
+          "answer": "Gmail",
+          "explanation": "Google's email service.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.7.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Name two email service providers.",
+          "options": [],
+          "answer": "Gmail, Yahoo Mail, Outlook.com, iCloud Mail, Proton Mail.",
+          "explanation": "Any two.",
+          "difficulty": "easy",
+          "keywords": [
+            "gmail",
+            "yahoo",
+            "outlook",
+            "icloud"
+          ],
+          "indicator_code": "B5.6.7.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a correctly written email address?",
+          "options": [
+            "esi.boakye@gmail.com",
+            "esi boakye@gmail.com",
+            "esi.boakye.gmail.com",
+            "@esiboakye gmail"
+          ],
+          "answer": "esi.boakye@gmail.com",
+          "explanation": "Username @ domain, no spaces.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In yaw_tetteh@outlook.com, 'yaw_tetteh' is the:",
+          "options": [
+            "username",
+            "domain",
+            "subject",
+            "password"
+          ],
+          "answer": "username",
+          "explanation": "Before the @.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which password is strongest for a new Gmail account?",
+          "options": [
+            "Mango#2015!kente",
+            "password",
+            "123456",
+            "ama"
+          ],
+          "answer": "Mango#2015!kente",
+          "explanation": "Long, mixed characters.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.7.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "List four steps to create a Yahoo Mail or Gmail account.",
+          "options": [],
+          "answer": "Go to the provider's website and click Create account; enter your name and date of birth; choose a username; create and confirm a strong password; add a recovery phone or email; agree to the terms and click Next.",
+          "explanation": "Any four steps in order.",
+          "difficulty": "hard",
+          "keywords": [
+            "create account",
+            "name",
+            "username",
+            "password",
+            "recovery"
+          ],
+          "indicator_code": "B5.6.7.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How can you tell which emails in the Inbox have not been read?",
+          "options": [
+            "They appear in bold",
+            "They are deleted",
+            "They are in Sent",
+            "They have no subject"
+          ],
+          "answer": "They appear in bold",
+          "explanation": "Unread mail is bold.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.7.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When composing, where do you type the receiver's email address?",
+          "options": [
+            "To",
+            "Subject",
+            "Body",
+            "Drafts"
+          ],
+          "answer": "To",
+          "explanation": "To field.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.7.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kojo is writing to his teacher about his homework. A good subject line is:",
+          "options": [
+            "B5 Science homework – Kojo Asante",
+            "hi",
+            "!!!!!",
+            "(blank)"
+          ],
+          "answer": "B5 Science homework – Kojo Asante",
+          "explanation": "Short and clear.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.7.1.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An email you started but did not send is saved in Drafts.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Drafts holds unfinished mail.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.7.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The @ sign is read as:",
+        "options": [
+          "at",
+          "and",
+          "about",
+          "all"
+        ],
+        "answer": "at",
+        "explanation": "At.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Junk mail usually goes to the Spam folder.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Yes.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Paper-clip icon in email is for:",
+        "options": [
+          "attaching a file",
+          "deleting",
+          "printing",
+          "spam"
+        ],
+        "answer": "attaching a file",
+        "explanation": "Attach.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Two people can have exactly the same Gmail address.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Each address is unique.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Field for sending a copy to another person (two letters)?",
+        "options": [],
+        "answer": "Cc",
+        "explanation": "Carbon copy.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Outlook.com email is provided by:",
+        "options": [
+          "Microsoft",
+          "Google",
+          "Yahoo",
+          "Apple"
+        ],
+        "answer": "Microsoft",
+        "explanation": "Microsoft.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Your chosen username is taken. What can you do?",
+        "options": [
+          "Add numbers or a dot, e.g. ama.k2016",
+          "Use a space",
+          "Give up",
+          "Use someone else's"
+        ],
+        "answer": "Add numbers or a dot, e.g. ama.k2016",
+        "explanation": "Make it unique.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Emails you have sent are found in:",
+        "options": [
+          "Sent",
+          "Inbox",
+          "Spam",
+          "Drafts"
+        ],
+        "answer": "Sent",
+        "explanation": "Sent folder.",
+        "round": "general",
+        "time_limit_seconds": 15
+      }
+    ]
+  }
+}

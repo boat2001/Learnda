@@ -1,4 +1,4 @@
-const CACHE_NAME = 'learnda-pwa-v7';
+const CACHE_NAME = 'learnda-pwa-v9';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',

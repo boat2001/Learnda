@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_science_1_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 1",
+    "topic_title": "Classifying animals",
+    "content_standard_code": "B4.1.1.1",
+    "indicator_codes": [
+      "B4.1.1.1.1",
+      "B4.1.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 20–24)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T10:10:44.056Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Classifying Animals",
+      "description": "Sort animals into insects, birds, mammals and reptiles using their features, and learn the life processes all animals share: movement, nutrition and reproduction.",
+      "objectives": [
+        "Classify animals into insects, birds, mammals and reptiles.",
+        "Use body features to decide an animal's group.",
+        "Describe how animals move, feed and reproduce.",
+        "Give Ghanaian examples of each animal group."
+      ],
+      "chunks": [
+        {
+          "heading": "Four animal groups",
+          "paragraphs": [
+            "<table><tr><th>Group</th><th>Key features</th><th>Examples in Ghana</th></tr><tr><td>Insects</td><td>6 legs; body in 3 parts (head, thorax, abdomen); usually wings and feelers</td><td>housefly, mosquito, butterfly, ant, grasshopper, bee</td></tr><tr><td>Birds</td><td>feathers, wings, beak, 2 legs; lay hard-shelled eggs</td><td>fowl, guinea fowl, pigeon, hawk, parrot, weaver bird</td></tr><tr><td>Mammals</td><td>hair or fur; most give birth to live young; feed young on milk</td><td>goat, cow, dog, grasscutter, bat, human</td></tr><tr><td>Reptiles</td><td>dry scaly skin; most lay leathery eggs; cold-blooded</td><td>lizard (agama), snake, crocodile, tortoise</td></tr></table>",
+            "<p>Tricky ones: a <em>bat</em> flies but has fur and feeds its young milk, so it is a mammal. A <em>spider</em> has 8 legs, so it is not an insect.</p>"
+          ]
+        },
+        {
+          "heading": "Life process: movement",
+          "paragraphs": [
+            "<p>All animals move to find food, escape danger and find mates.</p><ul><li>Birds fly with wings; fowls also walk.</li><li>Snakes slide (slither) using their muscles and scales.</li><li>Goats and dogs walk and run on four legs.</li><li>Grasshoppers hop; butterflies fly; fish swim with fins.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Life processes: nutrition and reproduction",
+          "paragraphs": [
+            "<p><strong>Nutrition</strong> – how animals get food:</p><ul><li><em>Herbivores</em> eat plants: goat, cow, grasshopper.</li><li><em>Carnivores</em> eat other animals: hawk, snake, lion.</li><li><em>Omnivores</em> eat both: human, fowl, pig.</li></ul><p><strong>Reproduction</strong> – making young:</p><ul><li>Birds and most reptiles lay eggs; birds sit on (incubate) their eggs.</li><li>Most mammals give birth to live young and suckle them.</li><li>Many insects lay eggs that hatch into larvae, e.g. mosquito eggs in stagnant water.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "classify",
+          "meaning": "sort into groups by shared features"
+        },
+        {
+          "term": "insect",
+          "meaning": "an animal with 6 legs and a 3-part body"
+        },
+        {
+          "term": "mammal",
+          "meaning": "an animal with hair that feeds its young on milk"
+        },
+        {
+          "term": "reptile",
+          "meaning": "an animal with dry scaly skin that usually lays eggs"
+        },
+        {
+          "term": "nutrition",
+          "meaning": "how a living thing gets and uses food"
+        },
+        {
+          "term": "reproduction",
+          "meaning": "producing young"
+        }
+      ],
+      "summary_points": [
+        "Insects: 6 legs, 3 body parts.",
+        "Birds: feathers, wings, beaks, hard-shelled eggs.",
+        "Mammals: hair or fur, milk for young.",
+        "Reptiles: dry scaly skin, leathery eggs.",
+        "All animals move, feed (nutrition) and reproduce."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many legs does an insect have?",
+          "options": [
+            "6",
+            "8",
+            "4",
+            "2"
+          ],
+          "answer": "6",
+          "explanation": "Insect feature."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bat is a:",
+          "options": [
+            "mammal",
+            "bird",
+            "insect",
+            "reptile"
+          ],
+          "answer": "mammal",
+          "explanation": "Fur and milk."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A lizard has dry scaly skin.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Reptile."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What do herbivores eat?",
+          "options": [],
+          "answer": "Plants",
+          "explanation": "e.g. goats."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Classifying Animals",
+      "description": "Ten questions on animal groups and life processes.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which animal is an insect?",
+          "options": [
+            "Grasshopper",
+            "Spider",
+            "Lizard",
+            "Pigeon"
+          ],
+          "answer": "Grasshopper",
+          "explanation": "6 legs.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which feature is found only in birds?",
+          "options": [
+            "Feathers",
+            "Legs",
+            "Eyes",
+            "Eggs"
+          ],
+          "answer": "Feathers",
+          "explanation": "Unique to birds.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A grasscutter is a mammal.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Fur, milk.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A crocodile belongs to which group?",
+          "options": [
+            "Reptiles",
+            "Mammals",
+            "Birds",
+            "Insects"
+          ],
+          "answer": "Reptiles",
+          "explanation": "Scaly skin.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is a spider NOT an insect?",
+          "options": [
+            "It has 8 legs",
+            "It cannot fly",
+            "It is too small",
+            "It eats insects"
+          ],
+          "answer": "It has 8 legs",
+          "explanation": "Insects have 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How does a snake move?",
+          "options": [
+            "It slides using its muscles",
+            "It flies",
+            "It hops",
+            "It swims only"
+          ],
+          "answer": "It slides using its muscles",
+          "explanation": "Slithering.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A fowl eats grains and insects. It is a(n):",
+          "options": [
+            "omnivore",
+            "herbivore",
+            "carnivore",
+            "producer"
+          ],
+          "answer": "omnivore",
+          "explanation": "Both plants and animals.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Most mammals give birth to live young.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Reproduction.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which life process is shown when a hen sits on her eggs until they hatch?",
+          "options": [
+            "Reproduction",
+            "Nutrition",
+            "Movement",
+            "Breathing"
+          ],
+          "answer": "Reproduction",
+          "explanation": "Producing young.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name the four animal groups and give two Ghanaian examples of each. (b) Give one feature that helps you identify each group. (c) Explain movement, nutrition and reproduction using a goat as your example.",
+          "options": [],
+          "answer": "(a) Insects – housefly, ant; birds – fowl, pigeon; mammals – goat, dog; reptiles – lizard, snake. (b) Insects: 6 legs and 3 body parts; birds: feathers; mammals: hair/fur and milk for young; reptiles: dry scaly skin. (c) Movement: a goat walks and runs on four legs; nutrition: it is a herbivore that eats grass and leaves; reproduction: it gives birth to live kids and feeds them milk.",
+          "explanation": "Correct groups, examples, features and life processes earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "insects",
+            "birds",
+            "mammals",
+            "reptiles",
+            "6 legs",
+            "feathers",
+            "herbivore",
+            "milk"
+          ],
+          "indicator_code": "B4.1.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A pigeon is a:",
+        "options": [
+          "bird",
+          "mammal",
+          "reptile",
+          "insect"
+        ],
+        "answer": "bird",
+        "explanation": "Feathers.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a reptile?",
+        "options": [
+          "Tortoise",
+          "Goat",
+          "Butterfly",
+          "Hawk"
+        ],
+        "answer": "Tortoise",
+        "explanation": "Scaly skin.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "An insect's body has how many parts?",
+        "options": [
+          "3",
+          "2",
+          "4",
+          "6"
+        ],
+        "answer": "3",
+        "explanation": "Head, thorax, abdomen.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name an animal that eats only meat.",
+        "options": [],
+        "answer": "Hawk (or lion, snake)",
+        "explanation": "Carnivore.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What covers a mammal's body?",
+        "options": [],
+        "answer": "Hair or fur",
+        "explanation": "Mammal feature.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "All animals need food.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Nutrition.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A butterfly is a bird because it has wings.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is an insect.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "An animal has feathers, lays eggs and cannot fly well. Which is it?",
+        "options": [
+          "Fowl (chicken)",
+          "Bat",
+          "Lizard",
+          "Bee"
+        ],
+        "answer": "Fowl (chicken)",
+        "explanation": "A bird that mostly walks.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

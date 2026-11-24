@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_computing_4_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Number systems and programming tools",
+    "content_standard_code": "JHS3.4.1.1",
+    "indicator_codes": [
+      "JHS3.4.1.1.1",
+      "JHS3.4.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 82–82)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-27T23:43:18.365Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Converting Decimal to Binary and Using IDE Tools",
+      "description": "Learn why computers store everything in binary, convert decimal numbers to binary and back, and identify the tools in an Integrated Development Environment (IDE) that help programmers write, run and debug code.",
+      "objectives": [
+        "Explain why computers use the binary number system to recognise, process and store data.",
+        "Convert decimal numbers to binary using repeated division by 2 and place values.",
+        "Convert binary numbers back to decimal to check answers.",
+        "Identify the main tools in an IDE and explain how each helps a programmer."
+      ],
+      "chunks": [
+        {
+          "heading": "Why computers use binary",
+          "paragraphs": [
+            "<p>We count in <strong>decimal</strong> (base 10), using ten digits 0–9. A computer's circuits are made of millions of tiny switches (transistors) that are either <strong>off</strong> or <strong>on</strong>. These two states are written as <strong>0</strong> and <strong>1</strong>, so computers use <strong>binary</strong> (base 2). One binary digit is a <strong>bit</strong>; 8 bits make a <strong>byte</strong>.</p>",
+            "<p>Everything you type is changed into binary before the computer can recognise, process or store it. Numbers are converted directly; letters use a code such as <strong>ASCII</strong>, where capital A is 65, which is $01000001$ in 8 bits. Pictures and sounds are also stored as long patterns of bits. When processing is done, the computer converts the binary result back into a form we understand on the screen.</p>"
+          ]
+        },
+        {
+          "heading": "Converting decimal to binary",
+          "paragraphs": [
+            "<p><strong>Method 1 – repeated division by 2.</strong> Divide the number by 2, write down the remainder (0 or 1), and keep dividing the quotient until it reaches 0. The binary number is the remainders read from the <strong>bottom up</strong>.</p><p><strong>Worked example:</strong> convert $45_{10}$ to binary.</p><table><tr><th>Division</th><th>Quotient</th><th>Remainder</th></tr><tr><td>45 ÷ 2</td><td>22</td><td>1</td></tr><tr><td>22 ÷ 2</td><td>11</td><td>0</td></tr><tr><td>11 ÷ 2</td><td>5</td><td>1</td></tr><tr><td>5 ÷ 2</td><td>2</td><td>1</td></tr><tr><td>2 ÷ 2</td><td>1</td><td>0</td></tr><tr><td>1 ÷ 2</td><td>0</td><td>1</td></tr></table><p>Reading the remainders from bottom to top: $45_{10} = 101101_2$.</p>",
+            "<p><strong>Method 2 – place values.</strong> Binary place values double from right to left: 128, 64, 32, 16, 8, 4, 2, 1. Put a 1 under each value you need to make the number and 0 elsewhere. For $45$: $45 = 32 + 8 + 4 + 1$.</p><table><tr><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table><p>Both methods give $101101_2$.</p>"
+          ]
+        },
+        {
+          "heading": "Converting binary to decimal",
+          "paragraphs": [
+            "<p>To check an answer, multiply each bit by its place value and add. For $10110_2$:</p><p>$1 \\times 16 + 0 \\times 8 + 1 \\times 4 + 1 \\times 2 + 0 \\times 1 = 16 + 4 + 2 = 22$, so $10110_2 = 22_{10}$.</p>",
+            "<p>Useful facts: the largest number in 4 bits is $1111_2 = 15$, and in 8 bits (one byte) it is $11111111_2 = 255$. So one byte can store 256 different values, from 0 to 255. Every even number ends in 0 in binary, and every odd number ends in 1.</p>"
+          ]
+        },
+        {
+          "heading": "Tools in an Integrated Development Environment",
+          "paragraphs": [
+            "<p>An <strong>Integrated Development Environment (IDE)</strong> is a program that brings together the tools for writing software in one place. Examples are IDLE and Thonny for Python, Visual Studio Code, Code::Blocks and Scratch's online editor. Common tools are:</p><ul><li><strong>Code editor</strong> – where you type the program; includes <strong>syntax highlighting</strong> (colours for keywords, strings and comments) and <strong>line numbers</strong>.</li><li><strong>Auto-completion and auto-indent</strong> – suggests keywords and variable names and indents blocks automatically.</li><li><strong>Run button / interpreter or compiler</strong> – translates the code so the computer can execute it.</li><li><strong>Output console</strong> – shows the program's output and any error messages.</li><li><strong>Error highlighting</strong> – underlines syntax errors and points to the line number.</li><li><strong>Debugger</strong> – runs the program step by step, with <strong>breakpoints</strong> to pause it and a <strong>variable viewer</strong> to watch values change.</li><li><strong>File or project explorer</strong> – organises the files in a project.</li></ul>",
+            "<p><strong>Example:</strong> Selasi's Python program prints the wrong total. In Thonny, she clicks <em>Debug</em> and steps through each line, watching the variable <code>total</code> in the Variables panel. She sees it is reset to 0 inside the loop, moves that line above the loop, and the program works.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Binary",
+          "meaning": "The base-2 number system, using only the digits 0 and 1."
+        },
+        {
+          "term": "Bit",
+          "meaning": "A single binary digit, 0 or 1."
+        },
+        {
+          "term": "Byte",
+          "meaning": "A group of 8 bits."
+        },
+        {
+          "term": "ASCII",
+          "meaning": "A code that gives each character a number so it can be stored in binary."
+        },
+        {
+          "term": "IDE",
+          "meaning": "Integrated Development Environment: software combining an editor, translator, debugger and other tools."
+        },
+        {
+          "term": "Syntax highlighting",
+          "meaning": "Showing parts of code in different colours to make it easier to read."
+        },
+        {
+          "term": "Debugger",
+          "meaning": "A tool that runs a program step by step to find and fix errors."
+        },
+        {
+          "term": "Breakpoint",
+          "meaning": "A marked line where the debugger pauses the program."
+        }
+      ],
+      "summary_points": [
+        "Computers use binary because their switches have two states, off (0) and on (1).",
+        "To convert decimal to binary, divide repeatedly by 2 and read the remainders from the bottom up, or use place values 128, 64, 32, 16, 8, 4, 2, 1.",
+        "To convert binary to decimal, add the place values where there is a 1.",
+        "One byte holds values from 0 to 255.",
+        "An IDE provides a code editor, syntax highlighting, auto-completion, run button, console, error highlighting and a debugger."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do computers use binary?",
+          "options": [
+            "Their switches have only two states, on and off",
+            "Binary numbers are bigger",
+            "People prefer binary",
+            "It uses ten digits"
+          ],
+          "answer": "Their switches have only two states, on and off",
+          "explanation": "Two states match the two binary digits, 1 and 0."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Convert $13_{10}$ to binary.",
+          "options": [],
+          "answer": "1101",
+          "explanation": "$13 = 8 + 4 + 1$, giving 1101."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $10110_2$ in decimal?",
+          "options": [
+            "22",
+            "20",
+            "11",
+            "26"
+          ],
+          "answer": "22",
+          "explanation": "$16 + 4 + 2 = 22$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A byte is made up of 8 bits.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "By definition one byte is 8 bits."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which IDE tool lets you pause a program at a chosen line?",
+          "options": [
+            "Breakpoint in the debugger",
+            "Syntax highlighting",
+            "File explorer",
+            "Auto-completion"
+          ],
+          "answer": "Breakpoint in the debugger",
+          "explanation": "Breakpoints stop execution at the marked line."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Binary Conversion and IDE Tools",
+      "description": "Ten questions, some in BECE style, on decimal-to-binary conversion and the tools in an Integrated Development Environment.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The binary number system is also called base:",
+          "options": [
+            "2",
+            "8",
+            "10",
+            "16"
+          ],
+          "answer": "2",
+          "explanation": "Binary uses two digits, so it is base 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Convert $25_{10}$ to binary.",
+          "options": [
+            "$11001_2$",
+            "$10011_2$",
+            "$11010_2$",
+            "$10101_2$"
+          ],
+          "answer": "$11001_2$",
+          "explanation": "$25 = 16 + 8 + 1$, giving 11001.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $1111_2$ in decimal?",
+          "options": [
+            "15",
+            "16",
+            "4",
+            "1111"
+          ],
+          "answer": "15",
+          "explanation": "$8 + 4 + 2 + 1 = 15$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Convert $100_{10}$ to binary.",
+          "options": [
+            "$1100100_2$",
+            "$1010100_2$",
+            "$1100010_2$",
+            "$1001100_2$"
+          ],
+          "answer": "$1100100_2$",
+          "explanation": "$100 = 64 + 32 + 4$, so the bits for 64, 32 and 4 are 1: 1100100.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Every odd decimal number ends in 1 when written in binary.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Odd numbers leave remainder 1 on the first division by 2, which becomes the last bit.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the largest decimal value that can be stored in one byte?",
+          "options": [
+            "255",
+            "256",
+            "128",
+            "8"
+          ],
+          "answer": "255",
+          "explanation": "$11111111_2 = 255$; a byte stores 0 to 255.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which IDE feature shows keywords, strings and comments in different colours?",
+          "options": [
+            "Syntax highlighting",
+            "Debugger",
+            "Output console",
+            "Compiler"
+          ],
+          "answer": "Syntax highlighting",
+          "explanation": "Colouring code makes it easier to read and spot mistakes.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where in an IDE do you see the results printed by your program and its error messages?",
+          "options": [
+            "Output console",
+            "File explorer",
+            "Theme settings",
+            "Breakpoint list"
+          ],
+          "answer": "Output console",
+          "explanation": "The console (shell) shows output and errors.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Using repeated division by 2, convert $37_{10}$ to binary, showing all working. (b) Check your answer by converting it back to decimal.",
+          "options": [],
+          "answer": "(a) 37 ÷ 2 = 18 r 1; 18 ÷ 2 = 9 r 0; 9 ÷ 2 = 4 r 1; 4 ÷ 2 = 2 r 0; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading remainders from bottom up: $37_{10} = 100101_2$. (b) $1 \\times 32 + 0 \\times 16 + 0 \\times 8 + 1 \\times 4 + 0 \\times 2 + 1 \\times 1 = 32 + 4 + 1 = 37$.",
+          "explanation": "Remainders read upward give the binary number; place values confirm it.",
+          "difficulty": "medium",
+          "keywords": [
+            "divide by 2",
+            "remainder",
+            "bottom up",
+            "100101",
+            "place value",
+            "37"
+          ],
+          "indicator_code": "JHS3.4.1.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "What is an Integrated Development Environment (IDE)? Name and explain four tools found in an IDE, and give one example of an IDE.",
+          "options": [],
+          "answer": "An IDE is software that combines the tools needed to write, run and debug programs in one place. Tools (any four): code editor – where code is typed; syntax highlighting – colours different parts of code; auto-completion – suggests keywords and names; compiler/interpreter or run button – translates and runs the code; output console – shows results and errors; error highlighting – marks lines with mistakes; debugger with breakpoints – runs code step by step to find errors; file/project explorer – organises files. Examples: IDLE, Thonny, Visual Studio Code, Code::Blocks.",
+          "explanation": "An IDE integrates many separate programming tools into one application.",
+          "difficulty": "hard",
+          "keywords": [
+            "editor",
+            "syntax highlighting",
+            "debugger",
+            "compiler",
+            "console",
+            "Thonny"
+          ],
+          "indicator_code": "JHS3.4.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "How many bits make one byte?",
+        "options": [
+          "8",
+          "2",
+          "10",
+          "16"
+        ],
+        "answer": "8",
+        "explanation": "A byte is 8 bits.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which of these is an IDE for Python?",
+        "options": [
+          "Thonny",
+          "Excel",
+          "Publisher",
+          "Chrome"
+        ],
+        "answer": "Thonny",
+        "explanation": "Thonny is a beginner-friendly Python IDE.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In ASCII, capital A has the decimal code:",
+        "options": [
+          "65",
+          "1",
+          "97",
+          "100"
+        ],
+        "answer": "65",
+        "explanation": "ASCII gives A the value 65; lowercase a is 97.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write 8 in binary.",
+        "options": [],
+        "answer": "1000",
+        "explanation": "8 is the fourth place value: 1000.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What does IDE stand for?",
+        "options": [],
+        "answer": "Integrated Development Environment",
+        "explanation": "An IDE integrates programming tools.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$110_2$ is equal to 6 in decimal.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$4 + 2 = 6$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A debugger is used to change the colour theme of the IDE.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "A debugger helps find and fix errors in code.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Add the binary numbers $1011_2$ and $0110_2$ by converting to decimal first. What is the total in binary?",
+        "options": [
+          "$10001_2$",
+          "$1101_2$",
+          "$11001_2$",
+          "$10101_2$"
+        ],
+        "answer": "$10001_2$",
+        "explanation": "$1011_2 = 11$ and $0110_2 = 6$; $11 + 6 = 17 = 16 + 1 = 10001_2$.",
+        "round": "problem",
+        "time_limit_seconds": 90
+      }
+    ]
+  }
+}

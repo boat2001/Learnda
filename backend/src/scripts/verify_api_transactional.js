@@ -31,12 +31,12 @@ async function main() {
   try {
     const freePlan = await db.Plan.findOne({ where: { price: 0, is_active: true } });
     assert.ok(freePlan, 'An active free plan must exist.');
-    {
+    for (const accountType of ['learner', 'guardian']) {
       const contact = `signup-check-${crypto.randomUUID()}@example.invalid`;
       const password = crypto.randomUUID();
       const registration = await request(app).post('/auth/register').send({ contact });
       assert.equal(registration.status, 202, registration.body.error);
-      const signup = await request(app).post('/auth/register/verify-otp').send({ contact, challenge_token: registration.body.challenge_token, otp: deliveredOtp, password, full_name: 'API Signup Verification' });
+      const signup = await request(app).post('/auth/register/verify-otp').send({ contact, challenge_token: registration.body.challenge_token, otp: deliveredOtp, password, full_name: 'API Signup Verification', account_type: accountType, learner_name: accountType === 'guardian' ? 'Ama' : undefined });
       assert.ok([200, 201].includes(signup.status), signup.body.error);
       assert.ok(signup.body.user?.id && (signup.body.token || signup.body.accessToken));
       fixtureIds.push(signup.body.user.id);
@@ -45,7 +45,9 @@ async function main() {
       const login = await request(app).post('/auth/login').send({ email: contact, password });
       assert.equal(login.status, 200, login.body.error);
       assert.ok(login.body.token || login.body.accessToken);
-      console.log('PASS signup with simulated OTP delivery, automatic free enrollment, and password login.');
+      assert.equal(login.body.user.account_type, accountType);
+      assert.equal(login.body.user.learner_name, accountType === 'guardian' ? 'Ama' : null);
+      console.log(`PASS ${accountType} signup with simulated OTP delivery, free enrollment, and password login.`);
     }
     for (const classLevel of ['KG1', 'B2', 'JHS1', 'SHS1', 'SHS2']) {
       const sessionToken = crypto.randomUUID();
@@ -67,14 +69,44 @@ async function main() {
       assert.equal(subjects.status, 200);
       const units = subjects.body.data.subjects || subjects.body.data.units || subjects.body.data.learning_units;
       assert.ok(Array.isArray(units) && units.length, `No subjects returned for ${classLevel}`);
+      if (classLevel === 'KG1') {
+        const resources = await request(app).get('/resources/files').set(auth);
+        assert.equal(resources.status, 200);
+        assert.equal(resources.body.files.length, 0, 'Kindergarten must not receive exam papers.');
+        assert.equal((await request(app).get(`/subjects/${units[0].slug}/practice`).set(auth)).status, 403);
+      }
       if (classLevel === 'SHS1') {
         assert.ok(units.some(unit => unit.slug === 'business_studies'));
         assert.ok(!units.some(unit => unit.slug === 'accounting'));
+        const profile = await db.AcademicProfile.findOne({ where: { user_id: user.id } });
+        await profile.update({ pathway_id: null });
+        assert.equal((await request(app).put('/me/class-placement').set(auth).send(payload)).status, 200, 'An existing SHS learner can finish a missing pathway once.');
+        assert.equal((await request(app).put('/me/class-placement').set(auth).send(payload)).status, 409);
       }
       if (classLevel === 'SHS2') assert.ok(units.some(unit => unit.slug === 'accounting'));
       const lessonResponse = await request(app).get(`/subjects/${units[0].slug}/lessons`).set(auth);
       assert.equal(lessonResponse.status, 200);
       if (classLevel === 'B2') {
+        const identityUpdate = await request(app).patch('/me/profile').set(auth).send({ account_type: 'guardian', learner_name: 'Ama', full_name: 'Parent Name' });
+        assert.equal(identityUpdate.status, 200, identityUpdate.body.error);
+        assert.equal(identityUpdate.body.user.class_level, 'B2', 'Saving a profile must retain class placement.');
+        assert.equal(identityUpdate.body.user.full_name, 'Parent Name');
+        assert.equal(identityUpdate.body.user.learner_name, 'Ama');
+        assert.equal((await request(app).patch('/me/profile').set(auth).send({ class_level: 'SHS3' })).status, 403);
+        assert.equal((await request(app).patch('/me/profile').set(auth).send({ learner_name: '' })).status, 400);
+        assert.equal((await request(app).post('/user/preferences').set(auth).send({ ui_sounds: false })).status, 200);
+        const me = await request(app).get('/me').set(auth);
+        assert.equal(me.body.user.account_type, 'guardian');
+        assert.equal(me.body.user.learner_name, 'Ama');
+        const resource = await db.ResourceFile.create({ title: 'Class paper', course: units[0].name, level: 'B2', file_name: 'test.pdf', file_url: '/uploads/test.pdf', file_path: 'test-only-nonexistent.pdf' });
+        const futureResource = await db.ResourceFile.create({ title: 'Future paper', course: units[0].name, level: 'B3', file_name: 'future.pdf', file_url: '/uploads/future.pdf', file_path: 'test-only-nonexistent.pdf' });
+        const resources = await request(app).get('/resources/files').set(auth);
+        assert.equal(resources.status, 200);
+        assert.ok(resources.body.files.some(file => file.id === resource.id));
+        assert.ok(!resources.body.files.some(file => file.id === futureResource.id));
+        assert.equal((await request(app).get(`/resources/download/${futureResource.id}`).set(auth)).status, 403);
+        assert.equal((await request(app).post(`/resources/${futureResource.id}/view`).set(auth)).status, 403);
+        console.log('PASS guardian profile persistence, immutable class, and scoped resource list/download/view.');
         const lesson = await db.Lesson.create({ title: 'Transactional lesson', creator_id: user.id, learning_unit_id: units[0].id, class_level_code: 'B2', status: 'published' });
         const futureLesson = await db.Lesson.create({ title: 'Future lesson', creator_id: user.id, learning_unit_id: units[0].id, class_level_code: 'B3', status: 'published' });
         assert.equal((await request(app).get(`/content/${lesson.id}`).set(auth)).status, 200);

@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_science_3_3_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 2",
+    "topic_title": "Ecosystem",
+    "content_standard_code": "B4.3.3.1",
+    "indicator_codes": [
+      "B4.3.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 31–31)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T10:19:22.556Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Ecosystems",
+      "description": "Explain what an ecosystem is: living things and non-living things in one place depending on each other. Explore producers, consumers, decomposers and food chains with Ghanaian examples.",
+      "objectives": [
+        "Explain the concept of an ecosystem.",
+        "Name the living and non-living parts of an ecosystem.",
+        "Identify producers, consumers and decomposers.",
+        "Build a simple food chain."
+      ],
+      "chunks": [
+        {
+          "heading": "What is an ecosystem?",
+          "paragraphs": [
+            "<p>An <strong>ecosystem</strong> is a community of living things together with the non-living things around them, all interacting in one place.</p><ul><li><strong>Living (biotic) parts</strong>: plants, animals, fungi, bacteria.</li><li><strong>Non-living (abiotic) parts</strong>: sunlight, air, water, soil, rocks, temperature.</li></ul><p>Examples in Ghana: the Kakum rainforest, the savannah of Mole National Park, Lake Volta, a mangrove swamp at Keta, a school garden, even a pond or a rotting log.</p>"
+          ]
+        },
+        {
+          "heading": "Roles in an ecosystem",
+          "paragraphs": [
+            "<table><tr><th>Role</th><th>What it does</th><th>Examples</th></tr><tr><td>Producers</td><td>make their own food using sunlight</td><td>grass, trees, maize, algae</td></tr><tr><td>Consumers</td><td>eat other living things</td><td>herbivores (grasshopper, antelope), carnivores (hawk, lion), omnivores (human)</td></tr><tr><td>Decomposers</td><td>break down dead plants and animals, returning nutrients to the soil</td><td>mushrooms (fungi), bacteria, earthworms</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Food chains and dependence",
+          "paragraphs": [
+            "<p>A <strong>food chain</strong> shows who eats whom. The arrow means 'is eaten by'.</p><ul><li>grass → grasshopper → lizard → hawk</li><li>maize → rat → snake</li><li>algae → fish → kingfisher</li></ul><p>Every food chain starts with a producer, because plants capture the sun's energy.</p><p><strong>Dependence</strong>: animals depend on plants for food and oxygen; plants depend on animals for pollination, seed dispersal and carbon dioxide; all depend on water, air and soil. If one part is removed – e.g. trees cut down – the whole ecosystem is affected.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "ecosystem",
+          "meaning": "living things and their non-living surroundings interacting in one place"
+        },
+        {
+          "term": "habitat",
+          "meaning": "the natural home of a living thing"
+        },
+        {
+          "term": "producer",
+          "meaning": "a living thing that makes its own food, e.g. a green plant"
+        },
+        {
+          "term": "consumer",
+          "meaning": "a living thing that eats others"
+        },
+        {
+          "term": "decomposer",
+          "meaning": "a living thing that breaks down dead matter"
+        },
+        {
+          "term": "food chain",
+          "meaning": "a series showing who eats whom"
+        }
+      ],
+      "summary_points": [
+        "An ecosystem = living things + non-living things interacting.",
+        "Producers make food; consumers eat; decomposers recycle.",
+        "Food chains start with a producer.",
+        "Living things depend on each other and on water, air and soil.",
+        "Damaging one part affects the whole ecosystem."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a non-living part of an ecosystem?",
+          "options": [
+            "Water",
+            "Grass",
+            "Frog",
+            "Mushroom"
+          ],
+          "answer": "Water",
+          "explanation": "Abiotic."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a producer?",
+          "options": [
+            "Maize plant",
+            "Rat",
+            "Hawk",
+            "Earthworm"
+          ],
+          "answer": "Maize plant",
+          "explanation": "Makes its own food."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Mushrooms are decomposers.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Fungi break down dead matter."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Complete the chain: grass → grasshopper → ___",
+          "options": [],
+          "answer": "Lizard (or bird)",
+          "explanation": "Eats insects."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Ecosystems",
+      "description": "Ten questions on ecosystems, roles and food chains.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is an ecosystem?",
+          "options": [
+            "Living and non-living things interacting in one place",
+            "Only the animals in a forest",
+            "Only the soil and rocks",
+            "A single plant"
+          ],
+          "answer": "Living and non-living things interacting in one place",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an example of an ecosystem in Ghana?",
+          "options": [
+            "Kakum rainforest",
+            "A plastic bottle",
+            "A car engine",
+            "A classroom chair"
+          ],
+          "answer": "Kakum rainforest",
+          "explanation": "Natural community.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Sunlight is a non-living part of an ecosystem.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Abiotic.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A food chain always starts with a:",
+          "options": [
+            "producer",
+            "carnivore",
+            "decomposer",
+            "omnivore"
+          ],
+          "answer": "producer",
+          "explanation": "Plants capture energy.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In maize → rat → snake, the rat is a:",
+          "options": [
+            "consumer",
+            "producer",
+            "decomposer",
+            "non-living part"
+          ],
+          "answer": "consumer",
+          "explanation": "Eats maize.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What do decomposers do?",
+          "options": [
+            "Break down dead matter and return nutrients to the soil",
+            "Make food from sunlight",
+            "Hunt other animals",
+            "Pollinate flowers"
+          ],
+          "answer": "Break down dead matter and return nutrients to the soil",
+          "explanation": "Recycling.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In grass → grasshopper → lizard → hawk, what happens if all the grasshoppers die?",
+          "options": [
+            "Lizards have less food and may decrease",
+            "Hawks get more food",
+            "Grass disappears",
+            "Nothing changes"
+          ],
+          "answer": "Lizards have less food and may decrease",
+          "explanation": "Dependence.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Plants depend on some animals for pollination.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "e.g. bees.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which chain is correct?",
+          "options": [
+            "algae → fish → kingfisher",
+            "kingfisher → fish → algae",
+            "fish → algae → kingfisher",
+            "algae → kingfisher → fish"
+          ],
+          "answer": "algae → fish → kingfisher",
+          "explanation": "Producer first.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the meaning of an ecosystem and name three living and three non-living parts of a pond ecosystem. (b) Explain the roles of producers, consumers and decomposers with one example each. (c) Draw a food chain with four living things and explain how cutting down trees could affect a forest ecosystem.",
+          "options": [],
+          "answer": "(a) An ecosystem is a community of living things and their non-living surroundings interacting in one place. Pond – living: water plants/algae, fish, frogs (also insects); non-living: water, sunlight, mud/soil (also air, rocks). (b) Producers make their own food using sunlight (grass); consumers eat other living things (grasshopper); decomposers break down dead matter and return nutrients (mushroom). (c) e.g. grass → grasshopper → lizard → hawk. Cutting trees removes food and homes for animals, reduces oxygen and shade, causes soil erosion, and lowers rainfall, so many plants and animals decline.",
+          "explanation": "A clear definition, examples, roles and a reasoned effect earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "interacting",
+            "fish",
+            "sunlight",
+            "producer",
+            "decomposer",
+            "food chain",
+            "homes"
+          ],
+          "indicator_code": "B4.3.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "An animal that eats only plants is a:",
+        "options": [
+          "herbivore",
+          "carnivore",
+          "producer",
+          "decomposer"
+        ],
+        "answer": "herbivore",
+        "explanation": "Plant-eater.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Earthworms help as:",
+        "options": [
+          "decomposers",
+          "producers",
+          "carnivores",
+          "non-living parts"
+        ],
+        "answer": "decomposers",
+        "explanation": "Break down dead matter.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Mole National Park is mainly a:",
+        "options": [
+          "savannah ecosystem",
+          "desert",
+          "ice field",
+          "ocean"
+        ],
+        "answer": "savannah ecosystem",
+        "explanation": "Northern Ghana.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Arrow in a food chain means…?",
+        "options": [],
+        "answer": "Is eaten by",
+        "explanation": "Direction of energy.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name a producer.",
+        "options": [],
+        "answer": "Grass (or any green plant)",
+        "explanation": "Makes food.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Soil is a living part of an ecosystem.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Non-living (though it contains living things).",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Animals get energy from the sun through plants.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Food chains.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In maize → rat → snake → hawk, how many consumers are there?",
+        "options": [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        "answer": "3",
+        "explanation": "Rat, snake, hawk.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

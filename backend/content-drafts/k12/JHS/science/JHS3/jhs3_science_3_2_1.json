@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_3_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Comets, asteroids and other bodies",
+    "content_standard_code": "JHS3.3.2.1",
+    "indicator_codes": [
+      "JHS3.3.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 140–140)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:08:00.956Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Comets, Asteroids and Other Bodies",
+      "description": "Describe the non-planetary bodies of the solar system, such as moons, dwarf planets, asteroids, comets and meteoroids, and how they move.",
+      "objectives": [
+        "Identify the non-planetary bodies in the solar system.",
+        "Describe the structure and orbits of comets.",
+        "Describe asteroids and the asteroid belt.",
+        "Distinguish meteoroids, meteors and meteorites, and explain how gravity governs their motion."
+      ],
+      "chunks": [
+        {
+          "heading": "More than planets",
+          "paragraphs": [
+            "<p>Besides the Sun and eight planets, the solar system contains:</p><ul><li><strong>Moons (natural satellites)</strong> that orbit planets: Earth has one; Jupiter and Saturn have dozens.</li><li><strong>Dwarf planets</strong> such as Pluto and Ceres: round bodies orbiting the Sun that have not cleared their paths of other objects.</li><li><strong>Asteroids</strong>, <strong>comets</strong> and <strong>meteoroids</strong>.</li></ul>",
+            "<p>All of them move because of <strong>gravity</strong>: the Sun's pull keeps them orbiting it, and planets' pull keeps moons orbiting the planets.</p>"
+          ]
+        },
+        {
+          "heading": "Comets",
+          "paragraphs": [
+            "<p>A <strong>comet</strong> is a \"dirty snowball\" of ice, dust and rock a few kilometres across. Most comets travel in long, stretched (elliptical) orbits that take them far beyond the planets and then close to the Sun.</p>",
+            "<p>When a comet comes near the Sun, its ice turns to gas, forming a glowing cloud (the <strong>coma</strong>) and long <strong>tails</strong> of gas and dust that always point <strong>away from the Sun</strong>, pushed by sunlight and the solar wind. Comets move fastest when closest to the Sun.</p>",
+            "<p>Halley's Comet returns about every 76 years; it was last seen from Earth in 1986 and is expected again around 2061.</p>"
+          ]
+        },
+        {
+          "heading": "Asteroids",
+          "paragraphs": [
+            "<p><strong>Asteroids</strong> are rocky or metallic bodies, from a few metres to hundreds of kilometres across, orbiting the Sun. Most lie in the <strong>asteroid belt</strong> between Mars and Jupiter. Ceres, the largest object there, is also classed as a dwarf planet.</p>",
+            "<p>Unlike comets, asteroids have no tails because they contain little ice.</p>"
+          ]
+        },
+        {
+          "heading": "Meteoroids, meteors and meteorites",
+          "paragraphs": [
+            "<ul><li>A <strong>meteoroid</strong> is a small piece of rock or dust travelling in space, often broken off an asteroid or comet.</li><li>When it enters Earth's atmosphere at high speed, friction with the air makes it burn and glow as a streak of light called a <strong>meteor</strong> (\"shooting star\").</li><li>If part of it survives and lands on the ground, it is a <strong>meteorite</strong>.</li></ul>",
+            "<p>Meteor showers happen when Earth passes through the trail of dust left by a comet. Scientists track larger asteroids and comets to check that none is on a collision course with Earth.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Comet",
+          "meaning": "A body of ice, dust and rock that grows a glowing tail near the Sun."
+        },
+        {
+          "term": "Asteroid",
+          "meaning": "A rocky or metallic body orbiting the Sun, mostly in the asteroid belt."
+        },
+        {
+          "term": "Meteor",
+          "meaning": "A streak of light from a meteoroid burning in the atmosphere."
+        },
+        {
+          "term": "Meteorite",
+          "meaning": "A meteoroid that reaches the ground."
+        },
+        {
+          "term": "Dwarf planet",
+          "meaning": "A round body orbiting the Sun that has not cleared its orbit, e.g. Pluto."
+        },
+        {
+          "term": "Elliptical orbit",
+          "meaning": "A stretched, oval-shaped orbit."
+        }
+      ],
+      "summary_points": [
+        "Non-planetary bodies include moons, dwarf planets, asteroids, comets and meteoroids.",
+        "Comets have long elliptical orbits; their tails point away from the Sun.",
+        "Asteroids are rocky and mostly in the belt between Mars and Jupiter.",
+        "Meteoroid in space, meteor in the sky, meteorite on the ground."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Where are most asteroids found?",
+          "options": [
+            "Between Mars and Jupiter",
+            "Between Earth and Venus",
+            "Beyond Neptune only",
+            "Inside the Sun"
+          ],
+          "answer": "Between Mars and Jupiter",
+          "explanation": "In the asteroid belt."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which way does a comet's tail point?",
+          "options": [
+            "Away from the Sun",
+            "Towards the Sun",
+            "Towards Earth",
+            "In its direction of travel always"
+          ],
+          "answer": "Away from the Sun",
+          "explanation": "Pushed by sunlight and solar wind."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A meteorite is a meteoroid that reaches the ground.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Most burn up before landing."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What force keeps comets and asteroids orbiting the Sun?",
+          "options": [],
+          "answer": "Gravity",
+          "explanation": "The Sun's gravitational pull."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A \"shooting star\" is actually a:",
+          "options": [
+            "Meteor",
+            "Star falling",
+            "Comet",
+            "Planet"
+          ],
+          "answer": "Meteor",
+          "explanation": "A meteoroid burning in the air."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Comets, Asteroids and Meteors",
+      "description": "Ten questions, including BECE-style items, on non-planetary bodies.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A comet is made mostly of:",
+          "options": [
+            "Ice, dust and rock",
+            "Pure iron",
+            "Gas only",
+            "Water and sand"
+          ],
+          "answer": "Ice, dust and rock",
+          "explanation": "A \"dirty snowball\".",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the shape of most comets' orbits?",
+          "options": [
+            "Long and elliptical",
+            "Perfect circles",
+            "Straight lines",
+            "Square"
+          ],
+          "answer": "Long and elliptical",
+          "explanation": "Far out, then close to the Sun.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do comets develop tails only near the Sun?",
+          "options": [
+            "The Sun's heat turns their ice into gas",
+            "They collide with planets",
+            "They are pulled by the Moon",
+            "They are on fire"
+          ],
+          "answer": "The Sun's heat turns their ice into gas",
+          "explanation": "Gas and dust stream away.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Asteroids have long glowing tails.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "They contain little ice.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "About how often does Halley's Comet return?",
+          "options": [
+            "Every 76 years",
+            "Every year",
+            "Every 10 years",
+            "Every 1,000 years"
+          ],
+          "answer": "Every 76 years",
+          "explanation": "Last seen 1986.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ceres is both the largest object in the asteroid belt and a:",
+          "options": [
+            "Dwarf planet",
+            "Comet",
+            "Moon of Mars",
+            "Star"
+          ],
+          "answer": "Dwarf planet",
+          "explanation": "Like Pluto.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do meteoroids glow when they enter Earth's atmosphere?",
+          "options": [
+            "Friction with air heats them",
+            "They reflect moonlight",
+            "They are made of light",
+            "They catch electricity"
+          ],
+          "answer": "Friction with air heats them",
+          "explanation": "They burn at high speed.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When is a comet moving fastest?",
+          "options": [
+            "When closest to the Sun",
+            "When farthest from the Sun",
+            "It always moves at the same speed",
+            "When it has no tail"
+          ],
+          "answer": "When closest to the Sun",
+          "explanation": "Gravity is strongest there.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Meteor showers occur when Earth passes through dust left by a comet.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The dust burns as meteors.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Compare comets and asteroids under: composition, where they are found, shape of orbit, and appearance near the Sun. (b) Explain the difference between a meteoroid, a meteor and a meteorite. (c) Explain the role of gravity in the movement of these bodies.",
+          "options": [],
+          "answer": "(a) Composition: comets are ice, dust and rock; asteroids are rock or metal. Location: asteroids mostly in the belt between Mars and Jupiter; comets come from the far outer solar system. Orbit: comets have long elliptical orbits; asteroids have more nearly circular orbits. Near the Sun: comets form a coma and tails pointing away from the Sun; asteroids do not. (b) A meteoroid is a small rock in space; a meteor is the streak of light when it burns in Earth's atmosphere; a meteorite is a piece that reaches the ground. (c) The Sun's gravity keeps them orbiting it and makes comets speed up as they approach the Sun; Earth's gravity pulls meteoroids into the atmosphere.",
+          "explanation": "Accurate comparison, terminology and role of gravity.",
+          "difficulty": "hard",
+          "keywords": [
+            "ice vs rock",
+            "asteroid belt",
+            "elliptical orbits",
+            "tail away from Sun",
+            "meteoroid meteor meteorite",
+            "gravity"
+          ],
+          "indicator_code": "JHS3.3.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a dwarf planet?",
+        "options": [
+          "Pluto",
+          "Mars",
+          "Venus",
+          "The Moon"
+        ],
+        "answer": "Pluto",
+        "explanation": "Reclassified in 2006.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The glowing cloud around a comet's head is the:",
+        "options": [
+          "Coma",
+          "Crater",
+          "Core only",
+          "Ring"
+        ],
+        "answer": "Coma",
+        "explanation": "Formed of gas and dust.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A natural body orbiting a planet is a:",
+        "options": [
+          "Moon",
+          "Comet",
+          "Star",
+          "Meteor"
+        ],
+        "answer": "Moon",
+        "explanation": "A natural satellite.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Space rock that lands on Earth?",
+        "options": [],
+        "answer": "Meteorite",
+        "explanation": "It survived the atmosphere.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which comet returns about every 76 years?",
+        "options": [],
+        "answer": "Halley's Comet",
+        "explanation": "Next expected around 2061.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "All bodies in the solar system orbit because of gravity.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Mainly the Sun's gravity.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A shooting star is a star falling to Earth.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is a meteor.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A comet's tail is seen pointing towards the left as it moves right past the Sun on the left. Explain the direction of the tail.",
+        "options": [],
+        "answer": "The tail always points away from the Sun, pushed by sunlight and the solar wind, not in the direction of motion",
+        "explanation": "Tail direction depends on the Sun's position.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

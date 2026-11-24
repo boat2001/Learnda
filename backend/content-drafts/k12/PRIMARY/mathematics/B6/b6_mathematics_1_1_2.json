@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_1_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Roman numerals",
+    "content_standard_code": "B6.1.1.2",
+    "indicator_codes": [
+      "B6.1.1.2.1",
+      "B6.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 140–141)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L1.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:50:32.980Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Roman Numerals in Use",
+      "description": "Revise the Roman numeral system up to C (100), convert confidently in both directions, and use Roman numerals where they appear in real life – clocks, chapters, years and names.",
+      "objectives": [
+        "Recall the symbols I, V, X, L, C and their values.",
+        "Apply the adding, subtracting and repeating rules.",
+        "Convert numbers up to 100 into Roman numerals and back.",
+        "Read Roman numerals used on clocks, in books and in names."
+      ],
+      "chunks": [
+        {
+          "heading": "Rules review",
+          "paragraphs": [
+            "<p>I = 1, V = 5, X = 10, L = 50, C = 100.</p><ul><li>Smaller after bigger → add: LXX = 70.</li><li>Only these subtractions are allowed: IV (4), IX (9), XL (40), XC (90).</li><li>I, X and C may repeat up to three times; V and L never repeat.</li></ul><p>Wrong forms to avoid: IIII (use IV), VV (use X), XXXX (use XL), IC (use XCIX for 99), LL (use C).</p>"
+          ]
+        },
+        {
+          "heading": "Converting efficiently",
+          "paragraphs": [
+            "<p>Split the number into tens and ones and convert each part:</p><table><tr><th>Number</th><th>Tens</th><th>Ones</th><th>Roman</th></tr><tr><td>38</td><td>XXX</td><td>VIII</td><td>XXXVIII</td></tr><tr><td>44</td><td>XL</td><td>IV</td><td>XLIV</td></tr><tr><td>69</td><td>LX</td><td>IX</td><td>LXIX</td></tr><tr><td>87</td><td>LXXX</td><td>VII</td><td>LXXXVII</td></tr><tr><td>99</td><td>XC</td><td>IX</td><td>XCIX</td></tr></table><p>Reading back: split at the point where the tens part ends. LXXIV → LXX | IV → 70 + 4 = 74.</p>"
+          ]
+        },
+        {
+          "heading": "Roman numerals around us",
+          "paragraphs": [
+            "<ul><li><strong>Clocks</strong>: many clock faces show I to XII. Some old clocks show 4 as IIII.</li><li><strong>Books</strong>: chapters and the pages before chapter 1 (i, ii, iii…).</li><li><strong>Names</strong>: kings, popes and ships – e.g. Henry VIII, Pope Leo XIV.</li><li><strong>Events</strong>: Olympic Games and sports finals are sometimes numbered, e.g. the XXXIII Olympiad (Paris 2024).</li></ul><p>Example: A school magazine is in its LXII edition. That is edition 62.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Roman numeral",
+          "meaning": "a number written with Roman letters"
+        },
+        {
+          "term": "Hindu-Arabic numeral",
+          "meaning": "the digits 0–9"
+        },
+        {
+          "term": "subtractive form",
+          "meaning": "a smaller numeral before a bigger one, e.g. XL = 40"
+        },
+        {
+          "term": "additive form",
+          "meaning": "a smaller numeral after a bigger one, e.g. LX = 60"
+        },
+        {
+          "term": "convert",
+          "meaning": "change from one form to another"
+        }
+      ],
+      "summary_points": [
+        "I = 1, V = 5, X = 10, L = 50, C = 100.",
+        "Allowed subtractions: IV, IX, XL, XC.",
+        "Never repeat a symbol more than three times; never repeat V or L.",
+        "Convert tens and ones separately.",
+        "Roman numerals appear on clocks, chapters, names and events."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 44.",
+          "options": [
+            "XLIV",
+            "XXXXIV",
+            "IVXL",
+            "XLIIII"
+          ],
+          "answer": "XLIV",
+          "explanation": "XL + IV."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is LXXXVII?",
+          "options": [
+            "87",
+            "77",
+            "82",
+            "97"
+          ],
+          "answer": "87",
+          "explanation": "50 + 30 + 7."
+        },
+        {
+          "type": "true_false",
+          "prompt": "IC is the correct way to write 99.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "99 = XCIX."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A king is called Henry VIII. Which number is he?",
+          "options": [],
+          "answer": "8",
+          "explanation": "5 + 3."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Roman Numerals",
+      "description": "Ten questions on Roman numerals up to 100 and their uses.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which symbol stands for 50?",
+          "options": [
+            "L",
+            "C",
+            "X",
+            "V"
+          ],
+          "answer": "L",
+          "explanation": "L = 50.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is NOT a correct Roman numeral?",
+          "options": [
+            "VV",
+            "XC",
+            "XL",
+            "IX"
+          ],
+          "answer": "VV",
+          "explanation": "V never repeats.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "XC means 100 − 10.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "90.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A clock face shows XI. Which hour is it?",
+          "options": [
+            "11",
+            "9",
+            "6",
+            "12"
+          ],
+          "answer": "11",
+          "explanation": "10 + 1.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 69.",
+          "options": [
+            "LXIX",
+            "LXVIIII",
+            "XLIX",
+            "LIXX"
+          ],
+          "answer": "LXIX",
+          "explanation": "LX + IX.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 38.",
+          "options": [
+            "XXXVIII",
+            "XXXIIX",
+            "XLII",
+            "XXVIII"
+          ],
+          "answer": "XXXVIII",
+          "explanation": "XXX + VIII.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.2"
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What number is XCIV?",
+          "options": [],
+          "answer": "94",
+          "explanation": "90 + 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A magazine is in its LXII edition. What edition number is that?",
+          "options": [
+            "62",
+            "52",
+            "48",
+            "112"
+          ],
+          "answer": "62",
+          "explanation": "50 + 10 + 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is LV − XVII in Roman numerals?",
+          "options": [
+            "XXXVIII",
+            "XXXVII",
+            "XLII",
+            "XXVIII"
+          ],
+          "answer": "XXXVIII",
+          "explanation": "55 − 17 = 38.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Write the four subtractive pairs used up to 100 and their values. (b) Convert 74, 83 and 99 to Roman numerals. (c) Give two places in everyday life where Roman numerals are used, with an example of each.",
+          "options": [],
+          "answer": "(a) IV = 4, IX = 9, XL = 40, XC = 90. (b) 74 = LXXIV; 83 = LXXXIII; 99 = XCIX. (c) e.g. clock faces (XII for 12); book chapters (Chapter IX); names of kings or popes (Henry VIII); numbered events (XXXIII Olympiad).",
+          "explanation": "All pairs, three conversions and two real uses earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "IV",
+            "IX",
+            "XL",
+            "XC",
+            "LXXIV",
+            "XCIX",
+            "clock"
+          ],
+          "indicator_code": "B6.1.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "XXV = ?",
+        "options": [
+          "25",
+          "15",
+          "35",
+          "20"
+        ],
+        "answer": "25",
+        "explanation": "20 + 5.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Write 90.",
+        "options": [
+          "XC",
+          "LXXXX",
+          "CX",
+          "IXC"
+        ],
+        "answer": "XC",
+        "explanation": "100 − 10.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "LXVI = ?",
+        "options": [
+          "66",
+          "64",
+          "56",
+          "46"
+        ],
+        "answer": "66",
+        "explanation": "50 + 10 + 5 + 1.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write 47.",
+        "options": [],
+        "answer": "XLVII",
+        "explanation": "XL + VII.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "C = ?",
+        "options": [],
+        "answer": "100",
+        "explanation": "Centum.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "XXXX is correct for 40.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Use XL.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "LXXX = 80.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "50 + 30.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Book chapters run from XXIX to XXXIV. How many chapters is that?",
+        "options": [
+          "6",
+          "5",
+          "7",
+          "4"
+        ],
+        "answer": "6",
+        "explanation": "29 to 34 inclusive.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

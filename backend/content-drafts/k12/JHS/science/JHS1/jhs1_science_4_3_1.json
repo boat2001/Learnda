@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_science_4_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 3",
+    "topic_title": "Conservation and conversion of energy",
+    "content_standard_code": "JHS1.4.3.1",
+    "indicator_codes": [
+      "JHS1.4.3.1.1",
+      "JHS1.4.3.1.2",
+      "JHS1.4.3.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 70–71)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T03:56:50.362Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Conservation and Conversion of Energy",
+      "description": "Understand that energy is never created or destroyed but only changes form, demonstrate useful energy conversions, and find ways to save energy for the future.",
+      "objectives": [
+        "State the principle of conservation of energy.",
+        "Demonstrate energy conversions into useful forms.",
+        "Explain why some energy is always \"wasted\", and calculate a simple efficiency.",
+        "Suggest ways of conserving energy for the future."
+      ],
+      "chunks": [
+        {
+          "heading": "The principle of conservation of energy",
+          "paragraphs": [
+            "<p>The <strong>principle of conservation of energy</strong> states that <em>energy cannot be created or destroyed; it can only be changed from one form to another.</em> The total amount of energy stays the same.</p>",
+            "<p>When a bulb is switched on, the electrical energy does not vanish. It becomes light and heat. If 100 J of electrical energy goes in, the light and heat together add up to 100 J.</p>"
+          ]
+        },
+        {
+          "heading": "Demonstrating energy conversions",
+          "paragraphs": [
+            "<ul><li><strong>Pendulum:</strong> a stone tied to a string is pulled aside and released. At the top of each swing it has mostly potential energy; at the bottom it moves fastest and has mostly kinetic energy. The energy keeps changing between the two.</li><li><strong>Rubbing your palms:</strong> kinetic energy becomes heat; your hands feel warm.</li><li><strong>Wind-up (dynamo) torch:</strong> turning the handle (kinetic) produces electrical energy, which the bulb changes to light.</li><li><strong>Solar cooker:</strong> a shiny box concentrates sunlight (light) to heat food (heat).</li></ul>",
+            "<p>Each of these turns energy into a form we can use: heat for cooking, light for seeing, movement for work.</p>"
+          ]
+        },
+        {
+          "heading": "Wasted energy and efficiency",
+          "paragraphs": [
+            "<p>In every conversion some energy goes into forms we did not want, usually heat and sound. It is not destroyed, but it is \"wasted\" because we cannot easily use it. A phone feels warm while charging for this reason.</p>",
+            "<p><strong>Efficiency</strong> tells us how much of the input becomes useful output:</p><p>$$\\text{efficiency} = \\frac{\\text{useful energy output}}{\\text{total energy input}} \\times 100\\%$$</p>",
+            "<p>A bulb that turns 100 J of electricity into 20 J of light (and 80 J of heat) is $\\frac{20}{100} \\times 100\\% = 20\\%$ efficient. An LED bulb gives the same light with much less input, so it is far more efficient.</p>"
+          ]
+        },
+        {
+          "heading": "Conserving energy for the future",
+          "paragraphs": [
+            "<p>Many of our energy sources, such as oil, gas and firewood from forests, are limited. To save energy and protect the environment:</p><ul><li>Switch off lights, fans and TVs when not in use.</li><li>Use LED bulbs and energy-efficient appliances.</li><li>Use improved cookstoves that burn less charcoal or firewood.</li><li>Walk or cycle for short journeys; share vehicles.</li><li>Use solar energy for lighting, water heating and drying crops.</li><li>Keep vehicles and machines well serviced so less fuel is wasted.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Conservation of energy",
+          "meaning": "Energy cannot be created or destroyed, only changed in form."
+        },
+        {
+          "term": "Energy conversion",
+          "meaning": "Changing energy from one form to another."
+        },
+        {
+          "term": "Useful energy",
+          "meaning": "Energy in the form we want from a device."
+        },
+        {
+          "term": "Wasted energy",
+          "meaning": "Energy changed into unwanted forms, often heat."
+        },
+        {
+          "term": "Efficiency",
+          "meaning": "The percentage of input energy that becomes useful output."
+        }
+      ],
+      "summary_points": [
+        "Energy cannot be created or destroyed; the total stays the same.",
+        "Devices convert energy into useful forms, with some always wasted as heat or sound.",
+        "Efficiency = useful output ÷ total input × 100%.",
+        "Saving energy protects limited resources and the environment."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which statement is the principle of conservation of energy?",
+          "options": [
+            "Energy cannot be created or destroyed, only changed in form",
+            "Energy is used up and disappears",
+            "Energy can be created from nothing",
+            "Energy only exists as heat"
+          ],
+          "answer": "Energy cannot be created or destroyed, only changed in form",
+          "explanation": "The total stays constant."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "At the lowest point of its swing, a pendulum has mostly:",
+          "options": [
+            "Kinetic energy",
+            "Potential energy",
+            "Chemical energy",
+            "Sound energy"
+          ],
+          "answer": "Kinetic energy",
+          "explanation": "It moves fastest there."
+        },
+        {
+          "type": "true_false",
+          "prompt": "When a phone gets warm while charging, energy is being destroyed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It is changed into heat, not destroyed."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A device takes in 200 J and gives out 50 J of useful energy. What is its efficiency?",
+          "options": [],
+          "answer": "25%",
+          "explanation": "$\\frac{50}{200} \\times 100\\%$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which action saves energy at home?",
+          "options": [
+            "Switching off lights when leaving a room",
+            "Leaving the TV on all night",
+            "Using old filament bulbs",
+            "Opening the fridge often"
+          ],
+          "answer": "Switching off lights when leaving a room",
+          "explanation": "No electricity is used for nothing."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Conservation and Conversion of Energy",
+      "description": "Ten questions on the conservation principle, conversions and saving energy.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A bulb receives 100 J of electrical energy. It gives out 20 J of light. How much energy is given out as heat?",
+          "options": [
+            "80 J",
+            "20 J",
+            "100 J",
+            "120 J"
+          ],
+          "answer": "80 J",
+          "explanation": "Energy is conserved: $100 - 20 = 80$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "According to the conservation of energy, the total energy before and after a conversion is:",
+          "options": [
+            "The same",
+            "Always less after",
+            "Always more after",
+            "Zero"
+          ],
+          "answer": "The same",
+          "explanation": "Energy is not lost, only changed.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Energy can be created by machines.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Machines only convert energy.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rubbing your hands together quickly converts:",
+          "options": [
+            "Kinetic energy to heat",
+            "Heat to light",
+            "Sound to kinetic energy",
+            "Chemical energy to nuclear"
+          ],
+          "answer": "Kinetic energy to heat",
+          "explanation": "Friction produces heat.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a wind-up torch, what is the order of energy changes?",
+          "options": [
+            "Kinetic → electrical → light",
+            "Light → electrical → kinetic",
+            "Chemical → sound → light",
+            "Heat → kinetic → light"
+          ],
+          "answer": "Kinetic → electrical → light",
+          "explanation": "Turning the handle drives a small generator.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A solar cooker converts:",
+          "options": [
+            "Light energy into heat for cooking",
+            "Heat into electricity",
+            "Sound into heat",
+            "Chemical energy into light"
+          ],
+          "answer": "Light energy into heat for cooking",
+          "explanation": "Reflectors concentrate sunlight.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A fan takes in 500 J of electrical energy and produces 400 J of kinetic energy. What is its efficiency?",
+          "options": [
+            "80%",
+            "40%",
+            "125%",
+            "20%"
+          ],
+          "answer": "80%",
+          "explanation": "$\\frac{400}{500} \\times 100\\% = 80\\%$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which practice helps conserve energy and protect forests?",
+          "options": [
+            "Using improved cookstoves",
+            "Burning more charcoal",
+            "Leaving lights on",
+            "Cutting more firewood"
+          ],
+          "answer": "Using improved cookstoves",
+          "explanation": "They burn less fuel for the same cooking.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Keeping a vehicle well serviced helps it waste less fuel.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Well-maintained engines are more efficient.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.3.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) State the principle of conservation of energy. (b) Describe the energy changes in a swinging pendulum and explain why it eventually stops. (c) Suggest three ways your school can conserve energy.",
+          "options": [],
+          "answer": "(a) Energy cannot be created or destroyed; it only changes from one form to another. (b) At the top of the swing the pendulum has mostly potential energy; as it falls this becomes kinetic energy, greatest at the bottom; it then rises and kinetic changes back to potential. It slows and stops because some energy is changed to heat and sound by air resistance and friction at the support, but the total energy is still conserved. (c) Switch off lights and fans in empty rooms; use LED bulbs; use daylight and open windows (also solar panels, efficient stoves in the kitchen).",
+          "explanation": "Correct statement, correct conversions with the reason for stopping, and practical savings.",
+          "difficulty": "hard",
+          "keywords": [
+            "cannot be created or destroyed",
+            "potential ↔ kinetic",
+            "friction/air resistance → heat",
+            "three saving ideas"
+          ],
+          "indicator_code": "JHS1.4.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Energy cannot be created or destroyed. This is the principle of:",
+        "options": [
+          "Conservation of energy",
+          "Inertia",
+          "Moments",
+          "Floatation"
+        ],
+        "answer": "Conservation of energy",
+        "explanation": "Energy only changes form.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which form is most often the \"wasted\" energy in machines?",
+        "options": [
+          "Heat",
+          "Light",
+          "Nuclear",
+          "Chemical"
+        ],
+        "answer": "Heat",
+        "explanation": "Friction produces heat.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Can any machine be more than 100% efficient?",
+        "options": [
+          "No",
+          "Yes, solar panels",
+          "Yes, generators",
+          "Yes, if new"
+        ],
+        "answer": "No",
+        "explanation": "That would mean creating energy.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Input 100 J, useful output 60 J. Efficiency?",
+        "options": [],
+        "answer": "60%",
+        "explanation": "$\\frac{60}{100} \\times 100\\%$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Input 100 J, useful output 60 J. Wasted energy?",
+        "options": [],
+        "answer": "40 J",
+        "explanation": "$100 - 60$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "LED bulbs are more efficient than old filament bulbs.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They waste less energy as heat.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "When a ball stops bouncing, its energy has been destroyed.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It has changed into heat and sound.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Two irons both use 1,000 J. Iron A turns 900 J into useful heat for ironing; iron B turns 750 J. Which is more efficient, and by how many percentage points?",
+        "options": [],
+        "answer": "Iron A, by 15 percentage points (90% vs 75%)",
+        "explanation": "$\\frac{900}{1000} = 90\\%$; $\\frac{750}{1000} = 75\\%$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

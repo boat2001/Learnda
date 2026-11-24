@@ -1,7 +1,7 @@
 // Site footer.
 //
 // Learning feedback, education resources, help, policies, and social links.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube, FaWhatsapp } from "react-icons/fa6";
 import { FiArrowUp, FiInfo, FiBookOpen, FiDownload, FiUsers, FiMail, FiAlertCircle, FiShield, FiSmile, FiFileText, FiGrid, FiHome } from "react-icons/fi";
@@ -56,34 +56,6 @@ const SOCIALS = [
 
 export default function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const footerRef = useRef(null);
-  const [dashRows, setDashRows] = useState({});
-
-  useEffect(() => {
-    const footer = footerRef.current;
-    const brand = footer.querySelector('.footer__brand');
-    const nav = footer.querySelector('.footer__links');
-    const measure = () => {
-      const next = {};
-      if (window.matchMedia('(min-width: 1101px)').matches) {
-        const bottom = brand.getBoundingClientRect().bottom;
-        nav.querySelectorAll('.footer__group').forEach(group => {
-          const list = group.querySelector('ul');
-          const rows = list.querySelectorAll('li:not(.footer__dash)');
-          const last = rows[rows.length - 1].getBoundingClientRect();
-          const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
-          next[group.dataset.group] = Math.max(0, Math.round((bottom - last.bottom) / (last.height + gap)));
-        });
-      }
-      setDashRows(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(brand);
-    observer.observe(nav);
-    window.addEventListener('resize', measure);
-    measure();
-    return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
-  }, []);
 
   useEffect(() => {
     const update = () => setShowBackToTop(window.scrollY > 600);
@@ -94,7 +66,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="footer" ref={footerRef}>
+      <footer className="footer">
         <div className="footer__inner">
           <div className="footer__brand">
             <Link to="/" className="footer__logo" aria-label="Learnda home">
@@ -115,7 +87,6 @@ export default function Footer() {
                   {group.links.map((link) => (
                     <li key={link.to}><Link to={link.to}><link.Icon aria-hidden="true" />{link.label}</Link></li>
                   ))}
-                  {Array.from({ length: dashRows[group.title] || 0 }, (_, index) => <li className="footer__dash" key={`dash-${index}`} aria-hidden="true">—</li>)}
                 </ul>
               </div>
             ))}

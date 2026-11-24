@@ -129,7 +129,7 @@ export default function AccountManagement() {
         next.delete('trxref');
         navigate(`/settings?${next.toString()}`, { replace: true });
       });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   const openUpgradeModal = (plan) => {
     setStatus('');

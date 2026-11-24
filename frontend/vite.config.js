@@ -9,9 +9,11 @@ export default defineConfig(({ command }) => ({
     process.env.ANALYZE && visualizer({ open: true, gzipSize: true, brotliSize: true, filename: 'dist/bundle-stats.html' }),
   ].filter(Boolean),
   server: {
-    port: parseInt(process.env.VITE_PORT) || 5175,
+    port: parseInt(process.env.VITE_PORT) || 5180,
     host: true,
+    strictPort: true,
   },
+  preview: { port: 5180, strictPort: true, host: true },
   // Pre-bundling react-icons often triggers "504 Outdated Optimize Dep" in dev (stale
   // .vite/deps hashes). Excluding skips the optimizer for this package; dev cold load
   // is slightly slower but stable.

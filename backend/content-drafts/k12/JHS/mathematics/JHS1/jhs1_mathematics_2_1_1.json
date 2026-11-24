@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_mathematics_2_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Patterns, relations and their graphs",
+    "content_standard_code": "JHS1.2.1.1",
+    "indicator_codes": [
+      "JHS1.2.1.1.1",
+      "JHS1.2.1.1.2",
+      "JHS1.2.1.1.3",
+      "JHS1.2.1.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 57–61)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T02:39:10.960Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Patterns, Relations and Their Graphs",
+      "description": "Extend patterns, describe the rules behind them, predict later terms and draw graphs of relations.",
+      "objectives": [
+        "Extend a pattern and explain how each term differs from the one before.",
+        "Describe the rule of a relation in words such as \"one more than twice\".",
+        "Find the rule of a mapping and use it to predict other values.",
+        "Locate points on the number plane, make a table of values and draw the graph of a relation.",
+        "Use graphs to solve simple problems."
+      ],
+      "chunks": [
+        {
+          "heading": "Extending patterns",
+          "paragraphs": [
+            "<p>A <strong>pattern</strong> (or sequence) is a list of numbers or shapes that follows a rule. Look at 5, 8, 11, 14, … Each term is <strong>3 more</strong> than the term before, so the next two terms are 17 and 20.</p>",
+            "<p>Some patterns multiply instead of add. In 2, 6, 18, 54, … each term is 3 <strong>times</strong> the one before, so the next term is 162.</p>",
+            "<p>Shapes make patterns too. Squares made of matchsticks: 1 square needs 4 sticks, 2 joined squares need 7, 3 squares need 10. Each new square adds 3 sticks, because it shares one side with the square before it.</p>"
+          ]
+        },
+        {
+          "heading": "Describing the rule",
+          "paragraphs": [
+            "<p>A <strong>relation</strong> links each input to an output. We describe the rule in words and in symbols.</p><table><tr><th>Words</th><th>Symbols</th></tr><tr><td>one more</td><td>$x \\to x + 1$</td></tr><tr><td>one less</td><td>$x \\to x - 1$</td></tr><tr><td>twice</td><td>$x \\to 2x$</td></tr><tr><td>one more than twice</td><td>$x \\to 2x + 1$</td></tr><tr><td>one less than three times</td><td>$x \\to 3x - 1$</td></tr></table>",
+            "<p>For the matchsticks, the number of sticks is <em>one more than three times</em> the number of squares: $n \\to 3n + 1$. Check: 3 squares need $3 \\times 3 + 1 = 10$ sticks. ✔</p>"
+          ]
+        },
+        {
+          "heading": "Finding the rule and predicting",
+          "paragraphs": [
+            "<p>Given a mapping such as 1 → 3, 2 → 5, 3 → 7, 4 → 9, look at how the outputs change. They go up by 2 each time, so the rule involves $2x$. Since $2 \\times 1 = 2$ and the output is 3, we add 1. The rule is $x \\to 2x + 1$.</p>",
+            "<p>Once you know the rule you can predict any output without listing all the terms: for $x = 20$, the output is $2 \\times 20 + 1 = 41$.</p>",
+            "<p>For the matchstick pattern, 15 squares need $3 \\times 15 + 1 = 46$ sticks.</p>"
+          ]
+        },
+        {
+          "heading": "Tables of values and graphs",
+          "paragraphs": [
+            "<p>The <strong>number plane</strong> has a horizontal $x$-axis and a vertical $y$-axis meeting at the <strong>origin</strong> (0, 0). The point (3, 2) is found by moving 3 units right, then 2 units up.</p>",
+            "<p>To draw the graph of $y = 2x + 1$, make a table of values:</p><table><tr><th>$x$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>$y$</th><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td></tr></table><p>Plot the points (0, 1), (1, 3), (2, 5), (3, 7) and (4, 9) and join them with a ruler. They lie on a straight line.</p>",
+            "<p>We can read values from the graph. To find $x$ when $y = 6$, go across from 6 on the $y$-axis to the line, then down to the $x$-axis: $x = 2.5$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Pattern (sequence)",
+          "meaning": "An ordered list of numbers or shapes that follows a rule."
+        },
+        {
+          "term": "Term",
+          "meaning": "One member of a pattern."
+        },
+        {
+          "term": "Relation",
+          "meaning": "A rule that links each input to an output."
+        },
+        {
+          "term": "Mapping",
+          "meaning": "A way of showing a relation, such as $x \\to 2x + 1$."
+        },
+        {
+          "term": "Origin",
+          "meaning": "The point (0, 0) where the axes meet."
+        },
+        {
+          "term": "Table of values",
+          "meaning": "A table of inputs and their outputs used to draw a graph."
+        }
+      ],
+      "summary_points": [
+        "Find how each term changes (add or multiply) to extend a pattern.",
+        "Describe rules in words and symbols, such as one more than twice: $2x + 1$.",
+        "Use the rule to predict any term without listing them all.",
+        "Make a table of values, plot the points and join them to draw a graph."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the next term in 7, 11, 15, 19, …?",
+          "options": [
+            "21",
+            "22",
+            "23",
+            "25"
+          ],
+          "answer": "23",
+          "explanation": "Each term is 4 more than the one before."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A mapping sends 2 → 5, 3 → 7 and 4 → 9. Which rule describes it?",
+          "options": [
+            "One more than twice",
+            "Three more",
+            "Twice",
+            "One less than three times"
+          ],
+          "answer": "One more than twice",
+          "explanation": "$2 \\times 2 + 1 = 5$, $2 \\times 3 + 1 = 7$, $2 \\times 4 + 1 = 9$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Under the rule $x \\to x + 4$, the number 6 maps to 10.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$6 + 4 = 10$."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Using the matchstick rule $n \\to 3n + 1$, how many sticks make 5 squares in a row?",
+          "options": [],
+          "answer": "16",
+          "explanation": "$3 \\times 5 + 1 = 16$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which point lies on the graph of $y = x + 3$?",
+          "options": [
+            "(2, 5)",
+            "(5, 2)",
+            "(3, 3)",
+            "(1, 3)"
+          ],
+          "answer": "(2, 5)",
+          "explanation": "When $x = 2$, $y = 2 + 3 = 5$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Patterns, Relations and Graphs",
+      "description": "Ten questions on extending patterns, describing rules and graphs of relations.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What are the next two terms of 4, 9, 14, 19, …?",
+          "options": [
+            "23, 27",
+            "24, 29",
+            "24, 28",
+            "25, 30"
+          ],
+          "answer": "24, 29",
+          "explanation": "Each term is 5 more than the one before.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the next term of 2, 6, 18, 54, …?",
+          "options": [
+            "58",
+            "72",
+            "108",
+            "162"
+          ],
+          "answer": "162",
+          "explanation": "Each term is 3 times the one before: $54 \\times 3 = 162$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A mapping sends 1 → 3, 2 → 4 and 3 → 5. Which rule describes it?",
+          "options": [
+            "Two more",
+            "Twice",
+            "Three more",
+            "One more than twice"
+          ],
+          "answer": "Two more",
+          "explanation": "Each output is the input plus 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A mapping sends 1 → 1, 2 → 3, 3 → 5 and 4 → 7. Which rule describes it?",
+          "options": [
+            "One less than twice",
+            "One more than twice",
+            "Two less",
+            "Twice"
+          ],
+          "answer": "One less than twice",
+          "explanation": "$2x - 1$: $2 - 1 = 1$, $4 - 1 = 3$, $6 - 1 = 5$, $8 - 1 = 7$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Under the rule $x \\to 3x - 2$, what does 10 map to?",
+          "options": [
+            "28",
+            "30",
+            "32",
+            "11"
+          ],
+          "answer": "28",
+          "explanation": "$3 \\times 10 - 2 = 28$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Squares in a row are made of matchsticks: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks are needed for 15 squares?",
+          "options": [
+            "45",
+            "46",
+            "49",
+            "60"
+          ],
+          "answer": "46",
+          "explanation": "The rule is $3n + 1$: $3 \\times 15 + 1 = 46$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which point is 3 units to the right of the origin and 2 units up?",
+          "options": [
+            "(2, 3)",
+            "(3, 2)",
+            "(3, 0)",
+            "(5, 0)"
+          ],
+          "answer": "(3, 2)",
+          "explanation": "The $x$-coordinate (across) is written first, then the $y$-coordinate (up).",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For the relation $y = 2x + 1$, what is $y$ when $x = 4$?",
+          "options": [
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "answer": "9",
+          "explanation": "$2 \\times 4 + 1 = 9$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The point (2, 5) lies on the graph of $y = 2x + 1$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "When $x = 2$, $y = 2 \\times 2 + 1 = 5$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.1.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "A taxi charges GH₵5 to start plus GH₵3 for every kilometre, so the fare is $y = 3x + 5$ for $x$ km. (a) Make a table of values for $x = 0, 1, 2, 3, 4$. (b) Describe the graph you would draw. (c) Use the rule to find how far you can travel for GH₵20.",
+          "options": [],
+          "answer": "(a) $y$ = 5, 8, 11, 14, 17. (b) A straight line starting at (0, 5) and rising 3 for every 1 across. (c) $3x + 5 = 20$, so $3x = 15$ and $x = 5$ km.",
+          "explanation": "Substitute each $x$ into the rule; the constant rise of 3 gives a straight line; work backwards from 20.",
+          "difficulty": "hard",
+          "keywords": [
+            "5, 8, 11, 14, 17",
+            "straight line",
+            "(0, 5)",
+            "5 km"
+          ],
+          "indicator_code": "JHS1.2.1.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What comes next: 1, 4, 9, 16, …?",
+        "options": [
+          "20",
+          "23",
+          "25",
+          "32"
+        ],
+        "answer": "25",
+        "explanation": "These are square numbers: $5^2 = 25$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What comes next: 3, 6, 12, 24, …?",
+        "options": [
+          "27",
+          "36",
+          "48",
+          "30"
+        ],
+        "answer": "48",
+        "explanation": "Each term doubles.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Under $x \\to 5x$, what does 7 map to?",
+        "options": [
+          "12",
+          "35",
+          "57",
+          "2"
+        ],
+        "answer": "35",
+        "explanation": "$5 \\times 7 = 35$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Next term: 2, 4, 6, 8, …?",
+        "options": [],
+        "answer": "10",
+        "explanation": "Add 2 each time.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Under $x \\to x - 1$, what does 10 map to?",
+        "options": [],
+        "answer": "9",
+        "explanation": "One less than 10.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The point (0, 0) is called the origin.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The axes meet at the origin.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "In the pattern 1, 3, 5, 7, … each term is 3 more than the one before.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Each term is 2 more.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Oranges cost GH₵2 each and the seller adds GH₵1 for a bag. Ama pays GH₵21. How many oranges did she buy?",
+        "options": [],
+        "answer": "10",
+        "explanation": "Cost $= 2n + 1 = 21$, so $2n = 20$ and $n = 10$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

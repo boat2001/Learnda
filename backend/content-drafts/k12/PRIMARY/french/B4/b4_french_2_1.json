@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_french_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "french",
+    "subject_name": "French",
+    "learning_unit_key": "PRIMARY:french",
+    "term": "Term 1",
+    "topic_title": "Parler de sa maison",
+    "content_standard_code": "B4.2.1",
+    "indicator_codes": [
+      "B4.2.1.1.1",
+      "B4.2.1.2.1",
+      "B4.2.1.2.2",
+      "B4.2.1.3.1",
+      "B4.2.1.4.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "FRENCH B4 – B6 (pages 30–30)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T02:40:52.893Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Parler de sa maison: My House",
+      "description": "Learn the French names of the rooms and common objects in a house, ask someone to name an object, sing a short song about the house, and write and label objects.",
+      "objectives": [
+        "Understand a short text or video about rooms and objects in a house.",
+        "Ask someone to name a household object and answer.",
+        "Sing or recite a short song about objects in the house.",
+        "Identify rooms and objects and write their names."
+      ],
+      "chunks": [
+        {
+          "heading": "The rooms (les pièces)",
+          "paragraphs": [
+            "<table><tr><th>French</th><th>English</th></tr><tr><td>le salon</td><td>living room / hall</td></tr><tr><td>la chambre</td><td>bedroom</td></tr><tr><td>la cuisine</td><td>kitchen</td></tr><tr><td>la salle de bains</td><td>bathroom</td></tr><tr><td>les toilettes</td><td>toilet</td></tr><tr><td>la cour</td><td>compound / yard</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Objects in the house (les objets)",
+          "paragraphs": [
+            "<p><strong>la table</strong> (table), <strong>la chaise</strong> (chair), <strong>le lit</strong> (bed), <strong>la télévision</strong> (TV), <strong>le réfrigérateur / le frigo</strong> (fridge), <strong>la marmite</strong> (cooking pot), <strong>le ventilateur</strong> (fan), <strong>la porte</strong> (door), <strong>la fenêtre</strong> (window), <strong>le balai</strong> (broom).</p><p>Words with <strong>le</strong> are masculine; words with <strong>la</strong> are feminine; <strong>les</strong> is plural.</p>"
+          ]
+        },
+        {
+          "heading": "What is it?",
+          "paragraphs": [
+            "<p><strong>Qu'est-ce que c'est ?</strong> – What is it?<br><strong>C'est une chaise.</strong> – It is a chair.<br><strong>C'est un lit.</strong> – It is a bed.<br><strong>Où est la marmite ?</strong> – Where is the pot? <strong>Elle est dans la cuisine.</strong> – It is in the kitchen.</p>"
+          ]
+        },
+        {
+          "heading": "Song: Ma maison",
+          "paragraphs": [
+            "<p><em>(to a clapping rhythm)</em><br><em>Dans ma maison, il y a un salon,<br>Une table, des chaises, et la télévision.<br>Dans la cuisine, la marmite est là,<br>Dans ma chambre, mon lit, la la la !</em></p><p><strong>Il y a</strong> = there is / there are.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "la maison",
+          "meaning": "the house"
+        },
+        {
+          "term": "la cuisine",
+          "meaning": "the kitchen"
+        },
+        {
+          "term": "la chambre",
+          "meaning": "the bedroom"
+        },
+        {
+          "term": "le lit",
+          "meaning": "the bed"
+        },
+        {
+          "term": "Qu'est-ce que c'est ?",
+          "meaning": "what is it?"
+        },
+        {
+          "term": "il y a",
+          "meaning": "there is / there are"
+        }
+      ],
+      "summary_points": [
+        "Rooms: le salon, la chambre, la cuisine, la salle de bains.",
+        "Objects: la table, la chaise, le lit, la télévision, la marmite.",
+        "Qu'est-ce que c'est ? – C'est un/une…",
+        "Il y a means there is / there are."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Where do we cook?",
+          "options": [
+            "la cuisine",
+            "la chambre",
+            "le salon",
+            "la salle de bains"
+          ],
+          "answer": "la cuisine",
+          "explanation": "Cuisine = kitchen."
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Le lit » is the bed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "We sleep on le lit."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write the French word for 'chair'.",
+          "options": [],
+          "answer": "chaise",
+          "explanation": "La chaise."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Qu'est-ce que c'est ? » means:",
+          "options": [
+            "What is it?",
+            "Who is it?",
+            "Where is it?",
+            "How are you?"
+          ],
+          "answer": "What is it?",
+          "explanation": "Asking about an object."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Parler de sa maison",
+      "description": "Name rooms and objects in the house.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen/read: « Maman est dans la cuisine. Elle prépare le fufu. » Where is Mum?",
+          "options": [
+            "in the kitchen",
+            "in the bedroom",
+            "in the bathroom",
+            "at school"
+          ],
+          "answer": "in the kitchen",
+          "explanation": "Cuisine = kitchen.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Your friend points to a bed and asks « Qu'est-ce que c'est ? ». You answer:",
+          "options": [
+            "C'est un lit.",
+            "C'est une cuisine.",
+            "C'est mon ami.",
+            "C'est bonjour."
+          ],
+          "answer": "C'est un lit.",
+          "explanation": "Lit = bed.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which question asks someone to name an object?",
+          "options": [
+            "Qu'est-ce que c'est ?",
+            "Comment tu t'appelles ?",
+            "Ça va ?",
+            "Qui est-ce ?"
+          ],
+          "answer": "Qu'est-ce que c'est ?",
+          "explanation": "What is it?",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Complete the song: « Dans la cuisine, la ______ est là »",
+          "options": [
+            "marmite",
+            "chambre",
+            "lit",
+            "fenêtre"
+          ],
+          "answer": "marmite",
+          "explanation": "The pot is in the kitchen.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In the song 'Ma maison', the bed is in the bedroom.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "« Dans ma chambre, mon lit ».",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Odd one out (chasser l'intrus):",
+          "options": [
+            "la chaise",
+            "la cuisine",
+            "la chambre",
+            "le salon"
+          ],
+          "answer": "la chaise",
+          "explanation": "The others are rooms; la chaise is an object.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Match: la fenêtre =",
+          "options": [
+            "window",
+            "door",
+            "fan",
+            "broom"
+          ],
+          "answer": "window",
+          "explanation": "Fenêtre = window.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You draw a fan and label it. Which label is correct?",
+          "options": [
+            "le ventilateur",
+            "le balai",
+            "la porte",
+            "la table"
+          ],
+          "answer": "le ventilateur",
+          "explanation": "Ventilateur = fan.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.4.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write the French names of four objects you have in your house, with le or la.",
+          "options": [],
+          "answer": "E.g. la table, la chaise, le lit, la télévision, le frigo, la marmite, le ventilateur, la porte.",
+          "explanation": "One mark per correct word with article.",
+          "difficulty": "hard",
+          "keywords": [
+            "table",
+            "chaise",
+            "lit",
+            "télévision",
+            "marmite"
+          ],
+          "indicator_code": "B4.2.1.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "'Bedroom':",
+        "options": [
+          "la chambre",
+          "la cuisine",
+          "le salon",
+          "la cour"
+        ],
+        "answer": "la chambre",
+        "explanation": "We sleep there.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« La porte » is the door.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Porte = door.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'There is':",
+        "options": [
+          "il y a",
+          "il est",
+          "c'est",
+          "voici"
+        ],
+        "answer": "il y a",
+        "explanation": "Il y a = there is/are.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Broom':",
+        "options": [
+          "le balai",
+          "le lit",
+          "la table",
+          "la marmite"
+        ],
+        "answer": "le balai",
+        "explanation": "Used for sweeping.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "We cook in « la salle de bains ».",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "We cook in la cuisine.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "It is very hot in the living room. Which object do you switch on?",
+        "options": [
+          "le ventilateur",
+          "la marmite",
+          "le balai",
+          "le lit"
+        ],
+        "answer": "le ventilateur",
+        "explanation": "A fan cools the room.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

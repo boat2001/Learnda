@@ -372,34 +372,6 @@ export default function AuthOnboardingFlow({
   }, [currentStep, durationMonths, profileForm, profileSubStep, registrationSession, selectedPlanId]);
 
   useEffect(() => {
-    if (currentStep !== ONBOARDING_STEPS.PROFILE) return;
-    if (!isAuthenticated && !isRegistrationSessionMode) return;
-    let active = true;
-
-    const run = async () => {
-      setAcademicCatalogLoading(true);
-      try {
-        const response = isRegistrationSessionMode
-          ? await authService.getRegistrationAcademicCatalog()
-          : await api.me.getAcademicCatalog();
-        if (!active) return;
-        setAcademicCatalog(response?.data || null);
-      } catch (err) {
-        if (active) {
-          setAcademicCatalog(null);
-        }
-      } finally {
-        if (active) setAcademicCatalogLoading(false);
-      }
-    };
-
-    run();
-    return () => {
-      active = false;
-    };
-  }, [currentStep, isAuthenticated, isRegistrationSessionMode]);
-
-  useEffect(() => {
     if (currentStep !== ONBOARDING_STEPS.PLAN) return;
     if (!isAuthenticated && !isRegistrationSessionMode) return;
     let active = true;

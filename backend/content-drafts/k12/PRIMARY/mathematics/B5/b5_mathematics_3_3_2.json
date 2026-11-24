@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_3_3_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Volume and capacity",
+    "content_standard_code": "B5.3.3.2",
+    "indicator_codes": [
+      "B5.3.3.2.2",
+      "B5.3.3.2.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 122–123)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:43:40.022Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Volume and Capacity",
+      "description": "Find the volume of boxes by counting 1 cm³ cubes, and understand capacity and its link to volume: a 10 cm × 10 cm × 10 cm cube holds 1 litre, and 1 cm³ holds 1 millilitre.",
+      "objectives": [
+        "Find the volume of a box by counting how many 1 cm³ cubes fill it.",
+        "Explain the difference between volume and capacity.",
+        "Relate 1 litre to a 10 cm cube (1,000 cm³) and 1 mL to 1 cm³.",
+        "Convert between cm³, mL and litres."
+      ],
+      "chunks": [
+        {
+          "heading": "Filling boxes with cubes",
+          "paragraphs": [
+            "<p>Fill an empty box with 1 cm cubes. A box that fits 5 cubes along the length, 4 along the width and 3 layers high holds $5 \\times 4 \\times 3 = 60$ cubes. Its volume is <strong>60 cm³</strong>.</p><p>You do not need to fill it completely: count the cubes along the bottom edges and up one side, then multiply.</p><p>Example: A chalk box is 10 cm long, 8 cm wide and 6 cm high. It holds $10 \\times 8 \\times 6 = 480$ one-centimetre cubes → 480 cm³.</p>"
+          ]
+        },
+        {
+          "heading": "Volume and capacity",
+          "paragraphs": [
+            "<p><strong>Volume</strong> = the space an object takes up. <strong>Capacity</strong> = how much a container can hold (usually liquid), measured in litres (L) and millilitres (mL).</p><p>The key link:</p><ul><li>A hollow cube 10 cm × 10 cm × 10 cm has volume 1,000 cm³ and holds exactly <strong>1 litre</strong>.</li><li>So <strong>1 cm³ = 1 mL</strong> and <strong>1,000 cm³ = 1 L</strong>.</li><li>1 L = 1,000 mL.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Converting and using capacity",
+          "paragraphs": [
+            "<ul><li>A carton 10 cm × 6 cm × 5 cm has volume 300 cm³, so it holds 300 mL.</li><li>A box with volume 2,500 cm³ holds 2.5 L.</li><li>A sachet of water holds 500 mL = 500 cm³ = 0.5 L.</li><li>A bucket holds 12 L = 12,000 cm³.</li></ul><p>Example: A fish tank is 40 cm × 25 cm × 30 cm. Volume = 30,000 cm³ = <strong>30 litres</strong>. If filled to the brim using 1.5 L bottles, you need 20 bottles.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "volume",
+          "meaning": "the space an object takes up"
+        },
+        {
+          "term": "capacity",
+          "meaning": "the amount a container can hold"
+        },
+        {
+          "term": "litre (L)",
+          "meaning": "a unit of capacity; 1 L = 1,000 cm³"
+        },
+        {
+          "term": "millilitre (mL)",
+          "meaning": "a small unit of capacity; 1 mL = 1 cm³"
+        },
+        {
+          "term": "cubic centimetre (cm³)",
+          "meaning": "the volume of a 1 cm cube"
+        }
+      ],
+      "summary_points": [
+        "Count cubes along the length, width and height, then multiply.",
+        "Volume is space taken up; capacity is space that can be filled.",
+        "A 10 cm cube holds 1 litre.",
+        "1 cm³ = 1 mL; 1,000 cm³ = 1 L.",
+        "Convert cm³ to litres by dividing by 1,000."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many 1 cm³ cubes fill a box 4 cm × 3 cm × 2 cm?",
+          "options": [
+            "24",
+            "9",
+            "12",
+            "14"
+          ],
+          "answer": "24",
+          "explanation": "4 × 3 × 2."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "1 litre = ? cm³",
+          "options": [
+            "1,000",
+            "100",
+            "10",
+            "10,000"
+          ],
+          "answer": "1,000",
+          "explanation": "10 cm cube."
+        },
+        {
+          "type": "true_false",
+          "prompt": "1 mL is the same as 1 cm³.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Key link."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A box has volume 750 cm³. How many mL does it hold?",
+          "options": [],
+          "answer": "750 mL",
+          "explanation": "1 cm³ = 1 mL."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Volume and Capacity",
+      "description": "Ten questions on counting cubes, volume, capacity and conversions.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A box fits 6 cubes along the length, 5 along the width and 2 layers high. Volume?",
+          "options": [
+            "60 cm³",
+            "13 cm³",
+            "30 cm³",
+            "120 cm³"
+          ],
+          "answer": "60 cm³",
+          "explanation": "6 × 5 × 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A pencil box 20 cm × 5 cm × 3 cm is filled with 1 cm cubes. How many cubes?",
+          "options": [
+            "300",
+            "28",
+            "100",
+            "60"
+          ],
+          "answer": "300",
+          "explanation": "20 × 5 × 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "To find the number of cubes you can count one layer and multiply by the number of layers.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Layers method.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A cube box holds 64 one-centimetre cubes exactly. How long is each edge?",
+          "options": [
+            "4 cm",
+            "8 cm",
+            "16 cm",
+            "32 cm"
+          ],
+          "answer": "4 cm",
+          "explanation": "4 × 4 × 4.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which describes capacity?",
+          "options": [
+            "How much a container can hold",
+            "How heavy an object is",
+            "The length of a side",
+            "The surface of a shape"
+          ],
+          "answer": "How much a container can hold",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A hollow cube with 10 cm edges holds:",
+          "options": [
+            "1 litre",
+            "10 litres",
+            "100 mL",
+            "10 mL"
+          ],
+          "answer": "1 litre",
+          "explanation": "1,000 cm³.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A juice carton is 8 cm × 5 cm × 10 cm. How much juice can it hold?",
+          "options": [
+            "400 mL",
+            "4 L",
+            "23 mL",
+            "40 mL"
+          ],
+          "answer": "400 mL",
+          "explanation": "400 cm³.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A container has volume 4,500 cm³. What is its capacity in litres?",
+          "options": [
+            "4.5 L",
+            "45 L",
+            "450 L",
+            "0.45 L"
+          ],
+          "answer": "4.5 L",
+          "explanation": "÷ 1,000.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A 2-litre bottle has a capacity of 2,000 cm³.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "2 × 1,000.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.3.2.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "A fish tank measures 50 cm long, 20 cm wide and 30 cm high. (a) How many 1 cm³ cubes would fill it? (b) What is its capacity in litres? Explain the link you used. (c) How many 500 mL sachets of water would fill it?",
+          "options": [],
+          "answer": "(a) 50 × 20 × 30 = 30,000 cubes (30,000 cm³). (b) 1,000 cm³ = 1 L (a 10 cm cube holds 1 L), so 30,000 cm³ = 30 L. (c) 30 L = 30,000 mL; 30,000 ÷ 500 = 60 sachets.",
+          "explanation": "Correct volume, conversion with explanation and number of sachets earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "30,000",
+            "30 L",
+            "1,000 cm³",
+            "10 cm cube",
+            "60 sachets"
+          ],
+          "indicator_code": "B5.3.3.2.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "1,000 mL = ?",
+        "options": [
+          "1 L",
+          "10 L",
+          "100 L",
+          "0.1 L"
+        ],
+        "answer": "1 L",
+        "explanation": "Conversion.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "250 cm³ = ? mL",
+        "options": [
+          "250",
+          "25",
+          "2,500",
+          "2.5"
+        ],
+        "answer": "250",
+        "explanation": "1 cm³ = 1 mL.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Cubes in a 3 × 3 × 3 box?",
+        "options": [
+          "27",
+          "9",
+          "18",
+          "6"
+        ],
+        "answer": "27",
+        "explanation": "Multiply.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "3 L in mL?",
+        "options": [],
+        "answer": "3,000 mL",
+        "explanation": "× 1,000.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Volume of a 10 cm cube?",
+        "options": [],
+        "answer": "1,000 cm³",
+        "explanation": "10 × 10 × 10.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Capacity and weight are the same thing.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Different measures.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A sachet of 500 mL holds half a litre.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "500/1,000.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A bucket holds 10 L. How many 250 mL cups can it fill?",
+        "options": [
+          "40",
+          "25",
+          "4",
+          "400"
+        ],
+        "answer": "40",
+        "explanation": "10,000 ÷ 250.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

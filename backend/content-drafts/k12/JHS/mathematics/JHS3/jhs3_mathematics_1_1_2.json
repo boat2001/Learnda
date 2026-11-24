@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_1_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "The rational number system and sets",
+    "content_standard_code": "JHS3.1.1.2",
+    "indicator_codes": [
+      "JHS3.1.1.2.1",
+      "JHS3.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 196–197)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:24:05.592Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "The Rational Number System and Sets",
+      "description": "Relate natural numbers, whole numbers, integers and rational numbers using sets, and solve problems with union and intersection.",
+      "objectives": [
+        "Describe the sets of natural numbers, whole numbers, integers and rational numbers and how they are related.",
+        "Classify numbers into these sets and recognise irrational numbers.",
+        "Find unions and intersections of sets defined by number properties.",
+        "Use Venn diagrams to solve real-life problems with two sets."
+      ],
+      "chunks": [
+        {
+          "heading": "The number sets",
+          "paragraphs": [
+            "<ul><li><strong>Natural numbers</strong> $\\mathbb{N} = \\{1, 2, 3, \\ldots\\}$ (counting numbers).</li><li><strong>Whole numbers</strong> $\\mathbb{W} = \\{0, 1, 2, 3, \\ldots\\}$.</li><li><strong>Integers</strong> $\\mathbb{Z} = \\{\\ldots, -2, -1, 0, 1, 2, \\ldots\\}$.</li><li><strong>Rational numbers</strong> $\\mathbb{Q}$: numbers that can be written as $\\frac{p}{q}$ with $p, q$ integers and $q \\neq 0$, such as $\\frac{2}{3}$, $-4 = \\frac{-4}{1}$ and $0.75 = \\frac{3}{4}$.</li></ul>",
+            "<p>Each set sits inside the next: $\\mathbb{N} \\subset \\mathbb{W} \\subset \\mathbb{Z} \\subset \\mathbb{Q}$. So every integer is rational, but not every rational number is an integer.</p>",
+            "<p>Numbers such as $\\sqrt{2}$ and $\\pi$ cannot be written as fractions; they are <strong>irrational</strong>. But $\\sqrt{9} = 3$ is a natural number.</p>"
+          ]
+        },
+        {
+          "heading": "Union and intersection of number sets",
+          "paragraphs": [
+            "<p>Let $A = \\{x : x \\text{ is an integer}, -3 \\le x < 2\\} = \\{-3, -2, -1, 0, 1\\}$ and $B = \\{x : x \\text{ is a whole number}, x \\le 3\\} = \\{0, 1, 2, 3\\}$.</p>",
+            "<p>$A \\cap B = \\{0, 1\\}$ (in both) and $A \\cup B = \\{-3, -2, -1, 0, 1, 2, 3\\}$ (in either), so $n(A \\cup B) = 7$.</p>",
+            "<p>Because the sets are nested, $\\mathbb{W} \\cap \\mathbb{Z} = \\mathbb{W}$ and $\\mathbb{N} \\cup \\mathbb{W} = \\mathbb{W}$: the intersection is the smaller set and the union is the larger one.</p>"
+          ]
+        },
+        {
+          "heading": "Venn diagrams in real life",
+          "paragraphs": [
+            "<p>For two sets, $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$, and everyone outside both is $n(\\mathcal{U}) - n(A \\cup B)$.</p>",
+            "<p><strong>Example 1:</strong> of 50 learners, 28 study French, 20 study Twi and 8 study both. $n(F \\cup T) = 28 + 20 - 8 = 40$, so 10 study neither.</p>",
+            "<p><strong>Example 2 (unknown overlap):</strong> 40 traders; 25 sell yam, 22 sell plantain, 3 sell neither and $x$ sell both. The regions add to 40: $(25 - x) + x + (22 - x) + 3 = 40$, so $50 - x = 40$ and $x = 10$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Rational number",
+          "meaning": "A number that can be written as $\\frac{p}{q}$ with integers $p, q$ and $q \\neq 0$."
+        },
+        {
+          "term": "Irrational number",
+          "meaning": "A number that cannot be written as a fraction, such as $\\sqrt{2}$."
+        },
+        {
+          "term": "Subset ($\\subset$)",
+          "meaning": "A set whose elements all belong to another set."
+        },
+        {
+          "term": "Universal set ($\\mathcal{U}$)",
+          "meaning": "The set of all elements being considered."
+        },
+        {
+          "term": "Venn diagram",
+          "meaning": "A diagram of overlapping circles showing sets and their relationships."
+        }
+      ],
+      "summary_points": [
+        "$\\mathbb{N} \\subset \\mathbb{W} \\subset \\mathbb{Z} \\subset \\mathbb{Q}$.",
+        "Every integer is rational; $\\sqrt{2}$ and $\\pi$ are irrational.",
+        "For nested sets, the intersection is the smaller set and the union the larger.",
+        "$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these numbers is irrational?",
+          "options": [
+            "$\\sqrt{2}$",
+            "$\\sqrt{9}$",
+            "$0.75$",
+            "$-4$"
+          ],
+          "answer": "$\\sqrt{2}$",
+          "explanation": "$\\sqrt{2}$ cannot be written as a fraction; the others can."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which statement is true?",
+          "options": [
+            "$\\mathbb{N} \\subset \\mathbb{Z}$",
+            "$\\mathbb{Q} \\subset \\mathbb{N}$",
+            "$\\mathbb{Z} \\subset \\mathbb{W}$",
+            "$\\mathbb{Q} \\subset \\mathbb{Z}$"
+          ],
+          "answer": "$\\mathbb{N} \\subset \\mathbb{Z}$",
+          "explanation": "Every natural number is an integer."
+        },
+        {
+          "type": "true_false",
+          "prompt": "0 is a natural number.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Natural numbers start at 1; 0 is a whole number."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "If $A = \\{-3, -2, -1, 0, 1\\}$ and $B = \\{0, 1, 2, 3\\}$, find $A \\cap B$.",
+          "options": [],
+          "answer": "$\\{0, 1\\}$",
+          "explanation": "0 and 1 are in both sets."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Of 50 learners, 28 study French, 20 study Twi and 8 study both. How many study neither?",
+          "options": [
+            "2",
+            "8",
+            "10",
+            "18"
+          ],
+          "answer": "10",
+          "explanation": "$50 - (28 + 20 - 8) = 10$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Number Sets",
+      "description": "Ten questions, including BECE-style items, on number sets and Venn diagrams.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of the following is NOT an integer?",
+          "options": [
+            "−7",
+            "0",
+            "$\\frac{2}{3}$",
+            "15"
+          ],
+          "answer": "$\\frac{2}{3}$",
+          "explanation": "$\\frac{2}{3}$ lies between 0 and 1 and is not a whole number.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\sqrt{9}$ is a member of which set?",
+          "options": [
+            "Natural numbers only",
+            "Irrational numbers",
+            "Natural numbers, and so also whole numbers, integers and rationals",
+            "None of these"
+          ],
+          "answer": "Natural numbers, and so also whole numbers, integers and rationals",
+          "explanation": "$\\sqrt{9} = 3$, and the sets are nested.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$A = \\{x : x \\text{ is an integer}, -3 \\le x < 2\\}$ and $B = \\{x : x \\text{ is a whole number}, x \\le 3\\}$. Find $A \\cap B$.",
+          "options": [
+            "$\\{0, 1\\}$",
+            "$\\{0, 1, 2\\}$",
+            "$\\{-3, 0, 1\\}$",
+            "$\\{1\\}$"
+          ],
+          "answer": "$\\{0, 1\\}$",
+          "explanation": "$A = \\{-3, -2, -1, 0, 1\\}$ and $B = \\{0, 1, 2, 3\\}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the same sets, find $n(A \\cup B)$.",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "9"
+          ],
+          "answer": "7",
+          "explanation": "$5 + 4 - 2 = 7$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Every integer is a rational number.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Any integer $n$ can be written as $\\frac{n}{1}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\mathbb{W}$ is the set of whole numbers and $\\mathbb{Z}$ the set of integers. What is $\\mathbb{W} \\cap \\mathbb{Z}$?",
+          "options": [
+            "$\\mathbb{W}$",
+            "$\\mathbb{Z}$",
+            "$\\{0\\}$",
+            "The empty set"
+          ],
+          "answer": "$\\mathbb{W}$",
+          "explanation": "Every whole number is an integer, so their common members are the whole numbers.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "P = {factors of 12} and Q = {even numbers less than 10}. Find $P \\cap Q$.",
+          "options": [
+            "$\\{2, 4, 6\\}$",
+            "$\\{2, 4, 6, 8\\}$",
+            "$\\{1, 2, 3, 4, 6\\}$",
+            "$\\{2, 6, 12\\}$"
+          ],
+          "answer": "$\\{2, 4, 6\\}$",
+          "explanation": "P = {1, 2, 3, 4, 6, 12}; Q = {2, 4, 6, 8}.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a class of 50, 28 learners study French, 20 study Twi and 8 study both. How many study neither?",
+          "options": [
+            "2",
+            "10",
+            "12",
+            "22"
+          ],
+          "answer": "10",
+          "explanation": "$n(F \\cup T) = 40$; $50 - 40 = 10$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Of 40 traders, 25 sell yam, 22 sell plantain and 3 sell neither. How many sell both?",
+          "options": [
+            "7",
+            "10",
+            "12",
+            "15"
+          ],
+          "answer": "10",
+          "explanation": "$(25 - x) + x + (22 - x) + 3 = 40$ gives $x = 10$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "In a survey of 60 people, 35 listen to the radio, 30 watch television, 5 do neither, and $x$ do both. (a) Draw and describe a Venn diagram, labelling each region in terms of $x$. (b) Find $x$. (c) How many listen to the radio only?",
+          "options": [],
+          "answer": "(a) Radio only: $35 - x$; both: $x$; TV only: $30 - x$; outside: 5. (b) $(35 - x) + x + (30 - x) + 5 = 60$, so $70 - x = 60$ and $x = 10$. (c) $35 - 10 = 25$.",
+          "explanation": "Express each region in terms of $x$ and add to the total.",
+          "difficulty": "hard",
+          "keywords": [
+            "35 − x",
+            "30 − x",
+            "x = 10",
+            "25 radio only"
+          ],
+          "indicator_code": "JHS3.1.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the smallest natural number?",
+        "options": [
+          "−1",
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": "1",
+        "explanation": "Natural numbers start at 1.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which number is rational but not an integer?",
+        "options": [
+          "0.5",
+          "−3",
+          "0",
+          "$\\sqrt{16}$"
+        ],
+        "answer": "0.5",
+        "explanation": "$0.5 = \\frac{1}{2}$; $\\sqrt{16} = 4$ is an integer.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "If $n(A) = 8$, $n(B) = 6$ and $n(A \\cap B) = 3$, find $n(A \\cup B)$.",
+        "options": [
+          "11",
+          "14",
+          "17",
+          "5"
+        ],
+        "answer": "11",
+        "explanation": "$8 + 6 - 3 = 11$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Is $\\pi$ rational or irrational?",
+        "options": [],
+        "answer": "Irrational",
+        "explanation": "$\\pi$ cannot be written exactly as a fraction.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\{1, 2, 3\\} \\cap \\{3, 4\\} = ?$",
+        "options": [],
+        "answer": "$\\{3\\}$",
+        "explanation": "3 is the only common element.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "−5 is a whole number.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Whole numbers are 0, 1, 2, …; −5 is an integer.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "0.333… (recurring) is a rational number.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "It equals $\\frac{1}{3}$.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "In a club of 30, 18 play draughts, 15 play oware and every member plays at least one. How many play both?",
+        "options": [],
+        "answer": "3",
+        "explanation": "$18 + 15 - x = 30$, so $x = 3$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

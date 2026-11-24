@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_3_3_5",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Geometric Reasoning",
+    "content_standard_code": "B6.3.3.5",
+    "indicator_codes": [
+      "B6.3.3.5.1",
+      "B6.3.3.5.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 167–171)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T10:03:35.166Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Reflections and Translations",
+      "description": "Perform reflections of 2-D shapes in mirror lines, perform translations (slides) on a grid, and identify which single transformation maps a shape onto its image.",
+      "objectives": [
+        "Reflect a 2-D shape in a horizontal or vertical mirror line.",
+        "Translate a 2-D shape by a given number of squares left/right and up/down.",
+        "Describe a translation precisely.",
+        "Identify whether an image is a reflection or a translation of the object."
+      ],
+      "chunks": [
+        {
+          "heading": "Reflection",
+          "paragraphs": [
+            "<p>A <strong>reflection</strong> flips a shape over a mirror line. Each point of the image is the same perpendicular distance from the line as the original point, on the opposite side. The image is congruent (same size and shape) but <em>reversed</em>.</p><p>Example: triangle with corners A(1, 2), B(3, 2), C(1, 5) reflected in the vertical line x = 4: each corner's distance to the line is 3, 1 and 3 squares, so the image corners are A'(7, 2), B'(5, 2), C'(7, 5).</p>"
+          ]
+        },
+        {
+          "heading": "Translation",
+          "paragraphs": [
+            "<p>A <strong>translation</strong> slides a shape without turning or flipping it. Every point moves the same distance in the same direction.</p><p>Describe it as: <em>'5 squares right and 2 squares down'</em>.</p><p>Example: square P with corners (1, 1), (3, 1), (3, 3), (1, 3) translated 4 right and 2 up → (5, 3), (7, 3), (7, 5), (5, 5).</p><p>The image is congruent and faces the <em>same way</em> as the object.</p>"
+          ]
+        },
+        {
+          "heading": "Which transformation is it?",
+          "paragraphs": [
+            "<table><tr><th>Check</th><th>Reflection</th><th>Translation</th></tr><tr><td>Same size and shape?</td><td>Yes</td><td>Yes</td></tr><tr><td>Facing the same way?</td><td>No – reversed</td><td>Yes</td></tr><tr><td>All points moved the same distance and direction?</td><td>No</td><td>Yes</td></tr><tr><td>Is there a mirror line half-way between matching points?</td><td>Yes</td><td>No</td></tr></table><p>Example: an arrow → moved 6 squares to the right still points right → <strong>translation</strong>. The same arrow flipped so it points ← on the other side of a vertical line → <strong>reflection</strong>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "transformation",
+          "meaning": "a change in the position of a shape"
+        },
+        {
+          "term": "reflection",
+          "meaning": "a flip over a mirror line"
+        },
+        {
+          "term": "translation",
+          "meaning": "a slide in a straight line without turning"
+        },
+        {
+          "term": "object",
+          "meaning": "the original shape"
+        },
+        {
+          "term": "image",
+          "meaning": "the shape after the transformation"
+        },
+        {
+          "term": "congruent",
+          "meaning": "exactly the same size and shape"
+        }
+      ],
+      "summary_points": [
+        "Reflection: flip over a line; image is reversed.",
+        "Translation: slide; image faces the same way.",
+        "Both give congruent images.",
+        "Describe translations as squares left/right and up/down.",
+        "Check orientation to tell a reflection from a translation."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A shape is slid 3 squares left. This is a:",
+          "options": [
+            "translation",
+            "reflection",
+            "rotation",
+            "enlargement"
+          ],
+          "answer": "translation",
+          "explanation": "Slide."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Point (2, 5) is translated 4 right and 1 down. New point?",
+          "options": [
+            "(6, 4)",
+            "(6, 6)",
+            "(−2, 4)",
+            "(2, 9)"
+          ],
+          "answer": "(6, 4)",
+          "explanation": "x + 4, y − 1."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a reflection the image faces the same way as the object.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It is reversed."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Point (1, 3) is reflected in the vertical line x = 4. Image?",
+          "options": [],
+          "answer": "(7, 3)",
+          "explanation": "3 squares each side."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Reflections and Translations",
+      "description": "Ten questions on performing and identifying reflections and translations.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Point (3, 2) is reflected in the horizontal line y = 4. Where is its image?",
+          "options": [
+            "(3, 6)",
+            "(3, 2)",
+            "(5, 2)",
+            "(3, 8)"
+          ],
+          "answer": "(3, 6)",
+          "explanation": "2 below → 2 above.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A triangle corner is 5 squares left of a vertical mirror line. After reflection it is:",
+          "options": [
+            "5 squares right of the line",
+            "10 squares left",
+            "on the line",
+            "5 squares above"
+          ],
+          "answer": "5 squares right of the line",
+          "explanation": "Same distance.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A reflected image is congruent to the object.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Same size and shape.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Point (5, 1) is reflected in the vertical line x = 3. Image?",
+          "options": [
+            "(1, 1)",
+            "(5, 5)",
+            "(3, 1)",
+            "(−5, 1)"
+          ],
+          "answer": "(1, 1)",
+          "explanation": "2 right → 2 left.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Square corners (1, 1), (2, 1), (2, 2), (1, 2) are translated 3 right and 4 up. Which is an image corner?",
+          "options": [
+            "(4, 5)",
+            "(3, 4)",
+            "(1, 5)",
+            "(4, 1)"
+          ],
+          "answer": "(4, 5)",
+          "explanation": "(1, 1) → (4, 5).",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An image is the same size, faces the same way, and every point moved 6 squares down. Which transformation?",
+          "options": [
+            "Translation",
+            "Reflection",
+            "Rotation",
+            "Enlargement"
+          ],
+          "answer": "Translation",
+          "explanation": "Slide.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An image of the letter L appears as a backwards L on the other side of a vertical line. Which transformation?",
+          "options": [
+            "Reflection",
+            "Translation",
+            "Neither",
+            "Enlargement"
+          ],
+          "answer": "Reflection",
+          "explanation": "Reversed.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How would you describe the translation from A(2, 3) to A'(−1, 7)?",
+          "options": [
+            "3 left and 4 up",
+            "3 right and 4 down",
+            "1 left and 7 up",
+            "4 left and 3 up"
+          ],
+          "answer": "3 left and 4 up",
+          "explanation": "x − 3, y + 4.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a translation every point moves the same distance in the same direction.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.5.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Triangle T has corners (1, 1), (4, 1) and (1, 3). (a) Give the corners of its image after reflection in the vertical line x = 5. (b) Give the corners of its image after a translation of 2 squares right and 3 squares up. (c) Explain two ways to tell which of your two images is the reflection.",
+          "options": [],
+          "answer": "(a) Distances to x = 5 are 4, 1, 4 → image (9, 1), (6, 1), (9, 3). (b) (3, 4), (6, 4), (3, 6). (c) The reflected image is reversed (its right angle is on the right instead of the left), while the translated image faces the same way; also, a mirror line lies half-way between each point and its reflected image, but in a translation all points move the same distance and direction.",
+          "explanation": "Correct image coordinates and two valid distinguishing features earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "(9, 1)",
+            "(6, 1)",
+            "(3, 4)",
+            "(6, 4)",
+            "reversed",
+            "same direction"
+          ],
+          "indicator_code": "B6.3.3.5.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A slide is called a:",
+        "options": [
+          "translation",
+          "reflection",
+          "rotation",
+          "net"
+        ],
+        "answer": "translation",
+        "explanation": "Slide.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A flip is called a:",
+        "options": [
+          "reflection",
+          "translation",
+          "rotation",
+          "scale"
+        ],
+        "answer": "reflection",
+        "explanation": "Flip.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "(0, 0) translated 2 left and 3 up:",
+        "options": [
+          "(−2, 3)",
+          "(2, 3)",
+          "(−2, −3)",
+          "(3, −2)"
+        ],
+        "answer": "(−2, 3)",
+        "explanation": "x − 2, y + 3.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Do translations change size?",
+        "options": [],
+        "answer": "No",
+        "explanation": "Congruent.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "(4, 4) translated 1 right, 1 down?",
+        "options": [],
+        "answer": "(5, 3)",
+        "explanation": "x + 1, y − 1.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A shape and its translated image face the same direction.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "No turning.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Congruent shapes have different sizes.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Same size.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Point P(2, 6) is translated 3 right, then reflected in the horizontal line y = 4. Final position?",
+        "options": [
+          "(5, 2)",
+          "(5, 6)",
+          "(−1, 2)",
+          "(5, 8)"
+        ],
+        "answer": "(5, 2)",
+        "explanation": "(5, 6) → 2 above y = 4 → 2 below.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

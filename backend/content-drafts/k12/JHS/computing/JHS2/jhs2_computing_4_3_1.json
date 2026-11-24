@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_computing_4_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "How robots work",
+    "content_standard_code": "JHS2.4.3.1",
+    "indicator_codes": [
+      "JHS2.4.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 67–67)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-22T04:44:53.504Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "How Robots Work: Controller, Mechanics and Sensors",
+      "description": "Describe the principles behind the main components of a robot – the controller, mechanical system and actuators, and sensors – and how they work together in the sense–think–act cycle.",
+      "objectives": [
+        "Explain the sense–think–act cycle.",
+        "Describe how a controller processes inputs and drives outputs.",
+        "Explain mechanical principles: frames, joints, wheels, gears and actuators.",
+        "Explain how common sensors work, including ultrasonic distance measurement."
+      ],
+      "chunks": [
+        {
+          "heading": "The sense–think–act cycle",
+          "paragraphs": [
+            "<p>Every robot repeats a loop:</p><ol><li><strong>Sense:</strong> sensors measure the environment (distance, light, touch).</li><li><strong>Think:</strong> the controller runs a program that decides what to do.</li><li><strong>Act:</strong> actuators (motors, servos) move the robot or its parts.</li></ol><p>Example: a line-following robot senses a black line with light sensors, the controller decides to steer left or right, and the motors turn the wheels accordingly – many times per second.</p>"
+          ]
+        },
+        {
+          "heading": "The controller",
+          "paragraphs": [
+            "<p>The <strong>controller</strong> is the robot's brain – usually a <strong>microcontroller</strong> (e.g. Arduino) or small computer (e.g. Raspberry Pi). It:</p><ul><li>reads <strong>inputs</strong> from sensors through its pins;</li><li>runs a <strong>program</strong> stored in its memory (with selection and loops);</li><li>sends <strong>outputs</strong> to motor drivers, lights and buzzers;</li><li>may communicate by Bluetooth or Wi-Fi.</li></ul><p>Simple control logic: <em>IF distance &lt; 20 cm THEN stop and turn ELSE move forward</em>. A <strong>motor driver</strong> circuit is needed because the controller's pins cannot supply enough current to run motors directly.</p>"
+          ]
+        },
+        {
+          "heading": "Mechanical system and actuators",
+          "paragraphs": [
+            "<ul><li><strong>Frame/chassis:</strong> holds parts together; light but strong.</li><li><strong>Joints:</strong> allow movement; each independent way a robot arm can move is a <strong>degree of freedom</strong>.</li><li><strong>Wheels, tracks or legs:</strong> for moving around.</li><li><strong>Gears:</strong> change speed and force. If a small driving gear with 10 teeth turns a large driven gear with 30 teeth, the gear ratio is 3:1 – the output turns 3 times slower but with about 3 times more turning force (torque).</li><li><strong>End effectors:</strong> grippers, suction cups, tools.</li><li><strong>Actuators:</strong> DC motors (continuous spinning), <strong>servo motors</strong> (move to a precise angle, e.g. 90°), <strong>stepper motors</strong> (move in exact steps), and pneumatic/hydraulic pistons for heavy lifting.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Sensors",
+          "paragraphs": [
+            "<ul><li><strong>Ultrasonic sensor:</strong> sends a sound pulse and times the echo. Distance = (speed of sound × time) ÷ 2, because the sound travels there and back. With sound at 343 m/s and an echo time of 0.004 s: 343 × 0.004 ÷ 2 ≈ 0.69 m.</li><li><strong>Infrared (IR) sensor:</strong> detects reflected infrared light – line following and obstacle detection.</li><li><strong>Light sensor (LDR):</strong> measures brightness.</li><li><strong>Touch/bump switch:</strong> detects contact.</li><li><strong>Temperature, gas and sound sensors.</strong></li><li><strong>Camera:</strong> with image processing for recognising objects.</li><li><strong>Gyroscope/accelerometer:</strong> balance and orientation.</li><li><strong>Encoder:</strong> counts wheel rotations to measure distance travelled.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Sense–think–act",
+          "meaning": "The cycle robots repeat: measure, decide, move."
+        },
+        {
+          "term": "Microcontroller",
+          "meaning": "A small programmable computer on a chip that controls a robot."
+        },
+        {
+          "term": "Servo motor",
+          "meaning": "A motor that turns to a precise angle."
+        },
+        {
+          "term": "Degree of freedom",
+          "meaning": "An independent way a robot joint can move."
+        },
+        {
+          "term": "Ultrasonic sensor",
+          "meaning": "Measures distance using the echo of sound pulses."
+        }
+      ],
+      "summary_points": [
+        "Robots sense, think and act in a continuous loop.",
+        "The controller reads sensors, runs the program and drives outputs through motor drivers.",
+        "Mechanics: frame, joints, wheels, gears (speed vs torque), end effectors and actuators.",
+        "Sensors include ultrasonic (distance = speed × time ÷ 2), IR, light, touch, camera and gyroscope."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part is the robot's \"brain\"?",
+          "options": [
+            "Controller",
+            "Wheel",
+            "Chassis",
+            "Gripper"
+          ],
+          "answer": "Controller",
+          "explanation": "Runs the program."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which motor turns to a precise angle such as 90°?",
+          "options": [
+            "Servo motor",
+            "DC motor",
+            "Fan",
+            "Generator"
+          ],
+          "answer": "Servo motor",
+          "explanation": "Angle control."
+        },
+        {
+          "type": "true_false",
+          "prompt": "An ultrasonic sensor measures distance using echoes.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Sound pulse timing."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Sound at 343 m/s; echo time 0.01 s. Distance to the object?",
+          "options": [],
+          "answer": "About 1.7 m (1.715 m)",
+          "explanation": "343 × 0.01 ÷ 2."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The \"act\" step of a robot is performed by:",
+          "options": [
+            "actuators",
+            "sensors",
+            "batteries only",
+            "the program alone"
+          ],
+          "answer": "actuators",
+          "explanation": "Motors move."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: How Robots Work",
+      "description": "Ten questions on controllers, mechanical parts, actuators and sensors.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Arrange the robot cycle correctly.",
+          "options": [
+            "Sense → Think → Act",
+            "Act → Sense → Think",
+            "Think → Act → Sense only once",
+            "Sense → Act → Stop"
+          ],
+          "answer": "Sense → Think → Act",
+          "explanation": "Loop.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is a motor driver needed between a microcontroller and a motor?",
+          "options": [
+            "The controller's pins cannot supply enough current for motors",
+            "To slow the program",
+            "To store the program",
+            "To measure light"
+          ],
+          "answer": "The controller's pins cannot supply enough current for motors",
+          "explanation": "Power handling.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sensor helps a robot follow a black line on a white floor?",
+          "options": [
+            "Infrared (IR) sensor",
+            "Gas sensor",
+            "Microphone",
+            "Thermometer"
+          ],
+          "answer": "Infrared (IR) sensor",
+          "explanation": "Reflected light differs.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A driving gear with 10 teeth turns a driven gear with 30 teeth. The driven gear:",
+          "options": [
+            "turns slower with more torque",
+            "turns faster with less torque",
+            "does not turn",
+            "turns at the same speed"
+          ],
+          "answer": "turns slower with more torque",
+          "explanation": "Ratio 3:1.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An ultrasonic echo returns after 0.004 s (sound speed 343 m/s). How far is the obstacle?",
+          "options": [
+            "About 0.69 m",
+            "About 1.37 m",
+            "About 0.34 m",
+            "About 3.43 m"
+          ],
+          "answer": "About 0.69 m",
+          "explanation": "343 × 0.004 ÷ 2 = 0.686 m.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part keeps a balancing robot upright by measuring tilt?",
+          "options": [
+            "Gyroscope/accelerometer",
+            "LDR",
+            "Buzzer",
+            "Gripper"
+          ],
+          "answer": "Gyroscope/accelerometer",
+          "explanation": "Orientation.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Each independent way a robot arm joint can move is called a:",
+          "options": [
+            "degree of freedom",
+            "byte",
+            "pixel",
+            "protocol"
+          ],
+          "answer": "degree of freedom",
+          "explanation": "Mechanical term.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which control logic makes an obstacle-avoiding robot work?",
+          "options": [
+            "IF distance < 20 cm THEN turn ELSE move forward",
+            "Always move forward",
+            "Turn off when light is detected",
+            "Print the distance only"
+          ],
+          "answer": "IF distance < 20 cm THEN turn ELSE move forward",
+          "explanation": "Selection.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A wheel encoder counts rotations to measure distance travelled.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Odometry.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the sense–think–act cycle using a robot vacuum cleaner as an example. (b) Describe three functions of a robot controller and explain why a motor driver is needed. (c) Explain the roles of the chassis, gears and two types of actuator. (d) An ultrasonic sensor detects an echo after 0.006 s. Taking the speed of sound as 340 m/s, calculate the distance to the obstacle and write pseudocode to stop the robot if the distance is less than 0.5 m.",
+          "options": [],
+          "answer": "(a) Sense – bump, cliff and distance sensors detect walls, stairs and furniture; Think – the controller decides to turn, reverse or continue cleaning; Act – wheel motors steer the robot and brush/vacuum motors clean. The loop repeats continuously. (b) Reads sensor inputs; runs the stored program to make decisions; sends output signals to motors, lights and buzzers; communicates wirelessly. A motor driver is needed because motors need more current than the controller's pins can supply. (c) Chassis – frame holding parts; gears – change speed and torque (large driven gear: slower, stronger); DC motor – continuous rotation for wheels; servo motor – precise angles for arms/grippers; stepper motor – exact steps. (d) Distance = 340 × 0.006 ÷ 2 = 1.02 m. Pseudocode: READ distance; IF distance < 0.5 THEN stop motors ELSE move forward ENDIF (inside a loop).",
+          "explanation": "Clear cycle, controller, mechanics and calculation.",
+          "difficulty": "hard",
+          "keywords": [
+            "sense think act",
+            "controller functions",
+            "motor driver current",
+            "gears torque",
+            "servo",
+            "DC motor",
+            "1.02 m",
+            "IF distance < 0.5"
+          ],
+          "indicator_code": "JHS2.4.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A motor that moves in exact small steps is a:",
+        "options": [
+          "stepper motor",
+          "servo",
+          "fan",
+          "speaker"
+        ],
+        "answer": "stepper motor",
+        "explanation": "Precise steps.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "LDR sensors detect:",
+        "options": [
+          "light",
+          "sound",
+          "gas",
+          "pressure"
+        ],
+        "answer": "light",
+        "explanation": "Light-dependent resistor.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Robot hand or gripper is called an:",
+        "options": [
+          "end effector",
+          "encoder",
+          "IP address",
+          "operating system"
+        ],
+        "answer": "end effector",
+        "explanation": "Tool at the end.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Gear ratio when 12 teeth drive 36 teeth?",
+        "options": [],
+        "answer": "3:1",
+        "explanation": "36 ÷ 12.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Why divide by 2 in ultrasonic distance?",
+        "options": [],
+        "answer": "The sound travels to the object and back",
+        "explanation": "Round trip.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Sensors are output devices of a robot.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They are inputs.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Arduino is a microcontroller board used to build robots.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Popular controller.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Echo time 0.002 s, sound 340 m/s. Distance to the wall?",
+        "options": [],
+        "answer": "0.34 m",
+        "explanation": "340 × 0.002 ÷ 2.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

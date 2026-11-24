@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b3_mathematics_3_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "2-D and 3-D shapes",
+    "content_standard_code": "B3.3.1.1",
+    "indicator_codes": [
+      "B3.3.1.1.1",
+      "B3.3.1.1.2",
+      "B3.3.1.1.3",
+      "B3.3.1.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS LOWER PRIMARY B1-B3 (pages 85–86)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "Primary 3 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-3-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 3 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-3-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 3 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-3-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 3 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-3-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:41:03.540Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Faces, Angles and Quadrilaterals",
+      "description": "Describe solid shapes by their faces, edges and corners, draw and identify angles, test for right angles with a paper corner, and recognise different quadrilaterals.",
+      "objectives": [
+        "Describe solid shapes by the shape of their faces and the number of edges and corners.",
+        "Draw and identify angles where two lines meet.",
+        "Use a folded paper square corner to test whether an angle is a right angle.",
+        "Recognise squares, rectangles, rhombuses, parallelograms and trapeziums as quadrilaterals."
+      ],
+      "chunks": [
+        {
+          "heading": "Faces, edges and corners",
+          "paragraphs": [
+            "<table><tr><th>Solid</th><th>Faces</th><th>Edges</th><th>Corners</th></tr><tr><td>Cube</td><td>6 squares</td><td>12</td><td>8</td></tr><tr><td>Cuboid</td><td>6 rectangles</td><td>12</td><td>8</td></tr><tr><td>Square pyramid</td><td>1 square, 4 triangles</td><td>8</td><td>5</td></tr><tr><td>Triangular prism</td><td>2 triangles, 3 rectangles</td><td>9</td><td>6</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Angles",
+          "paragraphs": [
+            "<p>An <strong>angle</strong> is made where two straight lines meet at a point. It shows the amount of turn between them.</p><p>Find angles on the corner of a book, the hands of a clock and the letters L, V and Z.</p>"
+          ]
+        },
+        {
+          "heading": "Right angles",
+          "paragraphs": [
+            "<p>Fold a paper twice to make a <strong>square corner</strong>. This is a <strong>right angle</strong>.</p><p>Hold it against an angle: if it fits exactly, it is a right angle. If the angle is smaller or bigger, it is not.</p><p>The corners of doors and windows are right angles.</p>"
+          ]
+        },
+        {
+          "heading": "Quadrilaterals",
+          "paragraphs": [
+            "<p>A <strong>quadrilateral</strong> has 4 straight sides.</p><ul><li><strong>Square</strong>: 4 equal sides, 4 right angles.</li><li><strong>Rectangle</strong>: opposite sides equal, 4 right angles.</li><li><strong>Rhombus</strong>: 4 equal sides, slanted.</li><li><strong>Parallelogram</strong>: opposite sides equal and parallel.</li><li><strong>Trapezium (trapezoid)</strong>: one pair of parallel sides.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "face",
+          "meaning": "a flat surface of a solid"
+        },
+        {
+          "term": "edge",
+          "meaning": "where two faces meet"
+        },
+        {
+          "term": "angle",
+          "meaning": "the turn between two lines meeting at a point"
+        },
+        {
+          "term": "right angle",
+          "meaning": "a square corner"
+        },
+        {
+          "term": "quadrilateral",
+          "meaning": "a flat shape with 4 straight sides"
+        },
+        {
+          "term": "parallel",
+          "meaning": "lines that never meet and stay the same distance apart"
+        }
+      ],
+      "summary_points": [
+        "Solids are described by faces, edges and corners.",
+        "An angle forms where two lines meet.",
+        "A paper square corner tests for right angles.",
+        "Squares, rectangles, rhombuses, parallelograms and trapeziums are quadrilaterals."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many edges does a cuboid have?",
+          "options": [
+            "6",
+            "8",
+            "10",
+            "12"
+          ],
+          "answer": "12",
+          "explanation": "Same as a cube."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which shape has 4 equal sides but no right angles?",
+          "options": [
+            "square",
+            "rectangle",
+            "rhombus",
+            "trapezium"
+          ],
+          "answer": "rhombus",
+          "explanation": "Slanted square."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The corner of a book is a right angle.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Square corner."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "How many sides does a quadrilateral have?",
+          "options": [],
+          "answer": "4",
+          "explanation": "Quad = 4."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Faces, Angles and Quadrilaterals",
+      "description": "10 questions on faces, angles and quadrilaterals.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A square pyramid has how many triangle faces?",
+          "options": [
+            "1",
+            "3",
+            "5",
+            "4"
+          ],
+          "answer": "4",
+          "explanation": "Plus one square base.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which solid has 2 triangle faces and 3 rectangle faces?",
+          "options": [
+            "cube",
+            "cuboid",
+            "square pyramid",
+            "triangular prism"
+          ],
+          "answer": "triangular prism",
+          "explanation": "Like a tent.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A cube has 8 corners.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Count them.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where is an angle formed?",
+          "options": [
+            "in the middle of a line",
+            "inside a circle only",
+            "where two straight lines meet",
+            "on a curved line"
+          ],
+          "answer": "where two straight lines meet",
+          "explanation": "Definition.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many angles does the letter L have?",
+          "options": [
+            "2",
+            "1",
+            "0",
+            "3"
+          ],
+          "answer": "1",
+          "explanation": "One corner.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You fit a paper square corner into an angle and there is a gap. The angle is …",
+          "options": [
+            "a right angle",
+            "a circle",
+            "not a right angle",
+            "a straight line"
+          ],
+          "answer": "not a right angle",
+          "explanation": "It must fit exactly.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The corner of a window is usually a right angle.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Square corner.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which shape has exactly one pair of parallel sides?",
+          "options": [
+            "trapezium",
+            "square",
+            "rectangle",
+            "rhombus"
+          ],
+          "answer": "trapezium",
+          "explanation": "Definition.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is NOT a quadrilateral?",
+          "options": [
+            "square",
+            "parallelogram",
+            "triangle",
+            "rhombus"
+          ],
+          "answer": "triangle",
+          "explanation": "A triangle has 3 sides.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B3.3.1.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "Explain how a square and a rectangle are alike and how they are different.",
+          "options": [],
+          "answer": "Both have 4 sides and 4 right angles with opposite sides equal. A square has all 4 sides equal; a rectangle has two long and two short sides.",
+          "explanation": "Similarity and difference.",
+          "difficulty": "hard",
+          "keywords": [
+            "right angles",
+            "sides",
+            "equal"
+          ],
+          "indicator_code": "B3.3.1.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "short_answer",
+        "prompt": "Faces on a cube?",
+        "options": [],
+        "answer": "6",
+        "explanation": "Like a dice.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Corners on a square pyramid?",
+        "options": [],
+        "answer": "5",
+        "explanation": "4 + top.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A square corner is called a …",
+        "options": [
+          "right angle",
+          "straight line",
+          "circle",
+          "curve"
+        ],
+        "answer": "right angle",
+        "explanation": "Right angle.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A rhombus has 4 equal sides.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Yes.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A parallelogram has 3 sides.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "4 sides.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which has 4 right angles?",
+        "options": [
+          "rhombus",
+          "trapezium",
+          "triangle",
+          "rectangle"
+        ],
+        "answer": "rectangle",
+        "explanation": "Square corners.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Kofi counts the right angles in 2 rectangles and 1 square. How many?",
+        "options": [
+          "8",
+          "10",
+          "4",
+          "12"
+        ],
+        "answer": "12",
+        "explanation": "4 + 4 + 4.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

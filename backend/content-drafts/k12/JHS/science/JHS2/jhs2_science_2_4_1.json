@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_2_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "Types of animal feed",
+    "content_standard_code": "JHS2.2.4.1",
+    "indicator_codes": [
+      "JHS2.2.4.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 99–99)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:12:16.753Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Types of Animal Feed",
+      "description": "Compare roughages, concentrates, supplements and compounded feeds, and match the right feeds to ruminants, pigs and poultry.",
+      "objectives": [
+        "Describe roughages, concentrates, supplements and compounded feeds.",
+        "Give local examples of each type of feed.",
+        "Compare the feeds needed by ruminants, pigs and poultry.",
+        "Explain why different animals need different feeds."
+      ],
+      "chunks": [
+        {
+          "heading": "Roughages",
+          "paragraphs": [
+            "<p><strong>Roughages</strong> are bulky feeds high in fibre and low in energy and protein per kilogram. Examples: fresh grass, legume leaves, hay (dried grass), silage (grass stored and fermented without air), and crop residues such as maize stalks, groundnut haulms and cassava peels.</p>",
+            "<p>Ruminants such as cattle, sheep and goats can digest fibre in the rumen, so roughages form most of their diet. Legume roughages such as groundnut haulms and leucaena leaves also add protein.</p>"
+          ]
+        },
+        {
+          "heading": "Concentrates",
+          "paragraphs": [
+            "<p><strong>Concentrates</strong> are feeds low in fibre and rich in energy or protein in a small volume.</p><ul><li><strong>Energy concentrates:</strong> maize, sorghum, wheat bran, cassava chips, rice bran.</li><li><strong>Protein concentrates:</strong> soybean meal, groundnut cake, fishmeal, cottonseed cake.</li></ul>",
+            "<p>Monogastric animals such as pigs and poultry cannot digest much fibre, so their diets are mainly concentrates.</p>"
+          ]
+        },
+        {
+          "heading": "Supplements and compounded feeds",
+          "paragraphs": [
+            "<p><strong>Supplements</strong> are added in small amounts to supply nutrients that may be lacking: mineral licks and salt blocks for ruminants, bone meal (calcium and phosphorus), oyster shell grit (calcium for strong eggshells in layers), vitamin premixes.</p>",
+            "<p><strong>Compounded (formulated) feeds</strong> are factory-mixed rations balanced for a particular animal and stage, such as broiler starter, broiler finisher, grower mash and layer mash. They save the farmer from mixing ingredients but cost more.</p>"
+          ]
+        },
+        {
+          "heading": "Matching feeds to animals",
+          "paragraphs": [
+            "<table><tr><th>Animal</th><th>Main feed</th><th>Extra</th></tr><tr><td>Cattle, sheep, goats</td><td>Roughages: grass, hay, silage, crop residues</td><td>Some concentrate for milking or fattening; mineral licks</td></tr><tr><td>Pigs</td><td>Concentrates: maize, bran, soybean meal; kitchen waste (cooked)</td><td>Some greens; minerals</td></tr><tr><td>Poultry</td><td>Compounded mash or grain</td><td>Oyster shell for layers; grit; greens</td></tr><tr><td>Rabbits, grasscutters</td><td>Fresh grasses and leaves</td><td>Some concentrate pellets or grain</td></tr></table>",
+            "<p>The right feed depends on the animal's digestive system, its age and its purpose (growth, eggs, milk or meat).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Roughage",
+          "meaning": "Bulky, high-fibre feed such as grass and hay."
+        },
+        {
+          "term": "Concentrate",
+          "meaning": "Low-fibre feed rich in energy or protein, such as maize or soybean meal."
+        },
+        {
+          "term": "Supplement",
+          "meaning": "A small addition that supplies missing minerals or vitamins."
+        },
+        {
+          "term": "Silage",
+          "meaning": "Green fodder stored and fermented without air."
+        },
+        {
+          "term": "Compounded feed",
+          "meaning": "A factory-mixed, balanced ration for a particular animal."
+        }
+      ],
+      "summary_points": [
+        "Roughages are bulky and fibrous; concentrates are rich in energy or protein.",
+        "Supplements add minerals and vitamins; compounded feeds are balanced rations.",
+        "Ruminants eat mainly roughage; pigs and poultry eat mainly concentrates.",
+        "Feed choice depends on digestion, age and purpose."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which feed is a roughage?",
+          "options": [
+            "Hay",
+            "Fishmeal",
+            "Maize grain",
+            "Layer mash"
+          ],
+          "answer": "Hay",
+          "explanation": "Dried grass is high in fibre."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Soybean meal is mainly a source of:",
+          "options": [
+            "Protein",
+            "Fibre",
+            "Calcium only",
+            "Water"
+          ],
+          "answer": "Protein",
+          "explanation": "It is a protein concentrate."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Poultry can live mainly on dry grass like cattle.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Birds cannot digest much fibre."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What supplement gives laying hens calcium for strong eggshells?",
+          "options": [],
+          "answer": "Oyster shell (or bone meal)",
+          "explanation": "Eggshells are mostly calcium."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Green grass stored and fermented without air is called:",
+          "options": [
+            "Silage",
+            "Hay",
+            "Bran",
+            "Mash"
+          ],
+          "answer": "Silage",
+          "explanation": "It keeps fodder for the dry season."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Types of Animal Feed",
+      "description": "Ten questions comparing feeds for different animals.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an energy concentrate?",
+          "options": [
+            "Maize",
+            "Grass",
+            "Fishmeal",
+            "Salt lick"
+          ],
+          "answer": "Maize",
+          "explanation": "Grains are rich in starch.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which animal can make best use of maize stalks and groundnut haulms?",
+          "options": [
+            "Goat",
+            "Broiler chicken",
+            "Pig",
+            "Duckling"
+          ],
+          "answer": "Goat",
+          "explanation": "Ruminants digest fibre.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the main difference between roughages and concentrates?",
+          "options": [
+            "Roughages are high in fibre; concentrates are rich in energy or protein",
+            "Roughages are always more expensive",
+            "Concentrates are only for cattle",
+            "They are the same"
+          ],
+          "answer": "Roughages are high in fibre; concentrates are rich in energy or protein",
+          "explanation": "This is the key contrast.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are pigs fed mainly concentrates?",
+          "options": [
+            "They have a simple stomach that cannot digest much fibre",
+            "They have four stomach compartments",
+            "They need no protein",
+            "They cannot eat grain"
+          ],
+          "answer": "They have a simple stomach that cannot digest much fibre",
+          "explanation": "Pigs are monogastric.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Mineral licks are a supplement commonly given to ruminants.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "They supply salt and minerals.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Broiler starter and layer mash are examples of:",
+          "options": [
+            "Compounded feeds",
+            "Roughages",
+            "Silage",
+            "Hay"
+          ],
+          "answer": "Compounded feeds",
+          "explanation": "Factory-mixed rations.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which feed would best increase protein in a ruminant's diet?",
+          "options": [
+            "Leucaena or groundnut haulms",
+            "Dry maize stalks",
+            "Cassava peels",
+            "Rice straw"
+          ],
+          "answer": "Leucaena or groundnut haulms",
+          "explanation": "Legume roughages are protein-rich.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do layers need a different feed from broilers?",
+          "options": [
+            "Layers need extra calcium for eggshells",
+            "Layers need no protein",
+            "Broilers lay eggs",
+            "They eat grass"
+          ],
+          "answer": "Layers need extra calcium for eggshells",
+          "explanation": "Feed depends on purpose.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Kitchen waste fed to pigs should be cooked first.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Cooking kills germs.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.4.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "A farmer keeps goats, pigs and laying hens. (a) Describe the main type of feed each needs and give two examples for each. (b) Explain why goats and pigs need different feeds. (c) Suggest one supplement for the hens and one for the goats, and say why.",
+          "options": [],
+          "answer": "(a) Goats: roughages, e.g. fresh grass and groundnut haulms (also hay, silage). Pigs: concentrates, e.g. maize and soybean meal (also bran, cooked kitchen waste). Hens: compounded layer mash or grain, e.g. layer mash and maize. (b) Goats are ruminants whose rumen microbes digest fibre, so they thrive on roughage; pigs have a simple stomach that cannot digest much fibre, so they need concentrated feed. (c) Hens: oyster shell for calcium for strong eggshells. Goats: a mineral lick for salt and minerals.",
+          "explanation": "Feeds matched to digestion and purpose.",
+          "difficulty": "hard",
+          "keywords": [
+            "roughage for goats",
+            "concentrates for pigs",
+            "layer mash",
+            "rumen digests fibre",
+            "oyster shell",
+            "mineral lick"
+          ],
+          "indicator_code": "JHS2.2.4.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Dried grass stored for feeding is:",
+        "options": [
+          "Hay",
+          "Silage",
+          "Mash",
+          "Bran"
+        ],
+        "answer": "Hay",
+        "explanation": "Silage is fermented, not dried.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Fishmeal is a:",
+        "options": [
+          "Protein concentrate",
+          "Roughage",
+          "Energy concentrate only",
+          "Mineral lick"
+        ],
+        "answer": "Protein concentrate",
+        "explanation": "It is very rich in protein.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which animal eats mainly roughage?",
+        "options": [
+          "Cow",
+          "Broiler",
+          "Pig",
+          "Turkey poult"
+        ],
+        "answer": "Cow",
+        "explanation": "A ruminant.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Feed type high in fibre?",
+        "options": [],
+        "answer": "Roughage",
+        "explanation": "Such as grass and hay.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name a protein concentrate.",
+        "options": [],
+        "answer": "Soybean meal (also fishmeal, groundnut cake)",
+        "explanation": "Rich in protein.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Compounded feeds are mixed to be balanced for a particular animal.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "E.g. layer mash.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Salt licks are mainly for poultry.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They are mainly for ruminants.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "In the dry season, fresh grass is scarce. Name two ways a sheep farmer can store feed in the rainy season for later.",
+        "options": [],
+        "answer": "Make hay (dried grass) and make silage (fermented grass); also store crop residues",
+        "explanation": "Conserved fodder bridges the dry season.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

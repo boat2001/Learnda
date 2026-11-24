@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_4_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Algorithms and linear search",
+    "content_standard_code": "JHS1.4.2.1",
+    "indicator_codes": [
+      "JHS1.4.2.1.1",
+      "JHS1.4.2.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 50–50)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:57:52.837Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Algorithms, Computational Thinking and Linear Search",
+      "description": "Describe algorithms, decomposition and abstraction, use sequence, selection and iteration in program design, and perform a linear search.",
+      "objectives": [
+        "Define algorithm, decomposition and abstraction.",
+        "Explain and use sequence, selection and iteration.",
+        "Represent algorithms with pseudocode and flowcharts.",
+        "Perform and count the steps of a linear search."
+      ],
+      "chunks": [
+        {
+          "heading": "Algorithms and computational thinking",
+          "paragraphs": [
+            "<p>An <strong>algorithm</strong> is a finite, step-by-step set of clear instructions to solve a problem – like a recipe for preparing jollof rice. Good algorithms are precise, ordered, and end after a finite number of steps.</p><p>Computational thinking includes:</p><ul><li><strong>Decomposition:</strong> breaking a big problem into smaller parts. Planning a school sports day → venue, events, teams, timing, first aid.</li><li><strong>Abstraction:</strong> focusing on the important details and ignoring the rest. A trotro route map shows stops and roads but not every house.</li><li><strong>Pattern recognition</strong> and <strong>algorithm design</strong>.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Sequence, selection and iteration",
+          "paragraphs": [
+            "<ul><li><strong>Sequence:</strong> steps carried out one after another in order.</li><li><strong>Selection:</strong> choosing a path based on a condition (IF … THEN … ELSE).</li><li><strong>Iteration (repetition/loop):</strong> repeating steps (FOR, WHILE, REPEAT … UNTIL).</li></ul><p>Pseudocode example – grading a score:</p><pre>INPUT score\nIF score &gt;= 50 THEN\n    OUTPUT \"Pass\"\nELSE\n    OUTPUT \"Fail\"\nENDIF</pre><p>Iteration example – printing 1 to 5:</p><pre>FOR i = 1 TO 5\n    OUTPUT i\nNEXT i</pre><p><strong>Flowchart symbols:</strong> oval – start/stop; parallelogram – input/output; rectangle – process; diamond – decision; arrows – flow.</p>"
+          ]
+        },
+        {
+          "heading": "Linear search",
+          "paragraphs": [
+            "<p>A <strong>linear (sequential) search</strong> checks each item in a list one by one, from the start, until the target is found or the list ends.</p><pre>found = False\nFOR each item in list\n    IF item = target THEN\n        found = True\n        OUTPUT \"Found\"\n        STOP\n    ENDIF\nNEXT\nIF found = False THEN OUTPUT \"Not found\"</pre><p><strong>Example:</strong> list = [12, 7, 19, 4, 25, 9]; target = 4. Compare 12 (no), 7 (no), 19 (no), 4 (yes) → found at position 4 after <strong>4 comparisons</strong>. Searching for 30 takes 6 comparisons and returns \"Not found\".</p><p>Linear search works on unsorted lists and is simple, but slow for very long lists: in the worst case it checks every item.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Algorithm",
+          "meaning": "A finite set of clear steps to solve a problem."
+        },
+        {
+          "term": "Decomposition",
+          "meaning": "Breaking a problem into smaller parts."
+        },
+        {
+          "term": "Abstraction",
+          "meaning": "Keeping only important details and hiding the rest."
+        },
+        {
+          "term": "Iteration",
+          "meaning": "Repeating a set of steps (a loop)."
+        },
+        {
+          "term": "Linear search",
+          "meaning": "Checking items one by one until the target is found."
+        }
+      ],
+      "summary_points": [
+        "Algorithms are precise, ordered, finite steps.",
+        "Decomposition breaks problems down; abstraction removes unnecessary detail.",
+        "Programs use sequence, selection (IF) and iteration (loops).",
+        "Linear search checks each item in turn; worst case checks all items."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Breaking a problem into smaller parts is:",
+          "options": [
+            "decomposition",
+            "abstraction",
+            "iteration",
+            "debugging"
+          ],
+          "answer": "decomposition",
+          "explanation": "Divide the problem."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which flowchart symbol represents a decision?",
+          "options": [
+            "Diamond",
+            "Oval",
+            "Rectangle",
+            "Parallelogram"
+          ],
+          "answer": "Diamond",
+          "explanation": "Yes/No branch."
+        },
+        {
+          "type": "true_false",
+          "prompt": "An IF … THEN … ELSE statement is an example of selection.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Chooses a path."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "In the list [5, 8, 2, 9], how many comparisons does a linear search make to find 2?",
+          "options": [],
+          "answer": "3",
+          "explanation": "5, 8, then 2."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Repeating steps in a program is called:",
+          "options": [
+            "iteration",
+            "sequence",
+            "selection",
+            "abstraction"
+          ],
+          "answer": "iteration",
+          "explanation": "Loop."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Algorithms and Linear Search",
+      "description": "Ten BECE-style questions on computational thinking, control structures and linear search.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A map of the school showing only buildings and paths, not trees or cars, is an example of:",
+          "options": [
+            "abstraction",
+            "decomposition",
+            "iteration",
+            "debugging"
+          ],
+          "answer": "abstraction",
+          "explanation": "Important details only.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which control structure carries out steps one after another?",
+          "options": [
+            "Sequence",
+            "Selection",
+            "Iteration",
+            "Recursion"
+          ],
+          "answer": "Sequence",
+          "explanation": "In order.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does this pseudocode output when score = 45? IF score >= 50 THEN OUTPUT \"Pass\" ELSE OUTPUT \"Fail\"",
+          "options": [
+            "Fail",
+            "Pass",
+            "45",
+            "Nothing"
+          ],
+          "answer": "Fail",
+          "explanation": "45 < 50.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many times will this loop output a value? FOR i = 3 TO 7: OUTPUT i",
+          "options": [
+            "5",
+            "4",
+            "7",
+            "3"
+          ],
+          "answer": "5",
+          "explanation": "3, 4, 5, 6, 7.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which flowchart symbol is used for input and output?",
+          "options": [
+            "Parallelogram",
+            "Diamond",
+            "Oval",
+            "Circle"
+          ],
+          "answer": "Parallelogram",
+          "explanation": "I/O.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "List = [14, 3, 22, 8, 17]. A linear search for 8 makes how many comparisons?",
+          "options": [
+            "4",
+            "1",
+            "3",
+            "5"
+          ],
+          "answer": "4",
+          "explanation": "14, 3, 22, 8.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "List = [14, 3, 22, 8, 17]. Searching for 30, how many comparisons are made before \"Not found\"?",
+          "options": [
+            "5",
+            "0",
+            "1",
+            "30"
+          ],
+          "answer": "5",
+          "explanation": "Checks all items.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an advantage of linear search?",
+          "options": [
+            "It works on unsorted lists",
+            "It is always the fastest method",
+            "It needs the list sorted",
+            "It never checks more than one item"
+          ],
+          "answer": "It works on unsorted lists",
+          "explanation": "No sorting needed.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In the best case, a linear search finds the target with one comparison.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Target is first.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Define algorithm, decomposition and abstraction, with an everyday example of each. (b) Explain sequence, selection and iteration, and write a short pseudocode example of each. (c) Write pseudocode for a linear search that looks for a pupil's name in a class list. (d) Perform a linear search for 19 in [6, 11, 19, 2, 15], showing each comparison.",
+          "options": [],
+          "answer": "(a) Algorithm – a finite set of clear steps to solve a problem, e.g. steps to make tea. Decomposition – breaking a problem into parts, e.g. planning a party: food, music, invitations. Abstraction – keeping only key details, e.g. a trotro route map showing stops only. (b) Sequence – steps in order: INPUT a; INPUT b; sum = a + b; OUTPUT sum. Selection – choosing: IF age >= 18 THEN OUTPUT \"Can vote\" ELSE OUTPUT \"Too young\" ENDIF. Iteration – repeating: FOR i = 1 TO 10 OUTPUT i NEXT i. (c) INPUT target; found = False; FOR each name IN classList: IF name = target THEN OUTPUT \"Found\"; found = True; STOP; ENDIF; NEXT; IF found = False THEN OUTPUT \"Not found\". (d) Compare 6 – no; 11 – no; 19 – yes. Found at position 3 after 3 comparisons.",
+          "explanation": "Clear concepts, valid pseudocode and correct search trace.",
+          "difficulty": "hard",
+          "keywords": [
+            "algorithm",
+            "decomposition",
+            "abstraction",
+            "sequence",
+            "IF THEN ELSE",
+            "FOR loop",
+            "linear search pseudocode",
+            "3 comparisons"
+          ],
+          "indicator_code": "JHS1.4.2.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Start/stop in a flowchart uses an:",
+        "options": [
+          "oval",
+          "diamond",
+          "rectangle",
+          "arrow only"
+        ],
+        "answer": "oval",
+        "explanation": "Terminator.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A FOR loop is an example of:",
+        "options": [
+          "iteration",
+          "selection",
+          "sequence",
+          "abstraction"
+        ],
+        "answer": "iteration",
+        "explanation": "Repetition.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Linear search is also called:",
+        "options": [
+          "sequential search",
+          "binary search",
+          "random search",
+          "hash search"
+        ],
+        "answer": "sequential search",
+        "explanation": "One by one.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Comparisons to find 9 in [9, 3, 7]?",
+        "options": [],
+        "answer": "1",
+        "explanation": "First item.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Shape for a process in a flowchart?",
+        "options": [],
+        "answer": "Rectangle",
+        "explanation": "Process box.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "An algorithm can have an infinite number of steps.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Must be finite.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Abstraction means removing unnecessary detail.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Focus on essentials.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write pseudocode that outputs \"Even\" if n is divisible by 2, otherwise \"Odd\".",
+        "options": [],
+        "answer": "IF n MOD 2 = 0 THEN OUTPUT \"Even\" ELSE OUTPUT \"Odd\" ENDIF",
+        "explanation": "Selection.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

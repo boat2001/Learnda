@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_1_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Mental maths and number properties",
+    "content_standard_code": "JHS3.1.2.1",
+    "indicator_codes": [
+      "JHS3.1.2.1.1",
+      "JHS3.1.2.1.2",
+      "JHS3.1.2.1.3",
+      "JHS3.1.2.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 198–199)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:26:40.872Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Mental Maths and Number Properties",
+      "description": "Multiply and divide by powers of 10, and name and use the commutative, associative and distributive properties to calculate efficiently.",
+      "objectives": [
+        "Multiply and divide decimals and benchmark fractions by powers of 10.",
+        "State and test the commutative property of addition and multiplication.",
+        "Use the associative property to regroup numbers.",
+        "Use the distributive property to simplify calculations and solve problems."
+      ],
+      "chunks": [
+        {
+          "heading": "Powers of 10",
+          "paragraphs": [
+            "<p>Multiplying by $10^n$ moves digits $n$ places left; dividing moves them $n$ places right.</p><ul><li>$0.0306 \\times 10^4 = 306$</li><li>$52.7 \\div 10^3 = 0.0527$</li></ul>",
+            "<p>With benchmark fractions, use the matching decimal or divide first: $\\frac{2}{5} \\times 100 = 40$, and since $0.125 = \\frac{1}{8}$, $\\frac{1}{8} \\times 10\\,000 = 1250$.</p>"
+          ]
+        },
+        {
+          "heading": "The commutative property",
+          "paragraphs": [
+            "<p>An operation is <strong>commutative</strong> if changing the order does not change the result.</p><ul><li>Addition: $a + b = b + a$, e.g. $14 + 9 = 9 + 14$.</li><li>Multiplication: $a \\times b = b \\times a$, e.g. $6 \\times 9 = 9 \\times 6$.</li></ul>",
+            "<p>Subtraction and division are <strong>not</strong> commutative: $10 - 4 = 6$ but $4 - 10 = -6$; $8 \\div 2 = 4$ but $2 \\div 8 = 0.25$. One counter-example is enough to show a property fails.</p>"
+          ]
+        },
+        {
+          "heading": "The associative property",
+          "paragraphs": [
+            "<p>An operation is <strong>associative</strong> if the grouping does not change the result: $(a + b) + c = a + (b + c)$ and $(a \\times b) \\times c = a \\times (b \\times c)$.</p>",
+            "<p>Combined with the commutative property, it lets you pair friendly numbers: $37 + 48 + 63 = (37 + 63) + 48 = 148$, and $2 \\times 17 \\times 50 = (2 \\times 50) \\times 17 = 1700$.</p>",
+            "<p>Subtraction is not associative: $(10 - 4) - 2 = 4$ but $10 - (4 - 2) = 8$.</p>"
+          ]
+        },
+        {
+          "heading": "The distributive property",
+          "paragraphs": [
+            "<p>Multiplication <strong>distributes</strong> over addition and subtraction: $a(b + c) = ab + ac$ and $a(b - c) = ab - ac$.</p>",
+            "<p>Used forwards: $15 \\times 98 = 15 \\times (100 - 2) = 1500 - 30 = 1470$.</p>",
+            "<p>Used backwards (taking out a common factor): $23 \\times 47 + 23 \\times 53 = 23 \\times (47 + 53) = 23 \\times 100 = 2300$, and $7.5 \\times 12 + 2.5 \\times 12 = (7.5 + 2.5) \\times 12 = 120$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Commutative property",
+          "meaning": "Order does not matter: $a + b = b + a$, $ab = ba$."
+        },
+        {
+          "term": "Associative property",
+          "meaning": "Grouping does not matter: $(a + b) + c = a + (b + c)$."
+        },
+        {
+          "term": "Distributive property",
+          "meaning": "$a(b + c) = ab + ac$."
+        },
+        {
+          "term": "Counter-example",
+          "meaning": "One example that shows a general statement is false."
+        }
+      ],
+      "summary_points": [
+        "Addition and multiplication are commutative and associative; subtraction and division are not.",
+        "Regroup to make 10, 100 or 1000.",
+        "Use $a(b \\pm c) = ab \\pm ac$ forwards to split, and backwards to factor out.",
+        "One counter-example disproves a property."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $52.7 \\div 10^3$?",
+          "options": [
+            "5.27",
+            "0.527",
+            "0.0527",
+            "52,700"
+          ],
+          "answer": "0.0527",
+          "explanation": "Move the digits three places to the right."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $2 \\times 17 \\times 50$ mentally.",
+          "options": [
+            "1,700",
+            "850",
+            "3,400",
+            "170"
+          ],
+          "answer": "1,700",
+          "explanation": "$(2 \\times 50) \\times 17 = 100 \\times 17$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$a(b + c) = ab + ac$ is the distributive property.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Multiplication distributes over addition."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find $25 \\times 36$ by regrouping $36 = 4 \\times 9$.",
+          "options": [],
+          "answer": "900",
+          "explanation": "$(25 \\times 4) \\times 9 = 100 \\times 9$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which operation is NOT commutative?",
+          "options": [
+            "Addition",
+            "Multiplication",
+            "Division",
+            "None of them"
+          ],
+          "answer": "Division",
+          "explanation": "$8 \\div 2 \\neq 2 \\div 8$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Mental Maths and Number Properties",
+      "description": "Ten questions, including BECE-style items, on powers of 10 and number properties.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $0.0306 \\times 10^4$.",
+          "options": [
+            "3.06",
+            "30.6",
+            "306",
+            "3,060"
+          ],
+          "answer": "306",
+          "explanation": "Move the digits four places to the left.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $\\frac{1}{8} \\times 10\\,000$.",
+          "options": [
+            "125",
+            "800",
+            "1,250",
+            "12,500"
+          ],
+          "answer": "1,250",
+          "explanation": "$10\\,000 \\div 8 = 1250$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which statement shows the commutative property of multiplication?",
+          "options": [
+            "$6 \\times 9 = 9 \\times 6$",
+            "$6 \\times (9 \\times 2) = (6 \\times 9) \\times 2$",
+            "$6(9 + 2) = 54 + 12$",
+            "$6 \\times 1 = 6$"
+          ],
+          "answer": "$6 \\times 9 = 9 \\times 6$",
+          "explanation": "Only the order of the factors has changed.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Subtraction is commutative.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "$10 - 4 = 6$ but $4 - 10 = -6$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Name the property: $(2 + 5) + 8 = 2 + (5 + 8)$.",
+          "options": [
+            "Associative property of addition",
+            "Commutative property of addition",
+            "Distributive property",
+            "Closure property"
+          ],
+          "answer": "Associative property of addition",
+          "explanation": "Only the grouping has changed.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Use regrouping to find $37 + 48 + 63$.",
+          "options": [
+            "138",
+            "148",
+            "158",
+            "248"
+          ],
+          "answer": "148",
+          "explanation": "$(37 + 63) + 48 = 100 + 48$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $23 \\times 47 + 23 \\times 53$.",
+          "options": [
+            "1,081",
+            "2,300",
+            "2,530",
+            "23,000"
+          ],
+          "answer": "2,300",
+          "explanation": "$23 \\times (47 + 53) = 23 \\times 100$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Use the distributive property to find $15 \\times 98$.",
+          "options": [
+            "1,450",
+            "1,470",
+            "1,480",
+            "1,530"
+          ],
+          "answer": "1,470",
+          "explanation": "$15 \\times 100 - 15 \\times 2 = 1500 - 30$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $7.5 \\times 12 + 2.5 \\times 12$.",
+          "options": [
+            "90",
+            "100",
+            "120",
+            "144"
+          ],
+          "answer": "120",
+          "explanation": "$(7.5 + 2.5) \\times 12 = 10 \\times 12$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "Kofi buys 4 shirts at GH₵48 each and 4 pairs of trousers at GH₵52 each. (a) Find the total cost in two different ways. (b) Name the property that shows both ways give the same answer. (c) Which way is easier to do mentally, and why?",
+          "options": [],
+          "answer": "(a) $4 \\times 48 + 4 \\times 52 = 192 + 208 = 400$; or $4 \\times (48 + 52) = 4 \\times 100 = 400$. Total GH₵400. (b) The distributive property. (c) The second way, because $48 + 52 = 100$ makes the multiplication easy.",
+          "explanation": "Factoring out the common 4 gives a friendly 100.",
+          "difficulty": "hard",
+          "keywords": [
+            "4 × 48 + 4 × 52",
+            "4 × (48 + 52)",
+            "GH₵400",
+            "distributive"
+          ],
+          "indicator_code": "JHS3.1.2.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Evaluate $3.5 \\times 10^2$.",
+        "options": [
+          "35",
+          "350",
+          "3,500",
+          "0.035"
+        ],
+        "answer": "350",
+        "explanation": "Move the digits two places left.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Evaluate $4 \\times 13 \\times 25$.",
+        "options": [
+          "1,200",
+          "1,300",
+          "1,325",
+          "325"
+        ],
+        "answer": "1,300",
+        "explanation": "$(4 \\times 25) \\times 13 = 1300$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which property is $a + b = b + a$?",
+        "options": [
+          "Commutative",
+          "Associative",
+          "Distributive",
+          "Identity"
+        ],
+        "answer": "Commutative",
+        "explanation": "The order is swapped.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$9 \\times 99 = ?$",
+        "options": [],
+        "answer": "891",
+        "explanation": "$900 - 9 = 891$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$0.4 \\times 1000 = ?$",
+        "options": [],
+        "answer": "400",
+        "explanation": "Move the digits three places left.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$(10 - 4) - 2 = 10 - (4 - 2)$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$4 \\neq 8$; subtraction is not associative.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "true_false",
+        "prompt": "$6 \\times (3 + 7) = 6 \\times 3 + 6 \\times 7$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Both equal 60 (distributive property).",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Ama sells 36 bags of rice at GH₵85 and 64 bags at GH₵85. Use a property to find her total takings quickly.",
+        "options": [],
+        "answer": "GH₵8,500",
+        "explanation": "$85 \\times (36 + 64) = 85 \\times 100 = 8500$.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_1_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Standard form and significant figures",
+    "content_standard_code": "JHS2.1.1.1",
+    "indicator_codes": [
+      "JHS2.1.1.1.1",
+      "JHS2.1.1.1.2",
+      "JHS2.1.1.1.3",
+      "JHS2.1.1.1.4",
+      "JHS2.1.1.1.5",
+      "JHS2.1.1.1.6"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 120–122)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:37:45.155Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Standard Form and Significant Figures",
+      "description": "Read and compare very large numbers, skip count in large steps, and write numbers in standard form and to given significant figures.",
+      "objectives": [
+        "Read and write whole numbers greater than one billion.",
+        "Skip count forwards and backwards in 10,000s, 100,000s and 500,000s.",
+        "Compare and order large whole numbers using >, < and =.",
+        "Write integers of any size in standard form.",
+        "Round integers to a given number of significant figures and decimals to given decimal places.",
+        "Solve real-life problems involving place value."
+      ],
+      "chunks": [
+        {
+          "heading": "Reading and writing large numbers",
+          "paragraphs": [
+            "<p>Large numbers are read in groups of three digits called <strong>periods</strong>: billions, millions, thousands and ones. Commas separate the periods.</p>",
+            "<p>$4\\,056\\,302\\,710$ is read period by period: <em>four billion, fifty-six million, three hundred and two thousand, seven hundred and ten</em>.</p>",
+            "<p>When a period is all zeros, it is skipped in words but its zeros must be written in figures: two billion and forty is $2\\,000\\,000\\,040$.</p>"
+          ]
+        },
+        {
+          "heading": "Skip counting and comparing",
+          "paragraphs": [
+            "<p>Skip counting in large steps only changes certain places. Counting on in 500,000s from 2,350,000 gives 2,850,000, 3,350,000, 3,850,000, … Counting back gives 1,850,000, 1,350,000, …</p>",
+            "<p>To compare two numbers, first count the digits; if they match, compare from the left. $7\\,089\\,000\\,000 < 7\\,098\\,000\\,000$ because, in the ten millions place, $8 < 9$.</p>"
+          ]
+        },
+        {
+          "heading": "Standard form",
+          "paragraphs": [
+            "<p>A number in <strong>standard form</strong> is written as $A \\times 10^n$, where $1 \\le A < 10$ and $n$ is a whole number.</p>",
+            "<p>To write $45\\,000\\,000$ in standard form, place the decimal point after the first digit to get 4.5, then count how many places the point moved: 7. So $45\\,000\\,000 = 4.5 \\times 10^7$.</p>",
+            "<p>More examples: $3\\,020\\,000\\,000 = 3.02 \\times 10^9$ and $600 = 6 \\times 10^2$. To go back, move the point $n$ places to the right: $2.7 \\times 10^5 = 270\\,000$.</p>"
+          ]
+        },
+        {
+          "heading": "Significant figures and decimal places",
+          "paragraphs": [
+            "<p>Count significant figures from the first non-zero digit. To round, look at the next digit: 5 or more rounds up.</p><ul><li>$48\\,762$ to 2 s.f. is $49\\,000$; to 3 s.f. it is $48\\,800$.</li><li>$2\\,345\\,678$ to 3 s.f. is $2\\,350\\,000$.</li></ul>",
+            "<p>Zeros after the rounded figures keep the number the right size; they are place holders, not significant figures.</p>",
+            "<p>Decimal places count digits after the point: $7.3849$ is $7.38$ to 2 d.p. and $7.385$ to 3 d.p.</p>"
+          ]
+        },
+        {
+          "heading": "Place value in real life",
+          "paragraphs": [
+            "<p>News reports often round large numbers. If a district has 1,248,563 people, a report might say \"about 1.2 million\", which is the number to the nearest hundred thousand.</p>",
+            "<p>Standard form makes very large totals easy to compare. A factory that produced 2,465,000 bags one year and 3,120,000 the next made $5\\,585\\,000 \\approx 5.59 \\times 10^6$ bags in the two years (3 s.f.).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Period",
+          "meaning": "A group of three digits in a large number, such as the millions period."
+        },
+        {
+          "term": "Standard form",
+          "meaning": "A number written as $A \\times 10^n$ with $1 \\le A < 10$."
+        },
+        {
+          "term": "Significant figures",
+          "meaning": "Digits counted from the first non-zero digit that show the precision of a number."
+        },
+        {
+          "term": "Decimal places",
+          "meaning": "The number of digits after the decimal point."
+        },
+        {
+          "term": "Skip count",
+          "meaning": "Count forwards or backwards in equal steps."
+        }
+      ],
+      "summary_points": [
+        "Read large numbers period by period: billions, millions, thousands, ones.",
+        "Compare numbers by counting digits, then comparing from the left.",
+        "Standard form is $A \\times 10^n$ with $1 \\le A < 10$.",
+        "When rounding, keep the number's size with place-holder zeros."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How is $2\\,009\\,040\\,000$ written in words?",
+          "options": [
+            "Two billion, nine million, forty thousand",
+            "Two billion, ninety million, forty thousand",
+            "Two million, nine thousand and forty",
+            "Two billion, nine million, four hundred thousand"
+          ],
+          "answer": "Two billion, nine million, forty thousand",
+          "explanation": "Billions: 2; millions: 009; thousands: 040; ones: 000."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 600 in standard form.",
+          "options": [
+            "$6 \\times 10^2$",
+            "$60 \\times 10^1$",
+            "$0.6 \\times 10^3$",
+            "$6 \\times 10^3$"
+          ],
+          "answer": "$6 \\times 10^2$",
+          "explanation": "$A$ must be between 1 and 10, so $A = 6$ and the point moves 2 places."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Counting on in 100,000s from 3,850,000, the next number is 3,950,000.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Adding 100,000 increases the hundred thousands digit by 1."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Round $2\\,345\\,678$ to 3 significant figures.",
+          "options": [],
+          "answer": "2,350,000",
+          "explanation": "The first three figures are 234 and the next digit is 5, so round up to 235 and fill with zeros."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 7.3849 correct to 2 decimal places.",
+          "options": [
+            "7.38",
+            "7.39",
+            "7.385",
+            "7.4"
+          ],
+          "answer": "7.38",
+          "explanation": "The third decimal digit is 4, so the second stays 8."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Standard Form and Significant Figures",
+      "description": "Ten questions on large numbers, standard form and rounding.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number is \"five billion, three hundred and six million, twenty thousand\"?",
+          "options": [
+            "5,306,020,000",
+            "5,360,020,000",
+            "5,306,200,000",
+            "5,036,020,000"
+          ],
+          "answer": "5,306,020,000",
+          "explanation": "Billions 5, millions 306, thousands 020, ones 000.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Count on in 100,000s: 3,850,000; 3,950,000; ___",
+          "options": [
+            "3,960,000",
+            "4,050,000",
+            "4,000,000",
+            "3,105,000"
+          ],
+          "answer": "4,050,000",
+          "explanation": "$3\\,950\\,000 + 100\\,000 = 4\\,050\\,000$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Count back three steps of 500,000 from 6,200,000. Where do you land?",
+          "options": [
+            "5,700,000",
+            "4,700,000",
+            "4,200,000",
+            "5,200,000"
+          ],
+          "answer": "4,700,000",
+          "explanation": "$6\\,200\\,000 - 3 \\times 500\\,000 = 4\\,700\\,000$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which symbol makes this true? $9\\,999\\,999\\,999 \\;\\_\\_\\; 10\\,000\\,000\\,000$",
+          "options": [
+            ">",
+            "<",
+            "=",
+            "≥"
+          ],
+          "answer": "<",
+          "explanation": "The first number has 10 digits and the second has 11.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write $45\\,000\\,000$ in standard form.",
+          "options": [
+            "$4.5 \\times 10^6$",
+            "$4.5 \\times 10^7$",
+            "$45 \\times 10^6$",
+            "$0.45 \\times 10^8$"
+          ],
+          "answer": "$4.5 \\times 10^7$",
+          "explanation": "The point moves 7 places to give 4.5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write $3.02 \\times 10^9$ as an ordinary number.",
+          "options": [
+            "302,000,000",
+            "3,020,000,000",
+            "3,200,000,000",
+            "30,200,000,000"
+          ],
+          "answer": "3,020,000,000",
+          "explanation": "Move the point 9 places to the right.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Round $48\\,762$ to 2 significant figures.",
+          "options": [
+            "48",
+            "48,000",
+            "49,000",
+            "50,000"
+          ],
+          "answer": "49,000",
+          "explanation": "The figures are 4 and 8; the next digit 7 rounds 48 up to 49.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.5"
+        },
+        {
+          "type": "true_false",
+          "prompt": "0.07046 correct to 3 significant figures is 0.0705.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The significant figures are 7, 0, 4 and the next digit 6 rounds 4 up to 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A factory made 2,465,000 bags in one year and 3,120,000 the next. What is the total in standard form, correct to 3 significant figures?",
+          "options": [
+            "$5.58 \\times 10^6$",
+            "$5.59 \\times 10^6$",
+            "$5.6 \\times 10^7$",
+            "$55.9 \\times 10^5$"
+          ],
+          "answer": "$5.59 \\times 10^6$",
+          "explanation": "Total $= 5\\,585\\,000$; to 3 s.f. that is $5\\,590\\,000 = 5.59 \\times 10^6$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.1.6"
+        },
+        {
+          "type": "theory",
+          "prompt": "A district has a population of 1,248,563. (a) Round this to the nearest hundred thousand. (b) Write it in standard form correct to 3 significant figures. (c) How many more people are needed for the population to reach 1,500,000?",
+          "options": [],
+          "answer": "(a) 1,200,000. (b) $1.25 \\times 10^6$. (c) $1\\,500\\,000 - 1\\,248\\,563 = 251\\,437$.",
+          "explanation": "The ten thousands digit 4 rounds down; 1,248,563 to 3 s.f. is 1,250,000; then subtract.",
+          "difficulty": "hard",
+          "keywords": [
+            "1,200,000",
+            "1.25 × 10^6",
+            "251,437"
+          ],
+          "indicator_code": "JHS2.1.1.1.6"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Write $70\\,000$ in standard form.",
+        "options": [
+          "$7 \\times 10^3$",
+          "$7 \\times 10^4$",
+          "$70 \\times 10^3$",
+          "$7 \\times 10^5$"
+        ],
+        "answer": "$7 \\times 10^4$",
+        "explanation": "The point moves 4 places.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many significant figures are in 30,400?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": "3",
+        "explanation": "3, 0 and 4 are significant; the final zeros are place holders.",
+        "round": "general",
+        "time_limit_seconds": 40
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $1.5 \\times 10^3$?",
+        "options": [
+          "150",
+          "1,500",
+          "15,000",
+          "0.0015"
+        ],
+        "answer": "1,500",
+        "explanation": "Move the point 3 places right.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many zeros are in one million?",
+        "options": [],
+        "answer": "6",
+        "explanation": "1,000,000.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$10^5 = ?$",
+        "options": [],
+        "answer": "100,000",
+        "explanation": "1 followed by five zeros.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$12 \\times 10^4$ is in standard form.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "12 is not between 1 and 10; the standard form is $1.2 \\times 10^5$.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "true_false",
+        "prompt": "$3\\,000\\,000\\,000 > 2\\,999\\,999\\,999$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "In the billions place, 3 is greater than 2.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A cocoa cooperative produced 1,047,000 kg of beans one season and 683,000 kg the next. Write the fall in output in standard form.",
+        "options": [],
+        "answer": "$3.64 \\times 10^5$ kg",
+        "explanation": "$1\\,047\\,000 - 683\\,000 = 364\\,000 = 3.64 \\times 10^5$.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_english_1_8_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 1",
+    "topic_title": "Question tags",
+    "content_standard_code": "B4.1.8.2",
+    "indicator_codes": [
+      "B4.1.8.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 36–36)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:54:31.840Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Question Tags",
+      "description": "Use question tags – short questions added to the end of statements – correctly in speech: a negative tag after a positive statement, a positive tag after a negative statement, using the right auxiliary verb.",
+      "objectives": [
+        "Explain what a question tag is.",
+        "Use negative tags after positive statements.",
+        "Use positive tags after negative statements.",
+        "Choose the correct auxiliary verb and pronoun for the tag."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a question tag?",
+          "paragraphs": [
+            "<p>A <strong>question tag</strong> is a short question at the end of a statement. We use it to check information or ask someone to agree.</p><ul><li><em>You are a B4 pupil, <strong>aren't you</strong>?</em></li><li><em>It isn't raining, <strong>is it</strong>?</em></li></ul><p>A tag has two parts: an <strong>auxiliary (helping) verb</strong> and a <strong>pronoun</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "The rule",
+          "paragraphs": [
+            "<p><strong>Positive statement → negative tag</strong><br><strong>Negative statement → positive tag</strong></p><table><tr><th>Statement</th><th>Tag</th></tr><tr><td>She is your sister,</td><td>isn't she?</td></tr><tr><td>They can swim,</td><td>can't they?</td></tr><tr><td>Kofi was late,</td><td>wasn't he?</td></tr><tr><td>You will come,</td><td>won't you?</td></tr><tr><td>We aren't late,</td><td>are we?</td></tr><tr><td>He can't drive,</td><td>can he?</td></tr></table><p>Use the <strong>same auxiliary</strong> as in the statement and a <strong>pronoun</strong> for the subject (Kofi → he; Ama and Esi → they).</p>"
+          ]
+        },
+        {
+          "heading": "When there is no auxiliary",
+          "paragraphs": [
+            "<p>If the statement has no helping verb, use <strong>do, does</strong> or <strong>did</strong>:</p><ul><li><em>You like jollof, <strong>don't you</strong>?</em> (present)</li><li><em>She sells kenkey, <strong>doesn't she</strong>?</em> (he/she/it)</li><li><em>They played well, <strong>didn't they</strong>?</em> (past)</li><li><em>He didn't come, <strong>did he</strong>?</em></li></ul><p>Special cases: <em>I am right, <strong>aren't I</strong>?</em> <em>Let's go, <strong>shall we</strong>?</em></p><p>Intonation: falling ↘ when you are sure and want agreement; rising ↗ when you are really asking.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "question tag",
+          "meaning": "a short question added to the end of a statement"
+        },
+        {
+          "term": "auxiliary verb",
+          "meaning": "a helping verb such as is, can, will, do"
+        },
+        {
+          "term": "positive statement",
+          "meaning": "a statement without 'not'"
+        },
+        {
+          "term": "negative statement",
+          "meaning": "a statement with 'not' or n't"
+        },
+        {
+          "term": "pronoun",
+          "meaning": "a word that replaces a noun, e.g. he, she, they"
+        }
+      ],
+      "summary_points": [
+        "Positive statement → negative tag; negative statement → positive tag.",
+        "Repeat the auxiliary from the statement.",
+        "Use a pronoun for the subject in the tag.",
+        "No auxiliary? Use do, does or did.",
+        "I am… aren't I? Let's… shall we?"
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "You are hungry, ___?",
+          "options": [
+            "aren't you",
+            "are you",
+            "don't you",
+            "isn't it"
+          ],
+          "answer": "aren't you",
+          "explanation": "Positive → negative."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "She can't dance, ___?",
+          "options": [
+            "can she",
+            "can't she",
+            "does she",
+            "is she"
+          ],
+          "answer": "can she",
+          "explanation": "Negative → positive."
+        },
+        {
+          "type": "true_false",
+          "prompt": "'They played well, didn't they?' is correct.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Past → did."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Complete: Kofi likes mangoes, ___?",
+          "options": [],
+          "answer": "doesn't he",
+          "explanation": "No auxiliary → does."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Question Tags",
+      "description": "Ten questions on forming question tags.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "It is hot today, ___?",
+          "options": [
+            "isn't it",
+            "is it",
+            "doesn't it",
+            "aren't it"
+          ],
+          "answer": "isn't it",
+          "explanation": "Positive → negative.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "They aren't at home, ___?",
+          "options": [
+            "are they",
+            "aren't they",
+            "do they",
+            "is it"
+          ],
+          "answer": "are they",
+          "explanation": "Negative → positive.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'You will help me, will you?' is correct.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "won't you.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ama sells oranges, ___?",
+          "options": [
+            "doesn't she",
+            "isn't she",
+            "don't she",
+            "does she"
+          ],
+          "answer": "doesn't she",
+          "explanation": "She → does.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "We went to the beach, ___?",
+          "options": [
+            "didn't we",
+            "don't we",
+            "weren't we",
+            "did we"
+          ],
+          "answer": "didn't we",
+          "explanation": "Past → did.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kwame and Yaw were late, ___?",
+          "options": [
+            "weren't they",
+            "wasn't he",
+            "didn't they",
+            "were they"
+          ],
+          "answer": "weren't they",
+          "explanation": "Plural pronoun.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "I am your friend, ___?",
+          "options": [
+            "aren't I",
+            "amn't I",
+            "isn't I",
+            "am I"
+          ],
+          "answer": "aren't I",
+          "explanation": "Special case.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Let's play, shall we?' is correct.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Let's → shall we.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "He didn't eat, ___?",
+          "options": [
+            "did he",
+            "didn't he",
+            "does he",
+            "is he"
+          ],
+          "answer": "did he",
+          "explanation": "Negative → positive.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.8.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the rule for forming question tags. (b) Add tags to: 'Esi is clever', 'You can't swim', 'They play football', 'He finished his work'. (c) Explain the difference between saying a tag with falling and with rising intonation.",
+          "options": [],
+          "answer": "(a) After a positive statement use a negative tag, and after a negative statement use a positive tag; repeat the auxiliary verb (or use do/does/did if there is none) and use a pronoun for the subject. (b) Esi is clever, isn't she? You can't swim, can you? They play football, don't they? He finished his work, didn't he? (c) Falling intonation shows you are fairly sure and want agreement; rising intonation shows you are not sure and are really asking.",
+          "explanation": "The rule, four correct tags and intonation explanation earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "positive",
+            "negative",
+            "auxiliary",
+            "isn't she",
+            "can you",
+            "don't they",
+            "didn't he"
+          ],
+          "indicator_code": "B4.1.8.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "He is tall, ___?",
+        "options": [
+          "isn't he",
+          "is he",
+          "doesn't he",
+          "wasn't he"
+        ],
+        "answer": "isn't he",
+        "explanation": "Rule.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "You don't like snakes, ___?",
+        "options": [
+          "do you",
+          "don't you",
+          "are you",
+          "did you"
+        ],
+        "answer": "do you",
+        "explanation": "Negative → positive.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The baby can walk, ___?",
+        "options": [
+          "can't she",
+          "can she",
+          "doesn't she",
+          "isn't she"
+        ],
+        "answer": "can't she",
+        "explanation": "Repeat 'can'.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Tag: 'It wasn't you, ___?'",
+        "options": [],
+        "answer": "was it",
+        "explanation": "Negative → positive.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Tag: 'They will come, ___?'",
+        "options": [],
+        "answer": "won't they",
+        "explanation": "will → won't.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "'She sings well, doesn't she?' is correct.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "does.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "'We are ready, are we?' is correct.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "aren't we.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Nobody came, ___? (Hint: 'nobody' makes the statement negative.)",
+        "options": [
+          "did they",
+          "didn't they",
+          "did he",
+          "do they"
+        ],
+        "answer": "did they",
+        "explanation": "Negative meaning → positive tag; nobody → they.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

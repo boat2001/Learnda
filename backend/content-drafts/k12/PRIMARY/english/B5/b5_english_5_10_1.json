@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_english_5_10_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 3",
+    "topic_title": "Spelling",
+    "content_standard_code": "B5.5.10.1",
+    "indicator_codes": [
+      "B5.5.10.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 174–174)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L1.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T13:38:35.456Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Spelling with Phonics Knowledge",
+      "description": "Use phonics knowledge – sound–letter patterns, syllables, digraphs, vowel teams, soft c and g, silent letters and suffix rules – to spell words correctly.",
+      "objectives": [
+        "Break words into syllables and spell each part.",
+        "Choose the right spelling for vowel sounds and digraphs.",
+        "Apply rules for soft c/g, silent letters and doubling.",
+        "Add suffixes using spelling rules (drop e, change y to i, double the consonant)."
+      ],
+      "chunks": [
+        {
+          "heading": "Syllables and sound patterns",
+          "paragraphs": [
+            "<p>Long words are easier to spell in <strong>syllables</strong>: <em>tem-per-a-ture, in-for-ma-tion, re-mem-ber</em>.</p><p>Spell each sound with a pattern you know:</p><ul><li>/eɪ/: <em>a-e (game), ai (rain), ay (day)</em></li><li>/iː/: <em>ee (tree), ea (beach), e-e (theme)</em></li><li>/aɪ/: <em>i-e (time), igh (night), y (cry)</em></li><li>/əʊ/: <em>o-e (home), oa (boat), ow (snow)</em></li><li>/ʃ/ at the end of long words: <em>-tion (station), -sion (television), -cian (musician)</em></li></ul>"
+          ]
+        },
+        {
+          "heading": "Soft c/g, silent letters and doubling",
+          "paragraphs": [
+            "<ul><li><strong>Soft c</strong> (/s/) before e, i, y: <em>centre, circle, bicycle</em>. <strong>Soft g</strong> (/dʒ/): <em>giraffe, energy</em>. Use <strong>-dge</strong> after a short vowel: <em>bridge, badge</em>; <strong>-ge</strong> after a long vowel: <em>cage, huge</em>.</li><li><strong>Silent letters</strong>: <em>k</em>nife, <em>w</em>rite, lam<em>b</em>, <em>h</em>onest, i<em>s</em>land, cas<em>t</em>le, g<em>h</em>ost.</li><li><strong>ck / k</strong>: ck after a short vowel (<em>duck</em>), k after a consonant or long vowel (<em>milk, cake</em>).</li><li><strong>tch / ch</strong>: tch after a short vowel (<em>catch</em>), ch otherwise (<em>reach</em>).</li></ul>"
+          ]
+        },
+        {
+          "heading": "Adding suffixes",
+          "paragraphs": [
+            "<table><tr><th>Rule</th><th>Examples</th></tr><tr><td>Drop final e before a vowel suffix</td><td>make → making, hope → hoped, use → usable</td></tr><tr><td>Keep e before a consonant suffix</td><td>hope → hopeful, care → careless</td></tr><tr><td>Consonant + y → i (except before -ing)</td><td>carry → carried, happy → happiness; carry → carrying</td></tr><tr><td>Double the final consonant (short vowel, one-syllable)</td><td>run → running, stop → stopped, big → bigger</td></tr><tr><td>Just add</td><td>help → helped, play → played</td></tr></table><p><em>Strategy: Say it, break it, spell it, check it.</em></p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "phonics",
+          "meaning": "the link between sounds and letters"
+        },
+        {
+          "term": "syllable",
+          "meaning": "a beat in a word"
+        },
+        {
+          "term": "silent letter",
+          "meaning": "a letter written but not pronounced"
+        },
+        {
+          "term": "vowel team",
+          "meaning": "two vowels that make one sound, e.g. ea, oa"
+        },
+        {
+          "term": "suffix rule",
+          "meaning": "a rule for changing spelling when adding an ending"
+        }
+      ],
+      "summary_points": [
+        "Spell long words syllable by syllable.",
+        "Choose vowel patterns: ai/ay, ee/ea, igh, oa/ow.",
+        "Learn soft c/g, -dge, -tch and silent letters.",
+        "Drop e, change y to i, or double consonants when adding suffixes.",
+        "Say it, break it, spell it, check it."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is spelled correctly?",
+          "options": [
+            "bridge",
+            "brige",
+            "bridj",
+            "bridje"
+          ],
+          "answer": "bridge",
+          "explanation": "-dge after short vowel."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Add -ing to 'make':",
+          "options": [
+            "making",
+            "makeing",
+            "makking",
+            "makin"
+          ],
+          "answer": "making",
+          "explanation": "Drop e."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The 'k' in 'knife' is silent.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Silent letter."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Add -ed to 'stop'.",
+          "options": [],
+          "answer": "stopped",
+          "explanation": "Double p."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Spelling with Phonics",
+      "description": "Ten questions on using phonics rules to spell.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which spelling is correct?",
+          "options": [
+            "station",
+            "stashun",
+            "stasion",
+            "staytion"
+          ],
+          "answer": "station",
+          "explanation": "-tion.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which word has a silent letter?",
+          "options": [
+            "island",
+            "inland",
+            "insect",
+            "infant"
+          ],
+          "answer": "island",
+          "explanation": "Silent s.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "carry + -ed =",
+          "options": [
+            "carried",
+            "carryed",
+            "caried",
+            "carryd"
+          ],
+          "answer": "carried",
+          "explanation": "y → i.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "carry + -ing =",
+          "options": [
+            "carrying",
+            "carriing",
+            "carring",
+            "carryng"
+          ],
+          "answer": "carrying",
+          "explanation": "Keep y before -ing.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "hope + -ful =",
+          "options": [
+            "hopeful",
+            "hopful",
+            "hopefull",
+            "hopeffull"
+          ],
+          "answer": "hopeful",
+          "explanation": "Keep e.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which ending fits a person who plays music: musi___?",
+          "options": [
+            "-cian",
+            "-tion",
+            "-sion",
+            "-shun"
+          ],
+          "answer": "-cian",
+          "explanation": "musician.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Catch' uses -tch because it follows a short vowel.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Rule.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is spelled correctly?",
+          "options": [
+            "temperature",
+            "temprature",
+            "temperatur",
+            "tempreture"
+          ],
+          "answer": "temperature",
+          "explanation": "tem-per-a-ture.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "run + -ing =",
+          "options": [
+            "running",
+            "runing",
+            "runeing",
+            "runnin"
+          ],
+          "answer": "running",
+          "explanation": "Double n.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.5.10.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain three suffix spelling rules with two examples each. (b) Write four words with silent letters and underline the silent letter. (c) Break these into syllables and spell them: information, remember, beautiful. (d) Explain when to use -dge and -ge, with examples.",
+          "options": [],
+          "answer": "(a) Drop final e before a vowel suffix (make → making, use → using); change consonant + y to i except before -ing (happy → happiness, cry → cried); double the final consonant after a short vowel in one-syllable words (big → bigger, hop → hopping). (b) e.g. knee (k), write (w), lamb (b), castle (t). (c) in-for-ma-tion; re-mem-ber; beau-ti-ful. (d) -dge comes right after a short vowel (badge, bridge, hedge); -ge comes after a long vowel or a consonant (cage, huge, large).",
+          "explanation": "Rules with examples, silent letters, syllable breakdowns and the -dge rule earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "drop e",
+            "y to i",
+            "double",
+            "silent",
+            "in-for-ma-tion",
+            "short vowel",
+            "-dge"
+          ],
+          "indicator_code": "B5.5.10.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word has a silent 'w'?",
+        "options": [
+          "write",
+          "wet",
+          "window",
+          "wall"
+        ],
+        "answer": "write",
+        "explanation": "Silent w.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "hope + -ed =",
+        "options": [
+          "hoped",
+          "hopeed",
+          "hopped",
+          "hopd"
+        ],
+        "answer": "hoped",
+        "explanation": "Drop e.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is spelled correctly?",
+        "options": [
+          "badge",
+          "bage",
+          "badj",
+          "bagde"
+        ],
+        "answer": "badge",
+        "explanation": "-dge.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "happy + -ness?",
+        "options": [],
+        "answer": "happiness",
+        "explanation": "y → i.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Silent letter in 'lamb'?",
+        "options": [],
+        "answer": "b",
+        "explanation": "Silent.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "'Duck' uses 'ck' after a short vowel.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Rule.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "'Begining' is spelled correctly.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "beginning.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many syllables in 'information'?",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "2"
+        ],
+        "answer": "4",
+        "explanation": "in-for-ma-tion.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

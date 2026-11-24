@@ -39,13 +39,13 @@ const BLOG_TEMPLATES = [
   },
   {
     id: 'pls',
-    name: 'Personal Learning Space',
+    name: 'My Space',
     category: 'Learning Space',
     tags: 'pls, resources, folders, study groups',
-    title: 'Organize your learning with Personal Learning Space',
+    title: 'Organize your learning with My Space',
     description: 'A template for writing about files, folders, resources, and study organization in Learnda.',
     body: [
-      '<p>Your Personal Learning Space gives every student a cleaner way to keep learning materials, saved content, and study activity organized.</p>',
+      '<p>Your My Space gives every student a cleaner way to keep learning materials, saved content, and study activity organized.</p>',
       '<h2>What belongs in your space</h2>',
       '<p>Describe saved articles, resources, notes, group materials, and revision items.</p>',
       '<h2>How organization improves learning</h2>',
@@ -62,7 +62,7 @@ const BLOG_TEMPLATES = [
     title: 'How contributors can share knowledge and build reputation on Learnda',
     description: 'A creator-focused article for explaining contribution, quality, visibility, and rewards.',
     body: [
-      '<p>Learnda is not only a place to consume learning content. It is also a place for capable students, lecturers, and creators to publish useful work.</p>',
+      '<p>Learnda is not only a place to consume learning content. It is also a place for capable learners, teachers, and creators to publish useful work.</p>',
       '<h2>Who should contribute</h2>',
       '<p>Explain the type of creator or student this is for.</p>',
       '<h2>What good content looks like</h2>',

@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_3_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Constructing angles, triangles and loci",
+    "content_standard_code": "JHS2.3.1.2",
+    "indicator_codes": [
+      "JHS2.3.1.2.1",
+      "JHS2.3.1.2.2",
+      "JHS2.3.1.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 155–159)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:47:56.375Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Constructing Angles, Triangles and Loci",
+      "description": "Construct and bisect angles such as 120°, 105°, 135° and 150°, construct triangles from given conditions, and construct the four basic loci.",
+      "objectives": [
+        "Construct 60° and 90° and use them to build 120°, 135°, 105° and 150°.",
+        "Bisect constructed angles accurately.",
+        "Construct triangles given three sides, or two sides and an angle, or two angles and a side.",
+        "Construct the locus of points from a fixed point, between two points, between two intersecting lines and between two parallel lines."
+      ],
+      "chunks": [
+        {
+          "heading": "Building blocks: 60° and 90°",
+          "paragraphs": [
+            "<p><strong>60°:</strong> draw a line and mark point O. With centre O draw an arc cutting the line at A. With centre A and the <em>same radius</em>, draw an arc cutting the first arc at B. Join OB: angle AOB = 60° (OAB is equilateral).</p>",
+            "<p><strong>90°:</strong> construct the perpendicular at a point on the line, as you did in JHS1.</p>",
+            "<p>Bisecting gives more angles: bisect 60° for 30°, bisect 30° for 15°, and bisect 90° for 45°.</p>"
+          ]
+        },
+        {
+          "heading": "Constructing 120°, 135°, 105° and 150°",
+          "paragraphs": [
+            "<p><strong>120°:</strong> step the 60° arc round twice from A: A to B, then B to C. Angle AOC = 120°.</p>",
+            "<p><strong>135° = 90° + 45°:</strong> construct 90°, then bisect the 90° angle on the other side of the perpendicular (between it and the extended line).</p>",
+            "<p><strong>105° = 90° + 15°:</strong> construct 90° and 120° at the same point; the angle between them is 30°. Bisect it to get 15° and add it to the 90°. (Or $105° = 60° + 45°$.)</p>",
+            "<p><strong>150° = 180° − 30°:</strong> construct 120° from one end of the straight line; the remaining 60° on the other side is bisected to give 30°, and the angle from the first arm is $120° + 30° = 150°$.</p>",
+            "<p>Bisecting these gives $120° \\to 60°$, $135° \\to 67.5°$, $105° \\to 52.5°$ and $150° \\to 75°$.</p>"
+          ]
+        },
+        {
+          "heading": "Constructing triangles",
+          "paragraphs": [
+            "<p><strong>Three sides (SSS):</strong> draw the longest side as the base. Set the compasses to the second length and draw an arc from one end; set them to the third length and draw an arc from the other end. Join the crossing point to both ends.</p>",
+            "<p>Three lengths make a triangle only if each pair adds up to more than the third: 4, 5, 7 works, but 3, 4, 8 does not ($3 + 4 < 8$).</p>",
+            "<p><strong>Two sides and the included angle (SAS)</strong> or <strong>two angles and a side (ASA):</strong> draw the given side, construct the angle(s) at its ends, then measure or complete. You can draw the triangle in any orientation; only the measurements matter.</p>"
+          ]
+        },
+        {
+          "heading": "The four basic loci",
+          "paragraphs": [
+            "<p>A <strong>locus</strong> is the set of all points that obey a rule.</p><ol><li><strong>A fixed distance from a point:</strong> a circle with the point as centre. Points 3 cm from P form a circle of radius 3 cm.</li><li><strong>Equidistant from two points:</strong> the perpendicular bisector of the segment joining them.</li><li><strong>Equidistant from two intersecting lines:</strong> the pair of lines bisecting the angles between them.</li><li><strong>Equidistant from two parallel lines:</strong> a parallel line midway between them. For lines 8 cm apart, it is 4 cm from each.</li></ol>",
+            "<p>Loci answer real questions: a goat tied to a post with a 4 m rope can reach every point inside a circle of radius 4 m; a water tap the same distance from two houses must lie on the perpendicular bisector between them.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Locus (plural loci)",
+          "meaning": "The set of all points that satisfy a given condition."
+        },
+        {
+          "term": "Angle bisector",
+          "meaning": "A line splitting an angle into two equal parts."
+        },
+        {
+          "term": "Perpendicular bisector",
+          "meaning": "The line at right angles through the midpoint of a segment."
+        },
+        {
+          "term": "Triangle inequality",
+          "meaning": "Any two sides of a triangle together are longer than the third side."
+        },
+        {
+          "term": "Included angle",
+          "meaning": "The angle between two given sides."
+        }
+      ],
+      "summary_points": [
+        "Build angles from 60° and 90° by adding and bisecting.",
+        "120° = two 60° steps; 135° = 90° + 45°; 105° = 90° + 15°; 150° = 120° + 30°.",
+        "Check the triangle inequality before constructing from three sides.",
+        "Point → circle; two points → perpendicular bisector; intersecting lines → angle bisectors; parallel lines → midway line."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which construction gives an angle of 60°?",
+          "options": [
+            "Two arcs of the same radius from O and from A, making an equilateral triangle",
+            "Bisecting a straight angle",
+            "Bisecting a right angle",
+            "Drawing a perpendicular"
+          ],
+          "answer": "Two arcs of the same radius from O and from A, making an equilateral triangle",
+          "explanation": "All angles in an equilateral triangle are 60°."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An angle of 120° is bisected. What is each part?",
+          "options": [
+            "30°",
+            "45°",
+            "60°",
+            "240°"
+          ],
+          "answer": "60°",
+          "explanation": "$120 \\div 2 = 60$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The locus of points equidistant from two intersecting lines is the pair of angle bisectors.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Each point on an angle bisector is the same distance from both lines."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "150° is a straight angle minus which angle?",
+          "options": [],
+          "answer": "30°",
+          "explanation": "$180° - 150° = 30°$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which set of lengths can form a triangle?",
+          "options": [
+            "3 cm, 4 cm, 8 cm",
+            "4 cm, 5 cm, 7 cm",
+            "2 cm, 3 cm, 6 cm",
+            "1 cm, 1 cm, 3 cm"
+          ],
+          "answer": "4 cm, 5 cm, 7 cm",
+          "explanation": "$4 + 5 > 7$; in the others the two short sides are too short."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Constructions and Loci",
+      "description": "Ten questions on constructing angles and triangles and on loci.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "To construct 135°, you construct 90° and then add which angle?",
+          "options": [
+            "15°",
+            "30°",
+            "45°",
+            "60°"
+          ],
+          "answer": "45°",
+          "explanation": "$90° + 45° = 135°$; the 45° comes from bisecting a right angle.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An angle of 150° is bisected. What is each part?",
+          "options": [
+            "65°",
+            "70°",
+            "75°",
+            "80°"
+          ],
+          "answer": "75°",
+          "explanation": "$150 \\div 2 = 75$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which method constructs 105°?",
+          "options": [
+            "Construct 90°, then add 15° made by bisecting 30°",
+            "Bisect 120°",
+            "Construct 60° twice",
+            "Bisect 180° and then 90°"
+          ],
+          "answer": "Construct 90°, then add 15° made by bisecting 30°",
+          "explanation": "$90° + 15° = 105°$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An angle of 120° can be constructed by stepping the 60° arc round twice.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$60° + 60° = 120°$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which three lengths CANNOT form a triangle?",
+          "options": [
+            "5 cm, 6 cm, 7 cm",
+            "3 cm, 4 cm, 5 cm",
+            "3 cm, 4 cm, 8 cm",
+            "6 cm, 6 cm, 6 cm"
+          ],
+          "answer": "3 cm, 4 cm, 8 cm",
+          "explanation": "$3 + 4 = 7$, which is less than 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "To construct a triangle with sides 6 cm, 5 cm and 4 cm, after drawing the 6 cm base you should:",
+          "options": [
+            "Draw arcs of 5 cm and 4 cm from the two ends and join to where they cross",
+            "Measure a 60° angle at each end",
+            "Draw a perpendicular at the midpoint",
+            "Draw a circle of radius 6 cm"
+          ],
+          "answer": "Draw arcs of 5 cm and 4 cm from the two ends and join to where they cross",
+          "explanation": "The crossing point is 5 cm from one end and 4 cm from the other.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the locus of points 3 cm from a fixed point P?",
+          "options": [
+            "A circle of radius 3 cm centred at P",
+            "A line 3 cm long",
+            "A square of side 3 cm",
+            "Two parallel lines"
+          ],
+          "answer": "A circle of radius 3 cm centred at P",
+          "explanation": "Every point on the circle is 3 cm from P.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the locus of points equidistant from two fixed points A and B?",
+          "options": [
+            "The perpendicular bisector of AB",
+            "The line AB",
+            "A circle through A and B",
+            "The angle bisector at A"
+          ],
+          "answer": "The perpendicular bisector of AB",
+          "explanation": "Every point on it is the same distance from A and B.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two parallel roads are 8 m apart. Where are the points equidistant from both roads?",
+          "options": [
+            "On a line parallel to both, 4 m from each",
+            "On a circle of radius 8 m",
+            "On a line perpendicular to the roads",
+            "Only at one point"
+          ],
+          "answer": "On a line parallel to both, 4 m from each",
+          "explanation": "The locus is the parallel line midway between them.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Two mango trees, A and B, are 10 m apart. A goat is tied with a 4 m rope to a post P at the midpoint of AB. (a) Describe the locus of points the goat can just reach. (b) Describe the locus of points equidistant from A and B. (c) A water trough must be equidistant from both trees AND within the goat's reach. Describe where it can go.",
+          "options": [],
+          "answer": "(a) A circle of radius 4 m centred at P (the goat can graze anywhere inside it). (b) The perpendicular bisector of AB, which passes through P. (c) On the perpendicular bisector, no more than 4 m from P on either side (a segment 8 m long through P).",
+          "explanation": "Combine the circle locus with the perpendicular bisector locus.",
+          "difficulty": "hard",
+          "keywords": [
+            "circle radius 4 m",
+            "perpendicular bisector of AB",
+            "through P",
+            "within 4 m of P"
+          ],
+          "indicator_code": "JHS2.3.1.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The locus of points 2 cm from a point is a:",
+        "options": [
+          "Square",
+          "Circle",
+          "Straight line",
+          "Triangle"
+        ],
+        "answer": "Circle",
+        "explanation": "All points a fixed distance from a centre form a circle.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Bisecting a right angle gives:",
+        "options": [
+          "30°",
+          "45°",
+          "60°",
+          "90°"
+        ],
+        "answer": "45°",
+        "explanation": "$90 \\div 2 = 45$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which angle is made by bisecting 60°?",
+        "options": [
+          "15°",
+          "20°",
+          "30°",
+          "120°"
+        ],
+        "answer": "30°",
+        "explanation": "$60 \\div 2 = 30$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Half of 135°?",
+        "options": [],
+        "answer": "67.5°",
+        "explanation": "$135 \\div 2 = 67.5$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$90° + 60° = ?$",
+        "options": [],
+        "answer": "150°",
+        "explanation": "Another way to construct 150°.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Lengths of 3 cm, 4 cm and 10 cm can form a triangle.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$3 + 4 < 10$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The perpendicular bisector of AB is the locus of points equidistant from A and B.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "That is its defining property.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A radio mast broadcasts up to 30 km in every direction. Describe the area that receives the signal, and say whether a town 25 km from the mast receives it.",
+        "options": [],
+        "answer": "The inside of a circle of radius 30 km centred on the mast; yes, the town receives it",
+        "explanation": "25 km is less than 30 km, so the town is inside the circle.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

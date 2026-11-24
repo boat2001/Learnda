@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_2_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Algebraic Expressions",
+    "content_standard_code": "B6.2.2.1",
+    "indicator_codes": [
+      "B6.2.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 162–163)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T10:00:57.324Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Algebraic Expressions and Like Terms",
+      "description": "Build on algebraic expressions as phrases with letters, numbers and operations: write expressions from words, collect like terms to simplify, and substitute values to evaluate.",
+      "objectives": [
+        "Identify variables, coefficients, constants and terms in an expression.",
+        "Write algebraic expressions from word statements.",
+        "Simplify expressions by collecting like terms.",
+        "Evaluate expressions by substitution."
+      ],
+      "chunks": [
+        {
+          "heading": "Parts of an expression",
+          "paragraphs": [
+            "<p>In the expression $5x + 3y - 7$:</p><ul><li>The <strong>terms</strong> are $5x$, $3y$ and $-7$.</li><li>$x$ and $y$ are <strong>variables</strong>.</li><li>5 and 3 are <strong>coefficients</strong>.</li><li>−7 is a <strong>constant</strong>.</li></ul><p>An expression has no equals sign. $5x + 3y - 7 = 10$ would be an equation.</p>"
+          ]
+        },
+        {
+          "heading": "Writing and simplifying",
+          "paragraphs": [
+            "<table><tr><th>Words</th><th>Expression</th></tr><tr><td>The sum of a and b</td><td>$a + b$</td></tr><tr><td>Five less than three times p</td><td>$3p - 5$</td></tr><tr><td>Twice the sum of m and 4</td><td>$2(m + 4)$</td></tr><tr><td>The cost of x bananas at 50 pesewas and y oranges at 80 pesewas</td><td>$50x + 80y$</td></tr></table><p><strong>Like terms</strong> have exactly the same variable: $4a$ and $7a$ are like; $4a$ and $4b$ are not.</p><ul><li>$4a + 7a = 11a$</li><li>$9k - 3k + k = 7k$</li><li>$3x + 2y + 5x - y = 8x + y$</li><li>$6m + 4 - 2m + 3 = 4m + 7$</li></ul>"
+          ]
+        },
+        {
+          "heading": "Substitution",
+          "paragraphs": [
+            "<p>Replace each variable with its value, then use BODMAS.</p><p>If $a = 3$ and $b = 5$:</p><ul><li>$4a + b = 12 + 5 = 17$</li><li>$2(a + b) = 2 \\times 8 = 16$</li><li>$ab - a = 15 - 3 = 12$</li><li>$\\tfrac{b + 7}{a} = \\tfrac{12}{3} = 4$</li></ul><p>Problem: A rectangle has length $(x + 5)$ cm and width $x$ cm. Perimeter = $2(x + 5) + 2x = 4x + 10$. When $x = 3$: $4 \\times 3 + 10 = 22$ cm.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "term",
+          "meaning": "a part of an expression separated by + or −"
+        },
+        {
+          "term": "coefficient",
+          "meaning": "the number multiplying a variable"
+        },
+        {
+          "term": "constant",
+          "meaning": "a number term with no variable"
+        },
+        {
+          "term": "like terms",
+          "meaning": "terms with exactly the same variable"
+        },
+        {
+          "term": "simplify",
+          "meaning": "collect like terms to make an expression shorter"
+        },
+        {
+          "term": "substitute",
+          "meaning": "replace a variable with a number"
+        }
+      ],
+      "summary_points": [
+        "Terms are separated by + and −; coefficients multiply variables.",
+        "Only like terms can be added or subtracted.",
+        "Collect x-terms, y-terms and numbers separately.",
+        "Substitute values, then follow BODMAS.",
+        "2(m + 4) means 2 × (m + 4)."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $6p + 2p - 3p$.",
+          "options": [
+            "5p",
+            "11p",
+            "5",
+            "3p"
+          ],
+          "answer": "5p",
+          "explanation": "6 + 2 − 3."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In $8y - 3$, the coefficient of y is:",
+          "options": [
+            "8",
+            "−3",
+            "y",
+            "5"
+          ],
+          "answer": "8",
+          "explanation": "Multiplies y."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$3a + 4b = 7ab$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Unlike terms."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "If x = 4, find $5x - 6$.",
+          "options": [],
+          "answer": "14",
+          "explanation": "20 − 6."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Algebraic Expressions",
+      "description": "Ten questions on writing, simplifying and evaluating expressions.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 'seven more than four times n'.",
+          "options": [
+            "4n + 7",
+            "7n + 4",
+            "4(n + 7)",
+            "11n"
+          ],
+          "answer": "4n + 7",
+          "explanation": "4 × n, then + 7.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $5x + 3 + 2x - 1$.",
+          "options": [
+            "7x + 2",
+            "7x + 4",
+            "9x",
+            "3x + 2"
+          ],
+          "answer": "7x + 2",
+          "explanation": "x-terms and numbers.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$4m$ and $4n$ are like terms.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Different variables.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $3a + 5b - a + 2b$.",
+          "options": [
+            "2a + 7b",
+            "4a + 7b",
+            "9ab",
+            "2a + 3b"
+          ],
+          "answer": "2a + 7b",
+          "explanation": "3a − a; 5b + 2b.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $p = 6$, find $3(p - 2)$.",
+          "options": [
+            "12",
+            "16",
+            "4",
+            "18"
+          ],
+          "answer": "12",
+          "explanation": "3 × 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $x = 2$ and $y = 7$, find $xy + 3x$.",
+          "options": [
+            "20",
+            "14",
+            "27",
+            "17"
+          ],
+          "answer": "20",
+          "explanation": "14 + 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the constant term in $9k - 2m + 11$?",
+          "options": [
+            "11",
+            "9",
+            "−2",
+            "k"
+          ],
+          "answer": "11",
+          "explanation": "No variable.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Pens cost GH₵p each and books GH₵b each. Which expression gives the cost of 3 pens and 2 books?",
+          "options": [
+            "3p + 2b",
+            "5pb",
+            "3b + 2p",
+            "(3 + 2)(p + b)"
+          ],
+          "answer": "3p + 2b",
+          "explanation": "Each item's cost.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A triangle has sides $x$, $x + 2$ and $2x - 1$ cm. What is its perimeter in simplest form?",
+          "options": [
+            "4x + 1",
+            "4x + 3",
+            "3x + 1",
+            "2x + 1"
+          ],
+          "answer": "4x + 1",
+          "explanation": "x + x + 2x; 2 − 1.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.2.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) In $7a - 4b + 9$, name the terms, coefficients and constant. (b) Simplify $8x + 5y - 3x + 2 - y + 6$. (c) A rectangle is $(2n + 3)$ m long and $n$ m wide. Write and simplify an expression for its perimeter, then find it when n = 5.",
+          "options": [],
+          "answer": "(a) Terms: 7a, −4b, 9; coefficients 7 and −4; constant 9. (b) 5x + 4y + 8. (c) P = 2(2n + 3) + 2n = 4n + 6 + 2n = 6n + 6; when n = 5, P = 36 m.",
+          "explanation": "Correct parts, simplification and substitution earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "7a",
+            "−4b",
+            "9",
+            "5x + 4y + 8",
+            "6n + 6",
+            "36 m"
+          ],
+          "indicator_code": "B6.2.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Simplify $x + x + x$.",
+        "options": [
+          "3x",
+          "x³",
+          "3",
+          "x + 3"
+        ],
+        "answer": "3x",
+        "explanation": "Three x's.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Simplify $10y - 4y$.",
+        "options": [
+          "6y",
+          "14y",
+          "6",
+          "40y"
+        ],
+        "answer": "6y",
+        "explanation": "10 − 4.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "If a = 5, $a^2 = $ ?",
+        "options": [
+          "25",
+          "10",
+          "7",
+          "55"
+        ],
+        "answer": "25",
+        "explanation": "5 × 5.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Simplify $2m + 3n + 4m$.",
+        "options": [],
+        "answer": "6m + 3n",
+        "explanation": "Collect m.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "If b = 3, $4b + 1$?",
+        "options": [],
+        "answer": "13",
+        "explanation": "12 + 1.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$2(x + 3) = 2x + 6$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Expand.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$5k - k = 5$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "4k.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ama is a years old. Her brother is 3 years younger and her mother is 4 times Ama's age. Sum of all three ages?",
+        "options": [
+          "6a − 3",
+          "5a + 3",
+          "6a + 3",
+          "4a − 3"
+        ],
+        "answer": "6a − 3",
+        "explanation": "a + (a − 3) + 4a.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

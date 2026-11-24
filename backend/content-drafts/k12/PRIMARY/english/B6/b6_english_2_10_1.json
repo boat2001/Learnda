@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_english_2_10_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 2",
+    "topic_title": "Summarising",
+    "content_standard_code": "B6.2.10.1",
+    "indicator_codes": [
+      "B6.2.10.1.1",
+      "B6.2.10.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 203–203)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T03:23:43.540Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Summarising Passages Orally and in Writing",
+      "description": "Summarise level-appropriate passages orally and in writing by identifying the main points, removing details and examples, combining related ideas and expressing them concisely in your own words.",
+      "objectives": [
+        "Identify the topic sentence and main point of each paragraph.",
+        "Distinguish main points from supporting details and examples.",
+        "Give a clear oral summary in under a minute.",
+        "Write a concise summary in your own words within a word limit."
+      ],
+      "chunks": [
+        {
+          "heading": "Passage: 'The Mosquito Problem'",
+          "paragraphs": [
+            "<p><em>Malaria is one of the most serious diseases in Ghana. It is caused by a tiny parasite carried by female Anopheles mosquitoes. When an infected mosquito bites a person, the parasite enters the blood and attacks the liver and red blood cells. Common symptoms include high fever, headaches, shivering and body pains.</em></p><p><em>Children under five and pregnant women are at the greatest risk. Every year, malaria keeps thousands of children out of school and costs families money for treatment. It also reduces the number of days adults can work.</em></p><p><em>Fortunately, malaria can be prevented and treated. Sleeping under insecticide-treated nets, clearing stagnant water where mosquitoes breed, and wearing long sleeves in the evening all reduce bites. If symptoms appear, people should visit a health facility quickly for testing and treatment. In recent years, a malaria vaccine has also been introduced for young children in some districts.</em></p>"
+          ]
+        },
+        {
+          "heading": "Finding main points",
+          "paragraphs": [
+            "<table><tr><th>Paragraph</th><th>Main point</th><th>Details to leave out</th></tr><tr><td>1</td><td>Malaria is a serious disease spread by mosquitoes.</td><td>Anopheles, liver, red blood cells, list of symptoms</td></tr><tr><td>2</td><td>It mostly affects young children and pregnant women and harms education and work.</td><td>'thousands', 'costs families money'</td></tr><tr><td>3</td><td>It can be prevented and treated.</td><td>long sleeves, details of vaccine</td></tr></table><p>Combine similar ideas: <em>'nets, clearing stagnant water, long sleeves' → 'preventing mosquito bites'</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Oral and written summaries",
+          "paragraphs": [
+            "<p><strong>Oral (about 30 seconds)</strong>: <em>'Malaria is a serious disease in Ghana spread by mosquitoes. It mainly affects young children and pregnant women and keeps people from school and work. But it can be prevented, for example with treated nets, and treated quickly at a clinic.'</em></p><p><strong>Written (no more than 50 words)</strong>: <em>Malaria, spread by mosquitoes, is one of Ghana's most serious diseases. It especially endangers young children and pregnant women, disrupting schooling and work. However, it can be prevented by avoiding mosquito bites and cured through prompt testing and treatment at health facilities.</em> (42 words)</p><p>Checklist: own words ✓ main points only ✓ no new ideas or opinions ✓ within word limit ✓.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "summary",
+          "meaning": "a short account of the main points of a text"
+        },
+        {
+          "term": "concise",
+          "meaning": "brief but complete"
+        },
+        {
+          "term": "paraphrase",
+          "meaning": "express an idea in your own words"
+        },
+        {
+          "term": "word limit",
+          "meaning": "the maximum number of words allowed"
+        },
+        {
+          "term": "supporting detail",
+          "meaning": "a fact or example that explains a main point"
+        }
+      ],
+      "summary_points": [
+        "Find each paragraph's main point.",
+        "Leave out examples, lists and numbers that are only details.",
+        "Combine similar ideas under one general phrase.",
+        "Paraphrase in your own words; add no opinions.",
+        "Keep within the word limit and check against a checklist."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the main point of paragraph 3?",
+          "options": [
+            "Malaria can be prevented and treated",
+            "Wear long sleeves",
+            "Vaccines are new",
+            "Mosquitoes breed in water"
+          ],
+          "answer": "Malaria can be prevented and treated",
+          "explanation": "Topic."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a detail to leave out of a short summary?",
+          "options": [
+            "The parasite attacks red blood cells",
+            "Malaria is serious",
+            "It affects young children most",
+            "It can be prevented"
+          ],
+          "answer": "The parasite attacks red blood cells",
+          "explanation": "Detail."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A summary should include your opinion about malaria.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "No opinions."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which insect spreads malaria?",
+          "options": [],
+          "answer": "The (female Anopheles) mosquito",
+          "explanation": "Passage."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Summarising",
+      "description": "Ten questions on oral and written summaries.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best ORAL summary of paragraph 2?",
+          "options": [
+            "Malaria mostly affects young children and pregnant women and harms school and work.",
+            "Children under five, pregnant women, thousands of children, money, adults, days.",
+            "Malaria is bad.",
+            "I think malaria is terrible."
+          ],
+          "answer": "Malaria mostly affects young children and pregnant women and harms school and work.",
+          "explanation": "Concise.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "About how long should an oral summary of this passage take?",
+          "options": [
+            "About 30 seconds",
+            "About 10 minutes",
+            "About 1 second",
+            "About an hour"
+          ],
+          "answer": "About 30 seconds",
+          "explanation": "Brief.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An oral summary should repeat the passage word for word.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Own words.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Combine 'nets, clearing stagnant water, long sleeves' into one phrase:",
+          "options": [
+            "preventing mosquito bites",
+            "buying clothes",
+            "cleaning houses",
+            "going to school"
+          ],
+          "answer": "preventing mosquito bites",
+          "explanation": "General phrase.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sentence is a good paraphrase of 'Children under five and pregnant women are at the greatest risk'?",
+          "options": [
+            "Young children and expectant mothers are most endangered.",
+            "Children under five and pregnant women are at the greatest risk.",
+            "Everyone is safe.",
+            "Children are five."
+          ],
+          "answer": "Young children and expectant mothers are most endangered.",
+          "explanation": "Own words.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The model written summary has 42 words. The limit was 50. Is it acceptable?",
+          "options": [
+            "Yes, it is within the limit",
+            "No, it is too long",
+            "No, it must be exactly 50",
+            "No, it must be over 100"
+          ],
+          "answer": "Yes, it is within the limit",
+          "explanation": "Word limit.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sentence should NOT appear in a written summary?",
+          "options": [
+            "In my view, the government should do more.",
+            "Malaria is spread by mosquitoes.",
+            "It can be prevented.",
+            "It affects children most."
+          ],
+          "answer": "In my view, the government should do more.",
+          "explanation": "Opinion.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Adding facts not in the passage makes a summary better.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "No new ideas.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the BEST one-sentence summary of the whole passage?",
+          "options": [
+            "Malaria, a serious mosquito-borne disease that mainly harms children and pregnant women, can be prevented and treated.",
+            "Mosquitoes bite people at night.",
+            "Malaria has symptoms like fever.",
+            "Vaccines exist in some districts."
+          ],
+          "answer": "Malaria, a serious mosquito-borne disease that mainly harms children and pregnant women, can be prevented and treated.",
+          "explanation": "All main points.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.2.10.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) List the steps for writing a summary. (b) Write the main point of each paragraph of 'The Mosquito Problem'. (c) Give an oral-style summary of three sentences. (d) Write a summary of the whole passage in not more than 45 words, in your own words, and state its word count.",
+          "options": [],
+          "answer": "(a) Read the whole text; find each paragraph's main point; remove details, examples and lists; combine similar ideas; paraphrase in your own words; check length, accuracy and that no opinions are added. (b) P1: Malaria is a serious mosquito-borne disease. P2: It mainly endangers young children and pregnant women and harms schooling and work. P3: It can be prevented and treated. (c) Malaria is a dangerous disease spread by mosquitoes. It mostly affects young children and pregnant women and stops people from going to school or work. It can be avoided by preventing bites and cured by quick treatment. (d) e.g. Malaria, carried by mosquitoes, is a major disease in Ghana that especially harms young children and pregnant women and disrupts learning and work. It can be prevented by avoiding mosquito bites and treated by visiting a clinic early. (39 words)",
+          "explanation": "Clear steps, accurate main points, a concise oral version and a counted written summary earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "main point",
+            "remove details",
+            "own words",
+            "mosquitoes",
+            "children",
+            "prevented",
+            "treated",
+            "words"
+          ],
+          "indicator_code": "B6.2.10.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Brief but complete:",
+        "options": [
+          "concise",
+          "lengthy",
+          "vague",
+          "random"
+        ],
+        "answer": "concise",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who is at the greatest risk of malaria?",
+        "options": [
+          "Children under five and pregnant women",
+          "Teenagers",
+          "Old men only",
+          "Fishermen"
+        ],
+        "answer": "Children under five and pregnant women",
+        "explanation": "Passage.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where do mosquitoes breed?",
+        "options": [
+          "In stagnant water",
+          "In fire",
+          "In dry sand",
+          "In trees only"
+        ],
+        "answer": "In stagnant water",
+        "explanation": "Passage.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name one symptom of malaria.",
+        "options": [],
+        "answer": "fever (or headache, shivering, body pains)",
+        "explanation": "Passage.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Saying an idea in your own words?",
+        "options": [],
+        "answer": "paraphrase",
+        "explanation": "Definition.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "A malaria vaccine has been introduced for young children in some districts.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Passage.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A summary should be longer than the original passage.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Shorter.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A 180-word passage is summarised to one-quarter of its length. How many words?",
+        "options": [
+          "45",
+          "60",
+          "90",
+          "36"
+        ],
+        "answer": "45",
+        "explanation": "180 ÷ 4.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

@@ -78,7 +78,7 @@ export const getUnitNoun = (levelGroup) => (
 export const FEATURE_GATES = Object.freeze({
   exams: { KINDERGARTEN: 'off', PRIMARY: 'limited', JHS: 'on', SHS: 'on' },
   quizzes: { KINDERGARTEN: 'off', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
-  community: { KINDERGARTEN: 'off', PRIMARY: 'off', JHS: 'limited', SHS: 'limited' },
+  community: { KINDERGARTEN: 'off', PRIMARY: 'limited', JHS: 'limited', SHS: 'limited' },
   messaging: { KINDERGARTEN: 'off', PRIMARY: 'off', JHS: 'off', SHS: 'limited' },
   studyGroups: { KINDERGARTEN: 'off', PRIMARY: 'off', JHS: 'limited', SHS: 'limited' },
   audioLessons: { KINDERGARTEN: 'on', PRIMARY: 'on', JHS: 'on', SHS: 'on' },

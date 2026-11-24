@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_4_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Electrical circuits and calculations",
+    "content_standard_code": "JHS3.4.2.1",
+    "indicator_codes": [
+      "JHS3.4.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 146–146)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:13:39.169Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Electrical Circuits and Calculations",
+      "description": "Show how electrical energy changes into other forms in series and parallel circuits, and calculate current, voltage, resistance and power.",
+      "objectives": [
+        "Identify energy changes in electrical appliances and circuits.",
+        "Compare series and parallel circuits.",
+        "Use $V = IR$ and $P = VI$ in simple calculations.",
+        "Calculate total resistance and current in series and parallel circuits."
+      ],
+      "chunks": [
+        {
+          "heading": "Electrical energy changes",
+          "paragraphs": [
+            "<p>In a circuit, the cell or mains supply provides electrical energy, which components change into other forms:</p><ul><li>Bulb: electrical → light and heat.</li><li>Electric iron, kettle: electrical → heat.</li><li>Fan, blender: electrical → kinetic (and some sound and heat).</li><li>Radio, speaker: electrical → sound.</li><li>Charging a phone: electrical → chemical.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Quantities and formulas",
+          "paragraphs": [
+            "<ul><li><strong>Current</strong> $I$, the flow of charge, in amperes (A), measured with an ammeter in series.</li><li><strong>Voltage (potential difference)</strong> $V$, in volts (V), measured with a voltmeter in parallel.</li><li><strong>Resistance</strong> $R$, opposition to current, in ohms (Ω).</li><li><strong>Power</strong> $P$, rate of energy change, in watts (W).</li></ul><p>$$V = IR \\qquad P = VI$$</p>"
+          ]
+        },
+        {
+          "heading": "Series circuits",
+          "paragraphs": [
+            "<p>Components are connected <strong>one after another</strong> in a single loop.</p><ul><li>The same current flows through every component.</li><li>The supply voltage is shared: $V = V_1 + V_2 + \\dots$</li><li>Total resistance: $R = R_1 + R_2 + \\dots$</li><li>If one bulb blows, the circuit breaks and all go off; adding bulbs makes each dimmer.</li></ul><p><strong>Example:</strong> 2 Ω and 4 Ω in series with a 12 V supply: $R = 6$ Ω, $I = \\dfrac{12}{6} = 2$ A. Voltage across 4 Ω: $2 \\times 4 = 8$ V.</p>"
+          ]
+        },
+        {
+          "heading": "Parallel circuits",
+          "paragraphs": [
+            "<p>Components are on <strong>separate branches</strong> across the same supply.</p><ul><li>Each branch has the full supply voltage.</li><li>The total current is the sum of branch currents: $I = I_1 + I_2 + \\dots$</li><li>For two resistors: $\\dfrac{1}{R} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}$, so the total is <em>less</em> than the smallest one.</li><li>If one bulb blows, the others stay on. Houses are wired in parallel so each appliance has its own switch and full voltage.</li></ul><p><strong>Example:</strong> 6 Ω and 3 Ω in parallel across 6 V: $I_1 = 1$ A, $I_2 = 2$ A, total $3$ A; $R = \\dfrac{6}{3} = 2$ Ω.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Series circuit",
+          "meaning": "Components in a single loop sharing one current."
+        },
+        {
+          "term": "Parallel circuit",
+          "meaning": "Components on separate branches with the same voltage."
+        },
+        {
+          "term": "Ohm's law",
+          "meaning": "$V = IR$ for a resistor at constant temperature."
+        },
+        {
+          "term": "Ammeter",
+          "meaning": "Measures current; connected in series."
+        },
+        {
+          "term": "Voltmeter",
+          "meaning": "Measures voltage; connected in parallel."
+        }
+      ],
+      "summary_points": [
+        "Appliances convert electrical energy into light, heat, sound, kinetic or chemical energy.",
+        "Series: same current, voltages add, $R = R_1 + R_2$.",
+        "Parallel: same voltage, currents add, total $R$ is smaller than either.",
+        "$V = IR$ and $P = VI$."
+      ],
+      "exercises": [
+        {
+          "type": "short_answer",
+          "prompt": "A 3 V cell drives 0.5 A through a bulb. What is the bulb's resistance?",
+          "options": [],
+          "answer": "6 Ω",
+          "explanation": "$R = 3 \\div 0.5$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a series circuit, the current is:",
+          "options": [
+            "The same everywhere",
+            "Different in each component",
+            "Zero",
+            "Greatest at the end"
+          ],
+          "answer": "The same everywhere",
+          "explanation": "One path only."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Houses are wired in parallel.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Each appliance gets full voltage."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An electric fan changes electrical energy mainly into:",
+          "options": [
+            "Kinetic energy",
+            "Chemical energy",
+            "Light energy",
+            "Nuclear energy"
+          ],
+          "answer": "Kinetic energy",
+          "explanation": "The blades move."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find the power of a device using 2 A at 12 V.",
+          "options": [],
+          "answer": "24 W",
+          "explanation": "$P = VI$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Series and Parallel Circuits",
+      "description": "Ten questions, including BECE-style calculations, on energy changes and circuit calculations.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which energy change takes place in an electric kettle?",
+          "options": [
+            "Electrical → heat",
+            "Heat → electrical",
+            "Electrical → chemical",
+            "Sound → electrical"
+          ],
+          "answer": "Electrical → heat",
+          "explanation": "The heating element warms the water.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Resistors of 3 Ω and 5 Ω are in series with a 4 V battery. What is the current?",
+          "options": [
+            "0.5 A",
+            "2 A",
+            "1.25 A",
+            "32 A"
+          ],
+          "answer": "0.5 A",
+          "explanation": "$R = 8$ Ω; $I = 4 \\div 8 = 0.5$ A.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the circuit above (3 Ω and 5 Ω in series, 4 V), what is the voltage across the 5 Ω resistor?",
+          "options": [
+            "2.5 V",
+            "1.5 V",
+            "4 V",
+            "20 V"
+          ],
+          "answer": "2.5 V",
+          "explanation": "$V = 0.5 \\times 5 = 2.5$ V.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Resistors of 4 Ω and 12 Ω are in parallel across 12 V. What is the total current from the supply?",
+          "options": [
+            "4 A",
+            "1 A",
+            "3 A",
+            "0.75 A"
+          ],
+          "answer": "4 A",
+          "explanation": "$12 \\div 4 = 3$ A and $12 \\div 12 = 1$ A; total 4 A.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the combined resistance of 4 Ω and 12 Ω in parallel?",
+          "options": [
+            "3 Ω",
+            "16 Ω",
+            "8 Ω",
+            "48 Ω"
+          ],
+          "answer": "3 Ω",
+          "explanation": "$\\dfrac{1}{R} = \\dfrac{1}{4} + \\dfrac{1}{12} = \\dfrac{4}{12}$, so $R = 3$ Ω.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a series circuit of three bulbs, if one bulb blows the other two stay lit.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The single loop is broken.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How should an ammeter be connected?",
+          "options": [
+            "In series with the component",
+            "In parallel with the component",
+            "Across the battery only",
+            "It is not connected"
+          ],
+          "answer": "In series with the component",
+          "explanation": "Current must flow through it.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bulb takes 0.25 A from a 240 V supply. What is its power?",
+          "options": [
+            "60 W",
+            "960 W",
+            "240 W",
+            "0.001 W"
+          ],
+          "answer": "60 W",
+          "explanation": "$P = 240 \\times 0.25 = 60$ W.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Adding another resistor in parallel decreases the total resistance of a circuit.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It provides an extra path for current.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Two identical bulbs, each of resistance 6 Ω, are connected to a 6 V battery. (a) Calculate the current from the battery when they are in series and when they are in parallel. (b) Which arrangement makes the bulbs brighter? Explain. (c) State two advantages of wiring a house in parallel and the energy change in each bulb.",
+          "options": [],
+          "answer": "(a) Series: $R = 12$ Ω, $I = 6 \\div 12 = 0.5$ A. Parallel: each bulb gets 6 V, so each takes $6 \\div 6 = 1$ A; total current 2 A (combined resistance 3 Ω). (b) Parallel: each bulb has the full 6 V and 1 A (power 6 W each) instead of 3 V and 0.5 A (1.5 W each) in series. (c) Each appliance gets the full mains voltage; appliances can be switched on and off independently, and if one fails the others keep working. Each bulb changes electrical energy into light and heat.",
+          "explanation": "Correct calculations and reasoning.",
+          "difficulty": "hard",
+          "keywords": [
+            "12 Ω",
+            "0.5 A",
+            "1 A each",
+            "2 A total",
+            "parallel brighter",
+            "independent switching",
+            "electrical to light and heat"
+          ],
+          "indicator_code": "JHS3.4.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The unit of resistance is the:",
+        "options": [
+          "Ohm",
+          "Ampere",
+          "Volt",
+          "Watt"
+        ],
+        "answer": "Ohm",
+        "explanation": "Symbol Ω.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A voltmeter is connected:",
+        "options": [
+          "In parallel",
+          "In series",
+          "Anywhere",
+          "Only to the switch"
+        ],
+        "answer": "In parallel",
+        "explanation": "Across the component.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Charging a phone battery converts electrical energy into:",
+        "options": [
+          "Chemical energy",
+          "Sound energy",
+          "Nuclear energy",
+          "Light only"
+        ],
+        "answer": "Chemical energy",
+        "explanation": "Stored in the battery.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "10 Ω and 15 Ω in series?",
+        "options": [],
+        "answer": "25 Ω",
+        "explanation": "Add them.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$I$ when $V = 9$ V and $R = 3$ Ω?",
+        "options": [],
+        "answer": "3 A",
+        "explanation": "$9 \\div 3$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Parallel branches all have the same voltage.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Each is across the supply.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Two 10 Ω resistors in parallel give 20 Ω.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They give 5 Ω.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A 12 V battery is connected to 2 Ω and 10 Ω in series. Find the current and the voltage across the 10 Ω resistor.",
+        "options": [],
+        "answer": "1 A; 10 V",
+        "explanation": "$R = 12$ Ω so $I = 1$ A; $V = 1 \\times 10$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

@@ -34,6 +34,8 @@ const Home = lazy(() => import('./pages/Home'));
 const LearnIndex = lazy(() => import('./pages/learn'));
 const MySpace = lazy(() => import('./pages/MySpace'));
 const Arena = lazy(() => import('./pages/Arena'));
+const ArenaMatch = lazy(() => import('./pages/Arena/ArenaMatch'));
+const ArenaChallenge = lazy(() => import('./pages/Arena/ArenaChallenge'));
 const PracticeIndex = lazy(() => import('./pages/practice'));
 const PracticeDetail = lazy(() => import('./pages/practice/PracticeDetail'));
 const PracticeSession = lazy(() => import('./pages/practice/PracticeSession'));
@@ -538,8 +540,10 @@ function RouteTree() {
                       </ProtectedRoute>
                     } />
 
-                    {/* Arena — learner competitions, in My Space's old nav slot. */}
-                    <Route path="arena" element={<Arena />} />
+                    {/* Arena — timed quiz rounds, in My Space's old nav slot. */}
+                    <Route path="arena" element={<RequireAcademicProfile><Arena /></RequireAcademicProfile>} />
+                    <Route path="arena/match/:matchId" element={<RequireAcademicProfile><ArenaMatch /></RequireAcademicProfile>} />
+                    <Route path="arena/challenge/:code" element={<RequireAcademicProfile><ArenaChallenge /></RequireAcademicProfile>} />
 
                     {/* PLS retired — old URLs redirect to Learn / Practice */}
                     <Route path="pls" element={<PlsRedirect base="/learn" />} />
@@ -558,8 +562,8 @@ function RouteTree() {
 
                     {/* Resources Routes */}
                     <Route path="resources">
-                      <Route index element={<ResourcesIndex />} />
-                      <Route path=":category" element={<ResourceCategory />} />
+                      <Route index element={<RequireAcademicProfile><ResourcesIndex /></RequireAcademicProfile>} />
+                      <Route path=":category" element={<RequireAcademicProfile><ResourceCategory /></RequireAcademicProfile>} />
                     </Route>
 
                     {/* Edutainment retired — its content now lives on Home. */}
@@ -624,7 +628,7 @@ function RouteTree() {
                     <Route path="partnerships" element={<Partnerships />} />
                     <Route path="join" element={<Join />} />
                    <Route path="progress" element={
-                     <ProtectedRoute feature="Progress" message="Sign in to view your progress.">
+                     <ProtectedRoute feature="Progress" message="Sign in to view your progress." requiresAcademicProfile disallowedLevelGroups={['KINDERGARTEN']}>
                        <Progress />
                      </ProtectedRoute>
                    } />

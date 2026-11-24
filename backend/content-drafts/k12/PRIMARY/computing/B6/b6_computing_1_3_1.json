@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_computing_1_3_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 1",
+    "topic_title": "Data, Sources and Usage",
+    "content_standard_code": "B6.1.3.1",
+    "indicator_codes": [
+      "B6.1.3.1.1",
+      "B6.1.3.1.2",
+      "B6.1.3.1.3",
+      "B6.1.3.1.4",
+      "B6.1.3.1.5",
+      "B6.1.3.1.6",
+      "B6.1.3.1.7",
+      "B6.1.3.1.8",
+      "B6.1.3.1.9",
+      "B6.1.3.1.10",
+      "B6.1.3.1.11"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 54–56)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T14:30:44.741Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Data: Types, Sources, Collection and Use",
+      "description": "Work with data from start to finish: recognise data types, find sources online and offline, send and receive data between gadgets, manage desktop users, collect data with the right tools, then arrange, calculate, present and store it – including simple spreadsheet functions.",
+      "objectives": [
+        "Identify data types: integer, float, double, character and string.",
+        "Name sources of data such as email, Skype, SMS and the internet.",
+        "Send and receive information by Bluetooth, infrared, SMS and calls.",
+        "Arrange data in a table and sort it.",
+        "Add and manage user accounts on a desktop.",
+        "Collect data using interviews, questionnaires, observation and case studies.",
+        "Calculate sum, mean, maximum, minimum and mode, including with a spreadsheet.",
+        "Present data in tables and charts and store it safely."
+      ],
+      "chunks": [
+        {
+          "heading": "Data types and sources",
+          "paragraphs": [
+            "<ul><li><strong>Integer</strong> – whole numbers: 25, −8.</li><li><strong>Float / double</strong> – decimals: 3.5, 98.625 (double stores more decimal places).</li><li><strong>Character</strong> – a single letter or symbol: 'A', '#'.</li><li><strong>String</strong> – a group of characters: \"Tamale\".</li><li><strong>Boolean</strong> – True or False.</li></ul><p><strong>Sources of data and information</strong>: the internet (websites, email, Skype and video calls, WhatsApp), SMS, phone calls, radio, TV, newspapers, books, interviews and experiments.</p>"
+          ]
+        },
+        {
+          "heading": "Sending and receiving between gadgets",
+          "paragraphs": [
+            "<ul><li><strong>Bluetooth</strong> – short-range wireless (about 10 m): turn it on in both phones, pair them, choose a photo → Share → Bluetooth → choose the device; the receiver taps <em>Accept</em>.</li><li><strong>Infrared</strong> – invisible light that needs a clear line of sight, used by TV remotes and some old phones.</li><li><strong>SMS</strong>, <strong>phone calls</strong>, <strong>fax</strong> and <strong>radio</strong> also send information.</li><li><strong>Email and messaging apps</strong> send files over the internet.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Managing desktop users",
+          "paragraphs": [
+            "<p>Settings → <strong>Accounts</strong> → <em>Family &amp; other users</em> → <strong>Add account</strong>. Choose an <strong>Administrator</strong> account (can install programs and change settings) or a <strong>Standard</strong> account (can use programs but not change important settings). You can <strong>change account type</strong> or <strong>remove</strong> an account here. Each user should have a password and log out (or switch user) when done.</p>"
+          ]
+        },
+        {
+          "heading": "Collecting and manipulating data",
+          "paragraphs": [
+            "<p><strong>Tools</strong>: interview, questionnaire, observation, case study (studying one person, place or event in depth), listening to radio, reading newspapers.</p><p>Scores of 7 pupils: <strong>12, 15, 9, 15, 18, 11, 7</strong>.</p><ul><li><strong>Sorted</strong>: 7, 9, 11, 12, 15, 15, 18</li><li><strong>Sum</strong>: 87 &nbsp; <strong>Mean</strong>: 87 ÷ 7 ≈ 12.4</li><li><strong>Maximum</strong>: 18 &nbsp; <strong>Minimum</strong>: 7 &nbsp; <strong>Mode</strong>: 15 (appears most)</li></ul><p>In Excel, with scores in A2 to A8: <code>=SUM(A2:A8)</code>, <code>=AVERAGE(A2:A8)</code>, <code>=MAX(A2:A8)</code>, <code>=MIN(A2:A8)</code>, <code>=MODE(A2:A8)</code>. Multiply with <code>*</code> and divide with <code>/</code>, e.g. <code>=B2*C2</code>.</p>"
+          ]
+        },
+        {
+          "heading": "Presenting and storing data",
+          "paragraphs": [
+            "<p><strong>Present</strong> data as a <strong>table</strong> (matrix of rows and columns), <strong>bar chart</strong>, <strong>pie chart</strong>, <strong>line graph</strong> or <strong>pictogram</strong>. In Excel select the data → Insert → Chart.</p><p><strong>Store</strong> data on the hard drive, a USB drive, an external drive, CDs/DVDs or <strong>cloud storage</strong> (Google Drive, OneDrive). Give files clear names, keep a <strong>backup</strong> copy in a second place and use passwords for private data.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "string",
+          "meaning": "a data type made of a group of characters, e.g. a name"
+        },
+        {
+          "term": "Bluetooth",
+          "meaning": "short-range wireless connection between devices"
+        },
+        {
+          "term": "administrator account",
+          "meaning": "a user account that can change settings and install programs"
+        },
+        {
+          "term": "case study",
+          "meaning": "a detailed study of one person, place or event"
+        },
+        {
+          "term": "mode",
+          "meaning": "the value that appears most often"
+        },
+        {
+          "term": "mean",
+          "meaning": "the sum divided by the number of values"
+        },
+        {
+          "term": "backup",
+          "meaning": "an extra copy of data kept in case the original is lost"
+        }
+      ],
+      "summary_points": [
+        "Data types include integer, float, double, character, string and Boolean.",
+        "Bluetooth, infrared, SMS, calls and email send information between gadgets.",
+        "Settings → Accounts adds and manages Administrator and Standard users.",
+        "Sum, mean, max, min and mode summarise data; Excel has functions for each.",
+        "Present data in tables and charts; store it with backups."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "\"Ho\" (a town name) is which data type?",
+          "options": [
+            "string",
+            "integer",
+            "float",
+            "Boolean"
+          ],
+          "answer": "string",
+          "explanation": "A group of characters."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find the mode of 4, 6, 6, 9, 3.",
+          "options": [],
+          "answer": "6",
+          "explanation": "6 appears twice."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A Standard account can install any program and change all settings.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "That needs an Administrator."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which Excel function finds the largest value?",
+          "options": [
+            "=MAX()",
+            "=MIN()",
+            "=SUM()",
+            "=MODE()"
+          ],
+          "answer": "=MAX()",
+          "explanation": "MAX."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Data Types, Sources and Use",
+      "description": "Twelve questions covering data types, sources, sharing, user management, collection, calculation, presentation and storage.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The letter 'K' on its own is stored as which data type?",
+          "options": [
+            "character",
+            "integer",
+            "double",
+            "Boolean"
+          ],
+          "answer": "character",
+          "explanation": "A single symbol.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Mr Asare learns about a workshop from a colleague during a Skype call. Skype here is a:",
+          "options": [
+            "source of information",
+            "data type",
+            "spreadsheet",
+            "printer"
+          ],
+          "answer": "source of information",
+          "explanation": "Internet communication source.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Akosua and Efe want to share a photo between their phones without internet, sitting side by side. Best method:",
+          "options": [
+            "Bluetooth",
+            "Fax",
+            "Radio",
+            "Newspaper"
+          ],
+          "answer": "Bluetooth",
+          "explanation": "Short-range wireless.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Infrared needs a clear line of sight between devices.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It uses light.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Arranging pupils' scores in rows and columns with names down the side and subjects across the top makes a:",
+          "options": [
+            "matrix table",
+            "pie chart",
+            "pictogram",
+            "string"
+          ],
+          "answer": "matrix table",
+          "explanation": "Rows × columns.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The ICT teacher wants pupils to use the lab computer but not install programs. She should give them:",
+          "options": [
+            "Standard accounts",
+            "Administrator accounts",
+            "No passwords",
+            "The teacher's password"
+          ],
+          "answer": "Standard accounts",
+          "explanation": "Standard accounts limit changes.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "To learn how a cocoa farmer's family lives over a whole season, a researcher studies them in depth. This tool is a:",
+          "options": [
+            "case study",
+            "checklist",
+            "pie chart",
+            "fax"
+          ],
+          "answer": "case study",
+          "explanation": "In-depth study of one case.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.6"
+        },
+        {
+          "type": "theory",
+          "prompt": "Name two tools for collecting data and say when each is useful.",
+          "options": [],
+          "answer": "Questionnaire – collecting answers from many people quickly; interview – getting detailed answers from one person; observation – recording what people or things do; case study – studying one example in depth.",
+          "explanation": "Two tools with uses.",
+          "difficulty": "medium",
+          "keywords": [
+            "questionnaire",
+            "interview",
+            "observation",
+            "case study"
+          ],
+          "indicator_code": "B6.1.3.1.7"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In Excel, scores are in B2 to B9. Which formula gives the grand total?",
+          "options": [
+            "=SUM(B2:B9)",
+            "=MAX(B2:B9)",
+            "=B2+B9",
+            "=COUNT(B2)"
+          ],
+          "answer": "=SUM(B2:B9)",
+          "explanation": "SUM adds the range.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.8"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which chart best shows how a class's 40 pupils are split between four houses as parts of a whole?",
+          "options": [
+            "Pie chart",
+            "Line graph",
+            "Sketch map",
+            "Character"
+          ],
+          "answer": "Pie chart",
+          "explanation": "Pie charts show parts of a whole.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.9"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kofi saved his project only on the lab computer, which crashed. What should he have done?",
+          "options": [
+            "Kept a backup on a USB drive or cloud storage",
+            "Printed nothing",
+            "Used a shorter name",
+            "Turned off the screen"
+          ],
+          "answer": "Kept a backup on a USB drive or cloud storage",
+          "explanation": "Backups protect data.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.10"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Weights of bags (kg): 50, 45, 60, 45, 50, 45. What are the minimum and mode?",
+          "options": [
+            "Minimum 45, mode 45",
+            "Minimum 50, mode 60",
+            "Minimum 45, mode 50",
+            "Minimum 60, mode 45"
+          ],
+          "answer": "Minimum 45, mode 45",
+          "explanation": "45 is smallest and appears three times.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.3.1.11"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "True/False values are which data type?",
+        "options": [
+          "Boolean",
+          "string",
+          "float",
+          "character"
+        ],
+        "answer": "Boolean",
+        "explanation": "Boolean.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Bluetooth works over about 10 metres.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Short range.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Mean of 10, 20, 30?",
+        "options": [],
+        "answer": "20",
+        "explanation": "60 ÷ 3.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Excel function for the average:",
+        "options": [
+          "=AVERAGE()",
+          "=MODE()",
+          "=MIN()",
+          "=TOTAL()"
+        ],
+        "answer": "=AVERAGE()",
+        "explanation": "AVERAGE.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Google Drive is a type of cloud storage.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Yes.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Maximum of 14, 9, 21, 17:",
+        "options": [
+          "21",
+          "9",
+          "17",
+          "14"
+        ],
+        "answer": "21",
+        "explanation": "Largest.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In Excel, B2 holds 5 pens and C2 holds GH₵3 each. Total cost formula?",
+        "options": [
+          "=B2*C2",
+          "=B2+C2",
+          "=B2/C2",
+          "=MAX(B2)"
+        ],
+        "answer": "=B2*C2",
+        "explanation": "Multiply quantity by price.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which shows change in temperature over a week best?",
+        "options": [
+          "Line graph",
+          "Pie chart",
+          "Checklist",
+          "String"
+        ],
+        "answer": "Line graph",
+        "explanation": "Change over time.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

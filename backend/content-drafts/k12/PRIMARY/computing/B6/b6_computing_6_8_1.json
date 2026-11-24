@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_computing_6_8_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 3",
+    "topic_title": "Internet of Things (IoT)",
+    "content_standard_code": "B6.6.8.1",
+    "indicator_codes": [
+      "B6.6.8.1.1",
+      "B6.6.8.1.2",
+      "B6.6.8.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 72–72)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T02:46:04.641Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Internet of Things: Hardware, Examples and Terms",
+      "description": "Look closer at the hardware that makes IoT work – microcontrollers, sensors, actuators, gateways and RFID – explore more consumer and industrial examples, and learn common IoT terms and acronyms.",
+      "objectives": [
+        "Describe hardware used in IoT systems.",
+        "Give more consumer and industrial/business IoT examples.",
+        "Explain at least five IoT terms and acronyms."
+      ],
+      "chunks": [
+        {
+          "heading": "Hardware used in IoT",
+          "paragraphs": [
+            "<ul><li><strong>Microcontrollers and single-board computers</strong> – small 'brains' such as <strong>Arduino</strong>, <strong>Raspberry Pi</strong> and <strong>ESP32</strong> that read sensors and control devices.</li><li><strong>Sensors</strong> – temperature, humidity, motion (PIR), light, gas, soil-moisture, GPS.</li><li><strong>Actuators</strong> – motors, relays, valves, buzzers, LEDs that carry out actions.</li><li><strong>Communication modules</strong> – Wi-Fi, Bluetooth, GSM/SIM, LoRa, Zigbee chips.</li><li><strong>Gateways and routers</strong> – collect data from many devices and send it to the internet.</li><li><strong>RFID tags and readers</strong> – identify items by radio, e.g. tagged livestock or library books.</li><li><strong>Power supply</strong> – batteries or small solar panels.</li></ul>"
+          ]
+        },
+        {
+          "heading": "More IoT examples",
+          "paragraphs": [
+            "<table><tr><th>Consumer</th><th>Industrial / business</th></tr><tr><td>Fitness bands that track sleep</td><td>Cold-chain sensors watching vaccine fridges</td></tr><tr><td>Smart plugs that switch appliances by phone</td><td>Fleet tracking for buses and delivery bikes</td></tr><tr><td>Smart doorbell with camera</td><td>Smart poultry houses that control fans and feeders</td></tr><tr><td>Child or pet GPS tracker</td><td>Automatic weather stations for farmers</td></tr><tr><td>Voice assistant controlling lights</td><td>Smart streetlights that dim when roads are empty</td></tr><tr><td>Smart gas-level sensor for an LPG cylinder</td><td>Pipeline and water-tank level monitoring</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "IoT terms and acronyms",
+          "paragraphs": [
+            "<ul><li><strong>IoT</strong> – Internet of Things.</li><li><strong>IIoT</strong> – Industrial Internet of Things (factories, energy, transport).</li><li><strong>M2M</strong> – Machine-to-Machine communication without people.</li><li><strong>RFID</strong> – Radio Frequency Identification.</li><li><strong>NFC</strong> – Near Field Communication (tap-to-pay, very short range).</li><li><strong>BLE</strong> – Bluetooth Low Energy.</li><li><strong>LPWAN</strong> – Low-Power Wide-Area Network, e.g. <strong>LoRaWAN</strong>, for sensors far apart.</li><li><strong>API</strong> – Application Programming Interface, lets apps talk to each other.</li><li><strong>Edge computing</strong> – processing data on or near the device instead of in the cloud.</li><li><strong>Cloud</strong> – internet servers that store and analyse data.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "microcontroller",
+          "meaning": "a tiny computer on a chip that controls a device, e.g. Arduino"
+        },
+        {
+          "term": "gateway",
+          "meaning": "a device that links many IoT devices to the internet"
+        },
+        {
+          "term": "RFID",
+          "meaning": "Radio Frequency Identification – identifying items by radio tags"
+        },
+        {
+          "term": "M2M",
+          "meaning": "machines communicating directly with other machines"
+        },
+        {
+          "term": "IIoT",
+          "meaning": "Industrial Internet of Things"
+        },
+        {
+          "term": "edge computing",
+          "meaning": "processing data near where it is collected"
+        },
+        {
+          "term": "NFC",
+          "meaning": "Near Field Communication – very short-range wireless, e.g. tap-to-pay"
+        }
+      ],
+      "summary_points": [
+        "IoT hardware: microcontrollers, sensors, actuators, communication modules, gateways, RFID and power.",
+        "Consumer IoT serves homes and people; industrial IoT serves farms, health, transport and factories.",
+        "Key terms: IoT, IIoT, M2M, RFID, NFC, BLE, LPWAN, API, edge computing, cloud."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a microcontroller board used in IoT?",
+          "options": [
+            "Arduino",
+            "Excel",
+            "Gmail",
+            "Chrome"
+          ],
+          "answer": "Arduino",
+          "explanation": "Small control board."
+        },
+        {
+          "type": "true_false",
+          "prompt": "NFC works over very short distances, like tap-to-pay.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "A few centimetres."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What does M2M stand for?",
+          "options": [],
+          "answer": "Machine-to-Machine",
+          "explanation": "M2M."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A device that collects data from many sensors and sends it online is a:",
+          "options": [
+            "gateway",
+            "plotter",
+            "keyboard",
+            "speaker"
+          ],
+          "answer": "gateway",
+          "explanation": "Gateway."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: IoT Hardware and Terms",
+      "description": "Nine questions on IoT hardware, examples and acronyms.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which IoT hardware part opens a water valve when it receives a command?",
+          "options": [
+            "Actuator",
+            "Sensor",
+            "Gateway",
+            "RFID tag"
+          ],
+          "answer": "Actuator",
+          "explanation": "It acts.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.6.8.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A farmer tags each cow with a small chip that a reader identifies by radio. This uses:",
+          "options": [
+            "RFID",
+            "HTML",
+            "SQL",
+            "PDF"
+          ],
+          "answer": "RFID",
+          "explanation": "Radio Frequency Identification.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.6.8.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Describe three pieces of hardware used in an IoT system.",
+          "options": [],
+          "answer": "Sensors detect changes such as temperature; microcontrollers like Arduino or Raspberry Pi process data and control devices; actuators such as motors and relays carry out actions; gateways or routers send data to the internet; communication modules like Wi-Fi or GSM; RFID tags and readers.",
+          "explanation": "Any three with roles.",
+          "difficulty": "hard",
+          "keywords": [
+            "sensor",
+            "microcontroller",
+            "actuator",
+            "gateway",
+            "rfid"
+          ],
+          "indicator_code": "B6.6.8.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a consumer IoT example?",
+          "options": [
+            "Smart plug switched by phone",
+            "Vaccine cold-chain monitor",
+            "Bus fleet tracking",
+            "Factory robot sensor"
+          ],
+          "answer": "Smart plug switched by phone",
+          "explanation": "Home use.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.6.8.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A district hospital receives alerts if its vaccine fridge gets too warm. This is:",
+          "options": [
+            "industrial/business IoT",
+            "consumer IoT",
+            "an analogue device",
+            "e-waste"
+          ],
+          "answer": "industrial/business IoT",
+          "explanation": "Used by an organisation.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.6.8.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Smart streetlights that dim when roads are empty are an example of IoT.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Connected and automated.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.6.8.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "IIoT stands for:",
+          "options": [
+            "Industrial Internet of Things",
+            "International Internet of Tools",
+            "Internal Internet of Texts",
+            "Instant Internet of Things"
+          ],
+          "answer": "Industrial Internet of Things",
+          "explanation": "IIoT.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.6.8.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Processing sensor data on the device itself instead of in the cloud is called:",
+          "options": [
+            "edge computing",
+            "cloud printing",
+            "RFID",
+            "spam"
+          ],
+          "answer": "edge computing",
+          "explanation": "Near the edge.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.6.8.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Mention five IoT terms or acronyms and give the meaning of each.",
+          "options": [],
+          "answer": "IoT – Internet of Things; IIoT – Industrial Internet of Things; M2M – machine-to-machine; RFID – Radio Frequency Identification; NFC – Near Field Communication; BLE – Bluetooth Low Energy; LPWAN – Low-Power Wide-Area Network; API – Application Programming Interface.",
+          "explanation": "Any five with meanings.",
+          "difficulty": "hard",
+          "keywords": [
+            "iot",
+            "m2m",
+            "rfid",
+            "nfc",
+            "ble",
+            "lpwan",
+            "iiot",
+            "api"
+          ],
+          "indicator_code": "B6.6.8.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "RFID: Radio Frequency …",
+        "options": [
+          "Identification",
+          "Internet",
+          "Input",
+          "Icon"
+        ],
+        "answer": "Identification",
+        "explanation": "Identification.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Raspberry Pi is a small single-board computer.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Yes.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "BLE means Bluetooth Low …",
+        "options": [
+          "Energy",
+          "Edge",
+          "Ethernet",
+          "Email"
+        ],
+        "answer": "Energy",
+        "explanation": "Energy.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "LPWAN is used for sensors spread over long distances.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Low-power wide-area.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Acronym for machines talking to machines?",
+        "options": [],
+        "answer": "M2M",
+        "explanation": "M2M.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A PIR sensor detects:",
+        "options": [
+          "motion",
+          "smell",
+          "taste",
+          "colour"
+        ],
+        "answer": "motion",
+        "explanation": "Passive infrared motion.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A poultry farm far from Wi-Fi wants sensors online. Best communication module?",
+        "options": [
+          "GSM/SIM module",
+          "Printer cable",
+          "HDMI",
+          "Keyboard"
+        ],
+        "answer": "GSM/SIM module",
+        "explanation": "Uses mobile network.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Tap your card on a reader to pay. Technology?",
+        "options": [
+          "NFC",
+          "LPWAN",
+          "Fax",
+          "SQL"
+        ],
+        "answer": "NFC",
+        "explanation": "Near field.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

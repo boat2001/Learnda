@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_science_3_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Components of an ecosystem",
+    "content_standard_code": "JHS1.3.3.1",
+    "indicator_codes": [
+      "JHS1.3.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 58–58)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T08:06:09.701Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Components of an Ecosystem",
+      "description": "Identify the living and non-living parts of an ecosystem, trace energy through food chains and webs, and describe how organisms interact.",
+      "objectives": [
+        "Define an ecosystem and distinguish biotic from abiotic components.",
+        "Describe the roles of producers, consumers and decomposers.",
+        "Construct food chains and read food webs.",
+        "Describe interactions such as predation, competition, mutualism, parasitism and commensalism."
+      ],
+      "chunks": [
+        {
+          "heading": "What is an ecosystem?",
+          "paragraphs": [
+            "<p>An <strong>ecosystem</strong> is a community of living things interacting with each other and with their non-living surroundings in one area. A pond, a cocoa farm, Kakum rainforest and the Mole savannah are all ecosystems.</p>",
+            "<p><strong>Biotic components</strong> are the living things: plants, animals, fungi and bacteria. <strong>Abiotic components</strong> are the non-living factors: sunlight, water, air, soil, temperature and rainfall. Abiotic factors decide which organisms can live there; for example, few trees grow where rainfall is low.</p>"
+          ]
+        },
+        {
+          "heading": "Producers, consumers and decomposers",
+          "paragraphs": [
+            "<ul><li><strong>Producers</strong> are green plants that make their own food by photosynthesis, using energy from the Sun.</li><li><strong>Consumers</strong> eat other organisms. <em>Primary consumers</em> (herbivores) eat plants; <em>secondary consumers</em> eat herbivores; <em>tertiary consumers</em> eat secondary consumers.</li><li><strong>Decomposers</strong> such as bacteria and fungi break down dead plants, animals and waste, returning nutrients to the soil for producers to use again.</li></ul>",
+            "<p>Without decomposers, dead matter would pile up and nutrients would be locked away.</p>"
+          ]
+        },
+        {
+          "heading": "Food chains and food webs",
+          "paragraphs": [
+            "<p>A <strong>food chain</strong> shows who eats whom; the arrows show the direction energy flows:</p><p>grass → grasshopper → lizard → hawk</p>",
+            "<p>Every food chain begins with a producer, because all the energy first comes from the Sun through plants. Energy is lost at each step (mostly as heat), so chains rarely have more than four or five links.</p>",
+            "<p>Most animals eat more than one kind of food, so food chains link into a <strong>food web</strong>. If one population changes, others in the web are affected: if hawks are hunted out, lizards may increase and eat more grasshoppers.</p>"
+          ]
+        },
+        {
+          "heading": "Interactions between organisms",
+          "paragraphs": [
+            "<ul><li><strong>Predation:</strong> one animal (predator) hunts and eats another (prey): a hawk catching a chick.</li><li><strong>Competition:</strong> organisms struggle for the same limited resource, such as weeds and maize competing for light, water and nutrients.</li><li><strong>Mutualism:</strong> both partners benefit: bees get nectar and flowers get pollinated; bacteria in the root nodules of legumes such as groundnuts fix nitrogen and get food.</li><li><strong>Parasitism:</strong> one benefits and the other is harmed: ticks sucking a cow's blood; tapeworms in the gut.</li><li><strong>Commensalism:</strong> one benefits and the other is not affected: cattle egrets eat insects stirred up by grazing cattle.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Ecosystem",
+          "meaning": "Living things and their non-living surroundings interacting in one area."
+        },
+        {
+          "term": "Biotic",
+          "meaning": "Living parts of an ecosystem."
+        },
+        {
+          "term": "Abiotic",
+          "meaning": "Non-living parts of an ecosystem, such as water and sunlight."
+        },
+        {
+          "term": "Producer",
+          "meaning": "A green plant that makes its own food."
+        },
+        {
+          "term": "Decomposer",
+          "meaning": "An organism that breaks down dead matter and returns nutrients."
+        },
+        {
+          "term": "Mutualism",
+          "meaning": "A relationship in which both organisms benefit."
+        }
+      ],
+      "summary_points": [
+        "Ecosystems have biotic and abiotic components.",
+        "Producers make food; consumers eat; decomposers recycle nutrients.",
+        "Food chains start with a producer; arrows show the flow of energy.",
+        "Interactions include predation, competition, mutualism, parasitism and commensalism."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an abiotic component of an ecosystem?",
+          "options": [
+            "Sunlight",
+            "Grass",
+            "Fungi",
+            "Grasshopper"
+          ],
+          "answer": "Sunlight",
+          "explanation": "It is non-living."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In grass → grasshopper → lizard → hawk, which is the producer?",
+          "options": [
+            "Grass",
+            "Grasshopper",
+            "Lizard",
+            "Hawk"
+          ],
+          "answer": "Grass",
+          "explanation": "Plants make their own food."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Decomposers return nutrients to the soil.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "They break down dead matter."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the relationship in which both organisms benefit.",
+          "options": [],
+          "answer": "Mutualism",
+          "explanation": "For example, bees and flowers."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ticks feeding on a cow is an example of:",
+          "options": [
+            "Parasitism",
+            "Mutualism",
+            "Commensalism",
+            "Competition"
+          ],
+          "answer": "Parasitism",
+          "explanation": "The tick benefits; the cow is harmed."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Ecosystems",
+      "description": "Ten questions on ecosystem components, food chains and interactions.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which group contains only biotic components?",
+          "options": [
+            "Fungi, frogs, grass",
+            "Soil, water, frogs",
+            "Air, grass, rocks",
+            "Sunlight, fungi, rainfall"
+          ],
+          "answer": "Fungi, frogs, grass",
+          "explanation": "All are living.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a food chain, what do the arrows show?",
+          "options": [
+            "The direction energy flows",
+            "Which animal is biggest",
+            "Where animals sleep",
+            "The direction of the wind"
+          ],
+          "answer": "The direction energy flows",
+          "explanation": "From the eaten to the eater.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In grass → grasshopper → lizard → hawk, what is the lizard?",
+          "options": [
+            "Secondary consumer",
+            "Producer",
+            "Primary consumer",
+            "Decomposer"
+          ],
+          "answer": "Secondary consumer",
+          "explanation": "It eats the herbivore.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why does every food chain start with a green plant?",
+          "options": [
+            "Plants capture the Sun's energy to make food",
+            "Plants are the biggest organisms",
+            "Animals cannot see plants",
+            "Plants eat animals"
+          ],
+          "answer": "Plants capture the Sun's energy to make food",
+          "explanation": "All energy enters through producers.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Weeds and maize growing on the same farm show:",
+          "options": [
+            "Competition",
+            "Mutualism",
+            "Commensalism",
+            "Predation"
+          ],
+          "answer": "Competition",
+          "explanation": "They compete for light, water and nutrients.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Cattle egrets eat insects disturbed by grazing cattle, and the cattle are not affected. This is:",
+          "options": [
+            "Commensalism",
+            "Parasitism",
+            "Mutualism",
+            "Competition"
+          ],
+          "answer": "Commensalism",
+          "explanation": "One benefits; the other is unaffected.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Bacteria in the root nodules of groundnut plants and the plants benefit each other.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "This is mutualism: bacteria fix nitrogen and get food.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If all the hawks in an area were hunted, what would most likely happen first?",
+          "options": [
+            "The number of lizards would increase",
+            "The grass would disappear immediately",
+            "Grasshoppers would increase",
+            "Decomposers would die"
+          ],
+          "answer": "The number of lizards would increase",
+          "explanation": "Their predator is removed.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which organisms are decomposers?",
+          "options": [
+            "Bacteria and fungi",
+            "Hawks and eagles",
+            "Grass and trees",
+            "Goats and sheep"
+          ],
+          "answer": "Bacteria and fungi",
+          "explanation": "They break down dead matter.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Consider a cocoa farm ecosystem. (a) Name two biotic and two abiotic components. (b) Construct a food chain of at least three links using organisms found there. (c) Describe one example each of mutualism and parasitism that could occur on the farm.",
+          "options": [],
+          "answer": "(a) Biotic: cocoa trees, insects (also birds, fungi, rats). Abiotic: sunlight, rainfall (also soil, temperature). (b) Example: cocoa leaves → caterpillar → bird (or cocoa pods → rat → snake). (c) Mutualism: insects pollinating cocoa flowers while feeding. Parasitism: a parasitic plant (such as mistletoe) or pests feeding on cocoa trees and harming them.",
+          "explanation": "Correct classification, a valid chain starting with a producer, and correct interaction types.",
+          "difficulty": "hard",
+          "keywords": [
+            "two biotic",
+            "two abiotic",
+            "chain starts with producer",
+            "mutualism example",
+            "parasitism example"
+          ],
+          "indicator_code": "JHS1.3.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A herbivore is a:",
+        "options": [
+          "Primary consumer",
+          "Producer",
+          "Decomposer",
+          "Tertiary consumer"
+        ],
+        "answer": "Primary consumer",
+        "explanation": "It eats plants.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where does all the energy in a food chain come from?",
+        "options": [
+          "The Sun",
+          "The soil",
+          "Water",
+          "Decomposers"
+        ],
+        "answer": "The Sun",
+        "explanation": "Plants capture sunlight.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A lion hunting an antelope is an example of:",
+        "options": [
+          "Predation",
+          "Mutualism",
+          "Parasitism",
+          "Commensalism"
+        ],
+        "answer": "Predation",
+        "explanation": "Predator and prey.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Living parts of an ecosystem are called?",
+        "options": [],
+        "answer": "Biotic components",
+        "explanation": "Non-living parts are abiotic.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Many linked food chains form a?",
+        "options": [],
+        "answer": "Food web",
+        "explanation": "Food chains link into webs.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Soil is a biotic component.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Soil is abiotic (though it contains living organisms).",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Energy is lost at each step of a food chain.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Mostly as heat, which limits chain length.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A farmer sprays a chemical that kills all the fungi and bacteria in his soil. What long-term problem might this cause?",
+        "options": [],
+        "answer": "Dead matter would not decompose, so nutrients would not return to the soil for crops",
+        "explanation": "Decomposers recycle nutrients.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

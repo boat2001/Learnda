@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_english_4_6_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 3",
+    "topic_title": "Paragraph Development",
+    "content_standard_code": "B4.4.6.1",
+    "indicator_codes": [
+      "B4.4.6.1.1",
+      "B4.4.6.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 72–73)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-31T01:16:18.648Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Building a Paragraph",
+      "description": "Write well-organised paragraphs that suit their purpose and reader, with a topic sentence stating the main idea, supporting sentences with details, and a closing sentence.",
+      "objectives": [
+        "Choose a style of writing that fits the reason and the reader.",
+        "Write a topic sentence that states the main idea.",
+        "Add supporting details in a sensible order.",
+        "Find the main idea and the minor details in someone else's paragraph."
+      ],
+      "chunks": [
+        {
+          "heading": "Parts of a paragraph",
+          "paragraphs": [
+            "<p>A <strong>paragraph</strong> is a group of sentences about <strong>one main idea</strong>.</p><ol><li><strong>Topic sentence</strong> – tells the main idea (usually first).</li><li><strong>Supporting sentences</strong> – give details, examples, reasons.</li><li><strong>Concluding sentence</strong> – sums up or ends the paragraph.</li></ol><p><em><u>Market day is the busiest day in our town.</u> Traders arrive before sunrise with baskets of yam, tomatoes and fish. Lorries from nearby villages fill the station. Children help their parents carry goods and call out prices. <u>By evening, the market is quiet again, and everyone goes home tired but happy.</u></em></p>"
+          ]
+        },
+        {
+          "heading": "Main idea and supporting details",
+          "paragraphs": [
+            "<p>In the paragraph above:</p><ul><li><strong>Main idea</strong>: Market day is the busiest day in our town.</li><li><strong>Supporting details (minor ideas)</strong>: traders arrive early; lorries fill the station; children help carry goods.</li></ul><p>All details must be about the main idea. A sentence like <em>'My uncle likes football'</em> would not belong – it is <strong>off-topic</strong>.</p><p>Use linking words to order details: <em>first, also, in addition, next, finally</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Purpose, audience and mode",
+          "paragraphs": [
+            "<table><tr><th>Purpose</th><th>Mode (type)</th><th>Example topic sentence</th></tr><tr><td>to tell a story</td><td>narrative</td><td>Last Saturday, something strange happened on our farm.</td></tr><tr><td>to describe</td><td>descriptive</td><td>Our school compound is green and peaceful.</td></tr><tr><td>to explain</td><td>expository</td><td>There are three ways to keep mosquitoes away.</td></tr><tr><td>to persuade</td><td>argumentative</td><td>Every school should have a library.</td></tr></table><p>Think of your <strong>audience</strong>: classmates (friendly), the headteacher (polite and formal), young children (simple words).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "paragraph",
+          "meaning": "a group of sentences about one main idea"
+        },
+        {
+          "term": "topic sentence",
+          "meaning": "the sentence that states the main idea"
+        },
+        {
+          "term": "supporting details",
+          "meaning": "sentences that explain or give examples"
+        },
+        {
+          "term": "concluding sentence",
+          "meaning": "the sentence that ends the paragraph"
+        },
+        {
+          "term": "mode of writing",
+          "meaning": "the type of writing: narrative, descriptive, expository, argumentative"
+        }
+      ],
+      "summary_points": [
+        "One paragraph = one main idea.",
+        "Topic sentence first, then details, then a closing sentence.",
+        "Details must support the main idea.",
+        "Use linking words to order ideas.",
+        "Choose mode and words for purpose and audience."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The sentence that states the main idea is the:",
+          "options": [
+            "topic sentence",
+            "concluding sentence",
+            "title",
+            "detail"
+          ],
+          "answer": "topic sentence",
+          "explanation": "Main idea."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sentence does NOT belong in a paragraph about market day?",
+          "options": [
+            "My uncle likes football.",
+            "Traders arrive early.",
+            "Lorries fill the station.",
+            "Children help carry goods."
+          ],
+          "answer": "My uncle likes football.",
+          "explanation": "Off-topic."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A narrative paragraph tells a story.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Mode."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "How many main ideas should one paragraph have?",
+          "options": [],
+          "answer": "One",
+          "explanation": "Rule."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Paragraph Development",
+      "description": "Ten questions on organising paragraphs and finding main and supporting ideas.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "'There are three ways to keep mosquitoes away.' This begins which mode of writing?",
+          "options": [
+            "expository (explaining)",
+            "narrative",
+            "poem",
+            "letter"
+          ],
+          "answer": "expository (explaining)",
+          "explanation": "Explains.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Writing to the headteacher, your words should be:",
+          "options": [
+            "polite and formal",
+            "full of slang",
+            "rude",
+            "in a secret code"
+          ],
+          "answer": "polite and formal",
+          "explanation": "Audience.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which linking word shows the last point?",
+          "options": [
+            "finally",
+            "first",
+            "also",
+            "next"
+          ],
+          "answer": "finally",
+          "explanation": "Order.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Every school should have a library' is a good topic sentence for persuading.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Opinion to argue.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Put in order: (A) Then we boiled water. (B) First, we washed the rice. (C) Finally, we served it. (D) Next, we added the rice.",
+          "options": [
+            "B, A, D, C",
+            "A, B, C, D",
+            "C, D, A, B",
+            "D, C, B, A"
+          ],
+          "answer": "B, A, D, C",
+          "explanation": "Sequence words.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the main idea of the market paragraph?",
+          "options": [
+            "Market day is the busiest day in our town.",
+            "Lorries fill the station.",
+            "Children call out prices.",
+            "Traders sell fish."
+          ],
+          "answer": "Market day is the busiest day in our town.",
+          "explanation": "Topic sentence.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a supporting detail in the market paragraph?",
+          "options": [
+            "Traders arrive before sunrise.",
+            "Market day is the busiest day.",
+            "Our town is a town.",
+            "I like school."
+          ],
+          "answer": "Traders arrive before sunrise.",
+          "explanation": "Detail.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Supporting details can be about any topic.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Must support main idea.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'Our compound is green and peaceful. Tall neem trees give shade. Flowers line the path. Birds sing in the morning.' The minor ideas are about:",
+          "options": [
+            "things that make the compound green and peaceful",
+            "the school's history",
+            "the headteacher",
+            "sports day"
+          ],
+          "answer": "things that make the compound green and peaceful",
+          "explanation": "Support main idea.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.6.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name the three parts of a paragraph and say what each does. (b) Write a five-sentence descriptive paragraph about your classroom, underlining the topic sentence. (c) List the main idea and two supporting details from your paragraph.",
+          "options": [],
+          "answer": "(a) Topic sentence – states the main idea; supporting sentences – give details, examples or reasons; concluding sentence – sums up or ends. (b) e.g. My classroom is bright and cheerful (topic). It has four large windows that let in sunlight. Colourful charts of maps and times tables cover the walls. Our desks are arranged in neat rows facing the board. It is a pleasant place to learn. (c) Main idea: my classroom is bright and cheerful. Details: large windows let in sunlight; colourful charts cover the walls.",
+          "explanation": "Parts explained, a well-built paragraph and analysis earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "topic sentence",
+            "supporting",
+            "concluding",
+            "main idea",
+            "details"
+          ],
+          "indicator_code": "B4.4.6.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A group of sentences about one idea:",
+        "options": [
+          "paragraph",
+          "word",
+          "letter",
+          "title"
+        ],
+        "answer": "paragraph",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Writing to persuade is:",
+        "options": [
+          "argumentative",
+          "narrative",
+          "descriptive",
+          "a list"
+        ],
+        "answer": "argumentative",
+        "explanation": "Mode.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The last sentence of a paragraph is usually the:",
+        "options": [
+          "concluding sentence",
+          "topic sentence",
+          "title",
+          "heading"
+        ],
+        "answer": "concluding sentence",
+        "explanation": "Ending.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Mode for telling a story?",
+        "options": [],
+        "answer": "Narrative",
+        "explanation": "Mode.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Linking word for the first point?",
+        "options": [],
+        "answer": "First",
+        "explanation": "Order.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "The topic sentence is often the first sentence.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Usually.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "Off-topic sentences make a paragraph stronger.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Remove them.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A paragraph has 1 topic sentence, 1 concluding sentence and 4 details. How many sentences?",
+        "options": [
+          "6",
+          "5",
+          "4",
+          "7"
+        ],
+        "answer": "6",
+        "explanation": "1 + 4 + 1.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

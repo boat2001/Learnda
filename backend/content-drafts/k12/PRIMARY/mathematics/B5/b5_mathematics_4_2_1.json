@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_4_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Chance and probability",
+    "content_standard_code": "B5.4.2.1",
+    "indicator_codes": [
+      "B5.4.2.1.1",
+      "B5.4.2.1.2",
+      "B5.4.2.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 133–133)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:46:42.871Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Chance and Probability",
+      "description": "Describe the likelihood of an outcome as impossible, unlikely, likely or certain, design experiments with these outcomes, and carry out probability experiments, recording and explaining the results.",
+      "objectives": [
+        "Classify an outcome as impossible, possible (likely or unlikely) or certain.",
+        "Design an experiment where an outcome is impossible, possible or certain.",
+        "Carry out a probability experiment many times and record the outcomes.",
+        "Explain the results of an experiment."
+      ],
+      "chunks": [
+        {
+          "heading": "The language of chance",
+          "paragraphs": [
+            "<table><tr><th>Word</th><th>Meaning</th><th>Example</th></tr><tr><td>Impossible</td><td>cannot happen</td><td>Rolling a 7 on a normal 1–6 dice</td></tr><tr><td>Unlikely</td><td>can happen, but not often</td><td>Picking a red bead from a bag of 1 red and 9 blue</td></tr><tr><td>Even chance</td><td>as likely as not</td><td>A coin landing on heads</td></tr><tr><td>Likely</td><td>will probably happen</td><td>Picking a blue bead from 1 red and 9 blue</td></tr><tr><td>Certain</td><td>will definitely happen</td><td>The sun rising tomorrow; picking a blue bead from a bag of only blue beads</td></tr></table><p>An <strong>outcome</strong> is a possible result. Possible = anything between impossible and certain.</p>"
+          ]
+        },
+        {
+          "heading": "Designing experiments",
+          "paragraphs": [
+            "<p>Use a bag of bottle tops to control the chance of picking yellow:</p><ul><li><strong>Impossible</strong>: put in 10 green tops and no yellow.</li><li><strong>Unlikely</strong>: 2 yellow and 8 green.</li><li><strong>Likely</strong>: 8 yellow and 2 green.</li><li><strong>Certain</strong>: 10 yellow and no green.</li></ul><p>A spinner works the same way: colour 1 of 4 sections red for 'unlikely red'; colour all 4 red for 'certain red'.</p>"
+          ]
+        },
+        {
+          "heading": "Carrying out an experiment",
+          "paragraphs": [
+            "<p>Toss a coin 20 times and record with a tally:</p><table><tr><th>Outcome</th><th>Tally</th><th>Frequency</th></tr><tr><td>Heads</td><td><s>||||</s> <s>||||</s> |</td><td>11</td></tr><tr><td>Tails</td><td><s>||||</s> ||||</td><td>9</td></tr></table><p><strong>Explaining</strong>: heads and tails have an even chance, so we expect about 10 each. We got 11 and 9 – close. With more tosses (100, 200…), the results usually get closer to half and half. Results of small experiments vary.</p><p>Rolling a dice 30 times: each number 1–6 is equally likely, so we expect each about 5 times, but the actual counts will differ a little.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "chance",
+          "meaning": "how likely something is to happen"
+        },
+        {
+          "term": "outcome",
+          "meaning": "a possible result of an experiment"
+        },
+        {
+          "term": "impossible",
+          "meaning": "cannot happen"
+        },
+        {
+          "term": "certain",
+          "meaning": "will definitely happen"
+        },
+        {
+          "term": "likely / unlikely",
+          "meaning": "will probably / probably will not happen"
+        },
+        {
+          "term": "frequency",
+          "meaning": "how many times an outcome happens"
+        }
+      ],
+      "summary_points": [
+        "Impossible → unlikely → even chance → likely → certain.",
+        "Change the contents of a bag or spinner to change the chance.",
+        "Record results in a tally and frequency table.",
+        "Equally likely outcomes give roughly equal counts over many trials.",
+        "Small experiments vary; more trials give steadier results."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Rolling a 0 on a normal dice is:",
+          "options": [
+            "impossible",
+            "certain",
+            "likely",
+            "even chance"
+          ],
+          "answer": "impossible",
+          "explanation": "Faces are 1–6."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bag has 9 red and 1 blue bead. Picking red is:",
+          "options": [
+            "likely",
+            "unlikely",
+            "impossible",
+            "certain"
+          ],
+          "answer": "likely",
+          "explanation": "Most beads are red."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A coin landing on heads has an even chance.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "1 of 2 sides."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "How would you make picking a yellow top certain?",
+          "options": [],
+          "answer": "Put only yellow tops in the bag",
+          "explanation": "No other colour."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Chance and Probability",
+      "description": "Ten questions on likelihood, designing and carrying out experiments.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "It will rain somewhere in Ghana during the rainy season. This is:",
+          "options": [
+            "certain",
+            "impossible",
+            "unlikely",
+            "even chance"
+          ],
+          "answer": "certain",
+          "explanation": "Rainy season.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rolling an even number on a 1–6 dice is:",
+          "options": [
+            "even chance",
+            "unlikely",
+            "impossible",
+            "certain"
+          ],
+          "answer": "even chance",
+          "explanation": "3 of 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Picking a green bead from a bag of only red beads is impossible.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "No green.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which bag makes picking blue UNLIKELY but possible?",
+          "options": [
+            "1 blue, 9 yellow",
+            "10 blue",
+            "0 blue, 10 yellow",
+            "5 blue, 5 yellow"
+          ],
+          "answer": "1 blue, 9 yellow",
+          "explanation": "Possible but rare.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A spinner has 4 equal parts. To make landing on red LIKELY, colour:",
+          "options": [
+            "3 parts red",
+            "1 part red",
+            "0 parts red",
+            "2 parts red"
+          ],
+          "answer": "3 parts red",
+          "explanation": "Most of the spinner.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Putting 6 white and 6 black tops in a bag gives an even chance of picking white.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Equal numbers.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A coin is tossed 40 times. About how many heads do you expect?",
+          "options": [
+            "About 20",
+            "Exactly 40",
+            "About 10",
+            "0"
+          ],
+          "answer": "About 20",
+          "explanation": "Half.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A dice is rolled 60 times. Six came up 13 times. Which is the best explanation?",
+          "options": [
+            "We expect about 10, and small differences are normal",
+            "The dice must be broken",
+            "Six is always the most common",
+            "Every number must appear exactly 10 times"
+          ],
+          "answer": "We expect about 10, and small differences are normal",
+          "explanation": "Results vary.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best way to record the results of 30 spins?",
+          "options": [
+            "A tally and frequency table",
+            "Remember them",
+            "Write only the last spin",
+            "Draw a map"
+          ],
+          "answer": "A tally and frequency table",
+          "explanation": "Clear records.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.2.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Design a bag of 10 bottle tops so that picking a red top is: impossible; unlikely; likely; certain. (b) Describe how you would carry out and record an experiment of picking a top 20 times (putting it back each time). (c) If the bag has 7 red and 3 green and you got 12 reds in 20 picks, explain whether the result makes sense.",
+          "options": [],
+          "answer": "(a) Impossible: 0 red, 10 others; unlikely: e.g. 2 red, 8 others; likely: e.g. 8 red, 2 others; certain: 10 red. (b) Shake the bag, pick one top without looking, record its colour with a tally, put it back, repeat 20 times; then count the frequencies. (c) Red is likely – we expect about 14 reds (7 out of 10). 12 is close, and small experiments vary, so the result makes sense.",
+          "explanation": "A correct design, a fair method and a reasoned explanation earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "0 red",
+            "10 red",
+            "tally",
+            "put it back",
+            "about 14",
+            "vary"
+          ],
+          "indicator_code": "B5.4.2.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A month having 40 days is:",
+        "options": [
+          "impossible",
+          "unlikely",
+          "certain",
+          "likely"
+        ],
+        "answer": "impossible",
+        "explanation": "Max 31.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Getting a number less than 7 on a 1–6 dice is:",
+        "options": [
+          "certain",
+          "likely",
+          "impossible",
+          "even chance"
+        ],
+        "answer": "certain",
+        "explanation": "All faces < 7.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A coin toss has how many outcomes?",
+        "options": [
+          "2",
+          "1",
+          "6",
+          "3"
+        ],
+        "answer": "2",
+        "explanation": "Heads or tails.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many outcomes does a 1–6 dice have?",
+        "options": [],
+        "answer": "6",
+        "explanation": "Faces.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Is rolling a 6 likely or unlikely?",
+        "options": [],
+        "answer": "Unlikely",
+        "explanation": "1 of 6.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Tossing a coin 10 times always gives exactly 5 heads.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Results vary.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "More trials usually give results closer to what we expect.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Results steady out.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A bag has 3 red, 5 blue and 2 white beads. Which colour is most likely to be picked?",
+        "options": [
+          "Blue",
+          "Red",
+          "White",
+          "All equal"
+        ],
+        "answer": "Blue",
+        "explanation": "Most beads.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_3_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Enlargement",
+    "content_standard_code": "JHS3.3.3.1",
+    "indicator_codes": [
+      "JHS3.3.3.1.1",
+      "JHS3.3.3.1.2",
+      "JHS3.3.3.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 239–240)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:37:12.030Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Enlargement",
+      "description": "Recognise enlargements in everyday life, enlarge shapes about a centre by a scale factor, and relate enlargement to similar and congruent shapes.",
+      "objectives": [
+        "Give everyday examples of enlargement and reduction.",
+        "Describe an enlargement by its centre and scale factor.",
+        "Enlarge points and shapes on the coordinate plane and find scale factors.",
+        "Explain why an enlarged image is similar to the object, and when it is congruent."
+      ],
+      "chunks": [
+        {
+          "heading": "Enlargement around us",
+          "paragraphs": [
+            "<p>An <strong>enlargement</strong> changes the size of a shape but keeps its shape. A projector enlarges slides onto a screen; a photocopier set to 150% makes every length 1.5 times as long; a magnifying glass makes print look bigger.</p>",
+            "<p>A <strong>reduction</strong> is an enlargement with a scale factor between 0 and 1: maps, passport photos and scale models of buildings are reductions. A map with scale 1 : 50 000 has scale factor $\\frac{1}{50\\,000}$.</p>"
+          ]
+        },
+        {
+          "heading": "Centre and scale factor",
+          "paragraphs": [
+            "<p>An enlargement is described by its <strong>centre</strong> (the fixed point everything is measured from) and its <strong>scale factor</strong> $k$. Each image point is $k$ times as far from the centre as the object point, along the same line.</p>",
+            "<p>About the origin, $(x, y) \\to (kx, ky)$. With $k = 2$, A(1, 2) maps to A′(2, 4). With $k = \\frac{1}{2}$, (6, 4) maps to (3, 2).</p>",
+            "<p>About another centre, use vectors. Enlarge P(2, 3) by scale factor 3 about C(1, 1): $\\overrightarrow{CP} = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, so $\\overrightarrow{CP'} = \\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}$ and P′ = (4, 7).</p>"
+          ]
+        },
+        {
+          "heading": "Finding the scale factor and centre",
+          "paragraphs": [
+            "<p>Scale factor $= \\frac{\\text{image length}}{\\text{object length}}$. A side of 3 cm that becomes 9 cm gives $k = 3$.</p>",
+            "<p>To find the centre, draw straight lines through each pair of matching points (A to A′, B to B′). They all meet at the centre of enlargement.</p>",
+            "<p>Lengths are multiplied by $k$, but <strong>areas are multiplied by $k^2$</strong>. A triangle of area $6 \\text{ cm}^2$ enlarged by scale factor 3 has area $6 \\times 9 = 54 \\text{ cm}^2$.</p>"
+          ]
+        },
+        {
+          "heading": "Similar and congruent shapes",
+          "paragraphs": [
+            "<p>An enlargement keeps all angles the same and multiplies all lengths by the same factor, so the image is always <strong>similar</strong> to the object.</p>",
+            "<p>The image is <strong>congruent</strong> to the object only when the size does not change, that is when $k = 1$ (or $k = -1$, which turns the shape upside down).</p>",
+            "<p>Triangle A(1, 1), B(3, 1), C(1, 2) enlarged by 2 about O gives A′(2, 2), B′(6, 2), C′(2, 4). AB = 2 and A′B′ = 4; the angles are unchanged, so the triangles are similar but not congruent.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Enlargement",
+          "meaning": "A transformation that changes size but not shape."
+        },
+        {
+          "term": "Centre of enlargement",
+          "meaning": "The fixed point from which distances are multiplied."
+        },
+        {
+          "term": "Scale factor",
+          "meaning": "The number $k$ every length is multiplied by."
+        },
+        {
+          "term": "Reduction",
+          "meaning": "An enlargement with $0 < k < 1$, making a shape smaller."
+        },
+        {
+          "term": "Similar",
+          "meaning": "Same shape, with lengths in the same ratio."
+        }
+      ],
+      "summary_points": [
+        "Describe an enlargement by its centre and scale factor.",
+        "About O: $(x, y) \\to (kx, ky)$.",
+        "Lengths × $k$, areas × $k^2$.",
+        "Images are always similar; congruent only when $k = \\pm 1$."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which point does not move in an enlargement?",
+          "options": [
+            "The centre of enlargement",
+            "The origin, always",
+            "The largest vertex",
+            "Every vertex"
+          ],
+          "answer": "The centre of enlargement",
+          "explanation": "Distances are measured from it, so it stays fixed."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Enlarge (3, −1) by scale factor 2 about the origin.",
+          "options": [
+            "(6, −2)",
+            "(5, 1)",
+            "(6, 2)",
+            "(1.5, −0.5)"
+          ],
+          "answer": "(6, −2)",
+          "explanation": "Multiply both coordinates by 2."
+        },
+        {
+          "type": "true_false",
+          "prompt": "When a shape is enlarged by scale factor $k$, its area is multiplied by $k$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Area is multiplied by $k^2$."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A photocopier is set to 150%. A line 8 cm long is copied. How long is the copy?",
+          "options": [],
+          "answer": "12 cm",
+          "explanation": "$8 \\times 1.5 = 12$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an everyday example of enlargement?",
+          "options": [
+            "A projector showing a slide on a screen",
+            "A door turning on its hinges",
+            "A drawer sliding out",
+            "A mirror image"
+          ],
+          "answer": "A projector showing a slide on a screen",
+          "explanation": "The picture keeps its shape but becomes larger."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Enlargement",
+      "description": "Ten questions, including BECE-style items, on enlargement, scale factor and similarity.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is an example of enlargement?",
+          "options": [
+            "Making a bigger photocopy of a picture",
+            "Sliding a book across a table",
+            "Spinning a wheel",
+            "Seeing yourself in a mirror"
+          ],
+          "answer": "Making a bigger photocopy of a picture",
+          "explanation": "The picture keeps its shape and gets bigger.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A map has a scale of 1 : 50 000. What kind of enlargement turns the real land into the map?",
+          "options": [
+            "A reduction with scale factor less than 1",
+            "An enlargement with scale factor 50 000",
+            "A rotation",
+            "A translation"
+          ],
+          "answer": "A reduction with scale factor less than 1",
+          "explanation": "Real lengths are multiplied by $\\frac{1}{50\\,000}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Enlarge A(1, 2) by scale factor 2 about the origin.",
+          "options": [
+            "(2, 4)",
+            "(3, 4)",
+            "(1, 4)",
+            "(0.5, 1)"
+          ],
+          "answer": "(2, 4)",
+          "explanation": "$(kx, ky) = (2, 4)$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A side of 3 cm becomes 9 cm after an enlargement. What is the scale factor?",
+          "options": [
+            "3",
+            "6",
+            "$\\frac{1}{3}$",
+            "27"
+          ],
+          "answer": "3",
+          "explanation": "$9 \\div 3$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Enlarge P(2, 3) by scale factor 3 about the centre C(1, 1).",
+          "options": [
+            "(4, 7)",
+            "(6, 9)",
+            "(3, 6)",
+            "(5, 8)"
+          ],
+          "answer": "(4, 7)",
+          "explanation": "$\\overrightarrow{CP} = (1, 2)$; tripled is (3, 6); add to C.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A triangle of area 6 cm² is enlarged by scale factor 3. What is the area of the image?",
+          "options": [
+            "18 cm²",
+            "36 cm²",
+            "54 cm²",
+            "216 cm²"
+          ],
+          "answer": "54 cm²",
+          "explanation": "Area × $3^2 = 9$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An enlargement with scale factor $\\frac{1}{2}$ makes the shape smaller.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Every length is halved.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A shape is enlarged by scale factor 2. The object and image are:",
+          "options": [
+            "Similar but not congruent",
+            "Congruent but not similar",
+            "Both similar and congruent",
+            "Neither similar nor congruent"
+          ],
+          "answer": "Similar but not congruent",
+          "explanation": "Same angles, different size.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For which scale factor is the image congruent to the object?",
+          "options": [
+            "$k = 1$",
+            "$k = 2$",
+            "$k = \\frac{1}{2}$",
+            "$k = 0$"
+          ],
+          "answer": "$k = 1$",
+          "explanation": "Only then do the lengths stay the same.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Triangle ABC has vertices A(1, 1), B(3, 1) and C(1, 2). (a) Find the image A′B′C′ under an enlargement of scale factor 2 about the origin. (b) Compare AB with A′B′, and the areas of the two triangles. (c) Explain whether the triangles are similar, congruent, or both.",
+          "options": [],
+          "answer": "(a) A′(2, 2), B′(6, 2), C′(2, 4). (b) AB = 2, A′B′ = 4 (doubled). Area ABC $= \\frac{1}{2} \\times 2 \\times 1 = 1$; area A′B′C′ $= \\frac{1}{2} \\times 4 \\times 2 = 4$ (× $2^2$). (c) Similar, because the angles are equal and all sides are doubled; not congruent, because the sizes differ.",
+          "explanation": "Lengths × $k$, areas × $k^2$; enlargement gives similar shapes.",
+          "difficulty": "hard",
+          "keywords": [
+            "(2, 2), (6, 2), (2, 4)",
+            "AB = 2, A′B′ = 4",
+            "area 1 and 4",
+            "similar not congruent"
+          ],
+          "indicator_code": "JHS3.3.3.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Enlarge (4, 6) by scale factor $\\frac{1}{2}$ about the origin.",
+        "options": [
+          "(2, 3)",
+          "(8, 12)",
+          "(4.5, 6.5)",
+          "(3.5, 5.5)"
+        ],
+        "answer": "(2, 3)",
+        "explanation": "Halve both coordinates.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Lengths are tripled by an enlargement. Areas are multiplied by:",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "27"
+        ],
+        "answer": "9",
+        "explanation": "$3^2 = 9$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which everyday item usually shows a reduction?",
+        "options": [
+          "A map",
+          "A magnifying glass",
+          "A cinema screen",
+          "A microscope"
+        ],
+        "answer": "A map",
+        "explanation": "Real distances are shrunk.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A 5 cm line is enlarged by scale factor 4. New length?",
+        "options": [],
+        "answer": "20 cm",
+        "explanation": "$5 \\times 4$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Side 12 cm becomes 4 cm. Scale factor?",
+        "options": [],
+        "answer": "$\\frac{1}{3}$",
+        "explanation": "$4 \\div 12$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "An enlargement changes the angles of a shape.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Angles stay the same; only lengths change.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Lines joining matching points of an object and its image meet at the centre of enlargement.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "That is how the centre is found.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A photograph 10 cm by 15 cm is enlarged so the shorter side is 25 cm. What is the longer side, and how many times larger is the area?",
+        "options": [],
+        "answer": "37.5 cm; 6.25 times",
+        "explanation": "$k = 2.5$; $15 \\times 2.5 = 37.5$; area × $2.5^2 = 6.25$.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

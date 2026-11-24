@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_3_3_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Measuring and classifying angles",
+    "content_standard_code": "B5.3.3.3",
+    "indicator_codes": [
+      "B5.3.3.3.1",
+      "B5.3.3.3.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 124–125)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:43:40.798Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Measuring and Classifying Angles",
+      "description": "Find angles in the environment that are equal to, smaller than or bigger than a right angle, measure angles with a protractor, and classify them as acute, right, obtuse or reflex.",
+      "objectives": [
+        "Identify angles in the environment and compare them with a right angle.",
+        "Measure angles accurately with a protractor.",
+        "Classify angles as acute, right, obtuse, straight or reflex.",
+        "Estimate an angle before measuring it."
+      ],
+      "chunks": [
+        {
+          "heading": "Angles around us",
+          "paragraphs": [
+            "<p>An <strong>angle</strong> is the amount of turn between two lines that meet at a point (the <em>vertex</em>). We measure angles in <strong>degrees (°)</strong>.</p><p>A <strong>right angle</strong> is a quarter turn: 90°. Check with the corner of a book or a folded paper 'right-angle tester'.</p><table><tr><th>Compared with a right angle</th><th>Examples in the environment</th></tr><tr><td>Equal to (90°)</td><td>corner of a door, window, exercise book, floor tile</td></tr><tr><td>Less than (acute)</td><td>tip of a slice of pizza, the roof peak of many houses, scissors slightly open</td></tr><tr><td>More than (obtuse)</td><td>an open laptop leaned back, a reclining chair, clock hands at 4 o'clock</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Using a protractor",
+          "paragraphs": [
+            "<ol><li>Place the centre point of the protractor exactly on the vertex.</li><li>Line up the zero line (baseline) with one arm of the angle.</li><li>Read the scale where the other arm crosses. Use the scale that starts at 0 on the arm you lined up.</li></ol><p>Tip: estimate first. If the angle looks less than a right angle, the answer must be less than 90°; this stops you reading the wrong scale (e.g. 40° vs 140°).</p><p>For angles bigger than 180°, measure the smaller angle on the other side and subtract from 360°: if the small angle is 70°, the reflex angle is $360 - 70 = 290°$.</p>"
+          ]
+        },
+        {
+          "heading": "Classifying angles",
+          "paragraphs": [
+            "<table><tr><th>Type</th><th>Size</th><th>Example</th></tr><tr><td>Acute</td><td>more than 0°, less than 90°</td><td>35°, 80°</td></tr><tr><td>Right</td><td>exactly 90°</td><td>90°</td></tr><tr><td>Obtuse</td><td>more than 90°, less than 180°</td><td>120°, 165°</td></tr><tr><td>Straight</td><td>exactly 180°</td><td>a straight line</td></tr><tr><td>Reflex</td><td>more than 180°, less than 360°</td><td>210°, 300°</td></tr></table><p>A full turn is 360°.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "angle",
+          "meaning": "the amount of turn between two lines meeting at a point"
+        },
+        {
+          "term": "vertex",
+          "meaning": "the point where the two arms of an angle meet"
+        },
+        {
+          "term": "protractor",
+          "meaning": "a tool for measuring angles in degrees"
+        },
+        {
+          "term": "acute angle",
+          "meaning": "an angle less than 90°"
+        },
+        {
+          "term": "obtuse angle",
+          "meaning": "an angle between 90° and 180°"
+        },
+        {
+          "term": "reflex angle",
+          "meaning": "an angle between 180° and 360°"
+        }
+      ],
+      "summary_points": [
+        "A right angle is 90° – a quarter turn.",
+        "Acute < 90° < obtuse < 180° < reflex < 360°.",
+        "Put the protractor's centre on the vertex and the baseline on one arm.",
+        "Estimate first so you read the correct scale.",
+        "Reflex angle = 360° − the smaller angle."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "An angle of 125° is:",
+          "options": [
+            "obtuse",
+            "acute",
+            "reflex",
+            "right"
+          ],
+          "answer": "obtuse",
+          "explanation": "Between 90° and 180°."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which object has a right angle?",
+          "options": [
+            "Corner of a door",
+            "Slice of pizza tip",
+            "A wide-open fan",
+            "A straight road"
+          ],
+          "answer": "Corner of a door",
+          "explanation": "90°."
+        },
+        {
+          "type": "true_false",
+          "prompt": "An angle of 200° is reflex.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "More than 180°."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "The small angle is 40°. What is the reflex angle on the other side?",
+          "options": [],
+          "answer": "320°",
+          "explanation": "360 − 40."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Measuring and Classifying Angles",
+      "description": "Ten questions on angles in the environment, protractor use and classification.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The angle at the tip of a triangular flag looks smaller than the corner of a book. It is:",
+          "options": [
+            "less than a right angle",
+            "equal to a right angle",
+            "more than a right angle",
+            "a straight angle"
+          ],
+          "answer": "less than a right angle",
+          "explanation": "Acute.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which angle in the classroom is most likely larger than a right angle?",
+          "options": [
+            "An open door pushed far back",
+            "The corner of the chalkboard",
+            "The corner of a desk",
+            "The corner of a tile"
+          ],
+          "answer": "An open door pushed far back",
+          "explanation": "Wide turn.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The corner of an exercise book is a right angle.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "90°.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where must the protractor's centre point go?",
+          "options": [
+            "On the vertex",
+            "On the end of an arm",
+            "Anywhere on the line",
+            "Outside the angle"
+          ],
+          "answer": "On the vertex",
+          "explanation": "Correct placement.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An angle looks acute. Reading the protractor you see both 50° and 130°. Which is correct?",
+          "options": [
+            "50°",
+            "130°",
+            "180°",
+            "90°"
+          ],
+          "answer": "50°",
+          "explanation": "Acute must be < 90°.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Classify 90°.",
+          "options": [
+            "Right",
+            "Acute",
+            "Obtuse",
+            "Reflex"
+          ],
+          "answer": "Right",
+          "explanation": "Exactly 90°.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which list is in order from smallest to largest angle type?",
+          "options": [
+            "acute, right, obtuse, straight, reflex",
+            "right, acute, obtuse, reflex, straight",
+            "obtuse, acute, right, reflex",
+            "reflex, straight, obtuse, right, acute"
+          ],
+          "answer": "acute, right, obtuse, straight, reflex",
+          "explanation": "Size order.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An angle of 179° is a straight angle.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Obtuse; straight is exactly 180°.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The hands of a clock at 3 o'clock make 90°. At 2 o'clock they make 60°. What type of angle is the larger angle between the hands at 2 o'clock?",
+          "options": [
+            "Reflex (300°)",
+            "Obtuse (120°)",
+            "Right (90°)",
+            "Acute (60°)"
+          ],
+          "answer": "Reflex (300°)",
+          "explanation": "360 − 60.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.3.3.3.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name one object in your school with an angle equal to, one less than and one greater than a right angle. (b) Explain step by step how to measure an angle of about 70° with a protractor and how to avoid reading the wrong scale. (c) Classify these angles: 15°, 90°, 145°, 180°, 250°.",
+          "options": [],
+          "answer": "(a) e.g. equal: corner of the chalkboard; less: tip of a set square's 45° corner or a roof peak; greater: an open door or a reclining chair. (b) Put the centre of the protractor on the vertex, line the baseline up with one arm, read where the other arm crosses using the scale that starts at 0 on that arm; since the angle looks acute, choose the reading under 90° (70°, not 110°). (c) 15° acute; 90° right; 145° obtuse; 180° straight; 250° reflex.",
+          "explanation": "Valid examples, correct steps and five classifications earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "chalkboard",
+            "vertex",
+            "baseline",
+            "acute",
+            "obtuse",
+            "reflex"
+          ],
+          "indicator_code": "B5.3.3.3.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A full turn is:",
+        "options": [
+          "360°",
+          "180°",
+          "90°",
+          "270°"
+        ],
+        "answer": "360°",
+        "explanation": "Full circle.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Classify 30°.",
+        "options": [
+          "Acute",
+          "Obtuse",
+          "Right",
+          "Reflex"
+        ],
+        "answer": "Acute",
+        "explanation": "< 90°.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Classify 310°.",
+        "options": [
+          "Reflex",
+          "Obtuse",
+          "Straight",
+          "Acute"
+        ],
+        "answer": "Reflex",
+        "explanation": "> 180°.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many degrees in a straight line?",
+        "options": [],
+        "answer": "180°",
+        "explanation": "Half turn.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Two right angles make?",
+        "options": [],
+        "answer": "180°",
+        "explanation": "90 + 90.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A quarter turn is 90°.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "360 ÷ 4.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "An obtuse angle is smaller than an acute angle.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Obtuse is bigger.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Angles on a straight line are 65° and x. What is x and what type is it?",
+        "options": [
+          "115°, obtuse",
+          "25°, acute",
+          "295°, reflex",
+          "115°, reflex"
+        ],
+        "answer": "115°, obtuse",
+        "explanation": "180 − 65.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

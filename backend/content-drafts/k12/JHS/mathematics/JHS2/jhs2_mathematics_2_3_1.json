@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_2_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Linear inequalities",
+    "content_standard_code": "JHS2.2.3.1",
+    "indicator_codes": [
+      "JHS2.2.3.1.1",
+      "JHS2.2.3.1.2",
+      "JHS2.2.3.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 151–152)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:45:59.619Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Linear Inequalities",
+      "description": "Write word problems as inequalities, solve linear inequalities, and list solution sets in given domains.",
+      "objectives": [
+        "Translate word problems into linear inequalities, and inequalities into words.",
+        "Solve linear inequalities in one variable, reversing the sign when multiplying or dividing by a negative number.",
+        "Show solutions on a number line.",
+        "List solution sets in given domains such as whole numbers or integers."
+      ],
+      "chunks": [
+        {
+          "heading": "Inequality symbols and words",
+          "paragraphs": [
+            "<table><tr><th>Symbol</th><th>Meaning</th><th>Common words</th></tr><tr><td>$&lt;$</td><td>less than</td><td>below, fewer than</td></tr><tr><td>$&gt;$</td><td>greater than</td><td>more than, above</td></tr><tr><td>$\\le$</td><td>less than or equal to</td><td>at most, not more than, maximum</td></tr><tr><td>$\\ge$</td><td>greater than or equal to</td><td>at least, not less than, minimum</td></tr></table>",
+            "<p>\"A number increased by 5 is at least 12\" becomes $x + 5 \\ge 12$. \"Tickets cost GH₵25 each and the budget is GH₵200\" becomes $25n \\le 200$.</p>",
+            "<p>Going the other way, $2x - 1 < 9$ can be read: \"one less than twice a number is less than 9\".</p>"
+          ]
+        },
+        {
+          "heading": "Solving inequalities",
+          "paragraphs": [
+            "<p>Solve an inequality like an equation: do the same to both sides.</p><p>$3x - 4 < 11 \\Rightarrow 3x < 15 \\Rightarrow x < 5$</p><p>$2(x + 1) \\le 3x - 4 \\Rightarrow 2x + 2 \\le 3x - 4 \\Rightarrow 6 \\le x$, i.e. $x \\ge 6$</p>",
+            "<p><strong>One important difference:</strong> when you multiply or divide both sides by a <em>negative</em> number, reverse the inequality sign. $-2x > 6$: divide by −2 and flip: $x < -3$.</p>",
+            "<p>Why? $2 < 5$, but multiplying by −1 gives $-2$ and $-5$, and $-2 > -5$. The order reverses.</p>"
+          ]
+        },
+        {
+          "heading": "Number lines",
+          "paragraphs": [
+            "<p>Show solutions on a number line. An <strong>open circle</strong> means the number is not included ($<$ or $>$); a <strong>filled circle</strong> means it is included ($\\le$ or $\\ge$). Draw an arrow in the direction of the solutions.</p>",
+            "<p>For $x > 3$: open circle at 3, arrow to the right. For $x \\le -1$: filled circle at −1, arrow to the left.</p>",
+            "<p>A double inequality such as $-2 < x \\le 3$ is shown as a segment from an open circle at −2 to a filled circle at 3.</p>"
+          ]
+        },
+        {
+          "heading": "Solution sets in a domain",
+          "paragraphs": [
+            "<p>The <strong>domain</strong> tells you which numbers are allowed. List the members of the domain that satisfy the inequality.</p><ul><li>$x < 5$, $x$ a whole number: $\\{0, 1, 2, 3, 4\\}$.</li><li>$-2 < x \\le 3$, $x$ an integer: $\\{-1, 0, 1, 2, 3\\}$.</li><li>$x \\le 2$, $x$ a natural number: $\\{1, 2\\}$.</li></ul>",
+            "<p><strong>Real problem:</strong> with a budget of GH₵200 and tickets at GH₵25, $25n \\le 200$ gives $n \\le 8$. The domain is whole numbers, so the group can buy 0 to 8 tickets.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Inequality",
+          "meaning": "A statement that one quantity is greater or less than another."
+        },
+        {
+          "term": "Solution set",
+          "meaning": "The set of all values that make an inequality true."
+        },
+        {
+          "term": "Domain",
+          "meaning": "The set of numbers the variable may take."
+        },
+        {
+          "term": "Integer",
+          "meaning": "A whole number that may be negative, zero or positive."
+        },
+        {
+          "term": "Open/closed circle",
+          "meaning": "Number-line marks showing a value is excluded/included."
+        }
+      ],
+      "summary_points": [
+        "\"At least\" is $\\ge$; \"at most\" is $\\le$.",
+        "Solve inequalities like equations, doing the same to both sides.",
+        "Reverse the sign when multiplying or dividing by a negative number.",
+        "List only the domain values that satisfy the inequality."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which symbol means \"at most\"?",
+          "options": [
+            "$<$",
+            "$>$",
+            "$\\le$",
+            "$\\ge$"
+          ],
+          "answer": "$\\le$",
+          "explanation": "At most means less than or equal to."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $2x + 1 \\ge 9$.",
+          "options": [
+            "$x \\ge 4$",
+            "$x \\le 4$",
+            "$x \\ge 5$",
+            "$x > 4$"
+          ],
+          "answer": "$x \\ge 4$",
+          "explanation": "$2x \\ge 8$, so $x \\ge 4$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "On a number line, $x > 3$ is shown with an open circle at 3.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "3 itself is not included."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Solve $5 - x < 2$.",
+          "options": [],
+          "answer": "$x > 3$",
+          "explanation": "$-x < -3$; divide by −1 and reverse: $x > 3$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "List the solution set of $x \\le 2$ where $x$ is a natural number.",
+          "options": [
+            "$\\{0, 1, 2\\}$",
+            "$\\{1, 2\\}$",
+            "$\\{1\\}$",
+            "$\\{2, 3, 4, \\ldots\\}$"
+          ],
+          "answer": "$\\{1, 2\\}$",
+          "explanation": "Natural numbers start at 1."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Linear Inequalities",
+      "description": "Ten questions on forming, solving and listing solutions of inequalities.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which inequality means \"a number increased by 5 is at least 12\"?",
+          "options": [
+            "$x + 5 > 12$",
+            "$x + 5 \\ge 12$",
+            "$x + 5 \\le 12$",
+            "$5x \\ge 12$"
+          ],
+          "answer": "$x + 5 \\ge 12$",
+          "explanation": "\"At least\" means $\\ge$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Tickets cost GH₵25 each and a club can spend at most GH₵200. Which inequality fits the number of tickets $n$?",
+          "options": [
+            "$25n \\le 200$",
+            "$25n \\ge 200$",
+            "$n + 25 \\le 200$",
+            "$25n < 200$"
+          ],
+          "answer": "$25n \\le 200$",
+          "explanation": "Total cost must not exceed 200.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $x + 7 > 10$.",
+          "options": [
+            "$x > 3$",
+            "$x > 17$",
+            "$x < 3$",
+            "$x \\ge 3$"
+          ],
+          "answer": "$x > 3$",
+          "explanation": "Subtract 7 from both sides.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $3x - 4 < 11$.",
+          "options": [
+            "$x < 5$",
+            "$x > 5$",
+            "$x < \\frac{7}{3}$",
+            "$x < 15$"
+          ],
+          "answer": "$x < 5$",
+          "explanation": "$3x < 15$, so $x < 5$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $-2x > 6$.",
+          "options": [
+            "$x > -3$",
+            "$x < -3$",
+            "$x > 3$",
+            "$x < 3$"
+          ],
+          "answer": "$x < -3$",
+          "explanation": "Divide by −2 and reverse the sign.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When both sides of an inequality are multiplied by a negative number, the inequality sign must be reversed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "For example $2 < 5$ but $-2 > -5$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $2(x + 1) \\le 3x - 4$.",
+          "options": [
+            "$x \\le 6$",
+            "$x \\ge 6$",
+            "$x \\ge -6$",
+            "$x \\le -2$"
+          ],
+          "answer": "$x \\ge 6$",
+          "explanation": "$2x + 2 \\le 3x - 4$ gives $6 \\le x$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "List the solution set of $x < 5$ where $x$ is a whole number.",
+          "options": [
+            "$\\{1, 2, 3, 4\\}$",
+            "$\\{0, 1, 2, 3, 4\\}$",
+            "$\\{0, 1, 2, 3, 4, 5\\}$",
+            "$\\{5, 6, 7, \\ldots\\}$"
+          ],
+          "answer": "$\\{0, 1, 2, 3, 4\\}$",
+          "explanation": "Whole numbers include 0; 5 is not included.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "List the integers that satisfy $-2 < x \\le 3$.",
+          "options": [
+            "$\\{-2, -1, 0, 1, 2\\}$",
+            "$\\{-1, 0, 1, 2, 3\\}$",
+            "$\\{-2, -1, 0, 1, 2, 3\\}$",
+            "$\\{0, 1, 2, 3\\}$"
+          ],
+          "answer": "$\\{-1, 0, 1, 2, 3\\}$",
+          "explanation": "−2 is excluded and 3 is included.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Ama has GH₵120. She buys a school bag for GH₵45 and wants to buy exercise books at GH₵8 each with the rest. (a) Write an inequality for the number of books $n$. (b) Solve it. (c) List the possible numbers of books and state the largest.",
+          "options": [],
+          "answer": "(a) $45 + 8n \\le 120$. (b) $8n \\le 75$, so $n \\le 9.375$. (c) $n$ is a whole number: $\\{0, 1, 2, \\ldots, 9\\}$; she can buy at most 9 books.",
+          "explanation": "Total spending must not exceed 120; only whole books can be bought.",
+          "difficulty": "hard",
+          "keywords": [
+            "45 + 8n ≤ 120",
+            "n ≤ 9.375",
+            "whole numbers 0 to 9",
+            "9 books"
+          ],
+          "indicator_code": "JHS2.2.3.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Solve $\\frac{x}{3} < 4$.",
+        "options": [
+          "$x < \\frac{4}{3}$",
+          "$x < 7$",
+          "$x < 12$",
+          "$x > 12$"
+        ],
+        "answer": "$x < 12$",
+        "explanation": "Multiply both sides by 3.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the smallest integer that satisfies $x > 2.5$?",
+        "options": [
+          "2",
+          "2.5",
+          "3",
+          "4"
+        ],
+        "answer": "3",
+        "explanation": "3 is the first integer above 2.5.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the largest integer that satisfies $x < -1$?",
+        "options": [
+          "−1",
+          "0",
+          "−2",
+          "1"
+        ],
+        "answer": "−2",
+        "explanation": "−1 itself is excluded.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Solve $x + 2 > 5$.",
+        "options": [],
+        "answer": "$x > 3$",
+        "explanation": "Subtract 2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Solve $4x \\le 20$.",
+        "options": [],
+        "answer": "$x \\le 5$",
+        "explanation": "Divide by 4.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$-3 > -1$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "−3 is further left on the number line, so it is smaller.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "If $x \\ge 4$, then 4 is in the solution set.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$\\ge$ includes the boundary value.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A goods lift can carry at most 600 kg. The operator weighs 80 kg and each bag of cement weighs 50 kg. What is the greatest number of bags the lift can carry with the operator?",
+        "options": [],
+        "answer": "10 bags",
+        "explanation": "$80 + 50n \\le 600$ gives $n \\le 10.4$, so at most 10 whole bags.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_3_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "2-D and 3-D shapes",
+    "content_standard_code": "B6.3.1.1",
+    "indicator_codes": [
+      "B6.3.1.1.1",
+      "B6.3.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 165–166)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T10:00:58.833Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Rectangular and Triangular Prisms",
+      "description": "Identify rectangular and triangular prisms in the classroom and community, describe their faces, edges and vertices, and construct them from their nets.",
+      "objectives": [
+        "Identify rectangular and triangular prisms in the environment.",
+        "Describe the faces, edges and vertices of each prism.",
+        "Recognise and draw nets of prisms.",
+        "Construct prisms by folding their nets."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a prism?",
+          "paragraphs": [
+            "<p>A <strong>prism</strong> is a 3-D shape with two identical, parallel ends (bases) joined by rectangular faces. It has the same cross-section all along its length.</p><table><tr><th>Property</th><th>Rectangular prism (cuboid)</th><th>Triangular prism</th></tr><tr><td>Faces</td><td>6 (all rectangles)</td><td>5 (2 triangles, 3 rectangles)</td></tr><tr><td>Edges</td><td>12</td><td>9</td></tr><tr><td>Vertices</td><td>8</td><td>6</td></tr></table><p>Check: faces + vertices − edges = 2 for both (6 + 8 − 12 = 2; 5 + 6 − 9 = 2).</p>"
+          ]
+        },
+        {
+          "heading": "Prisms around us",
+          "paragraphs": [
+            "<ul><li><strong>Rectangular prisms</strong>: a chalk box, a brick, a textbook, a shoebox, a classroom, a container on a lorry, a sugar cube.</li><li><strong>Triangular prisms</strong>: a tent, a slice of cheese, the roof of many houses, a triangular chocolate box, a wedge used to hold a door, a glass prism.</li></ul><p>Look at the ends: if they are rectangles it is a rectangular prism; if they are triangles it is a triangular prism.</p>"
+          ]
+        },
+        {
+          "heading": "Nets and construction",
+          "paragraphs": [
+            "<p>A <strong>net</strong> is a flat shape that folds up to make a 3-D shape.</p><ul><li>Net of a cuboid: 6 rectangles – a row of 4 (front, side, back, side) with one rectangle above and one below. There are other arrangements that also work.</li><li>Net of a triangular prism: 3 rectangles in a row with a triangle attached to the top and bottom of one rectangle.</li></ul><p><strong>To construct</strong>:</p><ol><li>Draw the net accurately on card with a ruler.</li><li>Add small tabs on some edges for gluing.</li><li>Cut out, score along the fold lines, fold and glue.</li></ol><p>Check a net: imagine folding – no faces should overlap and none should be missing.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "prism",
+          "meaning": "a 3-D shape with two identical parallel bases joined by rectangles"
+        },
+        {
+          "term": "face",
+          "meaning": "a flat surface of a solid"
+        },
+        {
+          "term": "edge",
+          "meaning": "where two faces meet"
+        },
+        {
+          "term": "vertex (vertices)",
+          "meaning": "a corner where edges meet"
+        },
+        {
+          "term": "net",
+          "meaning": "a flat pattern that folds into a 3-D shape"
+        },
+        {
+          "term": "cross-section",
+          "meaning": "the shape you see when you slice across a solid"
+        }
+      ],
+      "summary_points": [
+        "A prism has the same cross-section along its length.",
+        "Cuboid: 6 faces, 12 edges, 8 vertices.",
+        "Triangular prism: 5 faces, 9 edges, 6 vertices.",
+        "Bricks and boxes are rectangular prisms; tents and roofs are triangular prisms.",
+        "Fold a net to build a prism; check that no faces overlap."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many faces does a triangular prism have?",
+          "options": [
+            "5",
+            "6",
+            "9",
+            "3"
+          ],
+          "answer": "5",
+          "explanation": "2 triangles + 3 rectangles."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which object is a rectangular prism?",
+          "options": [
+            "A brick",
+            "A tent",
+            "A ball",
+            "A cone"
+          ],
+          "answer": "A brick",
+          "explanation": "Six rectangular faces."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A cuboid has 12 edges.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "4 + 4 + 4."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "How many shapes are in the net of a cuboid?",
+          "options": [],
+          "answer": "6 rectangles",
+          "explanation": "One per face."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Prisms and Nets",
+      "description": "Ten questions on identifying prisms and constructing them from nets.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which object is a triangular prism?",
+          "options": [
+            "A camping tent",
+            "A chalk box",
+            "A football",
+            "A tin of milk"
+          ],
+          "answer": "A camping tent",
+          "explanation": "Triangular ends.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A shipping container on a lorry is a:",
+          "options": [
+            "rectangular prism",
+            "triangular prism",
+            "cylinder",
+            "pyramid"
+          ],
+          "answer": "rectangular prism",
+          "explanation": "Box shape.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The roof part of many houses is shaped like a triangular prism.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Triangular ends.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many vertices does a triangular prism have?",
+          "options": [
+            "6",
+            "5",
+            "8",
+            "9"
+          ],
+          "answer": "6",
+          "explanation": "3 at each end.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How do you tell a rectangular prism from a triangular prism?",
+          "options": [
+            "Look at the shape of its two ends",
+            "Count only its corners",
+            "Check its colour",
+            "Measure its height"
+          ],
+          "answer": "Look at the shape of its two ends",
+          "explanation": "The base shape names the prism.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which shapes make the net of a triangular prism?",
+          "options": [
+            "2 triangles and 3 rectangles",
+            "6 rectangles",
+            "4 triangles",
+            "1 triangle and 4 rectangles"
+          ],
+          "answer": "2 triangles and 3 rectangles",
+          "explanation": "5 faces.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A net has 4 rectangles in a row and 1 rectangle above the second one. What is missing to make a cuboid?",
+          "options": [
+            "One more rectangle below a face in the row",
+            "A triangle",
+            "Two circles",
+            "Nothing"
+          ],
+          "answer": "One more rectangle below a face in the row",
+          "explanation": "Needs 6 faces.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Tabs are added to a net so the edges can be glued together.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "For construction.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A cuboid box is 10 cm × 6 cm × 4 cm. How many rectangles of 10 cm × 6 cm are in its net?",
+          "options": [
+            "2",
+            "4",
+            "1",
+            "6"
+          ],
+          "answer": "2",
+          "explanation": "Top and bottom.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.3.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name two rectangular prisms and two triangular prisms found in your school or community. (b) Copy and complete: rectangular prism – faces, edges, vertices; triangular prism – faces, edges, vertices. (c) Describe how to draw and build a triangular prism from a net.",
+          "options": [],
+          "answer": "(a) e.g. rectangular: a brick, a chalk box, a classroom block; triangular: a tent, a house roof, a door wedge. (b) Rectangular: 6 faces, 12 edges, 8 vertices. Triangular: 5 faces, 9 edges, 6 vertices. (c) Draw 3 rectangles side by side (all the same length) and attach a triangle to the top and bottom of the middle rectangle, with sides matching the rectangle widths; add tabs; cut out; fold along the lines; glue the tabs.",
+          "explanation": "Valid examples, correct counts and clear construction steps earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "brick",
+            "tent",
+            "6 faces",
+            "12 edges",
+            "5 faces",
+            "9 edges",
+            "net"
+          ],
+          "indicator_code": "B6.3.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Vertices of a cuboid?",
+        "options": [
+          "8",
+          "6",
+          "12",
+          "4"
+        ],
+        "answer": "8",
+        "explanation": "Corners.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Edges of a triangular prism?",
+        "options": [
+          "9",
+          "6",
+          "12",
+          "5"
+        ],
+        "answer": "9",
+        "explanation": "3 + 3 + 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A flat pattern that folds into a solid is a:",
+        "options": [
+          "net",
+          "face",
+          "edge",
+          "prism"
+        ],
+        "answer": "net",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Faces of a cuboid?",
+        "options": [],
+        "answer": "6",
+        "explanation": "All rectangles.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Shape of the ends of a tent?",
+        "options": [],
+        "answer": "Triangle",
+        "explanation": "Triangular prism.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A cube is a special rectangular prism.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "All faces squares.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A ball is a prism.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "No flat faces.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "For any prism, faces + vertices − edges = ?",
+        "options": [
+          "2",
+          "0",
+          "1",
+          "4"
+        ],
+        "answer": "2",
+        "explanation": "Euler's rule.",
+        "round": "problem",
+        "time_limit_seconds": 35
+      }
+    ]
+  }
+}

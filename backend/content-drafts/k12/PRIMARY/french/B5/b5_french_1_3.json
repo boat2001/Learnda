@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_french_1_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "french",
+    "subject_name": "French",
+    "learning_unit_key": "PRIMARY:french",
+    "term": "Term 1",
+    "topic_title": "Présenter quelqu’un",
+    "content_standard_code": "B5.1.3",
+    "indicator_codes": [
+      "B5.1.3.1.1",
+      "B5.1.3.2.1",
+      "B5.1.3.2.2",
+      "B5.1.3.3.1",
+      "B5.1.3.3.2",
+      "B5.1.3.4.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "FRENCH B4 – B6 (pages 59–60)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T03:15:43.675Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Présenter quelqu'un: Presenting a Person in Detail",
+      "description": "Present another person in French with his or her age, occupation, address, likes and preferences; read how characters are introduced in a story and a simple biography; and write a postcard presenting someone.",
+      "objectives": [
+        "Understand a text in which someone is presented.",
+        "Present someone by giving age, occupation and address.",
+        "Present someone's likes and preferences.",
+        "Read the presentation of a story character and a simple biography.",
+        "Write a postcard presenting someone."
+      ],
+      "chunks": [
+        {
+          "heading": "Using il / elle with details",
+          "paragraphs": [
+            "<p><em>Je te présente ma cousine. Elle s'appelle Afua. <strong>Elle a</strong> douze ans. <strong>Elle est</strong> élève à Kumasi. <strong>Elle habite</strong> à Bantama. <strong>Elle aime</strong> chanter et <strong>elle préfère</strong> le jus d'orange.</em></p><p><em>Voici mon oncle Yaw. Il a quarante ans. Il est mécanicien. Il habite à Tema. Il adore le football mais il n'aime pas la télé.</em></p>"
+          ]
+        },
+        {
+          "heading": "Characters in a story",
+          "paragraphs": [
+            "<p>Stories often begin by presenting a character:</p><p><em>Il était une fois un petit garçon qui s'appelait Kweku Ananse. Il avait dix ans et il habitait dans un village près de la forêt. Il était très malin et il aimait les histoires.</em></p><p><strong>Il était une fois</strong> = Once upon a time. <strong>s'appelait / avait / habitait</strong> = was called / had / lived (past).</p>"
+          ]
+        },
+        {
+          "heading": "A simple biography (portrait)",
+          "paragraphs": [
+            "<p><em>Yaa Asantewaa était une reine mère d'Ejisu. Elle est née vers 1840. Elle était courageuse. En 1900, elle a dirigé la guerre contre les Britanniques pour protéger le Tabouret d'or. Les Ghanéens l'admirent beaucoup.</em></p><p>A biography gives: name, birth, place, job or role, qualities and what the person did.</p>"
+          ]
+        },
+        {
+          "heading": "Postcard",
+          "paragraphs": [
+            "<p><em>Cher Hugo,<br>Je te présente mon meilleur ami. Il s'appelle Sena. Il a onze ans. Il est élève comme moi. Il habite 9, rue du Lac, Ho. Il aime le football. À bientôt ! Elikem</em></p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "présenter",
+          "meaning": "to introduce / present"
+        },
+        {
+          "term": "Il a … ans",
+          "meaning": "he is … years old"
+        },
+        {
+          "term": "Il était une fois",
+          "meaning": "once upon a time"
+        },
+        {
+          "term": "le personnage",
+          "meaning": "character (in a story)"
+        },
+        {
+          "term": "la biographie",
+          "meaning": "a life story of a person"
+        },
+        {
+          "term": "mon meilleur ami",
+          "meaning": "my best friend"
+        }
+      ],
+      "summary_points": [
+        "Il/Elle a … ans; Il/Elle est + occupation; Il/Elle habite à…",
+        "Il/Elle aime / préfère gives likes and preferences.",
+        "Stories present characters with Il était une fois…",
+        "A biography gives birth, role, qualities and actions."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "'She is twelve':",
+          "options": [
+            "Elle a douze ans.",
+            "Elle est douze ans.",
+            "Il a douze ans.",
+            "Elle douze a."
+          ],
+          "answer": "Elle a douze ans.",
+          "explanation": "Avoir + ans."
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Il était une fois » begins many stories.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Once upon a time."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Complete: Mon oncle ______ à Tema. (lives)",
+          "options": [],
+          "answer": "habite",
+          "explanation": "Il habite."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A text that tells a person's life is:",
+          "options": [
+            "une biographie",
+            "une recette",
+            "une carte",
+            "un poème"
+          ],
+          "answer": "une biographie",
+          "explanation": "Biography."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Présenter quelqu'un",
+      "description": "Present people, characters and famous figures.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen/read: « Voici mon oncle Yaw. Il est mécanicien. » What is Yaw's job?",
+          "options": [
+            "mechanic",
+            "teacher",
+            "doctor",
+            "farmer"
+          ],
+          "answer": "mechanic",
+          "explanation": "Mécanicien.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Present your aunt, 35, a nurse living in Cape Coast:",
+          "options": [
+            "Elle a trente-cinq ans. Elle est infirmière. Elle habite à Cape Coast.",
+            "Il a trente-cinq ans. Il est infirmier.",
+            "Elle est trente-cinq ans. Elle a infirmière.",
+            "J'ai trente-cinq ans à Cape Coast."
+          ],
+          "answer": "Elle a trente-cinq ans. Elle est infirmière. Elle habite à Cape Coast.",
+          "explanation": "Elle + a/est/habite.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Où habite ta cousine ? »",
+          "options": [
+            "Elle habite à Bantama.",
+            "Elle a Bantama.",
+            "Elle est Bantama ans.",
+            "Elle aime Bantama."
+          ],
+          "answer": "Elle habite à Bantama.",
+          "explanation": "Habiter à.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Present your friend's preference: he prefers rice to yam.",
+          "options": [
+            "Il préfère le riz à l'igname.",
+            "Il est riz.",
+            "Il a riz igname.",
+            "Il préfère est riz."
+          ],
+          "answer": "Il préfère le riz à l'igname.",
+          "explanation": "Préférer A à B.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.3.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Elle adore chanter » tells us about her likes.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Adorer = love.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read the story opening: Where did Kweku Ananse live?",
+          "options": [
+            "in a village near the forest",
+            "in Accra",
+            "in a castle",
+            "by the sea"
+          ],
+          "answer": "in a village near the forest",
+          "explanation": "« dans un village près de la forêt ».",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.3.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read the biography: What did Yaa Asantewaa protect in 1900?",
+          "options": [
+            "the Golden Stool",
+            "the Volta River",
+            "a school",
+            "the market"
+          ],
+          "answer": "the Golden Stool",
+          "explanation": "Le Tabouret d'or.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.3.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which quality does the biography give Yaa Asantewaa?",
+          "options": [
+            "courageuse",
+            "paresseuse",
+            "méchante",
+            "timide"
+          ],
+          "answer": "courageuse",
+          "explanation": "Brave.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.3.3.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write a postcard to a pen pal presenting your best friend: age, occupation, address.",
+          "options": [],
+          "answer": "E.g. Chère Zoé, je te présente ma meilleure amie. Elle s'appelle Adoma. Elle a dix ans. Elle est élève. Elle habite à Sunyani. À bientôt, Efua.",
+          "explanation": "Marks for each detail with correct il/elle.",
+          "difficulty": "hard",
+          "keywords": [
+            "je te présente",
+            "elle a",
+            "ans",
+            "élève",
+            "habite"
+          ],
+          "indicator_code": "B5.1.3.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "'He is a mechanic':",
+        "options": [
+          "Il est mécanicien.",
+          "Il a mécanicien.",
+          "Il habite mécanicien.",
+          "Il mécanicien."
+        ],
+        "answer": "Il est mécanicien.",
+        "explanation": "Être + job.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« Le personnage » means a character in a story.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Character.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'Once upon a time':",
+        "options": [
+          "Il était une fois",
+          "À bientôt",
+          "Je te présente",
+          "Il y a"
+        ],
+        "answer": "Il était une fois",
+        "explanation": "Story opening.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'My best friend' (girl):",
+        "options": [
+          "ma meilleure amie",
+          "mon meilleur ami",
+          "ma meilleur ami",
+          "mon amie meilleure"
+        ],
+        "answer": "ma meilleure amie",
+        "explanation": "Feminine.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« Elle est onze ans » is correct.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Elle a onze ans.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "You introduce a new pupil, Musah (11, from Bolgatanga), to the class. Say:",
+        "options": [
+          "Voici Musah. Il a onze ans. Il habite à Bolgatanga.",
+          "Voici Musah. Elle a onze ans.",
+          "Je m'appelle Musah. J'ai onze ans.",
+          "Musah est onze à Bolgatanga."
+        ],
+        "answer": "Voici Musah. Il a onze ans. Il habite à Bolgatanga.",
+        "explanation": "Present with il.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      }
+    ]
+  }
+}

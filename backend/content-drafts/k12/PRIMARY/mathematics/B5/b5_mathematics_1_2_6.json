@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_1_2_6",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Adding and subtracting integers",
+    "content_standard_code": "B5.1.2.6",
+    "indicator_codes": [
+      "B5.1.2.6.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 92–92)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L1.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:35:18.605Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Adding and Subtracting Integers",
+      "description": "Use a number line and real situations such as temperature, money and goal difference to add and subtract positive and negative whole numbers (integers).",
+      "objectives": [
+        "Explain what integers are and order them.",
+        "Add integers using a number line.",
+        "Subtract integers using a number line.",
+        "Solve simple real-life problems with integers."
+      ],
+      "chunks": [
+        {
+          "heading": "What are integers?",
+          "paragraphs": [
+            "<p><strong>Integers</strong> are whole numbers and their negatives: … −3, −2, −1, 0, 1, 2, 3 …</p><p>On a number line, numbers increase to the right. So $-6 < -2 < 0 < 4$.</p><p>Uses: temperature (−4 °C), money (a debt of GH₵20 = −20), height above or below sea level, floors below ground, football goal difference.</p>"
+          ]
+        },
+        {
+          "heading": "Adding integers",
+          "paragraphs": [
+            "<p>Start at the first number. To add a <strong>positive</strong> number, move <strong>right</strong>. To add a <strong>negative</strong> number, move <strong>left</strong>.</p><ul><li>$-3 + 5$: start at −3, move 5 right → <strong>2</strong>.</li><li>$4 + (-6)$: start at 4, move 6 left → <strong>−2</strong>.</li><li>$-2 + (-3)$: start at −2, move 3 left → <strong>−5</strong>.</li></ul><p>Example: The temperature was −2 °C and rose by 7 degrees: $-2 + 7 = 5$ °C.</p>"
+          ]
+        },
+        {
+          "heading": "Subtracting integers",
+          "paragraphs": [
+            "<p>To subtract a <strong>positive</strong> number, move <strong>left</strong>.</p><ul><li>$3 - 5$: start at 3, move 5 left → <strong>−2</strong>.</li><li>$-1 - 4$: start at −1, move 4 left → <strong>−5</strong>.</li></ul><p>To find the <strong>difference</strong> between two integers, count the steps between them: from −3 to 4 is 7 steps, so $4 - (-3) = 7$. (Subtracting a negative is the same as adding a positive.)</p><p>Example: A cold store is at −5 °C and the room outside is 25 °C. The difference is $25 - (-5) = 30$ degrees.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "integer",
+          "meaning": "a positive or negative whole number, or zero"
+        },
+        {
+          "term": "positive integer",
+          "meaning": "an integer greater than 0"
+        },
+        {
+          "term": "negative integer",
+          "meaning": "an integer less than 0"
+        },
+        {
+          "term": "number line",
+          "meaning": "a line with integers in order at equal spaces"
+        },
+        {
+          "term": "difference",
+          "meaning": "how far apart two numbers are"
+        }
+      ],
+      "summary_points": [
+        "Integers: …, −2, −1, 0, 1, 2, …",
+        "Adding a positive → move right; adding a negative → move left.",
+        "Subtracting a positive → move left.",
+        "Subtracting a negative is the same as adding a positive.",
+        "The difference is the number of steps between two integers."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$-4 + 6 = $ ?",
+          "options": [
+            "2",
+            "−2",
+            "10",
+            "−10"
+          ],
+          "answer": "2",
+          "explanation": "Move 6 right from −4."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$2 - 7 = $ ?",
+          "options": [
+            "−5",
+            "5",
+            "9",
+            "−9"
+          ],
+          "answer": "−5",
+          "explanation": "Move 7 left from 2."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$-3 + (-2) = -5$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Move further left."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is the difference between 5 and −3?",
+          "options": [],
+          "answer": "8",
+          "explanation": "8 steps."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Adding and Subtracting Integers",
+      "description": "Ten questions on adding and subtracting integers and real-life problems.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$-5 + 8 = $ ?",
+          "options": [
+            "3",
+            "−3",
+            "13",
+            "−13"
+          ],
+          "answer": "3",
+          "explanation": "Right 8 from −5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$6 + (-9) = $ ?",
+          "options": [
+            "−3",
+            "3",
+            "15",
+            "−15"
+          ],
+          "answer": "−3",
+          "explanation": "Left 9 from 6.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$-1 - 3 = -4$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Left 3 from −1.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$0 - 6 = $ ?",
+          "options": [
+            "−6",
+            "6",
+            "0",
+            "−0"
+          ],
+          "answer": "−6",
+          "explanation": "Left 6 from 0.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$-2 + (-7) = $ ?",
+          "options": [
+            "−9",
+            "5",
+            "−5",
+            "9"
+          ],
+          "answer": "−9",
+          "explanation": "Both negative.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The temperature in a freezer is −8 °C. It rises by 5 degrees. What is the new temperature?",
+          "options": [
+            "−3 °C",
+            "3 °C",
+            "−13 °C",
+            "13 °C"
+          ],
+          "answer": "−3 °C",
+          "explanation": "−8 + 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Abena owes GH₵15 (−15). She earns GH₵40. What is her balance?",
+          "options": [
+            "GH₵25",
+            "−GH₵25",
+            "GH₵55",
+            "−GH₵55"
+          ],
+          "answer": "GH₵25",
+          "explanation": "−15 + 40.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A team scored 12 goals and conceded 15. What is its goal difference?",
+          "options": [
+            "−3",
+            "3",
+            "27",
+            "−27"
+          ],
+          "answer": "−3",
+          "explanation": "12 − 15.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the difference in temperature between 6 °C and −4 °C?",
+          "options": [
+            "10 degrees",
+            "2 degrees",
+            "−10 degrees",
+            "24 degrees"
+          ],
+          "answer": "10 degrees",
+          "explanation": "Count 10 steps.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.6.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Use a number line to work out $-6 + 4$ and $3 - 8$, describing the moves. (b) A lift is at floor −2. It goes up 7 floors, then down 9 floors. Which floor is it on? (c) Explain why $5 - (-2) = 7$ using the idea of difference.",
+          "options": [],
+          "answer": "(a) −6 + 4: start at −6, move 4 right → −2. 3 − 8: start at 3, move 8 left → −5. (b) −2 + 7 = 5; 5 − 9 = −4, so floor −4. (c) The difference between 5 and −2 on a number line is 7 steps, so 5 − (−2) = 7; subtracting a negative is the same as adding 2.",
+          "explanation": "Correct moves, the lift answer and the explanation earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "−2",
+            "−5",
+            "right",
+            "left",
+            "−4",
+            "7 steps"
+          ],
+          "indicator_code": "B5.1.2.6.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$-7 + 7 = $ ?",
+        "options": [
+          "0",
+          "14",
+          "−14",
+          "7"
+        ],
+        "answer": "0",
+        "explanation": "Back to zero.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$4 - 10 = $ ?",
+        "options": [
+          "−6",
+          "6",
+          "14",
+          "−14"
+        ],
+        "answer": "−6",
+        "explanation": "Left 10.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is the greatest?",
+        "options": [
+          "−1",
+          "−5",
+          "−10",
+          "−3"
+        ],
+        "answer": "−1",
+        "explanation": "Closest to 0.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$-3 + 10$?",
+        "options": [],
+        "answer": "7",
+        "explanation": "Right 10.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$-2 - 2$?",
+        "options": [],
+        "answer": "−4",
+        "explanation": "Left 2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$-8 > -2$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "−8 is further left.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$5 + (-5) = 0$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Opposites cancel.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "At 6 am it was −3 °C. By noon it rose 12 degrees, then fell 4 degrees by evening. Evening temperature?",
+        "options": [
+          "5 °C",
+          "9 °C",
+          "−7 °C",
+          "13 °C"
+        ],
+        "answer": "5 °C",
+        "explanation": "−3 + 12 − 4.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

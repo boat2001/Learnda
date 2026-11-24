@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_3_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Inscribed and circumscribed figures",
+    "content_standard_code": "JHS3.3.1.2",
+    "indicator_codes": [
+      "JHS3.3.1.2.1",
+      "JHS3.3.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 229–233)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:34:18.005Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Inscribed and Circumscribed Figures",
+      "description": "Construct the circumcircle and incircle of a triangle, and construct squares, rectangles and rhombuses from given conditions.",
+      "objectives": [
+        "Construct the circumscribed circle of a triangle using perpendicular bisectors.",
+        "Construct the inscribed circle of a triangle using angle bisectors.",
+        "Construct squares, rectangles and rhombuses under given conditions.",
+        "Use the properties of these shapes to check constructions and solve problems."
+      ],
+      "chunks": [
+        {
+          "heading": "The circumscribed circle",
+          "paragraphs": [
+            "<p>The <strong>circumscribed circle</strong> (circumcircle) of a triangle passes through all three vertices. Its centre, the <strong>circumcentre</strong>, is the same distance from every vertex, so it lies on the perpendicular bisector of each side.</p><ol><li>Construct the perpendicular bisectors of two sides.</li><li>Mark where they cross: the circumcentre O.</li><li>With centre O and radius OA, draw the circle. It passes through A, B and C.</li></ol>",
+            "<p>For a right-angled triangle, the circumcentre is the <strong>midpoint of the hypotenuse</strong>, so the radius is half the hypotenuse: a 6-8-10 triangle has circumradius 5.</p>"
+          ]
+        },
+        {
+          "heading": "The inscribed circle",
+          "paragraphs": [
+            "<p>The <strong>inscribed circle</strong> (incircle) touches all three sides from inside. Its centre, the <strong>incentre</strong>, is the same distance from every side, so it lies on the bisector of each angle.</p><ol><li>Bisect two of the angles.</li><li>Mark where the bisectors cross: the incentre I.</li><li>Construct a perpendicular from I to one side; its length is the radius.</li><li>Draw the circle with centre I. It touches each side once.</li></ol>",
+            "<p>For a right-angled triangle with legs $a$, $b$ and hypotenuse $c$, the inradius is $r = \\frac{a + b - c}{2}$. A 3-4-5 triangle has $r = \\frac{3 + 4 - 5}{2} = 1$.</p>"
+          ]
+        },
+        {
+          "heading": "Constructing squares and rectangles",
+          "paragraphs": [
+            "<p><strong>Rectangle 6 cm by 4 cm:</strong> draw AB = 6 cm. Construct 90° at A and at B. Mark D and C 4 cm up those lines. Join DC. Check: the diagonals AC and BD should be equal.</p>",
+            "<p><strong>Square of side 5 cm:</strong> as for the rectangle, but all sides 5 cm. Check: the diagonals are equal and cross at 90°.</p>"
+          ]
+        },
+        {
+          "heading": "Constructing a rhombus",
+          "paragraphs": [
+            "<p>A <strong>rhombus</strong> has four equal sides. To construct one with side 5 cm and an angle of 60°: draw AB = 5 cm, construct 60° at A, mark D 5 cm along it, then from B and D draw arcs of radius 5 cm meeting at C. Join BC and DC.</p>",
+            "<p>Its diagonals bisect each other at right angles but are <em>not</em> equal. With a 60° angle, the shorter diagonal BD = 5 cm, because triangle ABD is equilateral.</p>",
+            "<p>Summary of diagonals: rectangle, equal; rhombus, perpendicular; square, both equal and perpendicular.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Circumscribed circle",
+          "meaning": "A circle through all the vertices of a polygon."
+        },
+        {
+          "term": "Circumcentre",
+          "meaning": "The centre of the circumcircle; where the perpendicular bisectors meet."
+        },
+        {
+          "term": "Inscribed circle",
+          "meaning": "A circle inside a polygon touching every side."
+        },
+        {
+          "term": "Incentre",
+          "meaning": "The centre of the incircle; where the angle bisectors meet."
+        },
+        {
+          "term": "Rhombus",
+          "meaning": "A parallelogram with four equal sides."
+        }
+      ],
+      "summary_points": [
+        "Circumcircle: perpendicular bisectors of the sides meet at its centre.",
+        "Incircle: angle bisectors meet at its centre; radius is the perpendicular to a side.",
+        "In a right triangle the circumcentre is the midpoint of the hypotenuse.",
+        "Rectangle diagonals are equal; rhombus diagonals are perpendicular; square diagonals are both."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The inscribed circle of a triangle:",
+          "options": [
+            "Touches all three sides",
+            "Passes through all three vertices",
+            "Passes through the midpoints only",
+            "Lies outside the triangle"
+          ],
+          "answer": "Touches all three sides",
+          "explanation": "It sits inside, touching each side once."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where is the circumcentre of a right-angled triangle?",
+          "options": [
+            "At the midpoint of the hypotenuse",
+            "At the right-angled vertex",
+            "Outside the triangle",
+            "At the incentre"
+          ],
+          "answer": "At the midpoint of the hypotenuse",
+          "explanation": "The hypotenuse is a diameter of the circumcircle."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The diagonals of a rhombus are always equal.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "They bisect at right angles, but are equal only in a square."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find the radius of the circumcircle of a right-angled triangle with sides 6 cm, 8 cm and 10 cm.",
+          "options": [],
+          "answer": "5 cm",
+          "explanation": "Half the hypotenuse."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "To construct a rectangle 6 cm by 4 cm after drawing AB = 6 cm, what must you construct at A and B?",
+          "options": [
+            "90° angles",
+            "60° angles",
+            "45° angles",
+            "Arcs of 6 cm"
+          ],
+          "answer": "90° angles",
+          "explanation": "Every corner of a rectangle is a right angle."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Inscribed and Circumscribed Figures",
+      "description": "Ten questions, including BECE-style items, on circumcircles, incircles and constructing parallelograms.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The centre of the circumscribed circle of a triangle is found where which lines meet?",
+          "options": [
+            "The perpendicular bisectors of the sides",
+            "The angle bisectors",
+            "The medians",
+            "The altitudes"
+          ],
+          "answer": "The perpendicular bisectors of the sides",
+          "explanation": "Points on them are equidistant from the vertices.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The centre of the inscribed circle of a triangle is found where which lines meet?",
+          "options": [
+            "The angle bisectors",
+            "The perpendicular bisectors",
+            "The sides extended",
+            "The diagonals"
+          ],
+          "answer": "The angle bisectors",
+          "explanation": "Points on them are equidistant from the sides.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A right-angled triangle has sides 5 cm, 12 cm and 13 cm. What is the radius of its circumcircle?",
+          "options": [
+            "5 cm",
+            "6 cm",
+            "6.5 cm",
+            "13 cm"
+          ],
+          "answer": "6.5 cm",
+          "explanation": "Half the hypotenuse: $13 \\div 2$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using $r = \\frac{a + b - c}{2}$, find the radius of the incircle of a right-angled triangle with sides 6 cm, 8 cm and 10 cm.",
+          "options": [
+            "1 cm",
+            "2 cm",
+            "3 cm",
+            "4 cm"
+          ],
+          "answer": "2 cm",
+          "explanation": "$\\frac{6 + 8 - 10}{2} = 2$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The circumscribed circle of a triangle passes through all three vertices.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That is its definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When constructing a square, which angle is constructed at each corner?",
+          "options": [
+            "45°",
+            "60°",
+            "90°",
+            "120°"
+          ],
+          "answer": "90°",
+          "explanation": "All angles of a square are right angles.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which property do the diagonals of every rhombus have?",
+          "options": [
+            "They bisect each other at right angles",
+            "They are equal",
+            "They are parallel",
+            "They meet the sides at 45°"
+          ],
+          "answer": "They bisect each other at right angles",
+          "explanation": "This is a key rhombus property.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which shape has diagonals that are equal AND cross at right angles?",
+          "options": [
+            "Square",
+            "Rectangle",
+            "Rhombus",
+            "Parallelogram"
+          ],
+          "answer": "Square",
+          "explanation": "A square is both a rectangle and a rhombus.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A rhombus ABCD has sides of 5 cm and angle DAB = 60°. How long is diagonal BD?",
+          "options": [
+            "2.5 cm",
+            "5 cm",
+            "8.7 cm",
+            "10 cm"
+          ],
+          "answer": "5 cm",
+          "explanation": "Triangle ABD has two 5 cm sides and a 60° angle between them, so it is equilateral.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Describe, step by step, how to construct the inscribed circle of a triangle ABC with AB = 7 cm, BC = 6 cm and AC = 5 cm, using only a ruler and a pair of compasses.",
+          "options": [],
+          "answer": "1. Draw AB = 7 cm. 2. With compasses set to 5 cm draw an arc from A, and with 6 cm an arc from B; they meet at C. Join AC and BC. 3. Bisect angle A and angle B; the bisectors meet at the incentre I. 4. From I construct a perpendicular to AB, meeting it at P. 5. With centre I and radius IP, draw the circle; it touches all three sides.",
+          "explanation": "Construct the triangle (SSS), bisect two angles, then use the perpendicular distance to a side as the radius.",
+          "difficulty": "hard",
+          "keywords": [
+            "construct triangle with arcs",
+            "bisect two angles",
+            "incentre",
+            "perpendicular to a side",
+            "radius IP"
+          ],
+          "indicator_code": "JHS3.3.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A circle through all the vertices of a triangle is called the:",
+        "options": [
+          "Incircle",
+          "Circumcircle",
+          "Semicircle",
+          "Sector"
+        ],
+        "answer": "Circumcircle",
+        "explanation": "Circum- means around.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In which triangle are the incentre and circumcentre at the same point?",
+        "options": [
+          "Equilateral",
+          "Right-angled",
+          "Scalene",
+          "Obtuse"
+        ],
+        "answer": "Equilateral",
+        "explanation": "Its angle bisectors and perpendicular bisectors are the same lines.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A rhombus has how many equal sides?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "0"
+        ],
+        "answer": "4",
+        "explanation": "All four sides are equal.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Circumradius of a right triangle with hypotenuse 20 cm?",
+        "options": [],
+        "answer": "10 cm",
+        "explanation": "Half the hypotenuse.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Inradius of a 3-4-5 right triangle?",
+        "options": [],
+        "answer": "1",
+        "explanation": "$\\frac{3 + 4 - 5}{2} = 1$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The diagonals of a rectangle are equal.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Each diagonal is the hypotenuse of the same right-angled triangle.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The incircle of a triangle passes through the vertices.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It touches the sides; the circumcircle passes through the vertices.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Three villages form a triangle. A borehole must be the same distance from all three villages. Which construction locates it?",
+        "options": [],
+        "answer": "The circumcentre: where the perpendicular bisectors of the sides meet",
+        "explanation": "The circumcentre is equidistant from all three vertices.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

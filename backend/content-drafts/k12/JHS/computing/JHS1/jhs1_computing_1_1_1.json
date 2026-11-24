@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_1_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 1",
+    "topic_title": "Computer generations, input, output and storage",
+    "content_standard_code": "JHS1.1.1.1",
+    "indicator_codes": [
+      "JHS1.1.1.1.1",
+      "JHS1.1.1.1.2",
+      "JHS1.1.1.1.3",
+      "JHS1.1.1.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 31–32)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:47:05.478Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Computer Generations, Input, Output and Storage",
+      "description": "Discuss fourth-generation computers and examine common input devices, output devices such as plotters and projectors, and storage devices including external hard drives and optical discs.",
+      "objectives": [
+        "Describe the features of fourth-generation computers.",
+        "Explain how input devices such as barcode readers and scanners are used.",
+        "Examine the uses of plotters and data, multimedia and pico projectors.",
+        "Compare storage devices: external and portable hard drives, disk speed and caching, and optical discs."
+      ],
+      "chunks": [
+        {
+          "heading": "Fourth-generation computers",
+          "paragraphs": [
+            "<p>Computers are grouped into <strong>generations</strong> by the main technology they use: vacuum tubes (1st), transistors (2nd), integrated circuits (3rd) and <strong>microprocessors</strong> (4th).</p><p>The <strong>fourth generation</strong> began in the early 1970s, when a whole processor (CPU) was placed on a single chip – the <strong>microprocessor</strong> (the Intel 4004 of 1971 was one of the first). Features:</p><ul><li>Very Large Scale Integration (VLSI): millions, now billions, of transistors on one chip.</li><li>Small, cheap and powerful – leading to <strong>personal computers</strong>, laptops, tablets and smartphones.</li><li>Graphical User Interfaces (windows, icons, mouse), networking and the Internet.</li><li>Low power use, little heat and high reliability.</li></ul><p>Today's devices still use microprocessors; work on artificial intelligence is often called the \"fifth generation\".</p>"
+          ]
+        },
+        {
+          "heading": "Input devices",
+          "paragraphs": [
+            "<ul><li><strong>Barcode reader/scanner:</strong> reads the black-and-white stripes on products; used at supermarket checkouts, pharmacies and libraries for fast, accurate data entry and stock control.</li><li><strong>Image (flatbed) scanner:</strong> converts printed pages and photos into digital images; with OCR (optical character recognition) software, scanned text can be edited.</li><li><strong>QR code scanner:</strong> phone cameras read square QR codes, e.g. for mobile money payments or website links.</li><li>Others: keyboard, mouse, touchscreen, microphone, webcam, digital camera, fingerprint (biometric) scanner – used for Ghana Card registration and voter verification.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Output devices: plotters and projectors",
+          "paragraphs": [
+            "<ul><li><strong>Graphing plotter:</strong> prints very large, precise drawings – architects' building plans, engineering drawings, maps and banners.</li><li><strong>Data projector:</strong> projects a computer screen onto a wall or screen for a class or meeting.</li><li><strong>Multimedia projector:</strong> projects video and sound, often with built-in speakers; used for films, presentations and church/event screens.</li><li><strong>Pico projector:</strong> a pocket-sized projector, sometimes built into phones; useful for small groups and fieldwork, but less bright.</li></ul><p>Choose a projector by brightness (lumens), resolution, size, connectivity (HDMI, wireless) and cost.</p>"
+          ]
+        },
+        {
+          "heading": "Storage devices",
+          "paragraphs": [
+            "<ul><li><strong>Full-sized external hard drive:</strong> large capacity (several terabytes), needs its own power supply; used for backups.</li><li><strong>Portable hard drive:</strong> smaller, powered through USB; easy to carry.</li><li><strong>Hard drive speed:</strong> measured in revolutions per minute (rpm) – e.g. 5,400 or 7,200 rpm; faster spinning means faster reading and writing. <strong>Solid-state drives (SSDs)</strong> have no moving parts and are faster still.</li><li><strong>Disk caching:</strong> the drive keeps recently used data in fast memory (the cache) so it can be supplied quickly next time.</li><li><strong>Optical discs and drives:</strong> data is read by a laser. CD (about 700 MB), DVD (about 4.7 GB single layer), Blu-ray (about 25 GB single layer). Types: ROM (read-only), R (write once), RW (rewritable).</li></ul><p>Units: 1 KB = 1,024 bytes; 1 MB = 1,024 KB; 1 GB = 1,024 MB; 1 TB = 1,024 GB.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Microprocessor",
+          "meaning": "A complete CPU on a single chip; the basis of fourth-generation computers."
+        },
+        {
+          "term": "Barcode reader",
+          "meaning": "An input device that reads product barcodes."
+        },
+        {
+          "term": "Plotter",
+          "meaning": "An output device that prints large, precise drawings."
+        },
+        {
+          "term": "Pico projector",
+          "meaning": "A very small, portable projector."
+        },
+        {
+          "term": "Disk cache",
+          "meaning": "Fast memory that stores recently used disk data."
+        }
+      ],
+      "summary_points": [
+        "Fourth-generation computers use microprocessors and VLSI, giving PCs and smartphones.",
+        "Barcode readers and scanners speed up accurate data input.",
+        "Plotters print large drawings; projectors display screens for groups.",
+        "Storage: external/portable hard drives, SSDs, disk caching, CDs, DVDs and Blu-ray."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Fourth-generation computers are based on:",
+          "options": [
+            "microprocessors",
+            "vacuum tubes",
+            "transistors only",
+            "punched cards"
+          ],
+          "answer": "microprocessors",
+          "explanation": "CPU on a chip."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which device prints large building plans?",
+          "options": [
+            "Plotter",
+            "Barcode reader",
+            "Webcam",
+            "Pico projector"
+          ],
+          "answer": "Plotter",
+          "explanation": "Large precise output."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A DVD can usually store more data than a CD.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "About 4.7 GB vs 700 MB."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What unit is used to measure hard disk spinning speed?",
+          "options": [],
+          "answer": "rpm (revolutions per minute)",
+          "explanation": "E.g. 7,200 rpm."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A supermarket cashier uses which input device to read prices?",
+          "options": [
+            "Barcode reader",
+            "Plotter",
+            "Projector",
+            "Speaker"
+          ],
+          "answer": "Barcode reader",
+          "explanation": "Reads barcodes."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Generations, Input, Output and Storage",
+      "description": "Ten BECE-style questions on fourth-generation computers and hardware devices.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which technology made fourth-generation computers small and cheap?",
+          "options": [
+            "Very Large Scale Integration (VLSI)",
+            "Vacuum tubes",
+            "Magnetic drums",
+            "Punched cards"
+          ],
+          "answer": "Very Large Scale Integration (VLSI)",
+          "explanation": "Many transistors per chip.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an example of a fourth-generation device?",
+          "options": [
+            "A smartphone",
+            "ENIAC",
+            "An abacus",
+            "A typewriter"
+          ],
+          "answer": "A smartphone",
+          "explanation": "Uses a microprocessor.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Software that turns a scanned page into editable text is called:",
+          "options": [
+            "OCR",
+            "GUI",
+            "RAM",
+            "URL"
+          ],
+          "answer": "OCR",
+          "explanation": "Optical character recognition.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A pharmacy wants faster and more accurate sales recording. Which input device should it use?",
+          "options": [
+            "Barcode reader",
+            "Plotter",
+            "Speaker",
+            "Monitor"
+          ],
+          "answer": "Barcode reader",
+          "explanation": "Fast data entry.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which projector is small enough to fit in a pocket?",
+          "options": [
+            "Pico projector",
+            "Multimedia projector",
+            "Overhead projector",
+            "Plotter"
+          ],
+          "answer": "Pico projector",
+          "explanation": "Portable.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Projector brightness is measured in:",
+          "options": [
+            "lumens",
+            "rpm",
+            "bytes",
+            "volts only"
+          ],
+          "answer": "lumens",
+          "explanation": "Light output.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which hard drive will usually read data faster?",
+          "options": [
+            "A 7,200 rpm drive",
+            "A 5,400 rpm drive",
+            "Both are always equal",
+            "A CD-ROM"
+          ],
+          "answer": "A 7,200 rpm drive",
+          "explanation": "Spins faster.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many single-layer DVDs (4.7 GB each) are needed to store 20 GB of videos?",
+          "options": [
+            "5",
+            "4",
+            "3",
+            "20"
+          ],
+          "answer": "5",
+          "explanation": "20 ÷ 4.7 ≈ 4.26, so 5 discs are needed.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A CD-RW disc can be written to more than once.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "RW = rewritable.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) State three features of fourth-generation computers. (b) Explain how a barcode reader and a scanner are each used, with one place in Ghana where each is useful. (c) Give one use each of a plotter, a data projector and a pico projector. (d) Compare a portable hard drive with a DVD for backing up 200 GB of school records, and explain what disk caching does.",
+          "options": [],
+          "answer": "(a) Use of microprocessors; VLSI with millions of transistors on a chip; small size and low cost (PCs, laptops, phones); graphical user interfaces; networking/Internet; low power and high reliability. (b) Barcode reader – reads product barcodes to record items and prices quickly, e.g. supermarket checkout or pharmacy. Scanner – converts printed documents/photos into digital form, e.g. a school office scanning certificates or a library digitising records. (c) Plotter – printing large architectural plans or maps; data projector – showing a teacher's slides to a class; pico projector – showing a short video to a small group in the field. (d) A portable hard drive can hold 200 GB on a single device, is rewritable and fast; DVDs would need about 43 discs (200 ÷ 4.7) and are slower and easily scratched, so the hard drive is better. Disk caching keeps recently used data in fast memory so that it can be accessed again quickly, speeding up the drive.",
+          "explanation": "Accurate features, uses, comparison and caching.",
+          "difficulty": "hard",
+          "keywords": [
+            "microprocessor",
+            "VLSI",
+            "barcode",
+            "scanner",
+            "plotter",
+            "projector",
+            "capacity comparison",
+            "cache"
+          ],
+          "indicator_code": "JHS1.1.1.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which generation used vacuum tubes?",
+        "options": [
+          "First",
+          "Second",
+          "Third",
+          "Fourth"
+        ],
+        "answer": "First",
+        "explanation": "1940s–50s.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "About how much can a CD hold?",
+        "options": [
+          "700 MB",
+          "4.7 GB",
+          "25 GB",
+          "1 TB"
+        ],
+        "answer": "700 MB",
+        "explanation": "Compact disc.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is an input device?",
+        "options": [
+          "Scanner",
+          "Plotter",
+          "Projector",
+          "Speaker"
+        ],
+        "answer": "Scanner",
+        "explanation": "Brings data in.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "1 GB = ? MB",
+        "options": [],
+        "answer": "1,024",
+        "explanation": "Binary units.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Storage with no moving parts?",
+        "options": [],
+        "answer": "SSD (solid-state drive)",
+        "explanation": "Flash memory.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A projector is an output device.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Displays output.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A Blu-ray disc holds less data than a CD.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Much more.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "An architect needs to print a 1-metre-wide building plan. Which device should she use and why?",
+        "options": [],
+        "answer": "A plotter, because it prints large, precise drawings",
+        "explanation": "Large-format output.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

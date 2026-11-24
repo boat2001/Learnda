@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_mathematics_4_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Probability of single events",
+    "content_standard_code": "JHS1.4.2.1",
+    "indicator_codes": [
+      "JHS1.4.2.1.1",
+      "JHS1.4.2.1.2",
+      "JHS1.4.2.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 116–118)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T02:47:34.326Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Probability of Single Events",
+      "description": "Describe how likely events are, place them on a probability scale, and calculate probabilities as fractions, decimals, percentages and ratios.",
+      "objectives": [
+        "Give examples of impossible, possible and certain events from everyday life.",
+        "Classify outcomes of a probability experiment as impossible, possible or certain.",
+        "Calculate the probability of a single event.",
+        "Express a probability as a fraction, decimal, percentage or ratio."
+      ],
+      "chunks": [
+        {
+          "heading": "Impossible, possible or certain?",
+          "paragraphs": [
+            "<p><strong>Probability</strong> tells us how likely something is to happen. Every event is impossible, possible or certain.</p><ul><li><strong>Impossible:</strong> it cannot happen. <em>A week will have eight days.</em></li><li><strong>Possible:</strong> it may or may not happen. <em>It will rain in Kumasi next week.</em></li><li><strong>Certain:</strong> it must happen. <em>The sun will set this evening.</em></li></ul>",
+            "<p>\"Possible\" events can be more or less likely. Rain in Accra in June is quite likely; rain in the harmattan season is unlikely, but still possible.</p>"
+          ]
+        },
+        {
+          "heading": "The probability scale",
+          "paragraphs": [
+            "<p>We measure probability on a scale from <strong>0</strong> to <strong>1</strong>. An impossible event has probability 0, a certain event has probability 1, and an event with an even chance, such as a coin landing on heads, has probability $\\frac{1}{2}$.</p>",
+            "<p>A probability can never be less than 0 or greater than 1.</p>",
+            "<p>In an experiment of rolling an ordinary die (faces 1 to 6): rolling a 7 is impossible (0), rolling a 4 is possible, and rolling a number less than 7 is certain (1).</p>"
+          ]
+        },
+        {
+          "heading": "Calculating probability",
+          "paragraphs": [
+            "<p>When all outcomes are equally likely:</p><p>$$P(\\text{event}) = \\frac{\\text{number of favourable outcomes}}{\\text{total number of outcomes}}$$</p>",
+            "<p><strong>Die:</strong> there are 6 outcomes. $P(6) = \\frac{1}{6}$. There are three even numbers (2, 4, 6), so $P(\\text{even}) = \\frac{3}{6} = \\frac{1}{2}$.</p>",
+            "<p><strong>Bag:</strong> a bag holds 3 red, 5 blue and 2 green beads (10 in all). $P(\\text{blue}) = \\frac{5}{10} = \\frac{1}{2}$, $P(\\text{green}) = \\frac{2}{10} = \\frac{1}{5}$, and $P(\\text{not red}) = \\frac{7}{10}$.</p>"
+          ]
+        },
+        {
+          "heading": "Writing probabilities in different forms",
+          "paragraphs": [
+            "<p>The same probability can be written in several ways. For a green bead:</p><ul><li>Fraction: $\\frac{1}{5}$</li><li>Decimal: $0.2$</li><li>Percentage: $20\\%$</li><li>Ratio of favourable outcomes to all outcomes: $2 : 10 = 1 : 5$</li></ul>",
+            "<p><strong>Example:</strong> the letters of the word GHANA are written on cards. There are 5 cards and 2 show A, so $P(A) = \\frac{2}{5} = 0.4 = 40\\%$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Probability",
+          "meaning": "A measure, from 0 to 1, of how likely an event is."
+        },
+        {
+          "term": "Outcome",
+          "meaning": "One possible result of an experiment."
+        },
+        {
+          "term": "Event",
+          "meaning": "One or more outcomes we are interested in."
+        },
+        {
+          "term": "Impossible event",
+          "meaning": "An event that cannot happen; its probability is 0."
+        },
+        {
+          "term": "Certain event",
+          "meaning": "An event that must happen; its probability is 1."
+        },
+        {
+          "term": "Equally likely",
+          "meaning": "Outcomes that each have the same chance of happening."
+        }
+      ],
+      "summary_points": [
+        "Events are impossible (0), possible (between 0 and 1) or certain (1).",
+        "$P = \\frac{\\text{favourable outcomes}}{\\text{total outcomes}}$ when outcomes are equally likely.",
+        "A probability can be a fraction, decimal, percentage or ratio.",
+        "No probability is below 0 or above 1."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the probability of a certain event?",
+          "options": [
+            "0",
+            "$\\frac{1}{2}$",
+            "1",
+            "100"
+          ],
+          "answer": "1",
+          "explanation": "Certain events are at the top of the probability scale."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A fair die is rolled. What is the probability of rolling a 3?",
+          "options": [
+            "$\\frac{1}{3}$",
+            "$\\frac{1}{6}$",
+            "$\\frac{3}{6}$",
+            "$\\frac{1}{2}$"
+          ],
+          "answer": "$\\frac{1}{6}$",
+          "explanation": "One favourable face out of 6."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A probability can be greater than 1.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Probabilities lie between 0 and 1."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A bag has 4 red and 6 white balls. Write the probability of picking a red ball as a decimal.",
+          "options": [],
+          "answer": "0.4",
+          "explanation": "$\\frac{4}{10} = 0.4$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When an ordinary die is rolled, getting a number less than 7 is:",
+          "options": [
+            "Impossible",
+            "Possible but unlikely",
+            "An even chance",
+            "Certain"
+          ],
+          "answer": "Certain",
+          "explanation": "Every face, 1 to 6, is less than 7."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Probability",
+      "description": "Ten questions on describing likelihood and calculating probabilities.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which event is certain?",
+          "options": [
+            "The sun will set this evening",
+            "It will rain tomorrow",
+            "You will score 100% in every test",
+            "A week will have eight days"
+          ],
+          "answer": "The sun will set this evening",
+          "explanation": "This must happen.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "\"It will rain in Kumasi next week.\" How would you describe this event?",
+          "options": [
+            "Impossible",
+            "Possible",
+            "Certain",
+            "Neither"
+          ],
+          "answer": "Possible",
+          "explanation": "It may or may not happen.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A spinner has 4 equal sections, all coloured red. Landing on red is:",
+          "options": [
+            "Impossible",
+            "Unlikely",
+            "Possible",
+            "Certain"
+          ],
+          "answer": "Certain",
+          "explanation": "Every section is red.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An ordinary die is rolled. Getting an 8 is:",
+          "options": [
+            "Impossible",
+            "Possible",
+            "Certain",
+            "Likely"
+          ],
+          "answer": "Impossible",
+          "explanation": "The faces only go up to 6.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "When a coin is tossed, getting a head is possible but not certain.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It could land on tails instead.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A fair die is rolled. What is the probability of getting a 5?",
+          "options": [
+            "$\\frac{1}{5}$",
+            "$\\frac{1}{6}$",
+            "$\\frac{5}{6}$",
+            "5"
+          ],
+          "answer": "$\\frac{1}{6}$",
+          "explanation": "One favourable outcome out of 6.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bag has 3 red, 5 blue and 2 green beads. What is the probability of picking a green bead, as a percentage?",
+          "options": [
+            "2%",
+            "10%",
+            "20%",
+            "25%"
+          ],
+          "answer": "20%",
+          "explanation": "$\\frac{2}{10} = 0.2 = 20\\%$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A fair die is rolled. What is the probability of an even number, as a decimal?",
+          "options": [
+            "0.2",
+            "0.3",
+            "0.5",
+            "0.6"
+          ],
+          "answer": "0.5",
+          "explanation": "Three even numbers out of 6: $\\frac{3}{6} = 0.5$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The letters of the word GHANA are written on five cards and one card is picked. What is the probability that it shows A?",
+          "options": [
+            "0.2",
+            "0.4",
+            "0.5",
+            "0.6"
+          ],
+          "answer": "0.4",
+          "explanation": "2 of the 5 cards show A: $\\frac{2}{5} = 0.4$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.2.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A box holds 20 pens: 8 black, 7 blue and 5 red. One pen is picked at random. (a) Find the probability of a blue pen as a fraction, a decimal and a percentage. (b) Find the probability of a pen that is not red. (c) Describe the event \"picking a green pen\" and give its probability.",
+          "options": [],
+          "answer": "(a) $\\frac{7}{20} = 0.35 = 35\\%$. (b) $\\frac{15}{20} = \\frac{3}{4}$. (c) Impossible, because there are no green pens; its probability is 0.",
+          "explanation": "Count favourable outcomes and divide by 20; an event with no favourable outcomes has probability 0.",
+          "difficulty": "hard",
+          "keywords": [
+            "7/20",
+            "0.35",
+            "35%",
+            "3/4",
+            "impossible, 0"
+          ],
+          "indicator_code": "JHS1.4.2.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A coin is tossed. What is the probability of a head?",
+        "options": [
+          "0",
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{2}$",
+          "1"
+        ],
+        "answer": "$\\frac{1}{2}$",
+        "explanation": "One of two equally likely outcomes.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the probability of an impossible event?",
+        "options": [
+          "0",
+          "$\\frac{1}{2}$",
+          "1",
+          "-1"
+        ],
+        "answer": "0",
+        "explanation": "Impossible events are at the bottom of the scale.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A letter is picked at random from the word MATHS. What is the probability it is a vowel?",
+        "options": [
+          "$\\frac{1}{5}$",
+          "$\\frac{2}{5}$",
+          "$\\frac{1}{4}$",
+          "$\\frac{4}{5}$"
+        ],
+        "answer": "$\\frac{1}{5}$",
+        "explanation": "Only A is a vowel: 1 out of 5 letters.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Probability of rolling a 7 on an ordinary die?",
+        "options": [],
+        "answer": "0",
+        "explanation": "There is no 7 on the die.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Probability of a certain event?",
+        "options": [],
+        "answer": "1",
+        "explanation": "Certain events have probability 1.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A probability of 0.5 means an even chance.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "0.5 is halfway between impossible and certain.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A probability can be negative.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "The smallest probability is 0.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A school raffle sells 200 tickets and one winning ticket is drawn. Kojo buys 5 tickets. What is the probability that Kojo wins, as a percentage?",
+        "options": [],
+        "answer": "2.5%",
+        "explanation": "$\\frac{5}{200} = 0.025 = 2.5\\%$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

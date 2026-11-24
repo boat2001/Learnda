@@ -67,6 +67,12 @@
   transform: rotate(-2deg);
 }
 
+.landing-hero__greet-word { display: inline-block; animation: greet-word-in .4s ease-out; }
+@keyframes greet-word-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero__greet-word { animation: none; }
+}
+
 .landing-hero__title {
   margin-top: var(--space-3);
   font-size: clamp(1.9rem, 4vw, 2.75rem);
@@ -381,6 +387,8 @@
   .steps { gap: var(--space-5) var(--space-4); }
   .landing-journey { padding: var(--space-4); }
   .landing-parents { padding: var(--space-5) var(--space-4); }
+  /* Scale with the screen so "Made to be safe for children" stays on one line. */
+  .landing-parents .landing-section__head h2 { font-size: min(1.7rem, 5.4vw); }
 }
 
 /* ===================================================================

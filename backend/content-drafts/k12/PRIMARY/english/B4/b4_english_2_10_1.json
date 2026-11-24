@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_english_2_10_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 2",
+    "topic_title": "Summarising",
+    "content_standard_code": "B4.2.10.1",
+    "indicator_codes": [
+      "B4.2.10.1.1",
+      "B4.2.10.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 56–56)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T16:07:05.027Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Summarising What You Read",
+      "description": "Retell the key points of a passage briefly, first by speaking and then in a short written summary, using your own words and leaving out minor details.",
+      "objectives": [
+        "Pick out the most important points in a passage.",
+        "Leave out examples, repetition and small details.",
+        "Retell a passage aloud in a few sentences.",
+        "Write a short summary in your own words."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a summary?",
+          "paragraphs": [
+            "<p>A <strong>summary</strong> is a short version of a text that gives only the <strong>main points</strong> in your <strong>own words</strong>.</p><ul><li><strong>Keep</strong>: who, what, where, when, why, and the most important events.</li><li><strong>Leave out</strong>: examples, descriptions, repeated ideas, exact speech, small details.</li><li>A summary is usually about <strong>one-third</strong> (or less) of the original length.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Passage and summary",
+          "paragraphs": [
+            "<p><em><strong>Clean-Up Day</strong></em></p><p><em>On the first Saturday of every month, the people of Nkawkaw hold a clean-up day. Early in the morning, men, women and children come out with brooms, rakes, cutlasses and buckets. Some sweep the streets, others clear the gutters, and some cut the tall grass around the clinic. The assemblyman provides gloves and refuse bags. Children pick up plastic bottles and sachets. By noon, the town looks fresh and tidy. The clean-up stops rubbish from blocking the gutters and helps prevent flooding and malaria. Afterwards, everyone shares a meal of rice and stew at the community centre.</em></p><p><strong>Oral summary</strong> (said in about 20 seconds): <em>Every month, Nkawkaw people clean their town together. They sweep, clear gutters and cut grass. This keeps the town tidy and prevents flooding and malaria.</em></p><p><strong>Written summary</strong>: <em>Once a month, the residents of Nkawkaw clean their town together by sweeping streets, clearing gutters and cutting grass. This keeps the town tidy and helps prevent flooding and disease.</em></p>"
+          ]
+        },
+        {
+          "heading": "Steps to summarise",
+          "paragraphs": [
+            "<ol><li><strong>Read</strong> the whole text carefully.</li><li><strong>Underline</strong> the main idea of each paragraph.</li><li><strong>Cross out</strong> examples and small details (brooms, rakes, buckets; rice and stew).</li><li><strong>Combine</strong> ideas: 'sweep, clear gutters, cut grass' → 'clean the town'.</li><li><strong>Write</strong> in your own words, in a few sentences.</li><li><strong>Check</strong>: Is it short? Does it include all main points? Did I add my own opinion? (Do not!)</li></ol>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "summary",
+          "meaning": "a short version of a text giving only main points"
+        },
+        {
+          "term": "main point",
+          "meaning": "an important idea that must be kept"
+        },
+        {
+          "term": "minor detail",
+          "meaning": "a small fact that can be left out"
+        },
+        {
+          "term": "own words",
+          "meaning": "saying something in a new way, not copying"
+        },
+        {
+          "term": "oral",
+          "meaning": "spoken, not written"
+        }
+      ],
+      "summary_points": [
+        "A summary gives main points briefly.",
+        "Use your own words; do not copy whole sentences.",
+        "Leave out examples and small details.",
+        "Combine similar ideas into one.",
+        "Do not add your own opinion."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which should be LEFT OUT of a summary of 'Clean-Up Day'?",
+          "options": [
+            "They shared rice and stew",
+            "The town is cleaned monthly",
+            "It prevents flooding",
+            "People clear gutters"
+          ],
+          "answer": "They shared rice and stew",
+          "explanation": "Minor detail."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A summary should be:",
+          "options": [
+            "short, with main points",
+            "longer than the text",
+            "full of examples",
+            "a copy of the text"
+          ],
+          "answer": "short, with main points",
+          "explanation": "Definition."
+        },
+        {
+          "type": "true_false",
+          "prompt": "You should add your own opinion to a summary.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "No opinions."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "How often is clean-up day held?",
+          "options": [],
+          "answer": "Once a month (first Saturday)",
+          "explanation": "Main point."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Summarising",
+      "description": "Ten questions on oral and written summaries.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best ORAL summary of the passage?",
+          "options": [
+            "Nkawkaw people clean their town monthly to keep it tidy and prevent flooding and malaria.",
+            "They used brooms, rakes, cutlasses and buckets.",
+            "The assemblyman gave gloves.",
+            "They ate rice and stew."
+          ],
+          "answer": "Nkawkaw people clean their town monthly to keep it tidy and prevent flooding and malaria.",
+          "explanation": "Main points.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When retelling a passage aloud as a summary, you should:",
+          "options": [
+            "say only the main points briefly",
+            "repeat every sentence",
+            "act out every detail",
+            "read the text word for word"
+          ],
+          "answer": "say only the main points briefly",
+          "explanation": "Oral summary.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An oral summary can be given in less than a minute.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Brief.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which phrase combines 'sweep streets, clear gutters, cut grass'?",
+          "options": [
+            "clean the town",
+            "eat food",
+            "go to school",
+            "build houses"
+          ],
+          "answer": "clean the town",
+          "explanation": "Combine.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which word list is a MINOR detail?",
+          "options": [
+            "brooms, rakes, cutlasses, buckets",
+            "clean the town",
+            "prevent flooding",
+            "once a month"
+          ],
+          "answer": "brooms, rakes, cutlasses, buckets",
+          "explanation": "Examples.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The passage has 110 words. About how long should a summary be?",
+          "options": [
+            "about 35 words",
+            "about 200 words",
+            "about 110 words",
+            "about 5 words"
+          ],
+          "answer": "about 35 words",
+          "explanation": "One-third.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sentence is in 'own words' rather than copied?",
+          "options": [
+            "Residents tidy the town together every month.",
+            "On the first Saturday of every month, the people of Nkawkaw hold a clean-up day.",
+            "Children pick up plastic bottles and sachets.",
+            "By noon, the town looks fresh and tidy."
+          ],
+          "answer": "Residents tidy the town together every month.",
+          "explanation": "Paraphrased.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "After writing a summary, you should check it includes all main points.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Check step.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sentence should NOT be in a summary?",
+          "options": [
+            "I think clean-up day is the best day ever!",
+            "The town is cleaned monthly.",
+            "It prevents flooding.",
+            "Everyone helps."
+          ],
+          "answer": "I think clean-up day is the best day ever!",
+          "explanation": "Opinion.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.10.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) List the steps for writing a summary. (b) Write a summary of 'Clean-Up Day' in not more than 40 words. (c) Name three details you left out and explain why.",
+          "options": [],
+          "answer": "(a) Read the text; underline main ideas; cross out examples and details; combine similar ideas; write in your own words; check length and main points, no opinion. (b) e.g. Every month, Nkawkaw residents clean their town together by sweeping, clearing gutters and cutting grass. This keeps the town tidy and prevents flooding and diseases like malaria. (c) e.g. The tools (brooms, rakes, buckets), the assemblyman giving gloves, and the shared rice and stew – they are minor details that do not change the main message.",
+          "explanation": "Clear steps, a short accurate summary and reasons for omissions earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "main idea",
+            "own words",
+            "monthly",
+            "clean",
+            "flooding",
+            "minor details"
+          ],
+          "indicator_code": "B4.2.10.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A short version of a text with main points:",
+        "options": [
+          "summary",
+          "title",
+          "poem",
+          "list"
+        ],
+        "answer": "summary",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In which town is clean-up day held?",
+        "options": [
+          "Nkawkaw",
+          "Akropong",
+          "Ho",
+          "Wa"
+        ],
+        "answer": "Nkawkaw",
+        "explanation": "Passage.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which disease does the clean-up help prevent?",
+        "options": [
+          "Malaria",
+          "Measles",
+          "Toothache",
+          "Cold"
+        ],
+        "answer": "Malaria",
+        "explanation": "Passage.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "'Oral' means spoken or written?",
+        "options": [],
+        "answer": "Spoken",
+        "explanation": "Definition.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Who provides gloves?",
+        "options": [],
+        "answer": "The assemblyman",
+        "explanation": "Passage.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "A summary includes every example.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Leave out examples.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "A summary should be in your own words.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Paraphrase.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A 90-word passage summarised to one-third. How many words?",
+        "options": [
+          "30",
+          "45",
+          "60",
+          "9"
+        ],
+        "answer": "30",
+        "explanation": "90 ÷ 3.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

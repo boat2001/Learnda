@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_english_2_7_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 2",
+    "topic_title": "Judging and connecting ideas",
+    "content_standard_code": "B5.2.7.2",
+    "indicator_codes": [
+      "B5.2.7.2.1",
+      "B5.2.7.2.2",
+      "B5.2.7.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 124–125)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T13:06:44.722Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Judging Texts and Connecting Ideas",
+      "description": "Respond to a text with simple judgements, relate two or more ideas within a text (cause–effect, comparison, problem–solution), and show awareness of how texts are structured into introduction, body and conclusion.",
+      "objectives": [
+        "Make a simple judgement about a text or a character and give a reason.",
+        "Link two or more ideas in a text and explain the connection.",
+        "Identify the introduction, body and conclusion of a text.",
+        "Explain how the structure helps the reader."
+      ],
+      "chunks": [
+        {
+          "heading": "Text: 'Should Our School Ban Plastic Sachets?'",
+          "paragraphs": [
+            "<p><em><u>Introduction</u>: Every day, hundreds of empty water sachets are thrown on our school compound. The Environment Club believes our school should ban plastic sachets and use refillable bottles instead.</em></p><p><em><u>Body</u>: Firstly, sachets block our gutters. When it rains, the water cannot flow, so the compound floods. Secondly, plastic does not rot; it stays in the soil for hundreds of years and harms plants. Thirdly, refillable bottles save money. A pupil who buys two sachets a day spends about GH₵2, while a bottle filled from the school tank costs nothing after the first purchase. Some pupils say bottles are heavy to carry, but small bottles can fit in any bag.</em></p><p><em><u>Conclusion</u>: Banning sachets would keep our compound clean, protect the environment and save money. The club asks the PTA and headteacher to support this change from next term.</em></p>"
+          ]
+        },
+        {
+          "heading": "Making simple judgements",
+          "paragraphs": [
+            "<p>A <strong>judgement</strong> is your view about whether something is good, fair, convincing, wise or useful – with a reason.</p><ul><li><em>'I think the club's argument is convincing because it gives three clear reasons with evidence.'</em></li><li><em>'The idea is fair because it also answers the worry that bottles are heavy.'</em></li><li><em>'I would like more evidence, such as how many sachets are collected each week.'</em></li></ul><p>Judgement words: <em>convincing, fair, wise, unfair, weak, strong, useful, clear</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Relating ideas and recognising structure",
+          "paragraphs": [
+            "<table><tr><th>Relationship</th><th>Ideas linked in the text</th></tr><tr><td>Cause → effect</td><td>Sachets block gutters → compound floods</td></tr><tr><td>Problem → solution</td><td>Plastic waste → refillable bottles</td></tr><tr><td>Comparison</td><td>Sachets cost about GH₵2 a day; bottles cost nothing after purchase</td></tr><tr><td>Objection → answer</td><td>Bottles are heavy → small bottles fit any bag</td></tr></table><p><strong>Structure</strong>: the introduction states the issue and position; the body gives reasons in order (firstly, secondly, thirdly) and answers an objection; the conclusion sums up and calls for action.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "judgement",
+          "meaning": "an opinion about how good, fair or convincing something is, with a reason"
+        },
+        {
+          "term": "convincing",
+          "meaning": "making you believe something is true or right"
+        },
+        {
+          "term": "objection",
+          "meaning": "a reason someone gives for disagreeing"
+        },
+        {
+          "term": "problem–solution",
+          "meaning": "a pattern where a problem is followed by a way to solve it"
+        },
+        {
+          "term": "structure",
+          "meaning": "how a text is organised into parts"
+        }
+      ],
+      "summary_points": [
+        "Judge a text using words like convincing or fair, with a reason.",
+        "Link ideas: cause–effect, problem–solution, comparison.",
+        "Introduction: issue and position.",
+        "Body: reasons in order, evidence, answers to objections.",
+        "Conclusion: summary and call to action."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does the Environment Club want?",
+          "options": [
+            "To ban plastic sachets and use refillable bottles",
+            "To sell more sachets",
+            "To close the school tank",
+            "To stop pupils drinking water"
+          ],
+          "answer": "To ban plastic sachets and use refillable bottles",
+          "explanation": "Introduction."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What effect do blocked gutters have?",
+          "options": [
+            "The compound floods",
+            "Pupils save money",
+            "Plants grow faster",
+            "Bottles get heavy"
+          ],
+          "answer": "The compound floods",
+          "explanation": "Cause–effect."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The conclusion asks the PTA and headteacher to support the change.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Call to action."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write one judgement word.",
+          "options": [],
+          "answer": "convincing (or fair, wise, clear, weak)",
+          "explanation": "Judgement."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Judging and Connecting Ideas",
+      "description": "Ten questions on judgements, relationships between ideas and text structure.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a simple judgement with a reason?",
+          "options": [
+            "The argument is convincing because it gives clear evidence.",
+            "The text is about sachets.",
+            "It has three paragraphs.",
+            "Sachets are plastic."
+          ],
+          "answer": "The argument is convincing because it gives clear evidence.",
+          "explanation": "Judgement + reason.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why might a reader judge the argument as fair?",
+          "options": [
+            "It answers the objection that bottles are heavy",
+            "It is very short",
+            "It ignores other views",
+            "It has no evidence"
+          ],
+          "answer": "It answers the objection that bottles are heavy",
+          "explanation": "Fairness.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A judgement should always include a reason.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Support.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'Plastic does not rot; it stays in the soil and harms plants.' These ideas show:",
+          "options": [
+            "cause and effect",
+            "a comparison of prices",
+            "the conclusion",
+            "an objection"
+          ],
+          "answer": "cause and effect",
+          "explanation": "Relationship.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which two ideas are compared in the text?",
+          "options": [
+            "The cost of sachets and the cost of refillable bottles",
+            "Gutters and plants",
+            "The PTA and the club",
+            "Rain and floods"
+          ],
+          "answer": "The cost of sachets and the cost of refillable bottles",
+          "explanation": "Comparison.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the problem–solution pattern in the text?",
+          "options": [
+            "Plastic waste → use refillable bottles",
+            "Heavy bags → buy sachets",
+            "Rain → close school",
+            "Money → buy more sachets"
+          ],
+          "answer": "Plastic waste → use refillable bottles",
+          "explanation": "Pattern.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part gives the reasons in order with 'firstly, secondly, thirdly'?",
+          "options": [
+            "Body",
+            "Introduction",
+            "Conclusion",
+            "Title"
+          ],
+          "answer": "Body",
+          "explanation": "Structure.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does the introduction do?",
+          "options": [
+            "States the issue and the club's position",
+            "Lists the prices",
+            "Asks for a reply",
+            "Answers objections"
+          ],
+          "answer": "States the issue and the club's position",
+          "explanation": "Introduction.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A pupil spends GH₵2 a day on sachets for a 5-day school week. How much in 4 weeks, according to the text's figures?",
+          "options": [
+            "GH₵40",
+            "GH₵20",
+            "GH₵8",
+            "GH₵10"
+          ],
+          "answer": "GH₵40",
+          "explanation": "2 × 5 × 4.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.2.7.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Give your judgement of the club's argument (convincing or not) with two reasons. (b) Identify two relationships between ideas in the text and explain each. (c) Describe what each part of the text's structure does, with an example from each part.",
+          "options": [],
+          "answer": "(a) e.g. I think the argument is convincing because it gives three clear reasons supported by evidence (floods, plastic in soil, cost) and because it answers the objection that bottles are heavy. (b) Cause–effect: sachets block gutters, so the compound floods. Comparison: sachets cost about GH₵2 a day, but a refilled bottle costs nothing after purchase. (c) Introduction states the issue and position ('our school should ban plastic sachets'); body gives reasons with evidence and answers an objection ('Firstly, sachets block our gutters…'); conclusion sums up and calls for action ('The club asks the PTA… to support this change').",
+          "explanation": "A supported judgement, explained relationships and structure earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "convincing",
+            "because",
+            "cause",
+            "effect",
+            "comparison",
+            "introduction",
+            "body",
+            "conclusion"
+          ],
+          "indicator_code": "B5.2.7.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A reason someone gives for disagreeing:",
+        "options": [
+          "objection",
+          "conclusion",
+          "title",
+          "solution"
+        ],
+        "answer": "objection",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which club wrote the text?",
+        "options": [
+          "Environment Club",
+          "Science Club",
+          "Debate Club",
+          "Drama Club"
+        ],
+        "answer": "Environment Club",
+        "explanation": "Text.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Making you believe something is right:",
+        "options": [
+          "convincing",
+          "boring",
+          "unclear",
+          "weak"
+        ],
+        "answer": "convincing",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What do the club suggest instead of sachets?",
+        "options": [],
+        "answer": "Refillable bottles",
+        "explanation": "Text.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which part calls for action?",
+        "options": [],
+        "answer": "Conclusion",
+        "explanation": "Structure.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "The text says plastic rots quickly.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It does not rot.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "The body answers the objection about heavy bottles.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Body.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which piece of evidence would most strengthen the argument?",
+        "options": [
+          "The number of sachets collected from the compound each week",
+          "The colour of sachets",
+          "A pupil's favourite drink",
+          "The name of the headteacher"
+        ],
+        "answer": "The number of sachets collected from the compound each week",
+        "explanation": "Relevant data.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      }
+    ]
+  }
+}

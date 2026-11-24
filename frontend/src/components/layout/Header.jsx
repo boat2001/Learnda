@@ -45,7 +45,6 @@ import { formatDisplayName } from "../../utils/helpers";
 import { getNotificationDisplay } from "../../utils/notifications";
 import { buildCoursePath, buildCourseRouteState } from "../../utils/courseRouting";
 import { buildPracticeSessionPath } from "../../utils/practiceSession";
-import { searchSamplePracticeItems } from "../../utils/samplePracticePapers";
 import AuthModal from "../auth/AuthModal";
 import ConfirmModal from "../common/ConfirmModal";
 import CommunityForumPicker from "../community/CommunityForumPicker";
@@ -375,6 +374,12 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
   const effectiveTheme = currentTheme || resolveThemePreference(getStoredThemePreference());
 
   useEffect(() => {
+    searchCacheRef.current.clear();
+    setSearchOpen(false);
+    setSearchResults(createEmptySearchResults());
+  }, [user?.id, user?.class_level, user?.pathway_id]);
+
+  useEffect(() => {
     if (!currentTheme) {
       applyThemePreference(getStoredThemePreference());
     }
@@ -453,11 +458,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
 
     const requestId = searchRequestIdRef.current + 1;
     searchRequestIdRef.current = requestId;
-    const sampleItems = searchSamplePracticeItems(query);
-    let nextResults = {
-      ...createEmptySearchResults(),
-      ...groupContentSearchItems(sampleItems),
-    };
+    let nextResults = createEmptySearchResults();
     setSearchResults(nextResults);
     setSearchLoading(true);
     setSearchError("");
@@ -520,7 +521,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
       runSource(async () => {
         const response = await contentService.searchContent(query);
         const contentItems = getList(response?.content, response?.results, response?.data?.content, response?.data);
-        const allContent = dedupeSearchItems([...contentItems, ...sampleItems]);
+        const allContent = dedupeSearchItems(contentItems);
         applyResults(groupContentSearchItems(allContent));
         finishRequest();
       });
@@ -567,7 +568,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
       active = false;
       timers.forEach((timerId) => window.clearTimeout(timerId));
     };
-  }, [searchOpen, searchQuery, trackEvent]);
+  }, [searchOpen, searchQuery, trackEvent, user?.id, user?.class_level, user?.pathway_id]);
 
   const loadNotifications = useCallback(async () => {
     if (!user) return;
@@ -1015,7 +1016,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
           <div className="header-right">
             <div className="header-controls">
                 <button
-                  className={`control-button desktop-theme-toggle ${!user ? "mobile-guest-theme-toggle" : ""}`}
+                  className="control-button desktop-theme-toggle"
                   onClick={handleThemeToggle}
                   aria-label={effectiveTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
                   type="button"
@@ -1126,32 +1127,6 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                           {renderGlobalSearchPanel("menu")}
                         </form>
                       </div>
-                      {user && (
-                        <button
-                          className="menu-dropdown-item menu-theme-toggle"
-                          onClick={() => {
-                            handleThemeToggle();
-                            setShowMenu(false);
-                          }}
-                          type="button"
-                        >
-                          <span className="menu-icon">{effectiveTheme === "dark" ? <FiSun /> : <FiMoon />}</span>
-                          {effectiveTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                        </button>
-                      )}
-                    {user && (
-                      <button
-                        className="menu-dropdown-item menu-notification-item"
-                        onClick={handleOpenNotificationsPage}
-                        type="button"
-                      >
-                        <span className="menu-icon"><FiBell /></span>
-                        <span className="menu-item-label">Notifications</span>
-                        {unreadNotifications > 0 && (
-                          <span className="menu-item-meta">{unreadNotifications}</span>
-                        )}
-                      </button>
-                    )}
                     {!user && (
                       <button
                         className="menu-dropdown-item menu-login-item"
@@ -1163,6 +1138,30 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                       >
                         <span className="menu-icon"><FiLogIn /></span>
                         Log in
+                      </button>
+                    )}
+                    <button
+                      className="menu-dropdown-item menu-theme-toggle"
+                      onClick={() => {
+                        handleThemeToggle();
+                        setShowMenu(false);
+                      }}
+                      type="button"
+                    >
+                      <span className="menu-icon">{effectiveTheme === "dark" ? <FiSun /> : <FiMoon />}</span>
+                      {effectiveTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                    </button>
+                    {user && (
+                      <button
+                        className="menu-dropdown-item menu-notification-item"
+                        onClick={handleOpenNotificationsPage}
+                        type="button"
+                      >
+                        <span className="menu-icon"><FiBell /></span>
+                        <span className="menu-item-label">Notifications</span>
+                        {unreadNotifications > 0 && (
+                          <span className="menu-item-meta">{unreadNotifications}</span>
+                        )}
                       </button>
                     )}
                     {menuItems.map((item, index) =>
@@ -1254,14 +1253,14 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                         <FiUser />
                         Account profile
                       </button>
-                      <button
+                      {user?.level_group !== 'KINDERGARTEN' && <button
                         type="button"
                         className="account-item"
                         onClick={() => { setShowAccountMenu(false); navigate('/progress'); }}
                       >
                         <FiAward />
                         My progress
-                      </button>
+                      </button>}
                       <button
                         type="button"
                         className="account-item account-signout"

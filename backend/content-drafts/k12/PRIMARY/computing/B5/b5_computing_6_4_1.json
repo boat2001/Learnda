@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_computing_6_4_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 3",
+    "topic_title": "Search engines",
+    "content_standard_code": "B5.6.4.1",
+    "indicator_codes": [
+      "B5.6.4.1.1",
+      "B5.6.4.1.2",
+      "B5.6.4.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 45–45)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T14:23:54.245Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Search Engines",
+      "description": "Name common search engines, find out how a search engine crawls, indexes and ranks pages, and learn how to choose good keywords and handle search results wisely.",
+      "objectives": [
+        "Name common search engines.",
+        "Explain crawling, indexing and ranking in simple words.",
+        "Choose good keywords and use search tips.",
+        "Read, open and judge search results."
+      ],
+      "chunks": [
+        {
+          "heading": "Common search engines",
+          "paragraphs": [
+            "<p>A <strong>search engine</strong> is a website that helps you find information on the World Wide Web when you type words called <strong>keywords</strong>. Common search engines: <strong>Google</strong>, <strong>Bing</strong>, <strong>Yahoo! Search</strong>, <strong>DuckDuckGo</strong>, <strong>Yandex</strong> and <strong>Baidu</strong>.</p><p>Note: a <em>browser</em> (Chrome, Edge) is the program; a <em>search engine</em> (Google, Bing) is a website you visit inside it.</p>"
+          ]
+        },
+        {
+          "heading": "How smart search engines work",
+          "paragraphs": [
+            "<ol><li><strong>Crawling</strong> – computer programs called <strong>crawlers</strong> (spiders or bots) visit billions of pages and follow their links.</li><li><strong>Indexing</strong> – the words on each page are stored in a giant list called an <strong>index</strong>, like the index at the back of a textbook.</li><li><strong>Ranking</strong> – when you search, the engine looks in its index and puts the most useful pages first, using clues such as how well the words match, how trusted the site is and how recent the page is.</li></ol><p>Smart search engines also <strong>suggest</strong> words as you type, correct spelling ('Did you mean…?') and can answer by voice.</p>"
+          ]
+        },
+        {
+          "heading": "Searching well and handling results",
+          "paragraphs": [
+            "<ul><li>Use a few <strong>clear keywords</strong>: <em>Volta Lake size</em> instead of <em>please tell me how big is the lake in Ghana</em>.</li><li>Put phrases in <strong>quotation marks</strong> for exact words: <em>\"Akosombo Dam\"</em>.</li><li>Use the <strong>minus sign</strong> to leave out a word: <em>jaguar -car</em>.</li><li>Use tabs such as <strong>Images</strong>, <strong>Videos</strong>, <strong>News</strong>.</li></ul><p><strong>Handling results</strong>: each result shows a blue <strong>title link</strong>, the <strong>web address</strong> and a short <strong>description</strong>. Results marked <em>Ad</em> or <em>Sponsored</em> are paid adverts. Open two or three trusted sources (e.g. sites ending .gov.gh or .edu.gh), compare facts, and note where you got information. Never download from pages that look unsafe.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "search engine",
+          "meaning": "a website that finds web pages from keywords"
+        },
+        {
+          "term": "keyword",
+          "meaning": "an important word typed into a search engine"
+        },
+        {
+          "term": "crawler",
+          "meaning": "a program that visits web pages and follows links"
+        },
+        {
+          "term": "index",
+          "meaning": "the stored list of words and pages a search engine uses"
+        },
+        {
+          "term": "ranking",
+          "meaning": "putting search results in order of usefulness"
+        },
+        {
+          "term": "sponsored result",
+          "meaning": "a search result that is a paid advert"
+        }
+      ],
+      "summary_points": [
+        "Google, Bing, Yahoo! and DuckDuckGo are search engines.",
+        "Search engines crawl, index and rank pages.",
+        "Use short keywords, quotation marks and the minus sign.",
+        "Check titles, addresses and descriptions; compare trusted sources."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a search engine?",
+          "options": [
+            "Bing",
+            "Microsoft Edge",
+            "Excel",
+            "Windows"
+          ],
+          "answer": "Bing",
+          "explanation": "Bing searches the web."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Results marked 'Sponsored' are paid adverts.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Sponsored = paid."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What do we call programs that visit web pages to build a search index?",
+          "options": [],
+          "answer": "crawlers",
+          "explanation": "Also spiders or bots."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which search finds the exact phrase Kwame Nkrumah Mausoleum?",
+          "options": [
+            "\"Kwame Nkrumah Mausoleum\"",
+            "Kwame -Nkrumah",
+            "mausoleum?",
+            "K N M"
+          ],
+          "answer": "\"Kwame Nkrumah Mausoleum\"",
+          "explanation": "Quotation marks for exact phrases."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Search Engines",
+      "description": "Ten questions on naming search engines, how they work and handling results.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is a search engine, not a browser?",
+          "options": [
+            "Google",
+            "Chrome",
+            "Firefox",
+            "Edge"
+          ],
+          "answer": "Google",
+          "explanation": "Google Search is a search engine.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.4.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Name three search engines.",
+          "options": [],
+          "answer": "Google, Bing, Yahoo! Search (also DuckDuckGo, Yandex, Baidu).",
+          "explanation": "Any three.",
+          "difficulty": "easy",
+          "keywords": [
+            "google",
+            "bing",
+            "yahoo",
+            "duckduckgo"
+          ],
+          "indicator_code": "B5.6.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The stage where a search engine stores the words found on pages in a giant list is called:",
+          "options": [
+            "indexing",
+            "crawling",
+            "printing",
+            "browsing"
+          ],
+          "answer": "indexing",
+          "explanation": "Building the index.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why does a search engine show some results first?",
+          "options": [
+            "It ranks them as most useful for your keywords",
+            "They are always the newest websites",
+            "They are chosen at random",
+            "They are the shortest pages"
+          ],
+          "answer": "It ranks them as most useful for your keywords",
+          "explanation": "Ranking orders results.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.4.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Search engines can suggest words and correct spelling as you type.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Smart features.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which keywords are best for finding the height of Mount Afadja?",
+          "options": [
+            "Mount Afadja height",
+            "I want to know something about a mountain",
+            "the a of is",
+            "mountain"
+          ],
+          "answer": "Mount Afadja height",
+          "explanation": "Short, specific keywords.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.4.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Akua searched 'mercury' but gets car results she does not want. She can type:",
+          "options": [
+            "mercury planet -car",
+            "mercury car",
+            "\"car\"",
+            "mercury+car"
+          ],
+          "answer": "mercury planet -car",
+          "explanation": "The minus sign removes a word.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.6.4.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "To find only pictures of the Kintampo waterfalls, click the search engine's:",
+          "options": [
+            "Images tab",
+            "Sponsored link",
+            "Back button",
+            "Print button"
+          ],
+          "answer": "Images tab",
+          "explanation": "Images tab filters pictures.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.4.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "It is wise to check facts on two or three trusted websites.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Compare sources.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.4.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A search result has a title, a web address and a description. Explain how each helps you decide whether to open it.",
+          "options": [],
+          "answer": "The title tells what the page is about; the web address shows who owns the site and whether it is trusted (e.g. .gov.gh); the description gives a short summary showing whether it answers your question.",
+          "explanation": "Explain all three parts.",
+          "difficulty": "hard",
+          "keywords": [
+            "title",
+            "address",
+            "description",
+            "trusted"
+          ],
+          "indicator_code": "B5.6.4.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Important words typed into a search box:",
+        "options": [
+          "keywords",
+          "passwords",
+          "cookies",
+          "tabs"
+        ],
+        "answer": "keywords",
+        "explanation": "Keywords.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "DuckDuckGo is a search engine.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Yes.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Crawlers are also called:",
+        "options": [
+          "spiders",
+          "worms",
+          "mice",
+          "frogs"
+        ],
+        "answer": "spiders",
+        "explanation": "Spiders or bots.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Every search result is guaranteed to be true.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Check sources.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which symbol leaves a word out of a search?",
+        "options": [],
+        "answer": "-",
+        "explanation": "The minus sign.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ordering results by usefulness is:",
+        "options": [
+          "ranking",
+          "crawling",
+          "typing",
+          "zooming"
+        ],
+        "answer": "ranking",
+        "explanation": "Ranking.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which site is most trusted for Ghana's official population figures?",
+        "options": [
+          "statsghana.gov.gh",
+          "a random blog",
+          "a pop-up advert",
+          "a game site"
+        ],
+        "answer": "statsghana.gov.gh",
+        "explanation": "Official government site.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "You need the exact words of a phrase. Put them in:",
+        "options": [
+          "quotation marks",
+          "brackets only",
+          "capitals",
+          "a new tab"
+        ],
+        "answer": "quotation marks",
+        "explanation": "Exact phrase.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

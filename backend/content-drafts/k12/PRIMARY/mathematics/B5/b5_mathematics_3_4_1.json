@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_3_4_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Cardinal points and position",
+    "content_standard_code": "B5.3.4.1",
+    "indicator_codes": [
+      "B5.3.4.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 126–126)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:43:41.681Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Cardinal Points, Turns and Position",
+      "description": "Use the cardinal points north, south, east and west with quarter and half turns, describe positions on a map grid, and give and follow routes.",
+      "objectives": [
+        "Use the cardinal points to describe position on a map.",
+        "Describe turns in quarter, half and three-quarter turns, clockwise or anticlockwise.",
+        "Link turns to angles of 90°, 180° and 270°.",
+        "Give and follow routes on a grid using cardinal directions."
+      ],
+      "chunks": [
+        {
+          "heading": "Cardinal points and turns",
+          "paragraphs": [
+            "<p>The four cardinal points are <strong>North, East, South and West</strong>. Going <em>clockwise</em> from North: N → E → S → W → N.</p><table><tr><th>Turn</th><th>Angle</th><th>Example (start facing North)</th></tr><tr><td>Quarter turn clockwise</td><td>90°</td><td>face East</td></tr><tr><td>Half turn</td><td>180°</td><td>face South</td></tr><tr><td>Three-quarter turn clockwise</td><td>270°</td><td>face West</td></tr><tr><td>Quarter turn anticlockwise</td><td>90°</td><td>face West</td></tr><tr><td>Full turn</td><td>360°</td><td>face North again</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Position on a map grid",
+          "paragraphs": [
+            "<p>Simplified map of a town, North at the top:</p><table><tr><td>Hospital</td><td></td><td>Police station</td></tr><tr><td></td><td><strong>Lorry park</strong></td><td></td></tr><tr><td>Market</td><td></td><td>School</td></tr></table><ul><li>The police station is north-east of the lorry park (north and east together).</li><li>The market is south-west of the lorry park.</li><li>The hospital is north of the market and west of the police station.</li><li>The school is east of the market.</li></ul><p>In Ghana: Bolgatanga is north of Tamale; Ho is east of Koforidua; Takoradi is west of Cape Coast.</p>"
+          ]
+        },
+        {
+          "heading": "Routes and motion",
+          "paragraphs": [
+            "<p>Describe motion as distance + direction, one step at a time.</p><p>From the lorry park to the school: <em>1 square east, then 1 square south</em>.</p><p>A robot starts facing North at (0, 0). Instructions: forward 3, quarter turn clockwise, forward 2, quarter turn clockwise, forward 1. It moves 3 north, then faces east and moves 2 east, then faces south and moves 1 south. It ends 2 squares north and 2 squares east of the start, facing South.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "cardinal points",
+          "meaning": "north, south, east and west"
+        },
+        {
+          "term": "clockwise",
+          "meaning": "turning in the same direction as clock hands"
+        },
+        {
+          "term": "anticlockwise",
+          "meaning": "turning the opposite way to clock hands"
+        },
+        {
+          "term": "quarter turn",
+          "meaning": "a turn of 90°"
+        },
+        {
+          "term": "half turn",
+          "meaning": "a turn of 180°"
+        },
+        {
+          "term": "route",
+          "meaning": "the path taken from one place to another"
+        }
+      ],
+      "summary_points": [
+        "Clockwise order: N, E, S, W.",
+        "Quarter turn = 90°, half turn = 180°, three-quarter turn = 270°.",
+        "A half turn always faces the opposite direction.",
+        "Combine directions for in-between places: north-east, south-west.",
+        "Give routes step by step: distance and direction."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Facing East, make a half turn. Which way do you face?",
+          "options": [
+            "West",
+            "North",
+            "South",
+            "East"
+          ],
+          "answer": "West",
+          "explanation": "Opposite."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A quarter turn is how many degrees?",
+          "options": [
+            "90°",
+            "45°",
+            "180°",
+            "360°"
+          ],
+          "answer": "90°",
+          "explanation": "360 ÷ 4."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Facing North, a quarter turn anticlockwise makes you face West.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "N → W anticlockwise."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "On the map, which place is south-west of the lorry park?",
+          "options": [],
+          "answer": "Market",
+          "explanation": "Bottom left."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Cardinal Points and Turns",
+      "description": "Ten questions on directions, turns, maps and routes.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Facing South, make a quarter turn clockwise. Which way do you face?",
+          "options": [
+            "West",
+            "East",
+            "North",
+            "South"
+          ],
+          "answer": "West",
+          "explanation": "S → W clockwise.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Facing West, make a three-quarter turn clockwise. Which way do you face?",
+          "options": [
+            "South",
+            "North",
+            "East",
+            "West"
+          ],
+          "answer": "South",
+          "explanation": "W → N → E → S.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A half turn is 180°.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Half of 360°.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On the town map, which place is north-east of the lorry park?",
+          "options": [
+            "Police station",
+            "Hospital",
+            "Market",
+            "School"
+          ],
+          "answer": "Police station",
+          "explanation": "Top right.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On the town map, the hospital is ___ of the police station.",
+          "options": [
+            "west",
+            "east",
+            "south",
+            "north"
+          ],
+          "answer": "west",
+          "explanation": "Same row, left side.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which city is west of Cape Coast?",
+          "options": [
+            "Takoradi",
+            "Accra",
+            "Ho",
+            "Tema"
+          ],
+          "answer": "Takoradi",
+          "explanation": "Western Region.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Route from the market to the hospital on the map:",
+          "options": [
+            "2 squares north",
+            "2 squares east",
+            "1 square west",
+            "2 squares south"
+          ],
+          "answer": "2 squares north",
+          "explanation": "Same column.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Turning 90° clockwise four times brings you back to the starting direction.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "360°.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A robot faces North. It turns 90° clockwise, moves 4, turns 180°, moves 6. Where is it compared with the start?",
+          "options": [
+            "2 squares west",
+            "2 squares east",
+            "10 squares west",
+            "6 squares south"
+          ],
+          "answer": "2 squares west",
+          "explanation": "4 east then 6 west.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.3.4.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Starting facing North, describe the direction you face after: a quarter turn clockwise; a half turn; a three-quarter turn anticlockwise. (b) Give a route on the town map from the hospital to the school. (c) A goat walks 5 m north, 3 m east, 5 m south and 3 m west. Where does it end, and what shape is its path?",
+          "options": [],
+          "answer": "(a) East; South; East (three-quarter anticlockwise from North: W, S, E). (b) e.g. 2 squares south (to the market) then 2 squares east (to the school), or 2 east then 2 south. (c) Back at its starting point; the path is a rectangle 5 m by 3 m.",
+          "explanation": "Correct directions, a valid route and the closed path earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "East",
+            "South",
+            "2 squares south",
+            "2 squares east",
+            "starting point",
+            "rectangle"
+          ],
+          "indicator_code": "B5.3.4.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Opposite of North-East is:",
+        "options": [
+          "South-West",
+          "North-West",
+          "South-East",
+          "West"
+        ],
+        "answer": "South-West",
+        "explanation": "Half turn.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Facing West, quarter turn clockwise:",
+        "options": [
+          "North",
+          "South",
+          "East",
+          "West"
+        ],
+        "answer": "North",
+        "explanation": "W → N.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Three-quarter turn in degrees:",
+        "options": [
+          "270°",
+          "180°",
+          "90°",
+          "300°"
+        ],
+        "answer": "270°",
+        "explanation": "3 × 90.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Facing South, half turn. Which way?",
+        "options": [],
+        "answer": "North",
+        "explanation": "Opposite.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Is Bolgatanga north or south of Tamale?",
+        "options": [],
+        "answer": "North",
+        "explanation": "Upper East.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Clockwise from East comes South.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "N, E, S, W.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Anticlockwise from North comes East.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is West.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "You face East and turn 450° clockwise. Which way do you face?",
+        "options": [
+          "South",
+          "East",
+          "West",
+          "North"
+        ],
+        "answer": "South",
+        "explanation": "450 = 360 + 90.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

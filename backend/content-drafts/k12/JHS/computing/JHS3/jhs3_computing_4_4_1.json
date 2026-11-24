@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_computing_4_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Expert systems",
+    "content_standard_code": "JHS3.4.4.1",
+    "indicator_codes": [
+      "JHS3.4.4.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 85–85)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-27T23:43:18.969Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Expert Systems: Knowledge-Based Artificial Intelligence",
+      "description": "Learn how expert systems, the classical form of artificial intelligence, capture human expertise as rules, use an inference engine to reach conclusions, and are applied in health, farming, finance and repair, along with their strengths and limits.",
+      "objectives": [
+        "Explain what an expert system is and why it is called classical or knowledge-based AI.",
+        "Describe the components of an expert system: knowledge base, inference engine, user interface and explanation facility.",
+        "Trace how IF–THEN rules lead to a conclusion.",
+        "State uses, advantages and limitations of expert systems."
+      ],
+      "chunks": [
+        {
+          "heading": "What an expert system is",
+          "paragraphs": [
+            "<p><strong>Artificial intelligence (AI)</strong> is the ability of computers to perform tasks that normally need human intelligence, such as reasoning, recognising patterns and making decisions. One of the earliest forms of AI is the <strong>expert system</strong>: a computer program that imitates the decision-making of a human expert in a narrow area, such as diagnosing diseases or identifying crop pests.</p>",
+            "<p>Expert systems are called <strong>knowledge-based systems</strong> because they work from a store of facts and rules collected from experts. They are known as <strong>classical (rule-based) AI</strong> because their reasoning is written out by people as explicit rules – unlike modern machine-learning AI, which learns patterns from large amounts of data. Famous early examples include MYCIN (1970s), which suggested treatments for blood infections.</p>"
+          ]
+        },
+        {
+          "heading": "Components of an expert system",
+          "paragraphs": [
+            "<ul><li><strong>Knowledge base</strong> – stores the facts and <strong>IF–THEN rules</strong> gathered from experts. Example rule: <em>IF maize leaves have ragged holes AND there is sawdust-like waste in the funnel THEN the pest is likely fall armyworm.</em></li><li><strong>Inference engine</strong> – the 'brain' that applies the rules to the facts the user gives, to reach a conclusion.</li><li><strong>User interface</strong> – asks the user questions and shows the answers, usually in simple language (often as yes/no questions or menus).</li><li><strong>Explanation facility</strong> – explains <em>how</em> a conclusion was reached and <em>why</em> a question is being asked, so users can trust and check the advice.</li><li><strong>Knowledge acquisition facility</strong> – lets a <strong>knowledge engineer</strong> add or update rules after interviewing experts.</li></ul>",
+            "<p>The knowledge engineer's job is to collect knowledge from experts (for example agricultural extension officers) and turn it into rules the system can use.</p>"
+          ]
+        },
+        {
+          "heading": "How the rules are used",
+          "paragraphs": [
+            "<p>Consider a simple <strong>health advice</strong> expert system with these rules:</p><ol><li>IF fever AND headache AND chills THEN possible malaria.</li><li>IF possible malaria THEN advise a malaria rapid diagnostic test at a clinic.</li><li>IF fever AND rash THEN possible measles.</li><li>IF possible measles THEN advise seeing a doctor and staying away from others.</li></ol>",
+            "<p>A user answers: fever – yes; headache – yes; chills – yes; rash – no. The inference engine matches rule 1, so it concludes <em>possible malaria</em>; that fact then triggers rule 2, so the advice is to take a malaria test. Rule 3 does not fire because there is no rash. Asked to explain, the system replies: 'Because you have fever, headache and chills (rule 1), malaria is possible, so a test is advised (rule 2).' Working forward from facts to a conclusion like this is called <strong>forward chaining</strong>; starting from a possible conclusion and checking whether the facts support it is <strong>backward chaining</strong>.</p>",
+            "<p>Note: such a system supports, but does not replace, a qualified health worker, who confirms the diagnosis with tests.</p>"
+          ]
+        },
+        {
+          "heading": "Uses, advantages and limitations",
+          "paragraphs": [
+            "<p><strong>Uses:</strong> medical diagnosis support; identifying crop diseases and pests and advising farmers; checking loan applications and detecting card fraud in banks; fault-finding in cars, machines and computers; mineral exploration; and help-desk troubleshooting.</p><table><tr><th>Advantages</th><th>Limitations</th></tr><tr><td>Expert advice is available anywhere, any time, e.g. in villages far from specialists</td><td>Works only in its narrow area; it has no common sense</td></tr><tr><td>Consistent – gives the same answer to the same facts</td><td>Cannot learn on its own; rules must be updated by people</td></tr><tr><td>Keeps the knowledge of experts after they retire</td><td>Can be wrong if rules are incomplete or the user gives wrong answers</td></tr><tr><td>Can explain its reasoning</td><td>Expensive and slow to build; needs expert time</td></tr><tr><td>Cheaper than consulting an expert every time</td><td>Cannot show human feelings or judgement in unusual cases</td></tr></table>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Artificial intelligence (AI)",
+          "meaning": "The ability of computers to perform tasks that normally require human intelligence."
+        },
+        {
+          "term": "Expert system",
+          "meaning": "A program that imitates a human expert's decision-making in a narrow field."
+        },
+        {
+          "term": "Knowledge base",
+          "meaning": "The store of facts and IF–THEN rules in an expert system."
+        },
+        {
+          "term": "Inference engine",
+          "meaning": "The part that applies rules to facts to reach conclusions."
+        },
+        {
+          "term": "Explanation facility",
+          "meaning": "The part that tells the user how and why a conclusion was reached."
+        },
+        {
+          "term": "Knowledge engineer",
+          "meaning": "A person who collects knowledge from experts and turns it into rules."
+        },
+        {
+          "term": "Forward chaining",
+          "meaning": "Reasoning from known facts forward to a conclusion."
+        },
+        {
+          "term": "Backward chaining",
+          "meaning": "Starting with a possible conclusion and checking whether facts support it."
+        }
+      ],
+      "summary_points": [
+        "An expert system imitates a human expert in a narrow field; it is classical, rule-based AI.",
+        "Its components are the knowledge base, inference engine, user interface, explanation facility and knowledge acquisition facility.",
+        "Rules have the form IF conditions THEN conclusion; the inference engine fires rules whose conditions are met.",
+        "Expert systems are used in health, farming, banking and fault-finding.",
+        "They are consistent and widely available but narrow, cannot learn by themselves and are only as good as their rules."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part of an expert system stores the facts and rules?",
+          "options": [
+            "Knowledge base",
+            "Inference engine",
+            "User interface",
+            "Printer"
+          ],
+          "answer": "Knowledge base",
+          "explanation": "The knowledge base holds the experts' facts and rules."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Expert systems are called classical AI because:",
+          "options": [
+            "their reasoning is written by people as explicit rules",
+            "they learn from millions of photos",
+            "they are very old computers",
+            "they only play music"
+          ],
+          "answer": "their reasoning is written by people as explicit rules",
+          "explanation": "Classical AI is rule-based, unlike machine learning."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In the health example, rule 3 (possible measles) fires when the user has no rash.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Rule 3 needs both fever and rash."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which component tells the user how a conclusion was reached?",
+          "options": [],
+          "answer": "Explanation facility",
+          "explanation": "It explains the rules used."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a LIMITATION of expert systems?",
+          "options": [
+            "They cannot learn new knowledge on their own",
+            "They give consistent answers",
+            "They are available at any time",
+            "They can explain their reasoning"
+          ],
+          "answer": "They cannot learn new knowledge on their own",
+          "explanation": "People must update their rules."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Expert Systems",
+      "description": "Ten questions, some in BECE style, on knowledge-based expert systems, their components, rules, uses and limitations.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "An expert system is a computer program that:",
+          "options": [
+            "imitates the decision-making of a human expert",
+            "only stores photos",
+            "is used to type letters",
+            "connects computers in a network"
+          ],
+          "answer": "imitates the decision-making of a human expert",
+          "explanation": "It applies expert knowledge to give advice or decisions.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The part of an expert system that applies rules to facts to reach a conclusion is the:",
+          "options": [
+            "inference engine",
+            "knowledge base",
+            "user interface",
+            "keyboard"
+          ],
+          "answer": "inference engine",
+          "explanation": "The inference engine does the reasoning.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rules in an expert system are usually written in the form:",
+          "options": [
+            "IF … THEN …",
+            "FOR … NEXT",
+            "START … STOP",
+            "OPEN … CLOSE"
+          ],
+          "answer": "IF … THEN …",
+          "explanation": "Conditions lead to conclusions.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A knowledge engineer collects knowledge from experts and turns it into rules.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That is the knowledge engineer's role.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the BEST example of an expert system in use?",
+          "options": [
+            "An app that asks a farmer questions about leaf damage and names the likely pest",
+            "A calculator adding numbers",
+            "A word processor checking spelling",
+            "A music player shuffling songs"
+          ],
+          "answer": "An app that asks a farmer questions about leaf damage and names the likely pest",
+          "explanation": "It uses expert rules to reach a diagnosis.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rules: R1 – IF engine cranks AND does not start THEN check fuel. R2 – IF engine does not crank THEN check battery. A driver says the engine does not crank. What does the system advise?",
+          "options": [
+            "Check the battery",
+            "Check the fuel",
+            "Check both tyres",
+            "Nothing"
+          ],
+          "answer": "Check the battery",
+          "explanation": "Only R2's condition is met.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Starting with the guess 'the laptop has a faulty charger' and then checking whether the facts support it is called:",
+          "options": [
+            "backward chaining",
+            "forward chaining",
+            "formatting",
+            "debugging"
+          ],
+          "answer": "backward chaining",
+          "explanation": "Backward chaining begins from a possible conclusion.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An expert system can handle any problem, even outside the area it was built for.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Expert systems work only in their narrow field.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) What is an expert system? (b) Name and explain four components of an expert system.",
+          "options": [],
+          "answer": "(a) An expert system is a knowledge-based computer program that imitates the reasoning of a human expert in a narrow field, using facts and IF–THEN rules to give advice or decisions. (b) Any four: knowledge base – stores facts and rules from experts; inference engine – applies the rules to the user's facts to reach conclusions; user interface – lets the user enter information and see results; explanation facility – explains how and why a conclusion was reached; knowledge acquisition facility – allows rules to be added or updated.",
+          "explanation": "A full answer defines the system and describes each component's role.",
+          "difficulty": "medium",
+          "keywords": [
+            "human expert",
+            "knowledge base",
+            "inference engine",
+            "user interface",
+            "explanation facility",
+            "rules"
+          ],
+          "indicator_code": "JHS3.4.4.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "The Ministry of Food and Agriculture wants an expert system to help cocoa farmers identify diseases. State three advantages and two limitations of such a system.",
+          "options": [],
+          "answer": "Advantages (any three): farmers in remote areas get expert advice at any time; advice is consistent; it reduces the need for extension officers to visit every farm; it preserves experts' knowledge; it can explain why it reached a diagnosis; it is cheaper over time. Limitations (any two): it works only for the diseases in its rules; it cannot learn new diseases by itself; wrong answers from farmers lead to wrong advice; it is costly to build and maintain; it may need a phone or computer and literacy.",
+          "explanation": "Answers should apply general advantages and limitations to the farming context.",
+          "difficulty": "hard",
+          "keywords": [
+            "available",
+            "consistent",
+            "remote",
+            "narrow",
+            "cannot learn",
+            "cost"
+          ],
+          "indicator_code": "JHS3.4.4.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What does AI stand for?",
+        "options": [
+          "Artificial intelligence",
+          "Automatic input",
+          "Advanced Internet",
+          "Active interface"
+        ],
+        "answer": "Artificial intelligence",
+        "explanation": "AI is artificial intelligence.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "MYCIN was an early expert system used for:",
+        "options": [
+          "medical diagnosis",
+          "playing football",
+          "word processing",
+          "sending email"
+        ],
+        "answer": "medical diagnosis",
+        "explanation": "MYCIN suggested treatments for blood infections.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Reasoning from known facts forward to a conclusion is called:",
+        "options": [
+          "forward chaining",
+          "backward chaining",
+          "iteration",
+          "compression"
+        ],
+        "answer": "forward chaining",
+        "explanation": "Forward chaining moves from facts to conclusions.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which component is called the 'brain' of an expert system?",
+        "options": [],
+        "answer": "Inference engine",
+        "explanation": "It does the reasoning.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Expert systems are also called ____-based systems.",
+        "options": [],
+        "answer": "Knowledge",
+        "explanation": "They work from a knowledge base.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "An expert system gives the same answer whenever it is given the same facts.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Its rules are fixed, so it is consistent.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Expert systems learn new rules automatically from experience.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "People must add or update the rules.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Rules: R1 – IF cough lasts over 2 weeks THEN refer for TB test. R2 – IF cough AND sneezing AND no fever THEN possible cold. Kojo has a cough for 3 weeks, sneezing and no fever. Which rules fire?",
+        "options": [
+          "Both R1 and R2",
+          "Only R1",
+          "Only R2",
+          "Neither"
+        ],
+        "answer": "Both R1 and R2",
+        "explanation": "A 3-week cough meets R1, and cough with sneezing and no fever meets R2.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

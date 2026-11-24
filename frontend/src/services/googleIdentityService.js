@@ -1,6 +1,9 @@
 const GOOGLE_SCRIPT_ID = "google-identity-script";
 let googleScriptPromise = null;
 
+export const isGoogleClientIdConfigured = (value) =>
+  /^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(String(value || '').trim());
+
 /** Path on this SPA where Google redirects after consent (must match Google Cloud Console). */
 export const GOOGLE_OAUTH_CALLBACK_PATH = "/auth/google/callback";
 

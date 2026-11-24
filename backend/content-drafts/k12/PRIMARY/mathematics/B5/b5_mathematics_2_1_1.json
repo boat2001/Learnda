@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_2_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Patterns and Relationships",
+    "content_standard_code": "B5.2.1.1",
+    "indicator_codes": [
+      "B5.2.1.1.1",
+      "B5.2.1.1.2",
+      "B5.2.1.1.3",
+      "B5.2.1.1.4",
+      "B5.2.1.1.5",
+      "B5.2.1.1.6",
+      "B5.2.1.1.7",
+      "B5.2.1.1.8"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 105–109)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L1.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:39:25.778Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Patterns and Relationships",
+      "description": "Extend, describe and predict patterns, check predictions with drawings, decide whether a number belongs in a pattern, and write pattern rules in words and in algebra, including relationships in tables.",
+      "objectives": [
+        "Extend a pattern and explain how each term differs from the one before.",
+        "Describe a pattern using mathematical language.",
+        "Predict later terms and check them with a drawing.",
+        "Use a pattern rule to solve a problem.",
+        "Explain why a number is or is not the next term.",
+        "Write a pattern rule in words and in algebra, and describe table relationships."
+      ],
+      "chunks": [
+        {
+          "heading": "Extending and describing patterns",
+          "paragraphs": [
+            "<p>Pattern A: 4, 7, 10, 13, … Each term is <em>three more</em> than the one before. Next terms: 16, 19, 22.</p><p>Pattern B: 1, 3, 7, 15, … Each term is <em>one more than twice</em> the one before ($2 \\times 7 + 1 = 15$). Next: 31.</p><p>Pattern C: 80, 40, 20, 10 … Each term is <em>half</em> the one before. Next: 5.</p><p>Useful words: <em>one more, five less, double, one less than twice, half of, times three</em>.</p>"
+          ]
+        },
+        {
+          "heading": "Predicting, verifying and checking membership",
+          "paragraphs": [
+            "<p><strong>Matchstick squares in a row</strong>: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. Predict 5 squares: $4 + 3 + 3 + 3 + 3 = 16$. Verify by drawing 5 squares and counting 16 sticks ✓.</p><p><strong>Is 50 in pattern A?</strong> Pattern A is 4, 7, 10, … (start 4, add 3). Each term is $3n + 1$. $50 - 1 = 49$, and 49 is not a multiple of 3, so <strong>50 is not</strong> in the pattern. 49 would be: $48 \\div 3 = 16$, so 49 is the 16th term.</p><p><strong>Solving a problem</strong>: Tables joined end to end seat 6, 10, 14, … people. How many seats for 8 tables? Rule: add 4 → $6 + 4 \\times 7 = 34$ seats.</p>"
+          ]
+        },
+        {
+          "heading": "Rules in words and algebra; tables",
+          "paragraphs": [
+            "<table><tr><th>Term number (n)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>10</th></tr><tr><th>Term</th><td>4</td><td>7</td><td>10</td><td>13</td><td>31</td></tr></table><p>Rule in words: <em>multiply the term number by 3 and add 1</em>. Rule in algebra: <strong>$3n + 1$</strong>.</p><p>Other table: Input $x$: 1, 2, 3, 4 → Output $y$: 5, 10, 15, 20. Relationship: $y = 5x$.</p><p>Input 2, 4, 6 → Output 1, 3, 5: $y = x - 1$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "term",
+          "meaning": "one number in a pattern"
+        },
+        {
+          "term": "term number (n)",
+          "meaning": "the position of a term: 1st, 2nd, 3rd…"
+        },
+        {
+          "term": "pattern rule",
+          "meaning": "the instruction that makes a pattern"
+        },
+        {
+          "term": "predict",
+          "meaning": "work out a later term before seeing it"
+        },
+        {
+          "term": "verify",
+          "meaning": "check that a prediction is correct"
+        },
+        {
+          "term": "expression",
+          "meaning": "a rule written with letters and numbers, e.g. 3n + 1"
+        }
+      ],
+      "summary_points": [
+        "Say how each term changes: 'three more', 'double', 'one more than twice'.",
+        "Predict a term, then draw or build to verify it.",
+        "A number belongs in a pattern only if it fits the rule exactly.",
+        "Rules can be written in algebra: 3n + 1 for 4, 7, 10, …",
+        "Table relationships can be written as y = 5x or y = x − 1."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Next term: 5, 11, 17, 23, ___",
+          "options": [
+            "29",
+            "28",
+            "30",
+            "27"
+          ],
+          "answer": "29",
+          "explanation": "+6."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rule for 2, 5, 8, 11 in algebra:",
+          "options": [
+            "3n − 1",
+            "3n + 1",
+            "n + 3",
+            "2n + 1"
+          ],
+          "answer": "3n − 1",
+          "explanation": "3 × 1 − 1 = 2."
+        },
+        {
+          "type": "true_false",
+          "prompt": "40 is in the pattern 3, 7, 11, 15, …",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Terms are 4n − 1; 41 not 40."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "In 1, 3, 7, 15, … what comes next?",
+          "options": [],
+          "answer": "31",
+          "explanation": "One more than twice 15."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Patterns and Relationships",
+      "description": "Twelve questions covering extending, describing, predicting, verifying and writing pattern rules.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Extend: 90, 81, 72, 63, ___. How does each term differ from the previous one?",
+          "options": [
+            "54; 9 less",
+            "54; 9 more",
+            "56; 7 less",
+            "53; 10 less"
+          ],
+          "answer": "54; 9 less",
+          "explanation": "Subtract 9.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which description fits 2, 5, 11, 23, …?",
+          "options": [
+            "One more than twice the previous term",
+            "Three more each time",
+            "Double each time",
+            "Add 6 each time"
+          ],
+          "answer": "One more than twice the previous term",
+          "explanation": "2 × 5 + 1 = 11.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The pattern 3, 6, 12, 24 can be described as 'double the previous term'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "× 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Predict the 7th term of 6, 10, 14, 18, …",
+          "options": [
+            "30",
+            "26",
+            "34",
+            "28"
+          ],
+          "answer": "30",
+          "explanation": "6 + 4 × 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Triangles in a row of sticks use 3, 5, 7, … sticks. You predict 6 triangles need 13 sticks. How would you verify it?",
+          "options": [
+            "Draw 6 triangles in a row and count the sticks",
+            "Guess again",
+            "Multiply 6 by 3",
+            "Count only the first triangle"
+          ],
+          "answer": "Draw 6 triangles in a row and count the sticks",
+          "explanation": "Visual check.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Joined tables seat 6, 10, 14, … people. How many seats for 10 tables?",
+          "options": [
+            "42",
+            "40",
+            "46",
+            "38"
+          ],
+          "answer": "42",
+          "explanation": "6 + 4 × 9.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Pattern 5, 9, 13, 17, … Is 45 a term?",
+          "options": [
+            "Yes, it is the 11th term",
+            "No, it is not in the pattern",
+            "Yes, it is the 10th term",
+            "Yes, it is the 9th term"
+          ],
+          "answer": "Yes, it is the 11th term",
+          "explanation": "4n + 1 = 45 → n = 11.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.6"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In 2, 4, 8, 16, the next term is 18 because the pattern adds 2.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It doubles; next is 32.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.6"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write the rule for 7, 12, 17, 22, … in algebra.",
+          "options": [
+            "5n + 2",
+            "5n + 7",
+            "n + 5",
+            "7n"
+          ],
+          "answer": "5n + 2",
+          "explanation": "5 × 1 + 2 = 7.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.7"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Input x: 1, 2, 3, 4 → Output y: 3, 6, 9, 12. Which expression describes y?",
+          "options": [
+            "y = 3x",
+            "y = x + 3",
+            "y = x + 2",
+            "y = 2x + 1"
+          ],
+          "answer": "y = 3x",
+          "explanation": "Triple.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.8"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Input x: 2, 3, 4, 5 → Output y: 7, 9, 11, 13. Which expression describes y?",
+          "options": [
+            "y = 2x + 3",
+            "y = x + 5",
+            "y = 3x + 1",
+            "y = 2x + 5"
+          ],
+          "answer": "y = 2x + 3",
+          "explanation": "2 × 2 + 3 = 7.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.2.1.1.8"
+        },
+        {
+          "type": "theory",
+          "prompt": "A pattern of dots is 1, 4, 7, 10, … (a) Describe the pattern in words and write the rule in algebra. (b) Predict the 8th term and explain how a drawing would verify it. (c) Is 100 in the pattern? Explain.",
+          "options": [],
+          "answer": "(a) Start at 1 and add 3 each time; nth term = 3n − 2. (b) 3 × 8 − 2 = 22; draw the shapes adding 3 dots each time up to the 8th and count 22 dots. (c) 3n − 2 = 100 → 3n = 102 → n = 34, a whole number, so yes: 100 is the 34th term.",
+          "explanation": "A correct description, rule, prediction and membership reasoning earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "add 3",
+            "3n − 2",
+            "22",
+            "draw",
+            "34th",
+            "100"
+          ],
+          "indicator_code": "B5.2.1.1.7"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Next: 1, 4, 9, 16, 25, ___",
+        "options": [
+          "36",
+          "30",
+          "35",
+          "49"
+        ],
+        "answer": "36",
+        "explanation": "Square numbers.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Rule for 10, 20, 30 in algebra:",
+        "options": [
+          "10n",
+          "n + 10",
+          "10 + n",
+          "n − 10"
+        ],
+        "answer": "10n",
+        "explanation": "× 10.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Next: 100, 50, 25, ___",
+        "options": [
+          "12.5",
+          "12",
+          "15",
+          "0"
+        ],
+        "answer": "12.5",
+        "explanation": "Halve.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "If n = 5, what is 2n + 3?",
+        "options": [],
+        "answer": "13",
+        "explanation": "10 + 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Next: 3, 9, 27, ___",
+        "options": [],
+        "answer": "81",
+        "explanation": "× 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "25 is in the pattern 5, 10, 15, 20, …",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Multiples of 5.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The rule n + 2 gives 3, 4, 5, 6 for n = 1, 2, 3, 4.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "1 + 2 = 3.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The 20th term of 2, 6, 10, 14, … is:",
+        "options": [
+          "78",
+          "80",
+          "76",
+          "82"
+        ],
+        "answer": "78",
+        "explanation": "4n − 2 = 78.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

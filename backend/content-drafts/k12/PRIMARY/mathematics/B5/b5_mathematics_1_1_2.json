@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_1_1_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Roman numerals to C",
+    "content_standard_code": "B5.1.1.2",
+    "indicator_codes": [
+      "B5.1.1.2.1",
+      "B5.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 80–80)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:30:31.618Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Roman Numerals to C",
+      "description": "Extend Roman numerals to 100 using I, V, X, L and C, and convert between Hindu-Arabic numbers and Roman numerals up to C.",
+      "objectives": [
+        "Know the values of I, V, X, L and C.",
+        "Apply the adding, subtracting and repeating rules up to 100.",
+        "Convert Hindu-Arabic numbers up to 100 into Roman numerals.",
+        "Convert Roman numerals up to C into Hindu-Arabic numbers."
+      ],
+      "chunks": [
+        {
+          "heading": "Five Roman symbols",
+          "paragraphs": [
+            "<table><tr><th>Symbol</th><th>I</th><th>V</th><th>X</th><th>L</th><th>C</th></tr><tr><th>Value</th><td>1</td><td>5</td><td>10</td><td>50</td><td>100</td></tr></table><p>Rules:</p><ul><li><strong>Add</strong> when a smaller symbol comes after a bigger one: LX = 50 + 10 = 60.</li><li><strong>Subtract</strong> when I comes before V or X, or X comes before L or C: IV = 4, IX = 9, XL = 40, XC = 90.</li><li><strong>Repeat</strong> I, X or C up to three times only: XXX = 30. V and L are never repeated.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Tens from 10 to 100",
+          "paragraphs": [
+            "<table><tr><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th><th>60</th><th>70</th><th>80</th><th>90</th><th>100</th></tr><tr><td>X</td><td>XX</td><td>XXX</td><td>XL</td><td>L</td><td>LX</td><td>LXX</td><td>LXXX</td><td>XC</td><td>C</td></tr></table><p>Notice 40 is XL (50 − 10), not XXXX, and 90 is XC (100 − 10).</p>"
+          ]
+        },
+        {
+          "heading": "Converting",
+          "paragraphs": [
+            "<p><strong>Number → Roman</strong>: write the tens, then the ones.</p><ul><li>$47 = 40 + 7 = \\text{XL} + \\text{VII} = \\text{XLVII}$</li><li>$94 = 90 + 4 = \\text{XC} + \\text{IV} = \\text{XCIV}$</li><li>$68 = 60 + 8 = \\text{LX} + \\text{VIII} = \\text{LXVIII}$</li></ul><p><strong>Roman → number</strong>: split into tens part and ones part.</p><ul><li>LXXIX = LXX (70) + IX (9) = 79</li><li>XLIV = XL (40) + IV (4) = 44</li><li>XCIX = XC (90) + IX (9) = 99</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "L",
+          "meaning": "the Roman numeral for 50"
+        },
+        {
+          "term": "C",
+          "meaning": "the Roman numeral for 100"
+        },
+        {
+          "term": "subtractive rule",
+          "meaning": "a smaller symbol before a bigger one is taken away"
+        },
+        {
+          "term": "additive rule",
+          "meaning": "a smaller symbol after a bigger one is added"
+        },
+        {
+          "term": "Hindu-Arabic numerals",
+          "meaning": "the digits 0–9 used in everyday counting"
+        }
+      ],
+      "summary_points": [
+        "I = 1, V = 5, X = 10, L = 50, C = 100.",
+        "XL = 40 and XC = 90 use the subtractive rule.",
+        "Only I, X and C may repeat, at most three times.",
+        "Convert by writing the tens part and then the ones part.",
+        "99 = XCIX, not IC."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is L?",
+          "options": [
+            "50",
+            "500",
+            "5",
+            "100"
+          ],
+          "answer": "50",
+          "explanation": "L = 50."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 40 in Roman numerals.",
+          "options": [
+            "XL",
+            "XXXX",
+            "LX",
+            "IVX"
+          ],
+          "answer": "XL",
+          "explanation": "50 − 10."
+        },
+        {
+          "type": "true_false",
+          "prompt": "LXV = 65",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "50 + 10 + 5."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write 92 in Roman numerals.",
+          "options": [],
+          "answer": "XCII",
+          "explanation": "XC + II."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Roman Numerals to C",
+      "description": "Ten questions on Roman numerals up to 100.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the value of C?",
+          "options": [
+            "100",
+            "50",
+            "1,000",
+            "10"
+          ],
+          "answer": "100",
+          "explanation": "C = 100.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is written correctly?",
+          "options": [
+            "XC",
+            "LL",
+            "XXXX",
+            "IC"
+          ],
+          "answer": "XC",
+          "explanation": "90.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "L can be repeated, as in LL for 100.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Use C.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 76 in Roman numerals.",
+          "options": [
+            "LXXVI",
+            "LXXIV",
+            "LXVI",
+            "XXVI"
+          ],
+          "answer": "LXXVI",
+          "explanation": "70 + 6.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 49 in Roman numerals.",
+          "options": [
+            "XLIX",
+            "IL",
+            "XXXXIX",
+            "LIX"
+          ],
+          "answer": "XLIX",
+          "explanation": "40 + 9.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What number is LXXXIII?",
+          "options": [
+            "83",
+            "73",
+            "88",
+            "38"
+          ],
+          "answer": "83",
+          "explanation": "50 + 30 + 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.2"
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What number is XCVI?",
+          "options": [],
+          "answer": "96",
+          "explanation": "90 + 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the largest?",
+          "options": [
+            "LXXX",
+            "XLIX",
+            "LXIV",
+            "XXXIX"
+          ],
+          "answer": "LXXX",
+          "explanation": "80.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is XLV + XV, written in Roman numerals?",
+          "options": [
+            "LX",
+            "LV",
+            "LXV",
+            "XL"
+          ],
+          "answer": "LX",
+          "explanation": "45 + 15 = 60.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Give the values of I, V, X, L and C. (b) Explain why 90 is XC and not LXXXX. (c) Convert 58 and 99 to Roman numerals, and LXIX and XLIII to numbers.",
+          "options": [],
+          "answer": "(a) I = 1, V = 5, X = 10, L = 50, C = 100. (b) A symbol cannot be repeated more than three times, so 90 uses the subtractive rule: X before C means 100 − 10 = 90. (c) 58 = LVIII; 99 = XCIX; LXIX = 69; XLIII = 43.",
+          "explanation": "Correct values, rule and four conversions earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "L = 50",
+            "C = 100",
+            "subtract",
+            "LVIII",
+            "XCIX",
+            "69",
+            "43"
+          ],
+          "indicator_code": "B5.1.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "LX = ?",
+        "options": [
+          "60",
+          "40",
+          "110",
+          "15"
+        ],
+        "answer": "60",
+        "explanation": "50 + 10.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Write 100.",
+        "options": [
+          "C",
+          "L",
+          "X",
+          "M"
+        ],
+        "answer": "C",
+        "explanation": "C = 100.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "XLI = ?",
+        "options": [
+          "41",
+          "61",
+          "39",
+          "51"
+        ],
+        "answer": "41",
+        "explanation": "40 + 1.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write 55.",
+        "options": [],
+        "answer": "LV",
+        "explanation": "50 + 5.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "XC = ?",
+        "options": [],
+        "answer": "90",
+        "explanation": "100 − 10.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "XXXX is the correct way to write 40.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Use XL.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "LXXX = 80",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "50 + 30.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "C − XXXVI = ? (in Roman numerals)",
+        "options": [
+          "LXIV",
+          "LXVI",
+          "LXXIV",
+          "XLIV"
+        ],
+        "answer": "LXIV",
+        "explanation": "100 − 36 = 64.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_science_4_4_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 3",
+    "topic_title": "Simple machines and efficiency",
+    "content_standard_code": "JHS1.4.4.2",
+    "indicator_codes": [
+      "JHS1.4.4.2.1",
+      "JHS1.4.4.2.2",
+      "JHS1.4.4.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 75–79)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T03:56:51.731Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Simple Machines and Efficiency",
+      "description": "Identify simple machines, describe the three classes of lever, and calculate work, mechanical advantage, velocity ratio and efficiency.",
+      "objectives": [
+        "Identify the six simple machines and everyday examples.",
+        "Describe the three classes of lever by the positions of load, effort and fulcrum.",
+        "Calculate work input, work output and efficiency.",
+        "Calculate mechanical advantage and velocity ratio."
+      ],
+      "chunks": [
+        {
+          "heading": "What simple machines do",
+          "paragraphs": [
+            "<p>A <strong>machine</strong> is a device that makes work easier, usually by letting a small force (the <strong>effort</strong>) move a large force (the <strong>load</strong>), or by changing the direction of a force.</p>",
+            "<p>The six simple machines are the <strong>lever</strong>, <strong>pulley</strong>, <strong>inclined plane</strong> (ramp), <strong>wheel and axle</strong>, <strong>screw</strong> and <strong>wedge</strong>. A cutlass and an axe are wedges; a well pulley lifts water buckets; a ramp helps roll barrels onto a truck; a borehole pump handle is a lever.</p>"
+          ]
+        },
+        {
+          "heading": "Three classes of lever",
+          "paragraphs": [
+            "<p>Every lever turns about a fixed point called the <strong>fulcrum</strong> (pivot).</p><table><tr><th>Class</th><th>What is in the middle</th><th>Examples</th></tr><tr><td>First</td><td>Fulcrum</td><td>See-saw, crowbar, scissors, pliers</td></tr><tr><td>Second</td><td>Load</td><td>Wheelbarrow, nutcracker, bottle opener</td></tr><tr><td>Third</td><td>Effort</td><td>Tweezers, fishing rod, the human forearm</td></tr></table>",
+            "<p>Second-class levers always reduce the effort needed. Third-class levers need more effort than the load, but the load moves further and faster, which is useful for tweezers and fishing rods.</p>"
+          ]
+        },
+        {
+          "heading": "Work, input and output",
+          "paragraphs": [
+            "<p><strong>Work</strong> is done when a force moves something: $\\text{work} = \\text{force} \\times \\text{distance moved in the direction of the force}$, measured in joules (J).</p>",
+            "<p><strong>Work input</strong> = effort × distance moved by effort. <strong>Work output</strong> = load × distance moved by load.</p>",
+            "<p>A lever lifts a 600 N load by 0.3 m when an effort of 200 N moves 1.2 m. Work output $= 600 \\times 0.3 = 180$ J; work input $= 200 \\times 1.2 = 240$ J. The output is less than the input because some energy is wasted against friction.</p>"
+          ]
+        },
+        {
+          "heading": "MA, VR and efficiency",
+          "paragraphs": [
+            "<ul><li><strong>Mechanical advantage</strong> $\\text{MA} = \\frac{\\text{load}}{\\text{effort}}$. For the lever: $\\frac{600}{200} = 3$.</li><li><strong>Velocity ratio</strong> $\\text{VR} = \\frac{\\text{distance moved by effort}}{\\text{distance moved by load}}$. For the lever: $\\frac{1.2}{0.3} = 4$.</li><li><strong>Efficiency</strong> $= \\frac{\\text{work output}}{\\text{work input}} \\times 100\\% = \\frac{\\text{MA}}{\\text{VR}} \\times 100\\%$. For the lever: $\\frac{180}{240} \\times 100\\% = \\frac{3}{4} \\times 100\\% = 75\\%$.</li></ul>",
+            "<p>No real machine is 100% efficient, because of friction. Oiling moving parts reduces friction and improves efficiency.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Effort",
+          "meaning": "The force applied to a machine."
+        },
+        {
+          "term": "Load",
+          "meaning": "The force or weight the machine overcomes."
+        },
+        {
+          "term": "Fulcrum",
+          "meaning": "The pivot about which a lever turns."
+        },
+        {
+          "term": "Mechanical advantage (MA)",
+          "meaning": "Load divided by effort."
+        },
+        {
+          "term": "Velocity ratio (VR)",
+          "meaning": "Distance moved by effort divided by distance moved by load."
+        },
+        {
+          "term": "Efficiency",
+          "meaning": "Work output as a percentage of work input."
+        }
+      ],
+      "summary_points": [
+        "Six simple machines: lever, pulley, inclined plane, wheel and axle, screw, wedge.",
+        "Levers: fulcrum in the middle (1st), load in the middle (2nd), effort in the middle (3rd).",
+        "Work = force × distance; MA = load ÷ effort; VR = effort distance ÷ load distance.",
+        "Efficiency = work output ÷ work input × 100% = MA ÷ VR × 100%; always below 100%."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In which class of lever is the load between the fulcrum and the effort?",
+          "options": [
+            "Second class",
+            "First class",
+            "Third class",
+            "None"
+          ],
+          "answer": "Second class",
+          "explanation": "A wheelbarrow is an example."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which tool is a wedge?",
+          "options": [
+            "Cutlass",
+            "Pulley",
+            "See-saw",
+            "Tweezers"
+          ],
+          "answer": "Cutlass",
+          "explanation": "Its sharp edge splits material apart."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A real machine can be 100% efficient.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Friction always wastes some energy."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A machine lifts a 500 N load with a 100 N effort. What is its MA?",
+          "options": [],
+          "answer": "5",
+          "explanation": "$\\frac{500}{100} = 5$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The human forearm lifting a book is which class of lever?",
+          "options": [
+            "Third class",
+            "First class",
+            "Second class",
+            "It is not a lever"
+          ],
+          "answer": "Third class",
+          "explanation": "The effort (muscle) is between the fulcrum (elbow) and the load."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Simple Machines",
+      "description": "Ten questions on simple machines, levers and efficiency.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is a simple machine?",
+          "options": [
+            "Inclined plane",
+            "Generator",
+            "Radio",
+            "Battery"
+          ],
+          "answer": "Inclined plane",
+          "explanation": "A ramp is one of the six simple machines.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A rope over a wheel used to lift buckets from a well is a:",
+          "options": [
+            "Pulley",
+            "Wedge",
+            "Screw",
+            "Lever"
+          ],
+          "answer": "Pulley",
+          "explanation": "It changes the direction of the force.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Machines make work easier but do not create energy.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Energy is conserved.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A see-saw is which class of lever?",
+          "options": [
+            "First class",
+            "Second class",
+            "Third class",
+            "Not a lever"
+          ],
+          "answer": "First class",
+          "explanation": "The fulcrum is in the middle.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a second-class lever?",
+          "options": [
+            "Nutcracker",
+            "Tweezers",
+            "Scissors",
+            "Fishing rod"
+          ],
+          "answer": "Nutcracker",
+          "explanation": "The load (nut) is between hinge and hands.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are tweezers useful even though they need more effort than the load?",
+          "options": [
+            "The tips move further and allow fine control",
+            "They reduce effort",
+            "They have no fulcrum",
+            "They store energy"
+          ],
+          "answer": "The tips move further and allow fine control",
+          "explanation": "Third-class levers trade force for movement.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An effort of 150 N moves 4 m to push a 500 N box 1 m up a ramp. What is the work input?",
+          "options": [
+            "150 J",
+            "500 J",
+            "600 J",
+            "2000 J"
+          ],
+          "answer": "600 J",
+          "explanation": "$150 \\times 4 = 600$ J.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For the same ramp, what is the efficiency to the nearest whole percent?",
+          "options": [
+            "75%",
+            "83%",
+            "120%",
+            "30%"
+          ],
+          "answer": "83%",
+          "explanation": "Output $= 500 \\times 1 = 500$ J; $\\frac{500}{600} \\times 100\\% \\approx 83\\%$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A machine has MA 3 and VR 4. What is its efficiency?",
+          "options": [
+            "75%",
+            "133%",
+            "12%",
+            "70%"
+          ],
+          "answer": "75%",
+          "explanation": "$\\frac{3}{4} \\times 100\\%$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.4.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A crowbar lifts a 900 N rock 0.2 m when an effort of 250 N moves 0.9 m. (a) Which class of lever is a crowbar, and why? (b) Calculate the MA and VR. (c) Calculate the work input, work output and efficiency. (d) Why is the efficiency less than 100%?",
+          "options": [],
+          "answer": "(a) First class: the fulcrum is between the effort and the load. (b) MA $= \\frac{900}{250} = 3.6$; VR $= \\frac{0.9}{0.2} = 4.5$. (c) Input $= 250 \\times 0.9 = 225$ J; output $= 900 \\times 0.2 = 180$ J; efficiency $= \\frac{180}{225} \\times 100\\% = 80\\%$ (also $\\frac{3.6}{4.5} = 0.8$). (d) Some energy is wasted overcoming friction (and as heat or sound).",
+          "explanation": "Classify by the middle item, then use the formulas consistently.",
+          "difficulty": "hard",
+          "keywords": [
+            "first class",
+            "MA 3.6",
+            "VR 4.5",
+            "225 J and 180 J",
+            "80%",
+            "friction"
+          ],
+          "indicator_code": "JHS1.4.4.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The pivot of a lever is called the:",
+        "options": [
+          "Fulcrum",
+          "Load",
+          "Effort",
+          "Axle"
+        ],
+        "answer": "Fulcrum",
+        "explanation": "The lever turns about it.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A wheelbarrow is which class of lever?",
+        "options": [
+          "Second",
+          "First",
+          "Third",
+          "None"
+        ],
+        "answer": "Second",
+        "explanation": "The load is in the middle.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The unit of work is the:",
+        "options": [
+          "Joule",
+          "Newton",
+          "Metre",
+          "Watt"
+        ],
+        "answer": "Joule",
+        "explanation": "Work = force × distance.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Work done when 20 N moves 5 m?",
+        "options": [],
+        "answer": "100 J",
+        "explanation": "$20 \\times 5$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Load 400 N, effort 100 N. MA?",
+        "options": [],
+        "answer": "4",
+        "explanation": "$400 \\div 100$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Oiling the moving parts of a machine can improve its efficiency.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "It reduces friction.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Scissors are a third-class lever.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "The pivot is in the middle: first class.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Workers must load heavy drums of oil onto a truck. Which simple machine helps most, and why?",
+        "options": [],
+        "answer": "An inclined plane (ramp): they push the drums a longer distance with less force instead of lifting them straight up",
+        "explanation": "Ramps trade distance for effort.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

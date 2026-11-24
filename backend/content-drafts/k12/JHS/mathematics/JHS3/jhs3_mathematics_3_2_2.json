@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_3_2_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Bearings and vector problems",
+    "content_standard_code": "JHS3.3.2.2",
+    "indicator_codes": [
+      "JHS3.3.2.2.1",
+      "JHS3.3.2.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 238–238)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:36:17.883Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Bearings and Vector Problems",
+      "description": "Recognise parallel and perpendicular vectors, and use the triangle and parallelogram laws to find resultant vectors, distances and bearings.",
+      "objectives": [
+        "Show that two vectors are parallel when one is a scalar multiple of the other.",
+        "Show that two vectors are perpendicular using their components.",
+        "Add vectors using the triangle law and the parallelogram law.",
+        "Find the magnitude and bearing of a resultant in real problems."
+      ],
+      "chunks": [
+        {
+          "heading": "Parallel vectors",
+          "paragraphs": [
+            "<p>Two vectors are <strong>parallel</strong> if one is a scalar multiple of the other: $\\mathbf{b} = k\\mathbf{a}$. For example $\\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix} = 3\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$, so they are parallel.</p>",
+            "<p>A negative $k$ gives a parallel vector pointing the opposite way: $\\begin{pmatrix} -4 \\\\ -6 \\end{pmatrix} = -2\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$.</p>",
+            "<p>To find an unknown: if $\\begin{pmatrix} 4 \\\\ y \\end{pmatrix}$ is parallel to $\\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix}$, then $k = 2$ and $y = 10$.</p>"
+          ]
+        },
+        {
+          "heading": "Perpendicular vectors",
+          "paragraphs": [
+            "<p>Vectors $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$ and $\\begin{pmatrix} c \\\\ d \\end{pmatrix}$ are <strong>perpendicular</strong> when $ac + bd = 0$.</p>",
+            "<p>$\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ and $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$: $2(3) + 3(-2) = 0$, so they are perpendicular. (Swapping the components and changing one sign always gives a perpendicular vector.)</p>",
+            "<p>If $\\begin{pmatrix} 4 \\\\ k \\end{pmatrix}$ is perpendicular to $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$, then $8 - k = 0$, so $k = 8$.</p>"
+          ]
+        },
+        {
+          "heading": "The triangle and parallelogram laws",
+          "paragraphs": [
+            "<p><strong>Triangle law:</strong> to add $\\overrightarrow{AB}$ and $\\overrightarrow{BC}$, place them nose to tail. The resultant goes from the start to the finish: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.</p>",
+            "<p><strong>Parallelogram law:</strong> if $\\mathbf{a}$ and $\\mathbf{b}$ start at the same point O, complete the parallelogram OACB. The diagonal $\\overrightarrow{OC}$ is $\\mathbf{a} + \\mathbf{b}$. With $\\overrightarrow{OA} = \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$ and $\\overrightarrow{OB} = \\begin{pmatrix} 1 \\\\ 4 \\end{pmatrix}$, $\\overrightarrow{OC} = \\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$.</p>"
+          ]
+        },
+        {
+          "heading": "Resultants, distances and bearings",
+          "paragraphs": [
+            "<p>A hiker walks 5 km north and then 12 km east. The resultant displacement is $\\begin{pmatrix} 12 \\\\ 5 \\end{pmatrix}$ km, with magnitude $\\sqrt{144 + 25} = 13$ km.</p>",
+            "<p>The bearing is the angle from north, clockwise: $\\tan \\theta = \\frac{\\text{east}}{\\text{north}} = \\frac{12}{5} = 2.4$, giving $\\theta \\approx 67.4°$, so the bearing is about 067°.</p>",
+            "<p>Forces add the same way: 3 N east and 4 N north give a resultant of 5 N on a bearing of about 037° (since $\\tan \\theta = \\frac{3}{4}$).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Parallel vectors",
+          "meaning": "Vectors where one is a scalar multiple of the other."
+        },
+        {
+          "term": "Perpendicular vectors",
+          "meaning": "Vectors at right angles; $ac + bd = 0$."
+        },
+        {
+          "term": "Resultant",
+          "meaning": "The single vector equal to the sum of two or more vectors."
+        },
+        {
+          "term": "Triangle law",
+          "meaning": "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$."
+        },
+        {
+          "term": "Parallelogram law",
+          "meaning": "Two vectors from one point add to the diagonal of their parallelogram."
+        }
+      ],
+      "summary_points": [
+        "Parallel: $\\mathbf{b} = k\\mathbf{a}$; negative $k$ reverses direction.",
+        "Perpendicular: $ac + bd = 0$.",
+        "Add nose-to-tail (triangle law) or as a diagonal (parallelogram law).",
+        "Magnitude by Pythagoras; bearing from $\\tan \\theta = \\frac{\\text{east}}{\\text{north}}$."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "If $\\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix} = k\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$, find $k$.",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "answer": "3",
+          "explanation": "$6 \\div 2 = 9 \\div 3 = 3$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In parallelogram OACB, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. What is $\\overrightarrow{OC}$?",
+          "options": [
+            "$\\mathbf{a} + \\mathbf{b}$",
+            "$\\mathbf{a} - \\mathbf{b}$",
+            "$2\\mathbf{a}$",
+            "$\\mathbf{b} - \\mathbf{a}$"
+          ],
+          "answer": "$\\mathbf{a} + \\mathbf{b}$",
+          "explanation": "The diagonal from O is the sum."
+        },
+        {
+          "type": "true_false",
+          "prompt": "If $ac + bd = 0$, the vectors $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$ and $\\begin{pmatrix} c \\\\ d \\end{pmatrix}$ are perpendicular.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That is the test for perpendicular vectors."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "If $\\overrightarrow{AB} = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ and $\\overrightarrow{BC} = \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$, find $\\overrightarrow{AC}$.",
+          "options": [],
+          "answer": "$\\begin{pmatrix} 5 \\\\ 5 \\end{pmatrix}$",
+          "explanation": "Triangle law: add the vectors."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the magnitude of $\\begin{pmatrix} 5 \\\\ 12 \\end{pmatrix}$.",
+          "options": [
+            "13",
+            "17",
+            "60",
+            "7"
+          ],
+          "answer": "13",
+          "explanation": "$\\sqrt{25 + 144} = 13$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Vector Problems",
+      "description": "Ten questions, including BECE-style items, on parallel and perpendicular vectors and resultants.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which vector is parallel to $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$?",
+          "options": [
+            "$\\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix}$",
+          "explanation": "It is 3 times the vector.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\begin{pmatrix} 4 \\\\ y \\end{pmatrix}$ is parallel to $\\begin{pmatrix} 2 \\\\ 5 \\end{pmatrix}$. Find $y$.",
+          "options": [
+            "5",
+            "7",
+            "10",
+            "20"
+          ],
+          "answer": "10",
+          "explanation": "$k = 2$, so $y = 2 \\times 5$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which vector is perpendicular to $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$?",
+          "options": [
+            "$\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -2 \\\\ -3 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$",
+          "explanation": "$2(3) + 3(-2) = 0$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\begin{pmatrix} 4 \\\\ k \\end{pmatrix}$ is perpendicular to $\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$. Find $k$.",
+          "options": [
+            "−8",
+            "2",
+            "8",
+            "−2"
+          ],
+          "answer": "8",
+          "explanation": "$4(2) + k(-1) = 0$ gives $k = 8$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\begin{pmatrix} -4 \\\\ -6 \\end{pmatrix}$ is parallel to $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It is $-2$ times the vector (parallel, opposite direction).",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "By the triangle law, $\\overrightarrow{PQ} + \\overrightarrow{QR} =$",
+          "options": [
+            "$\\overrightarrow{PR}$",
+            "$\\overrightarrow{RP}$",
+            "$\\overrightarrow{QP}$",
+            "$\\mathbf{0}$"
+          ],
+          "answer": "$\\overrightarrow{PR}$",
+          "explanation": "Start at P, go via Q, finish at R.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\overrightarrow{OA} = \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$ and $\\overrightarrow{OB} = \\begin{pmatrix} 1 \\\\ 4 \\end{pmatrix}$. OACB is a parallelogram. Find $\\overrightarrow{OC}$.",
+          "options": [
+            "$\\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -2 \\\\ 3 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$",
+          "explanation": "Parallelogram law: $\\mathbf{a} + \\mathbf{b}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A hiker walks 5 km north, then 12 km east. How far is she from her start?",
+          "options": [
+            "7 km",
+            "13 km",
+            "17 km",
+            "60 km"
+          ],
+          "answer": "13 km",
+          "explanation": "$\\sqrt{5^2 + 12^2} = 13$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For the same walk, given $\\tan 67.4° \\approx 2.4$, what is the bearing of her finishing point from her start?",
+          "options": [
+            "023°",
+            "067°",
+            "113°",
+            "247°"
+          ],
+          "answer": "067°",
+          "explanation": "$\\tan \\theta = \\frac{12}{5} = 2.4$, measured clockwise from north.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.2.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A canoe is paddled due east at 8 km/h across a river that flows due south at 6 km/h. (a) Write the canoe's and the current's velocities as column vectors (east and north positive). (b) Find the resultant velocity vector and the actual speed. (c) Given $\\tan 36.9° \\approx 0.75$, find the bearing of the canoe's actual path.",
+          "options": [],
+          "answer": "(a) $\\begin{pmatrix} 8 \\\\ 0 \\end{pmatrix}$ and $\\begin{pmatrix} 0 \\\\ -6 \\end{pmatrix}$. (b) $\\begin{pmatrix} 8 \\\\ -6 \\end{pmatrix}$; speed $\\sqrt{64 + 36} = 10$ km/h. (c) The path is $\\theta$ south of east with $\\tan \\theta = \\frac{6}{8} = 0.75$, so $\\theta \\approx 36.9°$; bearing $= 90° + 36.9° \\approx 127°$.",
+          "explanation": "Add the vectors, use Pythagoras for speed, and measure the bearing clockwise from north.",
+          "difficulty": "hard",
+          "keywords": [
+            "(8, 0) and (0, −6)",
+            "(8, −6)",
+            "10 km/h",
+            "127°"
+          ],
+          "indicator_code": "JHS3.3.2.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$3\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$ is parallel to:",
+        "options": [
+          "$\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$",
+          "$\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}$"
+        ],
+        "answer": "$\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$",
+        "explanation": "A scalar multiple is parallel.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Are $\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ and $\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$ perpendicular?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if scaled",
+          "Cannot tell"
+        ],
+        "answer": "Yes",
+        "explanation": "$1(1) + 1(-1) = 0$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Forces of 3 N east and 4 N north act together. What is the size of the resultant?",
+        "options": [
+          "1 N",
+          "5 N",
+          "7 N",
+          "12 N"
+        ],
+        "answer": "5 N",
+        "explanation": "$\\sqrt{9 + 16} = 5$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\overrightarrow{AB} + \\overrightarrow{BA} = ?$",
+        "options": [],
+        "answer": "The zero vector",
+        "explanation": "Going there and back gives no displacement.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Magnitude of $\\begin{pmatrix} 8 \\\\ 6 \\end{pmatrix}$?",
+        "options": [],
+        "answer": "10",
+        "explanation": "$\\sqrt{64 + 36}$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Parallel vectors must have the same magnitude.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They only need the same (or opposite) direction.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CA} = \\mathbf{0}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "You return to where you started.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A drone flies 6 km east and then 8 km north. How far is it from its launch point, and is its bearing from the launch point more or less than 045°?",
+        "options": [],
+        "answer": "10 km; less than 045°",
+        "explanation": "$\\sqrt{36 + 64} = 10$. It went further north than east, so the angle from north is under 45°.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

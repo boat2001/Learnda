@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_english_1_7_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 1",
+    "topic_title": "Listening Comprehension",
+    "content_standard_code": "B4.1.7.1",
+    "indicator_codes": [
+      "B4.1.7.1.2",
+      "B4.1.7.1.3",
+      "B4.1.7.1.4",
+      "B4.1.7.1.5",
+      "B4.1.7.1.7"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 33–35)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L1.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:51:49.307Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Listening Comprehension of Stories",
+      "description": "Listen to narrative texts and make connections with events, recognise moral lessons, use background knowledge, identify the main idea and details, and compare and contrast information.",
+      "objectives": [
+        "Connect events in a story to each other and to your own life.",
+        "Recognise and discuss the moral lesson of a story.",
+        "Use what you already know to understand new information.",
+        "Identify the main idea and supporting details.",
+        "Compare and contrast ideas from a text."
+      ],
+      "chunks": [
+        {
+          "heading": "A story to listen to",
+          "paragraphs": [
+            "<p><strong>Two Farmers</strong> (read aloud by the teacher)</p><p><em>Mensah and Badu were neighbours in a village near Techiman. When the rains came, Mensah cleared his land quickly, planted maize and weeded it every week. Badu said, 'There is plenty of time,' and spent his days playing draughts under the big tree.</em></p><p><em>By the time Badu planted, the rains were almost over. His maize grew thin and yellow. Mensah's farm was green and full of fat cobs. At harvest, Mensah filled his barn. Badu had only a few small cobs.</em></p><p><em>When the dry season came, Badu's family was hungry. Mensah shared some maize with them and said, 'Next year, let us farm together.' Badu agreed and thanked him. The next year, both barns were full.</em></p>"
+          ]
+        },
+        {
+          "heading": "Connections, morals and background knowledge",
+          "paragraphs": [
+            "<p><strong>Making connections between events</strong> (cause and effect): Badu planted late → his maize was poor → his family was hungry.</p><p><strong>Connections to life</strong>: farmers in Ghana must plant at the start of the rainy season; students who start revising early do better in exams.</p><p><strong>Moral lessons</strong>: do things at the right time (do not procrastinate); hard work brings reward; share with others and forgive.</p><p><strong>Background knowledge</strong>: knowing that maize needs rain to grow helps you understand why late planting failed. Knowing that 'draughts' is a board game tells you Badu was idling.</p>"
+          ]
+        },
+        {
+          "heading": "Main idea, details and comparing",
+          "paragraphs": [
+            "<p><strong>Main idea</strong>: Planting on time and working hard brings a good harvest; laziness brings hunger.</p><p><strong>Supporting details</strong>: Mensah weeded every week; Badu played draughts; Badu's maize was thin and yellow; Mensah filled his barn.</p><p><strong>Compare and contrast</strong>:</p><table><tr><th></th><th>Mensah</th><th>Badu (at first)</th></tr><tr><td>When he planted</td><td>early, when rains came</td><td>late</td></tr><tr><td>Work habit</td><td>weeded weekly</td><td>played draughts</td></tr><tr><td>Harvest</td><td>full barn</td><td>few small cobs</td></tr><tr><td>Same</td><td colspan='2'>both were neighbours and maize farmers; both had full barns in the end</td></tr></table>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "narrative",
+          "meaning": "a story that tells events in order"
+        },
+        {
+          "term": "main idea",
+          "meaning": "what a text is mostly about"
+        },
+        {
+          "term": "detail",
+          "meaning": "a small fact that supports the main idea"
+        },
+        {
+          "term": "cause and effect",
+          "meaning": "one event making another happen"
+        },
+        {
+          "term": "compare / contrast",
+          "meaning": "show how things are alike / different"
+        },
+        {
+          "term": "background knowledge",
+          "meaning": "what you already know that helps you understand"
+        }
+      ],
+      "summary_points": [
+        "Link events by cause and effect, and link them to your life.",
+        "Find the moral: what should we learn?",
+        "Use what you already know to understand new ideas.",
+        "Main idea = what the story is mostly about; details support it.",
+        "Compare shows likeness; contrast shows difference."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Why was Badu's maize thin and yellow?",
+          "options": [
+            "He planted when the rains were almost over",
+            "He used too much water",
+            "Mensah destroyed it",
+            "It was a different seed"
+          ],
+          "answer": "He planted when the rains were almost over",
+          "explanation": "Cause."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the main idea of the story?",
+          "options": [
+            "Planting on time and hard work bring a good harvest",
+            "Draughts is a fun game",
+            "Techiman is a town",
+            "Maize is yellow"
+          ],
+          "answer": "Planting on time and hard work bring a good harvest",
+          "explanation": "Mostly about."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Mensah shared his maize with Badu's family.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Kindness."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Give one way Mensah and Badu were the same.",
+          "options": [],
+          "answer": "Both were maize farmers (or neighbours)",
+          "explanation": "Compare."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Listening Comprehension",
+      "description": "Ten questions on connections, morals, background knowledge, main idea and comparison.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What happened because Badu's harvest was poor?",
+          "options": [
+            "His family was hungry in the dry season",
+            "He bought a car",
+            "He moved to Accra",
+            "Mensah stopped farming"
+          ],
+          "answer": "His family was hungry in the dry season",
+          "explanation": "Effect.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which real-life situation is most like Badu's mistake?",
+          "options": [
+            "A pupil starting to study only on the night before an exam",
+            "A pupil who revises every week",
+            "A farmer who plants early",
+            "A girl who helps her mother"
+          ],
+          "answer": "A pupil starting to study only on the night before an exam",
+          "explanation": "Life connection.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which moral lesson does the story teach?",
+          "options": [
+            "Do things at the right time",
+            "Always play draughts",
+            "Never share",
+            "Rain is bad"
+          ],
+          "answer": "Do things at the right time",
+          "explanation": "Moral.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Mensah forgiving Badu and offering to farm together teaches kindness.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Moral.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What background knowledge helps you understand why late planting failed?",
+          "options": [
+            "Maize needs rain to grow well",
+            "Draughts is played with seeds",
+            "Barns are red",
+            "Techiman is in the north"
+          ],
+          "answer": "Maize needs rain to grow well",
+          "explanation": "Prior knowledge.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Knowing that draughts is a board game tells you that Badu was:",
+          "options": [
+            "idling instead of working",
+            "farming hard",
+            "selling maize",
+            "building a barn"
+          ],
+          "answer": "idling instead of working",
+          "explanation": "Inference.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a supporting detail, not the main idea?",
+          "options": [
+            "Mensah weeded his farm every week",
+            "Hard work brings a good harvest",
+            "The story is about two farmers' choices",
+            "Timing matters in farming"
+          ],
+          "answer": "Mensah weeded his farm every week",
+          "explanation": "Detail.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.5"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The main idea of a text is a small fact.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It is what the text is mostly about.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.5"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which statement contrasts Mensah and Badu?",
+          "options": [
+            "Mensah planted early but Badu planted late.",
+            "Both lived in the same village.",
+            "Both grew maize.",
+            "Both had full barns at the end."
+          ],
+          "answer": "Mensah planted early but Badu planted late.",
+          "explanation": "Difference.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.7.1.7"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain how one event in 'Two Farmers' caused another. (b) State the main idea and two supporting details. (c) Compare and contrast Mensah and Badu in two ways each, and state one moral lesson.",
+          "options": [],
+          "answer": "(a) Badu played instead of planting early, so he planted when the rains were ending; as a result his maize was poor and his family went hungry. (b) Main idea: planting on time and working hard brings a good harvest. Details: Mensah weeded every week; Badu played draughts; Mensah filled his barn; Badu had a few small cobs. (c) Compare: both were neighbours and maize farmers; both had full barns in the end. Contrast: Mensah planted early, Badu late; Mensah worked hard, Badu idled; Mensah's harvest was big, Badu's small. Moral: do things at the right time / hard work pays / share and forgive.",
+          "explanation": "Cause-effect, main idea with details, comparison and a moral earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "late",
+            "hungry",
+            "main idea",
+            "weeded",
+            "both",
+            "but",
+            "on time"
+          ],
+          "indicator_code": "B4.1.7.1.7"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A story that tells events in order:",
+        "options": [
+          "narrative",
+          "list",
+          "dictionary",
+          "chart"
+        ],
+        "answer": "narrative",
+        "explanation": "Story text.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Showing how things are different is:",
+        "options": [
+          "contrasting",
+          "comparing likeness",
+          "copying",
+          "counting"
+        ],
+        "answer": "contrasting",
+        "explanation": "Differences.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where did the two farmers live?",
+        "options": [
+          "Near Techiman",
+          "In Accra",
+          "In Tamale",
+          "In Ho"
+        ],
+        "answer": "Near Techiman",
+        "explanation": "Setting.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which crop did they grow?",
+        "options": [],
+        "answer": "Maize",
+        "explanation": "Detail.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What game did Badu play?",
+        "options": [],
+        "answer": "Draughts",
+        "explanation": "Detail.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Supporting details help explain the main idea.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Role.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Badu refused to farm with Mensah.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "He agreed.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which proverb best matches the story?",
+        "options": [
+          "Make hay while the sun shines",
+          "Too many cooks spoil the broth",
+          "A stitch in time saves nine only for tailors",
+          "Birds of a feather flock together"
+        ],
+        "answer": "Make hay while the sun shines",
+        "explanation": "Act at the right time.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      }
+    ]
+  }
+}

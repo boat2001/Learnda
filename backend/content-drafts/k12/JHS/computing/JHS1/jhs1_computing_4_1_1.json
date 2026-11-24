@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_4_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Programming concepts",
+    "content_standard_code": "JHS1.4.1.1",
+    "indicator_codes": [
+      "JHS1.4.1.1.1",
+      "JHS1.4.1.1.2",
+      "JHS1.4.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 49–49)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:55:43.959Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Programming Concepts: Terms, Data Types, Variables and Constants",
+      "description": "Use programming terminology correctly, identify data types such as integer, float, string, char and Boolean, and use variables and constants in simple programs.",
+      "objectives": [
+        "Explain basic programming terms.",
+        "Identify and use common data types.",
+        "Declare and use variables and constants.",
+        "Trace simple programs that use variables."
+      ],
+      "chunks": [
+        {
+          "heading": "Programming terminology",
+          "paragraphs": [
+            "<ul><li><strong>Program:</strong> a set of instructions a computer follows to perform a task.</li><li><strong>Programming language:</strong> a language for writing programs – e.g. Python, Scratch (block-based), JavaScript, Java, C.</li><li><strong>Code / source code:</strong> the written instructions.</li><li><strong>Syntax:</strong> the grammar rules of a language.</li><li><strong>Bug:</strong> an error in a program; <strong>debugging</strong> is finding and fixing bugs.</li><li><strong>Input / Process / Output:</strong> data in, work done, results out.</li><li><strong>Compiler / interpreter:</strong> translate code into instructions the computer can run.</li><li><strong>IDE:</strong> Integrated Development Environment – software for writing and testing code (e.g. IDLE, VS Code).</li></ul>"
+          ]
+        },
+        {
+          "heading": "Data types",
+          "paragraphs": [
+            "<table><tr><th>Data type</th><th>Meaning</th><th>Examples</th></tr><tr><td>Integer (int)</td><td>Whole numbers</td><td>15, −3, 2025</td></tr><tr><td>Float (real)</td><td>Numbers with decimal points</td><td>3.14, 72.5, −0.25</td></tr><tr><td>String (str)</td><td>Text – a sequence of characters, written in quotes</td><td>\"Accra\", \"Ama Mensah\", \"0244123456\"</td></tr><tr><td>Char</td><td>A single character</td><td>'A', '7', '#'</td></tr><tr><td>Boolean (bool)</td><td>True or False</td><td>True, False</td></tr></table><p>Choosing the right type matters: you can add integers (5 + 3 = 8), but joining strings concatenates them (\"5\" + \"3\" = \"53\"). A phone number is stored as a string because we do not do arithmetic with it and leading zeros must be kept.</p>"
+          ]
+        },
+        {
+          "heading": "Variables and constants",
+          "paragraphs": [
+            "<p>A <strong>variable</strong> is a named storage location whose value can change while the program runs. A <strong>constant</strong> is a named value that does not change.</p><p>Python-style example:</p><pre>PI = 3.14          # constant (written in capitals by convention)\nradius = 7         # variable (integer)\narea = PI * radius * radius\nprint(\"Area:\", area)</pre><p>Output: Area: 153.86</p><p><strong>Naming rules:</strong> start with a letter or underscore; no spaces (use underscores: <em>total_score</em>); no special symbols; do not use reserved words (e.g. <em>if</em>, <em>print</em>); choose meaningful names. Names are often case-sensitive (<em>Score</em> and <em>score</em> are different).</p>"
+          ]
+        },
+        {
+          "heading": "Assignment and tracing",
+          "paragraphs": [
+            "<p><strong>Assignment</strong> gives a variable a value: <em>score = 10</em>. It can be updated: <em>score = score + 5</em> makes it 15.</p><p><strong>Tracing</strong> means following a program step by step and recording variable values in a <strong>trace table</strong>:</p><pre>a = 4\nb = 6\na = a + b\nb = a * 2</pre><table><tr><th>Line</th><th>a</th><th>b</th></tr><tr><td>1</td><td>4</td><td>–</td></tr><tr><td>2</td><td>4</td><td>6</td></tr><tr><td>3</td><td>10</td><td>6</td></tr><tr><td>4</td><td>10</td><td>20</td></tr></table>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Variable",
+          "meaning": "A named storage location whose value can change."
+        },
+        {
+          "term": "Constant",
+          "meaning": "A named value that stays the same during a program."
+        },
+        {
+          "term": "Data type",
+          "meaning": "The kind of data a value is, e.g. integer or string."
+        },
+        {
+          "term": "Syntax",
+          "meaning": "The rules for writing statements in a programming language."
+        },
+        {
+          "term": "Debugging",
+          "meaning": "Finding and fixing errors in a program."
+        }
+      ],
+      "summary_points": [
+        "Key terms: program, language, syntax, bug, debugging, IDE.",
+        "Data types: integer, float, string, char, Boolean.",
+        "Variables change; constants don't; follow naming rules.",
+        "Use assignment and trace tables to follow programs."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which data type is 72.5?",
+          "options": [
+            "Float",
+            "Integer",
+            "String",
+            "Boolean"
+          ],
+          "answer": "Float",
+          "explanation": "Decimal number."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An error in a program is called a:",
+          "options": [
+            "bug",
+            "byte",
+            "browser",
+            "bookmark"
+          ],
+          "answer": "bug",
+          "explanation": "Error."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A constant's value changes while the program runs.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It stays the same."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "If x = 5 and then x = x + 3, what is x?",
+          "options": [],
+          "answer": "8",
+          "explanation": "5 + 3."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a valid variable name?",
+          "options": [
+            "total_score",
+            "total score",
+            "2score",
+            "print"
+          ],
+          "answer": "total_score",
+          "explanation": "Follows naming rules."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Programming Concepts",
+      "description": "Ten BECE-style questions on programming terms, data types, variables and constants.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The grammar rules of a programming language are called its:",
+          "options": [
+            "syntax",
+            "output",
+            "hardware",
+            "browser"
+          ],
+          "answer": "syntax",
+          "explanation": "Rules.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Software used to write, run and test code is called an:",
+          "options": [
+            "IDE",
+            "ISP",
+            "URL",
+            "LAN"
+          ],
+          "answer": "IDE",
+          "explanation": "Integrated Development Environment.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Finding and fixing errors in code is called:",
+          "options": [
+            "debugging",
+            "compiling only",
+            "browsing",
+            "formatting"
+          ],
+          "answer": "debugging",
+          "explanation": "Fixing bugs.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which data type is best for storing \"Kumasi\"?",
+          "options": [
+            "String",
+            "Integer",
+            "Float",
+            "Boolean"
+          ],
+          "answer": "String",
+          "explanation": "Text.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which data type has only two possible values?",
+          "options": [
+            "Boolean",
+            "Integer",
+            "Char",
+            "Float"
+          ],
+          "answer": "Boolean",
+          "explanation": "True/False.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In many languages, \"5\" + \"3\" (both strings) gives:",
+          "options": [
+            "\"53\"",
+            "8",
+            "15",
+            "an integer 53"
+          ],
+          "answer": "\"53\"",
+          "explanation": "String concatenation.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is a phone number usually stored as a string?",
+          "options": [
+            "No arithmetic is done on it and leading zeros must be kept",
+            "It is a decimal number",
+            "It is always True or False",
+            "Strings are faster to add"
+          ],
+          "answer": "No arithmetic is done on it and leading zeros must be kept",
+          "explanation": "Appropriate type.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Trace: a = 3, b = 7, a = a + b, b = a - 2. What are a and b at the end?",
+          "options": [
+            "a = 10, b = 8",
+            "a = 3, b = 7",
+            "a = 10, b = 5",
+            "a = 8, b = 10"
+          ],
+          "answer": "a = 10, b = 8",
+          "explanation": "a becomes 10; b = 10 − 2.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Constants are often written in capital letters, e.g. PI = 3.14.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Naming convention.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the terms program, syntax, bug and debugging. (b) State the most suitable data type for: a pupil's age; average score; pupil's name; grade letter; whether fees are paid. (c) Distinguish between a variable and a constant with an example of each. (d) Trace the program and give the final values: price = 20; qty = 3; total = price * qty; total = total - 5. (e) State three rules for naming variables.",
+          "options": [],
+          "answer": "(a) Program – a set of instructions a computer follows; syntax – the grammar rules of a programming language; bug – an error in a program; debugging – finding and fixing errors. (b) Age – integer; average score – float; name – string; grade letter – char; fees paid – Boolean. (c) A variable is a named storage whose value can change, e.g. score = score + 5; a constant keeps the same value, e.g. PI = 3.14 or VAT_RATE. (d) price = 20, qty = 3, total = 60, then total = 55. Final: price 20, qty 3, total 55. (e) Start with a letter or underscore; no spaces (use underscores); no special symbols; do not use reserved words; use meaningful names; remember case sensitivity.",
+          "explanation": "Accurate terms, types, distinction, trace and rules.",
+          "difficulty": "hard",
+          "keywords": [
+            "program",
+            "syntax",
+            "bug",
+            "integer",
+            "float",
+            "string",
+            "char",
+            "Boolean",
+            "variable vs constant",
+            "total 55",
+            "naming rules"
+          ],
+          "indicator_code": "JHS1.4.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Data type of 2025:",
+        "options": [
+          "Integer",
+          "Float",
+          "String",
+          "Boolean"
+        ],
+        "answer": "Integer",
+        "explanation": "Whole number.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a programming language?",
+        "options": [
+          "Python",
+          "Excel",
+          "Chrome",
+          "Windows"
+        ],
+        "answer": "Python",
+        "explanation": "Language.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A single character such as 'A' is a:",
+        "options": [
+          "char",
+          "float",
+          "Boolean",
+          "integer"
+        ],
+        "answer": "char",
+        "explanation": "Character.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "If n = 10 then n = n * 2, n = ?",
+        "options": [],
+        "answer": "20",
+        "explanation": "10 × 2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Table used to follow variable values?",
+        "options": [],
+        "answer": "Trace table",
+        "explanation": "Tracing.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "\"True\" and \"False\" are Boolean values.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Boolean.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Variable names may contain spaces.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Use underscores.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Trace: x = 2; y = x + 4; x = y * x. Final x and y?",
+        "options": [],
+        "answer": "x = 12, y = 6",
+        "explanation": "y = 6; x = 6 × 2.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

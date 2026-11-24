@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_4_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Electricity transmission",
+    "content_standard_code": "JHS2.4.2.1",
+    "indicator_codes": [
+      "JHS2.4.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 109–109)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:18:39.572Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Electricity Transmission",
+      "description": "Follow electricity from the power station to homes through the national grid, and explain why high voltages and transformers are used.",
+      "objectives": [
+        "Describe the path of electricity from the power station to consumers.",
+        "Explain the role of step-up and step-down transformers.",
+        "Explain why electricity is transmitted at very high voltages.",
+        "State safety rules near transmission and distribution lines."
+      ],
+      "chunks": [
+        {
+          "heading": "From power station to home",
+          "paragraphs": [
+            "<ol><li><strong>Generation:</strong> generators at power stations (hydro, thermal, solar) produce electricity.</li><li><strong>Step-up transformer:</strong> raises the voltage to a very high value, often hundreds of thousands of volts.</li><li><strong>Transmission lines:</strong> thick cables on tall steel towers (pylons) carry electricity over long distances across the country. This network is called the <strong>national grid</strong>.</li><li><strong>Substations:</strong> step-down transformers lower the voltage for local distribution.</li><li><strong>Distribution lines and pole transformers:</strong> wooden or concrete poles carry electricity through towns; a transformer near your area lowers it again.</li><li><strong>Consumers:</strong> homes receive about 230 V; meters record how much is used.</li></ol>",
+            "<p>In Ghana, the Ghana Grid Company (GRIDCo) runs the high-voltage transmission network, and distribution companies such as ECG and NEDCo deliver electricity to homes and businesses.</p>"
+          ]
+        },
+        {
+          "heading": "Transformers",
+          "paragraphs": [
+            "<p>A <strong>transformer</strong> changes the voltage of alternating current (AC). It has two coils of wire wound on an iron core.</p><ul><li>A <strong>step-up</strong> transformer has more turns on the output coil, so it increases the voltage.</li><li>A <strong>step-down</strong> transformer has fewer turns on the output coil, so it decreases the voltage.</li></ul>",
+            "<p>Transformers work only with AC, which is why the grid uses alternating current.</p>"
+          ]
+        },
+        {
+          "heading": "Why use high voltage?",
+          "paragraphs": [
+            "<p>When current flows through a cable, some energy is lost as <strong>heat</strong> because of the cable's resistance. The bigger the current, the more energy is lost.</p>",
+            "<p>For the same power, raising the voltage lowers the current. So transmitting at very high voltage means a small current flows, and much less energy is wasted on the long journey. Thinner, cheaper cables can also be used.</p>",
+            "<p>High voltages are extremely dangerous, so they must be stepped down before reaching homes.</p>"
+          ]
+        },
+        {
+          "heading": "Safety around power lines",
+          "paragraphs": [
+            "<ul><li>Never climb pylons or electricity poles, or fly kites near power lines.</li><li>Keep away from fallen wires; report them immediately to the electricity company.</li><li>Do not build houses or plant tall trees directly under high-voltage lines.</li><li>Never make illegal connections: they cause fires, electrocution and losses.</li><li>Only qualified electricians should work on wiring.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Transmission",
+          "meaning": "Carrying electricity over long distances from power stations."
+        },
+        {
+          "term": "National grid",
+          "meaning": "The network of power stations, cables and substations supplying a country."
+        },
+        {
+          "term": "Step-up transformer",
+          "meaning": "A transformer that increases voltage."
+        },
+        {
+          "term": "Step-down transformer",
+          "meaning": "A transformer that decreases voltage."
+        },
+        {
+          "term": "Pylon",
+          "meaning": "A tall steel tower carrying high-voltage cables."
+        },
+        {
+          "term": "Alternating current (AC)",
+          "meaning": "Current that keeps reversing direction."
+        }
+      ],
+      "summary_points": [
+        "Power station → step-up transformer → transmission lines → substation → distribution → home.",
+        "Step-up raises voltage; step-down lowers it; transformers need AC.",
+        "High voltage means low current and less energy lost as heat in cables.",
+        "Stay away from power lines and report fallen wires."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does a step-up transformer do?",
+          "options": [
+            "Increases voltage",
+            "Decreases voltage",
+            "Stores electricity",
+            "Generates electricity"
+          ],
+          "answer": "Increases voltage",
+          "explanation": "Used at the power station."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is electricity transmitted at very high voltage?",
+          "options": [
+            "To reduce energy lost as heat in the cables",
+            "To make it brighter",
+            "To make it safer to touch",
+            "To change it to DC"
+          ],
+          "answer": "To reduce energy lost as heat in the cables",
+          "explanation": "High voltage means low current."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Transformers work with alternating current.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "They need changing current."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is the network of power stations, cables and substations called?",
+          "options": [],
+          "answer": "The national grid",
+          "explanation": "It links supply to consumers."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What should you do if you see a fallen electricity wire?",
+          "options": [
+            "Keep away and report it",
+            "Move it with a stick",
+            "Touch it to check",
+            "Hang clothes on it"
+          ],
+          "answer": "Keep away and report it",
+          "explanation": "It may still be live."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Electricity Transmission",
+      "description": "Ten questions on the national grid, transformers and safety.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the correct order?",
+          "options": [
+            "Power station, step-up transformer, transmission lines, step-down transformer, home",
+            "Home, power station, transmission lines",
+            "Step-down transformer, power station, home",
+            "Transmission lines, power station, step-up transformer"
+          ],
+          "answer": "Power station, step-up transformer, transmission lines, step-down transformer, home",
+          "explanation": "Voltage is raised, carried, then lowered.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is found at a substation?",
+          "options": [
+            "Step-down transformers",
+            "Generators",
+            "Turbines",
+            "Solar panels only"
+          ],
+          "answer": "Step-down transformers",
+          "explanation": "They lower voltage for distribution.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "About what voltage is supplied to homes in Ghana?",
+          "options": [
+            "230 V",
+            "12 V",
+            "1.5 V",
+            "330,000 V"
+          ],
+          "answer": "230 V",
+          "explanation": "Stepped down from the grid.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A step-down transformer has fewer turns on its output coil than on its input coil.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That lowers the voltage.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is less energy lost when current in a cable is small?",
+          "options": [
+            "Less heat is produced by the cable's resistance",
+            "The cable gets longer",
+            "The voltage disappears",
+            "Pylons absorb the energy"
+          ],
+          "answer": "Less heat is produced by the cable's resistance",
+          "explanation": "Heat loss grows with current.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which company runs Ghana's high-voltage transmission network?",
+          "options": [
+            "GRIDCo",
+            "A water company",
+            "A mobile network",
+            "A bank"
+          ],
+          "answer": "GRIDCo",
+          "explanation": "ECG and NEDCo handle distribution.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why must the voltage be stepped down before reaching homes?",
+          "options": [
+            "Very high voltage is extremely dangerous and would damage appliances",
+            "Homes need more voltage",
+            "To increase heat losses",
+            "To change the colour of light"
+          ],
+          "answer": "Very high voltage is extremely dangerous and would damage appliances",
+          "explanation": "Appliances are designed for about 230 V.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Flying a kite near power lines is safe if the string is dry.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Never fly kites near power lines.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are illegal electricity connections dangerous?",
+          "options": [
+            "They can cause fires and electrocution",
+            "They improve supply",
+            "They save the company money",
+            "They lower voltage safely"
+          ],
+          "answer": "They can cause fires and electrocution",
+          "explanation": "They bypass safety measures.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Describe how electricity generated at a hydroelectric station reaches a home, naming each stage. (b) Explain why transformers and high-voltage transmission are used. (c) State three safety rules near power lines.",
+          "options": [],
+          "answer": "(a) The generator produces electricity; a step-up transformer raises the voltage; transmission lines on pylons carry it across the country (national grid); at a substation step-down transformers lower the voltage; distribution lines and pole transformers lower it further; it enters the home through a meter at about 230 V. (b) High voltage means low current for the same power, so less energy is lost as heat in long cables; transformers raise the voltage for transmission and lower it to a safe level for use. (c) Do not climb pylons or poles; keep away from and report fallen wires; do not fly kites or build under power lines (also no illegal connections).",
+          "explanation": "Complete chain, correct reasoning and safety.",
+          "difficulty": "hard",
+          "keywords": [
+            "step-up",
+            "pylons/national grid",
+            "substation step-down",
+            "low current less loss",
+            "three safety rules"
+          ],
+          "indicator_code": "JHS2.4.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Tall steel towers carrying power cables are called:",
+        "options": [
+          "Pylons",
+          "Turbines",
+          "Dams",
+          "Meters"
+        ],
+        "answer": "Pylons",
+        "explanation": "They hold high-voltage lines.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A transformer has two coils wound on an iron:",
+        "options": [
+          "Core",
+          "Battery",
+          "Plate",
+          "Bulb"
+        ],
+        "answer": "Core",
+        "explanation": "The core links the coils.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which device measures how much electricity a home uses?",
+        "options": [
+          "Meter",
+          "Transformer",
+          "Pylon",
+          "Fuse"
+        ],
+        "answer": "Meter",
+        "explanation": "Prepaid or postpaid meters record use.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Transformer that lowers voltage?",
+        "options": [],
+        "answer": "Step-down transformer",
+        "explanation": "Used at substations.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "AC stands for?",
+        "options": [],
+        "answer": "Alternating current",
+        "explanation": "Used in the grid.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "High-voltage transmission reduces energy losses in cables.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The current is smaller.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Transformers work with direct current from batteries.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They need alternating current.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "After a storm, a learner sees a power line lying across a footpath. List two things she should do.",
+        "options": [],
+        "answer": "Keep herself and others away from it, and report it to the electricity company (ECG/NEDCo) or an adult immediately",
+        "explanation": "Fallen lines may be live.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

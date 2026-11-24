@@ -50,3 +50,23 @@ test('refresh retries preserve cache and failure options', async () => {
   expect(client.fetch).toHaveBeenCalledTimes(3);
   expect(client.storage.get('token')).toBe('fresh');
 });
+
+test('a response from an old session cannot sign out a newly logged-in account', async () => {
+  const client = createClient({ token: 'old' });
+  let finish;
+  client.fetch.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+  const pending = client.api.subjects.getAll();
+  client.api.setToken('new');
+  finish(response(401, { error: 'Session replaced by new login' }));
+  await expect(pending).rejects.toMatchObject({ status: 401 });
+  expect(client.storage.get('token')).toBe('new');
+  expect(client.window.dispatchEvent).not.toHaveBeenCalled();
+});
+
+test('intentional sign-out does not produce a device-conflict alert', async () => {
+  const client = createClient({ token: 'old' });
+  client.api.loggingOut = true;
+  client.fetch.mockResolvedValue(response(401, { error: 'Session replaced by new login' }));
+  await expect(client.api.subjects.getAll()).rejects.toMatchObject({ status: 401 });
+  expect(client.window.dispatchEvent).not.toHaveBeenCalled();
+});

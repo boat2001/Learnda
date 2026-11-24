@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_2_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "The nitrogen cycle",
+    "content_standard_code": "JHS3.2.1.1",
+    "indicator_codes": [
+      "JHS3.2.1.1.1",
+      "JHS3.2.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 129–130)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:03:26.126Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "The Nitrogen Cycle",
+      "description": "Explain how nitrogen moves between the air, soil and living things through fixation, nitrification, decomposition and denitrification, and why the cycle matters.",
+      "objectives": [
+        "Explain why living things need nitrogen and why most cannot use nitrogen gas directly.",
+        "Describe the processes of the nitrogen cycle.",
+        "Name the bacteria involved and their roles.",
+        "Describe the importance of the nitrogen cycle and human effects on it."
+      ],
+      "chunks": [
+        {
+          "heading": "Why nitrogen matters",
+          "paragraphs": [
+            "<p>Nitrogen is needed to make <strong>proteins</strong> and genetic material in every living thing. About 78% of air is nitrogen gas (N₂), yet plants and animals cannot use it directly because the two atoms are held by a very strong bond.</p>",
+            "<p>Plants take in nitrogen from the soil as <strong>nitrates</strong> (and ammonium). Animals get nitrogen by eating plants or other animals. The <strong>nitrogen cycle</strong> keeps nitrogen moving between these forms.</p>"
+          ]
+        },
+        {
+          "heading": "Processes in the cycle",
+          "paragraphs": [
+            "<ol><li><strong>Nitrogen fixation:</strong> nitrogen gas is changed into compounds plants can use. <em>Nitrogen-fixing bacteria</em> living in the root nodules of legumes (beans, cowpea, groundnut) or free in the soil do this. Lightning also fixes some nitrogen, and factories fix it to make fertilisers.</li><li><strong>Absorption and feeding:</strong> plants absorb nitrates through their roots and build proteins; animals eat the plants.</li><li><strong>Decomposition (ammonification):</strong> when plants and animals die, or animals excrete urine and dung, decomposers turn the nitrogen compounds into ammonium.</li><li><strong>Nitrification:</strong> <em>nitrifying bacteria</em> change ammonium into nitrites and then into nitrates, which plants can absorb again.</li><li><strong>Denitrification:</strong> in waterlogged soils with little oxygen, <em>denitrifying bacteria</em> change nitrates back into nitrogen gas, which returns to the air.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Importance of the nitrogen cycle",
+          "paragraphs": [
+            "<ul><li>It supplies the nitrogen plants need for proteins and growth, and through them feeds all animals.</li><li>It recycles nitrogen from dead organisms and wastes, so it is not locked away.</li><li>It keeps soil fertile naturally; legumes in crop rotation enrich the soil.</li><li>It keeps a balance between nitrogen in the air and in living things.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Human effects",
+          "paragraphs": [
+            "<p>Applying too much nitrogen fertiliser lets extra nitrates wash into rivers and lakes. Algae then grow rapidly (an <strong>algal bloom</strong>); when they die, decomposers use up the oxygen in the water and fish die. This is called <strong>eutrophication</strong>.</p>",
+            "<p>Some fertiliser nitrogen also escapes as nitrous oxide, a greenhouse gas. Using the right amount of fertiliser, growing legumes and adding compost work with the cycle instead of against it. Waterlogged, poorly drained soils lose nitrates through denitrification, so good drainage helps keep soil fertile.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Nitrogen fixation",
+          "meaning": "Changing nitrogen gas into compounds plants can use."
+        },
+        {
+          "term": "Nitrification",
+          "meaning": "Bacteria changing ammonium into nitrites and nitrates."
+        },
+        {
+          "term": "Denitrification",
+          "meaning": "Bacteria changing nitrates back into nitrogen gas."
+        },
+        {
+          "term": "Root nodules",
+          "meaning": "Swellings on legume roots containing nitrogen-fixing bacteria."
+        },
+        {
+          "term": "Eutrophication",
+          "meaning": "Excess nutrients in water causing algal growth and oxygen loss."
+        }
+      ],
+      "summary_points": [
+        "Air is about 78% nitrogen, but plants need it as nitrates.",
+        "Fixation by bacteria and lightning; nitrification makes nitrates; decomposers release ammonium; denitrification returns N₂ to the air.",
+        "Legumes enrich soil through root-nodule bacteria.",
+        "Excess fertiliser causes eutrophication; balanced use protects the cycle."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "About what percentage of air is nitrogen?",
+          "options": [
+            "78%",
+            "21%",
+            "1%",
+            "50%"
+          ],
+          "answer": "78%",
+          "explanation": "Oxygen is about 21%."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In which form do plants mainly absorb nitrogen?",
+          "options": [
+            "Nitrates",
+            "Nitrogen gas",
+            "Proteins",
+            "Amino acids from air"
+          ],
+          "answer": "Nitrates",
+          "explanation": "Taken in through roots."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Bacteria in the root nodules of groundnuts fix nitrogen.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Legumes host nitrogen-fixing bacteria."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the process in which nitrates are changed back into nitrogen gas.",
+          "options": [],
+          "answer": "Denitrification",
+          "explanation": "Common in waterlogged soils."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do living things need nitrogen?",
+          "options": [
+            "To make proteins",
+            "To make starch only",
+            "To breathe",
+            "To make bones only"
+          ],
+          "answer": "To make proteins",
+          "explanation": "Proteins contain nitrogen."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: The Nitrogen Cycle",
+      "description": "Ten questions, including BECE-style items, on the nitrogen cycle.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which natural event fixes some atmospheric nitrogen?",
+          "options": [
+            "Lightning",
+            "Rainbow",
+            "Wind",
+            "Moonlight"
+          ],
+          "answer": "Lightning",
+          "explanation": "Its energy splits N₂.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which bacteria change ammonium into nitrates?",
+          "options": [
+            "Nitrifying bacteria",
+            "Denitrifying bacteria",
+            "Disease bacteria",
+            "Yoghurt bacteria"
+          ],
+          "answer": "Nitrifying bacteria",
+          "explanation": "This is nitrification.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How do animals obtain nitrogen?",
+          "options": [
+            "By eating plants or other animals",
+            "By breathing in nitrogen gas",
+            "Through their skin from soil",
+            "From sunlight"
+          ],
+          "answer": "By eating plants or other animals",
+          "explanation": "They get proteins from food.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Decomposers convert the nitrogen in dead organisms into:",
+          "options": [
+            "Ammonium compounds",
+            "Nitrogen gas directly",
+            "Oxygen",
+            "Carbon dioxide only"
+          ],
+          "answer": "Ammonium compounds",
+          "explanation": "This is ammonification.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Denitrification is most common in waterlogged soils.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Low oxygen favours denitrifying bacteria.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do farmers grow cowpea in rotation with maize?",
+          "options": [
+            "Cowpea adds nitrogen to the soil",
+            "Cowpea removes all nitrogen",
+            "Cowpea kills maize pests only",
+            "Cowpea makes soil acidic"
+          ],
+          "answer": "Cowpea adds nitrogen to the soil",
+          "explanation": "Through root-nodule bacteria.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What can happen when excess fertiliser washes into a lake?",
+          "options": [
+            "Algal bloom and fish deaths",
+            "More oxygen for fish",
+            "Cleaner water",
+            "Nothing at all"
+          ],
+          "answer": "Algal bloom and fish deaths",
+          "explanation": "This is eutrophication.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What would happen if there were no decomposers in the nitrogen cycle?",
+          "options": [
+            "Nitrogen would stay locked in dead matter",
+            "Plants would grow faster",
+            "Air would have more nitrogen",
+            "Lightning would stop"
+          ],
+          "answer": "Nitrogen would stay locked in dead matter",
+          "explanation": "Recycling would stop.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The nitrogen cycle helps keep soil fertile naturally.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It recycles nitrogen to plants.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Describe the nitrogen cycle, naming the processes of fixation, nitrification, decomposition and denitrification and the organisms involved. (b) Explain three ways the nitrogen cycle is important. (c) Explain how careless fertiliser use can harm rivers.",
+          "options": [],
+          "answer": "(a) Nitrogen-fixing bacteria in legume root nodules and in soil (and lightning) change nitrogen gas into compounds plants can use. Plants absorb nitrates to make proteins and animals eat plants. When organisms die or excrete, decomposers turn the nitrogen into ammonium. Nitrifying bacteria change ammonium into nitrites then nitrates. In waterlogged soils denitrifying bacteria change nitrates back into nitrogen gas, returning it to the air. (b) It provides nitrogen for proteins and growth; it recycles nitrogen from dead matter; it keeps soil fertile (also balances air and living nitrogen). (c) Excess nitrates wash into rivers, causing rapid algal growth; when the algae die, decomposers use up oxygen and fish die (eutrophication).",
+          "explanation": "Processes with organisms, importance and eutrophication.",
+          "difficulty": "hard",
+          "keywords": [
+            "fixation by bacteria",
+            "nitrification",
+            "decomposers",
+            "denitrification",
+            "three importances",
+            "eutrophication"
+          ],
+          "indicator_code": "JHS3.2.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which crop adds nitrogen to the soil?",
+        "options": [
+          "Groundnut",
+          "Maize",
+          "Cassava",
+          "Yam"
+        ],
+        "answer": "Groundnut",
+        "explanation": "It is a legume.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Nitrogen gas is returned to the air by:",
+        "options": [
+          "Denitrifying bacteria",
+          "Nitrifying bacteria",
+          "Plants",
+          "Lightning"
+        ],
+        "answer": "Denitrifying bacteria",
+        "explanation": "They reduce nitrates to N₂.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Swellings on legume roots containing bacteria are:",
+        "options": [
+          "Root nodules",
+          "Root hairs",
+          "Tubers",
+          "Stomata"
+        ],
+        "answer": "Root nodules",
+        "explanation": "Sites of nitrogen fixation.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Chemical symbol for nitrogen?",
+        "options": [],
+        "answer": "N",
+        "explanation": "Nitrogen gas is N₂.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Changing ammonium to nitrates is called?",
+        "options": [],
+        "answer": "Nitrification",
+        "explanation": "By nitrifying bacteria.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Plants can absorb nitrogen gas directly from the air.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They need nitrates from the soil.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Animal urine and dung return nitrogen to the soil.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Decomposers release ammonium.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A field stays waterlogged for weeks and the crops turn yellow. Using the nitrogen cycle, give one reason.",
+        "options": [],
+        "answer": "Denitrifying bacteria in the waterlogged soil turn nitrates into nitrogen gas, so the crops lack nitrogen",
+        "explanation": "Poor drainage causes nitrate loss.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

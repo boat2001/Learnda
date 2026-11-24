@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_french_4_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "french",
+    "subject_name": "French",
+    "learning_unit_key": "PRIMARY:french",
+    "term": "Term 2",
+    "topic_title": "Compter et faire des calculs simples",
+    "content_standard_code": "B5.4.1",
+    "indicator_codes": [
+      "B5.4.1.1.1",
+      "B5.4.1.2.1",
+      "B5.4.1.2.2",
+      "B5.4.1.2.3",
+      "B5.4.1.3.1",
+      "B5.4.1.4.1",
+      "B5.4.1.4.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "FRENCH B4 – B6 (pages 72–73)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-B4-B6.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "FRENCH TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/FRENCH-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-22T03:21:05.689Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Compter et faire des calculs simples: Numbers to 100 and Prices",
+      "description": "Count to one hundred in French, do mental sums aloud with plus, moins, fois and divisé par, sing a number song, read prices in cedis and write sums and numbers in words.",
+      "objectives": [
+        "Understand numbers in a short recording or text.",
+        "Count objects and people aloud and do simple mental calculations.",
+        "Sing a song or recite a poem about numbers.",
+        "Read and understand prices.",
+        "Write calculations and numbers in words."
+      ],
+      "chunks": [
+        {
+          "heading": "Numbers 20–100",
+          "paragraphs": [
+            "<table><tr><td>20 vingt</td><td>21 vingt et un</td><td>22 vingt-deux</td><td>30 trente</td></tr><tr><td>40 quarante</td><td>50 cinquante</td><td>60 soixante</td><td>70 soixante-dix</td></tr><tr><td>71 soixante et onze</td><td>80 quatre-vingts</td><td>90 quatre-vingt-dix</td><td>100 cent</td></tr></table><p>Patterns: 21, 31, 41, 51, 61 use <strong>et un</strong>; 70 = 60 + 10 (soixante-dix), 80 = 4 × 20 (quatre-vingts), 90 = 4 × 20 + 10 (quatre-vingt-dix).</p>"
+          ]
+        },
+        {
+          "heading": "Mental sums",
+          "paragraphs": [
+            "<p><strong>plus</strong> (+), <strong>moins</strong> (−), <strong>fois</strong> (×), <strong>divisé par</strong> (÷), <strong>égale / font</strong> (=)</p><p><em>vingt-trois plus six égale vingt-neuf</em> (23 + 6 = 29)<br><em>seize moins neuf égale sept</em><br><em>cinq fois quatre égale vingt</em><br><em>trente divisé par trois égale dix</em></p><p><strong>Combien font douze plus huit ?</strong> – How much is 12 + 8? <strong>Ça fait vingt.</strong></p>"
+          ]
+        },
+        {
+          "heading": "Prices at the market",
+          "paragraphs": [
+            "<p><strong>C'est combien ?</strong> / <strong>Ça coûte combien ?</strong> – How much is it?<br><em>Le kilo de tomates coûte quinze cedis.</em><br><em>Une boîte de lait coûte huit cedis cinquante.</em> (GH₵ 8.50)<br><em>Trois oranges pour cinq cedis.</em></p><p><em>Song: Au marché de Kaneshie</em><br><em>Dix, vingt, trente cedis, j'achète des ignames,<br>Quarante, cinquante, soixante, pour toute la famille !</em></p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "trente",
+          "meaning": "thirty"
+        },
+        {
+          "term": "soixante-dix",
+          "meaning": "seventy"
+        },
+        {
+          "term": "quatre-vingts",
+          "meaning": "eighty"
+        },
+        {
+          "term": "cent",
+          "meaning": "one hundred"
+        },
+        {
+          "term": "fois",
+          "meaning": "times (×)"
+        },
+        {
+          "term": "divisé par",
+          "meaning": "divided by (÷)"
+        },
+        {
+          "term": "Ça coûte combien ?",
+          "meaning": "how much does it cost?"
+        }
+      ],
+      "summary_points": [
+        "Tens: vingt, trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix, cent.",
+        "21, 31 … 71 use et un / et onze.",
+        "Signs: plus, moins, fois, divisé par, égale.",
+        "Prices: Ça coûte combien ? – Ça coûte … cedis."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 'quarante' ?",
+          "options": [
+            "40",
+            "14",
+            "4",
+            "400"
+          ],
+          "answer": "40",
+          "explanation": "Quarante = 40."
+        },
+        {
+          "type": "true_false",
+          "prompt": "« Six fois cinq égale trente. »",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "6 × 5 = 30."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write 80 in French words.",
+          "options": [],
+          "answer": "quatre-vingts",
+          "explanation": "4 × 20."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« divisé par » means:",
+          "options": [
+            "divided by",
+            "times",
+            "plus",
+            "minus"
+          ],
+          "answer": "divided by",
+          "explanation": "÷."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Numbers, Sums and Prices",
+      "description": "Count, calculate and read prices in French.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Listen/read: « Il y a cinquante-deux élèves dans l'école. » How many pupils?",
+          "options": [
+            "52",
+            "25",
+            "42",
+            "62"
+          ],
+          "answer": "52",
+          "explanation": "Cinquante-deux.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Count the chairs aloud: there are 31. You end with:",
+          "options": [
+            "trente et un",
+            "trente-un",
+            "trois-un",
+            "treize"
+          ],
+          "answer": "trente et un",
+          "explanation": "31 = trente et un.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« Combien font neuf fois trois ? »",
+          "options": [
+            "vingt-sept",
+            "douze",
+            "trente",
+            "vingt-quatre"
+          ],
+          "answer": "vingt-sept",
+          "explanation": "9 × 3 = 27.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "« quarante divisé par quatre égale… »",
+          "options": [
+            "dix",
+            "quatre",
+            "huit",
+            "vingt"
+          ],
+          "answer": "dix",
+          "explanation": "40 ÷ 4 = 10.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Complete the song: « Dix, vingt, trente cedis, j'achète des ____ »",
+          "options": [
+            "ignames",
+            "chaises",
+            "livres",
+            "chats"
+          ],
+          "answer": "ignames",
+          "explanation": "Yams at the market.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read: « Le kilo de tomates coûte quinze cedis. » Price per kilo:",
+          "options": [
+            "GH₵ 15",
+            "GH₵ 50",
+            "GH₵ 5",
+            "GH₵ 16"
+          ],
+          "answer": "GH₵ 15",
+          "explanation": "Quinze.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Read: « Une boîte de lait coûte huit cedis cinquante. »",
+          "options": [
+            "GH₵ 8.50",
+            "GH₵ 85",
+            "GH₵ 5.80",
+            "GH₵ 18.50"
+          ],
+          "answer": "GH₵ 8.50",
+          "explanation": "Huit cedis cinquante.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write in words: 22 + 7 = 29",
+          "options": [
+            "vingt-deux plus sept égale vingt-neuf",
+            "vingt-deux moins sept égale vingt-neuf",
+            "deux-vingt plus sept égale neuf-vingt",
+            "vingt et deux plus sept"
+          ],
+          "answer": "vingt-deux plus sept égale vingt-neuf",
+          "explanation": "Correct words.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.4.1.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 75 in words:",
+          "options": [
+            "soixante-quinze",
+            "soixante-dix-cinq",
+            "sept-cinq",
+            "septante-cinq"
+          ],
+          "answer": "soixante-quinze",
+          "explanation": "60 + 15.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.4.1.4.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write in French words: 90, 64 and 100.",
+          "options": [],
+          "answer": "quatre-vingt-dix, soixante-quatre, cent",
+          "explanation": "One mark each.",
+          "difficulty": "hard",
+          "keywords": [
+            "quatre-vingt-dix",
+            "soixante-quatre",
+            "cent"
+          ],
+          "indicator_code": "B5.4.1.4.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "'Fifty':",
+        "options": [
+          "cinquante",
+          "quinze",
+          "cinq",
+          "soixante"
+        ],
+        "answer": "cinquante",
+        "explanation": "50.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "« cent » is 100.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Hundred.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "« sept fois huit »",
+        "options": [
+          "cinquante-six",
+          "quarante-huit",
+          "soixante-trois",
+          "quinze"
+        ],
+        "answer": "cinquante-six",
+        "explanation": "56.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'How much is it?'",
+        "options": [
+          "C'est combien ?",
+          "Quelle heure est-il ?",
+          "Combien d'élèves ?",
+          "Où est-ce ?"
+        ],
+        "answer": "C'est combien ?",
+        "explanation": "Price question.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "« soixante-dix » is 60.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is 70.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Oranges are trois pour cinq cedis. You buy six. You pay:",
+        "options": [
+          "dix cedis",
+          "cinq cedis",
+          "quinze cedis",
+          "six cedis"
+        ],
+        "answer": "dix cedis",
+        "explanation": "2 × 5 = 10.",
+        "round": "problem",
+        "time_limit_seconds": 25
+      }
+    ]
+  }
+}

@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_arabic_3_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "arabic",
+    "subject_name": "Arabic",
+    "learning_unit_key": "JHS:arabic",
+    "term": "Term 3",
+    "topic_title": "Grammar in reading: verbs and tenses",
+    "content_standard_code": "JHS3.3.3.1",
+    "indicator_codes": [
+      "JHS3.3.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ARABIC (pages 131–131)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/ARABIC.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T08:40:15.591Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Grammar in Reading: Present-Tense Verbs",
+      "description": "While reading partly vowelled Arabic, find the present-tense (imperfect) verbs and work out the person, gender and number of each from its prefix and ending.",
+      "objectives": [
+        "Find present-tense verbs in a partly vowelled text.",
+        "Use the prefix to tell the person of a verb.",
+        "Use the ending to tell gender and number.",
+        "Match each verb to its subject in the text."
+      ],
+      "chunks": [
+        {
+          "heading": "Prefixes and endings of the present tense",
+          "paragraphs": [
+            "<p>Present verbs begin with one of the letters <strong>أ ن ي ت</strong> (remember: <em>أَنَيْتُ</em>).</p><table><tr><th>Prefix / ending</th><th>Person, gender, number</th><th>Example</th></tr><tr><td>أَـ</td><td>1st person singular (I)</td><td>أَدْرُسُ</td></tr><tr><td>نَـ</td><td>1st person plural (we)</td><td>نَدْرُسُ</td></tr><tr><td>تَـ</td><td>2nd m. sing. (you) or 3rd f. sing. (she)</td><td>تَدْرُسُ</td></tr><tr><td>تَـ … ـِينَ</td><td>2nd f. sing. (you, f.)</td><td>تَدْرُسِينَ</td></tr><tr><td>يَـ</td><td>3rd m. sing. (he)</td><td>يَدْرُسُ</td></tr><tr><td>يَـ / تَـ … ـَانِ</td><td>dual (m. / f., or you two)</td><td>يَدْرُسَانِ / تَدْرُسَانِ</td></tr><tr><td>يَـ … ـُونَ</td><td>3rd m. plural (they)</td><td>يَدْرُسُونَ</td></tr><tr><td>تَـ … ـُونَ</td><td>2nd m. plural (you all)</td><td>تَدْرُسُونَ</td></tr><tr><td>يَـ … ـْنَ</td><td>3rd f. plural (they, f.)</td><td>يَدْرُسْنَ</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "A text to analyse",
+          "paragraphs": [
+            "<p><em>يومٌ في المدرسة<br>أستيقظُ مبكرًا كلَّ يوم، ثم أذهبُ إلى المدرسة مع أختي. هي تدرسُ في الصف الأول، وأنا في الصف الثالث. في الفصل يشرحُ المعلمُ الدرسَ، والطلابُ يستمعون بانتباه. الطالباتُ يكتبْنَ في دفاترهنّ. يسألني صديقي: «هل تفهمُ هذا الدرسَ؟» فأقول: «نعم، نفهمُه جيدًا.» وبعد المدرسة يلعبُ الولدان الكرةَ.</em></p>"
+          ]
+        },
+        {
+          "heading": "Analysis of the verbs",
+          "paragraphs": [
+            "<table><tr><th>Verb</th><th>Person</th><th>Gender</th><th>Number</th><th>Subject</th></tr><tr><td>أَسْتَيْقِظُ، أَذْهَبُ، أَقُولُ</td><td>1st</td><td>—</td><td>singular</td><td>أَنَا</td></tr><tr><td>تَدْرُسُ</td><td>3rd</td><td>feminine</td><td>singular</td><td>هِيَ (أُخْتِي)</td></tr><tr><td>يَشْرَحُ</td><td>3rd</td><td>masculine</td><td>singular</td><td>المُعَلِّمُ</td></tr><tr><td>يَسْتَمِعُونَ</td><td>3rd</td><td>masculine</td><td>plural</td><td>الطُّلَّابُ</td></tr><tr><td>يَكْتُبْنَ</td><td>3rd</td><td>feminine</td><td>plural</td><td>الطَّالِبَاتُ</td></tr><tr><td>يَسْأَلُ</td><td>3rd</td><td>masculine</td><td>singular</td><td>صَدِيقِي</td></tr><tr><td>تَفْهَمُ</td><td>2nd</td><td>masculine</td><td>singular</td><td>أَنْتَ</td></tr><tr><td>نَفْهَمُ</td><td>1st</td><td>—</td><td>plural</td><td>نَحْنُ</td></tr><tr><td>يَلْعَبُ</td><td>3rd</td><td>masculine</td><td>dual subject</td><td>الوَلَدَانِ</td></tr></table>",
+            "<p>Note: when the verb comes <strong>before</strong> its subject, it stays singular: <em>يَلْعَبُ الوَلَدَانِ</em>, <em>يَشْرَحُ المُعَلِّمُ</em>. When the subject comes first, the verb agrees in number: <em>الطُّلَّابُ يَسْتَمِعُونَ</em>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "الفِعْلُ المُضَارِعُ",
+          "meaning": "present (imperfect) verb"
+        },
+        {
+          "term": "حُرُوفُ المُضَارَعَةِ",
+          "meaning": "present-tense prefixes (أ ن ي ت)"
+        },
+        {
+          "term": "المُتَكَلِّمُ",
+          "meaning": "1st person"
+        },
+        {
+          "term": "المُخَاطَبُ",
+          "meaning": "2nd person"
+        },
+        {
+          "term": "الغَائِبُ",
+          "meaning": "3rd person"
+        },
+        {
+          "term": "المُثَنَّى",
+          "meaning": "dual"
+        }
+      ],
+      "summary_points": [
+        "Present verbs start with أ ن ي ت (أَنَيْتُ).",
+        "أَـ = I; نَـ = we; يَـ = he; تَـ = you (m.) or she.",
+        "Endings: ـِينَ you (f.); ـَانِ dual; ـُونَ m. plural; ـْنَ f. plural.",
+        "تَـ is ambiguous: use context to choose 'you' or 'she'.",
+        "A verb before its subject stays singular: يَلْعَبُ الوَلَدَانِ."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What person is أَذْهَبُ?",
+          "options": [
+            "1st singular",
+            "1st plural",
+            "3rd singular",
+            "2nd singular"
+          ],
+          "answer": "1st singular",
+          "explanation": "أَـ = I."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the text, who does تَدْرُسُ refer to?",
+          "options": [
+            "My sister",
+            "You",
+            "The teacher",
+            "We"
+          ],
+          "answer": "My sister",
+          "explanation": "هِيَ تَدْرُسُ."
+        },
+        {
+          "type": "true_false",
+          "prompt": "يَكْتُبْنَ is 3rd person feminine plural.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "ـْنَ ending."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the four present-tense prefix letters.",
+          "options": [],
+          "answer": "أ ن ي ت",
+          "explanation": "أَنَيْتُ."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Present-Tense Verbs in Reading",
+      "description": "Ten questions on identifying present verbs and their person, gender and number.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which word is a present-tense verb?",
+          "options": [
+            "يَشْرَحُ",
+            "المُعَلِّمُ",
+            "الدَّرْسَ",
+            "مُبَكِّرًا"
+          ],
+          "answer": "يَشْرَحُ",
+          "explanation": "Starts with يَـ.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "نَفْهَمُ is:",
+          "options": [
+            "1st person plural",
+            "1st person singular",
+            "3rd person plural",
+            "2nd person plural"
+          ],
+          "answer": "1st person plural",
+          "explanation": "نَـ = we.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "يَسْتَمِعُونَ is masculine plural.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "ـُونَ.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In «هل تفهمُ هذا الدرسَ؟», تَفْهَمُ refers to:",
+          "options": [
+            "you (m. singular)",
+            "she",
+            "they",
+            "I"
+          ],
+          "answer": "you (m. singular)",
+          "explanation": "The friend asks the narrator.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the gender and number of تَدْرُسِينَ?",
+          "options": [
+            "feminine singular (you)",
+            "masculine plural",
+            "feminine plural",
+            "dual"
+          ],
+          "answer": "feminine singular (you)",
+          "explanation": "ـِينَ.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is it يَلْعَبُ الوَلَدَانِ and not يَلْعَبَانِ الوَلَدَانِ?",
+          "options": [
+            "A verb before its subject stays singular",
+            "الوَلَدَانِ is singular",
+            "Dual verbs do not exist",
+            "It is a mistake"
+          ],
+          "answer": "A verb before its subject stays singular",
+          "explanation": "Verbal sentence rule.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "تَـ alone can mean either 'you (m.)' or 'she'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Context decides.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many present-tense verbs are in: أستيقظُ مبكرًا كلَّ يوم، ثم أذهبُ إلى المدرسة مع أختي?",
+          "options": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "answer": "2",
+          "explanation": "أستيقظ، أذهب.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which verb matches الطَّالِبَتَانِ (subject first)?",
+          "options": [
+            "تَقْرَآنِ",
+            "يَقْرَؤُونَ",
+            "يَقْرَأْنَ",
+            "تَقْرَئِينَ"
+          ],
+          "answer": "تَقْرَآنِ",
+          "explanation": "Feminine dual.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.3.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "From the text 'A Day at School', choose five present-tense verbs. For each, state the person, gender and number and its subject. Then explain why يَشْرَحُ المُعَلِّمُ and الطُّلَّابُ يَسْتَمِعُونَ agree differently.",
+          "options": [],
+          "answer": "e.g. أَسْتَيْقِظُ – 1st, sing. – أَنَا; تَدْرُسُ – 3rd, fem., sing. – أُخْتِي; يَشْرَحُ – 3rd, masc., sing. – المُعَلِّمُ; يَسْتَمِعُونَ – 3rd, masc., pl. – الطُّلَّابُ; يَكْتُبْنَ – 3rd, fem., pl. – الطَّالِبَاتُ; نَفْهَمُ – 1st, pl. – نَحْنُ; تَفْهَمُ – 2nd, masc., sing. – أَنْتَ. Explanation: when the verb comes first, it stays singular (يَشْرَحُ المُعَلِّمُ, يَلْعَبُ الوَلَدَانِ); when the subject comes first, the verb agrees in number (الطُّلَّابُ يَسْتَمِعُونَ).",
+          "explanation": "Five correct analyses and the word-order rule earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "أَسْتَيْقِظُ",
+            "تَدْرُسُ",
+            "يَسْتَمِعُونَ",
+            "يَكْتُبْنَ",
+            "singular",
+            "subject first"
+          ],
+          "indicator_code": "JHS3.3.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "يَكْتُبُونَ is:",
+        "options": [
+          "they (m.) write",
+          "we write",
+          "she writes",
+          "you (f.) write"
+        ],
+        "answer": "they (m.) write",
+        "explanation": "ـُونَ.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "المُتَكَلِّمُ is the:",
+        "options": [
+          "1st person",
+          "2nd person",
+          "3rd person",
+          "dual"
+        ],
+        "answer": "1st person",
+        "explanation": "The speaker.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "أَشْرَبُ is:",
+        "options": [
+          "I drink",
+          "we drink",
+          "he drinks",
+          "they drink"
+        ],
+        "answer": "I drink",
+        "explanation": "أَـ.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Arabic term for 'dual'?",
+        "options": [],
+        "answer": "المُثَنَّى",
+        "explanation": "Al-muthannā.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Person of يَسْأَلُ?",
+        "options": [],
+        "answer": "3rd person masculine singular",
+        "explanation": "He asks.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "الغَائِبُ means 2nd person.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "3rd person.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "يَدْرُسْنَ is feminine plural.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "ـْنَ.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Count the present verbs: الطلابُ يقرؤون والطالباتُ يكتبْنَ والمعلمُ يشرحُ ونحن نسمعُ.",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "2"
+        ],
+        "answer": "4",
+        "explanation": "يقرؤون، يكتبن، يشرح، نسمع.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

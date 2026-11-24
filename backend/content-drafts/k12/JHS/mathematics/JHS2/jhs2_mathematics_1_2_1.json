@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_1_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Mental maths strategies and number properties",
+    "content_standard_code": "JHS2.1.2.1",
+    "indicator_codes": [
+      "JHS2.1.2.1.1",
+      "JHS2.1.2.1.2",
+      "JHS2.1.2.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 124–124)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:40:24.890Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Mental Maths Strategies and Number Properties",
+      "description": "Use powers of 10, number properties and clever strategies to calculate quickly and solve word problems in your head.",
+      "objectives": [
+        "Multiply and divide decimals and benchmark fractions by powers of 10.",
+        "Use number properties such as the distributive and associative properties to simplify calculations.",
+        "Choose efficient strategies such as compensation, doubling and halving, and multiplying by 11.",
+        "Solve word problems mentally."
+      ],
+      "chunks": [
+        {
+          "heading": "Powers of 10 with decimals and fractions",
+          "paragraphs": [
+            "<p>Multiplying by $10^n$ moves the digits $n$ places to the left; dividing moves them $n$ places to the right. Add zeros as place holders when needed.</p><ul><li>$0.0473 \\times 1000 = 47.3$</li><li>$6.08 \\div 100 = 0.0608$</li><li>$2.5 \\times 10^3 = 2500$</li><li>$0.75 \\div 1000 = 0.00075$</li></ul>",
+            "<p>For benchmark fractions, find the unit fraction first: $\\frac{1}{8}$ of 1000 is 125, so $\\frac{3}{8} \\times 1000 = 375$.</p>"
+          ]
+        },
+        {
+          "heading": "Number properties as shortcuts",
+          "paragraphs": [
+            "<p><strong>Associative property:</strong> regroup to make friendly numbers. $125 \\times 32 = 125 \\times 8 \\times 4 = 1000 \\times 4 = 4000$.</p>",
+            "<p><strong>Distributive property:</strong> split into easy parts. $999 \\times 7 = 1000 \\times 7 - 1 \\times 7 = 7000 - 7 = 6993$.</p>",
+            "<p><strong>Multiplying by 11:</strong> $63 \\times 11 = 63 \\times 10 + 63 = 630 + 63 = 693$.</p>"
+          ]
+        },
+        {
+          "heading": "More strategies",
+          "paragraphs": [
+            "<p><strong>Multiplying by 25:</strong> multiply by 100 and divide by 4. $48 \\times 25 = 4800 \\div 4 = 1200$.</p>",
+            "<p><strong>Doubling in division:</strong> doubling both numbers keeps the quotient the same. $840 \\div 15 = 1680 \\div 30 = 56$.</p>",
+            "<p><strong>Compensation with decimals:</strong> $1.99 + 3.47$: add 2 to get 5.47, then subtract 0.01 to get 5.46.</p>",
+            "<p><strong>Percentages:</strong> build from 10%. 15% of 80 is 10% (8) plus 5% (4), which is 12.</p>"
+          ]
+        },
+        {
+          "heading": "Word problems in your head",
+          "paragraphs": [
+            "<p><strong>Example 1:</strong> a poultry farmer packs 24 crates of 25 eggs. $24 \\times 25 = 2400 \\div 4 = 600$ eggs.</p>",
+            "<p><strong>Example 2:</strong> 4 litres of fuel at GH₵14.99 each. Think $4 \\times 15 = 60$, then take away $4 \\times 0.01 = 0.04$: GH₵59.96.</p>",
+            "<p>Before calculating, estimate: $4 \\times 15 = 60$ tells you the answer must be just under GH₵60.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Power of 10",
+          "meaning": "10 multiplied by itself, such as $10^3 = 1000$."
+        },
+        {
+          "term": "Associative property",
+          "meaning": "Grouping numbers differently does not change a product or sum."
+        },
+        {
+          "term": "Distributive property",
+          "meaning": "$a(b \\pm c) = ab \\pm ac$."
+        },
+        {
+          "term": "Compensation",
+          "meaning": "Rounding to an easy number, then adjusting the answer."
+        },
+        {
+          "term": "Estimate",
+          "meaning": "A quick, rough answer used to check a calculation."
+        }
+      ],
+      "summary_points": [
+        "Multiplying by $10^n$ moves digits $n$ places left; dividing moves them right.",
+        "Regroup factors to make 10, 100 or 1000.",
+        "Split awkward numbers like 999 or 11 with the distributive property.",
+        "Estimate first so you know roughly what the answer should be."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $6.08 \\div 100$?",
+          "options": [
+            "0.608",
+            "0.0608",
+            "60.8",
+            "0.00608"
+          ],
+          "answer": "0.0608",
+          "explanation": "Move the digits two places to the right."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $125 \\times 32$ mentally.",
+          "options": [
+            "3,200",
+            "4,000",
+            "4,200",
+            "3,750"
+          ],
+          "answer": "4,000",
+          "explanation": "$125 \\times 8 = 1000$, and $1000 \\times 4 = 4000$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$1.99 + 3.47 = 5.46$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$2 + 3.47 = 5.47$, then subtract 0.01."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find 15% of 80 mentally.",
+          "options": [],
+          "answer": "12",
+          "explanation": "10% is 8 and 5% is 4; $8 + 4 = 12$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $2.5 \\times 10^3$?",
+          "options": [
+            "25",
+            "250",
+            "2,500",
+            "25,000"
+          ],
+          "answer": "2,500",
+          "explanation": "Move the digits three places to the left."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Mental Maths and Number Properties",
+      "description": "Ten questions on powers of 10, number properties and mental word problems.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $0.0473 \\times 1000$?",
+          "options": [
+            "0.473",
+            "4.73",
+            "47.3",
+            "473"
+          ],
+          "answer": "47.3",
+          "explanation": "Move the digits three places to the left.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $\\frac{3}{8} \\times 1000$?",
+          "options": [
+            "125",
+            "375",
+            "380",
+            "3,000"
+          ],
+          "answer": "375",
+          "explanation": "$\\frac{1}{8}$ of 1000 is 125; $3 \\times 125 = 375$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $0.75 \\div 1000$?",
+          "options": [
+            "0.0075",
+            "0.00075",
+            "0.075",
+            "750"
+          ],
+          "answer": "0.00075",
+          "explanation": "Move the digits three places to the right.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $48 \\times 25$ mentally.",
+          "options": [
+            "1,000",
+            "1,150",
+            "1,200",
+            "1,250"
+          ],
+          "answer": "1,200",
+          "explanation": "$48 \\times 100 = 4800$, and $4800 \\div 4 = 1200$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $999 \\times 7$ mentally.",
+          "options": [
+            "6,993",
+            "6,999",
+            "7,007",
+            "6,903"
+          ],
+          "answer": "6,993",
+          "explanation": "$7000 - 7 = 6993$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$840 \\div 15$ gives the same answer as $1680 \\div 30$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Doubling both numbers keeps the quotient the same: both equal 56.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $63 \\times 11$ mentally.",
+          "options": [
+            "603",
+            "663",
+            "693",
+            "703"
+          ],
+          "answer": "693",
+          "explanation": "$630 + 63 = 693$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A farmer packs 24 crates with 25 eggs in each. How many eggs is that?",
+          "options": [
+            "480",
+            "500",
+            "600",
+            "625"
+          ],
+          "answer": "600",
+          "explanation": "$24 \\times 25 = 2400 \\div 4 = 600$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Fuel costs GH₵14.99 per litre. How much do 4 litres cost?",
+          "options": [
+            "GH₵59.96",
+            "GH₵59.60",
+            "GH₵60.04",
+            "GH₵56.96"
+          ],
+          "answer": "GH₵59.96",
+          "explanation": "$4 \\times 15 = 60$; subtract $4 \\times 0.01 = 0.04$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A trader buys 125 tubers of yam at GH₵16 each and sells them all at GH₵20 each. Work out her profit mentally and explain the strategy you used.",
+          "options": [],
+          "answer": "Profit per tuber $= 20 - 16 = $ GH₵4. Total profit $= 125 \\times 4 = $ GH₵500 (since $125 \\times 8 = 1000$, half of that is 500).",
+          "explanation": "Finding the profit per item first avoids multiplying two large totals.",
+          "difficulty": "hard",
+          "keywords": [
+            "GH₵4 per tuber",
+            "125 × 4",
+            "GH₵500"
+          ],
+          "indicator_code": "JHS2.1.2.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $0.6 \\times 1000$?",
+        "options": [
+          "6",
+          "60",
+          "600",
+          "6,000"
+        ],
+        "answer": "600",
+        "explanation": "Move the digits three places left.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $101 \\times 23$?",
+        "options": [
+          "2,323",
+          "2,303",
+          "2,423",
+          "2,330"
+        ],
+        "answer": "2,323",
+        "explanation": "$2300 + 23 = 2323$.",
+        "round": "general",
+        "time_limit_seconds": 40
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is 5% of 300?",
+        "options": [
+          "5",
+          "15",
+          "30",
+          "60"
+        ],
+        "answer": "15",
+        "explanation": "10% is 30, so 5% is 15.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$1000 \\div 8 = ?$",
+        "options": [],
+        "answer": "125",
+        "explanation": "$8 \\times 125 = 1000$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$0.3 \\div 10 = ?$",
+        "options": [],
+        "answer": "0.03",
+        "explanation": "Move the digits one place right.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$25 \\times 4 \\times 7 = 700$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$25 \\times 4 = 100$ and $100 \\times 7 = 700$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Multiplying a positive number by 0.1 makes it larger.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Multiplying by 0.1 divides by 10, so the number gets smaller.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A trotro has 18 seats and the fare is GH₵7.50. It is full on each of its 12 trips in a day. How much fare is collected?",
+        "options": [],
+        "answer": "GH₵1,620",
+        "explanation": "Per trip: $18 \\times 7.50 = 135$; for 12 trips: $135 \\times 12 = 1620$.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

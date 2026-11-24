@@ -12,7 +12,7 @@ import {
   saveRegistrationDraft,
 } from '../../utils/registrationDraft';
 import { inferContactModeFromValue, sanitizeAuthContact } from '../../utils/authContact';
-import { loadGoogleIdentityScript, getGoogleOAuthRedirectUri, GOOGLE_OAUTH_SESSION_KEYS } from '../../services/googleIdentityService';
+import { loadGoogleIdentityScript, getGoogleOAuthRedirectUri, GOOGLE_OAUTH_SESSION_KEYS, isGoogleClientIdConfigured } from '../../services/googleIdentityService';
 import './Auth.css';
 
 const inferChannel = (contact = '') => (
@@ -113,6 +113,11 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
   const { trackEvent } = useAnalytics();
   const navigate = useNavigate();
   const [contact, setContact] = useState('');
+  const [accountType, setAccountType] = useState(() => {
+    const draft = loadRegistrationDraft();
+    return draft.accountType || (draft.challengeToken ? 'learner' : '');
+  });
+  const [learnerName, setLearnerName] = useState(() => loadRegistrationDraft().learnerName || '');
   const [loading, setLoading] = useState(false);
   const [contactMode, setContactMode] = useState('email');
   const [challengeToken, setChallengeToken] = useState('');
@@ -134,7 +139,7 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
   const otpCheckAbortRef = useRef(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
-  const isGoogleEnabled = Boolean(googleClientId);
+  const isGoogleEnabled = isGoogleClientIdConfigured(googleClientId);
 
   useEffect(() => {
     const draft = loadRegistrationDraft();
@@ -154,6 +159,8 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
 
   useEffect(() => {
     saveRegistrationDraft({
+      accountType,
+      learnerName,
       contact,
       showIdentityForm: Boolean(challengeToken || activeContact),
       contactMode,
@@ -167,6 +174,8 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
       updatedAt: Date.now(),
     });
   }, [
+    accountType,
+    learnerName,
     contact,
     contactMode,
     challengeToken,
@@ -262,7 +271,7 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
     }
     clearRegistrationDraft();
     if (onClose) onClose();
-    navigate('/', { replace: true });
+    navigate('/learn', { replace: true });
   };
 
   const clearIdentityState = () => {
@@ -301,6 +310,11 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
   };
 
   const handleGoogleClick = async () => {
+    if (!['guardian', 'learner'].includes(accountType)) return;
+    if (accountType === 'guardian' && !learnerName.trim()) {
+      setErrors({ submit: 'Enter your child’s first name before continuing.' });
+      return;
+    }
     if (googleLoading) return;
     if (!isGoogleEnabled || !googleClientId) {
       handleGoogleUnavailable();
@@ -327,6 +341,7 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
         JSON.stringify({
           returnPath: `${window.location.pathname}${window.location.search}`,
           intent: 'register',
+          learnerIdentity: { account_type: accountType, learner_name: accountType === 'guardian' ? learnerName.trim() : null },
         })
       );
 
@@ -350,6 +365,11 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
 
   const handleStartIdentity = async (event) => {
     event.preventDefault();
+    if (!['guardian', 'learner'].includes(accountType)) return;
+    if (accountType === 'guardian' && !learnerName.trim()) {
+      setErrors({ submit: 'Enter your child’s first name before continuing.' });
+      return;
+    }
     const normalizedContact = sanitizeAuthContact(contact, contactMode);
     if (!normalizedContact) {
       setErrors({ contact: 'Email or phone number is required' });
@@ -484,6 +504,8 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
         challenge_token: challengeToken,
         password,
         full_name: fullName.trim(),
+        account_type: accountType,
+        learner_name: accountType === 'guardian' ? learnerName.trim() : undefined,
       });
 
       if (result.success) {
@@ -543,10 +565,10 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
   return (
     <div className="auth-modal">
       <div className="auth-panel-header">
-        <h3>Create your account</h3>
+        <h3>{accountType === 'guardian' ? 'Set up learning for your child' : 'Welcome to Learnda'}</h3>
         <p>
           {!challengeToken
-            ? 'Use Google or enter your email or phone number.'
+            ? 'Start with who is setting up Learnda.'
             : isOtpStepVisible
               ? 'Enter your code, your name, and a password — then you\'re in.'
               : 'Add your name and a password to finish.'}
@@ -555,6 +577,41 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
 
       {!challengeToken ? (
         <>
+          {!accountType && <fieldset className="account-choice" disabled={loading || googleLoading}>
+            <legend>Who is joining?</legend>
+            {[
+              ['guardian', 'Parent or guardian', 'I’m setting up learning for my child.'],
+              ['child', 'I’m a child', 'I need a grown-up to help me get started.'],
+              ['learner', 'Independent learner', 'I manage my own email or phone and sign-in.'],
+            ].map(([value, label, description]) => (
+              <label key={value} className={`account-choice__option${accountType === value ? ' is-selected' : ''}`}>
+                <input type="radio" name="account-type" value={value} checked={accountType === value}
+                  onChange={() => { setAccountType(value); setErrors({}); }} />
+                <span><strong>{label}</strong><small>{description}</small></span>
+              </label>
+            ))}
+          </fieldset>}
+          {accountType && <div className="account-choice__summary">
+            <strong>{accountType === 'guardian' ? 'Parent or guardian' : accountType === 'child' ? 'Learning with a grown-up' : 'Independent learner'}</strong>
+            <button type="button" className="text-link" disabled={loading || googleLoading} onClick={() => { setAccountType(''); setErrors({}); }}>Change</button>
+          </div>}
+          {accountType === 'child' && (
+            <div className="account-guidance" role="status">
+              <h4>Let’s get a grown-up to help</h4>
+              <p>Ask your parent or guardian to set up Learnda with their email or phone. You won’t need your own email, phone or password.</p>
+              <button type="button" className="auth-btn primary" onClick={() => setAccountType('guardian')}>My parent or guardian is here</button>
+              <button type="button" className="text-link" onClick={onSwitchToLogin}>We already have a family sign-in</button>
+            </div>
+          )}
+          {accountType === 'guardian' && (
+            <div className="form-group">
+              <label htmlFor="register-learner-name">Child’s first name or nickname</label>
+              <input id="register-learner-name" value={learnerName} maxLength={80}
+                onChange={(event) => setLearnerName(event.target.value)} autoComplete="off" disabled={loading} />
+              <small className="account-choice__hint">You own the account. Your child learns with you, without a separate sign-in.</small>
+            </div>
+          )}
+          {['guardian', 'learner'].includes(accountType) && <>
           <div className="social-auth social-auth-standalone">
             {isGoogleEnabled ? (
               <div className="google-custom-wrapper">
@@ -583,7 +640,7 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
 
           <form onSubmit={handleStartIdentity} className="auth-email-fallback">
             <div className="form-group">
-              <label htmlFor="contact">Email or phone number</label>
+              <label htmlFor="contact">{accountType === 'guardian' ? 'Parent / guardian email or phone' : 'Your email or phone number'}</label>
               <input
                 id="contact"
                 name="contact"
@@ -620,6 +677,7 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
               </button>
             </div>
           </form>
+          </>}
         </>
       ) : (
         <div className="auth-email-stage">
@@ -645,7 +703,7 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
               )}
 
               <div className="form-group">
-                <label htmlFor="register-full-name">Your name</label>
+                <label htmlFor="register-full-name">{accountType === 'guardian' ? 'Parent / guardian name' : 'Your name'}</label>
                 <input
                   id="register-full-name"
                   name="full-name"
@@ -705,7 +763,7 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
                   ) : null}
                   <div className="auth-otp-resend-row">
                     <span className="auth-reset-note">
-                      {resendCountdown > 0 ? 'Check your email for the code.' : "Haven't received a code yet?"}
+                      {resendCountdown > 0 ? `Check your ${channel === 'phone' ? 'phone' : 'email'} for the code.` : "Haven't received a code yet?"}
                     </span>
                     {resendCountdown > 0 ? (
                       <span className="auth-resend-timer">Resend OTP in {resendCountdown}s</span>

@@ -19,7 +19,7 @@ const requireNonDefault = (value, fallback, name) => {
   return value || fallback;
 };
 
-const corsOriginDefault = 'http://localhost:5173,http://10.242.53.186:5173,http://localhost:5175,http://10.242.53.186:5175,http://localhost:8081,http://10.242.53.186:8081';
+const corsOriginDefault = 'http://localhost:5173,http://10.242.53.186:5173,http://localhost:5180,http://10.242.53.186:5180,http://localhost:8081,http://10.242.53.186:8081';
 const corsOrigin = process.env.CORS_ORIGIN || (isProduction ? '' : corsOriginDefault);
 if (isProduction && !corsOrigin) {
   throw new Error('CORS_ORIGIN must be set in production');
@@ -55,7 +55,7 @@ const parseNumber = (value, fallback) => {
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
-const appPublicUrl = requireInProduction(process.env.APP_PUBLIC_URL || '', 'APP_PUBLIC_URL') || 'http://localhost:5175';
+const appPublicUrl = requireInProduction(process.env.APP_PUBLIC_URL || '', 'APP_PUBLIC_URL') || 'http://localhost:5180';
 
 module.exports = {
   env,

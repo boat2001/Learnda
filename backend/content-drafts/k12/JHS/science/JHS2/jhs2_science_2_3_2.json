@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_2_3_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "Crop growth on different seed beds",
+    "content_standard_code": "JHS2.2.3.2",
+    "indicator_codes": [
+      "JHS2.2.3.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 98–98)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:12:15.541Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Comparing Crop Growth on Different Seed Beds",
+      "description": "Plan a fair experiment to compare the height, size and flowering of crops grown on different seed beds, record results and draw conclusions.",
+      "objectives": [
+        "Plan a fair test to compare crops grown on different seed beds.",
+        "Measure and record plant height, leaf size and flowering time.",
+        "Compare and contrast results from different seed beds.",
+        "Explain differences in growth using soil conditions in each bed."
+      ],
+      "chunks": [
+        {
+          "heading": "Planning a fair test",
+          "paragraphs": [
+            "<p>To find out which seed bed is best for a crop, the beds must be the <strong>only</strong> thing that differs. This is a <strong>fair test</strong>.</p><ul><li><strong>Change (independent variable):</strong> the type of seed bed: flat, raised and ridge.</li><li><strong>Measure (dependent variables):</strong> plant height, number and size of leaves, days to first flower, and later the yield.</li><li><strong>Keep the same (controlled variables):</strong> crop variety, seed size, planting date, spacing, amount of water, fertiliser, weeding and sunlight.</li></ul>",
+            "<p>Plant several plants on each bed (for example 10), not just one, so that one unusual plant does not mislead you.</p>"
+          ]
+        },
+        {
+          "heading": "Measuring and recording",
+          "paragraphs": [
+            "<p>Each week, measure the height of each plant from soil level to the tip of the highest leaf with a ruler or tape, count the leaves and note the date the first flower appears. Record results in a table and work out the average for each bed.</p>",
+            "<table><tr><th>Week</th><th>Flat bed (cm)</th><th>Raised bed (cm)</th><th>Ridge (cm)</th></tr><tr><td>2</td><td>12</td><td>14</td><td>13</td></tr><tr><td>4</td><td>30</td><td>36</td><td>34</td></tr><tr><td>6</td><td>55</td><td>66</td><td>63</td></tr></table><p>(Example results for maize in a wet season. Your own results may differ.)</p>",
+            "<p>Plot the average heights on a line graph with weeks on the horizontal axis to compare growth rates.</p>"
+          ]
+        },
+        {
+          "heading": "Comparing and explaining",
+          "paragraphs": [
+            "<p>In the example, plants on the raised bed and ridge grew taller than those on the flat bed. Possible reasons: the raised soil was looser, so roots spread more easily; it drained better after heavy rain, so roots got more air; and it warmed faster.</p>",
+            "<p>In a dry season or dry area the result could be the opposite: a <strong>sunken</strong> or flat bed may keep more water, so crops there might grow better. Plants under water stress often flower early but give small yields.</p>",
+            "<p>Conclusion: the best seed bed depends on the crop, the soil and the rainfall. Always base conclusions on measured evidence, and repeat the experiment if possible.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Fair test",
+          "meaning": "An experiment in which only one factor is changed."
+        },
+        {
+          "term": "Variable",
+          "meaning": "A factor that can change in an experiment."
+        },
+        {
+          "term": "Controlled variable",
+          "meaning": "A factor kept the same to make the test fair."
+        },
+        {
+          "term": "Average",
+          "meaning": "The total of the measurements divided by how many there are."
+        },
+        {
+          "term": "Drainage",
+          "meaning": "How quickly water moves out of the soil."
+        }
+      ],
+      "summary_points": [
+        "Change only the seed bed; keep the crop, spacing, water and care the same.",
+        "Measure height, leaves and flowering regularly and record averages.",
+        "Raised beds and ridges often drain better and allow better root growth in wet conditions.",
+        "Conclusions must come from measured evidence."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In a test comparing seed beds, which factor should be different?",
+          "options": [
+            "The type of seed bed",
+            "The crop variety",
+            "The amount of water",
+            "The planting date"
+          ],
+          "answer": "The type of seed bed",
+          "explanation": "Only one factor changes in a fair test."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How is plant height measured?",
+          "options": [
+            "From soil level to the tip of the highest leaf",
+            "From root tip to leaf tip",
+            "By counting leaves",
+            "By weighing the plant"
+          ],
+          "answer": "From soil level to the tip of the highest leaf",
+          "explanation": "Measure the same way every time."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Using several plants on each bed gives more reliable results than using one plant.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Averages reduce the effect of unusual plants."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name one reason crops may grow taller on ridges than on flat beds in a wet season.",
+          "options": [],
+          "answer": "Better drainage (also looser soil, more air for roots)",
+          "explanation": "Roots get air instead of being waterlogged."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Five plants on a bed are 20, 22, 24, 26 and 28 cm tall. What is the average height?",
+          "options": [
+            "22 cm",
+            "24 cm",
+            "26 cm",
+            "120 cm"
+          ],
+          "answer": "24 cm",
+          "explanation": "$120 \\div 5 = 24$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Crop Growth on Seed Beds",
+      "description": "Ten questions on planning, recording and interpreting a seed-bed experiment.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which must be kept the same when comparing seed beds?",
+          "options": [
+            "Crop variety and spacing",
+            "The type of seed bed",
+            "Nothing",
+            "Only the colour of labels"
+          ],
+          "answer": "Crop variety and spacing",
+          "explanation": "These are controlled variables.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should every bed receive the same amount of water?",
+          "options": [
+            "So that any difference is due only to the seed bed",
+            "To use more water",
+            "To make plants flower faster",
+            "It does not matter"
+          ],
+          "answer": "So that any difference is due only to the seed bed",
+          "explanation": "Otherwise the test is not fair.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which graph best shows how plant height changes week by week?",
+          "options": [
+            "Line graph",
+            "Pie chart",
+            "Pictograph",
+            "Venn diagram"
+          ],
+          "answer": "Line graph",
+          "explanation": "It shows change over time.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Crops on a waterlogged flat bed may grow poorly because roots lack air.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Roots need oxygen.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "At week 6, maize averaged 55 cm on a flat bed and 66 cm on a raised bed. How much taller were the raised-bed plants?",
+          "options": [
+            "9 cm",
+            "11 cm",
+            "121 cm",
+            "66 cm"
+          ],
+          "answer": "11 cm",
+          "explanation": "$66 - 55 = 11$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a dry area, which seed bed might give better growth because it holds water?",
+          "options": [
+            "Sunken bed",
+            "Tall mound",
+            "Steep ridge",
+            "Raised bed"
+          ],
+          "answer": "Sunken bed",
+          "explanation": "It collects and keeps water.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Plants under water stress often:",
+          "options": [
+            "Flower early but yield poorly",
+            "Grow much taller",
+            "Produce more leaves",
+            "Never flower at all"
+          ],
+          "answer": "Flower early but yield poorly",
+          "explanation": "Stress hurries flowering.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should the experiment be repeated if possible?",
+          "options": [
+            "To check the results are reliable",
+            "To use more seeds",
+            "To change the crop",
+            "To make it longer"
+          ],
+          "answer": "To check the results are reliable",
+          "explanation": "Repeats give confidence.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Days to first flower is a useful measurement when comparing seed beds.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It shows how the bed affects development.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.3.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Design an experiment to compare the growth of cowpea on a flat bed, a raised bed and a ridge. (a) State what you will change, what you will measure and three things you will keep the same. (b) Describe how you will record and present your results. (c) Suggest one result you might expect in the rainy season and explain it.",
+          "options": [],
+          "answer": "(a) Change: type of seed bed. Measure: plant height weekly, number of leaves, days to flowering (and yield). Keep the same: cowpea variety, spacing and planting date (also water, fertiliser, weeding, sunlight). (b) Record measurements for about 10 plants per bed in a table each week, calculate averages, and draw a line graph of average height against time; note flowering dates. (c) Plants on the raised bed or ridge may grow taller and healthier because they drain better in heavy rain, so roots are not waterlogged and get enough air.",
+          "explanation": "A fair design, clear recording and a reasoned prediction.",
+          "difficulty": "hard",
+          "keywords": [
+            "seed bed changed",
+            "height and flowering measured",
+            "three controlled variables",
+            "table and averages",
+            "graph",
+            "drainage"
+          ],
+          "indicator_code": "JHS2.2.3.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A test where only one factor changes is a:",
+        "options": [
+          "Fair test",
+          "Guess",
+          "Survey",
+          "Census"
+        ],
+        "answer": "Fair test",
+        "explanation": "All other factors are controlled.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which tool measures plant height?",
+        "options": [
+          "Ruler or tape measure",
+          "Thermometer",
+          "Balance",
+          "Compass"
+        ],
+        "answer": "Ruler or tape measure",
+        "explanation": "Height is a length.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Average of 10, 12 and 14?",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "36"
+        ],
+        "answer": "12",
+        "explanation": "$36 \\div 3$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What do roots need that waterlogged soil lacks?",
+        "options": [],
+        "answer": "Air (oxygen)",
+        "explanation": "Water fills the air spaces.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Factor kept the same in an experiment?",
+        "options": [],
+        "answer": "Controlled variable",
+        "explanation": "Keeps the test fair.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "One plant per bed is enough for a reliable conclusion.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Use many plants and averages.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The best seed bed can depend on rainfall.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Wet and dry conditions favour different beds.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Ama gave the ridge plants more fertiliser than the flat-bed plants and found ridge plants grew taller. Can she say ridges are better? Explain.",
+        "options": [],
+        "answer": "No; she changed two factors (bed and fertiliser), so the difference could be due to the fertiliser",
+        "explanation": "Only one variable should change.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

@@ -1,36 +1,8 @@
 // Authored planning outline. Semicolons separate terms; pipes separate topics.
 // Rows within a subject follow class progression. No official indicator codes are inferred.
 module.exports = {
-  KINDERGARTEN: {
-    language_literacy: [
-      'Listening and taking turns|Names and greetings;Rhymes and initial sounds|Picture talk and vocabulary;Retelling familiar stories|Mark making and letter recognition',
-      'Listening for meaning|Letter sounds and oral blending;Story sequencing|Recognising familiar words;Reading simple captions|Forming letters and writing names',
-    ],
-    numeracy: [
-      'Sorting and matching|Counting objects to 5;Counting objects to 10|Comparing groups;Shapes and repeating patterns|Position and everyday measures',
-      'Counting and representing numbers to 20|Comparing and ordering numbers;Combining and separating groups|Repeating and growing patterns;Shapes and spatial language|Comparing length capacity and mass',
-    ],
-    environmental_studies: [
-      'Body parts and senses|Living and non-living things;Plants and animals around us|Water and its uses;Weather observations|Keeping the environment clean',
-      'Healthy bodies and senses|Plant growth;Animal needs and habitats|Safe water use;Weather and clothing|Caring for local environments',
-    ],
-    creative_arts: [
-      'Exploring colours and lines|Songs and body percussion;Drawing and modelling|Movement and pretend play;Collage with local materials|Sharing creative work',
-      'Patterns and colour mixing|Rhythm and singing;Drawing from observation|Modelling and construction;Dance and storytelling|Making and presenting group artwork',
-    ],
-    physical_development: [
-      'Body awareness and safe movement|Running and balancing;Jumping and hopping|Throwing and rolling;Fine motor coordination|Cooperative movement games',
-      'Balance and coordination|Running stopping and changing direction;Catching and throwing|Jumping and landing safely;Sequenced movement games|Hand control and healthy routines',
-    ],
-    owop: [
-      'Myself and my family|My classroom and school;People in my community|Caring for one another;Transport and road safety|Our country and its symbols',
-      'Family roles and responsibilities|School routines and cooperation;Community helpers and workplaces|Festivals and cultural practices;Safe journeys and communication|Ghana and caring for public places',
-    ],
-    rme: [
-      'Kindness and sharing|Respectful words and actions;Honesty in everyday situations|Helping at home and school;Religious celebrations around us|Peaceful play and gratitude',
-      'Respect for beliefs and differences|Care for living things;Honesty and responsibility|Stories about good choices;Religious practices in our community|Resolving simple disagreements',
-    ],
-  },
+  // KG topics come from the official thematic curriculum (curriculum/standards/KINDERGARTEN).
+  KINDERGARTEN: {},
   PRIMARY: {
     english: [
       'Listening and greetings|Letter sounds and phonemic awareness;Blending and reading simple words|Naming words and simple sentences;Reading short texts|Writing labels and simple sentences',

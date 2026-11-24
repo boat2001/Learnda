@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_science_3_2_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 2",
+    "topic_title": "The Solar System",
+    "content_standard_code": "B6.3.2.1",
+    "indicator_codes": [
+      "B6.3.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 60–60)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:36:24.765Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Stars, Planets and Satellites",
+      "description": "Explain the differences between a star, a planet and a satellite – how each produces or reflects light, what each moves around, and examples of each.",
+      "objectives": [
+        "Describe what a star is.",
+        "Describe what a planet is.",
+        "Describe what a satellite is, natural and artificial.",
+        "Compare stars, planets and satellites."
+      ],
+      "chunks": [
+        {
+          "heading": "Stars",
+          "paragraphs": [
+            "<p>A <strong>star</strong> is a huge ball of very hot, glowing gases that <strong>produces its own light and heat</strong>. The sun is our nearest star. Other stars are so far away that they look like tiny twinkling points at night. Stars do not orbit planets; many have planets orbiting them.</p>"
+          ]
+        },
+        {
+          "heading": "Planets and satellites",
+          "paragraphs": [
+            "<p>A <strong>planet</strong> is a large, round body that <strong>orbits a star</strong> and does <strong>not make its own light</strong> – it reflects the star's light. Our solar system has eight planets, e.g. Earth, Mars, Jupiter. Planets look like steady, non-twinkling points in the night sky (Venus and Jupiter are very bright).</p><p>A <strong>satellite</strong> is any object that <strong>orbits a planet</strong>.</p><ul><li><strong>Natural satellites</strong> are moons – Earth's moon, Jupiter's moons. They reflect sunlight.</li><li><strong>Artificial satellites</strong> are machines launched by people for communication, weather, navigation (GPS) and research, e.g. GhanaSat-1, the International Space Station.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Comparing them",
+          "paragraphs": [
+            "<table><tr><th>Feature</th><th>Star</th><th>Planet</th><th>Satellite</th></tr><tr><td>Light</td><td>makes its own</td><td>reflects light</td><td>reflects light (artificial ones may carry lights)</td></tr><tr><td>Moves around</td><td>the centre of its galaxy</td><td>a star</td><td>a planet</td></tr><tr><td>Made of</td><td>hot gases</td><td>rock or gas/ice</td><td>rock (moons) or metal (machines)</td></tr><tr><td>Size</td><td>very large</td><td>large</td><td>usually smaller than its planet</td></tr><tr><td>Example</td><td>the sun</td><td>Earth, Mars</td><td>the moon, GhanaSat-1</td></tr></table>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "star",
+          "meaning": "a ball of hot gas that makes its own light"
+        },
+        {
+          "term": "planet",
+          "meaning": "a large body that orbits a star and reflects its light"
+        },
+        {
+          "term": "satellite",
+          "meaning": "an object that orbits a planet"
+        },
+        {
+          "term": "moon",
+          "meaning": "a natural satellite"
+        },
+        {
+          "term": "orbit",
+          "meaning": "the curved path around another body"
+        }
+      ],
+      "summary_points": [
+        "Stars make their own light; planets and moons reflect it.",
+        "Planets orbit stars; satellites orbit planets.",
+        "The sun is a star; Earth is a planet; the moon is a satellite.",
+        "Artificial satellites help with TV, phones, weather and GPS.",
+        "Stars twinkle; planets shine steadily."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which makes its own light?",
+          "options": [
+            "A star",
+            "A planet",
+            "The moon",
+            "A satellite dish"
+          ],
+          "answer": "A star",
+          "explanation": "Hot gases."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A planet orbits a:",
+          "options": [
+            "star",
+            "satellite",
+            "moon",
+            "comet"
+          ],
+          "answer": "star",
+          "explanation": "Definition."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The moon is a natural satellite of Earth.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Orbits Earth."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Give one example of an artificial satellite.",
+          "options": [],
+          "answer": "GhanaSat-1 (or the ISS, a weather satellite)",
+          "explanation": "Man-made."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Stars, Planets and Satellites",
+      "description": "Ten questions on the differences between stars, planets and satellites.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The sun is a:",
+          "options": [
+            "star",
+            "planet",
+            "satellite",
+            "moon"
+          ],
+          "answer": "star",
+          "explanation": "Own light.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Mars is a:",
+          "options": [
+            "planet",
+            "star",
+            "satellite",
+            "comet"
+          ],
+          "answer": "planet",
+          "explanation": "Orbits the sun.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Planets produce their own light.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "They reflect.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does a satellite orbit?",
+          "options": [
+            "A planet",
+            "A satellite",
+            "Nothing",
+            "A cloud"
+          ],
+          "answer": "A planet",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How can you tell a planet from a star in the night sky?",
+          "options": [
+            "Planets shine steadily; stars twinkle",
+            "Planets twinkle more",
+            "Stars are always red",
+            "Planets move very fast"
+          ],
+          "answer": "Planets shine steadily; stars twinkle",
+          "explanation": "Observation tip.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is made by people?",
+          "options": [
+            "Weather satellite",
+            "Moon",
+            "Sun",
+            "Jupiter"
+          ],
+          "answer": "Weather satellite",
+          "explanation": "Artificial.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Jupiter has natural satellites (moons).",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Many moons.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do other stars look tiny while the sun looks big?",
+          "options": [
+            "Other stars are much farther away",
+            "Other stars are smaller than marbles",
+            "The sun is closer to Mars",
+            "Stars are planets"
+          ],
+          "answer": "Other stars are much farther away",
+          "explanation": "Distance.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which statement is correct?",
+          "options": [
+            "The moon orbits the Earth, which orbits the sun",
+            "The sun orbits the moon",
+            "The Earth orbits the moon",
+            "The moon orbits the sun only, not the Earth"
+          ],
+          "answer": "The moon orbits the Earth, which orbits the sun",
+          "explanation": "Hierarchy.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.3.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Define star, planet and satellite with one example each. (b) Give three differences between a star and a planet. (c) Explain the difference between natural and artificial satellites and give two uses of artificial ones.",
+          "options": [],
+          "answer": "(a) Star – hot ball of gas that makes its own light (the sun); planet – large body orbiting a star that reflects light (Earth); satellite – object orbiting a planet (the moon). (b) Stars make their own light, planets reflect it; stars are made of hot gases, planets of rock/gas/ice; planets orbit stars; stars twinkle, planets shine steadily; stars are much larger. (c) Natural satellites are moons formed naturally; artificial ones are machines launched by people. Uses: TV and phone communication, weather forecasting, GPS navigation, mapping and research.",
+          "explanation": "Definitions, differences and uses earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "own light",
+            "orbits a star",
+            "orbits a planet",
+            "reflect",
+            "moon",
+            "artificial",
+            "weather"
+          ],
+          "indicator_code": "B6.3.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The moon is a:",
+        "options": [
+          "satellite",
+          "star",
+          "planet",
+          "comet"
+        ],
+        "answer": "satellite",
+        "explanation": "Natural.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which twinkles?",
+        "options": [
+          "A star",
+          "A planet",
+          "The moon",
+          "A satellite"
+        ],
+        "answer": "A star",
+        "explanation": "Atmosphere effect.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Earth is a:",
+        "options": [
+          "planet",
+          "star",
+          "satellite",
+          "moon"
+        ],
+        "answer": "planet",
+        "explanation": "Orbits sun.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Nearest star to Earth?",
+        "options": [],
+        "answer": "The sun",
+        "explanation": "Our star.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Another name for a natural satellite?",
+        "options": [],
+        "answer": "Moon",
+        "explanation": "Natural.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Satellites can be natural or man-made.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Both.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The moon gives off heat like the sun.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It reflects light.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A bright object moves slowly and steadily across the night sky in a few minutes. It is most likely:",
+        "options": [
+          "an artificial satellite",
+          "a star",
+          "the sun",
+          "a planet standing still"
+        ],
+        "answer": "an artificial satellite",
+        "explanation": "Moves noticeably.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

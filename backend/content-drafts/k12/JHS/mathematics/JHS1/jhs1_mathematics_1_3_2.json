@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_mathematics_1_3_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Adding and subtracting fractions",
+    "content_standard_code": "JHS1.1.3.2",
+    "indicator_codes": [
+      "JHS1.1.3.2.1",
+      "JHS1.1.3.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 49–50)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T02:39:09.758Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Adding and Subtracting Fractions",
+      "description": "Add and subtract unlike fractions and mixed numbers, and use them to solve everyday problems.",
+      "objectives": [
+        "Explain why unlike fractions need a common denominator before adding or subtracting.",
+        "Add and subtract two or three unlike fractions.",
+        "Add and subtract mixed numbers, regrouping when needed.",
+        "Solve word problems involving addition and subtraction of fractions."
+      ],
+      "chunks": [
+        {
+          "heading": "Why we need a common denominator",
+          "paragraphs": [
+            "<p>We can only add parts of the same size. $\\frac{1}{4} + \\frac{2}{4} = \\frac{3}{4}$ works because quarters are added to quarters. But $\\frac{1}{2}$ and $\\frac{1}{3}$ are different-sized parts, so we first cut them into parts of the same size.</p>",
+            "<p>The smallest size that fits both is found from the <strong>Lowest Common Multiple</strong> (LCM) of the denominators. For 2 and 3 it is 6: $\\frac{1}{2} = \\frac{3}{6}$ and $\\frac{1}{3} = \\frac{2}{6}$. Now $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.</p>",
+            "<p>A common mistake is to add the denominators: $\\frac{1}{2} + \\frac{1}{3}$ is <strong>not</strong> $\\frac{2}{5}$. Only the numerators are added once the denominators match.</p>"
+          ]
+        },
+        {
+          "heading": "Adding and subtracting unlike fractions",
+          "paragraphs": [
+            "<p><strong>Steps:</strong> (1) find the LCM of the denominators; (2) write equivalent fractions with that denominator; (3) add or subtract the numerators; (4) simplify.</p>",
+            "<p>$\\frac{2}{3} + \\frac{1}{4} = \\frac{8}{12} + \\frac{3}{12} = \\frac{11}{12}$</p><p>$\\frac{5}{6} - \\frac{3}{8} = \\frac{20}{24} - \\frac{9}{24} = \\frac{11}{24}$</p>",
+            "<p>Three fractions work the same way: $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = \\frac{3}{6} + \\frac{2}{6} + \\frac{1}{6} = \\frac{6}{6} = 1$.</p>"
+          ]
+        },
+        {
+          "heading": "Mixed numbers",
+          "paragraphs": [
+            "<p>A <strong>mixed number</strong> such as $2\\frac{1}{3}$ has a whole part and a fraction part. Add or subtract the whole numbers, then the fractions.</p>",
+            "<p><strong>Adding:</strong> $2\\frac{1}{3} + 1\\frac{3}{4} = 3 + \\frac{4}{12} + \\frac{9}{12} = 3 + \\frac{13}{12} = 3 + 1\\frac{1}{12} = 4\\frac{1}{12}$.</p>",
+            "<p><strong>Subtracting with regrouping:</strong> $4\\frac{1}{5} - 1\\frac{2}{3} = 4\\frac{3}{15} - 1\\frac{10}{15}$. We cannot take 10 fifteenths from 3 fifteenths, so change one whole into $\\frac{15}{15}$: $3\\frac{18}{15} - 1\\frac{10}{15} = 2\\frac{8}{15}$.</p>",
+            "<p>You can also change mixed numbers into improper fractions first, for example $4\\frac{1}{5} = \\frac{21}{5}$. Both methods give the same answer.</p>"
+          ]
+        },
+        {
+          "heading": "Word problems with fractions",
+          "paragraphs": [
+            "<p><strong>Example 1:</strong> Yaa spends $\\frac{1}{3}$ of her pocket money on food and $\\frac{1}{4}$ on transport. What fraction is left? Spent: $\\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}$. Left: $1 - \\frac{7}{12} = \\frac{5}{12}$.</p>",
+            "<p><strong>Example 2:</strong> A farmer plants maize on $2\\frac{1}{2}$ acres and cassava on $1\\frac{3}{4}$ acres. Total: $3 + \\frac{2}{4} + \\frac{3}{4} = 3 + 1\\frac{1}{4} = 4\\frac{1}{4}$ acres.</p>",
+            "<p>Words like <em>altogether</em> and <em>total</em> suggest adding; <em>left</em>, <em>remaining</em> and <em>how much more</em> suggest subtracting.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Unlike fractions",
+          "meaning": "Fractions with different denominators."
+        },
+        {
+          "term": "Common denominator",
+          "meaning": "A denominator shared by two or more fractions."
+        },
+        {
+          "term": "LCM",
+          "meaning": "The smallest number that is a multiple of each of the given numbers."
+        },
+        {
+          "term": "Mixed number",
+          "meaning": "A whole number and a proper fraction together, such as $2\\frac{1}{3}$."
+        },
+        {
+          "term": "Improper fraction",
+          "meaning": "A fraction whose numerator is greater than or equal to its denominator."
+        }
+      ],
+      "summary_points": [
+        "Find a common denominator (the LCM) before adding or subtracting.",
+        "Add or subtract the numerators only; never add the denominators.",
+        "For mixed numbers, deal with wholes and fractions, regrouping a whole when needed.",
+        "Always simplify your final answer."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $\\frac{1}{3} + \\frac{1}{6}$.",
+          "options": [
+            "$\\frac{2}{9}$",
+            "$\\frac{1}{2}$",
+            "$\\frac{2}{6}$",
+            "$\\frac{1}{9}$"
+          ],
+          "answer": "$\\frac{1}{2}$",
+          "explanation": "$\\frac{2}{6} + \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $\\frac{3}{4} - \\frac{2}{5}$.",
+          "options": [
+            "$\\frac{1}{1}$",
+            "$\\frac{7}{20}$",
+            "$\\frac{1}{20}$",
+            "$\\frac{5}{9}$"
+          ],
+          "answer": "$\\frac{7}{20}$",
+          "explanation": "$\\frac{15}{20} - \\frac{8}{20} = \\frac{7}{20}$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$1\\frac{1}{2} + 2\\frac{1}{2} = 4$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$1 + 2 = 3$ and $\\frac{1}{2} + \\frac{1}{2} = 1$, so the total is 4."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Work out $5\\frac{1}{3} - 2\\frac{1}{2}$.",
+          "options": [],
+          "answer": "$2\\frac{5}{6}$",
+          "explanation": "$5\\frac{2}{6} - 2\\frac{3}{6} = 4\\frac{8}{6} - 2\\frac{3}{6} = 2\\frac{5}{6}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ama drinks $\\frac{2}{5}$ of a bottle of sobolo and Esi drinks $\\frac{1}{3}$ of it. What fraction of the bottle do they drink altogether?",
+          "options": [
+            "$\\frac{3}{8}$",
+            "$\\frac{11}{15}$",
+            "$\\frac{3}{15}$",
+            "$\\frac{2}{15}$"
+          ],
+          "answer": "$\\frac{11}{15}$",
+          "explanation": "$\\frac{6}{15} + \\frac{5}{15} = \\frac{11}{15}$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Adding and Subtracting Fractions",
+      "description": "Ten questions on unlike fractions, mixed numbers and word problems.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $\\frac{1}{4} + \\frac{1}{2}$.",
+          "options": [
+            "$\\frac{2}{6}$",
+            "$\\frac{3}{4}$",
+            "$\\frac{1}{6}$",
+            "$\\frac{2}{4}$"
+          ],
+          "answer": "$\\frac{3}{4}$",
+          "explanation": "$\\frac{1}{4} + \\frac{2}{4} = \\frac{3}{4}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $\\frac{3}{5} - \\frac{1}{3}$.",
+          "options": [
+            "$\\frac{2}{2}$",
+            "$\\frac{4}{15}$",
+            "$\\frac{2}{15}$",
+            "$\\frac{1}{5}$"
+          ],
+          "answer": "$\\frac{4}{15}$",
+          "explanation": "$\\frac{9}{15} - \\frac{5}{15} = \\frac{4}{15}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $\\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4}$.",
+          "options": [
+            "$\\frac{3}{9}$",
+            "$1\\frac{1}{12}$",
+            "$\\frac{11}{12}$",
+            "$1\\frac{1}{6}$"
+          ],
+          "answer": "$1\\frac{1}{12}$",
+          "explanation": "$\\frac{6}{12} + \\frac{4}{12} + \\frac{3}{12} = \\frac{13}{12} = 1\\frac{1}{12}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Work out $3\\frac{1}{2} - 1\\frac{3}{4}$.",
+          "options": [
+            "$2\\frac{1}{4}$",
+            "$1\\frac{3}{4}$",
+            "$1\\frac{1}{4}$",
+            "$2\\frac{3}{4}$"
+          ],
+          "answer": "$1\\frac{3}{4}$",
+          "explanation": "$3\\frac{2}{4} - 1\\frac{3}{4} = 2\\frac{6}{4} - 1\\frac{3}{4} = 1\\frac{3}{4}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\frac{1}{2} + \\frac{1}{3} = \\frac{2}{5}$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Denominators are not added. $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kojo walks $\\frac{3}{4}$ km to the market and then $\\frac{1}{2}$ km to school. How far does he walk altogether?",
+          "options": [
+            "$\\frac{4}{6}$ km",
+            "$1\\frac{1}{4}$ km",
+            "$1\\frac{1}{2}$ km",
+            "$\\frac{1}{4}$ km"
+          ],
+          "answer": "$1\\frac{1}{4}$ km",
+          "explanation": "$\\frac{3}{4} + \\frac{2}{4} = \\frac{5}{4} = 1\\frac{1}{4}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Abla spends $\\frac{1}{3}$ of her money on food and $\\frac{1}{4}$ on transport. What fraction of her money is left?",
+          "options": [
+            "$\\frac{7}{12}$",
+            "$\\frac{5}{12}$",
+            "$\\frac{2}{7}$",
+            "$\\frac{1}{12}$"
+          ],
+          "answer": "$\\frac{5}{12}$",
+          "explanation": "Spent $\\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}$; left $1 - \\frac{7}{12} = \\frac{5}{12}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A rope is 5 m long. Pieces of $1\\frac{2}{3}$ m and $2\\frac{1}{4}$ m are cut from it. How much rope is left?",
+          "options": [
+            "$1\\frac{1}{12}$ m",
+            "$1\\frac{11}{12}$ m",
+            "$3\\frac{11}{12}$ m",
+            "$1\\frac{1}{7}$ m"
+          ],
+          "answer": "$1\\frac{1}{12}$ m",
+          "explanation": "Cut: $1\\frac{8}{12} + 2\\frac{3}{12} = 3\\frac{11}{12}$; left: $5 - 3\\frac{11}{12} = 1\\frac{1}{12}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A water tank is $\\frac{7}{8}$ full. In the morning $\\frac{1}{3}$ of a full tank is used, and in the afternoon $\\frac{1}{4}$ of a full tank is used. What fraction of the tank is still full?",
+          "options": [
+            "$\\frac{7}{24}$",
+            "$\\frac{5}{24}$",
+            "$\\frac{7}{12}$",
+            "$\\frac{1}{3}$"
+          ],
+          "answer": "$\\frac{7}{24}$",
+          "explanation": "$\\frac{21}{24} - \\frac{8}{24} - \\frac{6}{24} = \\frac{7}{24}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.3.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Explain, step by step, how to work out $2\\frac{3}{4} + 1\\frac{5}{6}$, and give the answer as a mixed number.",
+          "options": [],
+          "answer": "Add the wholes: $2 + 1 = 3$. The LCM of 4 and 6 is 12, so $\\frac{3}{4} = \\frac{9}{12}$ and $\\frac{5}{6} = \\frac{10}{12}$. Then $\\frac{9}{12} + \\frac{10}{12} = \\frac{19}{12} = 1\\frac{7}{12}$. Total: $3 + 1\\frac{7}{12} = 4\\frac{7}{12}$.",
+          "explanation": "Common denominator 12, add the fractions, convert the improper fraction and add to the wholes.",
+          "difficulty": "hard",
+          "keywords": [
+            "LCM 12",
+            "equivalent fractions",
+            "19/12",
+            "4 7/12"
+          ],
+          "indicator_code": "JHS1.1.3.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the lowest common denominator for $\\frac{1}{4} + \\frac{1}{6}$?",
+        "options": [
+          "10",
+          "12",
+          "24",
+          "6"
+        ],
+        "answer": "12",
+        "explanation": "12 is the LCM of 4 and 6.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Work out $\\frac{1}{2} - \\frac{1}{8}$.",
+        "options": [
+          "$\\frac{3}{8}$",
+          "$\\frac{1}{4}$",
+          "$\\frac{5}{8}$",
+          "$\\frac{1}{6}$"
+        ],
+        "answer": "$\\frac{3}{8}$",
+        "explanation": "$\\frac{4}{8} - \\frac{1}{8} = \\frac{3}{8}$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Work out $\\frac{2}{3} + \\frac{1}{6}$.",
+        "options": [
+          "$\\frac{3}{9}$",
+          "$\\frac{5}{6}$",
+          "$\\frac{1}{2}$",
+          "$\\frac{3}{6}$"
+        ],
+        "answer": "$\\frac{5}{6}$",
+        "explanation": "$\\frac{4}{6} + \\frac{1}{6} = \\frac{5}{6}$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\frac{1}{2} + \\frac{1}{2} = ?$",
+        "options": [],
+        "answer": "1",
+        "explanation": "Two halves make a whole.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\frac{3}{4} - \\frac{1}{4} = ?$",
+        "options": [],
+        "answer": "$\\frac{1}{2}$",
+        "explanation": "$\\frac{2}{4} = \\frac{1}{2}$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{8}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$\\frac{1}{4} + \\frac{1}{4} = \\frac{2}{4} = \\frac{1}{2}$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\frac{5}{6} - \\frac{1}{3} = \\frac{1}{2}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$\\frac{5}{6} - \\frac{2}{6} = \\frac{3}{6} = \\frac{1}{2}$.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A farmer plants $\\frac{2}{5}$ of his land with maize and $\\frac{1}{3}$ with cassava. The remaining 8 acres are vegetables. How many acres is the whole farm?",
+        "options": [],
+        "answer": "30 acres",
+        "explanation": "Maize and cassava: $\\frac{6}{15} + \\frac{5}{15} = \\frac{11}{15}$, so vegetables are $\\frac{4}{15}$. If $\\frac{4}{15}$ is 8 acres, $\\frac{1}{15}$ is 2 acres and the farm is 30 acres.",
+        "round": "problem",
+        "time_limit_seconds": 90
+      }
+    ]
+  }
+}

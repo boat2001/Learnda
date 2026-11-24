@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_english_2_10_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 2",
+    "topic_title": "Summarising",
+    "content_standard_code": "B5.2.10.1",
+    "indicator_codes": [
+      "B5.2.10.1.1",
+      "B5.2.10.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH B4 – B6 (pages 128–128)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/ENGLISH-B4-B6.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Upper-Primary-TG-L1.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T13:11:30.354Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Summarising Texts Orally and in Writing",
+      "description": "Summarise level-appropriate passages by picking out the main points, leaving out details and examples, and retelling them briefly in your own words – first aloud, then in a short written summary.",
+      "objectives": [
+        "Find the key points of each paragraph in a passage.",
+        "Leave out examples, repetition and minor details.",
+        "Retell a passage orally in under a minute.",
+        "Write a short summary of one paragraph in your own words."
+      ],
+      "chunks": [
+        {
+          "heading": "Passage: 'The Kente Story'",
+          "paragraphs": [
+            "<p><em>Kente is a colourful cloth woven mainly by the Asante people of Bonwire and the Ewe people of the Volta Region. According to an old Asante legend, two brothers learned to weave by watching a spider spin its web. They copied the spider's skill and made the first strips of cloth from raffia fibres.</em></p><p><em>Today, kente is woven from cotton and silk threads on wooden looms. Weavers make long, narrow strips, about ten centimetres wide, and then sew many strips together to form a large cloth. A full piece for a man can take several weeks to weave.</em></p><p><em>Every colour and pattern has a meaning. Gold stands for wealth, green for growth and harvest, red for sacrifice, and blue for peace. In the past, only chiefs and royals wore kente. Now, people wear it at weddings, graduations, festivals and national celebrations to show pride in Ghanaian culture.</em></p>"
+          ]
+        },
+        {
+          "heading": "How to summarise",
+          "paragraphs": [
+            "<ol><li><strong>Read</strong> the whole text.</li><li><strong>Find the main point</strong> of each paragraph (often the first sentence).</li><li><strong>Cross out</strong> details: exact measurements, lists of examples, repeated ideas.</li><li><strong>Combine</strong> related ideas: 'weddings, graduations, festivals and celebrations' → 'special occasions'.</li><li><strong>Use your own words</strong>; keep the original meaning.</li><li><strong>Check</strong>: short? all main points? no new ideas or opinions?</li></ol><p>Main points: (1) Kente is woven by the Asante and Ewe; legend says it began by copying a spider. (2) It is woven in narrow strips that are sewn together, which takes time. (3) Its colours have meanings, and it is now worn at special occasions to show cultural pride.</p>"
+          ]
+        },
+        {
+          "heading": "Oral and written summaries",
+          "paragraphs": [
+            "<p><strong>Oral summary</strong> (about 30 seconds):<br><em>'Kente is a cloth woven by the Asante and Ewe. Legend says weavers first copied a spider. It's made in thin strips sewn together, and each colour has a meaning. Once only for chiefs, it's now worn at special occasions to show pride in Ghana.'</em></p><p><strong>Written summary</strong> (about 45 words):<br><em>Kente, woven by the Asante and Ewe peoples, is said to have begun when weavers copied a spider's web. Narrow strips are woven on looms and joined together. Its colours carry meanings, and although it was once reserved for royalty, Ghanaians now wear it proudly on special occasions.</em></p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "summary",
+          "meaning": "a short account of the main points of a text"
+        },
+        {
+          "term": "main point",
+          "meaning": "an important idea that must be kept"
+        },
+        {
+          "term": "detail",
+          "meaning": "a small fact or example that can be left out"
+        },
+        {
+          "term": "paraphrase",
+          "meaning": "say something in your own words"
+        },
+        {
+          "term": "combine",
+          "meaning": "join related ideas into one"
+        }
+      ],
+      "summary_points": [
+        "Find each paragraph's main point.",
+        "Remove examples, measurements and repetition.",
+        "Combine related ideas.",
+        "Use your own words without adding opinions.",
+        "Oral summaries are brief; written ones are short and clear."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which detail should be LEFT OUT of a summary?",
+          "options": [
+            "The strips are about ten centimetres wide",
+            "Kente colours have meanings",
+            "Kente is woven by the Asante and Ewe",
+            "It is worn on special occasions"
+          ],
+          "answer": "The strips are about ten centimetres wide",
+          "explanation": "Minor detail."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "'weddings, graduations, festivals' can be combined as:",
+          "options": [
+            "special occasions",
+            "kente strips",
+            "colours",
+            "weavers"
+          ],
+          "answer": "special occasions",
+          "explanation": "Combine."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A summary should add your own opinion.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "No opinions."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "According to legend, what did the weavers copy?",
+          "options": [],
+          "answer": "A spider (spinning its web)",
+          "explanation": "Main point."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Summarising",
+      "description": "Ten questions on oral and written summaries.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the main point of paragraph 2?",
+          "options": [
+            "Kente is woven in strips that are sewn together, which takes time",
+            "Gold means wealth",
+            "Two brothers watched a spider",
+            "Chiefs wore kente"
+          ],
+          "answer": "Kente is woven in strips that are sewn together, which takes time",
+          "explanation": "Main idea.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best oral summary of paragraph 3?",
+          "options": [
+            "Kente colours have meanings, and people now wear it at special events to show pride.",
+            "Gold is wealth, green is growth, red is sacrifice, blue is peace, and chiefs, royals, weddings, graduations…",
+            "Kente is nice.",
+            "I love red kente."
+          ],
+          "answer": "Kente colours have meanings, and people now wear it at special events to show pride.",
+          "explanation": "Brief, main points.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An oral summary should be brief and in your own words.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Oral summary.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where is the main idea of a paragraph often found?",
+          "options": [
+            "In the first sentence",
+            "In the last word",
+            "In the title only",
+            "Nowhere"
+          ],
+          "answer": "In the first sentence",
+          "explanation": "Topic sentence.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which written sentence is a good paraphrase of 'In the past, only chiefs and royals wore kente'?",
+          "options": [
+            "Kente was once reserved for royalty.",
+            "In the past, only chiefs and royals wore kente.",
+            "Chiefs are royals.",
+            "Kente is for chiefs today."
+          ],
+          "answer": "Kente was once reserved for royalty.",
+          "explanation": "Own words.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The passage is about 190 words. A good written summary would be about:",
+          "options": [
+            "45–60 words",
+            "190 words",
+            "300 words",
+            "5 words"
+          ],
+          "answer": "45–60 words",
+          "explanation": "About a third or less.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which should a written summary NOT include?",
+          "options": [
+            "A new fact not in the passage",
+            "The main points",
+            "Combined ideas",
+            "Your own words"
+          ],
+          "answer": "A new fact not in the passage",
+          "explanation": "No new ideas.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Listing all four colour meanings is necessary in a short summary.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Detail; say 'colours have meanings'.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the LAST step in writing a summary?",
+          "options": [
+            "Check length, main points and that no opinions are added",
+            "Read the title",
+            "Copy the first paragraph",
+            "Draw a picture"
+          ],
+          "answer": "Check length, main points and that no opinions are added",
+          "explanation": "Check step.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.2.10.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) List the steps for summarising a passage. (b) Write the main point of each paragraph of 'The Kente Story'. (c) Write a summary of the whole passage in not more than 50 words. (d) Name three details you left out and say why.",
+          "options": [],
+          "answer": "(a) Read the whole text; find each paragraph's main point; cross out details and examples; combine related ideas; write in your own words; check length and accuracy, with no opinions. (b) P1: Kente is woven by the Asante and Ewe and, by legend, began by copying a spider. P2: It is woven in narrow strips sewn together, which takes weeks. P3: Its colours have meanings and it is now worn on special occasions to show pride. (c) e.g. Kente, woven by the Asante and Ewe, is said to have started when weavers copied a spider. Thin strips woven on looms are sewn together. Its colours have meanings, and once worn only by royals, it is now worn proudly at special occasions. (d) The strip width (10 cm), the list of colour meanings, and the list of events – these are minor details that do not change the main message.",
+          "explanation": "Steps, main points, a concise summary and justified omissions earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "main point",
+            "cross out",
+            "combine",
+            "own words",
+            "Asante",
+            "strips",
+            "colours",
+            "special occasions"
+          ],
+          "indicator_code": "B5.2.10.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Saying something in your own words:",
+        "options": [
+          "paraphrase",
+          "copy",
+          "dictate",
+          "quote"
+        ],
+        "answer": "paraphrase",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Kente is mainly woven by the Asante and the:",
+        "options": [
+          "Ewe",
+          "Ga",
+          "Dagomba",
+          "Fante"
+        ],
+        "answer": "Ewe",
+        "explanation": "Passage.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "In kente, gold stands for:",
+        "options": [
+          "wealth",
+          "peace",
+          "sacrifice",
+          "growth"
+        ],
+        "answer": "wealth",
+        "explanation": "Passage.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What does blue stand for in kente?",
+        "options": [],
+        "answer": "Peace",
+        "explanation": "Passage.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What were the first strips made from?",
+        "options": [],
+        "answer": "Raffia fibres",
+        "explanation": "Passage.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "A summary keeps every example from the text.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Leave out.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "Kente is now woven from cotton and silk threads.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Passage.",
+        "round": "true_false",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A cloth needs 24 strips; a weaver makes 3 strips a day. How many days?",
+        "options": [
+          "8",
+          "6",
+          "21",
+          "72"
+        ],
+        "answer": "8",
+        "explanation": "24 ÷ 3.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_science_4_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Heat transfer",
+    "content_standard_code": "JHS1.4.1.2",
+    "indicator_codes": [
+      "JHS1.4.1.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 65–65)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T03:52:27.358Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Heat Transfer",
+      "description": "Explain and demonstrate how heat moves by conduction, convection and radiation, and use these ideas in daily life.",
+      "objectives": [
+        "State that heat flows from hotter places to colder places.",
+        "Explain and demonstrate conduction in solids.",
+        "Explain and demonstrate convection in liquids and gases.",
+        "Explain radiation and how surfaces absorb or reflect it."
+      ],
+      "chunks": [
+        {
+          "heading": "Heat always flows from hot to cold",
+          "paragraphs": [
+            "<p><strong>Heat</strong> is energy that moves from a hotter object or place to a colder one until both reach the same temperature. A hot cup of tea cools in a room; a cold drink warms up.</p>",
+            "<p>Heat can travel in three ways: <strong>conduction</strong>, <strong>convection</strong> and <strong>radiation</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Conduction",
+          "paragraphs": [
+            "<p><strong>Conduction</strong> is the transfer of heat through a material, mainly a solid, from particle to particle, without the material itself moving. Hot particles vibrate faster and pass energy to their neighbours.</p>",
+            "<p><strong>Demonstration:</strong> stick drawing pins along a metal rod with candle wax and heat one end. The pins fall off one after another, starting nearest the flame, as heat is conducted along the rod.</p>",
+            "<p>Metals are good <strong>conductors</strong>; wood, plastic, cloth and air are poor conductors, called <strong>insulators</strong>. That is why pots are metal but their handles are wood or plastic, and why we use a cloth to lift a hot pot.</p>"
+          ]
+        },
+        {
+          "heading": "Convection",
+          "paragraphs": [
+            "<p><strong>Convection</strong> is the transfer of heat in liquids and gases by the movement of the fluid itself. Warm fluid expands, becomes less dense and rises; cooler, denser fluid sinks to take its place, forming a <strong>convection current</strong>.</p>",
+            "<p><strong>Demonstration:</strong> drop a crystal of potassium permanganate at one side of the bottom of a beaker of water and heat gently below it. Purple streaks rise above the flame, move across the top and sink on the other side.</p>",
+            "<p>Convection explains the <strong>sea breeze</strong> along Ghana's coast: by day the land heats faster than the sea, warm air over the land rises, and cooler air blows in from the sea. At night the direction reverses as a land breeze.</p>"
+          ]
+        },
+        {
+          "heading": "Radiation",
+          "paragraphs": [
+            "<p><strong>Radiation</strong> is the transfer of heat by invisible infrared rays. It needs <strong>no material</strong> to travel through, which is how the Sun's heat crosses empty space to reach Earth. You also feel radiation when you sit near a fire.</p>",
+            "<p>Dull, dark surfaces absorb (and give out) radiation well; shiny, light-coloured surfaces reflect it. That is why white clothes are cooler under the hot sun and why some roofs are painted white or silver.</p>",
+            "<p>A vacuum flask keeps drinks hot by reducing all three: a vacuum stops conduction and convection, and silvered walls reflect radiation.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Conduction",
+          "meaning": "Heat passing through a solid from particle to particle."
+        },
+        {
+          "term": "Convection",
+          "meaning": "Heat carried by the movement of a liquid or gas."
+        },
+        {
+          "term": "Radiation",
+          "meaning": "Heat carried by infrared rays without needing a material."
+        },
+        {
+          "term": "Conductor",
+          "meaning": "A material that lets heat pass through easily, such as metal."
+        },
+        {
+          "term": "Insulator",
+          "meaning": "A material that does not let heat pass easily, such as wood."
+        },
+        {
+          "term": "Convection current",
+          "meaning": "A circulating flow of warm fluid rising and cool fluid sinking."
+        }
+      ],
+      "summary_points": [
+        "Heat flows from hot to cold.",
+        "Conduction: through solids; metals conduct, wood and plastic insulate.",
+        "Convection: warm fluid rises, cool fluid sinks; it causes sea and land breezes.",
+        "Radiation: needs no material; dark surfaces absorb, shiny surfaces reflect."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How does the Sun's heat reach the Earth?",
+          "options": [
+            "Radiation",
+            "Conduction",
+            "Convection",
+            "Evaporation"
+          ],
+          "answer": "Radiation",
+          "explanation": "Radiation needs no material to travel through space."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which material is a good conductor of heat?",
+          "options": [
+            "Aluminium",
+            "Wood",
+            "Plastic",
+            "Cloth"
+          ],
+          "answer": "Aluminium",
+          "explanation": "Metals conduct heat well."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In convection, warm water rises because it is less dense.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Warm fluid expands and rises."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the method of heat transfer in which heat passes along a metal spoon in hot soup.",
+          "options": [],
+          "answer": "Conduction",
+          "explanation": "Heat passes through the solid spoon."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are white clothes cooler in the sun than black clothes?",
+          "options": [
+            "White surfaces reflect more radiation",
+            "White clothes conduct heat away",
+            "Black clothes are thinner",
+            "White clothes produce cold"
+          ],
+          "answer": "White surfaces reflect more radiation",
+          "explanation": "Dark surfaces absorb radiation."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Heat Transfer",
+      "description": "Ten questions on conduction, convection and radiation.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Heat always flows from:",
+          "options": [
+            "Hotter to colder places",
+            "Colder to hotter places",
+            "Light to dark places",
+            "Up to down only"
+          ],
+          "answer": "Hotter to colder places",
+          "explanation": "Until temperatures are equal.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which method of heat transfer happens mainly in solids?",
+          "options": [
+            "Conduction",
+            "Convection",
+            "Radiation",
+            "Evaporation"
+          ],
+          "answer": "Conduction",
+          "explanation": "Particles pass energy to neighbours.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do cooking pots often have wooden or plastic handles?",
+          "options": [
+            "Wood and plastic are insulators",
+            "Wood conducts heat well",
+            "Plastic is a metal",
+            "Handles must be heavy"
+          ],
+          "answer": "Wood and plastic are insulators",
+          "explanation": "The handle stays cool to touch.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Wax-fixed pins fall off a heated metal rod one after another, starting nearest the flame. This demonstrates:",
+          "options": [
+            "Conduction",
+            "Convection",
+            "Radiation",
+            "Reflection"
+          ],
+          "answer": "Conduction",
+          "explanation": "Heat moves along the rod.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A purple crystal at the bottom of heated water makes streaks that rise and circulate. This shows:",
+          "options": [
+            "Convection currents",
+            "Conduction",
+            "Radiation",
+            "Melting"
+          ],
+          "answer": "Convection currents",
+          "explanation": "Warm water rises and cool water sinks.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Radiation needs air or water to travel through.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It can travel through empty space.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why does a sea breeze blow onto the land during the day?",
+          "options": [
+            "Land heats faster; warm air over land rises and cool sea air moves in",
+            "The sea is hotter than the land by day",
+            "The Moon pulls the air",
+            "Trees push air inland"
+          ],
+          "answer": "Land heats faster; warm air over land rises and cool sea air moves in",
+          "explanation": "This is a convection current.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which surface absorbs radiation best?",
+          "options": [
+            "Dull black",
+            "Shiny silver",
+            "Shiny white",
+            "Polished aluminium"
+          ],
+          "answer": "Dull black",
+          "explanation": "Dark, dull surfaces absorb radiation well.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How does the vacuum in a flask help keep tea hot?",
+          "options": [
+            "It stops conduction and convection",
+            "It produces heat",
+            "It reflects all light",
+            "It makes the tea boil"
+          ],
+          "answer": "It stops conduction and convection",
+          "explanation": "There are no particles to carry heat.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.4.1.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the difference between conduction, convection and radiation. (b) Describe a simple experiment to demonstrate convection in water. (c) Give one everyday example of each method of heat transfer.",
+          "options": [],
+          "answer": "(a) Conduction: heat passes through a material (mainly solids) from particle to particle. Convection: heat is carried by the moving liquid or gas; warm fluid rises and cool fluid sinks. Radiation: heat travels as infrared rays and needs no material. (b) Drop a potassium permanganate crystal at one side of the bottom of a beaker of water and heat gently below it; purple streaks rise above the flame, cross the top and sink on the other side, showing a convection current. (c) Conduction: a spoon getting hot in soup; convection: sea breeze or boiling water; radiation: warmth of the Sun or a fire.",
+          "explanation": "Clear definitions, a valid method with observation, correct examples.",
+          "difficulty": "hard",
+          "keywords": [
+            "particle to particle",
+            "fluid moves; warm rises",
+            "no medium needed",
+            "potassium permanganate",
+            "three examples"
+          ],
+          "indicator_code": "JHS1.4.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is the best heat insulator?",
+        "options": [
+          "Wood",
+          "Copper",
+          "Iron",
+          "Aluminium"
+        ],
+        "answer": "Wood",
+        "explanation": "Metals are conductors.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Heat transfer by moving fluid is called:",
+        "options": [
+          "Convection",
+          "Conduction",
+          "Radiation",
+          "Insulation"
+        ],
+        "answer": "Convection",
+        "explanation": "Liquids and gases carry the heat.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "At night along the coast, the breeze usually blows:",
+        "options": [
+          "From the land to the sea",
+          "From the sea to the land",
+          "Straight upwards",
+          "Not at all"
+        ],
+        "answer": "From the land to the sea",
+        "explanation": "The land cools faster at night: a land breeze.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Heat from a fire felt on your face across the room travels by?",
+        "options": [],
+        "answer": "Radiation",
+        "explanation": "Infrared rays.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Does warm air rise or sink?",
+        "options": [],
+        "answer": "Rise",
+        "explanation": "It is less dense.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Shiny surfaces are good reflectors of radiation.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They bounce the rays away.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Air is a good conductor of heat.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Air is a poor conductor; trapped air insulates.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A school building with a dark metal roof is very hot inside in the afternoon. Suggest two changes to cool it and explain each.",
+        "options": [],
+        "answer": "Paint the roof white or silver to reflect radiation; add a ceiling or insulation to reduce conduction (also open high vents so hot air escapes by convection)",
+        "explanation": "Each change reduces one way heat gets in.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

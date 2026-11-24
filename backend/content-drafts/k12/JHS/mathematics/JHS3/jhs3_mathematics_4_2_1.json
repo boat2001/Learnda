@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_4_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Probability of two dependent events",
+    "content_standard_code": "JHS3.4.2.1",
+    "indicator_codes": [
+      "JHS3.4.2.1.1",
+      "JHS3.4.2.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 249–249)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:39:57.465Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Probability of Two Dependent Events",
+      "description": "Carry out experiments drawing without replacement, list sample spaces, and use tree diagrams to find probabilities of dependent events.",
+      "objectives": [
+        "Explain what dependent events are and how drawing without replacement changes probabilities.",
+        "Perform and record a probability experiment with two dependent events.",
+        "Draw tree diagrams with changing probabilities on the second stage.",
+        "Express probabilities as fractions, decimals, percentages and ratios."
+      ],
+      "chunks": [
+        {
+          "heading": "Dependent events",
+          "paragraphs": [
+            "<p>Two events are <strong>dependent</strong> if the result of the first changes the probabilities for the second. Drawing bottle tops from a bag <strong>without replacement</strong> is the classic example: the first top is kept out, so the bag has one fewer top for the second draw.</p>",
+            "<p>A bag has 5 red and 3 blue tops (8 in all). $P(\\text{first red}) = \\frac{5}{8}$. If a red is drawn and kept, the bag now has 4 red and 3 blue, so $P(\\text{second red} \\mid \\text{first red}) = \\frac{4}{7}$.</p>"
+          ]
+        },
+        {
+          "heading": "Listing the sample space",
+          "paragraphs": [
+            "<p>With three tops R, G and B, drawing two without replacement gives the ordered outcomes RG, RB, GR, GB, BR, BG: 6 outcomes. Pairs such as RR are impossible, because there is only one red.</p>",
+            "<p>With replacement there would be $3 \\times 3 = 9$ outcomes, including RR, GG and BB.</p>"
+          ]
+        },
+        {
+          "heading": "Tree diagrams for dependent events",
+          "paragraphs": [
+            "<p>Draw the first-stage branches as usual. On the second stage, the probabilities change depending on which branch you are on. Multiply along each path:</p><ul><li>$P(R, R) = \\frac{5}{8} \\times \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14}$</li><li>$P(R, B) = \\frac{5}{8} \\times \\frac{3}{7} = \\frac{15}{56}$</li><li>$P(B, R) = \\frac{3}{8} \\times \\frac{5}{7} = \\frac{15}{56}$</li><li>$P(B, B) = \\frac{3}{8} \\times \\frac{2}{7} = \\frac{6}{56} = \\frac{3}{28}$</li></ul>",
+            "<p>Check: $\\frac{20 + 15 + 15 + 6}{56} = 1$. ✔ The probability of one of each colour is $\\frac{30}{56} = \\frac{15}{28}$.</p>"
+          ]
+        },
+        {
+          "heading": "Comparing and expressing probabilities",
+          "paragraphs": [
+            "<p>With replacement, $P(R, R)$ would be $\\frac{5}{8} \\times \\frac{5}{8} = \\frac{25}{64} \\approx 0.39$. Without replacement it is $\\frac{5}{14} \\approx 0.36$: smaller, because one red has been removed.</p>",
+            "<p>A box has 4 black and 2 blue pens. Two are taken without replacement. $P(\\text{both black}) = \\frac{4}{6} \\times \\frac{3}{5} = \\frac{12}{30} = \\frac{2}{5} = 0.4 = 40\\%$, or the ratio $2 : 5$. So $P(\\text{at least one blue}) = 1 - 0.4 = 0.6$.</p>",
+            "<p>Try it: draw two tops without replacement 50 times and record the results. Your fraction of RR results should be close to 0.36.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Dependent events",
+          "meaning": "Events where the first outcome changes the probabilities of the second."
+        },
+        {
+          "term": "Without replacement",
+          "meaning": "An item is not put back before the next draw."
+        },
+        {
+          "term": "Sample space",
+          "meaning": "The list of all possible outcomes."
+        },
+        {
+          "term": "Tree diagram",
+          "meaning": "A diagram of branches showing outcomes and their probabilities at each stage."
+        },
+        {
+          "term": "Complement",
+          "meaning": "The event \"not A\"; $P(\\text{not } A) = 1 - P(A)$."
+        }
+      ],
+      "summary_points": [
+        "Without replacement, the second-stage probabilities change.",
+        "Multiply along branches; add the paths you need; all paths sum to 1.",
+        "Use $1 - P$ for \"at least one\" questions.",
+        "Express answers as fractions, decimals, percentages or ratios."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A bag has 5 red and 3 blue tops. A red is drawn and not replaced. What is the probability the next top is red?",
+          "options": [
+            "$\\frac{5}{8}$",
+            "$\\frac{4}{7}$",
+            "$\\frac{5}{7}$",
+            "$\\frac{4}{8}$"
+          ],
+          "answer": "$\\frac{4}{7}$",
+          "explanation": "4 reds remain out of 7 tops."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On a tree diagram, what do the probabilities on the branches leaving one point add up to?",
+          "options": [
+            "0",
+            "1",
+            "It depends",
+            "2"
+          ],
+          "answer": "1",
+          "explanation": "They cover every possible outcome at that stage."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Drawing two tops from a bag without replacement gives dependent events.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The first draw changes what is in the bag."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A bag has 2 red and 2 blue tops. Two are drawn without replacement. Find $P(\\text{blue, blue})$.",
+          "options": [],
+          "answer": "$\\frac{1}{6}$",
+          "explanation": "$\\frac{2}{4} \\times \\frac{1}{3} = \\frac{2}{12}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Three tops R, G and B; two are drawn without replacement. How many ordered outcomes are possible?",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "answer": "6",
+          "explanation": "RG, RB, GR, GB, BR, BG."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Dependent Events",
+      "description": "Ten questions, including BECE-style items, on drawing without replacement and tree diagrams.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does \"without replacement\" mean in a probability experiment?",
+          "options": [
+            "The item drawn is not put back, so the second probabilities change",
+            "The item is put back each time",
+            "Two bags are used",
+            "The same item is drawn twice"
+          ],
+          "answer": "The item drawn is not put back, so the second probabilities change",
+          "explanation": "The bag has one fewer item for the next draw.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Three tops (red, green, blue) are in a bag. Two are drawn without replacement. How many ordered outcomes are in the sample space?",
+          "options": [
+            "3",
+            "6",
+            "8",
+            "9"
+          ],
+          "answer": "6",
+          "explanation": "$3 \\times 2 = 6$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bag has 5 red and 3 blue tops. What is the probability that the first top drawn is red?",
+          "options": [
+            "$\\frac{3}{8}$",
+            "$\\frac{5}{8}$",
+            "$\\frac{5}{3}$",
+            "$\\frac{1}{2}$"
+          ],
+          "answer": "$\\frac{5}{8}$",
+          "explanation": "5 red out of 8.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Two tops are drawn without replacement from 5 red and 3 blue. Find $P(\\text{red, red})$.",
+          "options": [
+            "$\\frac{25}{64}$",
+            "$\\frac{5}{14}$",
+            "$\\frac{5}{8}$",
+            "$\\frac{20}{64}$"
+          ],
+          "answer": "$\\frac{5}{14}$",
+          "explanation": "$\\frac{5}{8} \\times \\frac{4}{7} = \\frac{20}{56}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "From the same bag, find $P(\\text{blue, blue})$.",
+          "options": [
+            "$\\frac{9}{64}$",
+            "$\\frac{3}{28}$",
+            "$\\frac{6}{64}$",
+            "$\\frac{1}{4}$"
+          ],
+          "answer": "$\\frac{3}{28}$",
+          "explanation": "$\\frac{3}{8} \\times \\frac{2}{7} = \\frac{6}{56}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "From the same bag, find the probability of drawing one red and one blue in either order.",
+          "options": [
+            "$\\frac{15}{56}$",
+            "$\\frac{15}{28}$",
+            "$\\frac{15}{32}$",
+            "$\\frac{1}{2}$"
+          ],
+          "answer": "$\\frac{15}{28}$",
+          "explanation": "$\\frac{15}{56} + \\frac{15}{56} = \\frac{30}{56}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "For the bag of 5 red and 3 blue, $P(\\text{red, red})$ is smaller without replacement than with replacement.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$\\frac{5}{14} \\approx 0.36$ but $\\frac{25}{64} \\approx 0.39$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A box has 4 black and 2 blue pens. Two are taken without replacement. What is the probability that both are black, as a percentage?",
+          "options": [
+            "40%",
+            "44%",
+            "50%",
+            "67%"
+          ],
+          "answer": "40%",
+          "explanation": "$\\frac{4}{6} \\times \\frac{3}{5} = \\frac{2}{5}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "From the same box, what is the probability of getting at least one blue pen?",
+          "options": [
+            "0.4",
+            "0.5",
+            "0.6",
+            "0.8"
+          ],
+          "answer": "0.6",
+          "explanation": "$1 - P(\\text{both black}) = 1 - 0.4$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.2.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A bag holds 3 red and 2 yellow bottle tops. Two are drawn one after the other without replacement. (a) Explain why the two draws are dependent. (b) Describe the tree diagram, giving the probability on every branch. (c) Find the probability that both tops are the same colour, as a fraction, a percentage and a ratio.",
+          "options": [],
+          "answer": "(a) The first top is not replaced, so the second draw is from 4 tops whose colours depend on the first. (b) First: R $\\frac{3}{5}$, Y $\\frac{2}{5}$. After R: R $\\frac{2}{4}$, Y $\\frac{2}{4}$. After Y: R $\\frac{3}{4}$, Y $\\frac{1}{4}$. (c) $P(R, R) + P(Y, Y) = \\frac{3}{5} \\times \\frac{2}{4} + \\frac{2}{5} \\times \\frac{1}{4} = \\frac{6}{20} + \\frac{2}{20} = \\frac{8}{20} = \\frac{2}{5} = 40\\%$, ratio $2 : 5$.",
+          "explanation": "Second-stage probabilities change; add the two same-colour paths.",
+          "difficulty": "hard",
+          "keywords": [
+            "not replaced",
+            "2/4 and 3/4 on second stage",
+            "8/20 = 2/5",
+            "40%",
+            "2 : 5"
+          ],
+          "indicator_code": "JHS3.4.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A bag has 1 red and 1 blue top. Both are drawn without replacement. What is $P(\\text{red then blue})$?",
+        "options": [
+          "$\\frac{1}{4}$",
+          "$\\frac{1}{2}$",
+          "1",
+          "0"
+        ],
+        "answer": "$\\frac{1}{2}$",
+        "explanation": "$\\frac{1}{2} \\times 1$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A bag has 3 tops, all green. Two are drawn without replacement. $P(\\text{both green}) =$",
+        "options": [
+          "0",
+          "$\\frac{1}{3}$",
+          "$\\frac{2}{3}$",
+          "1"
+        ],
+        "answer": "1",
+        "explanation": "Every top is green, so it is certain.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A bag has 2 red and 1 blue top. Two are drawn without replacement. $P(\\text{blue, blue}) =$",
+        "options": [
+          "0",
+          "$\\frac{1}{9}$",
+          "$\\frac{1}{3}$",
+          "$\\frac{1}{6}$"
+        ],
+        "answer": "0",
+        "explanation": "There is only one blue top.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "If $P(A) = 0.35$, what is $P(\\text{not } A)$?",
+        "options": [],
+        "answer": "0.65",
+        "explanation": "$1 - 0.35$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "10 tops; one is taken and kept. How many are left for the second draw?",
+        "options": [],
+        "answer": "9",
+        "explanation": "Without replacement.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Tossing a coin twice gives dependent events.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "The first toss does not affect the second.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Picking two learners for a committee from a class, one after the other, gives dependent events.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The first learner chosen cannot be chosen again.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A class has 12 boys and 8 girls. Two learners are chosen at random to be prefects, one after the other. What is the probability both are girls?",
+        "options": [],
+        "answer": "$\\frac{14}{95}$",
+        "explanation": "$\\frac{8}{20} \\times \\frac{7}{19} = \\frac{56}{380} = \\frac{14}{95}$.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

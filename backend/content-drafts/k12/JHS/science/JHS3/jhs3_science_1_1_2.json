@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_1_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "Chemical bonding",
+    "content_standard_code": "JHS3.1.1.2",
+    "indicator_codes": [
+      "JHS3.1.1.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 126–126)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:41:42.449Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Chemical Bonding",
+      "description": "Understand chemical bonds as attractions that hold atoms together, and compare ionic and covalent bonding using electron arrangements.",
+      "objectives": [
+        "Explain why atoms form chemical bonds.",
+        "Describe ionic bonding as the attraction between oppositely charged ions.",
+        "Describe covalent bonding as the sharing of electron pairs.",
+        "Compare the properties of ionic and covalent compounds."
+      ],
+      "chunks": [
+        {
+          "heading": "Why atoms bond",
+          "paragraphs": [
+            "<p>A <strong>chemical bond</strong> is the force of attraction that holds atoms together in a compound.</p>",
+            "<p>Noble gases such as neon (2, 8) and argon (2, 8, 8) have full outer shells and are very stable, so they rarely react. Other atoms tend to <strong>gain, lose or share electrons</strong> so that they too end up with a full outer shell. The attraction that results is the bond.</p>"
+          ]
+        },
+        {
+          "heading": "Ionic bonding",
+          "paragraphs": [
+            "<p>When a metal reacts with a non-metal, electrons are <strong>transferred</strong>. Sodium (2, 8, 1) loses its one outer electron to become a positive ion, Na⁺ (2, 8). Chlorine (2, 8, 7) gains that electron to become a negative ion, Cl⁻ (2, 8, 8).</p>",
+            "<p>The oppositely charged ions attract strongly: this electrostatic attraction is an <strong>ionic bond</strong>. In sodium chloride, millions of ions pack together in a regular giant lattice, which is why salt forms cube-shaped crystals.</p>",
+            "<p>Magnesium (2, 8, 2) loses two electrons to form Mg²⁺; oxygen (2, 6) gains two to form O²⁻; together they form magnesium oxide, MgO.</p>"
+          ]
+        },
+        {
+          "heading": "Covalent bonding",
+          "paragraphs": [
+            "<p>When non-metals combine, atoms <strong>share</strong> pairs of electrons. Each shared pair is a <strong>covalent bond</strong>, held because both nuclei attract the shared electrons.</p>",
+            "<ul><li>Hydrogen gas, H₂: two hydrogen atoms share one pair, so each has 2 electrons (full first shell).</li><li>Water, H₂O: oxygen (2, 6) shares one pair with each of two hydrogen atoms, giving oxygen 8 outer electrons.</li><li>Methane, CH₄: carbon (2, 4) shares one pair with each of four hydrogen atoms.</li><li>Oxygen gas, O₂: the two atoms share two pairs (a double bond).</li></ul>",
+            "<p>Covalent substances are made of separate units called <strong>molecules</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Comparing ionic and covalent compounds",
+          "paragraphs": [
+            "<table><tr><th>Property</th><th>Ionic (e.g. NaCl)</th><th>Simple covalent (e.g. H₂O, CO₂)</th></tr><tr><td>Formed between</td><td>Metal and non-metal</td><td>Non-metals</td></tr><tr><td>Electrons</td><td>Transferred</td><td>Shared</td></tr><tr><td>Melting point</td><td>High</td><td>Low; many are liquids or gases</td></tr><tr><td>Conduct electricity</td><td>When melted or dissolved</td><td>Usually not</td></tr><tr><td>Solubility in water</td><td>Often soluble</td><td>Varies</td></tr></table>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Chemical bond",
+          "meaning": "The attraction that holds atoms together in a compound."
+        },
+        {
+          "term": "Ion",
+          "meaning": "An atom that has gained or lost electrons and so is charged."
+        },
+        {
+          "term": "Ionic bond",
+          "meaning": "Attraction between oppositely charged ions formed by electron transfer."
+        },
+        {
+          "term": "Covalent bond",
+          "meaning": "A shared pair of electrons between two atoms."
+        },
+        {
+          "term": "Molecule",
+          "meaning": "A group of atoms held together by covalent bonds."
+        }
+      ],
+      "summary_points": [
+        "Atoms bond to reach a stable, full outer shell.",
+        "Ionic bonds: metals give electrons to non-metals; opposite ions attract.",
+        "Covalent bonds: non-metals share electron pairs to form molecules.",
+        "Ionic compounds have high melting points and conduct when melted or dissolved."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is a chemical bond?",
+          "options": [
+            "An attraction that holds atoms together",
+            "A type of mixture",
+            "A physical change",
+            "A kind of electron shell"
+          ],
+          "answer": "An attraction that holds atoms together",
+          "explanation": "It holds compounds together."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In forming sodium chloride, sodium:",
+          "options": [
+            "Loses one electron",
+            "Gains one electron",
+            "Shares one electron",
+            "Gains a proton"
+          ],
+          "answer": "Loses one electron",
+          "explanation": "It becomes Na⁺."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Covalent bonds are formed by sharing pairs of electrons.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Between non-metal atoms."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What type of bond holds the atoms in a water molecule together?",
+          "options": [],
+          "answer": "Covalent",
+          "explanation": "Oxygen and hydrogen share electrons."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why are noble gases very unreactive?",
+          "options": [
+            "They have full outer shells",
+            "They have no electrons",
+            "They are metals",
+            "They are liquids"
+          ],
+          "answer": "They have full outer shells",
+          "explanation": "They need not gain, lose or share electrons."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Chemical Bonding",
+      "description": "Ten questions, including BECE-style items, on ionic and covalent bonding.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Atoms form bonds mainly to:",
+          "options": [
+            "Achieve a full outer shell of electrons",
+            "Gain protons",
+            "Lose neutrons",
+            "Become heavier"
+          ],
+          "answer": "Achieve a full outer shell of electrons",
+          "explanation": "This makes them more stable.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the charge on a chloride ion?",
+          "options": [
+            "−1",
+            "+1",
+            "+2",
+            "0"
+          ],
+          "answer": "−1",
+          "explanation": "Chlorine gains one electron.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ionic bonds usually form between:",
+          "options": [
+            "A metal and a non-metal",
+            "Two non-metals",
+            "Two noble gases",
+            "Two metals only"
+          ],
+          "answer": "A metal and a non-metal",
+          "explanation": "Electrons transfer from metal to non-metal.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many covalent bonds does carbon form in methane (CH₄)?",
+          "options": [
+            "4",
+            "1",
+            "2",
+            "6"
+          ],
+          "answer": "4",
+          "explanation": "One with each hydrogen.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Ionic compounds such as salt have high melting points.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Strong attraction in a giant lattice.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Magnesium (2, 8, 2) forms which ion?",
+          "options": [
+            "Mg²⁺",
+            "Mg⁺",
+            "Mg²⁻",
+            "Mg⁻"
+          ],
+          "answer": "Mg²⁺",
+          "explanation": "It loses two electrons.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In an oxygen molecule (O₂), the atoms share:",
+          "options": [
+            "Two pairs of electrons",
+            "One electron",
+            "Protons",
+            "No electrons"
+          ],
+          "answer": "Two pairs of electrons",
+          "explanation": "This is a double bond.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Molten sodium chloride conducts electricity because:",
+          "options": [
+            "Its ions are free to move",
+            "It contains free protons",
+            "It is a covalent molecule",
+            "It is a gas"
+          ],
+          "answer": "Its ions are free to move",
+          "explanation": "Moving charges carry current.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Carbon dioxide is a covalent compound.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Formed between non-metals.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Using electron arrangements, explain how sodium (2, 8, 1) and chlorine (2, 8, 7) form an ionic bond. (b) Explain how a water molecule is held together. (c) State two differences between ionic and covalent compounds.",
+          "options": [],
+          "answer": "(a) Sodium loses its one outer electron to become Na⁺ (2, 8); chlorine gains it to become Cl⁻ (2, 8, 8). Both now have full outer shells, and the oppositely charged ions attract strongly; this attraction is the ionic bond. (b) Oxygen (2, 6) shares one pair of electrons with each of two hydrogen atoms, forming two covalent bonds; oxygen gets 8 outer electrons and each hydrogen 2. (c) Ionic compounds form by electron transfer between a metal and non-metal; covalent by sharing between non-metals. Ionic compounds have high melting points and conduct when melted or dissolved; simple covalent compounds have low melting points and usually do not conduct.",
+          "explanation": "Correct transfer and sharing descriptions and property differences.",
+          "difficulty": "hard",
+          "keywords": [
+            "Na loses one electron",
+            "Cl gains one electron",
+            "opposite ions attract",
+            "shared pairs in water",
+            "two differences"
+          ],
+          "indicator_code": "JHS3.1.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "A charged atom is called an:",
+        "options": [
+          "Ion",
+          "Isotope",
+          "Element",
+          "Electron"
+        ],
+        "answer": "Ion",
+        "explanation": "It has gained or lost electrons.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which compound is ionic?",
+        "options": [
+          "Sodium chloride",
+          "Water",
+          "Methane",
+          "Carbon dioxide"
+        ],
+        "answer": "Sodium chloride",
+        "explanation": "Metal and non-metal.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A shared pair of electrons is a:",
+        "options": [
+          "Covalent bond",
+          "Ionic bond",
+          "Proton",
+          "Nucleus"
+        ],
+        "answer": "Covalent bond",
+        "explanation": "Between non-metals.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Charge on a sodium ion?",
+        "options": [],
+        "answer": "+1",
+        "explanation": "Na⁺.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Bonds in H₂: ionic or covalent?",
+        "options": [],
+        "answer": "Covalent",
+        "explanation": "Two non-metal atoms share.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Metals tend to lose electrons when forming ions.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They form positive ions.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Solid salt conducts electricity well.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Its ions are fixed; it conducts only when melted or dissolved.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Element X has arrangement 2, 8, 2 and element Y has 2, 6. What type of bond forms between them, and what are the ion charges?",
+        "options": [],
+        "answer": "Ionic; X²⁺ and Y²⁻",
+        "explanation": "X loses two electrons; Y gains two (like magnesium oxide).",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

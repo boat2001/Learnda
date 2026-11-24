@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_4_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Energy conversion",
+    "content_standard_code": "JHS2.4.1.1",
+    "indicator_codes": [
+      "JHS2.4.1.1.1",
+      "JHS2.4.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 106–106)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:16:27.586Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Energy Conversion",
+      "description": "Describe how energy changes form in devices and natural processes, represent conversions with flow diagrams, and discuss why energy conversion matters.",
+      "objectives": [
+        "Describe energy conversion and give examples from daily life.",
+        "Represent energy conversions using energy flow diagrams.",
+        "Identify useful and wasted energy in a conversion.",
+        "Discuss the importance of energy conversion to society."
+      ],
+      "chunks": [
+        {
+          "heading": "What is energy conversion?",
+          "paragraphs": [
+            "<p><strong>Energy conversion</strong> (transformation) is the change of energy from one form to another. Energy is never lost in the process; it only changes form (the principle of conservation of energy).</p>",
+            "<p>We cannot use most energy sources directly. Conversion turns energy into a form we need: light to read by, heat to cook, movement to grind maize, electrical energy to charge phones.</p>"
+          ]
+        },
+        {
+          "heading": "Energy flow diagrams",
+          "paragraphs": [
+            "<p>An energy flow diagram shows each form with arrows:</p><ul><li>Gas cooker: chemical → heat (+ light)</li><li>Electric iron: electrical → heat</li><li>Car engine: chemical → kinetic (+ heat + sound)</li><li>Hydroelectric dam: gravitational potential → kinetic → electrical</li><li>Photosynthesis: light → chemical (stored in sugars)</li><li>Microphone: sound → electrical; loudspeaker: electrical → sound</li><li>Battery charging: electrical → chemical</li></ul>",
+            "<p>Many devices involve a chain of conversions. In a thermal power station: chemical (fuel) → heat → kinetic (turbine) → electrical.</p>"
+          ]
+        },
+        {
+          "heading": "Useful and wasted energy",
+          "paragraphs": [
+            "<p>In every conversion, some energy goes into forms we did not want, usually heat and sound. In a car engine, much of the fuel's energy is lost as heat from the engine and exhaust; only part becomes motion.</p>",
+            "<p>A <strong>Sankey diagram</strong> shows this with arrows whose widths are proportional to the energy. For a lamp taking in 100 J and giving 20 J of light, the input arrow splits into a narrow 20 J light arrow and a wide 80 J heat arrow.</p>",
+            "<p>Efficiency $= \\frac{\\text{useful output}}{\\text{total input}} \\times 100\\%$. For the lamp: 20%.</p>"
+          ]
+        },
+        {
+          "heading": "Why energy conversion matters",
+          "paragraphs": [
+            "<ul><li>It powers homes, hospitals, schools and industry through electricity generation.</li><li>It drives transport: vehicles convert fuel into motion.</li><li>It supports food production: photosynthesis converts sunlight into food, and machines process crops.</li><li>It enables communication: phones, radios and televisions convert electrical energy into sound and light.</li><li>Understanding efficiency helps us save fuel and money and reduce pollution.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Energy conversion",
+          "meaning": "The change of energy from one form to another."
+        },
+        {
+          "term": "Energy flow diagram",
+          "meaning": "A diagram using arrows to show energy changing form."
+        },
+        {
+          "term": "Sankey diagram",
+          "meaning": "A flow diagram whose arrow widths show amounts of energy."
+        },
+        {
+          "term": "Useful energy",
+          "meaning": "The energy output we want from a device."
+        },
+        {
+          "term": "Efficiency",
+          "meaning": "Useful output as a percentage of total input."
+        }
+      ],
+      "summary_points": [
+        "Energy changes form but is never lost.",
+        "Flow diagrams show conversions, e.g. chemical → heat in a gas cooker.",
+        "Some energy is always wasted, usually as heat and sound.",
+        "Energy conversion powers homes, transport, food production and communication."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What energy conversion takes place in an electric iron?",
+          "options": [
+            "Electrical → heat",
+            "Heat → electrical",
+            "Chemical → sound",
+            "Light → chemical"
+          ],
+          "answer": "Electrical → heat",
+          "explanation": "The iron heats up."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What conversion takes place in photosynthesis?",
+          "options": [
+            "Light → chemical",
+            "Chemical → light",
+            "Heat → sound",
+            "Electrical → kinetic"
+          ],
+          "answer": "Light → chemical",
+          "explanation": "Energy is stored in sugars."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a Sankey diagram, wider arrows show more energy.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Widths are proportional to energy."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What conversion happens in a microphone?",
+          "options": [],
+          "answer": "Sound → electrical",
+          "explanation": "Sound vibrations make an electrical signal."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When a phone battery is charging, energy changes from:",
+          "options": [
+            "Electrical to chemical",
+            "Chemical to electrical",
+            "Sound to light",
+            "Heat to nuclear"
+          ],
+          "answer": "Electrical to chemical",
+          "explanation": "Energy is stored in the battery."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Energy Conversion",
+      "description": "Ten questions on energy conversions, flow diagrams and their importance.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the main energy conversion in a car engine?",
+          "options": [
+            "Chemical → kinetic",
+            "Kinetic → chemical",
+            "Electrical → nuclear",
+            "Light → sound"
+          ],
+          "answer": "Chemical → kinetic",
+          "explanation": "Fuel energy moves the car (with heat and sound wasted).",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which device converts electrical energy to sound?",
+          "options": [
+            "Loudspeaker",
+            "Microphone",
+            "Solar panel",
+            "Battery"
+          ],
+          "answer": "Loudspeaker",
+          "explanation": "Its cone vibrates.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the correct chain for a thermal power station?",
+          "options": [
+            "Chemical → heat → kinetic → electrical",
+            "Electrical → kinetic → heat → chemical",
+            "Light → chemical → sound",
+            "Nuclear → sound → light"
+          ],
+          "answer": "Chemical → heat → kinetic → electrical",
+          "explanation": "Fuel heats water; steam turns a turbine and generator.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A battery being used in a torch converts chemical energy to electrical energy.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The bulb then gives light.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A lamp takes in 100 J and gives out 20 J of light. How much energy is wasted as heat?",
+          "options": [
+            "80 J",
+            "20 J",
+            "120 J",
+            "100 J"
+          ],
+          "answer": "80 J",
+          "explanation": "$100 - 20 = 80$ J.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A motor takes in 400 J and gives 300 J of useful kinetic energy. What is its efficiency?",
+          "options": [
+            "75%",
+            "133%",
+            "25%",
+            "70%"
+          ],
+          "answer": "75%",
+          "explanation": "$\\frac{300}{400} \\times 100\\%$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is energy conversion important for food production?",
+          "options": [
+            "Photosynthesis converts sunlight into food energy",
+            "It makes rain",
+            "It stops plant growth",
+            "It produces soil"
+          ],
+          "answer": "Photosynthesis converts sunlight into food energy",
+          "explanation": "All food chains depend on it.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How does understanding efficiency help households?",
+          "options": [
+            "Choosing efficient appliances saves energy and money",
+            "It increases electricity bills",
+            "It stops energy conversion",
+            "It creates energy"
+          ],
+          "answer": "Choosing efficient appliances saves energy and money",
+          "explanation": "Less is wasted.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Hospitals depend on energy conversion to run equipment such as fridges for vaccines.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Electrical energy is converted for cooling, light and machines.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Draw (describe) energy flow diagrams for a gas cooker, a solar-powered lamp and a hydroelectric power station. (b) For one of them, identify the useful energy and the wasted energy. (c) Discuss three ways energy conversion improves life in Ghana.",
+          "options": [],
+          "answer": "(a) Gas cooker: chemical → heat (+ light). Solar lamp: light → electrical → (chemical in battery → electrical) → light. Hydro station: gravitational potential → kinetic → electrical. (b) Gas cooker: useful = heat to the pot; wasted = heat to the surrounding air and light from the flame. (c) Electricity from Akosombo and other stations powers homes, schools and industry; vehicles convert fuel into motion for transport; phones and radios convert electricity into sound and light for communication (also cooking, farming machines, hospital equipment).",
+          "explanation": "Correct flow chains, useful vs wasted, and real applications.",
+          "difficulty": "hard",
+          "keywords": [
+            "chemical → heat",
+            "light → electrical",
+            "potential → kinetic → electrical",
+            "useful vs wasted",
+            "three importances"
+          ],
+          "indicator_code": "JHS2.4.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "An electric fan converts electrical energy mainly to:",
+        "options": [
+          "Kinetic energy",
+          "Chemical energy",
+          "Nuclear energy",
+          "Light"
+        ],
+        "answer": "Kinetic energy",
+        "explanation": "The blades turn.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which device converts light into electrical energy?",
+        "options": [
+          "Solar cell",
+          "Bulb",
+          "Speaker",
+          "Iron"
+        ],
+        "answer": "Solar cell",
+        "explanation": "Photovoltaic effect.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The wasted energy in most devices is mainly:",
+        "options": [
+          "Heat",
+          "Nuclear",
+          "Chemical",
+          "Potential"
+        ],
+        "answer": "Heat",
+        "explanation": "Caused by friction and resistance.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Conversion in a burning candle?",
+        "options": [],
+        "answer": "Chemical → heat and light",
+        "explanation": "Wax stores chemical energy.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Input 50 J, useful output 40 J. Efficiency?",
+        "options": [],
+        "answer": "80%",
+        "explanation": "$\\frac{40}{50} \\times 100\\%$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Energy is destroyed when a device gets hot.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is converted into heat.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A hand-cranked radio converts kinetic energy into electrical energy.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Cranking drives a small generator.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Describe the energy conversions from a plate of rice to a learner running a race.",
+        "options": [],
+        "answer": "Light (Sun) → chemical (in rice plant) → chemical (in the body) → kinetic (running) + heat",
+        "explanation": "Food energy comes from photosynthesis.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

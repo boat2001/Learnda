@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_english_3_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "JHS:english",
+    "term": "Term 2",
+    "topic_title": "Subject and predicate",
+    "content_standard_code": "JHS1.3.1.2",
+    "indicator_codes": [
+      "JHS1.3.1.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "English Language (pages 52–52)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/English-Language.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-19T00:09:54.203Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Subject and Predicate",
+      "description": "Identify the subject and predicate of sentences, including simple and complete subjects, and make subjects and verbs agree.",
+      "objectives": [
+        "Define subject and predicate.",
+        "Identify simple and complete subjects and predicates.",
+        "Find subjects in questions, commands and inverted sentences.",
+        "Make verbs agree with their subjects."
+      ],
+      "chunks": [
+        {
+          "heading": "Two parts of a sentence",
+          "paragraphs": [
+            "<p>Every complete sentence has two parts:</p><ul><li>The <strong>subject</strong> is who or what the sentence is about; it usually comes first.</li><li>The <strong>predicate</strong> tells what the subject does or is; it always contains the verb.</li></ul><p><em>[The old fisherman] [mended his net under the coconut tree.]</em><br>Subject: <em>The old fisherman</em>. Predicate: <em>mended his net under the coconut tree</em>.</p><p>To find the subject, find the verb and ask \"Who or what + verb?\" – <em>Who mended?</em> → the old fisherman.</p>"
+          ]
+        },
+        {
+          "heading": "Simple and complete parts",
+          "paragraphs": [
+            "<ul><li><strong>Complete subject:</strong> the subject with all its describing words: <em>The old fisherman</em>.</li><li><strong>Simple subject:</strong> the main noun or pronoun: <em>fisherman</em>.</li><li><strong>Complete predicate:</strong> the verb with everything that follows: <em>mended his net under the coconut tree</em>.</li><li><strong>Simple predicate:</strong> the main verb (with helping verbs): <em>mended</em>.</li></ul><p>A <strong>compound subject</strong> has two or more subjects joined by <em>and/or</em>: <em>Ama and Esi</em> sang. A <strong>compound predicate</strong> has two verbs for one subject: Kofi <em>washed and ironed</em> his uniform.</p>"
+          ]
+        },
+        {
+          "heading": "Tricky positions",
+          "paragraphs": [
+            "<ul><li><strong>Commands:</strong> the subject <em>you</em> is understood: <em>(You) Close the door.</em></li><li><strong>Questions:</strong> rearrange into a statement: <em>Has the bus arrived?</em> → The bus has arrived. Subject: <em>the bus</em>.</li><li><strong>Inverted sentences:</strong> <em>Under the table sat a cat.</em> Subject: <em>a cat</em>.</li><li><strong>There is/are:</strong> the subject follows the verb: <em>There are three mangoes.</em> Subject: <em>three mangoes</em>.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Subject–verb agreement",
+          "paragraphs": [
+            "<p>The verb must agree in number with the simple subject.</p><ul><li><em>The box of pencils <strong>is</strong> on the desk.</em> (subject: box, not pencils)</li><li><em>Ama and Esi <strong>are</strong> cousins.</em> (and → plural)</li><li><em>Either the teacher or the pupils <strong>have</strong> the key.</em> (verb agrees with the nearer subject)</li><li><em>Each of the boys <strong>has</strong> a ball. Everyone <strong>is</strong> here.</em> (each, everyone → singular)</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Subject",
+          "meaning": "The part of a sentence that names who or what it is about."
+        },
+        {
+          "term": "Predicate",
+          "meaning": "The part that tells what the subject does or is."
+        },
+        {
+          "term": "Simple subject",
+          "meaning": "The main noun or pronoun in the subject."
+        },
+        {
+          "term": "Compound subject",
+          "meaning": "Two or more subjects sharing one verb."
+        },
+        {
+          "term": "Subject–verb agreement",
+          "meaning": "Matching the verb's number to the subject."
+        }
+      ],
+      "summary_points": [
+        "Subject = who/what; predicate = what it does or is.",
+        "Find the verb, then ask who or what.",
+        "Commands have an understood \"you\"; questions and inversions hide the subject.",
+        "Verbs agree with the simple subject."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the subject of \"The tall boy in blue won the race\"?",
+          "options": [
+            "The tall boy in blue",
+            "won the race",
+            "the race",
+            "won"
+          ],
+          "answer": "The tall boy in blue",
+          "explanation": "Who won?"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the simple predicate of \"My aunt sells kenkey at the station\"?",
+          "options": [
+            "sells",
+            "My aunt",
+            "kenkey",
+            "at the station"
+          ],
+          "answer": "sells",
+          "explanation": "The main verb."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In \"Sit down\", the subject is \"you\" (understood).",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Commands imply you."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find the subject: \"Behind the house stood a mango tree.\"",
+          "options": [],
+          "answer": "a mango tree",
+          "explanation": "Inverted order."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "\"The bag of oranges ____ heavy.\"",
+          "options": [
+            "is",
+            "are",
+            "were",
+            "be"
+          ],
+          "answer": "is",
+          "explanation": "Subject: bag."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Subject and Predicate",
+      "description": "Ten BECE-style questions on identifying subjects and predicates and on agreement.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Identify the complete subject: \"The noisy pupils in Form One cleaned the classroom.\"",
+          "options": [
+            "The noisy pupils in Form One",
+            "cleaned the classroom",
+            "Form One",
+            "pupils"
+          ],
+          "answer": "The noisy pupils in Form One",
+          "explanation": "Who cleaned?",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Identify the simple subject in the sentence above.",
+          "options": [
+            "pupils",
+            "noisy",
+            "Form One",
+            "classroom"
+          ],
+          "answer": "pupils",
+          "explanation": "The main noun.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Identify the complete predicate: \"Our headmaster spoke to the parents yesterday.\"",
+          "options": [
+            "spoke to the parents yesterday",
+            "Our headmaster",
+            "the parents",
+            "spoke"
+          ],
+          "answer": "spoke to the parents yesterday",
+          "explanation": "Verb and what follows.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the subject of \"Did your sister travel to Ho?\"",
+          "options": [
+            "your sister",
+            "Did",
+            "Ho",
+            "travel"
+          ],
+          "answer": "your sister",
+          "explanation": "Your sister did travel…",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the subject of \"There were many fishermen on the beach\"?",
+          "options": [
+            "many fishermen",
+            "There",
+            "the beach",
+            "were"
+          ],
+          "answer": "many fishermen",
+          "explanation": "There is not the subject.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sentence has a compound predicate?",
+          "options": [
+            "Esi cooked and served the meal.",
+            "Esi and Ama cooked.",
+            "Esi cooked.",
+            "The meal was tasty."
+          ],
+          "answer": "Esi cooked and served the meal.",
+          "explanation": "Two verbs, one subject.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose the correct verb: \"Neither the captain nor the players ____ ready.\"",
+          "options": [
+            "are",
+            "is",
+            "was",
+            "has"
+          ],
+          "answer": "are",
+          "explanation": "Agrees with the nearer subject, players.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose the correct verb: \"Each of the girls ____ a uniform.\"",
+          "options": [
+            "has",
+            "have",
+            "are having",
+            "were having"
+          ],
+          "answer": "has",
+          "explanation": "Each → singular.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In \"Into the room rushed the excited children\", the subject is \"the room\".",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The subject is \"the excited children\".",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Divide each sentence into subject and predicate, and underline (name) the simple subject and simple predicate: (i) The women of Kpando make beautiful pots. (ii) Across the river lived a wise old hunter. (iii) Bring your books tomorrow. (b) Write two sentences of your own: one with a compound subject and one with a compound predicate.",
+          "options": [],
+          "answer": "(a)(i) Subject: The women of Kpando (simple: women); predicate: make beautiful pots (simple: make). (ii) Subject: a wise old hunter (simple: hunter); predicate: Across the river lived (simple: lived). (iii) Subject: (you) understood; predicate: Bring your books tomorrow (simple: bring). (b) Sample: Kwesi and his sister visited the zoo. The farmer weeded and watered his garden.",
+          "explanation": "Correct division and examples.",
+          "difficulty": "hard",
+          "keywords": [
+            "women",
+            "make",
+            "hunter",
+            "lived",
+            "you understood",
+            "compound subject",
+            "compound predicate"
+          ],
+          "indicator_code": "JHS1.3.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The part of a sentence containing the verb is the:",
+        "options": [
+          "Predicate",
+          "Subject",
+          "Article",
+          "Title"
+        ],
+        "answer": "Predicate",
+        "explanation": "Tells what the subject does.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Subject of \"Birds fly\":",
+        "options": [
+          "Birds",
+          "fly",
+          "Both",
+          "Neither"
+        ],
+        "answer": "Birds",
+        "explanation": "Who flies?",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Understood subject of a command:",
+        "options": [
+          "you",
+          "I",
+          "they",
+          "it"
+        ],
+        "answer": "you",
+        "explanation": "(You) sit.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Simple subject: \"The red car stopped.\"",
+        "options": [],
+        "answer": "car",
+        "explanation": "Main noun.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Verb: \"Everybody ____ (is/are) welcome.\"",
+        "options": [],
+        "answer": "is",
+        "explanation": "Singular.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "\"Ama and Kofi\" is a compound subject.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Joined by and.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "\"The box of books are heavy\" is correct.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Box is → is.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Find the subject and correct the verb: \"The list of names were read aloud.\"",
+        "options": [],
+        "answer": "Subject: the list (of names); correct: \"The list of names was read aloud.\"",
+        "explanation": "List is singular.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

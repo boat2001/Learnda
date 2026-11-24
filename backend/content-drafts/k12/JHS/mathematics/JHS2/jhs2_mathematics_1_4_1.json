@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_1_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Ratio, rate, speed and proportion",
+    "content_standard_code": "JHS2.1.4.1",
+    "indicator_codes": [
+      "JHS2.1.4.1.1",
+      "JHS2.1.4.1.2",
+      "JHS2.1.4.1.3",
+      "JHS2.1.4.1.4",
+      "JHS2.1.4.1.5"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 135–139)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:43:23.305Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Ratio, Rate, Speed and Proportion",
+      "description": "Convert units with ratio reasoning, solve unit rate and speed problems, read travel graphs and recognise proportional relationships.",
+      "objectives": [
+        "Use ratio reasoning to convert units of length, mass and speed.",
+        "Solve unit price and constant speed problems.",
+        "Draw and interpret distance–time (travel) graphs.",
+        "Decide whether two quantities are proportional using tables and graphs.",
+        "Find the constant of proportionality and write $y = kx$."
+      ],
+      "chunks": [
+        {
+          "heading": "Converting units with ratios",
+          "paragraphs": [
+            "<p>A conversion is a ratio: $1 \\text{ km} : 1000 \\text{ m}$, $1 \\text{ kg} : 1000 \\text{ g}$, $1 \\text{ h} : 3600 \\text{ s}$. Multiply to go to the smaller unit and divide to go to the larger one: $2.5 \\text{ kg} = 2500 \\text{ g}$.</p>",
+            "<p>Speeds combine two conversions. To change 72 km/h to m/s: $72 \\text{ km/h} = \\frac{72\\,000 \\text{ m}}{3600 \\text{ s}} = 20 \\text{ m/s}$. A shortcut is to divide by 3.6; to go from m/s to km/h, multiply by 3.6: $15 \\text{ m/s} = 54 \\text{ km/h}$.</p>"
+          ]
+        },
+        {
+          "heading": "Unit rates and speed",
+          "paragraphs": [
+            "<p>A <strong>unit price</strong> lets you compare offers. A 500 g tin of milk powder costs GH₵12 (GH₵24 per kg) and a 1.2 kg bag costs GH₵27 (GH₵22.50 per kg). The bag is the better buy.</p>",
+            "<p><strong>Speed</strong> is the unit rate of distance per time: $\\text{speed} = \\frac{\\text{distance}}{\\text{time}}$. A bus covering 240 km in 3 hours averages 80 km/h.</p>",
+            "<p>Rearranging: $\\text{time} = \\frac{\\text{distance}}{\\text{speed}}$ and $\\text{distance} = \\text{speed} \\times \\text{time}$. At 60 km/h, 150 km takes $150 \\div 60 = 2.5$ hours, which is 2 hours 30 minutes.</p>"
+          ]
+        },
+        {
+          "heading": "Travel graphs",
+          "paragraphs": [
+            "<p>A <strong>distance–time graph</strong> shows time across and distance from the start up the side. The steeper the line, the faster the motion; a horizontal line means the person has stopped.</p>",
+            "<p><strong>Example:</strong> Kwame cycles 12 km from home in 1 hour, rests for 30 minutes, then rides home in 1.5 hours. The graph rises from (0, 0) to (1, 12), stays flat to (1.5, 12), then falls to (3, 0). His speed out was 12 km/h and his speed home was $12 \\div 1.5 = 8$ km/h.</p>"
+          ]
+        },
+        {
+          "heading": "Proportional relationships",
+          "paragraphs": [
+            "<p>Two quantities are <strong>proportional</strong> if their ratio $\\frac{y}{x}$ is always the same. Test a table by dividing each $y$ by its $x$:</p><table><tr><th>Litres ($x$)</th><td>2</td><td>5</td><td>8</td></tr><tr><th>Cost in GH₵ ($y$)</th><td>31</td><td>77.50</td><td>124</td></tr></table><p>$\\frac{31}{2} = \\frac{77.5}{5} = \\frac{124}{8} = 15.5$, so cost is proportional to litres.</p>",
+            "<p>On a graph, a proportional relationship is a <strong>straight line through the origin</strong>. A taxi fare with a fixed starting charge is a straight line, but it does not pass through the origin, so it is <em>not</em> proportional.</p>"
+          ]
+        },
+        {
+          "heading": "The constant of proportionality",
+          "paragraphs": [
+            "<p>The constant ratio is called the <strong>constant of proportionality</strong>, $k$. It is the unit rate, and the relationship is $y = kx$.</p>",
+            "<p>For the fuel table, $k = 15.5$, so $C = 15.5L$. Then 12 litres cost $15.5 \\times 12 = $ GH₵186.</p>",
+            "<p>On a graph, $k$ is the $y$-value when $x = 1$, which is also how steep the line is.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Unit rate",
+          "meaning": "The amount of one quantity for one unit of another, such as GH₵ per kg."
+        },
+        {
+          "term": "Speed",
+          "meaning": "Distance travelled per unit of time."
+        },
+        {
+          "term": "Distance–time graph",
+          "meaning": "A graph of distance from a starting point against time."
+        },
+        {
+          "term": "Proportional",
+          "meaning": "Two quantities whose ratio is always the same."
+        },
+        {
+          "term": "Constant of proportionality ($k$)",
+          "meaning": "The fixed ratio $\\frac{y}{x}$ in $y = kx$."
+        }
+      ],
+      "summary_points": [
+        "Convert units with ratios; km/h ÷ 3.6 = m/s.",
+        "Speed = distance ÷ time; compare prices with unit rates.",
+        "On a travel graph, steeper means faster and flat means stopped.",
+        "Proportional: $\\frac{y}{x}$ constant, and the graph is a straight line through the origin.",
+        "$y = kx$, where $k$ is the unit rate."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Convert 3.5 km to metres.",
+          "options": [
+            "35 m",
+            "350 m",
+            "3,500 m",
+            "35,000 m"
+          ],
+          "answer": "3,500 m",
+          "explanation": "$3.5 \\times 1000 = 3500$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A car travels 180 km in 2.5 hours. What is its average speed?",
+          "options": [
+            "45 km/h",
+            "72 km/h",
+            "90 km/h",
+            "450 km/h"
+          ],
+          "answer": "72 km/h",
+          "explanation": "$180 \\div 2.5 = 72$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "On a distance–time graph, a horizontal line means the object is moving at a constant speed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "A horizontal line means the distance is not changing: the object has stopped."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Convert 15 m/s to km/h.",
+          "options": [],
+          "answer": "54 km/h",
+          "explanation": "$15 \\times 3.6 = 54$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a table, $y$ is always 4 times $x$. What is the constant of proportionality?",
+          "options": [
+            "$\\frac{1}{4}$",
+            "1",
+            "4",
+            "It changes"
+          ],
+          "answer": "4",
+          "explanation": "$k = \\frac{y}{x} = 4$, so $y = 4x$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Ratio, Rate, Speed and Proportion",
+      "description": "Ten questions on conversions, speed, travel graphs and proportion.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many grams are in 2.5 kg?",
+          "options": [
+            "25 g",
+            "250 g",
+            "2,500 g",
+            "25,000 g"
+          ],
+          "answer": "2,500 g",
+          "explanation": "$2.5 \\times 1000 = 2500$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Convert 72 km/h to m/s.",
+          "options": [
+            "7.2 m/s",
+            "20 m/s",
+            "259.2 m/s",
+            "1.2 m/s"
+          ],
+          "answer": "20 m/s",
+          "explanation": "$72\\,000 \\text{ m} \\div 3600 \\text{ s} = 20$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bus travels 240 km in 3 hours. What is its average speed?",
+          "options": [
+            "60 km/h",
+            "72 km/h",
+            "80 km/h",
+            "720 km/h"
+          ],
+          "answer": "80 km/h",
+          "explanation": "$240 \\div 3 = 80$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the better buy: 500 g of milk powder for GH₵12, or 1.2 kg for GH₵27?",
+          "options": [
+            "500 g for GH₵12",
+            "1.2 kg for GH₵27",
+            "They are the same value",
+            "It cannot be decided"
+          ],
+          "answer": "1.2 kg for GH₵27",
+          "explanation": "Per kg: GH₵24 against GH₵22.50.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How long does a 150 km journey take at 60 km/h?",
+          "options": [
+            "2 h",
+            "2 h 30 min",
+            "2 h 50 min",
+            "9 h"
+          ],
+          "answer": "2 h 30 min",
+          "explanation": "$150 \\div 60 = 2.5$ hours.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "On a distance–time graph, what does a horizontal section show?",
+          "options": [
+            "The object has stopped",
+            "The object is speeding up",
+            "The object is moving fastest",
+            "The object is returning"
+          ],
+          "answer": "The object has stopped",
+          "explanation": "Time passes but the distance does not change.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A travel graph shows a cyclist going 12 km in 1 hour, resting for 30 minutes, then returning home in 1.5 hours. What was the speed on the way home?",
+          "options": [
+            "6 km/h",
+            "8 km/h",
+            "12 km/h",
+            "18 km/h"
+          ],
+          "answer": "8 km/h",
+          "explanation": "$12 \\div 1.5 = 8$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a table with $x$ = 1, 2, 3 and $y$ = 4, 8, 12, $y$ is proportional to $x$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$\\frac{y}{x} = 4$ every time.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which relationship is NOT proportional?",
+          "options": [
+            "A taxi fare of GH₵5 plus GH₵3 per km",
+            "Cost of rice at GH₵14 per kg",
+            "Distance at a steady 50 km/h against time",
+            "Number of legs on $n$ chairs with 4 legs each"
+          ],
+          "answer": "A taxi fare of GH₵5 plus GH₵3 per km",
+          "explanation": "The fixed GH₵5 means 0 km does not cost GH₵0, so the graph misses the origin.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.4.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "Diesel prices at a filling station are: 3 litres GH₵48.60, 6 litres GH₵97.20, 10 litres GH₵162. (a) Show that cost is proportional to the number of litres. (b) State the constant of proportionality and write an equation for cost $C$ in terms of litres $L$. (c) Find the cost of 12 litres.",
+          "options": [],
+          "answer": "(a) $\\frac{48.6}{3} = \\frac{97.2}{6} = \\frac{162}{10} = 16.2$, so the ratio is constant. (b) $k = 16.2$; $C = 16.2L$. (c) $16.2 \\times 12 = $ GH₵194.40.",
+          "explanation": "A constant ratio shows proportionality; $k$ is the price per litre.",
+          "difficulty": "hard",
+          "keywords": [
+            "16.2 each time",
+            "k = 16.2",
+            "C = 16.2L",
+            "GH₵194.40"
+          ],
+          "indicator_code": "JHS2.1.4.1.5"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "How many seconds are in one hour?",
+        "options": [
+          "60",
+          "600",
+          "3,600",
+          "36,000"
+        ],
+        "answer": "3,600",
+        "explanation": "$60 \\times 60 = 3600$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How long does it take to travel 100 km at 50 km/h?",
+        "options": [
+          "1 h",
+          "2 h",
+          "5 h",
+          "50 h"
+        ],
+        "answer": "2 h",
+        "explanation": "$100 \\div 50 = 2$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "If $y = kx$ and $y = 21$ when $x = 3$, what is $k$?",
+        "options": [
+          "3",
+          "7",
+          "18",
+          "63"
+        ],
+        "answer": "7",
+        "explanation": "$k = 21 \\div 3 = 7$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many millilitres are in 1 litre?",
+        "options": [],
+        "answer": "1,000",
+        "explanation": "Milli means one thousandth.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A runner covers 100 m in 10 s. Speed in m/s?",
+        "options": [],
+        "answer": "10 m/s",
+        "explanation": "$100 \\div 10 = 10$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The graph of a proportional relationship passes through the origin.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "When $x = 0$, $y = k \\times 0 = 0$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Speed = time ÷ distance.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Speed = distance ÷ time.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A bus leaves Accra at 6:30 a.m. and travels 270 km to Kumasi at an average speed of 60 km/h. At what time does it arrive?",
+        "options": [],
+        "answer": "11:00 a.m.",
+        "explanation": "Time $= 270 \\div 60 = 4.5$ hours; 6:30 + 4 h 30 min = 11:00.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

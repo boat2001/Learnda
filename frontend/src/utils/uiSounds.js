@@ -315,6 +315,7 @@ export function playUiSound(kind) {
         });
         break;
         // Creative, curious: F4 → A4 → C5 (F-major — warm and creative)
+      case 'pageArriveCreate':
         playThroughMaster(ac, 0.22, (a, m, t0) => {
           scheduleSoftChime(a, m, 349.23, t0,        0.55, 0.038);
           scheduleSoftChime(a, m, 440.00, t0 + 0.18, 0.60, 0.044);

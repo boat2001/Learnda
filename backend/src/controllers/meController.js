@@ -14,7 +14,8 @@ const {
   updateRegistrationSessionForUser,
   recordRegistrationSecurityEvent
 } = require('../services/registrationSessionService');
-const { maybeAdvanceAcademicProgress } = require('../utils/academicProgression');
+const { maybeAdvanceAcademicProgress, buildManualOverride } = require('../utils/academicProgression');
+const { createAuditLog } = require('../utils/adminAccess');
 const {
   LEVEL_GROUPS,
   CLASS_LEVEL_CODES,
@@ -308,7 +309,9 @@ module.exports = {
   // NOT here -- see setClassPlacement (§1.4).
   async updateProfile(req, res) {
     try {
-      const user = await User.findByPk(req.user.id);
+      const user = await User.findByPk(req.user.id, {
+        include: [{ model: AcademicProfile, as: 'academic_profile', required: false }]
+      });
       if (!user) {
         return res.status(404).json({ success: false, error: 'User not found' });
       }
@@ -316,6 +319,12 @@ module.exports = {
       const { full_name, avatar_url } = req.body || {};
 
       const updates = {};
+
+      if (req.body?.account_type !== undefined || req.body?.learner_name !== undefined) {
+        const { readLearnerIdentity, validateLearnerIdentity } = require('../utils/learnerIdentity');
+        const identity = validateLearnerIdentity(req.body, readLearnerIdentity(user));
+        updates.preferences = { ...(user.preferences || {}), learner_identity: identity };
+      }
 
       if (full_name !== undefined) {
         const trimmed = String(full_name || '').trim();
@@ -370,6 +379,7 @@ module.exports = {
       return res.json(buildMeResponse(user, onboarding, subscription, selectedPlan, billingIntent, buildPromotionNotice(user)));
     } catch (error) {
       console.error('PATCH /me/profile error:', error);
+      if (error.statusCode) return res.status(error.statusCode).json({ success: false, error: error.message });
       return res.status(500).json({ success: false, error: 'Failed to update profile' });
     }
   },
@@ -397,7 +407,12 @@ module.exports = {
       }
 
       const existing = await AcademicProfile.findOne({ where: { user_id: user.id } });
-      if (existing) {
+      const completingPathway = existing && existing.class_level === normalizedClassLevel
+        && existing.level_group === LEVEL_GROUPS.SHS && !existing.pathway_id && Boolean(pathway_id);
+      // Admins may move their own class to review content across levels; it goes
+      // through the same audited override as a correction (§6.5).
+      const adminSwitch = existing && !completingPathway && user.role === 'admin';
+      if (existing && !completingPathway && !adminSwitch) {
         return res.status(409).json({
           success: false,
           error: 'Your class is already set. It moves up automatically each school year. '
@@ -436,7 +451,27 @@ module.exports = {
         }
       }
 
-      const profile = await AcademicProfile.create({
+      const fromClassLevel = existing?.class_level || null;
+      let override = null;
+      if (adminSwitch) {
+        override = buildManualOverride({
+          actorRole: user.role,
+          actorUserId: user.id,
+          toClassLevel: normalizedClassLevel,
+          reason: 'Admin switched own class to review content'
+        });
+        if (!override) return res.status(400).json({ success: false, error: 'That class cannot be selected.' });
+      }
+
+      const profile = completingPathway
+        ? await existing.update({ pathway_id, is_stem_school: Boolean(is_stem_school) })
+        : override
+        ? await existing.update({
+          ...override.patch,
+          pathway_id: levelGroup === LEVEL_GROUPS.SHS ? pathway_id : null,
+          is_stem_school: Boolean(is_stem_school)
+        })
+        : await AcademicProfile.create({
         user_id: user.id,
         class_level: normalizedClassLevel,
         level_group: levelGroup,
@@ -447,6 +482,16 @@ module.exports = {
         pathway_id: levelGroup === LEVEL_GROUPS.SHS ? pathway_id : null,
         is_stem_school: Boolean(is_stem_school)
       });
+
+      if (override) {
+        await createAuditLog(req, {
+          action: override.audit.action,
+          section: 'users',
+          target_type: 'academic_profile',
+          target_id: profile.id,
+          metadata: { ...override.audit, from_class_level: fromClassLevel }
+        });
+      }
 
       return res.json({
         success: true,

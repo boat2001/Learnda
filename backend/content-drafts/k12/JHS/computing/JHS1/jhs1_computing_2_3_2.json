@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_2_3_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 2",
+    "topic_title": "Spreadsheets: formatting and printing",
+    "content_standard_code": "JHS1.2.3.2",
+    "indicator_codes": [
+      "JHS1.2.3.2.1",
+      "JHS1.2.3.2.2",
+      "JHS1.2.3.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 44–44)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:51:18.816Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Spreadsheets: Page Setup, Headers and Autofill",
+      "description": "Prepare worksheets for printing by adjusting margins and orientation, add headers and footers, and use Autofill to complete data series quickly.",
+      "objectives": [
+        "Adjust margins and set page orientation.",
+        "Set up headers and footers with text, page numbers and dates.",
+        "Preview and print a worksheet correctly.",
+        "Use Autofill to fill series and copy formulas."
+      ],
+      "chunks": [
+        {
+          "heading": "Margins and orientation",
+          "paragraphs": [
+            "<p>Go to <strong>Page Layout</strong>:</p><ul><li><strong>Margins:</strong> the blank space around the printed page – choose Normal, Wide or Narrow, or Custom Margins (top, bottom, left, right). Narrow margins fit more data on a page.</li><li><strong>Orientation:</strong> <strong>Portrait</strong> (tall) for lists with few columns; <strong>Landscape</strong> (wide) for tables with many columns, such as a mark sheet with ten subjects.</li><li><strong>Size:</strong> usually A4.</li><li><strong>Scale to Fit:</strong> e.g. \"Fit All Columns on One Page\" so the table does not split.</li><li><strong>Print Area:</strong> select a range → Page Layout → Print Area → Set Print Area to print only part of the sheet.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Headers and footers",
+          "paragraphs": [
+            "<p>A <strong>header</strong> appears at the top of every printed page; a <strong>footer</strong> at the bottom. Insert → Header &amp; Footer (or Page Layout view). There are left, centre and right sections.</p><ul><li>Typical header: school name, report title, class.</li><li>Typical footer: <strong>page number</strong> (\"Page 1 of 3\"), date, file name, prepared by.</li><li>Use the Header &amp; Footer tab buttons to insert automatic fields (Page Number, Number of Pages, Current Date, File Name) that update by themselves.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Print preview and printing",
+          "paragraphs": [
+            "<p>File → Print (Ctrl + P) shows a <strong>print preview</strong>. Check that columns are not cut off, headers and footers appear, and the number of pages is sensible. Choose the printer, number of copies and pages to print, then click Print. Preview first to save paper and ink.</p>"
+          ]
+        },
+        {
+          "heading": "Autofill",
+          "paragraphs": [
+            "<p>The <strong>fill handle</strong> is the small square at the bottom-right corner of the active cell. Drag it to:</p><ul><li><strong>Continue a series:</strong> type 1 and 2, select both, drag → 3, 4, 5…; type Monday → Tuesday, Wednesday…; January → February…; Week 1 → Week 2…</li><li><strong>Copy a value</strong> down a column.</li><li><strong>Copy a formula</strong> with references adjusting automatically: if D2 contains =B2+C2, dragging down gives =B3+C3, =B4+C4… (relative references).</li><li>Double-clicking the fill handle fills down to the end of adjacent data.</li></ul><p>Autofill saves time and reduces typing errors.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Margin",
+          "meaning": "Blank space between the content and the edge of the page."
+        },
+        {
+          "term": "Landscape",
+          "meaning": "Page orientation that is wider than it is tall."
+        },
+        {
+          "term": "Header",
+          "meaning": "Text printed at the top of every page."
+        },
+        {
+          "term": "Fill handle",
+          "meaning": "Small square at a cell's corner used for Autofill."
+        },
+        {
+          "term": "Relative reference",
+          "meaning": "A cell reference that changes when a formula is copied."
+        }
+      ],
+      "summary_points": [
+        "Page Layout sets margins, orientation, size, scaling and print area.",
+        "Headers and footers repeat on every page; use automatic page numbers and dates.",
+        "Always preview (Ctrl + P) before printing.",
+        "Autofill continues series and copies formulas with adjusting references."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which orientation suits a wide mark sheet with many columns?",
+          "options": [
+            "Landscape",
+            "Portrait",
+            "Vertical",
+            "Square"
+          ],
+          "answer": "Landscape",
+          "explanation": "Wider page."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Page numbers are usually placed in the:",
+          "options": [
+            "footer",
+            "formula bar",
+            "name box",
+            "cell A1 only"
+          ],
+          "answer": "footer",
+          "explanation": "Bottom of page."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Typing Monday and dragging the fill handle can produce Tuesday, Wednesday and so on.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Autofill series."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Shortcut to open print preview?",
+          "options": [],
+          "answer": "Ctrl + P",
+          "explanation": "Print."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If D2 contains =B2+C2 and you autofill to D3, D3 will contain:",
+          "options": [
+            "=B3+C3",
+            "=B2+C2",
+            "=B4+C4",
+            "=D2+D3"
+          ],
+          "answer": "=B3+C3",
+          "explanation": "Relative references."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Page Setup, Headers and Autofill",
+      "description": "Ten BECE-style questions on printing preparation and Autofill.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which tab contains Margins and Orientation?",
+          "options": [
+            "Page Layout",
+            "Insert",
+            "Formulas",
+            "Review"
+          ],
+          "answer": "Page Layout",
+          "explanation": "Page setup.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which margin setting fits the most data on a page?",
+          "options": [
+            "Narrow",
+            "Wide",
+            "Normal",
+            "Mirrored only"
+          ],
+          "answer": "Narrow",
+          "explanation": "Less blank space.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Your table prints with the last two columns on a second page. What is the best fix?",
+          "options": [
+            "Use Landscape and Scale to Fit all columns on one page",
+            "Delete the columns",
+            "Use larger fonts",
+            "Print twice"
+          ],
+          "answer": "Use Landscape and Scale to Fit all columns on one page",
+          "explanation": "Fit width.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which feature prints only a selected part of a worksheet?",
+          "options": [
+            "Set Print Area",
+            "Wrap Text",
+            "Merge & Center",
+            "Autofill"
+          ],
+          "answer": "Set Print Area",
+          "explanation": "Limits printing.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where should the school's name appear on every printed page of a report?",
+          "options": [
+            "Header",
+            "Footer only",
+            "Name Box",
+            "Status bar"
+          ],
+          "answer": "Header",
+          "explanation": "Top of every page.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why insert an automatic Page Number field rather than typing \"1\"?",
+          "options": [
+            "It updates correctly on every page",
+            "It changes the font",
+            "It deletes blank pages",
+            "It hides the footer"
+          ],
+          "answer": "It updates correctly on every page",
+          "explanation": "Automatic field.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You type 5 in A1 and 10 in A2, select both and drag the fill handle to A5. What appears in A5?",
+          "options": [
+            "25",
+            "15",
+            "20",
+            "10"
+          ],
+          "answer": "25",
+          "explanation": "Series 5, 10, 15, 20, 25.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The small square at the bottom-right corner of the active cell is the:",
+          "options": [
+            "fill handle",
+            "name box",
+            "scroll bar",
+            "sheet tab"
+          ],
+          "answer": "fill handle",
+          "explanation": "Autofill.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Autofill can copy a formula down a column with references changing for each row.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Relative references.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.2.3.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Your class teacher has a 12-column attendance sheet for 40 pupils to print. (a) Describe how to set landscape orientation and narrow margins, and make all columns fit on one page width. (b) Describe how to add a header with the school name and a footer with \"Page X of Y\" and the date. (c) Explain how to use Autofill to enter Week 1 to Week 12 across the column headings and to number pupils 1 to 40. (d) Why should you use print preview before printing?",
+          "options": [],
+          "answer": "(a) Page Layout → Orientation → Landscape; Margins → Narrow; Scale to Fit → Width: 1 page (or File → Print → Fit All Columns on One Page). (b) Insert → Header & Footer; click the centre header section and type the school name; go to the footer, click a section and use Page Number, type \" of \", then Number of Pages; in another footer section insert Current Date; click a cell to exit. (c) Type \"Week 1\" in the first heading cell, then drag the fill handle right across 12 cells to get Week 2 … Week 12. Type 1 and 2 in the first two number cells, select both and drag (or double-click) the fill handle down to 40. (d) To check layout – that columns are not cut off, headers/footers appear and the number of pages is correct – saving paper and ink.",
+          "explanation": "Accurate page setup, header/footer and Autofill steps.",
+          "difficulty": "hard",
+          "keywords": [
+            "Landscape",
+            "Narrow margins",
+            "Fit to one page",
+            "Header & Footer",
+            "Page Number",
+            "Number of Pages",
+            "fill handle",
+            "series",
+            "print preview"
+          ],
+          "indicator_code": "JHS1.2.3.2.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Tall page orientation:",
+        "options": [
+          "portrait",
+          "landscape",
+          "panorama",
+          "wide"
+        ],
+        "answer": "portrait",
+        "explanation": "Vertical.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Text at the bottom of every printed page:",
+        "options": [
+          "footer",
+          "header",
+          "title",
+          "caption"
+        ],
+        "answer": "footer",
+        "explanation": "Bottom.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Typing January and autofilling gives next:",
+        "options": [
+          "February",
+          "January",
+          "December",
+          "Monday"
+        ],
+        "answer": "February",
+        "explanation": "Month series.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Series after 2, 4, 6 with Autofill?",
+        "options": [],
+        "answer": "8",
+        "explanation": "Step of 2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Usual paper size in Ghanaian schools?",
+        "options": [],
+        "answer": "A4",
+        "explanation": "Standard size.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Headers appear only on the first page.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Every page.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Print preview helps save paper.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Check before printing.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "E2 contains =C2*D2. After autofilling down to E5, what formula is in E5?",
+        "options": [],
+        "answer": "=C5*D5",
+        "explanation": "Relative references.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

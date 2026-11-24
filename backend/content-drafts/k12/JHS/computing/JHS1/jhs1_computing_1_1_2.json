@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_1_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 1",
+    "topic_title": "The Windows desktop and file management",
+    "content_standard_code": "JHS1.1.1.2",
+    "indicator_codes": [
+      "JHS1.1.1.2.1",
+      "JHS1.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 33–33)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:47:06.014Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "The Windows Desktop and File Management",
+      "description": "Explore the latest Windows operating system's Start menu, taskbar and Settings, and practise managing files, folders and user accounts.",
+      "objectives": [
+        "Identify parts of the Windows desktop: Start menu, taskbar, icons, notification area.",
+        "Create, rename, move, copy and delete files and folders.",
+        "Recognise common file types by their extensions.",
+        "Explain user accounts and set up a secure account."
+      ],
+      "chunks": [
+        {
+          "heading": "The Windows desktop",
+          "paragraphs": [
+            "<p>An <strong>operating system (OS)</strong> manages the computer's hardware and software. Microsoft Windows is widely used in Ghanaian schools and offices; recent versions such as Windows 11 have:</p><ul><li><strong>Start menu:</strong> opened with the Windows button; shows pinned apps, a search box, recommended files and the power button.</li><li><strong>Taskbar:</strong> bar (usually at the bottom) showing the Start button, search, open apps and the notification area (clock, Wi-Fi, volume, battery).</li><li><strong>Desktop icons:</strong> shortcuts such as This PC and Recycle Bin.</li><li><strong>Settings app:</strong> personalisation (wallpaper, themes), network, accounts, updates.</li><li><strong>Snap layouts:</strong> arrange several windows side by side.</li></ul><p>To shut down safely: Start → Power → Shut down. Never just pull the plug, as files may be damaged.</p>"
+          ]
+        },
+        {
+          "heading": "Files and folders",
+          "paragraphs": [
+            "<p>A <strong>file</strong> is a named collection of data (a document, picture, song). A <strong>folder</strong> holds files and other folders (subfolders) to keep them organised. Files are managed in <strong>File Explorer</strong>.</p><p>Common tasks:</p><ul><li><strong>Create a folder:</strong> right-click → New → Folder, then type a name.</li><li><strong>Rename:</strong> select → F2 (or right-click → Rename).</li><li><strong>Copy:</strong> Ctrl + C, then <strong>Paste:</strong> Ctrl + V (the original stays).</li><li><strong>Move/Cut:</strong> Ctrl + X, then Ctrl + V (the original is removed).</li><li><strong>Delete:</strong> Delete key – the file goes to the <strong>Recycle Bin</strong>, from which it can be restored until the bin is emptied.</li><li><strong>Search</strong> for a file by name in File Explorer.</li></ul><p>A <strong>path</strong> shows where a file is, e.g. This PC › Documents › JHS1 › Computing › Project.docx.</p>"
+          ]
+        },
+        {
+          "heading": "File types and good organisation",
+          "paragraphs": [
+            "<table><tr><th>Extension</th><th>Type</th></tr><tr><td>.docx</td><td>Word document</td></tr><tr><td>.xlsx</td><td>Excel spreadsheet</td></tr><tr><td>.pptx</td><td>PowerPoint presentation</td></tr><tr><td>.pdf</td><td>Portable Document Format</td></tr><tr><td>.jpg / .png</td><td>Images</td></tr><tr><td>.mp3 / .mp4</td><td>Audio / video</td></tr><tr><td>.exe</td><td>Program (be careful – could be harmful if from an unknown source)</td></tr></table><p>Good practice: use clear names (e.g. <em>Science_Project_Term1</em>), group files by subject or term, avoid saving everything on the desktop, and back up important files.</p>"
+          ]
+        },
+        {
+          "heading": "Users and accounts",
+          "paragraphs": [
+            "<p>Windows allows several <strong>user accounts</strong> on one computer, each with its own files and settings.</p><ul><li><strong>Administrator account:</strong> can install software and change settings for everyone.</li><li><strong>Standard account:</strong> can use apps and change own settings; safer for daily use.</li></ul><p>Accounts are managed in Settings → Accounts. Protect your account with a strong password or PIN (mix of letters, numbers and symbols; do not share it), and <strong>lock</strong> the computer (Windows key + L) when you step away.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Operating system",
+          "meaning": "Software that manages hardware and runs other programs."
+        },
+        {
+          "term": "Taskbar",
+          "meaning": "Bar showing the Start button, open apps and notifications."
+        },
+        {
+          "term": "Folder",
+          "meaning": "A container for files and subfolders."
+        },
+        {
+          "term": "File extension",
+          "meaning": "Letters after the dot showing a file's type, e.g. .docx."
+        },
+        {
+          "term": "Recycle Bin",
+          "meaning": "Temporary store for deleted files, which can be restored."
+        }
+      ],
+      "summary_points": [
+        "Windows has a Start menu, taskbar, desktop icons and Settings.",
+        "Copy (Ctrl + C), cut (Ctrl + X), paste (Ctrl + V), rename (F2), delete to the Recycle Bin.",
+        "Extensions show file types; name and organise files clearly.",
+        "Use separate accounts, strong passwords, and lock the computer."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which keyboard shortcut copies a selected file?",
+          "options": [
+            "Ctrl + C",
+            "Ctrl + V",
+            "Ctrl + X",
+            "Ctrl + Z"
+          ],
+          "answer": "Ctrl + C",
+          "explanation": "Copy."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where do deleted files go first in Windows?",
+          "options": [
+            "Recycle Bin",
+            "Start menu",
+            "Taskbar",
+            "Control key"
+          ],
+          "answer": "Recycle Bin",
+          "explanation": "Can be restored."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A file with extension .xlsx is a spreadsheet.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Excel."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which key renames a selected file?",
+          "options": [],
+          "answer": "F2",
+          "explanation": "Shortcut."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which account type can install software for all users?",
+          "options": [
+            "Administrator",
+            "Standard",
+            "Guest",
+            "Visitor"
+          ],
+          "answer": "Administrator",
+          "explanation": "Full rights."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Windows and File Management",
+      "description": "Ten BECE-style questions on the Windows interface, files, folders and accounts.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "The clock, Wi-Fi and volume icons are usually found in the:",
+          "options": [
+            "notification area of the taskbar",
+            "Recycle Bin",
+            "File Explorer address bar",
+            "Start menu power button"
+          ],
+          "answer": "notification area of the taskbar",
+          "explanation": "System tray.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which app is used to change the desktop wallpaper in recent Windows versions?",
+          "options": [
+            "Settings",
+            "Calculator",
+            "Notepad",
+            "Paint 3D"
+          ],
+          "answer": "Settings",
+          "explanation": "Personalisation.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the correct way to switch off a computer?",
+          "options": [
+            "Start → Power → Shut down",
+            "Pull out the plug",
+            "Press the monitor button",
+            "Close the curtains"
+          ],
+          "answer": "Start → Power → Shut down",
+          "explanation": "Avoids file damage.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which feature lets you arrange two windows side by side quickly?",
+          "options": [
+            "Snap layouts",
+            "Recycle Bin",
+            "Disk cache",
+            "Barcode"
+          ],
+          "answer": "Snap layouts",
+          "explanation": "Window management.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "You want to move a file from Desktop to Documents. Which sequence is correct?",
+          "options": [
+            "Ctrl + X, open Documents, Ctrl + V",
+            "Ctrl + C, then delete Documents",
+            "Ctrl + Z twice",
+            "F2, then Enter"
+          ],
+          "answer": "Ctrl + X, open Documents, Ctrl + V",
+          "explanation": "Cut and paste.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which file name is best for organising schoolwork?",
+          "options": [
+            "Maths_Homework_Week3",
+            "asdfgh",
+            "New file (12)",
+            "doc"
+          ],
+          "answer": "Maths_Homework_Week3",
+          "explanation": "Clear and descriptive.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A file named \"report.pdf\" is most likely a:",
+          "options": [
+            "Portable Document Format file",
+            "spreadsheet",
+            "music file",
+            "program"
+          ],
+          "answer": "Portable Document Format file",
+          "explanation": "Extension .pdf.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is a standard account safer than an administrator account for daily use?",
+          "options": [
+            "It cannot install software or change system settings without permission",
+            "It has no password",
+            "It deletes viruses automatically",
+            "It is faster"
+          ],
+          "answer": "It cannot install software or change system settings without permission",
+          "explanation": "Limits damage.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Files deleted to the Recycle Bin can be restored before the bin is emptied.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Restore option.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name and state the function of four parts of the Windows desktop. (b) Describe the steps to create a folder named \"JHS1 Projects\" in Documents, copy a file called Essay.docx into it, and rename the copy to Essay_Final.docx. (c) Explain the difference between copying and moving a file. (d) Give three rules for keeping a user account secure.",
+          "options": [],
+          "answer": "(a) Start menu – opens apps, search and power options; taskbar – shows open apps and quick launch; notification area – shows time, network, volume, battery; desktop icons – shortcuts such as This PC and Recycle Bin; Settings – changes system options. (b) Open File Explorer → Documents; right-click an empty area → New → Folder; type \"JHS1 Projects\" and press Enter. Locate Essay.docx, select it and press Ctrl + C; open the JHS1 Projects folder and press Ctrl + V. Select the copy, press F2, type Essay_Final.docx and press Enter. (c) Copying (Ctrl + C, Ctrl + V) creates a duplicate and leaves the original in place; moving (Ctrl + X, Ctrl + V) transfers the file so it no longer remains in the original location. (d) Use a strong password/PIN with letters, numbers and symbols; never share it; lock the computer (Windows + L) when away; use a standard account for daily work; sign out on shared computers.",
+          "explanation": "Correct parts, ordered steps and security rules.",
+          "difficulty": "hard",
+          "keywords": [
+            "Start menu",
+            "taskbar",
+            "New Folder",
+            "Ctrl+C",
+            "Ctrl+V",
+            "F2 rename",
+            "copy vs move",
+            "strong password",
+            "lock"
+          ],
+          "indicator_code": "JHS1.1.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Shortcut to paste:",
+        "options": [
+          "Ctrl + V",
+          "Ctrl + P",
+          "Ctrl + C",
+          "Ctrl + A"
+        ],
+        "answer": "Ctrl + V",
+        "explanation": "Paste.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Shortcut to lock a Windows computer:",
+        "options": [
+          "Windows + L",
+          "Ctrl + L",
+          "Alt + F4",
+          "Shift + L"
+        ],
+        "answer": "Windows + L",
+        "explanation": "Lock screen.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Extension for a PowerPoint file:",
+        "options": [
+          ".pptx",
+          ".docx",
+          ".xlsx",
+          ".mp3"
+        ],
+        "answer": ".pptx",
+        "explanation": "Presentation.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Program used to browse files and folders?",
+        "options": [],
+        "answer": "File Explorer",
+        "explanation": "Windows file manager.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Shortcut to cut?",
+        "options": [],
+        "answer": "Ctrl + X",
+        "explanation": "Cut.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Windows is an operating system.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "System software.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "It is safe to open .exe files from unknown emails.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "May be malware.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Kofi accidentally deleted his project file. What should he do first?",
+        "options": [],
+        "answer": "Open the Recycle Bin, find the file and restore it",
+        "explanation": "Recovery.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

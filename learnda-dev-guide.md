@@ -123,17 +123,22 @@ SHS uses **Core Subjects + Learning Area / Pathway Subjects**.
 
 ---
 
-### 4.1 Kindergarten (KG1–KG2) – Learning Areas
+### 4.1 Kindergarten (KG1–KG2) – Thematic Units
 
-| Slug                    | Display Name                |
-| ----------------------- | --------------------------- |
-| `language_literacy`     | Language and Literacy       |
-| `numeracy`              | Numeracy                    |
-| `environmental_studies` | Environmental Studies       |
-| `creative_arts`         | Creative Arts               |
-| `physical_development`  | Physical Development        |
-| `owop`                  | Our World, Our People       |
-| `rme`                   | Religious & Moral Education |
+KG follows the NaCCA integrated thematic curriculum (2019): seven themes, each
+mixing Language & Literacy, Numeracy, Creative Arts and Our World Our People.
+The themes are KG's learning units (`learning_type` stays `LEARNING_AREA`), and
+each is taught in a fixed term (Term 1: themes 1–2; Term 2: 3–5; Term 3: 6–7).
+
+| Slug                  | Display Name        |
+| --------------------- | ------------------- |
+| `all_about_me`        | All About Me        |
+| `my_family`           | My Family           |
+| `values_beliefs`      | Values and Beliefs  |
+| `my_local_community`  | My Local Community  |
+| `my_nation_ghana`     | My Nation Ghana     |
+| `all_around_us`       | All Around Us       |
+| `my_global_community` | My Global Community |
 
 Rules:
 
@@ -595,7 +600,7 @@ All overrides must be logged with reason.
 | -------------- | -- | -------- | ---------- | ----------- |
 | Exams          | ❌  | ⚠️ Light  | ✅          | ✅           |
 | Quizzes        | ❌  | ✅        | ✅          | ✅           |
-| Community      | ❌  | ❌        | ⚠️ Limited  | ⚠️ Limited   |
+| Community      | ❌  | ⚠️ Limited | ⚠️ Limited  | ⚠️ Limited   |
 | Messaging      | ❌  | ❌        | ❌          | ⚠️ Optional  |
 | Audio Lessons  | ✅  | ✅        | ✅          | ✅           |
 | Animations     | ✅  | ✅        | ✅          | ✅           |

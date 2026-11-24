@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_computing_6_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 2",
+    "topic_title": "Network Overview",
+    "content_standard_code": "B5.6.1.1",
+    "indicator_codes": [
+      "B5.6.1.1.1",
+      "B5.6.1.1.2",
+      "B5.6.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 42–42)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T14:23:52.223Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Networks and the Internet",
+      "description": "Understand what a computer network is, the types of networks, what the Internet is, and how information travels across the Internet from one device to another.",
+      "objectives": [
+        "Explain what a computer network is and give examples.",
+        "Name types of networks such as LAN and WAN.",
+        "Explain what the Internet is.",
+        "Describe in simple steps how the Internet works."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a network?",
+          "paragraphs": [
+            "<p>A <strong>computer network</strong> is two or more computers or devices connected so they can share information and resources such as printers, files and an internet connection. They connect with <strong>cables</strong> or <strong>wirelessly</strong> (Wi-Fi, Bluetooth, mobile signals).</p><ul><li><strong>PAN</strong> (Personal Area Network) – your phone linked to wireless earphones.</li><li><strong>LAN</strong> (Local Area Network) – computers in one school ICT lab sharing a printer.</li><li><strong>MAN</strong> (Metropolitan Area Network) – networks across a city such as Kumasi.</li><li><strong>WAN</strong> (Wide Area Network) – networks across countries; the biggest WAN is the Internet.</li></ul>"
+          ]
+        },
+        {
+          "heading": "What is the Internet?",
+          "paragraphs": [
+            "<p>The <strong>Internet</strong> is a worldwide network of networks. It joins millions of computers, phones and servers so people can share information everywhere. It gives us the <strong>World Wide Web</strong> (web pages), <strong>email</strong>, video calls, online learning, mobile banking and social media.</p><p>We connect through an <strong>Internet Service Provider (ISP)</strong> – for example a mobile network company that sells data bundles.</p>"
+          ]
+        },
+        {
+          "heading": "How the Internet works",
+          "paragraphs": [
+            "<ol><li>You type a web address in your phone's browser.</li><li>Your request goes to your <strong>ISP</strong> through the mobile mast or Wi-Fi <strong>router</strong>.</li><li>Every device has an <strong>IP address</strong> – a number like a house address – so the request knows where to go.</li><li>The request travels through cables, including <strong>undersea fibre-optic cables</strong> that land on Ghana's coast, to the <strong>server</strong> (a powerful computer that stores the website).</li><li>The server breaks the page into small <strong>packets</strong> and sends them back.</li><li>Your device puts the packets together and shows the page.</li></ol><p>All this happens in a second or two, following agreed rules called <strong>protocols</strong> (e.g. TCP/IP).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "network",
+          "meaning": "connected devices that share information and resources"
+        },
+        {
+          "term": "LAN",
+          "meaning": "a network in a small area such as a school or office"
+        },
+        {
+          "term": "WAN",
+          "meaning": "a network covering a large area such as countries"
+        },
+        {
+          "term": "Internet",
+          "meaning": "a worldwide network of networks"
+        },
+        {
+          "term": "ISP",
+          "meaning": "a company that provides internet connection"
+        },
+        {
+          "term": "server",
+          "meaning": "a powerful computer that stores and sends out websites or files"
+        },
+        {
+          "term": "IP address",
+          "meaning": "a number that identifies a device on a network"
+        }
+      ],
+      "summary_points": [
+        "A network connects devices to share information and resources.",
+        "PAN, LAN, MAN and WAN differ by the area they cover.",
+        "The Internet is the largest WAN – a network of networks.",
+        "Requests travel through the ISP to servers and come back as packets."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Computers in one school lab linked together form a:",
+          "options": [
+            "LAN",
+            "WAN",
+            "MAN",
+            "ISP"
+          ],
+          "answer": "LAN",
+          "explanation": "Local area."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The Internet is a network of networks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That is its definition."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What does ISP stand for?",
+          "options": [],
+          "answer": "Internet Service Provider",
+          "explanation": "ISP."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A powerful computer that stores websites is a:",
+          "options": [
+            "server",
+            "mouse",
+            "router cable",
+            "monitor"
+          ],
+          "answer": "server",
+          "explanation": "Server."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Networks and the Internet",
+      "description": "Nine questions on networks, the Internet and how it works.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do schools connect their computers in a network?",
+          "options": [
+            "To share files, printers and internet",
+            "To make computers heavier",
+            "To stop pupils typing",
+            "To save paper only"
+          ],
+          "answer": "To share files, printers and internet",
+          "explanation": "Networks share resources.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A phone connected to wireless earphones by Bluetooth makes a:",
+          "options": [
+            "PAN",
+            "WAN",
+            "MAN",
+            "LAN"
+          ],
+          "answer": "PAN",
+          "explanation": "Personal area network.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Devices in a network can be connected without cables, using Wi-Fi.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Wireless networks exist.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When you open a web page, the page is sent back to you in small pieces called:",
+          "options": [
+            "packets",
+            "pixels",
+            "folders",
+            "slides"
+          ],
+          "answer": "packets",
+          "explanation": "Data travels as packets.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What helps a request find the right device on the Internet, like a house address?",
+          "options": [
+            "IP address",
+            "Wallpaper",
+            "Font",
+            "Password"
+          ],
+          "answer": "IP address",
+          "explanation": "Each device has an IP address.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Describe in three simple steps what happens when you open a website on your phone.",
+          "options": [],
+          "answer": "The phone sends the request through the ISP (mast or router); the request travels to the server that stores the website using its IP address; the server sends the page back in packets and the phone shows it.",
+          "explanation": "Request → ISP → server → packets back.",
+          "difficulty": "hard",
+          "keywords": [
+            "isp",
+            "server",
+            "request",
+            "packets"
+          ],
+          "indicator_code": "B5.6.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best definition of the Internet?",
+          "options": [
+            "A worldwide network of computer networks",
+            "A single computer in Accra",
+            "A word-processing program",
+            "A type of printer"
+          ],
+          "answer": "A worldwide network of computer networks",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which service is NOT available through the Internet?",
+          "options": [
+            "Fixing a broken bone by itself",
+            "Email",
+            "Video calls",
+            "Online lessons"
+          ],
+          "answer": "Fixing a broken bone by itself",
+          "explanation": "The others are internet services.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.1.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The Internet is the biggest Wide Area Network.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It spans the world.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "LAN stands for Local … Network.",
+        "options": [
+          "Area",
+          "Access",
+          "Application",
+          "Address"
+        ],
+        "answer": "Area",
+        "explanation": "Local Area Network.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A WAN covers a smaller area than a LAN.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "WAN is wider.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Rules that devices follow to communicate are:",
+        "options": [
+          "protocols",
+          "themes",
+          "fonts",
+          "formulas"
+        ],
+        "answer": "protocols",
+        "explanation": "e.g. TCP/IP.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which network covers a whole city? (three letters)",
+        "options": [],
+        "answer": "MAN",
+        "explanation": "Metropolitan Area Network.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Undersea cables carry internet data to Ghana.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Fibre-optic cables land on the coast.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Device in a home that creates Wi-Fi:",
+        "options": [
+          "router",
+          "printer",
+          "scanner",
+          "speaker"
+        ],
+        "answer": "router",
+        "explanation": "Router.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Your data bundle is finished, so no websites load. Which link is missing?",
+        "options": [
+          "Connection through the ISP",
+          "The keyboard",
+          "The wallpaper",
+          "The speaker"
+        ],
+        "answer": "Connection through the ISP",
+        "explanation": "The ISP provides access.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Banks in Accra, London and New York linked together form a:",
+        "options": [
+          "WAN",
+          "PAN",
+          "LAN",
+          "Bluetooth"
+        ],
+        "answer": "WAN",
+        "explanation": "Across countries.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

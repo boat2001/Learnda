@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_4_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Ratios",
+    "content_standard_code": "B6.1.4.1",
+    "indicator_codes": [
+      "B6.1.4.1.1",
+      "B6.1.4.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 155–156)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 6 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-6-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:58:57.384Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Ratios",
+      "description": "Use objects and pictures to understand a ratio as a comparison showing how many times one quantity fits into another, write ratios in equivalent and simplest forms, and compare and order ratios.",
+      "objectives": [
+        "Explain a ratio as a comparison of two quantities.",
+        "Model ratios with objects and pictures.",
+        "Write equivalent ratios and simplify ratios.",
+        "Compare and order ratios."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a ratio?",
+          "paragraphs": [
+            "<p>A <strong>ratio</strong> compares two quantities of the same kind. It shows how many times one quantity contains another.</p><p>In a bowl there are 6 oranges and 2 mangoes. The ratio of oranges to mangoes is <strong>6 : 2</strong> (read 'six to two'). There are 3 times as many oranges as mangoes, so the ratio simplifies to <strong>3 : 1</strong>.</p><p>Order matters: mangoes to oranges is 2 : 6 = 1 : 3.</p><p>Picture model: ●●● ● | ●●● ● – for every 3 oranges there is 1 mango.</p>"
+          ]
+        },
+        {
+          "heading": "Equivalent ratios and simplest form",
+          "paragraphs": [
+            "<p>Multiply or divide both parts by the same number to get equivalent ratios:</p><p>$2 : 3 = 4 : 6 = 6 : 9 = 10 : 15$.</p><p>To <strong>simplify</strong>, divide both parts by their HCF:</p><ul><li>$12 : 18$ → HCF 6 → <strong>2 : 3</strong></li><li>$45 : 30$ → HCF 15 → <strong>3 : 2</strong></li><li>40 cm : 2 m → change to the same unit: 40 cm : 200 cm → <strong>1 : 5</strong></li></ul><p>Ratios can also be written as fractions: 3 : 4 is like $\\tfrac{3}{4}$ – the first quantity is three-quarters of the second.</p>"
+          ]
+        },
+        {
+          "heading": "Comparing and ordering ratios",
+          "paragraphs": [
+            "<p>To compare, make the second terms the same (or turn each into a fraction or decimal).</p><p>Which is stronger orange drink: concentrate to water 2 : 5 or 3 : 8? $\\tfrac{2}{5} = 0.4$ and $\\tfrac{3}{8} = 0.375$. So 2 : 5 is stronger.</p><p>Order 1 : 2, 3 : 4, 2 : 5: → 0.5, 0.75, 0.4 → <strong>2 : 5, 1 : 2, 3 : 4</strong>.</p><p>Example: In a class of 36, boys : girls = 4 : 5. There are 9 parts, each part is 4 learners → 16 boys, 20 girls.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "ratio",
+          "meaning": "a comparison of two quantities, written a : b"
+        },
+        {
+          "term": "term",
+          "meaning": "each number in a ratio"
+        },
+        {
+          "term": "equivalent ratios",
+          "meaning": "ratios that show the same comparison, e.g. 1 : 2 and 3 : 6"
+        },
+        {
+          "term": "simplest form",
+          "meaning": "a ratio whose terms have no common factor except 1"
+        },
+        {
+          "term": "part",
+          "meaning": "one share when a quantity is divided in a ratio"
+        }
+      ],
+      "summary_points": [
+        "A ratio compares quantities: 6 : 2 means 6 for every 2.",
+        "Order matters: a : b is not b : a.",
+        "Multiply or divide both terms by the same number for equivalent ratios.",
+        "Simplify by dividing by the HCF; use the same units first.",
+        "Compare ratios by turning them into fractions or decimals."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify 15 : 20.",
+          "options": [
+            "3 : 4",
+            "4 : 3",
+            "5 : 4",
+            "1 : 5"
+          ],
+          "answer": "3 : 4",
+          "explanation": "÷ 5."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which ratio is equivalent to 3 : 5?",
+          "options": [
+            "9 : 15",
+            "5 : 3",
+            "6 : 8",
+            "3 : 10"
+          ],
+          "answer": "9 : 15",
+          "explanation": "× 3."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The ratio of 2 hours to 30 minutes is 4 : 1.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "120 : 30."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "There are 8 boys and 12 girls. Write girls : boys in simplest form.",
+          "options": [],
+          "answer": "3 : 2",
+          "explanation": "12 : 8 ÷ 4."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Ratios",
+      "description": "Ten questions on ratios: modelling, equivalent forms, simplifying, comparing and ordering.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A bag has 10 red and 5 blue beads. How many times as many red as blue?",
+          "options": [
+            "2",
+            "5",
+            "10",
+            "15"
+          ],
+          "answer": "2",
+          "explanation": "10 : 5 = 2 : 1.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A picture shows ■■■□ ■■■□. What is the ratio of shaded to unshaded squares?",
+          "options": [
+            "3 : 1",
+            "1 : 3",
+            "6 : 8",
+            "3 : 4"
+          ],
+          "answer": "3 : 1",
+          "explanation": "6 : 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The ratio 4 : 7 is the same as 7 : 4.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Order matters.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A recipe uses 2 cups of rice for every 3 cups of water. How many cups of water for 8 cups of rice?",
+          "options": [
+            "12",
+            "10",
+            "9",
+            "16"
+          ],
+          "answer": "12",
+          "explanation": "2 : 3 = 8 : 12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify 36 : 24.",
+          "options": [
+            "3 : 2",
+            "2 : 3",
+            "6 : 4",
+            "9 : 6"
+          ],
+          "answer": "3 : 2",
+          "explanation": "÷ 12.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify 50 pesewas : GH₵2.",
+          "options": [
+            "1 : 4",
+            "25 : 1",
+            "50 : 2",
+            "1 : 40"
+          ],
+          "answer": "1 : 4",
+          "explanation": "50 : 200.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which ratio is greatest?",
+          "options": [
+            "5 : 6",
+            "3 : 4",
+            "2 : 3",
+            "1 : 2"
+          ],
+          "answer": "5 : 6",
+          "explanation": "0.83, 0.75, 0.67, 0.5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Paint A mixes blue : white as 3 : 5, paint B as 2 : 3. Which is darker blue?",
+          "options": [
+            "Paint B",
+            "Paint A",
+            "Same",
+            "Cannot tell"
+          ],
+          "answer": "Paint B",
+          "explanation": "2/3 = 0.67 > 3/5 = 0.6.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "1 : 3, 2 : 6 and 5 : 15 are all equivalent.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "All simplify to 1 : 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "In a school choir there are 24 girls and 16 boys. (a) Write the ratio of girls to boys and simplify it; explain what it means. (b) Write two equivalent ratios. (c) Another choir has girls : boys = 5 : 4. Which choir has the greater proportion of girls? Show your working.",
+          "options": [],
+          "answer": "(a) 24 : 16 = 3 : 2 – for every 3 girls there are 2 boys (1.5 times as many girls). (b) e.g. 6 : 4, 12 : 8, 30 : 20. (c) Choir 1: 3/2 = 1.5; choir 2: 5/4 = 1.25. Choir 1 has more girls per boy (or girls are 3/5 = 60% vs 5/9 ≈ 56%), so choir 1.",
+          "explanation": "A simplified ratio with meaning, equivalents and a reasoned comparison earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "3 : 2",
+            "for every",
+            "6 : 4",
+            "1.5",
+            "1.25",
+            "choir 1"
+          ],
+          "indicator_code": "B6.1.4.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Simplify 6 : 9.",
+        "options": [
+          "2 : 3",
+          "3 : 2",
+          "1 : 3",
+          "6 : 3"
+        ],
+        "answer": "2 : 3",
+        "explanation": "÷ 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Simplify 100 : 25.",
+        "options": [
+          "4 : 1",
+          "1 : 4",
+          "5 : 1",
+          "25 : 1"
+        ],
+        "answer": "4 : 1",
+        "explanation": "÷ 25.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "1 : 4 = 3 : ?",
+        "options": [
+          "12",
+          "7",
+          "4",
+          "6"
+        ],
+        "answer": "12",
+        "explanation": "× 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Simplify 14 : 21.",
+        "options": [],
+        "answer": "2 : 3",
+        "explanation": "÷ 7.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "1 m : 25 cm in simplest form?",
+        "options": [],
+        "answer": "4 : 1",
+        "explanation": "100 : 25.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "2 : 5 is greater than 1 : 2.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "0.4 < 0.5.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Ratios compare quantities of the same kind.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Same units.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "GH₵450 is shared between Ama and Kofi in the ratio 4 : 5. How much does Kofi get?",
+        "options": [
+          "GH₵250",
+          "GH₵200",
+          "GH₵225",
+          "GH₵90"
+        ],
+        "answer": "GH₵250",
+        "explanation": "9 parts of 50; 5 × 50.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_3_2_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Adding and subtracting vectors",
+    "content_standard_code": "JHS2.3.2.2",
+    "indicator_codes": [
+      "JHS2.3.2.2.1",
+      "JHS2.3.2.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 179–180)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:49:54.178Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Adding and Subtracting Vectors",
+      "description": "Add, subtract and multiply column vectors by scalars, find vectors between points, and use vector equality.",
+      "objectives": [
+        "Add and subtract vectors in column form.",
+        "Multiply a vector by a scalar.",
+        "Find the vector between two points.",
+        "Use the meaning of equal vectors to find unknowns."
+      ],
+      "chunks": [
+        {
+          "heading": "Adding and subtracting vectors",
+          "paragraphs": [
+            "<p>Add or subtract column vectors component by component: top with top, bottom with bottom. Let $\\mathbf{a} = \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ and $\\mathbf{b} = \\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$.</p><p>$\\mathbf{a} + \\mathbf{b} = \\begin{pmatrix} 6 \\\\ 2 \\end{pmatrix}$ and $\\mathbf{a} - \\mathbf{b} = \\begin{pmatrix} -2 \\\\ 4 \\end{pmatrix}$.</p>",
+            "<p>Geometrically, $\\mathbf{a} + \\mathbf{b}$ means: follow $\\mathbf{a}$, then follow $\\mathbf{b}$ from where you finished. The order does not matter: $\\mathbf{a} + \\mathbf{b} = \\mathbf{b} + \\mathbf{a}$.</p>",
+            "<p>$-\\mathbf{b}$ has the same length as $\\mathbf{b}$ but points the opposite way, so $\\mathbf{a} - \\mathbf{b} = \\mathbf{a} + (-\\mathbf{b})$.</p>"
+          ]
+        },
+        {
+          "heading": "Scalar multiplication",
+          "paragraphs": [
+            "<p>A <strong>scalar</strong> is an ordinary number. Multiplying a vector by a scalar multiplies each component: $3\\mathbf{a} = \\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix}$.</p>",
+            "<p>$3\\mathbf{a}$ points the same way as $\\mathbf{a}$ but is 3 times as long. A negative scalar reverses the direction.</p>",
+            "<p>Combine operations in order: $2\\mathbf{a} - \\mathbf{b} = \\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix} - \\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 7 \\end{pmatrix}$.</p>"
+          ]
+        },
+        {
+          "heading": "Vectors between points",
+          "paragraphs": [
+            "<p>The vector from A to B, written $\\overrightarrow{AB}$, is found by subtracting coordinates: end minus start. From A(1, 2) to B(5, 5): $\\overrightarrow{AB} = \\begin{pmatrix} 5 - 1 \\\\ 5 - 2 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}$, with magnitude $\\sqrt{16 + 9} = 5$.</p>",
+            "<p>Going back the other way gives the negative: $\\overrightarrow{BA} = \\begin{pmatrix} -4 \\\\ -3 \\end{pmatrix}$.</p>"
+          ]
+        },
+        {
+          "heading": "Equal vectors",
+          "paragraphs": [
+            "<p>Two vectors are <strong>equal</strong> if they have the same magnitude and the same direction, which means their components are equal. They can start at different places.</p>",
+            "<p>If $\\begin{pmatrix} x + 1 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ y - 2 \\end{pmatrix}$, then $x + 1 = 5$ and $4 = y - 2$, so $x = 4$ and $y = 6$.</p>",
+            "<p>Equality lets us find an unknown vector: if $\\mathbf{p} + \\mathbf{q} = \\mathbf{r}$, then $\\mathbf{q} = \\mathbf{r} - \\mathbf{p}$.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Component",
+          "meaning": "One of the numbers in a column vector."
+        },
+        {
+          "term": "Scalar",
+          "meaning": "An ordinary number that can multiply a vector."
+        },
+        {
+          "term": "Resultant",
+          "meaning": "The single vector equal to the sum of two or more vectors."
+        },
+        {
+          "term": "Equal vectors",
+          "meaning": "Vectors with the same magnitude and direction (equal components)."
+        },
+        {
+          "term": "$\\overrightarrow{AB}$",
+          "meaning": "The vector from point A to point B."
+        }
+      ],
+      "summary_points": [
+        "Add and subtract vectors component by component.",
+        "$k\\mathbf{a}$ multiplies each component by $k$.",
+        "$\\overrightarrow{AB}$ = coordinates of B minus coordinates of A.",
+        "Equal vectors have equal components."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} + \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$.",
+          "options": [
+            "$\\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 3 \\\\ 8 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix}$",
+          "explanation": "$1 + 3 = 4$ and $2 + 4 = 6$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $4\\begin{pmatrix} -1 \\\\ 2 \\end{pmatrix}$.",
+          "options": [
+            "$\\begin{pmatrix} -4 \\\\ 8 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 3 \\\\ 6 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -4 \\\\ 2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 4 \\\\ 8 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} -4 \\\\ 8 \\end{pmatrix}$",
+          "explanation": "Multiply each component by 4."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The components are in different positions, so the vectors point in different directions."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find $\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix} - \\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}$.",
+          "options": [],
+          "answer": "$\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$",
+          "explanation": "$5 - 2 = 3$ and $1 - (-3) = 4$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $\\begin{pmatrix} a \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ b \\end{pmatrix}$, find $a$ and $b$.",
+          "options": [
+            "$a = 7$, $b = 3$",
+            "$a = 3$, $b = 7$",
+            "$a = 10$, $b = 10$",
+            "$a = 4$, $b = 4$"
+          ],
+          "answer": "$a = 7$, $b = 3$",
+          "explanation": "Equal vectors have equal components."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Vectors",
+      "description": "Ten questions on vector arithmetic and vector equality.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "If $\\mathbf{a} = \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ and $\\mathbf{b} = \\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$, find $\\mathbf{a} + \\mathbf{b}$.",
+          "options": [
+            "$\\begin{pmatrix} 6 \\\\ 2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 6 \\\\ 4 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -2 \\\\ 4 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 8 \\\\ -3 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 6 \\\\ 2 \\end{pmatrix}$",
+          "explanation": "$2 + 4 = 6$ and $3 + (-1) = 2$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "With the same $\\mathbf{a}$ and $\\mathbf{b}$, find $\\mathbf{a} - \\mathbf{b}$.",
+          "options": [
+            "$\\begin{pmatrix} -2 \\\\ 4 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 2 \\\\ -4 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -2 \\\\ 2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 6 \\\\ 2 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} -2 \\\\ 4 \\end{pmatrix}$",
+          "explanation": "$2 - 4 = -2$ and $3 - (-1) = 4$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $\\mathbf{a} = \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$, find $3\\mathbf{a}$.",
+          "options": [
+            "$\\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 5 \\\\ 6 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 6 \\\\ 3 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 2 \\\\ 9 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 6 \\\\ 9 \\end{pmatrix}$",
+          "explanation": "Multiply each component by 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "With $\\mathbf{a} = \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ and $\\mathbf{b} = \\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$, find $2\\mathbf{a} - \\mathbf{b}$.",
+          "options": [
+            "$\\begin{pmatrix} 0 \\\\ 7 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 0 \\\\ 5 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 8 \\\\ 5 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -2 \\\\ 7 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 0 \\\\ 7 \\end{pmatrix}$",
+          "explanation": "$\\begin{pmatrix} 4 \\\\ 6 \\end{pmatrix} - \\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $\\overrightarrow{AB}$ for A(1, 2) and B(5, 5).",
+          "options": [
+            "$\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 6 \\\\ 7 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -4 \\\\ -3 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}$",
+          "explanation": "End minus start: $5 - 1 = 4$, $5 - 2 = 3$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Equal vectors have the same magnitude and the same direction.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That is the definition of equal vectors.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $\\begin{pmatrix} x + 1 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ y - 2 \\end{pmatrix}$, find $x$ and $y$.",
+          "options": [
+            "$x = 4$, $y = 6$",
+            "$x = 6$, $y = 2$",
+            "$x = 5$, $y = 4$",
+            "$x = 4$, $y = 2$"
+          ],
+          "answer": "$x = 4$, $y = 6$",
+          "explanation": "$x + 1 = 5$ and $y - 2 = 4$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If $\\mathbf{p} = \\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$ and $\\mathbf{p} + \\mathbf{q} = \\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix}$, find $\\mathbf{q}$.",
+          "options": [
+            "$\\begin{pmatrix} -2 \\\\ 7 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 2 \\\\ -7 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -2 \\\\ 3 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} -2 \\\\ 7 \\end{pmatrix}$",
+          "explanation": "$\\mathbf{q} = \\begin{pmatrix} 1 - 3 \\\\ 5 - (-2) \\end{pmatrix}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which vector is equal to $\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix}$?",
+          "options": [
+            "The vector from (1, 1) to (3, −2)",
+            "The vector from (3, −2) to (1, 1)",
+            "The vector from (0, 0) to (−3, 2)",
+            "The vector from (2, 2) to (5, 0)"
+          ],
+          "answer": "The vector from (1, 1) to (3, −2)",
+          "explanation": "$3 - 1 = 2$ and $-2 - 1 = -3$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.2.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A canoe moves with velocity $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ km per hour for 2 hours, then $\\begin{pmatrix} -1 \\\\ 2 \\end{pmatrix}$ km per hour for 3 hours. (a) Find each displacement. (b) Find the total displacement. (c) How far is the canoe from its start, to 1 decimal place?",
+          "options": [],
+          "answer": "(a) $2\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}$ and $3\\begin{pmatrix} -1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} -3 \\\\ 6 \\end{pmatrix}$. (b) $\\begin{pmatrix} 3 \\\\ 14 \\end{pmatrix}$. (c) $\\sqrt{9 + 196} = \\sqrt{205} \\approx 14.3$ km.",
+          "explanation": "Scalar multiplication gives each stage; add, then find the magnitude.",
+          "difficulty": "hard",
+          "keywords": [
+            "(6, 8)",
+            "(−3, 6)",
+            "(3, 14)",
+            "√205 ≈ 14.3 km"
+          ],
+          "indicator_code": "JHS2.3.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Find $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix} + \\begin{pmatrix} 0 \\\\ 2 \\end{pmatrix}$.",
+        "options": [
+          "$\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$"
+        ],
+        "answer": "$\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}$",
+        "explanation": "Add component by component.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Find $-\\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}$.",
+        "options": [
+          "$\\begin{pmatrix} -3 \\\\ 1 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$",
+          "$\\begin{pmatrix} -3 \\\\ -1 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 1 \\\\ -3 \\end{pmatrix}$"
+        ],
+        "answer": "$\\begin{pmatrix} -3 \\\\ 1 \\end{pmatrix}$",
+        "explanation": "Change the sign of each component.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is the magnitude of $\\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}$?",
+        "options": [
+          "10",
+          "14",
+          "48",
+          "100"
+        ],
+        "answer": "10",
+        "explanation": "$\\sqrt{36 + 64} = 10$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$2\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = ?$",
+        "options": [],
+        "answer": "$\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}$",
+        "explanation": "Double each component.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = ?$",
+        "options": [],
+        "answer": "$\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$",
+        "explanation": "Subtract each component.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\mathbf{a} + \\mathbf{b} = \\mathbf{b} + \\mathbf{a}$ for any vectors $\\mathbf{a}$ and $\\mathbf{b}$.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Vector addition is commutative.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$2\\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Both components double: $\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix}$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A hiker walks $\\begin{pmatrix} 3 \\\\ 0 \\end{pmatrix}$ km and then $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$ km. Write the total displacement and find the straight-line distance from the start.",
+        "options": [],
+        "answer": "$\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$; 5 km",
+        "explanation": "Add the vectors; magnitude $\\sqrt{9 + 16} = 5$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

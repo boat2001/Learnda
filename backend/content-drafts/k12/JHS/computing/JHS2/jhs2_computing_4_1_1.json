@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_computing_4_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Programming building blocks",
+    "content_standard_code": "JHS2.4.1.1",
+    "indicator_codes": [
+      "JHS2.4.1.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 65–65)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-22T04:43:12.928Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Programming Building Blocks: Expressions and Operators",
+      "description": "Describe the basic building blocks of programs – constants, variables, expressions and statements – and use arithmetic, comparison and logical operators with correct operator precedence.",
+      "objectives": [
+        "Explain constants, variables, expressions and statements.",
+        "Use arithmetic operators including integer division and modulus.",
+        "Use comparison and logical operators to form conditions.",
+        "Apply operator precedence to evaluate expressions."
+      ],
+      "chunks": [
+        {
+          "heading": "Constants, variables, expressions and statements",
+          "paragraphs": [
+            "<ul><li><strong>Constant:</strong> a fixed value that does not change, e.g. <code>PI = 3.14</code> or the literal value 100.</li><li><strong>Variable:</strong> a named storage location whose value can change, e.g. <code>score</code>.</li><li><strong>Expression:</strong> a combination of values, variables and operators that produces a value, e.g. <code>price * qty</code> or <code>age &gt;= 18</code>.</li><li><strong>Statement (instruction):</strong> a complete instruction that the computer carries out, e.g. <code>total = price * qty</code> (assignment) or <code>print(total)</code> (output).</li></ul>"
+          ]
+        },
+        {
+          "heading": "Arithmetic operators",
+          "paragraphs": [
+            "<table><tr><th>Operator</th><th>Meaning</th><th>Example (Python)</th><th>Result</th></tr><tr><td>+</td><td>Addition</td><td>7 + 3</td><td>10</td></tr><tr><td>-</td><td>Subtraction</td><td>7 - 3</td><td>4</td></tr><tr><td>*</td><td>Multiplication</td><td>7 * 3</td><td>21</td></tr><tr><td>/</td><td>Division</td><td>7 / 2</td><td>3.5</td></tr><tr><td>//</td><td>Integer (floor) division</td><td>17 // 5</td><td>3</td></tr><tr><td>%</td><td>Modulus (remainder)</td><td>17 % 5</td><td>2</td></tr><tr><td>**</td><td>Power</td><td>2 ** 3</td><td>8</td></tr></table><p>Modulus is handy for checking even numbers: <code>n % 2 == 0</code> is True when n is even.</p>"
+          ]
+        },
+        {
+          "heading": "Comparison and logical operators",
+          "paragraphs": [
+            "<p><strong>Comparison (relational)</strong> operators give True or False: <code>==</code> equal, <code>!=</code> not equal, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. Note: <code>=</code> assigns a value, while <code>==</code> compares.</p><p><strong>Logical (Boolean)</strong> operators combine conditions:</p><ul><li><strong>and</strong> – True only if both are True: <code>age &gt;= 13 and age &lt;= 19</code> (a teenager).</li><li><strong>or</strong> – True if at least one is True: <code>day == \"Sat\" or day == \"Sun\"</code>.</li><li><strong>not</strong> – reverses: <code>not (score &gt;= 50)</code> is True when the score is below 50.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Operator precedence",
+          "paragraphs": [
+            "<p>Like BODMAS in maths, programs evaluate operators in order of <strong>precedence</strong> (highest first):</p><ol><li>Brackets <code>( )</code></li><li>Power <code>**</code></li><li><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code> (left to right)</li><li><code>+</code>, <code>-</code> (left to right)</li><li>Comparisons <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>…</li><li><code>not</code>, then <code>and</code>, then <code>or</code></li></ol><p>Examples: <code>10 + 6 / 2</code> → 13; <code>(10 + 6) / 2</code> → 8; <code>3 + 4 * 2 ** 2</code> → 3 + 4 × 4 = 19. Use brackets to make your meaning clear.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Expression",
+          "meaning": "A combination of values and operators that produces a value."
+        },
+        {
+          "term": "Statement",
+          "meaning": "A complete instruction in a program."
+        },
+        {
+          "term": "Modulus",
+          "meaning": "Operator (%) giving the remainder after division."
+        },
+        {
+          "term": "Logical operator",
+          "meaning": "and, or, not – used to combine conditions."
+        },
+        {
+          "term": "Operator precedence",
+          "meaning": "The order in which operators are evaluated."
+        }
+      ],
+      "summary_points": [
+        "Constants are fixed; variables change; expressions produce values; statements are instructions.",
+        "Arithmetic: + - * / // % **.",
+        "Comparison: == != > < >= <=; logical: and, or, not.",
+        "Precedence: brackets, power, multiply/divide, add/subtract, comparisons, not, and, or."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 17 % 5 in Python?",
+          "options": [
+            "2",
+            "3",
+            "3.4",
+            "85"
+          ],
+          "answer": "2",
+          "explanation": "Remainder."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 17 // 5 in Python?",
+          "options": [
+            "3",
+            "2",
+            "3.4",
+            "12"
+          ],
+          "answer": "3",
+          "explanation": "Whole-number quotient."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In Python, = compares two values for equality.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "== compares; = assigns."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Evaluate 10 + 6 / 2.",
+          "options": [],
+          "answer": "13",
+          "explanation": "Division first."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "True and False evaluates to:",
+          "options": [
+            "False",
+            "True",
+            "Error",
+            "1"
+          ],
+          "answer": "False",
+          "explanation": "Both must be True."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Expressions, Operators and Precedence",
+      "description": "Ten BECE-style questions on programming building blocks.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an expression?",
+          "options": [
+            "price * qty",
+            "print(total)",
+            "if",
+            "#comment"
+          ],
+          "answer": "price * qty",
+          "explanation": "Produces a value.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an assignment statement?",
+          "options": [
+            "total = 25",
+            "total == 25",
+            "total > 25",
+            "25"
+          ],
+          "answer": "total = 25",
+          "explanation": "Stores a value.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is 2 ** 3?",
+          "options": [
+            "8",
+            "6",
+            "5",
+            "9"
+          ],
+          "answer": "8",
+          "explanation": "2 × 2 × 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate 3 + 4 * 2 ** 2.",
+          "options": [
+            "19",
+            "49",
+            "28",
+            "35"
+          ],
+          "answer": "19",
+          "explanation": "2 ** 2 = 4; 4 × 4 = 16; 3 + 16.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate 20 - 8 / 4 * 2.",
+          "options": [
+            "16",
+            "4",
+            "1",
+            "12"
+          ],
+          "answer": "16",
+          "explanation": "8 / 4 = 2; 2 × 2 = 4; 20 − 4.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which condition is True when n is an even number?",
+          "options": [
+            "n % 2 == 0",
+            "n % 2 == 1",
+            "n // 2 == 1",
+            "n == 2.5"
+          ],
+          "answer": "n % 2 == 0",
+          "explanation": "No remainder.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the value of not (5 > 3)?",
+          "options": [
+            "False",
+            "True",
+            "5",
+            "Error"
+          ],
+          "answer": "False",
+          "explanation": "5 > 3 is True; not reverses it.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If age = 15, what is age >= 13 and age <= 19?",
+          "options": [
+            "True",
+            "False",
+            "15",
+            "Error"
+          ],
+          "answer": "True",
+          "explanation": "Both conditions True.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Brackets have the highest precedence in an expression.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Evaluated first.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.1.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain constant, variable, expression and statement with an example of each. (b) Copy and complete with results: 23 // 4; 23 % 4; 9 / 2; 3 ** 2. (c) State the order of operator precedence and evaluate (12 - 4) * 3 + 10 / 5. (d) If x = 8 and y = 3, state whether each is True or False: x > y and y > 5; x > y or y > 5; not (x == 8).",
+          "options": [],
+          "answer": "(a) Constant – fixed value, e.g. PI = 3.14; variable – named storage that can change, e.g. score = 40; expression – combination producing a value, e.g. score + 10; statement – complete instruction, e.g. total = score + 10 or print(total). (b) 23 // 4 = 5; 23 % 4 = 3; 9 / 2 = 4.5; 3 ** 2 = 9. (c) Brackets; power; multiplication/division/integer division/modulus; addition/subtraction; comparisons; not; and; or. (12 − 4) = 8; 8 × 3 = 24; 10 / 5 = 2; 24 + 2 = 26. (d) x > y and y > 5 → True and False = False; x > y or y > 5 → True or False = True; not (x == 8) → not True = False.",
+          "explanation": "Correct definitions, evaluations and logic.",
+          "difficulty": "hard",
+          "keywords": [
+            "constant",
+            "variable",
+            "expression",
+            "statement",
+            "5",
+            "3",
+            "4.5",
+            "9",
+            "26",
+            "False True False"
+          ],
+          "indicator_code": "JHS2.4.1.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Operator for \"not equal\" in Python:",
+        "options": [
+          "!=",
+          "<>",
+          "=/=",
+          "~="
+        ],
+        "answer": "!=",
+        "explanation": "Not equal.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which operator gives the remainder?",
+        "options": [
+          "%",
+          "//",
+          "/",
+          "**"
+        ],
+        "answer": "%",
+        "explanation": "Modulus.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "True or False evaluates to:",
+        "options": [
+          "True",
+          "False",
+          "None",
+          "Error"
+        ],
+        "answer": "True",
+        "explanation": "At least one True.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "(10 + 6) / 2 = ?",
+        "options": [],
+        "answer": "8",
+        "explanation": "Brackets first.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "20 % 6 = ?",
+        "options": [],
+        "answer": "2",
+        "explanation": "Remainder.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "7 / 2 gives 3.5 in Python.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "True division.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "and has higher precedence than not.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "not comes before and.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write a condition that is True if a pupil's mark m is between 50 and 100 inclusive.",
+        "options": [],
+        "answer": "m >= 50 and m <= 100",
+        "explanation": "Combined condition.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

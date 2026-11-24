@@ -56,7 +56,9 @@ const modelDefiners = [
   require('./StudyGroupMessage'),
   require('./ResourceFile'),
   require('./ReferralDownload'),
-  require('./AdminAuditLog')
+  require('./AdminAuditLog'),
+  require('./ArenaItem'),
+  require('./ArenaMatch')
 ];
 
 const db = {};
@@ -297,6 +299,67 @@ CREATE INDEX IF NOT EXISTS admin_audit_logs_created_at_idx ON admin_audit_logs(c
   }
 }
 
+async function ensureArenaTables() {
+  try {
+    await sequelize.query(`
+CREATE TABLE IF NOT EXISTS arena_items (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  k12_topic_id VARCHAR(120) NOT NULL,
+  position SMALLINT NOT NULL,
+  class_level_code VARCHAR(10) NOT NULL,
+  level_group VARCHAR(20) NOT NULL,
+  subject_slug VARCHAR(80) NOT NULL,
+  learning_unit_id UUID NULL,
+  topic_title TEXT NULL,
+  round VARCHAR(20) NOT NULL,
+  type VARCHAR(20) NOT NULL,
+  prompt TEXT NOT NULL,
+  options JSONB NOT NULL DEFAULT '[]'::jsonb,
+  answer TEXT NOT NULL,
+  explanation TEXT NULL,
+  time_limit_seconds SMALLINT NOT NULL DEFAULT 15,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS arena_items_topic_position_unique ON arena_items(k12_topic_id, position);
+CREATE INDEX IF NOT EXISTS arena_items_class_subject_round_idx ON arena_items(class_level_code, subject_slug, round);
+
+CREATE TABLE IF NOT EXISTS arena_matches (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL,
+  mode VARCHAR(20) NOT NULL,
+  class_level_code VARCHAR(10) NOT NULL,
+  subject_slug VARCHAR(80) NULL,
+  round VARCHAR(20) NULL,
+  item_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+  answers JSONB NOT NULL DEFAULT '[]'::jsonb,
+  served_at TIMESTAMPTZ NULL,
+  score INTEGER NOT NULL DEFAULT 0,
+  correct_count SMALLINT NOT NULL DEFAULT 0,
+  streak SMALLINT NOT NULL DEFAULT 0,
+  best_streak SMALLINT NOT NULL DEFAULT 0,
+  status VARCHAR(20) NOT NULL DEFAULT 'in_progress',
+  daily_key VARCHAR(10) NULL,
+  challenge_code VARCHAR(12) NULL,
+  parent_match_id UUID NULL,
+  xp_awarded INTEGER NOT NULL DEFAULT 0,
+  completed_at TIMESTAMPTZ NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+-- One Daily Challenge per learner per day, one attempt per learner per challenge.
+CREATE UNIQUE INDEX IF NOT EXISTS arena_matches_daily_unique ON arena_matches(user_id, daily_key) WHERE mode = 'daily';
+CREATE UNIQUE INDEX IF NOT EXISTS arena_matches_challenge_attempt_unique ON arena_matches(user_id, parent_match_id) WHERE parent_match_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS arena_matches_challenge_code_unique ON arena_matches(challenge_code) WHERE challenge_code IS NOT NULL;
+CREATE INDEX IF NOT EXISTS arena_matches_user_status_idx ON arena_matches(user_id, status, created_at);
+CREATE INDEX IF NOT EXISTS arena_matches_leaderboard_idx ON arena_matches(class_level_code, status, completed_at);
+`);
+    logger.info('Arena tables verified.');
+  } catch (err) {
+    logger.error(`Failed to ensure Arena tables: ${err.message}`);
+  }
+}
+
 async function connectAndSync() {
   await sequelize.authenticate();
   logger.info('Database connection established.');
@@ -304,6 +367,7 @@ async function connectAndSync() {
   await ensureAcademicStateColumns();
   await ensureSpotlightAwardsTable();
   await ensureAdminAccessColumnsAndLogs();
+  await ensureArenaTables();
   const syncMode = config.startup.dbSyncMode;
   if (syncMode === 'force') {
     await sequelize.sync({ force: true });
@@ -329,4 +393,4 @@ async function connectAndSync() {
 
 }
 
-module.exports = { ...db, connectAndSync };
+module.exports = { ...db, connectAndSync, ensureArenaTables };

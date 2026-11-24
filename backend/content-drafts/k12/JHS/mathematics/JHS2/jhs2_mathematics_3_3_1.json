@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_3_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Rotation",
+    "content_standard_code": "JHS2.3.3.1",
+    "indicator_codes": [
+      "JHS2.3.3.1.1",
+      "JHS2.3.3.1.2",
+      "JHS2.3.3.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 181–182)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:49:54.839Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Rotation",
+      "description": "Describe rotations in real life, draw images of points and shapes rotated about the origin, find the angle of rotation and check congruence.",
+      "objectives": [
+        "Describe a rotation by its centre, angle and direction, and recognise rotations around us.",
+        "Rotate points and shapes about the origin through 90° and 180°.",
+        "Find the angle and direction of a rotation from an object and its image.",
+        "Show that a shape and its rotated image are congruent."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a rotation?",
+          "paragraphs": [
+            "<p>A <strong>rotation</strong> turns every point of a shape through the same angle about a fixed point called the <strong>centre of rotation</strong>. To describe a rotation, give the centre, the angle and the direction.</p>",
+            "<p>By convention a positive angle is <strong>anticlockwise</strong> and a negative angle is clockwise. A rotation of 180° is the same in either direction.</p>",
+            "<p>Rotations are everywhere: the hands of a clock (the minute hand turns 6° each minute, so 90° in 15 minutes), a ceiling fan, a car wheel, a door swinging on its hinges.</p>"
+          ]
+        },
+        {
+          "heading": "Rotating about the origin",
+          "paragraphs": [
+            "<p>For rotations about the origin O(0, 0), these rules work:</p><table><tr><th>Rotation</th><th>Rule</th><th>P(3, 1) goes to</th></tr><tr><td>90° anticlockwise</td><td>$(x, y) \\to (-y, x)$</td><td>(−1, 3)</td></tr><tr><td>180°</td><td>$(x, y) \\to (-x, -y)$</td><td>(−3, −1)</td></tr><tr><td>90° clockwise</td><td>$(x, y) \\to (y, -x)$</td><td>(1, −3)</td></tr></table>",
+            "<p>Check with tracing paper: trace the shape and the axes, pin the centre with your pencil point, turn the paper through the angle, and mark the new position.</p>",
+            "<p>For a shape, rotate each vertex and join the images. Triangle A(1, 1), B(4, 1), C(1, 3) rotated 90° anticlockwise about O gives A′(−1, 1), B′(−1, 4), C′(−3, 1).</p>"
+          ]
+        },
+        {
+          "heading": "Finding the angle of rotation",
+          "paragraphs": [
+            "<p>Compare a point with its image. A(2, 5) maps to A′(−2, −5): both signs change, so this is a rotation of 180° about O.</p>",
+            "<p>B(4, 0) maps to B′(0, 4): the point on the positive $x$-axis has moved to the positive $y$-axis, a quarter turn anticlockwise, so 90° anticlockwise.</p>",
+            "<p>Joining the centre to a point and to its image and measuring the angle between the two lines with a protractor also gives the angle of rotation.</p>"
+          ]
+        },
+        {
+          "heading": "Rotation and congruence",
+          "paragraphs": [
+            "<p>A rotation turns a shape but does not stretch it, so the object and image are <strong>congruent</strong>: matching sides and angles are equal. In the triangle above, AB = A′B′ = 3 units and AC = A′C′ = 2 units.</p>",
+            "<p>A shape has <strong>rotational symmetry</strong> if it looks the same after a turn of less than 360°. The <strong>order</strong> is how many times it fits onto itself in a full turn: a square has order 4, an equilateral triangle order 3, and a three-blade fan order 3 (it looks the same every 120°).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Rotation",
+          "meaning": "A turn of every point through the same angle about a fixed centre."
+        },
+        {
+          "term": "Centre of rotation",
+          "meaning": "The fixed point a shape turns about; it does not move."
+        },
+        {
+          "term": "Angle of rotation",
+          "meaning": "How far the shape turns, in degrees."
+        },
+        {
+          "term": "Rotational symmetry",
+          "meaning": "A shape looks the same after a turn of less than 360°."
+        },
+        {
+          "term": "Order of rotational symmetry",
+          "meaning": "The number of times a shape fits onto itself in one full turn."
+        }
+      ],
+      "summary_points": [
+        "Describe a rotation by its centre, angle and direction (anticlockwise is positive).",
+        "About O: 90° anticlockwise $(x, y) \\to (-y, x)$; 180° $(x, y) \\to (-x, -y)$; 90° clockwise $(x, y) \\to (y, -x)$.",
+        "Compare a point and its image to find the angle of rotation.",
+        "A rotated image is congruent to the object."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Rotate (2, 3) through 180° about the origin.",
+          "options": [
+            "(−2, −3)",
+            "(−3, 2)",
+            "(3, −2)",
+            "(2, −3)"
+          ],
+          "answer": "(−2, −3)",
+          "explanation": "$(x, y) \\to (-x, -y)$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "By convention, a positive angle of rotation is in which direction?",
+          "options": [
+            "Anticlockwise",
+            "Clockwise",
+            "Either",
+            "Towards the origin"
+          ],
+          "answer": "Anticlockwise",
+          "explanation": "Positive angles turn anticlockwise."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A rotation can change the size of a shape.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Rotation only turns the shape; the image is congruent."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Rotate (0, 5) through 90° clockwise about the origin.",
+          "options": [],
+          "answer": "(5, 0)",
+          "explanation": "$(x, y) \\to (y, -x)$ gives $(5, 0)$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the order of rotational symmetry of an equilateral triangle?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          "answer": "3",
+          "explanation": "It fits onto itself every 120°."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Rotation",
+      "description": "Ten questions on describing, drawing and identifying rotations.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is an example of rotation?",
+          "options": [
+            "The hands of a clock moving",
+            "A lift going up",
+            "A drawer sliding open",
+            "Your reflection in a mirror"
+          ],
+          "answer": "The hands of a clock moving",
+          "explanation": "The hands turn about a fixed centre.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Through what angle does the minute hand of a clock turn in 20 minutes?",
+          "options": [
+            "20°",
+            "60°",
+            "120°",
+            "200°"
+          ],
+          "answer": "120°",
+          "explanation": "It turns 6° per minute: $20 \\times 6 = 120$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the order of rotational symmetry of a square?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "8"
+          ],
+          "answer": "4",
+          "explanation": "It fits onto itself every 90°.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rotate (3, 1) through 180° about the origin.",
+          "options": [
+            "(−3, −1)",
+            "(−1, 3)",
+            "(1, −3)",
+            "(3, −1)"
+          ],
+          "answer": "(−3, −1)",
+          "explanation": "$(x, y) \\to (-x, -y)$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rotate (3, 1) through 90° anticlockwise about the origin.",
+          "options": [
+            "(−1, 3)",
+            "(1, −3)",
+            "(−3, −1)",
+            "(1, 3)"
+          ],
+          "answer": "(−1, 3)",
+          "explanation": "$(x, y) \\to (-y, x)$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rotate (−2, 5) through 90° clockwise about the origin.",
+          "options": [
+            "(5, 2)",
+            "(−5, −2)",
+            "(2, −5)",
+            "(−5, 2)"
+          ],
+          "answer": "(5, 2)",
+          "explanation": "$(x, y) \\to (y, -x)$ gives $(5, 2)$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "B(4, 0) is rotated about the origin to B′(0, 4). Describe the rotation.",
+          "options": [
+            "90° anticlockwise",
+            "90° clockwise",
+            "180°",
+            "270° anticlockwise"
+          ],
+          "answer": "90° anticlockwise",
+          "explanation": "The point moves from the positive $x$-axis to the positive $y$-axis: a quarter turn anticlockwise.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A shape and its image after a rotation are congruent.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Rotation keeps all lengths and angles.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A triangle with a side of 5 cm is rotated 90°. How long is the matching side of the image?",
+          "options": [
+            "2.5 cm",
+            "5 cm",
+            "10 cm",
+            "It depends on the centre"
+          ],
+          "answer": "5 cm",
+          "explanation": "Rotation does not change lengths.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Triangle ABC has vertices A(1, 1), B(4, 1) and C(1, 3). (a) Find the vertices of its image A′B′C′ after a rotation of 90° anticlockwise about the origin. (b) Find the lengths AB and A′B′. (c) Explain why the triangles are congruent.",
+          "options": [],
+          "answer": "(a) A′(−1, 1), B′(−1, 4), C′(−3, 1). (b) AB = 3 units (horizontal) and A′B′ = 3 units (vertical). (c) A rotation turns the shape without changing any lengths or angles, so all matching sides and angles are equal.",
+          "explanation": "Use $(x, y) \\to (-y, x)$ for each vertex.",
+          "difficulty": "hard",
+          "keywords": [
+            "(−1, 1)",
+            "(−1, 4)",
+            "(−3, 1)",
+            "AB = A′B′ = 3",
+            "congruent"
+          ],
+          "indicator_code": "JHS2.3.3.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "How many degrees are in a full turn?",
+        "options": [
+          "90°",
+          "180°",
+          "270°",
+          "360°"
+        ],
+        "answer": "360°",
+        "explanation": "A full rotation is 360°.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Rotate (1, 0) through 90° anticlockwise about the origin.",
+        "options": [
+          "(0, 1)",
+          "(0, −1)",
+          "(−1, 0)",
+          "(1, 1)"
+        ],
+        "answer": "(0, 1)",
+        "explanation": "$(x, y) \\to (-y, x)$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which point does not move during a rotation?",
+        "options": [
+          "The centre of rotation",
+          "The origin, always",
+          "Every vertex",
+          "The point furthest from the centre"
+        ],
+        "answer": "The centre of rotation",
+        "explanation": "Everything turns about it.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A quarter turn is how many degrees?",
+        "options": [],
+        "answer": "90°",
+        "explanation": "$360 \\div 4 = 90$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A half turn is how many degrees?",
+        "options": [],
+        "answer": "180°",
+        "explanation": "$360 \\div 2 = 180$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A rotation of 180° clockwise gives the same image as 180° anticlockwise.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Half a turn either way ends in the same place.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The centre of a rotation must always be the origin.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Any point can be a centre of rotation.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A ceiling fan has 3 identical blades equally spaced. What is the smallest angle it must turn through to look exactly the same?",
+        "options": [],
+        "answer": "120°",
+        "explanation": "$360° \\div 3 = 120°$.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

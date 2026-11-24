@@ -120,13 +120,13 @@ export const PLSProvider = ({ children }) => {
       const requestErrors = [
         dashboardResult.status === 'rejected' ? dashboardResult.reason : null,
         itemsResult.status === 'rejected' ? itemsResult.reason : null,
-        currentCoursesResult.status === 'rejected' ? currentCoursesResult.reason : null,
+        currentSubjectsResult.status === 'rejected' ? currentSubjectsResult.reason : null,
         currentGroupsResult.status === 'rejected' ? currentGroupsResult.reason : null,
       ].filter(Boolean);
 
       if (requestErrors.length) {
         const hasCurrentLearningData = Boolean(
-          (currentCoursesRes?.data?.courses?.length || 0) ||
+          (currentSubjectsRes?.data?.subjects?.length || 0) ||
           (currentGroupsRes?.data?.groups?.length || 0)
         );
         setError(

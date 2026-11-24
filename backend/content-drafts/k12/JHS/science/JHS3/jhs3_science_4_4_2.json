@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_4_4_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 3",
+    "topic_title": "Newton's laws of motion",
+    "content_standard_code": "JHS3.4.4.2",
+    "indicator_codes": [
+      "JHS3.4.4.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 148–149)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:15:50.333Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Newton's Laws of Motion",
+      "description": "State and explain Newton's three laws of motion, use $F = ma$, and apply the laws to everyday situations such as seat belts and road safety.",
+      "objectives": [
+        "State Newton's First Law and explain inertia.",
+        "State Newton's Second Law and use $F = ma$ in calculations.",
+        "Recall Newton's Third Law.",
+        "Apply the three laws to daily life and road safety."
+      ],
+      "chunks": [
+        {
+          "heading": "First Law: inertia",
+          "paragraphs": [
+            "<p><strong>Newton's First Law:</strong> an object stays at rest, or keeps moving at a constant speed in a straight line, unless a resultant (unbalanced) force acts on it.</p><p>This tendency to resist changes in motion is called <strong>inertia</strong>. The greater an object's mass, the greater its inertia.</p>",
+            "<ul><li>Passengers in a trotro lurch forward when it brakes suddenly: their bodies keep moving.</li><li>Seat belts and airbags supply the force to stop passengers safely.</li><li>A loaded truck is harder to start and to stop than an empty one.</li><li>A coin on a card over a cup drops into the cup when the card is flicked away quickly.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Second Law: force, mass and acceleration",
+          "paragraphs": [
+            "<p><strong>Newton's Second Law:</strong> the acceleration of an object is directly proportional to the resultant force on it and inversely proportional to its mass:</p><p>$$F = ma$$</p><p>with $F$ in newtons (N), $m$ in kilograms (kg) and $a$ in metres per second squared (m/s²). One newton is the force that gives 1 kg an acceleration of 1 m/s².</p>",
+            "<p><strong>Example:</strong> a 1200 kg car accelerates at 2 m/s². $F = 1200 \\times 2 = 2400$ N.</p><p><strong>Weight</strong> is a special case: $W = mg$, where $g \\approx 10$ N/kg on Earth. A 50 kg student weighs about 500 N.</p>"
+          ]
+        },
+        {
+          "heading": "Third Law: action and reaction",
+          "paragraphs": [
+            "<p><strong>Newton's Third Law:</strong> for every action there is an equal and opposite reaction. Examples: walking, swimming, rockets, recoil of a gun, a book resting on a table (the book pushes down, the table pushes up).</p>"
+          ]
+        },
+        {
+          "heading": "Applications in daily life",
+          "paragraphs": [
+            "<ul><li><strong>Road safety (First Law):</strong> always wear seat belts; secure loads on trucks so they do not fly forward; overloaded vehicles need longer stopping distances.</li><li><strong>Sports (Second Law):</strong> a harder kick (bigger force) gives a football greater acceleration; a lighter ball accelerates more for the same kick.</li><li><strong>Speed limits (Second Law):</strong> brakes give a limited force, so a heavier or faster vehicle takes longer to stop.</li><li><strong>Movement (Third Law):</strong> canoes, rockets, walking and jumping.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Inertia",
+          "meaning": "The tendency of an object to resist changes in its motion."
+        },
+        {
+          "term": "Resultant force",
+          "meaning": "The overall force when all forces are combined."
+        },
+        {
+          "term": "Acceleration",
+          "meaning": "Rate of change of velocity, in m/s²."
+        },
+        {
+          "term": "Newton (N)",
+          "meaning": "Force that gives 1 kg an acceleration of 1 m/s²."
+        },
+        {
+          "term": "Weight",
+          "meaning": "The force of gravity on a mass: $W = mg$."
+        }
+      ],
+      "summary_points": [
+        "First Law: no resultant force means no change in motion (inertia).",
+        "Second Law: $F = ma$.",
+        "Third Law: action and reaction are equal and opposite.",
+        "Seat belts, secure loads and speed limits apply these laws."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Passengers jerk forward when a bus stops suddenly because of:",
+          "options": [
+            "Inertia",
+            "Friction only",
+            "Air pressure",
+            "Magnetism"
+          ],
+          "answer": "Inertia",
+          "explanation": "First Law."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What force gives a 4 kg mass an acceleration of 3 m/s²?",
+          "options": [],
+          "answer": "12 N",
+          "explanation": "$F = 4 \\times 3$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A heavier object has greater inertia.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Inertia depends on mass."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which law explains why seat belts are needed?",
+          "options": [
+            "First Law",
+            "Second Law only",
+            "Third Law only",
+            "Law of reflection"
+          ],
+          "answer": "First Law",
+          "explanation": "Bodies keep moving forward."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What is the weight of a 30 kg bag of rice? ($g = 10$ N/kg)",
+          "options": [],
+          "answer": "300 N",
+          "explanation": "$W = mg$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Newton's Laws of Motion",
+      "description": "Ten questions, including BECE-style calculations, on Newton's three laws and their applications.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Newton's First Law is also called the law of:",
+          "options": [
+            "Inertia",
+            "Acceleration",
+            "Reaction",
+            "Gravitation"
+          ],
+          "answer": "Inertia",
+          "explanation": "Objects resist changes in motion.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A force of 10 N acts on a 5 kg trolley. What is its acceleration?",
+          "options": [
+            "2 m/s²",
+            "50 m/s²",
+            "0.5 m/s²",
+            "15 m/s²"
+          ],
+          "answer": "2 m/s²",
+          "explanation": "$a = F \\div m = 10 \\div 5$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 1500 kg truck accelerates at 1.2 m/s². What resultant force acts on it?",
+          "options": [
+            "1800 N",
+            "1250 N",
+            "180 N",
+            "1501.2 N"
+          ],
+          "answer": "1800 N",
+          "explanation": "$1500 \\times 1.2 = 1800$ N.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 600 N force accelerates a motorbike and rider at 2.5 m/s². What is their total mass?",
+          "options": [
+            "240 kg",
+            "1500 kg",
+            "150 kg",
+            "24 kg"
+          ],
+          "answer": "240 kg",
+          "explanation": "$m = 600 \\div 2.5 = 240$ kg.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "If the same force is applied to a light and a heavy ball, the light ball accelerates more.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$a = F \\div m$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should loads on a truck be tied down firmly?",
+          "options": [
+            "They would keep moving forward when the truck brakes",
+            "To make the truck faster",
+            "To increase friction on the road",
+            "To reduce the truck's weight"
+          ],
+          "answer": "They would keep moving forward when the truck brakes",
+          "explanation": "Inertia of the load.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A book rests on a table. The reaction to the book's push on the table is:",
+          "options": [
+            "The table pushing up on the book",
+            "The Earth pulling the book",
+            "The book's mass",
+            "Air pressure"
+          ],
+          "answer": "The table pushing up on the book",
+          "explanation": "Equal and opposite, on the other body.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A card is flicked quickly from under a coin on a cup, and the coin drops into the cup. This shows:",
+          "options": [
+            "Inertia",
+            "Action and reaction",
+            "Pressure",
+            "Refraction"
+          ],
+          "answer": "Inertia",
+          "explanation": "The coin stays at rest.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "An object moving at constant speed in a straight line has no resultant force on it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "First Law.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.4.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) State Newton's three laws of motion. (b) A 900 kg car slows from 20 m/s to rest in 5 s. Calculate its deceleration and the braking force. (c) Using the laws, explain why passengers should wear seat belts and why overloaded vehicles are dangerous.",
+          "options": [],
+          "answer": "(a) First: an object stays at rest or moves at constant velocity unless a resultant force acts. Second: acceleration is proportional to the resultant force and inversely proportional to mass ($F = ma$). Third: for every action there is an equal and opposite reaction. (b) Deceleration $= (20 - 0) \\div 5 = 4$ m/s²; force $= 900 \\times 4 = 3600$ N. (c) When a vehicle stops suddenly, passengers keep moving forward because of inertia; a seat belt provides the force to stop them safely. An overloaded vehicle has more mass, so the same braking force gives a smaller deceleration ($a = F \\div m$) and a longer stopping distance; loads may also keep moving and fall off.",
+          "explanation": "Correct laws, calculation and applications.",
+          "difficulty": "hard",
+          "keywords": [
+            "three laws",
+            "4 m/s²",
+            "3600 N",
+            "inertia",
+            "seat belt force",
+            "more mass less deceleration"
+          ],
+          "indicator_code": "JHS3.4.4.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The unit of force is the:",
+        "options": [
+          "Newton",
+          "Pascal",
+          "Joule",
+          "Kilogram"
+        ],
+        "answer": "Newton",
+        "explanation": "Symbol N.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$F = ma$ is Newton's:",
+        "options": [
+          "Second Law",
+          "First Law",
+          "Third Law",
+          "Law of gravity"
+        ],
+        "answer": "Second Law",
+        "explanation": "Force and acceleration.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which has the most inertia?",
+        "options": [
+          "A loaded lorry",
+          "A bicycle",
+          "A football",
+          "A pencil"
+        ],
+        "answer": "A loaded lorry",
+        "explanation": "Greatest mass.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Force on 2 kg accelerating at 6 m/s²?",
+        "options": [],
+        "answer": "12 N",
+        "explanation": "$2 \\times 6$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Weight of 70 kg ($g = 10$)?",
+        "options": [],
+        "answer": "700 N",
+        "explanation": "$70 \\times 10$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A moving object always needs a force to keep it moving at constant velocity.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Only unbalanced forces change motion.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Doubling the force on the same mass doubles its acceleration.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$a \\propto F$.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Two boys push an 80 kg cart: one pushes forward with 200 N and friction is 40 N. Find the acceleration.",
+        "options": [],
+        "answer": "2 m/s²",
+        "explanation": "Resultant $= 160$ N; $160 \\div 80 = 2$.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

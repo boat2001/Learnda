@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_1_2_3",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Square roots",
+    "content_standard_code": "JHS3.1.2.3",
+    "indicator_codes": [
+      "JHS3.1.2.3.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 201–201)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:26:42.087Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Square Roots of Non-Perfect Squares",
+      "description": "Estimate square roots between whole numbers, refine estimates by squaring, and find square roots with a calculator or tables.",
+      "objectives": [
+        "Locate the square root of a non-perfect square between two whole numbers.",
+        "Improve an estimate of a square root by squaring trial values.",
+        "Find square roots using a calculator or square root tables, moving the decimal point in pairs.",
+        "Solve problems that need square roots of non-perfect squares."
+      ],
+      "chunks": [
+        {
+          "heading": "Between two perfect squares",
+          "paragraphs": [
+            "<p>A non-perfect square such as 50 has a square root that is not a whole number. Since $7^2 = 49$ and $8^2 = 64$, $\\sqrt{50}$ lies between 7 and 8. Because 50 is much closer to 49, $\\sqrt{50}$ is just above 7; in fact $\\sqrt{50} \\approx 7.071$.</p>",
+            "<p>Learn some common values: $\\sqrt{2} \\approx 1.414$, $\\sqrt{3} \\approx 1.732$, $\\sqrt{5} \\approx 2.236$, $\\sqrt{10} \\approx 3.162$.</p>"
+          ]
+        },
+        {
+          "heading": "Refining an estimate",
+          "paragraphs": [
+            "<p>To estimate $\\sqrt{30}$: $5^2 = 25$ and $6^2 = 36$. Try a value: $5.5^2 = 30.25$, a little too big, so $\\sqrt{30}$ is a little less than 5.5. Try $5.48^2 = 30.03$ and $5.47^2 = 29.92$. So $\\sqrt{30} \\approx 5.48$ to 2 d.p.</p>",
+            "<p>Always <strong>check by squaring</strong>: $1.414^2 = 1.999396$, which is very close to 2.</p>"
+          ]
+        },
+        {
+          "heading": "Calculators and tables",
+          "paragraphs": [
+            "<p>On a calculator, press $\\sqrt{\\;}$ and then the number (on some models, the number first). $\\sqrt{20} = 4.472135\\ldots$, which is 4.47 to 2 d.p.</p>",
+            "<p>Square root tables cover 1 to 100. For other numbers, move the decimal point in <strong>pairs</strong> of digits. Each pair moved changes the root by a factor of 10:</p><ul><li>$\\sqrt{2000} = \\sqrt{20 \\times 100} = 4.472 \\times 10 = 44.72$</li><li>$\\sqrt{0.2} = \\sqrt{\\frac{20}{100}} = \\frac{4.472}{10} = 0.4472$</li></ul>",
+            "<p>Be careful to choose the right starting number: $\\sqrt{200}$ uses $\\sqrt{2}$ (≈ 14.14), but $\\sqrt{2000}$ uses $\\sqrt{20}$ (≈ 44.72).</p>"
+          ]
+        },
+        {
+          "heading": "Using square roots",
+          "paragraphs": [
+            "<p>A square plot has area $75 \\text{ m}^2$. Its side is $\\sqrt{75} \\approx 8.66$ m.</p>",
+            "<p>The diagonal of a square tile with 1 m sides is $\\sqrt{1^2 + 1^2} = \\sqrt{2} \\approx 1.41$ m, by Pythagoras' theorem.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Perfect square",
+          "meaning": "A whole number that is the square of a whole number."
+        },
+        {
+          "term": "Non-perfect square",
+          "meaning": "A number whose square root is not a whole number."
+        },
+        {
+          "term": "Estimate",
+          "meaning": "An approximate value found by reasoning."
+        },
+        {
+          "term": "Square root table",
+          "meaning": "A printed table giving square roots of numbers from 1 to 100."
+        }
+      ],
+      "summary_points": [
+        "Find the two perfect squares either side to locate a square root.",
+        "Square trial values to improve an estimate.",
+        "Move the decimal point in pairs: each pair changes the root by a factor of 10.",
+        "Check any square root by squaring it."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Between which two whole numbers does $\\sqrt{10}$ lie?",
+          "options": [
+            "2 and 3",
+            "3 and 4",
+            "4 and 5",
+            "9 and 10"
+          ],
+          "answer": "3 and 4",
+          "explanation": "$3^2 = 9$ and $4^2 = 16$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best approximation of $\\sqrt{3}$?",
+          "options": [
+            "1.5",
+            "1.732",
+            "1.414",
+            "1.9"
+          ],
+          "answer": "1.732",
+          "explanation": "$1.732^2 \\approx 3.0$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\sqrt{50}$ is closer to 7 than to 8.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "50 is 1 away from 49 but 14 away from 64."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Given $\\sqrt{50} \\approx 7.071$, find $\\sqrt{0.5}$.",
+          "options": [],
+          "answer": "0.7071",
+          "explanation": "$\\sqrt{0.5} = \\sqrt{\\frac{50}{100}} = \\frac{7.071}{10}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Given $\\sqrt{2} \\approx 1.414$, find $\\sqrt{200}$.",
+          "options": [
+            "1.414",
+            "14.14",
+            "141.4",
+            "44.72"
+          ],
+          "answer": "14.14",
+          "explanation": "$\\sqrt{200} = \\sqrt{2 \\times 100} = 1.414 \\times 10$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Square Roots",
+      "description": "Ten questions, including BECE-style items, on approximating square roots.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$\\sqrt{50}$ lies between which two whole numbers?",
+          "options": [
+            "6 and 7",
+            "7 and 8",
+            "8 and 9",
+            "24 and 25"
+          ],
+          "answer": "7 and 8",
+          "explanation": "$49 < 50 < 64$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which value is closest to $\\sqrt{80}$?",
+          "options": [
+            "8.1",
+            "8.9",
+            "9.4",
+            "40"
+          ],
+          "answer": "8.9",
+          "explanation": "$8.9^2 = 79.21$; $\\sqrt{80} \\approx 8.94$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Use a calculator to find $\\sqrt{20}$ correct to 2 decimal places.",
+          "options": [
+            "4.47",
+            "4.48",
+            "4.5",
+            "10.00"
+          ],
+          "answer": "4.47",
+          "explanation": "$\\sqrt{20} = 4.4721\\ldots$",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Given that $\\sqrt{20} = 4.472$, find $\\sqrt{2000}$.",
+          "options": [
+            "447.2",
+            "44.72",
+            "14.14",
+            "0.4472"
+          ],
+          "answer": "44.72",
+          "explanation": "$\\sqrt{2000} = \\sqrt{20 \\times 100} = 4.472 \\times 10$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Given that $\\sqrt{20} = 4.472$, find $\\sqrt{0.2}$.",
+          "options": [
+            "0.04472",
+            "0.4472",
+            "1.414",
+            "0.1414"
+          ],
+          "answer": "0.4472",
+          "explanation": "$\\sqrt{0.2} = \\sqrt{\\frac{20}{100}} = \\frac{4.472}{10}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$1.414^2$ is approximately 2.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$1.414^2 = 1.999396$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A square plot has an area of 75 m². Find the length of a side correct to 2 decimal places.",
+          "options": [
+            "8.60 m",
+            "8.66 m",
+            "8.70 m",
+            "37.50 m"
+          ],
+          "answer": "8.66 m",
+          "explanation": "$\\sqrt{75} = 8.660\\ldots$",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Given $5.5^2 = 30.25$, $5.48^2 = 30.03$ and $5.47^2 = 29.92$, what is $\\sqrt{30}$ correct to 2 decimal places?",
+          "options": [
+            "5.47",
+            "5.48",
+            "5.49",
+            "5.50"
+          ],
+          "answer": "5.48",
+          "explanation": "30 lies between $5.47^2$ and $5.48^2$, and is closer to 30.03.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $\\sqrt{0.0049}$.",
+          "options": [
+            "0.7",
+            "0.07",
+            "0.007",
+            "0.0245"
+          ],
+          "answer": "0.07",
+          "explanation": "$0.07^2 = 0.0049$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.2.3.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "Without a calculator, estimate $\\sqrt{40}$ correct to 1 decimal place. Show how you located it between two whole numbers, the trial values you squared, and how you decided.",
+          "options": [],
+          "answer": "$6^2 = 36$ and $7^2 = 49$, so $\\sqrt{40}$ is between 6 and 7, nearer 6. $6.3^2 = 39.69$ and $6.4^2 = 40.96$, so it is between 6.3 and 6.4. 40 is 0.31 above 39.69 but 0.96 below 40.96, so it is nearer 6.3. Answer: 6.3 (check: $\\sqrt{40} \\approx 6.32$).",
+          "explanation": "Bracket between whole numbers, then between tenths, then choose the nearer.",
+          "difficulty": "hard",
+          "keywords": [
+            "between 6 and 7",
+            "6.3² = 39.69",
+            "6.4² = 40.96",
+            "6.3"
+          ],
+          "indicator_code": "JHS3.1.2.3.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$\\sqrt{2}$ is approximately:",
+        "options": [
+          "1.141",
+          "1.414",
+          "1.732",
+          "2.000"
+        ],
+        "answer": "1.414",
+        "explanation": "$1.414^2 \\approx 2$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$\\sqrt{90}$ lies between:",
+        "options": [
+          "8 and 9",
+          "9 and 10",
+          "10 and 11",
+          "44 and 45"
+        ],
+        "answer": "9 and 10",
+        "explanation": "$81 < 90 < 100$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "If $\\sqrt{3} \\approx 1.732$, then $\\sqrt{300} \\approx$",
+        "options": [
+          "17.32",
+          "173.2",
+          "5.477",
+          "0.1732"
+        ],
+        "answer": "17.32",
+        "explanation": "$\\sqrt{300} = \\sqrt{3 \\times 100}$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\sqrt{1.44} = ?$",
+        "options": [],
+        "answer": "1.2",
+        "explanation": "$1.2^2 = 1.44$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Nearest whole number to $\\sqrt{26}$?",
+        "options": [],
+        "answer": "5",
+        "explanation": "$5^2 = 25$ is just below 26.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\sqrt{40}$ is exactly 20.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$20^2 = 400$; $\\sqrt{40} \\approx 6.32$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "To use square root tables for 2,000, you look up 20 and multiply the result by 10.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$2000 = 20 \\times 100$ and $\\sqrt{100} = 10$.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A square courtyard has an area of 150 m². How long is one side, correct to 1 decimal place?",
+        "options": [],
+        "answer": "12.2 m",
+        "explanation": "$\\sqrt{150} = 12.247\\ldots$",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

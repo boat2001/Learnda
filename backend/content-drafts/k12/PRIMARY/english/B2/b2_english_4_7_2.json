@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b2_english_4_7_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B2",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 3",
+    "topic_title": "Ordering jumbled sentences",
+    "content_standard_code": "B2.4.7.2",
+    "indicator_codes": [
+      "B2.4.7.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH LOWER PRIMARY B1- B3 (pages 84–84)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:36:10.813Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Ordering Jumbled Sentences",
+      "description": "Put mixed-up words into sentences that make sense, and arrange mixed-up sentences into the right order to tell a story or explain how to do something.",
+      "objectives": [
+        "Re-arrange jumbled words to make a correct sentence.",
+        "Re-arrange jumbled sentences in a logical order.",
+        "Use clue words like first, then, after that and finally."
+      ],
+      "chunks": [
+        {
+          "heading": "Jumbled words",
+          "paragraphs": [
+            "<p>Find the word with a capital letter – it usually starts the sentence. Find the word with a full stop – it usually ends it. Then fit the rest in.</p><ul><li><em>school. to Kofi walks</em> → <strong>Kofi walks to school.</strong></li><li><em>red is ball The</em> → <strong>The ball is red.</strong></li><li><em>eat like I mangoes to</em> → <strong>I like to eat mangoes.</strong></li></ul>"
+          ]
+        },
+        {
+          "heading": "Jumbled sentences",
+          "paragraphs": [
+            "<p>Mixed up:</p><ol type='a'><li>Finally, she put the seeds in and covered them.</li><li>First, Ama dug small holes in the garden.</li><li>Then, she watered the soil.</li></ol><p>Logical order: <strong>b, c, a</strong> → <em>First, Ama dug small holes. Then, she watered the soil. Finally, she put the seeds in and covered them.</em></p>"
+          ]
+        },
+        {
+          "heading": "Clues for order",
+          "paragraphs": [
+            "<ul><li>Time words: <strong>first, next, then, after that, later, finally, in the end</strong>.</li><li>Time of day: <em>morning → afternoon → evening → night</em>.</li><li>Cause and result: <em>It rained, so the ground was wet.</em> – the rain comes first.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "jumbled",
+          "meaning": "mixed up, not in order"
+        },
+        {
+          "term": "logical order",
+          "meaning": "an order that makes sense"
+        },
+        {
+          "term": "re-arrange",
+          "meaning": "to put in a new order"
+        },
+        {
+          "term": "time words",
+          "meaning": "words like first, then, finally that show order"
+        }
+      ],
+      "summary_points": [
+        "A capital letter often starts the sentence; the full stop ends it.",
+        "Arrange words so the sentence makes sense.",
+        "Use time words to order sentences.",
+        "Check that the events happen in a sensible order."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Re-arrange: 'barks. dog The'",
+          "options": [
+            "The dog barks.",
+            "Dog the barks.",
+            "Barks the dog.",
+            "The barks dog."
+          ],
+          "answer": "The dog barks.",
+          "explanation": "Capital T starts, full stop ends."
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Finally' usually comes at the end of a set of steps.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Time word."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Re-arrange: 'sing We songs.'",
+          "options": [],
+          "answer": "We sing songs.",
+          "explanation": "Subject first."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which comes first in a day?",
+          "options": [
+            "morning",
+            "evening",
+            "night",
+            "afternoon"
+          ],
+          "answer": "morning",
+          "explanation": "Time order."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Ordering Jumbled Sentences",
+      "description": "Re-arrange words and sentences logically.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Re-arrange: 'school. to Kofi walks'",
+          "options": [
+            "Kofi walks to school.",
+            "School walks to Kofi.",
+            "To Kofi school walks.",
+            "Walks Kofi school to."
+          ],
+          "answer": "Kofi walks to school.",
+          "explanation": "Makes sense.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.4.7.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Re-arrange: 'eat like I mangoes to'",
+          "options": [
+            "I like to eat mangoes.",
+            "Mangoes like to eat I.",
+            "Eat I like mangoes to.",
+            "I mangoes to eat like."
+          ],
+          "answer": "I like to eat mangoes.",
+          "explanation": "Logical sentence.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.4.7.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Order: (a) Then she watered the soil. (b) First, Ama dug holes. (c) Finally, she planted the seeds.",
+          "options": [
+            "b, a, c",
+            "a, b, c",
+            "c, b, a",
+            "b, c, a"
+          ],
+          "answer": "b, a, c",
+          "explanation": "First, then, finally.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.4.7.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Order: (a) We ate supper. (b) We woke up. (c) We went to school.",
+          "options": [
+            "b, c, a",
+            "a, b, c",
+            "c, a, b",
+            "a, c, b"
+          ],
+          "answer": "b, c, a",
+          "explanation": "Morning to evening.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.4.7.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In 'It rained, so the ground was wet', the rain happened first.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Cause first.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.4.7.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which time word fits between 'First' and 'Finally'?",
+          "options": [
+            "Then",
+            "Finally",
+            "In the end",
+            "Last"
+          ],
+          "answer": "Then",
+          "explanation": "Middle step.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.4.7.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Order: (a) He ate it. (b) He peeled the orange. (c) He bought an orange.",
+          "options": [
+            "c, b, a",
+            "a, b, c",
+            "b, c, a",
+            "c, a, b"
+          ],
+          "answer": "c, b, a",
+          "explanation": "Buy, peel, eat.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.4.7.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Put these in order and write them as a short paragraph: 'She dried it.' 'Esi washed her uniform.' 'Then she ironed it.'",
+          "options": [],
+          "answer": "Esi washed her uniform. She dried it. Then she ironed it.",
+          "explanation": "Marks for logical order.",
+          "difficulty": "hard",
+          "keywords": [
+            "washed",
+            "dried",
+            "ironed"
+          ],
+          "indicator_code": "B2.4.7.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Re-arrange: 'hot. sun The is'",
+        "options": [
+          "The sun is hot.",
+          "Hot the sun is.",
+          "Is the sun hot.",
+          "Sun hot the is."
+        ],
+        "answer": "The sun is hot.",
+        "explanation": "Correct order.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Jumbled means mixed up.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Definition.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "First time word:",
+        "options": [
+          "First",
+          "Then",
+          "Finally",
+          "Later"
+        ],
+        "answer": "First",
+        "explanation": "Starts.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which comes last in a day?",
+        "options": [
+          "night",
+          "morning",
+          "noon",
+          "afternoon"
+        ],
+        "answer": "night",
+        "explanation": "Time order.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "We eat the orange before we buy it.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Buy first.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Order to make tea: (a) pour hot water (b) boil water (c) drink it",
+        "options": [
+          "b, a, c",
+          "a, b, c",
+          "c, b, a",
+          "a, c, b"
+        ],
+        "answer": "b, a, c",
+        "explanation": "Boil, pour, drink.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

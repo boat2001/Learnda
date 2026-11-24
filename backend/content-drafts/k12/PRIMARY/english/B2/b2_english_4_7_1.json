@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b2_english_4_7_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B2",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 3",
+    "topic_title": "Writing simple sentences",
+    "content_standard_code": "B2.4.7.1",
+    "indicator_codes": [
+      "B2.4.7.1.1",
+      "B2.4.7.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH LOWER PRIMARY B1- B3 (pages 83–84)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:34:42.808Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Writing Sentences from Substitution Tables",
+      "description": "Build correct sentences from substitution tables and match sentence parts to create short meaningful texts.",
+      "objectives": [
+        "Write or copy correct sentences from a substitution table.",
+        "Choose parts that agree (He plays / They play).",
+        "Match sentence parts to make a meaningful short text."
+      ],
+      "chunks": [
+        {
+          "heading": "A substitution table",
+          "paragraphs": [
+            "<table><tr><th>Who</th><th>Action</th><th>What / Where</th><th>When</th></tr><tr><td>My father</td><td>goes</td><td>to the farm</td><td>every morning.</td></tr><tr><td>The children</td><td>play</td><td>football</td><td>after school.</td></tr><tr><td>Auntie Esi</td><td>sells</td><td>kenkey</td><td>at the station.</td></tr></table><p>Sentences: <em>My father goes to the farm every morning. The children play football after school. Auntie Esi sells kenkey at the station.</em></p>"
+          ]
+        },
+        {
+          "heading": "Making parts agree",
+          "paragraphs": [
+            "<p>One person (he, she, my father, Ama) → action word with <strong>-s</strong>: <em>goes, plays, sells</em>.<br>More than one (they, we, the children) → no -s: <em>go, play, sell</em>.</p><p>✅ <em>The children play football.</em> ❌ <em>The children plays football.</em></p>"
+          ]
+        },
+        {
+          "heading": "Matching parts to make a text",
+          "paragraphs": [
+            "<table><tr><th>A</th><th>B</th></tr><tr><td>On Saturday, Mama woke up</td><td>and cooked rice for us.</td></tr><tr><td>We went to the market</td><td>to buy tomatoes.</td></tr><tr><td>In the evening, Papa came home</td><td>and we ate together.</td></tr></table><p>Joined, the sentences make a short text about Saturday.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "substitution table",
+          "meaning": "a table of sentence parts to choose from"
+        },
+        {
+          "term": "agree",
+          "meaning": "when the action word fits the person (he plays, they play)"
+        },
+        {
+          "term": "match",
+          "meaning": "to join parts that go together"
+        },
+        {
+          "term": "text",
+          "meaning": "a piece of writing"
+        }
+      ],
+      "summary_points": [
+        "Pick one part from each column.",
+        "One person: add -s to the action word.",
+        "More than one: no -s.",
+        "Match parts so the sentences make sense together."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "The children play football.",
+            "The children plays football.",
+            "The children playing football.",
+            "Children the football play."
+          ],
+          "answer": "The children play football.",
+          "explanation": "Many → play."
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Auntie Esi sells kenkey at the station' comes from the table.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Row 3."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Finish: 'My father ____ to the farm every morning.'",
+          "options": [],
+          "answer": "goes",
+          "explanation": "One person → goes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Match: 'We went to the market…'",
+          "options": [
+            "to buy tomatoes.",
+            "and cooked rice.",
+            "and we ate together.",
+            "every morning."
+          ],
+          "answer": "to buy tomatoes.",
+          "explanation": "Makes sense."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Substitution Tables",
+      "description": "Build sentences and match parts into texts.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "From the table, which sentence can you write?",
+          "options": [
+            "My father goes to the farm every morning.",
+            "My father play football at the station.",
+            "The children goes kenkey.",
+            "Farm the goes father."
+          ],
+          "answer": "My father goes to the farm every morning.",
+          "explanation": "Correct row.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.4.7.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose the right action word: 'Ama ___ to school.'",
+          "options": [
+            "walks",
+            "walk",
+            "walking",
+            "walked to walks"
+          ],
+          "answer": "walks",
+          "explanation": "One person → -s.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.4.7.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Choose: 'They ___ songs in church.'",
+          "options": [
+            "sing",
+            "sings",
+            "singing",
+            "is sing"
+          ],
+          "answer": "sing",
+          "explanation": "Many → no -s.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.4.7.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "'Auntie Esi sell kenkey' is correct.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Auntie Esi sells.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.4.7.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Match: 'On Saturday, Mama woke up…'",
+          "options": [
+            "and cooked rice for us.",
+            "to buy tomatoes.",
+            "after school.",
+            "at the station."
+          ],
+          "answer": "and cooked rice for us.",
+          "explanation": "Fits the start.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.4.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Match: 'In the evening, Papa came home…'",
+          "options": [
+            "and we ate together.",
+            "to buy tomatoes.",
+            "every morning.",
+            "football."
+          ],
+          "answer": "and we ate together.",
+          "explanation": "Makes sense.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.4.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which order makes the best short text?",
+          "options": [
+            "Mama woke up and cooked → we went to the market → Papa came home in the evening",
+            "Papa came home → Mama woke up → we went to market at night",
+            "We ate together → Mama woke up → Saturday",
+            "Market → evening → morning"
+          ],
+          "answer": "Mama woke up and cooked → we went to the market → Papa came home in the evening",
+          "explanation": "Time order.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.4.7.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Use the table to write three correct sentences.",
+          "options": [],
+          "answer": "E.g. My father goes to the farm every morning. The children play football after school. Auntie Esi sells kenkey at the station.",
+          "explanation": "One mark per correct sentence.",
+          "difficulty": "hard",
+          "keywords": [
+            "goes",
+            "play",
+            "sells"
+          ],
+          "indicator_code": "B2.4.7.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "'He ___ rice.' (eat)",
+        "options": [
+          "eats",
+          "eat",
+          "eating",
+          "are eat"
+        ],
+        "answer": "eats",
+        "explanation": "One person.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "'We plays' is correct.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "We play.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "'The girls ___ to church.' (go)",
+        "options": [
+          "go",
+          "goes",
+          "going",
+          "gone"
+        ],
+        "answer": "go",
+        "explanation": "Many.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where does Auntie Esi sell kenkey?",
+        "options": [
+          "at the station",
+          "on the farm",
+          "in church",
+          "at school"
+        ],
+        "answer": "at the station",
+        "explanation": "From the table.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Each sentence takes one part from each column.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Rule.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which ending matches 'Kweku was hungry,'?",
+        "options": [
+          "so he ate some bread.",
+          "so he slept on the roof.",
+          "so the sun was hot.",
+          "so the car was blue."
+        ],
+        "answer": "so he ate some bread.",
+        "explanation": "Cause and result.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_computing_4_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Building a robot",
+    "content_standard_code": "JHS3.4.3.1",
+    "indicator_codes": [
+      "JHS3.4.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 84–84)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-27T23:43:18.759Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Building a Robot: Components, Assembly and Simulation",
+      "description": "Learn the parts of a robot – sensors, controller, actuators, power supply and body – then plan, build, program and test a simple obstacle-avoiding robot using lab components or a robot simulator.",
+      "objectives": [
+        "Identify the main components of a robot and the job of each.",
+        "Plan a robot artefact with a purpose, a parts list and a design sketch.",
+        "Assemble and program a simple robot using lab components or simulator software.",
+        "Test, evaluate and improve the robot."
+      ],
+      "chunks": [
+        {
+          "heading": "What makes a robot",
+          "paragraphs": [
+            "<p>A <strong>robot</strong> is a programmable machine that can <strong>sense</strong> its surroundings, <strong>decide</strong> what to do and <strong>act</strong> on its own or with little help. This sense–think–act cycle is what makes it 'intelligent'. Robots are used in factories, hospitals, farms (e.g. drones spraying crops), homes (robot vacuum cleaners) and in robotics competitions where Ghanaian school teams take part.</p>",
+            "<table><tr><th>Component</th><th>Job</th><th>Examples</th></tr><tr><td>Sensors (sense)</td><td>Collect information from the surroundings</td><td>Ultrasonic distance sensor, infrared line sensor, touch switch, light sensor</td></tr><tr><td>Controller (think)</td><td>Runs the program and makes decisions</td><td>Arduino board, micro:bit, LEGO hub</td></tr><tr><td>Actuators (act)</td><td>Produce movement or output</td><td>DC motors with wheels, servo motors, buzzers, LEDs</td></tr><tr><td>Power supply</td><td>Provides energy</td><td>AA battery pack, rechargeable battery</td></tr><tr><td>Chassis (body)</td><td>Holds all the parts together</td><td>Plastic or wooden base, cardboard, a kit frame</td></tr><tr><td>Connections</td><td>Carry signals and power</td><td>Jumper wires, breadboard, motor driver board</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Planning the robot artefact",
+          "paragraphs": [
+            "<p>Good robots start with a plan. Our example is an <strong>obstacle-avoiding robot car</strong> that drives forward and turns when something is in its way – like a robot that could move round a school library.</p><ol><li><strong>Purpose:</strong> move without bumping into objects.</li><li><strong>Parts list:</strong> chassis, 2 DC motors with wheels, a caster (free) wheel, a motor driver board, an Arduino (or micro:bit), an ultrasonic sensor, a battery pack, jumper wires and a switch.</li><li><strong>Sketch:</strong> draw the chassis from above, with the sensor at the front, motors at the back sides, and the controller and battery in the middle.</li><li><strong>Algorithm:</strong> REPEAT forever: measure distance; IF distance &lt; 20 cm THEN stop, reverse briefly, turn right ELSE move forward.</li></ol>",
+            "<p>If your lab has no physical kit, use a <strong>simulator</strong> such as Tinkercad Circuits, a micro:bit or VEX virtual robot, or a block-based robot emulator. A simulator lets you build and program a virtual robot and test it on screen before using real parts.</p>"
+          ]
+        },
+        {
+          "heading": "Assembling and programming",
+          "paragraphs": [
+            "<p><strong>Assembly steps:</strong></p><ol><li>Fix the two motors and wheels to the back of the chassis and the caster wheel at the front.</li><li>Mount the ultrasonic sensor at the front, facing forward.</li><li>Fix the controller and motor driver in the middle; the motor driver is needed because the controller alone cannot supply enough current for motors.</li><li>Connect the motors to the driver, the driver and sensor to the controller's pins, and the battery through the switch. Check every wire before switching on.</li></ol>",
+            "<p><strong>Programming:</strong> write the algorithm in a block editor (MakeCode, mBlock) or text code (Arduino C, MicroPython), then upload it to the controller with a USB cable. In block form the program is: <em>forever → set distance to ultrasonic reading → if distance &lt; 20 then motors stop, reverse 0.5 s, turn right 0.4 s, else both motors forward</em>.</p>",
+            "<p><strong>Safety:</strong> switch off power while wiring, never short-circuit battery terminals, keep fingers clear of moving wheels, and handle tools such as screwdrivers and wire cutters carefully.</p>"
+          ]
+        },
+        {
+          "heading": "Testing, evaluating and improving",
+          "paragraphs": [
+            "<p>Test the robot in a planned way and record results:</p><table><tr><th>Test</th><th>Expected</th><th>Actual</th><th>Action</th></tr><tr><td>Open floor</td><td>Moves straight forward</td><td>Drifts to the left</td><td>Adjust motor speeds so they match</td></tr><tr><td>Box 15 cm ahead</td><td>Stops and turns</td><td>Stops and turns</td><td>None</td></tr><tr><td>Thin chair leg ahead</td><td>Stops and turns</td><td>Hits the leg</td><td>Increase the distance limit or add a second sensor</td></tr></table>",
+            "<p>Then <strong>evaluate</strong>: Did the robot meet its purpose? What worked well? What would you improve – a line sensor so it can follow a track, a buzzer to warn people, or a stronger battery? Present your robot to the class, explaining its parts, program and test results. This cycle of design → build → test → improve is how engineers develop real robots.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Robot",
+          "meaning": "A programmable machine that senses, decides and acts."
+        },
+        {
+          "term": "Sensor",
+          "meaning": "A device that detects conditions such as distance, light or touch."
+        },
+        {
+          "term": "Actuator",
+          "meaning": "A part that produces movement or output, such as a motor or buzzer."
+        },
+        {
+          "term": "Controller",
+          "meaning": "The board (e.g. Arduino or micro:bit) that runs the robot's program."
+        },
+        {
+          "term": "Chassis",
+          "meaning": "The body or frame that holds a robot's parts."
+        },
+        {
+          "term": "Ultrasonic sensor",
+          "meaning": "A sensor that measures distance by sending sound pulses and timing their echoes."
+        },
+        {
+          "term": "Simulator",
+          "meaning": "Software that models a robot so it can be built and tested on screen."
+        }
+      ],
+      "summary_points": [
+        "Robots follow a sense–think–act cycle using sensors, a controller and actuators.",
+        "Other parts are the power supply, chassis and connections such as a motor driver and wires.",
+        "Plan with a purpose, parts list, sketch and algorithm before building.",
+        "Assemble carefully, upload the program to the controller and follow safety rules.",
+        "Test with planned cases, record results, then evaluate and improve; simulators can replace physical kits."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which robot part detects how far away an obstacle is?",
+          "options": [
+            "Ultrasonic sensor",
+            "DC motor",
+            "Battery pack",
+            "Chassis"
+          ],
+          "answer": "Ultrasonic sensor",
+          "explanation": "It measures distance using sound echoes."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In the sense–think–act cycle, the controller does the:",
+          "options": [
+            "thinking (deciding)",
+            "sensing",
+            "acting",
+            "charging"
+          ],
+          "answer": "thinking (deciding)",
+          "explanation": "The controller runs the program that decides what to do."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A simulator lets you test a robot design on a computer without physical parts.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Simulators model robots on screen."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the board placed between the controller and motors to supply enough current.",
+          "options": [],
+          "answer": "Motor driver",
+          "explanation": "A motor driver lets a low-power controller run higher-current motors."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The robot drifts left when it should go straight. What is a sensible fix?",
+          "options": [
+            "Adjust the motor speeds to match",
+            "Remove the sensor",
+            "Use a smaller battery",
+            "Delete the program"
+          ],
+          "answer": "Adjust the motor speeds to match",
+          "explanation": "Uneven motor speeds cause drifting."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Building a Robot",
+      "description": "Ten questions, some in BECE style, on robot components, planning, assembling, programming and testing a robot artefact.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of the following is an ACTUATOR?",
+          "options": [
+            "Servo motor",
+            "Light sensor",
+            "Touch switch",
+            "Infrared sensor"
+          ],
+          "answer": "Servo motor",
+          "explanation": "Motors produce movement; the others are sensors.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The frame that holds all the parts of a robot together is the:",
+          "options": [
+            "chassis",
+            "controller",
+            "sensor",
+            "program"
+          ],
+          "answer": "chassis",
+          "explanation": "The chassis is the robot's body.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these can serve as the controller of a school robot?",
+          "options": [
+            "Arduino board",
+            "Jumper wire",
+            "Caster wheel",
+            "AA battery"
+          ],
+          "answer": "Arduino board",
+          "explanation": "An Arduino runs the program that controls the robot.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "You should connect wires while the robot's battery is switched on.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Switch off power while wiring to avoid short circuits and damage.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A robot must follow a black line on a white floor. Which sensor is most suitable?",
+          "options": [
+            "Infrared line sensor",
+            "Ultrasonic sensor",
+            "Microphone",
+            "Temperature sensor"
+          ],
+          "answer": "Infrared line sensor",
+          "explanation": "Infrared line sensors detect the difference between dark and light surfaces.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "After writing the robot's program on the computer, the next step is to:",
+          "options": [
+            "upload it to the controller",
+            "remove the battery",
+            "paint the chassis",
+            "unplug the sensor"
+          ],
+          "answer": "upload it to the controller",
+          "explanation": "The controller must hold the program to run it.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An obstacle robot hits thin chair legs but avoids boxes. The best improvement is to:",
+          "options": [
+            "increase the distance limit or add another sensor",
+            "remove the ultrasonic sensor",
+            "drive faster",
+            "use a heavier chassis"
+          ],
+          "answer": "increase the distance limit or add another sensor",
+          "explanation": "Thin objects reflect less sound, so earlier detection or extra sensing helps.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An ultrasonic sensor's sound pulse returns after 0.002 seconds. Sound travels at about 340 m/s. How far away is the object? (Distance = speed × time ÷ 2)",
+          "options": [
+            "0.34 m",
+            "0.68 m",
+            "3.4 m",
+            "0.17 m"
+          ],
+          "answer": "0.34 m",
+          "explanation": "340 × 0.002 = 0.68 m there and back; halved gives 0.34 m.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Name five components needed to build an obstacle-avoiding robot car and state the function of each.",
+          "options": [],
+          "answer": "Any five: ultrasonic sensor – measures distance to obstacles; controller (Arduino/micro:bit) – runs the program and decides actions; DC motors and wheels – move the robot; motor driver – supplies enough current to the motors under the controller's command; battery pack – provides power; chassis – holds the parts together; jumper wires – connect components; switch – turns power on and off.",
+          "explanation": "Each component plays a role in sensing, thinking, acting, powering or holding the robot.",
+          "difficulty": "medium",
+          "keywords": [
+            "sensor",
+            "controller",
+            "motors",
+            "motor driver",
+            "battery",
+            "chassis"
+          ],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Your class has no robot kit. Describe how you would build and test a robot artefact using simulator software, from planning to evaluation.",
+          "options": [],
+          "answer": "Plan: decide the robot's purpose (e.g. avoid obstacles), list the virtual parts and sketch the design and algorithm. Build: open a simulator such as Tinkercad Circuits or a virtual robot platform, add the controller, sensors, motors and power, and connect them. Program: write the algorithm with blocks or code (forever: read distance; if close, stop and turn, else move forward). Test: run the simulation with obstacles in different positions and record expected and actual results. Evaluate and improve: fix problems found, adjust the program or parts, and present the results.",
+          "explanation": "A simulator follows the same design–build–program–test–improve cycle as real hardware.",
+          "difficulty": "hard",
+          "keywords": [
+            "plan",
+            "simulator",
+            "components",
+            "program",
+            "test",
+            "evaluate",
+            "improve"
+          ],
+          "indicator_code": "JHS3.4.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which part of a robot produces movement?",
+        "options": [
+          "Actuator",
+          "Sensor",
+          "Controller",
+          "Program"
+        ],
+        "answer": "Actuator",
+        "explanation": "Actuators such as motors make the robot move.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The three stages a robot follows are:",
+        "options": [
+          "sense, think, act",
+          "read, write, print",
+          "input, save, close",
+          "start, pause, stop"
+        ],
+        "answer": "sense, think, act",
+        "explanation": "Robots sense, decide, then act.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which of these is a block-based editor for programming a micro:bit?",
+        "options": [
+          "MakeCode",
+          "Publisher",
+          "Excel",
+          "Blogger"
+        ],
+        "answer": "MakeCode",
+        "explanation": "Microsoft MakeCode programs the micro:bit with blocks.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What is the body or frame of a robot called?",
+        "options": [],
+        "answer": "Chassis",
+        "explanation": "The chassis holds all the parts.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name a sensor that detects a press or bump.",
+        "options": [],
+        "answer": "Touch sensor",
+        "explanation": "A touch sensor or switch detects contact.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A robot vacuum cleaner is an example of a robot used in homes.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "It senses the room and cleans on its own.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Testing a robot is unnecessary once it has been built.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Testing reveals problems that need fixing.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A robot moves at 0.25 m per second. How long will it take to cross a 5 m classroom?",
+        "options": [
+          "20 seconds",
+          "1.25 seconds",
+          "4 seconds",
+          "50 seconds"
+        ],
+        "answer": "20 seconds",
+        "explanation": "Time = distance ÷ speed = 5 ÷ 0.25 = 20 seconds.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

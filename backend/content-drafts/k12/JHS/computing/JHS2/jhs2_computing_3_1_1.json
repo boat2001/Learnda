@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_computing_3_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Data communication and the internet",
+    "content_standard_code": "JHS2.3.1.1",
+    "indicator_codes": [
+      "JHS2.3.1.1.1",
+      "JHS2.3.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 62–62)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-22T04:41:04.543Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Data Communication and the Internet",
+      "description": "Describe data communication models and transmission modes, and explain the internet, the World Wide Web and IP addresses.",
+      "objectives": [
+        "Describe the components of a data communication system.",
+        "Explain simplex, half-duplex and full-duplex transmission.",
+        "Distinguish the internet from the World Wide Web.",
+        "Explain IP addresses, IPv4 and IPv6, and domain names."
+      ],
+      "chunks": [
+        {
+          "heading": "The data communication model",
+          "paragraphs": [
+            "<p><strong>Data communication</strong> is the exchange of data between two devices through a transmission medium. A basic model has five components:</p><ol><li><strong>Message</strong> – the data (text, image, audio, video).</li><li><strong>Sender</strong> – the device that sends (e.g. a phone).</li><li><strong>Receiver</strong> – the device that receives.</li><li><strong>Transmission medium</strong> – the path: wired (twisted-pair cable, coaxial, fibre optic) or wireless (radio, microwave, satellite, Wi-Fi, Bluetooth).</li><li><strong>Protocol</strong> – agreed rules for communication (e.g. TCP/IP, HTTP, SMTP).</li></ol><p>Data travels as signals; <strong>bandwidth</strong> (speed) is measured in bits per second (Mbps, Gbps).</p>"
+          ]
+        },
+        {
+          "heading": "Transmission modes",
+          "paragraphs": [
+            "<table><tr><th>Mode</th><th>Direction</th><th>Example</th></tr><tr><td>Simplex</td><td>One way only</td><td>Radio and TV broadcasts; keyboard to computer</td></tr><tr><td>Half-duplex</td><td>Both ways, but one at a time</td><td>Walkie-talkie (\"over\")</td></tr><tr><td>Full-duplex</td><td>Both ways at the same time</td><td>Phone call; video call</td></tr></table><p>Networks also use layered models such as the <strong>TCP/IP model</strong> (application, transport, internet, network access), where each layer has a job – from the app you use down to the physical signals.</p>"
+          ]
+        },
+        {
+          "heading": "The internet and the World Wide Web",
+          "paragraphs": [
+            "<ul><li>The <strong>internet</strong> is the global network of interconnected computer networks that use the TCP/IP protocols. It carries many services: email, the web, video calls, online games, file transfer, messaging.</li><li>The <strong>World Wide Web (WWW)</strong> is one service on the internet: a collection of linked web pages accessed with a browser using <strong>HTTP/HTTPS</strong>. It was invented by Tim Berners-Lee in 1989.</li><li><strong>Internet Service Providers (ISPs)</strong> connect users – mobile networks and broadband providers in Ghana.</li></ul><p>So the web runs <em>on</em> the internet; they are not the same thing.</p>"
+          ]
+        },
+        {
+          "heading": "IP addresses and domain names",
+          "paragraphs": [
+            "<p>Every device on the internet has an <strong>IP (Internet Protocol) address</strong> – a unique number that identifies it so data can be delivered, like a house address for letters.</p><ul><li><strong>IPv4</strong>: 32 bits, written as four numbers from 0 to 255 separated by dots, e.g. 192.168.1.10. It allows about 4.3 billion addresses, which are running out.</li><li><strong>IPv6</strong>: 128 bits, written in hexadecimal groups separated by colons, e.g. 2001:db8::1 – a huge number of addresses.</li><li><strong>Private vs public:</strong> addresses like 192.168.x.x are used inside home and school networks; the router has a public address on the internet.</li><li><strong>Static vs dynamic:</strong> fixed addresses for servers; addresses assigned automatically (DHCP) for most devices.</li></ul><p><strong>Domain names</strong> (e.g. www.ghana.gov.gh) are easier to remember; the <strong>Domain Name System (DNS)</strong> translates them into IP addresses.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Protocol",
+          "meaning": "A set of rules for data communication."
+        },
+        {
+          "term": "Full-duplex",
+          "meaning": "Data flows in both directions at the same time."
+        },
+        {
+          "term": "Internet",
+          "meaning": "The global network of interconnected networks."
+        },
+        {
+          "term": "World Wide Web",
+          "meaning": "Linked web pages accessed over the internet with a browser."
+        },
+        {
+          "term": "IP address",
+          "meaning": "A unique numerical address for a device on a network."
+        }
+      ],
+      "summary_points": [
+        "Communication model: message, sender, receiver, medium, protocol.",
+        "Modes: simplex (one way), half-duplex (one at a time), full-duplex (both at once).",
+        "The web is a service that runs on the internet.",
+        "IPv4 uses four numbers 0–255; IPv6 is much larger; DNS turns names into IP addresses."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A walkie-talkie is an example of:",
+          "options": [
+            "half-duplex",
+            "simplex",
+            "full-duplex",
+            "no communication"
+          ],
+          "answer": "half-duplex",
+          "explanation": "One at a time."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a valid IPv4 address?",
+          "options": [
+            "192.168.1.20",
+            "300.1.1.1",
+            "192.168.1",
+            "abc.def.ghi.jkl"
+          ],
+          "answer": "192.168.1.20",
+          "explanation": "Four numbers 0–255."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The World Wide Web and the internet are exactly the same thing.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The web runs on the internet."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which system translates domain names into IP addresses?",
+          "options": [],
+          "answer": "DNS (Domain Name System)",
+          "explanation": "Name lookup."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In data communication, the agreed set of rules is the:",
+          "options": [
+            "protocol",
+            "receiver",
+            "message",
+            "medium"
+          ],
+          "answer": "protocol",
+          "explanation": "Rules."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Data Communication and the Internet",
+      "description": "Ten BECE-style questions on communication models, transmission modes, the internet and IP addresses.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is NOT a component of the basic data communication model?",
+          "options": [
+            "Printer driver",
+            "Sender",
+            "Transmission medium",
+            "Protocol"
+          ],
+          "answer": "Printer driver",
+          "explanation": "Five components: message, sender, receiver, medium, protocol.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A radio station broadcasting to listeners uses:",
+          "options": [
+            "simplex transmission",
+            "full-duplex transmission",
+            "half-duplex transmission",
+            "Bluetooth pairing"
+          ],
+          "answer": "simplex transmission",
+          "explanation": "One way.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which transmission medium carries data as light pulses?",
+          "options": [
+            "Fibre optic cable",
+            "Twisted-pair cable",
+            "Coaxial cable",
+            "Radio"
+          ],
+          "answer": "Fibre optic cable",
+          "explanation": "Light.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A video call where both people speak and hear at the same time is:",
+          "options": [
+            "full-duplex",
+            "simplex",
+            "half-duplex",
+            "offline"
+          ],
+          "answer": "full-duplex",
+          "explanation": "Simultaneous.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Who invented the World Wide Web?",
+          "options": [
+            "Tim Berners-Lee",
+            "Bill Gates",
+            "Charles Babbage",
+            "Alan Turing"
+          ],
+          "answer": "Tim Berners-Lee",
+          "explanation": "1989.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which protocol is used to view secure web pages?",
+          "options": [
+            "HTTPS",
+            "SMTP",
+            "FTP only",
+            "DNS"
+          ],
+          "answer": "HTTPS",
+          "explanation": "Secure web.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many bits are in an IPv4 address?",
+          "options": [
+            "32",
+            "128",
+            "8",
+            "64"
+          ],
+          "answer": "32",
+          "explanation": "Four 8-bit numbers.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why was IPv6 introduced?",
+          "options": [
+            "IPv4 addresses are running out",
+            "IPv4 is too fast",
+            "To remove domain names",
+            "To stop the web"
+          ],
+          "answer": "IPv4 addresses are running out",
+          "explanation": "Many more addresses.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Each number in an IPv4 address can be from 0 to 255.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "8 bits each.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Draw (describe) the basic data communication model and explain each component using the example of sending a WhatsApp photo. (b) Explain simplex, half-duplex and full-duplex transmission with an example each. (c) Distinguish between the internet and the World Wide Web. (d) Explain what an IP address is, compare IPv4 and IPv6, and explain the role of DNS.",
+          "options": [],
+          "answer": "(a) Message – the photo; sender – your phone; transmission medium – Wi-Fi/mobile radio signals and network cables/fibre; receiver – your friend's phone; protocol – rules such as TCP/IP governing how data is packaged and delivered. (b) Simplex – one direction only, e.g. TV/radio broadcast or keyboard input; half-duplex – both directions but one at a time, e.g. walkie-talkie; full-duplex – both directions simultaneously, e.g. phone or video call. (c) The internet is the global network of interconnected networks (the infrastructure); the WWW is a service on the internet consisting of linked web pages viewed in browsers using HTTP/HTTPS. Email and video calls use the internet but are not the web. (d) An IP address is a unique number that identifies a device so data can reach it. IPv4: 32-bit, four numbers 0–255 (e.g. 192.168.1.10), about 4.3 billion addresses, running out. IPv6: 128-bit, hexadecimal groups with colons, vastly more addresses. DNS translates human-friendly domain names (e.g. www.ghana.gov.gh) into IP addresses.",
+          "explanation": "Accurate model, modes, distinctions and addressing.",
+          "difficulty": "hard",
+          "keywords": [
+            "message",
+            "sender",
+            "receiver",
+            "medium",
+            "protocol",
+            "simplex",
+            "half-duplex",
+            "full-duplex",
+            "internet vs web",
+            "IPv4 32-bit",
+            "IPv6 128-bit",
+            "DNS"
+          ],
+          "indicator_code": "JHS2.3.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "One-way transmission is:",
+        "options": [
+          "simplex",
+          "half-duplex",
+          "full-duplex",
+          "duplexing"
+        ],
+        "answer": "simplex",
+        "explanation": "One direction.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Protocol used for sending email:",
+        "options": [
+          "SMTP",
+          "HTTP",
+          "DNS",
+          "USB"
+        ],
+        "answer": "SMTP",
+        "explanation": "Simple Mail Transfer Protocol.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Bandwidth is measured in:",
+        "options": [
+          "bits per second",
+          "metres",
+          "volts",
+          "pixels"
+        ],
+        "answer": "bits per second",
+        "explanation": "Data rate.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "ISP stands for?",
+        "options": [],
+        "answer": "Internet Service Provider",
+        "explanation": "Connects users.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Bits in IPv6?",
+        "options": [],
+        "answer": "128",
+        "explanation": "IPv6.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Email is a service that uses the internet.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Internet service.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "256.10.10.10 is a valid IPv4 address.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Max 255.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "You type www.ghana.gov.gh into a browser. Name the system that finds its IP address.",
+        "options": [],
+        "answer": "DNS (Domain Name System)",
+        "explanation": "Name resolution.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

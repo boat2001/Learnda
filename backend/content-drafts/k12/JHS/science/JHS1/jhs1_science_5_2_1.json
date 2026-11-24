@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_science_5_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 3",
+    "topic_title": "Deficiency diseases",
+    "content_standard_code": "JHS1.5.2.1",
+    "indicator_codes": [
+      "JHS1.5.2.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 82–82)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T03:59:04.616Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Deficiency Diseases",
+      "description": "Relate each food nutrient to the disease caused by its lack, describe the signs, and explain how a balanced diet prevents deficiency diseases.",
+      "objectives": [
+        "Explain what a deficiency disease is.",
+        "Match common deficiency diseases to the nutrients lacking.",
+        "Describe the signs and effects of these diseases on humans.",
+        "Explain how a balanced diet prevents deficiency diseases."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a deficiency disease?",
+          "paragraphs": [
+            "<p>A <strong>deficiency disease</strong> is an illness caused by a lack of a particular nutrient in the diet over a long time. Unlike malaria or cholera, it is not caused by germs and cannot be passed from person to person.</p>",
+            "<p>A <strong>balanced diet</strong> contains all the food classes (carbohydrates, proteins, fats, vitamins, minerals and water) in the right amounts. Eating mostly one kind of food, such as only cassava or only rice, can lead to deficiency diseases.</p>"
+          ]
+        },
+        {
+          "heading": "Protein and energy deficiency",
+          "paragraphs": [
+            "<p><strong>Kwashiorkor</strong> is caused by a lack of <strong>protein</strong>, often in young children weaned onto starchy foods only. Signs: swollen belly, legs and face (because of fluid), thin reddish hair, skin sores, weakness and poor growth.</p>",
+            "<p><strong>Marasmus</strong> is caused by a lack of both <strong>energy and protein</strong> (severe undernourishment). Signs: extreme thinness, \"skin and bones\" appearance, wrinkled skin and a very low body weight.</p>",
+            "<p>Prevention: include beans, groundnuts, eggs, fish, meat or milk in children's meals, with enough energy foods.</p>"
+          ]
+        },
+        {
+          "heading": "Vitamin and mineral deficiencies",
+          "paragraphs": [
+            "<table><tr><th>Nutrient lacking</th><th>Disease</th><th>Main signs</th><th>Good sources</th></tr><tr><td>Vitamin A</td><td>Night blindness</td><td>Difficulty seeing in dim light</td><td>Carrots, palm oil, mangoes, green leaves</td></tr><tr><td>Vitamin B1 (thiamine)</td><td>Beriberi</td><td>Weak muscles, swelling, tiredness</td><td>Beans, whole grains, unpolished rice</td></tr><tr><td>Vitamin C</td><td>Scurvy</td><td>Bleeding gums, slow wound healing</td><td>Oranges, pawpaw, pineapple, fresh vegetables</td></tr><tr><td>Vitamin D and calcium</td><td>Rickets</td><td>Soft, bent leg bones in children</td><td>Milk, small fish eaten with bones, sunlight on skin</td></tr><tr><td>Iron</td><td>Anaemia</td><td>Tiredness, pale eyelids and palms</td><td>Green leafy vegetables such as kontomire, liver, beans</td></tr><tr><td>Iodine</td><td>Goitre</td><td>Swelling in the front of the neck</td><td>Iodised salt, seafood</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Effects and prevention",
+          "paragraphs": [
+            "<p>Deficiency diseases weaken the body, slow growth and learning in children, lower resistance to infections and, in severe cases, can cause death.</p>",
+            "<p>They are prevented by eating a <strong>varied, balanced diet</strong>, breastfeeding infants, using iodised salt, eating fresh fruits and vegetables daily, and seeking care at a health centre when signs appear. Health workers also give supplements such as vitamin A and iron where needed.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Deficiency disease",
+          "meaning": "An illness caused by a long-term lack of a nutrient."
+        },
+        {
+          "term": "Balanced diet",
+          "meaning": "A diet containing all food classes in the right amounts."
+        },
+        {
+          "term": "Kwashiorkor",
+          "meaning": "A disease caused by lack of protein."
+        },
+        {
+          "term": "Scurvy",
+          "meaning": "A disease caused by lack of vitamin C."
+        },
+        {
+          "term": "Anaemia",
+          "meaning": "A condition caused by lack of iron, with too little haemoglobin."
+        },
+        {
+          "term": "Goitre",
+          "meaning": "Swelling of the neck caused by lack of iodine."
+        }
+      ],
+      "summary_points": [
+        "Deficiency diseases come from a lack of nutrients, not from germs.",
+        "Kwashiorkor: protein; marasmus: energy and protein.",
+        "Night blindness: vitamin A; scurvy: vitamin C; rickets: vitamin D/calcium; beriberi: vitamin B1.",
+        "Anaemia: iron; goitre: iodine. A balanced diet prevents them all."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Bleeding gums are a sign of which disease?",
+          "options": [
+            "Scurvy",
+            "Rickets",
+            "Goitre",
+            "Malaria"
+          ],
+          "answer": "Scurvy",
+          "explanation": "Caused by lack of vitamin C."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which nutrient is lacking in kwashiorkor?",
+          "options": [
+            "Protein",
+            "Vitamin C",
+            "Iodine",
+            "Water"
+          ],
+          "answer": "Protein",
+          "explanation": "Children fed only starchy foods are at risk."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Deficiency diseases can spread from one person to another.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "They are caused by diet, not germs."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which mineral in salt prevents goitre?",
+          "options": [],
+          "answer": "Iodine",
+          "explanation": "Use iodised salt."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which food is a good source of vitamin A?",
+          "options": [
+            "Carrots",
+            "Sugar",
+            "Gari",
+            "White bread"
+          ],
+          "answer": "Carrots",
+          "explanation": "Also palm oil, mangoes and green leaves."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Deficiency Diseases",
+      "description": "Ten questions on nutrients and the diseases caused by their lack.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Soft, bent leg bones in children are a sign of:",
+          "options": [
+            "Rickets",
+            "Scurvy",
+            "Beriberi",
+            "Goitre"
+          ],
+          "answer": "Rickets",
+          "explanation": "Caused by lack of vitamin D or calcium.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A child is extremely thin, with wrinkled skin and very low weight. The most likely condition is:",
+          "options": [
+            "Marasmus",
+            "Kwashiorkor",
+            "Goitre",
+            "Night blindness"
+          ],
+          "answer": "Marasmus",
+          "explanation": "Lack of both energy and protein.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which disease is caused by a lack of vitamin B1 (thiamine)?",
+          "options": [
+            "Beriberi",
+            "Scurvy",
+            "Anaemia",
+            "Rickets"
+          ],
+          "answer": "Beriberi",
+          "explanation": "It weakens nerves and muscles.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Difficulty seeing in dim light is caused by a lack of:",
+          "options": [
+            "Vitamin A",
+            "Vitamin C",
+            "Iron",
+            "Iodine"
+          ],
+          "answer": "Vitamin A",
+          "explanation": "This is night blindness.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Pale eyelids and constant tiredness may show a lack of:",
+          "options": [
+            "Iron",
+            "Iodine",
+            "Vitamin D",
+            "Carbohydrate"
+          ],
+          "answer": "Iron",
+          "explanation": "This is anaemia.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Kontomire (cocoyam leaves) is a good source of iron.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Green leafy vegetables provide iron.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A child fed only on cassava porridge after weaning develops a swollen belly and reddish hair. What should be added to the diet?",
+          "options": [
+            "Protein foods such as beans, eggs and fish",
+            "More cassava",
+            "Only sugar",
+            "Only water"
+          ],
+          "answer": "Protein foods such as beans, eggs and fish",
+          "explanation": "These are signs of kwashiorkor.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which fruit helps prevent scurvy?",
+          "options": [
+            "Orange",
+            "Plantain",
+            "Coconut flesh",
+            "Cocoyam"
+          ],
+          "answer": "Orange",
+          "explanation": "Rich in vitamin C.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Sunlight on the skin helps the body make vitamin D.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "This helps prevent rickets.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.5.2.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain the difference between a deficiency disease and an infectious disease. (b) Copy and complete for three diseases: disease, nutrient lacking, one sign, one food source. (c) Plan a one-day balanced menu for a JHS learner that would prevent deficiency diseases.",
+          "options": [],
+          "answer": "(a) A deficiency disease is caused by a long-term lack of a nutrient and cannot spread; an infectious disease is caused by germs and can spread from person to person. (b) Example: scurvy, vitamin C, bleeding gums, oranges; kwashiorkor, protein, swollen belly, beans; goitre, iodine, swollen neck, iodised salt (also rickets, anaemia, night blindness, beriberi). (c) Example: breakfast of oat or millet porridge with milk and groundnuts; lunch of rice with bean stew, fish and kontomire; supper of banku with okro soup and fish; fruits such as oranges and pawpaw, and plenty of water.",
+          "explanation": "Clear distinction, correct table rows, and a menu covering all food classes.",
+          "difficulty": "hard",
+          "keywords": [
+            "lack of nutrient vs germs",
+            "three correct rows",
+            "protein source",
+            "fruit/vegetable",
+            "all food classes"
+          ],
+          "indicator_code": "JHS1.5.2.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Lack of iodine causes:",
+        "options": [
+          "Goitre",
+          "Scurvy",
+          "Rickets",
+          "Beriberi"
+        ],
+        "answer": "Goitre",
+        "explanation": "A swelling of the neck.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which vitamin prevents scurvy?",
+        "options": [
+          "Vitamin C",
+          "Vitamin A",
+          "Vitamin D",
+          "Vitamin K"
+        ],
+        "answer": "Vitamin C",
+        "explanation": "Found in citrus fruits.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Rickets affects mainly the:",
+        "options": [
+          "Bones",
+          "Eyes",
+          "Neck",
+          "Gums"
+        ],
+        "answer": "Bones",
+        "explanation": "Bones become soft and bend.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Lack of protein in young children causes?",
+        "options": [],
+        "answer": "Kwashiorkor",
+        "explanation": "Swollen belly, thin reddish hair.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Mineral needed to prevent anaemia?",
+        "options": [],
+        "answer": "Iron",
+        "explanation": "It helps make haemoglobin.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Eating a variety of foods helps prevent deficiency diseases.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Variety supplies all nutrients.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Night blindness is caused by a lack of vitamin C.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is caused by a lack of vitamin A.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A community far from the sea has many people with swollen necks. What is the likely cause, and what simple change would help?",
+        "options": [],
+        "answer": "Iodine deficiency (goitre); use iodised salt",
+        "explanation": "Inland areas often lack iodine.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

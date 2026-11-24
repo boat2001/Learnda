@@ -315,7 +315,9 @@ export const useAuthStore = create(
       },
 
       updateUser: async (userData) => {
-        set({ loading: true, error: null });
+        // Profile forms own their saving state. Global auth loading would
+        // unmount the protected form and discard its errors and success notice.
+        set({ error: null });
 
         try {
           const response = await authService.updateProfile(userData);
@@ -331,7 +333,6 @@ export const useAuthStore = create(
             set({
               user: nextUser,
               nextStep,
-              loading: false,
               error: null,
             });
             emitStateChanged([APP_STATE_SCOPES.PROFILE, APP_STATE_SCOPES.SETTINGS], {
@@ -340,16 +341,10 @@ export const useAuthStore = create(
             return { success: true, next_step: nextStep };
           }
 
-          set({
-            loading: false,
-            error: response.error || 'Update failed',
-          });
+          set({ error: response.error || 'Update failed' });
           return { success: false, error: response.error };
         } catch (error) {
-          set({
-            loading: false,
-            error: error.message || 'Network error',
-          });
+          set({ error: error.message || 'Network error' });
           return { success: false, error: error.message };
         }
       },

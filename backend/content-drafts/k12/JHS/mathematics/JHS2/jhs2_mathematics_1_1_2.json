@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_1_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Sets, factors, perfect squares and square roots",
+    "content_standard_code": "JHS2.1.1.2",
+    "indicator_codes": [
+      "JHS2.1.1.2.1",
+      "JHS2.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 122–123)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:37:45.739Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Sets, Factors, Perfect Squares and Square Roots",
+      "description": "Use sets of factors to recognise perfect squares, find square roots, and solve problems with union and intersection.",
+      "objectives": [
+        "List sets of factors and use them to identify perfect squares.",
+        "Find square roots using factor sets and prime factorisation.",
+        "Find the union and intersection of sets of factors.",
+        "Solve real-life problems involving union and intersection."
+      ],
+      "chunks": [
+        {
+          "heading": "Sets and perfect squares",
+          "paragraphs": [
+            "<p>A <strong>set</strong> is a well-defined collection of objects, written in curly brackets. The set of perfect squares less than 50 is $\\{1, 4, 9, 16, 25, 36, 49\\}$.</p>",
+            "<p>A <strong>perfect square</strong> is the product of a whole number with itself: $49 = 7 \\times 7 = 7^2$. The number 7 is the <strong>square root</strong> of 49, written $\\sqrt{49} = 7$.</p>",
+            "<p>$n(A)$ means the number of elements in set A. For the set of perfect squares less than 50, $n = 7$.</p>"
+          ]
+        },
+        {
+          "heading": "Using factor sets to spot perfect squares",
+          "paragraphs": [
+            "<p>Factors come in pairs that multiply to the number. For 36: $1 \\times 36$, $2 \\times 18$, $3 \\times 12$, $4 \\times 9$, $6 \\times 6$. The set of factors is $\\{1, 2, 3, 4, 6, 9, 12, 18, 36\\}$.</p>",
+            "<p>The pair $6 \\times 6$ gives only <em>one</em> factor, so 36 has an <strong>odd</strong> number of factors (nine). Every perfect square has an odd number of factors, and the middle factor is its square root: $\\sqrt{36} = 6$.</p>",
+            "<p>A number that is not a perfect square, such as 12, has an even number of factors: $\\{1, 2, 3, 4, 6, 12\\}$.</p>"
+          ]
+        },
+        {
+          "heading": "Square roots by prime factorisation",
+          "paragraphs": [
+            "<p>Write the number as a product of primes in index form, then halve every index.</p>",
+            "<p>$144 = 2^4 \\times 3^2$, so $\\sqrt{144} = 2^2 \\times 3 = 12$.</p><p>$324 = 2^2 \\times 3^4$, so $\\sqrt{324} = 2 \\times 3^2 = 18$.</p>",
+            "<p>If any index is odd, the number is not a perfect square. For example $72 = 2^3 \\times 3^2$ is not a perfect square.</p>"
+          ]
+        },
+        {
+          "heading": "Union and intersection of factor sets",
+          "paragraphs": [
+            "<p>Let $A$ = factors of 12 $= \\{1, 2, 3, 4, 6, 12\\}$ and $B$ = factors of 18 $= \\{1, 2, 3, 6, 9, 18\\}$.</p>",
+            "<p>The <strong>intersection</strong> $A \\cap B$ contains elements in <em>both</em> sets: $\\{1, 2, 3, 6\\}$. These are the common factors, and the largest, 6, is the HCF of 12 and 18.</p>",
+            "<p>The <strong>union</strong> $A \\cup B$ contains elements in <em>either</em> set, each listed once: $\\{1, 2, 3, 4, 6, 9, 12, 18\\}$, so $n(A \\cup B) = 8$.</p>",
+            "<p>Notice $n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = 6 + 6 - 4 = 8$. We subtract the intersection because it was counted twice.</p>"
+          ]
+        },
+        {
+          "heading": "Solving real-life problems",
+          "paragraphs": [
+            "<p><strong>Example 1:</strong> a square courtyard has an area of $196 \\text{ m}^2$. Each side is $\\sqrt{196} = 14$ m.</p>",
+            "<p><strong>Example 2:</strong> in a class of 30, 18 learners play football (F), 15 play volleyball (V) and 7 play both. Then $n(F \\cup V) = 18 + 15 - 7 = 26$, so $30 - 26 = 4$ learners play neither. A Venn diagram with 11 in F only, 7 in the overlap, 8 in V only and 4 outside shows this clearly.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Set",
+          "meaning": "A well-defined collection of objects called elements."
+        },
+        {
+          "term": "Perfect square",
+          "meaning": "A number that is a whole number multiplied by itself."
+        },
+        {
+          "term": "Square root",
+          "meaning": "A number that, multiplied by itself, gives the original number."
+        },
+        {
+          "term": "Intersection ($\\cap$)",
+          "meaning": "The elements common to both sets."
+        },
+        {
+          "term": "Union ($\\cup$)",
+          "meaning": "All the elements in either set, each listed once."
+        },
+        {
+          "term": "$n(A)$",
+          "meaning": "The number of elements in set A."
+        }
+      ],
+      "summary_points": [
+        "Perfect squares have an odd number of factors; the middle factor is the square root.",
+        "Halve each index in the prime factorisation to find a square root.",
+        "$A \\cap B$ = in both; $A \\cup B$ = in either.",
+        "$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the set of perfect squares less than 30?",
+          "options": [
+            "$\\{1, 4, 9, 16, 25\\}$",
+            "$\\{2, 4, 6, 8\\}$",
+            "$\\{1, 4, 9, 16, 25, 36\\}$",
+            "$\\{4, 9, 16, 25\\}$"
+          ],
+          "answer": "$\\{1, 4, 9, 16, 25\\}$",
+          "explanation": "$1^2, 2^2, 3^2, 4^2, 5^2$ are all below 30."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using $144 = 2^4 \\times 3^2$, find $\\sqrt{144}$.",
+          "options": [
+            "12",
+            "14",
+            "24",
+            "72"
+          ],
+          "answer": "12",
+          "explanation": "Halve the indices: $2^2 \\times 3 = 12$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "50 is a perfect square.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "$7^2 = 49$ and $8^2 = 64$; no whole number squared gives 50."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "List the intersection of the sets of factors of 8 and 12.",
+          "options": [],
+          "answer": "$\\{1, 2, 4\\}$",
+          "explanation": "Factors of 8: {1, 2, 4, 8}; factors of 12: {1, 2, 3, 4, 6, 12}."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A square plot has area $81 \\text{ m}^2$. How long is each side?",
+          "options": [
+            "9 m",
+            "20.25 m",
+            "40.5 m",
+            "27 m"
+          ],
+          "answer": "9 m",
+          "explanation": "$\\sqrt{81} = 9$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Sets, Factors and Square Roots",
+      "description": "Ten questions on perfect squares, square roots, union and intersection.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which of these is a perfect square?",
+          "options": [
+            "18",
+            "27",
+            "49",
+            "50"
+          ],
+          "answer": "49",
+          "explanation": "$49 = 7^2$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find $\\sqrt{196}$.",
+          "options": [
+            "13",
+            "14",
+            "16",
+            "98"
+          ],
+          "answer": "14",
+          "explanation": "$14 \\times 14 = 196$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number has an odd number of factors?",
+          "options": [
+            "12",
+            "18",
+            "25",
+            "30"
+          ],
+          "answer": "25",
+          "explanation": "Factors of 25 are {1, 5, 25}; only perfect squares have an odd number of factors.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Given $324 = 2^2 \\times 3^4$, find $\\sqrt{324}$.",
+          "options": [
+            "12",
+            "18",
+            "36",
+            "162"
+          ],
+          "answer": "18",
+          "explanation": "Halve the indices: $2 \\times 3^2 = 18$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The set of perfect squares between 10 and 30 is $\\{16, 25\\}$.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$4^2 = 16$ and $5^2 = 25$ are the only squares in that range.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A = factors of 12 and B = factors of 18. Find $A \\cap B$.",
+          "options": [
+            "$\\{1, 2, 3, 6\\}$",
+            "$\\{1, 2, 3, 4, 6, 9, 12, 18\\}$",
+            "$\\{6\\}$",
+            "$\\{2, 3\\}$"
+          ],
+          "answer": "$\\{1, 2, 3, 6\\}$",
+          "explanation": "These are the factors common to both.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "With A = factors of 12 and B = factors of 18, what is $n(A \\cup B)$?",
+          "options": [
+            "6",
+            "8",
+            "10",
+            "12"
+          ],
+          "answer": "8",
+          "explanation": "$6 + 6 - 4 = 8$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the intersection of the sets of factors of 24 and 36, find their HCF.",
+          "options": [
+            "6",
+            "12",
+            "18",
+            "72"
+          ],
+          "answer": "12",
+          "explanation": "Common factors {1, 2, 3, 4, 6, 12}; the largest is 12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a class of 30, 18 play football, 15 play volleyball and 7 play both. How many play neither?",
+          "options": [
+            "0",
+            "4",
+            "7",
+            "11"
+          ],
+          "answer": "4",
+          "explanation": "$n(F \\cup V) = 18 + 15 - 7 = 26$; $30 - 26 = 4$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "In a market, 40 traders were asked what they sell. 25 sell tomatoes, 20 sell pepper and 8 sell neither. (a) How many sell tomatoes or pepper or both? (b) How many sell both? (c) Describe a Venn diagram showing this.",
+          "options": [],
+          "answer": "(a) $40 - 8 = 32$. (b) $25 + 20 - 32 = 13$. (c) Tomatoes only 12, both 13, pepper only 7, and 8 outside both circles.",
+          "explanation": "Use $n(T \\cup P) = n(T) + n(P) - n(T \\cap P)$.",
+          "difficulty": "hard",
+          "keywords": [
+            "32",
+            "13",
+            "12 tomatoes only",
+            "7 pepper only",
+            "8 outside"
+          ],
+          "indicator_code": "JHS2.1.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $\\sqrt{81}$?",
+        "options": [
+          "8",
+          "9",
+          "18",
+          "40.5"
+        ],
+        "answer": "9",
+        "explanation": "$9 \\times 9 = 81$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $15^2$?",
+        "options": [
+          "30",
+          "125",
+          "225",
+          "150"
+        ],
+        "answer": "225",
+        "explanation": "$15 \\times 15 = 225$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $n(\\{1, 3, 5, 7\\})$?",
+        "options": [
+          "3",
+          "4",
+          "7",
+          "16"
+        ],
+        "answer": "4",
+        "explanation": "The set has four elements.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\sqrt{64} = ?$",
+        "options": [],
+        "answer": "8",
+        "explanation": "$8 \\times 8 = 64$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$12^2 = ?$",
+        "options": [],
+        "answer": "144",
+        "explanation": "$12 \\times 12 = 144$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The symbol $\\cap$ means \"or\" (union).",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$\\cap$ is intersection (\"and\"); $\\cup$ is union.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Every perfect square has an odd number of factors.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The square root pairs with itself, so it is counted once.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A square garden has an area of $289 \\text{ m}^2$. How much fencing is needed to go all the way round it?",
+        "options": [],
+        "answer": "68 m",
+        "explanation": "Side $= \\sqrt{289} = 17$ m; perimeter $= 4 \\times 17 = 68$ m.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

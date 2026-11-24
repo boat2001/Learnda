@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_1_2_5",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Dividing by a 1-digit number",
+    "content_standard_code": "B4.1.2.5",
+    "indicator_codes": [
+      "B4.1.2.5.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 38–38)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L1.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:02:27.529Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Dividing by a 1-Digit Number",
+      "description": "Divide 2-digit numbers by a 1-digit number using partial quotients and short division, deal with remainders, and check by multiplying.",
+      "objectives": [
+        "Divide a 2-digit number by a 1-digit number.",
+        "Use partial quotients and short division.",
+        "Understand and write remainders.",
+        "Check a division by multiplying back."
+      ],
+      "chunks": [
+        {
+          "heading": "Partial quotients",
+          "paragraphs": [
+            "<p>Take away easy multiples of the divisor until nothing (or a small remainder) is left.</p><p>$84 \\div 4$:</p><ul><li>Take away $10 \\times 4 = 40$ → 44 left.</li><li>Take away $10 \\times 4 = 40$ → 4 left.</li><li>Take away $1 \\times 4 = 4$ → 0 left.</li><li>Quotient: $10 + 10 + 1 = 21$.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Short division",
+          "paragraphs": [
+            "<p>$96 \\div 4$, working from the tens:</p><ol><li>Tens: $9 \\div 4 = 2$ remainder 1. Write 2 above the tens. Carry the 1 ten to the ones, making 16.</li><li>Ones: $16 \\div 4 = 4$. Write 4.</li></ol><p>Answer: <strong>24</strong>. Check: $24 \\times 4 = 96$ ✓.</p><p>$75 \\div 5$: $7 \\div 5 = 1$ r 2 → carry 2 → $25 \\div 5 = 5$. Answer: <strong>15</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Remainders",
+          "paragraphs": [
+            "<p>Sometimes a number does not divide exactly. The amount left over is the <strong>remainder</strong>.</p><p>$58 \\div 6$: $6 \\times 9 = 54$, and $58 - 54 = 4$. So $58 \\div 6 = 9$ remainder 4, written <strong>9 r 4</strong>. The remainder is always smaller than the divisor.</p><p>Check: $9 \\times 6 + 4 = 58$ ✓.</p><p>Word problems – think about the remainder:</p><ul><li>50 pupils travel in cars of 4. $50 \\div 4 = 12$ r 2. They need <strong>13 cars</strong> (the 2 extra still need a car).</li><li>50 sweets put in bags of 4. 12 full bags, 2 sweets left over.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "short division",
+          "meaning": "a quick written method of dividing, digit by digit"
+        },
+        {
+          "term": "remainder",
+          "meaning": "the amount left over after dividing"
+        },
+        {
+          "term": "partial quotients",
+          "meaning": "dividing in easy chunks and adding the chunks"
+        },
+        {
+          "term": "quotient",
+          "meaning": "the answer to a division"
+        },
+        {
+          "term": "check",
+          "meaning": "multiply the answer by the divisor and add the remainder"
+        }
+      ],
+      "summary_points": [
+        "Take away chunks of the divisor and add up the chunks.",
+        "In short division, start with the tens and carry any remainder to the ones.",
+        "The remainder must be smaller than the divisor.",
+        "Check: quotient × divisor + remainder = dividend.",
+        "In word problems, decide whether to round the answer up because of the remainder."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$68 \\div 2 = $ ?",
+          "options": [
+            "34",
+            "32",
+            "36",
+            "43"
+          ],
+          "answer": "34",
+          "explanation": "Half of 68."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$91 \\div 7 = $ ?",
+          "options": [
+            "13",
+            "11",
+            "12",
+            "14"
+          ],
+          "answer": "13",
+          "explanation": "70 ÷ 7 = 10, 21 ÷ 7 = 3."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$47 \\div 5 = 9$ r 2",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "45 + 2."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "$85 \\div 5 = $ ?",
+          "options": [],
+          "answer": "17",
+          "explanation": "50 ÷ 5 + 35 ÷ 5."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Dividing by a 1-Digit Number",
+      "description": "Ten questions on dividing 2-digit numbers by 1-digit numbers, including remainders.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$72 \\div 3 = $ ?",
+          "options": [
+            "24",
+            "23",
+            "26",
+            "21"
+          ],
+          "answer": "24",
+          "explanation": "60 ÷ 3 + 12 ÷ 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$65 \\div 5 = $ ?",
+          "options": [
+            "13",
+            "12",
+            "15",
+            "11"
+          ],
+          "answer": "13",
+          "explanation": "5 × 13 = 65.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$84 \\div 6 = 14$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "6 × 14 = 84.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$59 \\div 4 = $ ?",
+          "options": [
+            "14 r 3",
+            "14 r 1",
+            "15",
+            "13 r 7"
+          ],
+          "answer": "14 r 3",
+          "explanation": "56 + 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$98 \\div 7 = $ ?",
+          "options": [
+            "14",
+            "13",
+            "12",
+            "16"
+          ],
+          "answer": "14",
+          "explanation": "70 + 28.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which remainder is impossible when dividing by 6?",
+          "options": [
+            "7",
+            "5",
+            "1",
+            "0"
+          ],
+          "answer": "7",
+          "explanation": "Must be less than 6.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "96 exercise books are shared equally among 8 pupils. How many each?",
+          "options": [
+            "12",
+            "11",
+            "13",
+            "14"
+          ],
+          "answer": "12",
+          "explanation": "8 × 12 = 96.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Check: if $78 \\div 5 = 15$ r 3, which calculation proves it?",
+          "options": [
+            "15 × 5 + 3 = 78",
+            "15 + 5 + 3 = 78",
+            "78 × 5 = 15",
+            "15 × 3 + 5 = 78"
+          ],
+          "answer": "15 × 5 + 3 = 78",
+          "explanation": "Quotient × divisor + remainder.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "43 pupils go on a trip in taxis that carry 4 pupils each. How many taxis are needed?",
+          "options": [
+            "11",
+            "10",
+            "10 r 3",
+            "12"
+          ],
+          "answer": "11",
+          "explanation": "10 r 3 → the 3 need a taxi too.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.2.5.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Work out $87 \\div 3$ using short division and explain each step. (b) Work out $70 \\div 8$ and give the remainder. (c) Check both answers by multiplying.",
+          "options": [],
+          "answer": "(a) Tens: 8 ÷ 3 = 2 r 2; write 2, carry 2 to make 27; ones: 27 ÷ 3 = 9; answer 29. (b) 8 × 8 = 64, 70 − 64 = 6, so 8 r 6. (c) 29 × 3 = 87 ✓; 8 × 8 + 6 = 70 ✓.",
+          "explanation": "Correct quotients, remainder and checks earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "29",
+            "carry",
+            "8 r 6",
+            "64",
+            "87",
+            "70"
+          ],
+          "indicator_code": "B4.1.2.5.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$48 \\div 4 = $ ?",
+        "options": [
+          "12",
+          "14",
+          "11",
+          "16"
+        ],
+        "answer": "12",
+        "explanation": "40 ÷ 4 + 8 ÷ 4.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$90 \\div 6 = $ ?",
+        "options": [
+          "15",
+          "16",
+          "14",
+          "13"
+        ],
+        "answer": "15",
+        "explanation": "6 × 15.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$29 \\div 3 = $ ?",
+        "options": [
+          "9 r 2",
+          "9 r 1",
+          "10",
+          "8 r 5"
+        ],
+        "answer": "9 r 2",
+        "explanation": "27 + 2.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$60 \\div 5$?",
+        "options": [],
+        "answer": "12",
+        "explanation": "5 × 12.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$44 \\div 4$?",
+        "options": [],
+        "answer": "11",
+        "explanation": "4 × 11.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$76 \\div 4 = 19$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "4 × 19 = 76.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$50 \\div 6 = 8$ r 4",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "6 × 8 = 48, so it is 8 r 2.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A bag holds 6 tins of milk. How many bags are needed for 80 tins?",
+        "options": [
+          "14",
+          "13",
+          "13 r 2",
+          "12"
+        ],
+        "answer": "14",
+        "explanation": "13 r 2 → 14 bags.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

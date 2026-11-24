@@ -20,6 +20,7 @@ import usePageTitle from '../../hooks/usePageTitle';
 import ClassJourney from '../../components/learning/ClassJourney';
 import BeeLesson from './BeeLesson';
 import BeeGreetingLine from './BeeGreetingLine';
+import useWelcomeGreeting from './useWelcomeGreeting';
 
 const openAuth = (mode) => {
   window.dispatchEvent(new CustomEvent('openAuthModal', { detail: mode }));
@@ -87,8 +88,8 @@ const PROMISES = [
   },
   {
     icon: MdShield,
-    title: 'No chatting for young children',
-    text: 'Kindergarten and Primary have no messaging or community at all.',
+    title: 'Community access by school stage',
+    text: 'Kindergarten has no community. Private messaging stays off for Primary learners.',
   },
   {
     icon: MdSignalCellularAlt,
@@ -98,16 +99,19 @@ const PROMISES = [
 ];
 
 export default function GuestHome() {
-  usePageTitle('Learn one class at a time');
+  usePageTitle('Ghana K-12 Lessons, Practice & Revision');
   const heroRef = useRef(null);
   const greetingRef = useRef(null);
+  const greeting = useWelcomeGreeting();
 
   return (
     <div className="landing">
       <section className="landing-hero" ref={heroRef}>
         <BeeGreetingLine heroRef={heroRef} greetingRef={greetingRef} />
         <div className="landing-hero__copy">
-          <span className="landing-hero__greet" ref={greetingRef}>Akwaaba!</span>
+          <span className="landing-hero__greet" ref={greetingRef} title={greeting.language}>
+            <span key={greeting.text} className="landing-hero__greet-word" lang={greeting.lang}>{greeting.text}</span>
+          </span>
           <h1 className="landing-hero__title">
             Learn, <span>one class at a time.</span>
           </h1>
@@ -125,7 +129,7 @@ export default function GuestHome() {
           </div>
           <p className="landing-hero__note">Free to join. A parent can set it up in two minutes.</p>
         </div>
-        <BeeLesson />
+        <BeeLesson greeting={greeting} />
       </section>
 
       <section className="landing-section" aria-labelledby="journey-title">

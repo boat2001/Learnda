@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_4_4_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 3",
+    "topic_title": "Magnets and Newton's second law",
+    "content_standard_code": "JHS2.4.4.1",
+    "indicator_codes": [
+      "JHS2.4.4.1.1",
+      "JHS2.4.4.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 111–111)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:20:50.119Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Magnets and Newton's Second Law",
+      "description": "Make magnets by stroking, induction and electricity, see how magnetic force is used at home and in industry, and use Newton's second law F = ma.",
+      "objectives": [
+        "Demonstrate methods of making magnets.",
+        "Describe uses of magnets and electromagnets in domestic and industrial activities.",
+        "State Newton's second law of motion and use F = ma.",
+        "Relate magnetic force to acceleration using Newton's second law."
+      ],
+      "chunks": [
+        {
+          "heading": "Making magnets",
+          "paragraphs": [
+            "<ul><li><strong>Stroking (single touch):</strong> stroke a steel nail or needle many times from one end to the other with one pole of a magnet, always in the same direction, lifting the magnet away at the end of each stroke.</li><li><strong>Induction:</strong> an iron nail held near or touching a magnet becomes a temporary magnet and can pick up pins.</li><li><strong>Electrical method:</strong> wind insulated wire many times around an iron nail and connect it to a battery. Current in the coil makes the nail an <strong>electromagnet</strong>. It is strong while current flows and can be switched off.</li></ul>",
+            "<p>More turns of wire or a larger current make a stronger electromagnet. Heating, hammering or dropping a magnet can weaken it.</p>"
+          ]
+        },
+        {
+          "heading": "Uses of magnetic force",
+          "paragraphs": [
+            "<p><strong>Domestic:</strong> fridge door seals, magnetic cupboard catches, loudspeakers and earphones, electric motors in fans and blenders, electric bells, compasses.</p>",
+            "<p><strong>Industrial:</strong> electromagnetic cranes lifting scrap iron at recycling yards, magnetic separators removing iron from crushed ore or waste, generators in power stations, and MRI scanners in hospitals.</p>"
+          ]
+        },
+        {
+          "heading": "Newton's second law",
+          "paragraphs": [
+            "<p>Newton's <strong>second law</strong> says that the acceleration of an object depends on the unbalanced force on it and on its mass:</p><p>$$F = ma$$</p><p>where $F$ is the force in newtons (N), $m$ the mass in kilograms (kg) and $a$ the acceleration in metres per second squared (m/s²).</p>",
+            "<ul><li>A bigger force gives a bigger acceleration (for the same mass).</li><li>A bigger mass gives a smaller acceleration (for the same force).</li></ul>",
+            "<p><strong>Examples:</strong> a force of 6 N on a 2 kg trolley gives $a = \\frac{6}{2} = 3$ m/s². To accelerate a 1,200 kg car at 2 m/s² needs $F = 1200 \\times 2 = 2400$ N.</p>"
+          ]
+        },
+        {
+          "heading": "Magnetic force and the second law",
+          "paragraphs": [
+            "<p>A magnet pulls a steel ball rolling on a smooth table. The magnetic force is an unbalanced force, so the ball <strong>accelerates</strong> towards the magnet, speeding up as it gets closer because the force grows stronger.</p>",
+            "<p>A stronger magnet gives a bigger force and a bigger acceleration; a heavier ball accelerates less for the same force, just as $F = ma$ predicts.</p>",
+            "<p>Everyday applications of the second law: a loaded wheelbarrow needs more force to get moving than an empty one; heavy trucks need stronger brakes; kicking a ball harder gives it more acceleration.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Electromagnet",
+          "meaning": "A coil of wire around an iron core that becomes magnetic when current flows."
+        },
+        {
+          "term": "Induced magnetism",
+          "meaning": "Magnetism produced in iron placed near a magnet."
+        },
+        {
+          "term": "Acceleration",
+          "meaning": "The rate at which velocity changes, in m/s²."
+        },
+        {
+          "term": "Newton's second law",
+          "meaning": "Force equals mass times acceleration, F = ma."
+        },
+        {
+          "term": "Newton (N)",
+          "meaning": "The unit of force."
+        }
+      ],
+      "summary_points": [
+        "Make magnets by stroking, induction or an electric current in a coil.",
+        "Electromagnets can be switched on and off and made stronger with more turns or current.",
+        "F = ma: more force gives more acceleration; more mass gives less.",
+        "Magnetic forces cause acceleration just like other unbalanced forces."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which method makes a magnet that can be switched off?",
+          "options": [
+            "Electromagnet",
+            "Stroking",
+            "Induction by touching",
+            "Heating"
+          ],
+          "answer": "Electromagnet",
+          "explanation": "It is magnetic only while current flows."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What force accelerates a 4 kg box at 2 m/s²?",
+          "options": [
+            "8 N",
+            "2 N",
+            "6 N",
+            "0.5 N"
+          ],
+          "answer": "8 N",
+          "explanation": "$F = 4 \\times 2$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Adding more turns of wire makes an electromagnet stronger.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "More turns, stronger field."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A 10 N force acts on a 5 kg trolley. What is its acceleration?",
+          "options": [],
+          "answer": "2 m/s²",
+          "explanation": "$a = \\frac{10}{5}$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which industrial device uses an electromagnet to lift scrap iron?",
+          "options": [
+            "Electromagnetic crane",
+            "Solar panel",
+            "Thermometer",
+            "Wheelbarrow"
+          ],
+          "answer": "Electromagnetic crane",
+          "explanation": "It releases the iron when switched off."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Magnets and Newton's Second Law",
+      "description": "Ten questions on making magnets, their uses and F = ma.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "When stroking a needle to magnetise it, you should:",
+          "options": [
+            "Stroke in the same direction many times",
+            "Stroke back and forth",
+            "Hammer the needle",
+            "Heat the needle"
+          ],
+          "answer": "Stroke in the same direction many times",
+          "explanation": "This lines up the domains.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An iron nail touching a magnet picks up pins. This is:",
+          "options": [
+            "Induced magnetism",
+            "An electromagnet",
+            "Demagnetisation",
+            "Friction"
+          ],
+          "answer": "Induced magnetism",
+          "explanation": "The nail becomes a temporary magnet.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which household item uses a magnet to keep its door shut?",
+          "options": [
+            "Refrigerator",
+            "Kettle",
+            "Bucket",
+            "Broom"
+          ],
+          "answer": "Refrigerator",
+          "explanation": "Magnetic strips in the seal.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How could an electromagnet be made stronger?",
+          "options": [
+            "Increase the current or the number of turns",
+            "Remove the iron core",
+            "Use fewer turns",
+            "Use plastic wire with no current"
+          ],
+          "answer": "Increase the current or the number of turns",
+          "explanation": "Both strengthen the field.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Heating a magnet strongly can weaken it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Heat disturbs its magnetic alignment.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Newton's second law is written as:",
+          "options": [
+            "F = ma",
+            "F = m + a",
+            "a = Fm",
+            "m = Fa"
+          ],
+          "answer": "F = ma",
+          "explanation": "Force = mass × acceleration.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What force is needed to accelerate a 1,200 kg car at 2 m/s²?",
+          "options": [
+            "2,400 N",
+            "600 N",
+            "1,202 N",
+            "240 N"
+          ],
+          "answer": "2,400 N",
+          "explanation": "$1200 \\times 2$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The same magnet pulls a light steel ball and a heavy steel ball with equal force. Which accelerates more?",
+          "options": [
+            "The light ball",
+            "The heavy ball",
+            "Both the same",
+            "Neither moves"
+          ],
+          "answer": "The light ball",
+          "explanation": "Smaller mass gives larger acceleration for the same force.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 50 kg cart accelerates at 0.4 m/s². What is the unbalanced force on it?",
+          "options": [
+            "20 N",
+            "125 N",
+            "50.4 N",
+            "2 N"
+          ],
+          "answer": "20 N",
+          "explanation": "$50 \\times 0.4$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.4.4.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Describe how to make an electromagnet from an iron nail, wire and a battery, and state two ways to make it stronger. (b) State Newton's second law and calculate the acceleration of a 3 kg trolley pulled by a 12 N magnetic force. (c) Explain why a fully loaded truck needs more braking force than an empty one.",
+          "options": [],
+          "answer": "(a) Wind insulated wire many times around the nail and connect the ends to a battery; current makes the nail magnetic. Stronger: more turns of wire; more current (a bigger battery). (b) The acceleration of an object is proportional to the unbalanced force and inversely proportional to its mass, $F = ma$; $a = \\frac{12}{3} = 4$ m/s². (c) The loaded truck has a larger mass; to give it the same deceleration, $F = ma$ requires a larger force.",
+          "explanation": "Correct construction, calculation and reasoning.",
+          "difficulty": "hard",
+          "keywords": [
+            "coil around nail",
+            "battery",
+            "more turns",
+            "more current",
+            "4 m/s²",
+            "larger mass needs larger force"
+          ],
+          "indicator_code": "JHS2.4.4.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Unit of acceleration:",
+        "options": [
+          "m/s²",
+          "m/s",
+          "N",
+          "kg"
+        ],
+        "answer": "m/s²",
+        "explanation": "Metres per second squared.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is made by passing current through a coil around iron?",
+        "options": [
+          "Electromagnet",
+          "Compass",
+          "Lens",
+          "Battery"
+        ],
+        "answer": "Electromagnet",
+        "explanation": "Magnetic only with current.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Doubling the force on an object (same mass) makes its acceleration:",
+        "options": [
+          "Double",
+          "Half",
+          "The same",
+          "Zero"
+        ],
+        "answer": "Double",
+        "explanation": "a is proportional to F.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "F = 20 N, m = 4 kg. a = ?",
+        "options": [],
+        "answer": "5 m/s²",
+        "explanation": "$20 \\div 4$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "m = 3 kg, a = 5 m/s². F = ?",
+        "options": [],
+        "answer": "15 N",
+        "explanation": "$3 \\times 5$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Loudspeakers contain magnets.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They push the cone back and forth.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A heavier object accelerates more than a lighter one under the same force.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It accelerates less.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Why are electromagnets, not permanent magnets, used on cranes at scrap yards?",
+        "options": [],
+        "answer": "They can be switched off to drop the scrap where it is wanted",
+        "explanation": "Permanent magnets cannot release the load easily.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

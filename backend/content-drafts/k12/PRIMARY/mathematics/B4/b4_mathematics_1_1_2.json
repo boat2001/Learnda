@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_1_1_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Roman numerals to XXX",
+    "content_standard_code": "B4.1.1.2",
+    "indicator_codes": [
+      "B4.1.1.2.1",
+      "B4.1.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 28–29)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T08:57:34.451Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Roman Numerals to XXX",
+      "description": "Discover how the Romans wrote numbers with the letters I, V and X, and convert between our numerals and Roman numerals up to 30.",
+      "objectives": [
+        "Know the values of the Roman numerals I, V and X.",
+        "Explain the adding and subtracting rules of Roman numerals.",
+        "Write the numbers 1 to 30 as Roman numerals.",
+        "Change Roman numerals up to XXX into ordinary numbers."
+      ],
+      "chunks": [
+        {
+          "heading": "The Roman number system",
+          "paragraphs": [
+            "<p>Long ago, the Romans did not use the digits 0–9. They used letters. Up to 30 we need only three:</p><table><tr><th>Roman numeral</th><th>Value</th></tr><tr><td>I</td><td>1</td></tr><tr><td>V</td><td>5</td></tr><tr><td>X</td><td>10</td></tr></table><p>The numbers we use every day (0–9) are called <strong>Hindu-Arabic numerals</strong>. We still see Roman numerals on clocks, in book chapters and in names like <em>Elizabeth II</em>.</p>"
+          ]
+        },
+        {
+          "heading": "The rules",
+          "paragraphs": [
+            "<ul><li><strong>Adding rule</strong>: a smaller numeral written <em>after</em> a bigger one is added. VI = 5 + 1 = 6; XII = 10 + 1 + 1 = 12.</li><li><strong>Subtracting rule</strong>: I written <em>before</em> V or X is taken away. IV = 5 − 1 = 4; IX = 10 − 1 = 9.</li><li><strong>Repeating rule</strong>: I and X may be repeated, but never more than three times in a row. III = 3, XXX = 30. We write 4 as IV, not IIII.</li><li>V is never repeated (VV is not used; we write X).</li></ul>"
+          ]
+        },
+        {
+          "heading": "Converting 1 to 30",
+          "paragraphs": [
+            "<table><tr><th>1–10</th><th>11–20</th><th>21–30</th></tr><tr><td>I, II, III, IV, V</td><td>XI, XII, XIII, XIV, XV</td><td>XXI, XXII, XXIII, XXIV, XXV</td></tr><tr><td>VI, VII, VIII, IX, X</td><td>XVI, XVII, XVIII, XIX, XX</td><td>XXVI, XXVII, XXVIII, XXIX, XXX</td></tr></table>",
+            "<p><strong>Ordinary number → Roman</strong>: split into tens and ones. $27 = 20 + 7 = \\text{XX} + \\text{VII} = \\text{XXVII}$. $19 = 10 + 9 = \\text{X} + \\text{IX} = \\text{XIX}$.</p><p><strong>Roman → ordinary number</strong>: read from left to right. XXIV = 10 + 10 + 4 = 24. XVIII = 10 + 5 + 3 = 18.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Roman numeral",
+          "meaning": "a number written with Roman letters such as I, V and X"
+        },
+        {
+          "term": "Hindu-Arabic numeral",
+          "meaning": "the digits 0 to 9 we use every day"
+        },
+        {
+          "term": "I",
+          "meaning": "one"
+        },
+        {
+          "term": "V",
+          "meaning": "five"
+        },
+        {
+          "term": "X",
+          "meaning": "ten"
+        }
+      ],
+      "summary_points": [
+        "I = 1, V = 5, X = 10.",
+        "A smaller numeral after a bigger one is added: XI = 11.",
+        "I before V or X is subtracted: IV = 4, IX = 9.",
+        "Never write the same numeral more than three times in a row.",
+        "Split a number into tens and ones to convert it: 28 = XX + VIII = XXVIII."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is VII?",
+          "options": [
+            "7",
+            "6",
+            "8",
+            "12"
+          ],
+          "answer": "7",
+          "explanation": "5 + 1 + 1."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 9 in Roman numerals.",
+          "options": [
+            "IX",
+            "VIIII",
+            "XI",
+            "IIX"
+          ],
+          "answer": "IX",
+          "explanation": "10 − 1."
+        },
+        {
+          "type": "true_false",
+          "prompt": "XXX means 30.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "10 + 10 + 10."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write 23 in Roman numerals.",
+          "options": [],
+          "answer": "XXIII",
+          "explanation": "XX + III."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Roman Numerals",
+      "description": "Ten questions on the Roman numeral system and converting numbers up to 30.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the value of V?",
+          "options": [
+            "5",
+            "1",
+            "10",
+            "50"
+          ],
+          "answer": "5",
+          "explanation": "V = 5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is 4 written as IV and not IIII?",
+          "options": [
+            "A numeral may not be repeated more than three times",
+            "IIII means 40",
+            "V cannot be used",
+            "Romans did not have 4"
+          ],
+          "answer": "A numeral may not be repeated more than three times",
+          "explanation": "Repeating rule.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In XI, the I is added to X.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Smaller after bigger: 11.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 14 in Roman numerals.",
+          "options": [
+            "XIV",
+            "XIIII",
+            "IVX",
+            "VIX"
+          ],
+          "answer": "XIV",
+          "explanation": "X + IV.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What number is XXVI?",
+          "options": [
+            "26",
+            "24",
+            "16",
+            "36"
+          ],
+          "answer": "26",
+          "explanation": "10 + 10 + 5 + 1.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 29 in Roman numerals.",
+          "options": [
+            "XXIX",
+            "XXVIIII",
+            "IXXX",
+            "XIXX"
+          ],
+          "answer": "XXIX",
+          "explanation": "XX + IX.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.2"
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What number is XVIII?",
+          "options": [],
+          "answer": "18",
+          "explanation": "10 + 5 + 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which Roman numeral is written correctly?",
+          "options": [
+            "XXIV",
+            "VV",
+            "IIIII",
+            "XXXX"
+          ],
+          "answer": "XXIV",
+          "explanation": "24, follows all rules.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A book has chapters I to XII. How many chapters are there?",
+          "options": [
+            "12",
+            "11",
+            "13",
+            "10"
+          ],
+          "answer": "12",
+          "explanation": "XII = 12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) State the value of I, V and X. (b) Explain the adding and subtracting rules with one example each. (c) Convert 17 and 25 to Roman numerals, and XIX and XXVIII to ordinary numbers.",
+          "options": [],
+          "answer": "(a) I = 1, V = 5, X = 10. (b) Adding: a smaller numeral after a bigger one is added, e.g. VI = 6. Subtracting: I before V or X is subtracted, e.g. IX = 9. (c) 17 = XVII; 25 = XXV; XIX = 19; XXVIII = 28.",
+          "explanation": "Correct values, rules with examples and four conversions earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "I = 1",
+            "V = 5",
+            "X = 10",
+            "XVII",
+            "XXV",
+            "19",
+            "28"
+          ],
+          "indicator_code": "B4.1.1.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What is XII?",
+        "options": [
+          "12",
+          "11",
+          "21",
+          "102"
+        ],
+        "answer": "12",
+        "explanation": "10 + 2.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Write 20 in Roman numerals.",
+        "options": [
+          "XX",
+          "IIX",
+          "VVVV",
+          "XV"
+        ],
+        "answer": "XX",
+        "explanation": "10 + 10.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is the largest?",
+        "options": [
+          "XXVII",
+          "XIX",
+          "XXIV",
+          "XV"
+        ],
+        "answer": "XXVII",
+        "explanation": "27.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What number is IV?",
+        "options": [],
+        "answer": "4",
+        "explanation": "5 − 1.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Write 15 in Roman numerals.",
+        "options": [],
+        "answer": "XV",
+        "explanation": "10 + 5.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "IX means 11.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "IX = 9.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Roman numerals have no symbol for zero.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "There is no zero.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is XIV + VI in Roman numerals?",
+        "options": [
+          "XX",
+          "XIX",
+          "XXI",
+          "XVIII"
+        ],
+        "answer": "XX",
+        "explanation": "14 + 6 = 20.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

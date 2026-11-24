@@ -16,6 +16,7 @@ export default function ProtectedRoute({
   mode = 'login',
   allowIncompleteOnboarding = false,
   requiresAcademicProfile = false,
+  disallowedLevelGroups = [],
 }) {
   const { user, isAuthenticated, loading, checkAuth } = useAuth();
   const navigate = useNavigate();
@@ -33,6 +34,8 @@ export default function ProtectedRoute({
   if (!isAuthenticated) {
     return <GuestGateModal feature={feature} message={message} />;
   }
+
+  if (disallowedLevelGroups.includes(user?.level_group)) return <Navigate to="/learn" replace />;
 
   if (allowIncompleteOnboarding && nextStep === ONBOARDING_STEPS.DONE) {
     return <Navigate to="/learn" replace />;

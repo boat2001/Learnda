@@ -218,23 +218,13 @@ export default function Preferences() {
             <div className="sounds-row-content">
               <span className="sounds-icon" aria-hidden><FiRotateCcw /></span>
               <div className="sounds-details">
-                <div className="preference-label">Auto update level and semester</div>
+                <div className="preference-label">Class progression</div>
                 <div className="preference-toggle-hint">
-                  Let Learnda move your courses when your college switches semester or level
+                  Your learner moves up with the school year. Earlier classes stay open for revision. Contact support if the class needs correcting.
                 </div>
               </div>
             </div>
-            <label
-              className="toggle-switch"
-              title={preferences.auto_update_academic_state ? 'Turn off academic auto updates' : 'Turn on academic auto updates'}
-            >
-              <input
-                type="checkbox"
-                checked={preferences.auto_update_academic_state !== false}
-                onChange={(e) => handleChange('auto_update_academic_state', e.target.checked)}
-              />
-              <span className="toggle-slider" />
-            </label>
+            <span className="settings-note">Automatic</span>
           </div>
         </div>
       </div>

@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_1_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Place value, decimal places and significant figures",
+    "content_standard_code": "JHS3.1.1.1",
+    "indicator_codes": [
+      "JHS3.1.1.1.1",
+      "JHS3.1.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 195–195)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:24:04.709Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Place Value, Decimal Places and Significant Figures",
+      "description": "Round numbers to decimal places and significant figures accurately, and use rounding and estimation to solve real-life problems.",
+      "objectives": [
+        "Round numbers to a given number of decimal places.",
+        "Round numbers, including very small decimals, to a given number of significant figures.",
+        "Use rounding to estimate answers and check calculations.",
+        "Solve real-life problems and give answers to a sensible degree of accuracy."
+      ],
+      "chunks": [
+        {
+          "heading": "Decimal places",
+          "paragraphs": [
+            "<p>Decimal places (d.p.) are counted from the decimal point. To round to $n$ d.p., look at the $(n+1)$th digit after the point: 5 or more rounds up.</p>",
+            "<p>$3.14159$ is $3.14$ to 2 d.p. and $3.142$ to 3 d.p. Small numbers can round to zeros: $0.0045627$ to 3 d.p. is $0.005$, because the digits after the third place (5627) round the 4 up to 5.</p>",
+            "<p>Keep any final zero that the rounding creates: $2.698$ to 2 d.p. is $2.70$, not $2.7$, because the zero shows the accuracy.</p>"
+          ]
+        },
+        {
+          "heading": "Significant figures",
+          "paragraphs": [
+            "<p>Significant figures (s.f.) start at the <strong>first non-zero digit</strong>. Leading zeros are never significant; zeros between non-zero digits always are.</p><ul><li>$82\\,469$: 2 s.f. is $82\\,000$; 3 s.f. is $82\\,500$.</li><li>$0.0045627$: 3 s.f. is $0.00456$.</li><li>$0.07039$: 2 s.f. is $0.070$ (the final zero is significant and must be written).</li><li>$1995$: 2 s.f. is $2000$ (19|95 rounds up to 20).</li></ul>",
+            "<p>For whole numbers, fill with zeros to keep the place value; for decimals, do not add zeros after the last significant figure except one created by rounding.</p>"
+          ]
+        },
+        {
+          "heading": "Estimating with 1 significant figure",
+          "paragraphs": [
+            "<p>Round each number to 1 s.f. to get a quick estimate. $4.87 \\times 21.3 \\approx 5 \\times 20 = 100$. The exact answer, 103.731, is close, so it is believable.</p>",
+            "<p>$\\frac{612 \\times 0.48}{9.7} \\approx \\frac{600 \\times 0.5}{10} = 30$. Estimates catch slips such as a misplaced decimal point.</p>"
+          ]
+        },
+        {
+          "heading": "Real-life problems",
+          "paragraphs": [
+            "<p><strong>Packing:</strong> a school of 1,248 learners needs 7 exercise books each. That is $1248 \\times 7 = 8736$ books. At 48 books per carton, $8736 \\div 48 = 182$ cartons.</p>",
+            "<p><strong>Sensible accuracy:</strong> money is given to 2 d.p. (pesewas) or to the nearest cedi; lengths measured with a tape to the nearest cm. A plot measuring 45.678 m by 23.456 m has area $1071.423168 \\text{ m}^2$, best reported as $1071.42 \\text{ m}^2$ (2 d.p.) or $1070 \\text{ m}^2$ (3 s.f.).</p>",
+            "<p>When an answer must be a whole object (cartons, buses), round <em>up</em> if a part would be left out: 8,740 books would need 183 cartons, not 182.08.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Decimal places (d.p.)",
+          "meaning": "The number of digits after the decimal point."
+        },
+        {
+          "term": "Significant figures (s.f.)",
+          "meaning": "Digits counted from the first non-zero digit, showing a number's accuracy."
+        },
+        {
+          "term": "Estimate",
+          "meaning": "An approximate answer found by rounding the numbers first."
+        },
+        {
+          "term": "Degree of accuracy",
+          "meaning": "How precisely an answer is given, e.g. to 2 d.p. or 3 s.f."
+        }
+      ],
+      "summary_points": [
+        "Count d.p. from the point; count s.f. from the first non-zero digit.",
+        "Keep place-holder zeros in whole numbers and zeros created by rounding.",
+        "Estimate with 1 s.f. to check calculations.",
+        "Choose a sensible accuracy, and round up when whole items are needed."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 3.14159 correct to 2 decimal places.",
+          "options": [
+            "3.1",
+            "3.14",
+            "3.15",
+            "3.142"
+          ],
+          "answer": "3.14",
+          "explanation": "The third decimal digit is 1, so the 4 stays."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many significant figures are in 0.0703?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "answer": "3",
+          "explanation": "7, 0 and 3; the leading zeros do not count."
+        },
+        {
+          "type": "true_false",
+          "prompt": "82,469 correct to 1 significant figure is 80,000.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "The second digit is 2, so the 8 stays."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Write 3.14159 correct to 4 significant figures.",
+          "options": [],
+          "answer": "3.142",
+          "explanation": "The fifth figure is 5, so 3.141 rounds up to 3.142."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Estimate $19.8 \\times 5.1$ by rounding each number to 1 significant figure.",
+          "options": [
+            "10",
+            "100",
+            "1,000",
+            "25"
+          ],
+          "answer": "100",
+          "explanation": "$20 \\times 5 = 100$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Decimal Places and Significant Figures",
+      "description": "Ten questions, including BECE-style items, on rounding and estimation.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 82,469 correct to 2 significant figures.",
+          "options": [
+            "82",
+            "82,000",
+            "82,400",
+            "83,000"
+          ],
+          "answer": "82,000",
+          "explanation": "The third digit is 4, so 82 stays; fill with zeros.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Write 82,469 correct to 3 significant figures.",
+          "options": [
+            "82,400",
+            "82,470",
+            "82,500",
+            "825"
+          ],
+          "answer": "82,500",
+          "explanation": "The fourth digit is 6, so 824 rounds up to 825.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Express 0.0045627 correct to three significant figures.",
+          "options": [
+            "0.004",
+            "0.00456",
+            "0.00457",
+            "0.005"
+          ],
+          "answer": "0.00456",
+          "explanation": "The figures are 4, 5, 6; the next digit 2 rounds down.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Express 0.0045627 correct to three decimal places.",
+          "options": [
+            "0.004",
+            "0.005",
+            "0.0046",
+            "0.00456"
+          ],
+          "answer": "0.005",
+          "explanation": "The third decimal digit is 4; the next digit 5 rounds it up to 5.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "1,995 correct to 2 significant figures is 2,000.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "19 rounds up to 20 because the next digit is 9.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Express 0.07039 correct to two significant figures.",
+          "options": [
+            "0.07",
+            "0.070",
+            "0.0704",
+            "0.71"
+          ],
+          "answer": "0.070",
+          "explanation": "The figures are 7 and 0; the next digit 3 rounds down. The zero is significant and must be written.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Estimate $4.87 \\times 21.3$ by rounding each number to one significant figure.",
+          "options": [
+            "80",
+            "100",
+            "105",
+            "1,000"
+          ],
+          "answer": "100",
+          "explanation": "$5 \\times 20 = 100$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trader buys 1,950 bags of sugar at GH₵48.70 each. What is the total cost correct to 3 significant figures?",
+          "options": [
+            "GH₵94,900",
+            "GH₵95,000",
+            "GH₵94,965",
+            "GH₵100,000"
+          ],
+          "answer": "GH₵95,000",
+          "explanation": "$1950 \\times 48.70 = 94\\,965$; to 3 s.f. this is 95,000.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A school has 1,248 learners and each needs 7 exercise books. Books come in cartons of 48. How many cartons are needed?",
+          "options": [
+            "26",
+            "176",
+            "182",
+            "183"
+          ],
+          "answer": "182",
+          "explanation": "$1248 \\times 7 = 8736$ books and $8736 \\div 48 = 182$ exactly.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A rectangular plot measures 45.678 m by 23.456 m. (a) Find its area correct to 2 decimal places. (b) Write the area correct to 3 significant figures. (c) Paving costs GH₵25 per square metre. Find the cost of paving the whole plot to the nearest cedi.",
+          "options": [],
+          "answer": "(a) $45.678 \\times 23.456 = 1071.423168$, so $1071.42 \\text{ m}^2$. (b) $1070 \\text{ m}^2$. (c) $1071.423168 \\times 25 = 26\\,785.58$, so GH₵26,786.",
+          "explanation": "Calculate with full accuracy and round only at the end.",
+          "difficulty": "hard",
+          "keywords": [
+            "1071.42",
+            "1070",
+            "26,785.58",
+            "GH₵26,786"
+          ],
+          "indicator_code": "JHS3.1.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Write 0.666 correct to 1 decimal place.",
+        "options": [
+          "0.6",
+          "0.7",
+          "0.67",
+          "1.0"
+        ],
+        "answer": "0.7",
+        "explanation": "The second decimal digit is 6, so round up.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many significant figures are in 5,000.0?",
+        "options": [
+          "1",
+          "2",
+          "4",
+          "5"
+        ],
+        "answer": "5",
+        "explanation": "A zero after the decimal point shows measured accuracy, so all five figures count.",
+        "round": "general",
+        "time_limit_seconds": 40
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Write 7,849 correct to the nearest hundred.",
+        "options": [
+          "7,800",
+          "7,850",
+          "7,900",
+          "8,000"
+        ],
+        "answer": "7,800",
+        "explanation": "The tens digit is 4, so round down.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Round 9.96 to 1 decimal place.",
+        "options": [],
+        "answer": "10.0",
+        "explanation": "9.9 rounds up to 10.0; the zero shows 1 d.p.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Round 456 to 1 significant figure.",
+        "options": [],
+        "answer": "500",
+        "explanation": "The second digit is 5, so 4 rounds up.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Leading zeros in 0.0025 are significant figures.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Counting starts at the first non-zero digit, 2.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\frac{612 \\times 0.48}{9.7}$ is approximately 30.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$\\frac{600 \\times 0.5}{10} = 30$.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A trip needs 250 learners to travel in buses that carry 60 each. How many buses are needed?",
+        "options": [],
+        "answer": "5",
+        "explanation": "$250 \\div 60 \\approx 4.17$; round up, since 4 buses would leave learners behind.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

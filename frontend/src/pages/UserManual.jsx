@@ -115,9 +115,9 @@ const ALL_FEATURES = [
     id: 'forum',
     icon: FiMessageSquare,
     label: 'Community',
-    tagline: 'Ask and answer, JHS and SHS',
+    tagline: 'Ask and answer, Primary to SHS',
     description:
-      'The community is a moderated space for JHS and SHS learners to ask questions about their subjects.',
+      'The community is a space for Primary, JHS and SHS learners to ask questions about their subjects.',
     howTo: [
       'Open Community from the More menu.',
       'Ask a question or answer one.',
@@ -167,7 +167,7 @@ const ALL_SECTIONS = [
     items: [
       {
         q: 'How do I create an account?',
-        a: 'Tap "Get Started" on any page and sign up with your phone number or email. You only need your name to get in — you choose your class the first time you open Learn.',
+        a: 'Tap "Join free" and choose Parent or guardian, I’m a child, or Independent learner. Parents use their own email or phone and password, and add the child’s first name or nickname. You choose the learner’s current school stage and class when you open Learn.',
       },
       {
         q: 'Which class should I choose?',
@@ -175,7 +175,7 @@ const ALL_SECTIONS = [
       },
       {
         q: 'I chose the wrong class. Can I change it?',
-        a: 'Not by yourself. Your class moves up automatically each school year, so it is not something you set again. If it is wrong, ask a parent or your school to correct it for you.',
+        a: 'Your class moves up automatically each school year and cannot be changed in settings. If it is wrong, contact Learnda support for a correction.',
       },
       {
         q: 'I am in SHS. What is a learning area?',
@@ -209,6 +209,10 @@ const ALL_SECTIONS = [
     id: 'kindergarten',
     title: 'For Kindergarten and parents',
     items: [
+      {
+        q: 'Does my child need an email, phone or password?',
+        a: 'No. Choose Parent or guardian when joining. You own the sign-in and help your child use their learner profile. One learner profile is supported per sign-in. Keep your password with you.',
+      },
       {
         q: 'Are there tests in Kindergarten?',
         a: 'No. There are no exams and no quizzes in KG 1 or KG 2. Learning at that age is for listening, looking and playing, so Practice does not appear at all.',
@@ -251,7 +255,7 @@ const ALL_SECTIONS = [
       },
       {
         q: 'Why can I not see the community?',
-        a: 'Community features are limited to JHS and SHS. They are switched off for Kindergarten and Basic school to keep younger learners safe.',
+        a: 'Community is available for Primary, JHS and SHS. It is switched off for Kindergarten. Private messaging remains off for Primary learners.',
       },
     ],
   },

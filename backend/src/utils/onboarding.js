@@ -205,6 +205,7 @@ const persistOnboardingState = async (user, state) => {
 };
 
 const serializeAuthUser = (user, onboardingState) => ({
+  ...require('./learnerIdentity').readLearnerIdentity(user),
   id: user.id,
   email: user.email,
   name: user.full_name,

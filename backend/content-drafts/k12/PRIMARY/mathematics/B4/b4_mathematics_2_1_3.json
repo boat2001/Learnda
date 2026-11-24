@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_2_1_3",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Solving problems with patterns",
+    "content_standard_code": "B4.2.1.3",
+    "indicator_codes": [
+      "B4.2.1.3.1",
+      "B4.2.1.3.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 53–53)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:09:15.605Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Solving Problems with Patterns",
+      "description": "Turn the facts in a word problem into a table or chart, find the pattern, and extend it to solve the problem.",
+      "objectives": [
+        "Put the information from a word problem into a table or chart.",
+        "Find the rule of the pattern in the table.",
+        "Extend the pattern to answer the question.",
+        "Check the answer using the rule."
+      ],
+      "chunks": [
+        {
+          "heading": "Step 1: make a table",
+          "paragraphs": [
+            "<p><strong>Problem</strong>: Yaw saves GH₵5 in the first week. Each week he saves GH₵3 more than the week before. How much does he save in week 6?</p><table><tr><th>Week</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>Saved (GH₵)</th><td>5</td><td>8</td><td>11</td><td>14</td><td>17</td><td>20</td></tr></table><p>Rule: add 3 each week. Answer: GH₵20 in week 6.</p>"
+          ]
+        },
+        {
+          "heading": "Step 2: find and use the rule",
+          "paragraphs": [
+            "<p><strong>Problem</strong>: A school hall has rows of chairs. Row 1 has 12 chairs, row 2 has 14, row 3 has 16. How many chairs are in row 10?</p><table><tr><th>Row</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>Chairs</th><td>12</td><td>14</td><td>16</td><td>18</td></tr></table><p>Rule: add 2 per row, or chairs = 2 × row + 10. Row 10: $2 \\times 10 + 10 = 30$ chairs. (Counting on also works: 18, 20, 22, 24, 26, 28, 30.)</p>"
+          ]
+        },
+        {
+          "heading": "More problem types",
+          "paragraphs": [
+            "<p><strong>Problem</strong>: A plant is 4 cm tall and grows 2 cm each week. When will it be 16 cm?</p><table><tr><th>Week</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>Height (cm)</th><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td></tr></table><p>Answer: after 6 weeks.</p><p><strong>Problem</strong>: Tables join end to end. 1 table seats 4, 2 tables seat 6, 3 tables seat 8. How many tables for 20 people? Rule: seats = 2 × tables + 2. $2 \\times 9 + 2 = 20$ → <strong>9 tables</strong>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "extend",
+          "meaning": "continue a pattern further"
+        },
+        {
+          "term": "rule",
+          "meaning": "the instruction that makes the pattern"
+        },
+        {
+          "term": "organise",
+          "meaning": "arrange information neatly, e.g. in a table"
+        },
+        {
+          "term": "predict",
+          "meaning": "work out a later value using the rule"
+        },
+        {
+          "term": "check",
+          "meaning": "test the answer with the rule"
+        }
+      ],
+      "summary_points": [
+        "Put the problem's numbers into a table.",
+        "Find what changes each step: the rule.",
+        "Extend the table, or use the rule to jump to a far step.",
+        "Read the question again: is it asking for a value or a step number?",
+        "Check by testing the rule on your answer."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A pattern goes 7, 11, 15, 19. What is the 6th term?",
+          "options": [
+            "27",
+            "23",
+            "25",
+            "31"
+          ],
+          "answer": "27",
+          "explanation": "Add 4: 23, 27."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ama reads 10 pages on day 1 and 5 more each day. How many pages on day 4?",
+          "options": [
+            "25",
+            "20",
+            "30",
+            "15"
+          ],
+          "answer": "25",
+          "explanation": "10, 15, 20, 25."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Making a table is a good first step for pattern problems.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It shows the rule."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "1 table seats 4, 2 tables seat 6. How many seats with 5 tables joined?",
+          "options": [],
+          "answer": "12",
+          "explanation": "2 × 5 + 2."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Solving Problems with Patterns",
+      "description": "Ten problems solved by making and extending tables.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A tap drips 3 cups of water each hour. Which table shows this?",
+          "options": [
+            "Hours 1, 2, 3 → Cups 3, 6, 9",
+            "Hours 1, 2, 3 → Cups 1, 2, 3",
+            "Hours 3, 6, 9 → Cups 1, 2, 3",
+            "Hours 1, 2, 3 → Cups 3, 4, 5"
+          ],
+          "answer": "Hours 1, 2, 3 → Cups 3, 6, 9",
+          "explanation": "× 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trader has 60 oranges and sells 8 each hour. Which table shows what is left?",
+          "options": [
+            "Hour 0, 1, 2 → 60, 52, 44",
+            "Hour 0, 1, 2 → 60, 68, 76",
+            "Hour 1, 2, 3 → 8, 16, 24",
+            "Hour 0, 1, 2 → 60, 50, 40"
+          ],
+          "answer": "Hour 0, 1, 2 → 60, 52, 44",
+          "explanation": "Subtract 8.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "For 'a candle 20 cm long burns 2 cm each hour', the table starts 20, 18, 16.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Subtract 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the dripping tap table, how many cups after 8 hours?",
+          "options": [
+            "24",
+            "21",
+            "27",
+            "11"
+          ],
+          "answer": "24",
+          "explanation": "8 × 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the orange trader's table, how many oranges are left after 5 hours?",
+          "options": [
+            "20",
+            "28",
+            "12",
+            "40"
+          ],
+          "answer": "20",
+          "explanation": "60 − 40.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A plant is 3 cm tall and grows 4 cm a week. After how many weeks is it 23 cm?",
+          "options": [
+            "5",
+            "4",
+            "6",
+            "20"
+          ],
+          "answer": "5",
+          "explanation": "3, 7, 11, 15, 19, 23.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kofi walks 2 km on day 1, 4 km on day 2, 6 km on day 3. How far will he walk in total over 5 days?",
+          "options": [
+            "30 km",
+            "10 km",
+            "20 km",
+            "25 km"
+          ],
+          "answer": "30 km",
+          "explanation": "2 + 4 + 6 + 8 + 10.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "If a pattern is 5, 10, 15, the 20th term is 100.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "20 × 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Joined tables: 1 seats 4, 2 seat 6, 3 seat 8. How many tables are needed to seat 16 people?",
+          "options": [
+            "7",
+            "8",
+            "4",
+            "6"
+          ],
+          "answer": "7",
+          "explanation": "2 × 7 + 2 = 16.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.2.1.3.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "A borehole tank holds 500 litres. The school uses 60 litres every day and nobody refills it. (a) Make a table for days 0 to 5. (b) Describe the rule. (c) On which day will the tank first have less than 100 litres left?",
+          "options": [],
+          "answer": "(a) Day 0, 1, 2, 3, 4, 5 → 500, 440, 380, 320, 260, 200 litres. (b) Take away 60 litres each day. (c) Continue: day 6 → 140, day 7 → 80; so on day 7 it first has less than 100 litres.",
+          "explanation": "A correct table, rule and extended answer earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "500",
+            "440",
+            "200",
+            "60",
+            "day 7",
+            "80"
+          ],
+          "indicator_code": "B4.2.1.3.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Pattern 9, 18, 27. 5th term?",
+        "options": [
+          "45",
+          "36",
+          "54",
+          "40"
+        ],
+        "answer": "45",
+        "explanation": "× 9.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "50, 45, 40, … 6th term?",
+        "options": [
+          "25",
+          "30",
+          "20",
+          "35"
+        ],
+        "answer": "25",
+        "explanation": "Subtract 5.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A goat eats 2 kg grass daily. In a week?",
+        "options": [
+          "14 kg",
+          "7 kg",
+          "9 kg",
+          "12 kg"
+        ],
+        "answer": "14 kg",
+        "explanation": "7 × 2.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Pattern 1, 2, 4, 8. Next?",
+        "options": [],
+        "answer": "16",
+        "explanation": "Double.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Start 100, subtract 15 each time. 3rd term?",
+        "options": [],
+        "answer": "70",
+        "explanation": "100, 85, 70.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "Saving GH₵2 a day gives GH₵60 in 30 days.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "30 × 2.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "In 3, 6, 9, 12 the 10th term is 33.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is 30.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A staircase pattern uses 1, 3, 6, 10 blocks. How many for 6 steps?",
+        "options": [
+          "21",
+          "15",
+          "18",
+          "25"
+        ],
+        "answer": "21",
+        "explanation": "+5 = 15, +6 = 21.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

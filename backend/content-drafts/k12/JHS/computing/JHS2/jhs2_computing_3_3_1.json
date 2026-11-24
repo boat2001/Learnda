@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_computing_3_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Data threats and protection",
+    "content_standard_code": "JHS2.3.3.1",
+    "indicator_codes": [
+      "JHS2.3.3.1.1",
+      "JHS2.3.3.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 64–64)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-22T04:41:06.024Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Data Threats and Protection",
+      "description": "Describe the four major data threats – interruption, interception, modification and fabrication – and map protection methods such as authentication, authorisation, encryption and decryption to each.",
+      "objectives": [
+        "Describe interruption, interception, modification and fabrication.",
+        "Explain authentication and authorisation.",
+        "Explain encryption and decryption.",
+        "Match each threat to suitable protection methods."
+      ],
+      "chunks": [
+        {
+          "heading": "Four major data threats",
+          "paragraphs": [
+            "<p>Imagine data travelling from a sender (A) to a receiver (B):</p><ul><li><strong>Interruption:</strong> the data or service is blocked, destroyed or made unavailable – e.g. a cut cable, a crashed server, a denial-of-service attack flooding a website, ransomware locking files. It attacks <strong>availability</strong>.</li><li><strong>Interception:</strong> an unauthorised person secretly reads or copies the data – e.g. eavesdropping on unsecured public Wi-Fi, stealing a password. It attacks <strong>confidentiality</strong>.</li><li><strong>Modification:</strong> an attacker changes the data – e.g. altering a bank transfer amount or exam marks. It attacks <strong>integrity</strong>.</li><li><strong>Fabrication:</strong> an attacker creates fake data or pretends to be someone else – e.g. fake emails or SMS that appear to come from a bank (phishing), fake transactions. It attacks <strong>authenticity</strong>.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Authentication and authorisation",
+          "paragraphs": [
+            "<p><strong>Authentication</strong> proves <em>who</em> you are:</p><ul><li>Something you <strong>know</strong> – password, PIN.</li><li>Something you <strong>have</strong> – phone receiving a one-time code, bank card, security token.</li><li>Something you <strong>are</strong> – fingerprint, face recognition (biometrics).</li></ul><p><strong>Two-factor (multi-factor) authentication</strong> combines two of these, e.g. password plus SMS code.</p><p><strong>Authorisation</strong> decides <em>what</em> an authenticated person may do – e.g. a teacher can edit marks, a pupil can only view their own results; a standard user cannot install software. This uses permissions and access rights.</p>"
+          ]
+        },
+        {
+          "heading": "Encryption and decryption",
+          "paragraphs": [
+            "<p><strong>Encryption</strong> scrambles readable data (<em>plaintext</em>) into unreadable form (<em>ciphertext</em>) using a <strong>key</strong>; <strong>decryption</strong> turns it back into plaintext using the correct key. Even if intercepted, encrypted data is useless to the attacker.</p><p><strong>Simple example (Caesar cipher, shift 3):</strong> each letter moves three places forward: CAT → FDW. To decrypt, move three places back: FDW → CAT.</p><p>Real systems use much stronger encryption – e.g. HTTPS websites (padlock icon), WhatsApp's end-to-end encryption, encrypted phones and Wi-Fi (WPA2/WPA3).</p>"
+          ]
+        },
+        {
+          "heading": "Mapping threats to protection",
+          "paragraphs": [
+            "<table><tr><th>Threat</th><th>Main protection</th></tr><tr><td>Interruption</td><td>Backups, power backup (UPS), redundant systems, firewalls and DoS protection, antivirus, authorisation to limit who can delete or shut down systems</td></tr><tr><td>Interception</td><td>Encryption (HTTPS, encrypted Wi-Fi, VPN); avoid unsecured public Wi-Fi; strong authentication</td></tr><tr><td>Modification</td><td>Authorisation (only permitted users can change data), authentication, audit logs, digital signatures/checksums, encryption</td></tr><tr><td>Fabrication</td><td>Authentication (verify the sender – two-factor, digital certificates/signatures), user awareness of phishing</td></tr></table>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Interception",
+          "meaning": "Unauthorised access to data while it travels or is stored."
+        },
+        {
+          "term": "Fabrication",
+          "meaning": "Creating fake data or impersonating a legitimate source."
+        },
+        {
+          "term": "Authentication",
+          "meaning": "Verifying a user's identity."
+        },
+        {
+          "term": "Authorisation",
+          "meaning": "Granting permissions to an authenticated user."
+        },
+        {
+          "term": "Encryption",
+          "meaning": "Converting plaintext into ciphertext using a key."
+        }
+      ],
+      "summary_points": [
+        "Interruption → availability; interception → confidentiality; modification → integrity; fabrication → authenticity.",
+        "Authentication proves identity (know/have/are); authorisation sets permissions.",
+        "Encryption scrambles data; decryption restores it with the key.",
+        "Match each threat to suitable protections."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Someone secretly reads your messages on public Wi-Fi. This is:",
+          "options": [
+            "interception",
+            "interruption",
+            "fabrication",
+            "authorisation"
+          ],
+          "answer": "interception",
+          "explanation": "Eavesdropping."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A fingerprint scan is an example of:",
+          "options": [
+            "authentication",
+            "encryption",
+            "fabrication",
+            "modification"
+          ],
+          "answer": "authentication",
+          "explanation": "Something you are."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Encrypted data can be read without the key.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Needs decryption key."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Encrypt DOG using a Caesar shift of 3.",
+          "options": [],
+          "answer": "GRJ",
+          "explanation": "D→G, O→R, G→J."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A fake SMS pretending to be from your bank is:",
+          "options": [
+            "fabrication",
+            "interruption",
+            "decryption",
+            "authorisation"
+          ],
+          "answer": "fabrication",
+          "explanation": "Fake source."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Data Threats and Protection",
+      "description": "Ten BECE-style questions on threats and matching protections.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A website is flooded with traffic and stops working. Which threat is this?",
+          "options": [
+            "Interruption",
+            "Interception",
+            "Modification",
+            "Fabrication"
+          ],
+          "answer": "Interruption",
+          "explanation": "Unavailable service.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An attacker changes the amount in a mobile money transfer from GH₵50 to GH₵500. Which threat is this?",
+          "options": [
+            "Modification",
+            "Interruption",
+            "Interception only",
+            "Authentication"
+          ],
+          "answer": "Modification",
+          "explanation": "Data altered.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Interception mainly attacks which security goal?",
+          "options": [
+            "Confidentiality",
+            "Availability",
+            "Authenticity",
+            "Speed"
+          ],
+          "answer": "Confidentiality",
+          "explanation": "Secrecy.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ransomware that locks all school files until money is paid is mainly:",
+          "options": [
+            "interruption",
+            "fabrication",
+            "authorisation",
+            "decryption"
+          ],
+          "answer": "interruption",
+          "explanation": "Files unavailable.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best protection against interception?",
+          "options": [
+            "Encryption",
+            "Bigger monitor",
+            "Faster printer",
+            "Deleting backups"
+          ],
+          "answer": "Encryption",
+          "explanation": "Unreadable if captured.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Only the exams officer can edit marks, while pupils can only view their own. This is:",
+          "options": [
+            "authorisation",
+            "fabrication",
+            "interruption",
+            "encryption"
+          ],
+          "answer": "authorisation",
+          "explanation": "Permissions.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Logging in with a password plus a code sent to your phone is:",
+          "options": [
+            "two-factor authentication",
+            "decryption",
+            "fabrication",
+            "interruption"
+          ],
+          "answer": "two-factor authentication",
+          "explanation": "Two factors.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Decrypt KHOOR using a Caesar shift of 3.",
+          "options": [
+            "HELLO",
+            "KHOOR",
+            "JGNNQ",
+            "WORLD"
+          ],
+          "answer": "HELLO",
+          "explanation": "Shift each letter back 3.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Regular backups help a school recover from interruption such as a server crash.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Restore data.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.3.3.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Describe the four major data threats with an example each, and state the security goal each attacks. (b) Distinguish between authentication and authorisation, giving two methods of authentication. (c) Explain encryption and decryption, and encrypt the word SCHOOL using a Caesar shift of 2. (d) Map at least one protection method to each of the four threats and justify each.",
+          "options": [],
+          "answer": "(a) Interruption – data/service made unavailable, e.g. server crash or flooding attack – availability. Interception – unauthorised reading/copying, e.g. password stolen on public Wi-Fi – confidentiality. Modification – data altered, e.g. changing exam marks or transfer amounts – integrity. Fabrication – fake data or impersonation, e.g. phishing SMS pretending to be a bank – authenticity. (b) Authentication verifies who a user is; authorisation decides what that verified user may access or do. Authentication methods: password/PIN; one-time code on phone/token; fingerprint or face recognition; two-factor authentication. (c) Encryption converts plaintext into unreadable ciphertext using a key; decryption converts it back with the key. SCHOOL shifted by 2: S→U, C→E, H→J, O→Q, O→Q, L→N = UEJQQN. (d) Interruption – backups and UPS so service can be restored; firewalls/antivirus. Interception – encryption (HTTPS, WPA2/WPA3, VPN) makes captured data unreadable. Modification – authorisation and audit logs so only permitted users change data and changes are traceable; digital signatures detect tampering. Fabrication – strong authentication and digital signatures/certificates verify the true sender; awareness of phishing.",
+          "explanation": "Correct threats, distinctions, cipher and mapping.",
+          "difficulty": "hard",
+          "keywords": [
+            "interruption",
+            "interception",
+            "modification",
+            "fabrication",
+            "authentication vs authorisation",
+            "UEJQQN",
+            "backups",
+            "encryption",
+            "audit logs",
+            "digital signatures"
+          ],
+          "indicator_code": "JHS2.3.3.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Unreadable encrypted data is called:",
+        "options": [
+          "ciphertext",
+          "plaintext",
+          "hypertext",
+          "subtext"
+        ],
+        "answer": "ciphertext",
+        "explanation": "Encrypted.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Proving your identity is:",
+        "options": [
+          "authentication",
+          "authorisation",
+          "fabrication",
+          "interruption"
+        ],
+        "answer": "authentication",
+        "explanation": "Who you are.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Modification attacks:",
+        "options": [
+          "integrity",
+          "availability",
+          "speed",
+          "storage"
+        ],
+        "answer": "integrity",
+        "explanation": "Accuracy.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Caesar shift 1: encrypt ABC.",
+        "options": [],
+        "answer": "BCD",
+        "explanation": "Each letter +1.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Icon showing a website uses HTTPS?",
+        "options": [],
+        "answer": "Padlock",
+        "explanation": "Secure connection.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Fabrication involves creating fake messages or data.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Fakes.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Authorisation happens before authentication.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Authenticate first.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "You receive an email from \"your school\" asking you to log in through a strange link. Which threat is this and how should you respond?",
+        "options": [],
+        "answer": "Fabrication (phishing); don't click – go to the official site directly and report the email",
+        "explanation": "Verify the source.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

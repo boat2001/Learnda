@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_1_1_4",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Positive and negative numbers",
+    "content_standard_code": "B4.1.1.4",
+    "indicator_codes": [
+      "B4.1.1.4.1",
+      "B4.1.1.4.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 34–34)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:00:09.704Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Positive and Negative Numbers",
+      "description": "Use positive and negative numbers to describe real situations such as temperature, money and floors below ground, and count forwards and backwards through zero on a number line.",
+      "objectives": [
+        "Explain what positive and negative numbers mean.",
+        "Describe real-life situations with positive and negative values.",
+        "Place positive and negative numbers on a number line.",
+        "Count forwards and backwards through zero."
+      ],
+      "chunks": [
+        {
+          "heading": "What are negative numbers?",
+          "paragraphs": [
+            "<p>Numbers greater than zero are <strong>positive</strong>: 1, 2, 3, … Numbers less than zero are <strong>negative</strong>; we write them with a minus sign: −1, −2, −3, … Zero is neither positive nor negative.</p><p>Number line:</p><p>$-5 \\quad -4 \\quad -3 \\quad -2 \\quad -1 \\quad 0 \\quad 1 \\quad 2 \\quad 3 \\quad 4 \\quad 5$</p><p>Numbers get bigger as you move right and smaller as you move left. So $-1 > -4$, because −1 is to the right of −4.</p>"
+          ]
+        },
+        {
+          "heading": "Real-life uses",
+          "paragraphs": [
+            "<table><tr><th>Situation</th><th>Positive</th><th>Negative</th></tr><tr><td>Temperature</td><td>30 °C on a hot day in Tamale</td><td>−5 °C inside a freezer</td></tr><tr><td>Money</td><td>Saved GH₵20 → +20</td><td>Owe GH₵15 → −15</td></tr><tr><td>Building floors</td><td>2nd floor → +2</td><td>Basement car park → −1</td></tr><tr><td>Sea level</td><td>Mountain 880 m above sea level → +880</td><td>A diver 10 m below → −10</td></tr><tr><td>Football goal difference</td><td>Scored 3 more than conceded → +3</td><td>Conceded 2 more → −2</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Counting through zero",
+          "paragraphs": [
+            "<p><strong>Counting forwards</strong> (adding 1 each time): −4, −3, −2, −1, 0, 1, 2, 3.</p><p><strong>Counting backwards</strong> (taking away 1 each time): 3, 2, 1, 0, −1, −2, −3, −4.</p><p>Steps of 2 backwards from 6: 6, 4, 2, 0, −2, −4, −6.</p>",
+            "<p>Example: The temperature in a cold room was 2 °C. It fell by 5 degrees. Count back 5 from 2: 1, 0, −1, −2, −3. New temperature: −3 °C.</p><p>Example: A lift is on floor −2. It goes up 4 floors. Count on 4: −1, 0, 1, 2. It stops on floor 2.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "positive number",
+          "meaning": "a number greater than zero"
+        },
+        {
+          "term": "negative number",
+          "meaning": "a number less than zero, written with a minus sign"
+        },
+        {
+          "term": "zero",
+          "meaning": "the number between positive and negative numbers"
+        },
+        {
+          "term": "number line",
+          "meaning": "a line with numbers placed in order at equal spaces"
+        },
+        {
+          "term": "temperature",
+          "meaning": "how hot or cold something is, in °C"
+        }
+      ],
+      "summary_points": [
+        "Positive numbers are above zero; negative numbers are below zero.",
+        "On a number line, right is bigger and left is smaller.",
+        "−1 is greater than −4.",
+        "Negative numbers describe cold temperatures, debts and floors below ground.",
+        "Count through zero carefully: 1, 0, −1, −2…"
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number is negative?",
+          "options": [
+            "−6",
+            "6",
+            "0",
+            "16"
+          ],
+          "answer": "−6",
+          "explanation": "It has a minus sign."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Owing GH₵10 can be written as:",
+          "options": [
+            "−10",
+            "+10",
+            "0",
+            "10 + 0"
+          ],
+          "answer": "−10",
+          "explanation": "A debt is negative."
+        },
+        {
+          "type": "true_false",
+          "prompt": "−2 is greater than −5.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "−2 is to the right."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Count back from 2: 2, 1, 0, ___",
+          "options": [],
+          "answer": "−1",
+          "explanation": "One less than 0."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Positive and Negative Numbers",
+      "description": "Ten questions on real-life negative numbers and counting through zero.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A freezer is 4 degrees below zero. Write this temperature.",
+          "options": [
+            "−4 °C",
+            "4 °C",
+            "40 °C",
+            "0 °C"
+          ],
+          "answer": "−4 °C",
+          "explanation": "Below zero is negative.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A car park is 2 floors below the ground floor. Which number describes it?",
+          "options": [
+            "−2",
+            "+2",
+            "0",
+            "20"
+          ],
+          "answer": "−2",
+          "explanation": "Below ground.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Saving GH₵50 can be shown as +50.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Money you have is positive.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Accra Hearts scored 1 goal and let in 3. What is their goal difference?",
+          "options": [
+            "−2",
+            "+2",
+            "+4",
+            "−4"
+          ],
+          "answer": "−2",
+          "explanation": "1 − 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Count forwards: −3, −2, −1, ___",
+          "options": [
+            "0",
+            "1",
+            "−4",
+            "−0"
+          ],
+          "answer": "0",
+          "explanation": "One more than −1.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Count backwards in 2s: 4, 2, 0, ___, ___",
+          "options": [
+            "−2, −4",
+            "−1, −2",
+            "2, 4",
+            "−2, −3"
+          ],
+          "answer": "−2, −4",
+          "explanation": "Take away 2 each time.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The temperature was 3 °C and fell by 5 degrees. What is it now?",
+          "options": [
+            "−2 °C",
+            "2 °C",
+            "−8 °C",
+            "8 °C"
+          ],
+          "answer": "−2 °C",
+          "explanation": "Count back 5 from 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A lift on floor −3 goes up 5 floors. Where does it stop?",
+          "options": [
+            "2",
+            "−8",
+            "8",
+            "−2"
+          ],
+          "answer": "2",
+          "explanation": "−2, −1, 0, 1, 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Order from least to greatest: 2, −5, 0, −1",
+          "options": [
+            "−5, −1, 0, 2",
+            "−1, −5, 0, 2",
+            "0, −1, −5, 2",
+            "2, 0, −1, −5"
+          ],
+          "answer": "−5, −1, 0, 2",
+          "explanation": "Left to right on the number line.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.1.4.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Give two real-life situations described by negative numbers and write a number for each. (b) Draw or write a number line from −6 to 6. (c) Count backwards in 3s from 9 until you pass −6.",
+          "options": [],
+          "answer": "(a) e.g. a freezer at −5 °C; owing GH₵20 → −20; a basement floor −1; a diver 10 m below sea level → −10. (b) −6, −5, −4, −3, −2, −1, 0, 1, 2, 3, 4, 5, 6. (c) 9, 6, 3, 0, −3, −6, −9.",
+          "explanation": "Correct situations, number line and counting earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "freezer",
+            "owe",
+            "−6",
+            "0",
+            "−3",
+            "−9"
+          ],
+          "indicator_code": "B4.1.1.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is the smallest?",
+        "options": [
+          "−7",
+          "−2",
+          "0",
+          "3"
+        ],
+        "answer": "−7",
+        "explanation": "Furthest left.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What comes after −1 when counting forwards?",
+        "options": [
+          "0",
+          "−2",
+          "1",
+          "−0"
+        ],
+        "answer": "0",
+        "explanation": "One more.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A diver is 6 m below sea level. Write this.",
+        "options": [
+          "−6 m",
+          "6 m",
+          "+6 m",
+          "60 m"
+        ],
+        "answer": "−6 m",
+        "explanation": "Below is negative.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What is 1 less than 0?",
+        "options": [],
+        "answer": "−1",
+        "explanation": "Count back.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "What is 4 more than −4?",
+        "options": [],
+        "answer": "0",
+        "explanation": "Count on 4.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Zero is a positive number.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Neither positive nor negative.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "−10 °C is colder than −3 °C.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Further below zero.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Esi had GH₵5. She spent GH₵8 using credit. What is her balance?",
+        "options": [
+          "−GH₵3",
+          "GH₵3",
+          "GH₵13",
+          "−GH₵13"
+        ],
+        "answer": "−GH₵3",
+        "explanation": "5 − 8.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

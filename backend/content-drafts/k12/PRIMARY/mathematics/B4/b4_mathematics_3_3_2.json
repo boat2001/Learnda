@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_3_3_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 3",
+    "topic_title": "Area of 2-D shapes",
+    "content_standard_code": "B4.3.3.2",
+    "indicator_codes": [
+      "B4.3.3.2.1",
+      "B4.3.3.2.2",
+      "B4.3.3.2.3",
+      "B4.3.3.2.4",
+      "B4.3.3.2.5"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 62–63)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:14:02.721Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Area of Rectangles and Squares",
+      "description": "Understand area as the number of square units covering a shape, choose referents for cm² and m², estimate area, use the formulas for rectangles and squares, and make different rectangles with the same area.",
+      "objectives": [
+        "Explain that area is measured in square units.",
+        "Choose and justify everyday referents for 1 cm² and 1 m².",
+        "Estimate area using those referents.",
+        "Use the formula for the area of a rectangle and a square.",
+        "Make different rectangles with the same area."
+      ],
+      "chunks": [
+        {
+          "heading": "Square units and referents",
+          "paragraphs": [
+            "<p><strong>Area</strong> is the amount of surface a shape covers. We measure it by counting <strong>square units</strong>.</p><ul><li>1 cm² is a square 1 cm by 1 cm – about the size of a fingernail or a small square on a graph sheet.</li><li>1 m² is a square 1 m by 1 m – about the size of a large classroom window or a big sheet of manila card taped together.</li></ul><p>A <strong>referent</strong> is a familiar object you use to picture a unit.</p><p>Use cm² for small surfaces (a book cover, a stamp) and m² for large surfaces (a classroom floor, a football pitch).</p>"
+          ]
+        },
+        {
+          "heading": "Estimating and counting",
+          "paragraphs": [
+            "<p><strong>Estimate</strong>: An exercise book cover is about as wide as 15 fingernails and as long as 20, so its area is about $15 \\times 20 = 300$ cm².</p><p>A classroom floor is about 8 big window-squares long and 6 wide → about 48 m².</p><p><strong>Count</strong>: draw the shape on graph paper and count whole squares. Count two half squares as one whole.</p>"
+          ]
+        },
+        {
+          "heading": "Formulas and same-area rectangles",
+          "paragraphs": [
+            "<p>A rectangle 5 cm long and 3 cm wide has 3 rows of 5 squares: 15 cm².</p><p><strong>Rectangle</strong>: $A = \\text{length} \\times \\text{width}$. <strong>Square</strong>: $A = \\text{side} \\times \\text{side}$.</p><ul><li>A room 7 m by 4 m: $A = 28$ m².</li><li>A square tile of side 30 cm: $A = 900$ cm².</li></ul><p>Different rectangles can have the <strong>same area</strong>. For 24 cm²:</p><table><tr><th>Length</th><th>Width</th><th>Area</th><th>Perimeter</th></tr><tr><td>24 cm</td><td>1 cm</td><td>24 cm²</td><td>50 cm</td></tr><tr><td>12 cm</td><td>2 cm</td><td>24 cm²</td><td>28 cm</td></tr><tr><td>8 cm</td><td>3 cm</td><td>24 cm²</td><td>22 cm</td></tr><tr><td>6 cm</td><td>4 cm</td><td>24 cm²</td><td>20 cm</td></tr></table><p>The area stays the same while the perimeter changes.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "area",
+          "meaning": "the amount of surface a shape covers"
+        },
+        {
+          "term": "square unit",
+          "meaning": "a square used to measure area, such as cm² or m²"
+        },
+        {
+          "term": "cm²",
+          "meaning": "square centimetre: a square 1 cm by 1 cm"
+        },
+        {
+          "term": "m²",
+          "meaning": "square metre: a square 1 m by 1 m"
+        },
+        {
+          "term": "referent",
+          "meaning": "a familiar object used to picture a unit"
+        },
+        {
+          "term": "estimate",
+          "meaning": "a sensible guess based on a referent"
+        }
+      ],
+      "summary_points": [
+        "Area is measured in square units: cm² or m².",
+        "A fingernail is about 1 cm²; a big window is about 1 m².",
+        "Estimate by counting how many referents fit along each side.",
+        "Rectangle: A = length × width. Square: A = side × side.",
+        "Rectangles with the same area can have different perimeters."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Area of a rectangle 9 cm by 4 cm?",
+          "options": [
+            "36 cm²",
+            "26 cm²",
+            "13 cm²",
+            "36 cm"
+          ],
+          "answer": "36 cm²",
+          "explanation": "9 × 4."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which unit is best for the area of a classroom floor?",
+          "options": [
+            "m²",
+            "cm²",
+            "m",
+            "kg"
+          ],
+          "answer": "m²",
+          "explanation": "Large surface."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A 6 cm by 2 cm rectangle and a 4 cm by 3 cm rectangle have the same area.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Both 12 cm²."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Area of a square with side 7 m?",
+          "options": [],
+          "answer": "49 m²",
+          "explanation": "7 × 7."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Area",
+      "description": "Twelve questions on square units, referents, estimating, formulas and equal-area rectangles.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Area is measured in:",
+          "options": [
+            "square units",
+            "metres only",
+            "litres",
+            "kilograms"
+          ],
+          "answer": "square units",
+          "explanation": "cm², m².",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A shape covering 12 squares on 1 cm graph paper has an area of 12 cm².",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Count the squares.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which object is a good referent for 1 cm²?",
+          "options": [
+            "A fingernail",
+            "A door",
+            "A football pitch",
+            "A desk top"
+          ],
+          "answer": "A fingernail",
+          "explanation": "About 1 cm by 1 cm.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is a large window a good referent for 1 m²?",
+          "options": [
+            "It is about 1 m long and 1 m wide",
+            "It is made of glass",
+            "It is very heavy",
+            "It is 1 cm wide"
+          ],
+          "answer": "It is about 1 m long and 1 m wide",
+          "explanation": "Justifying the referent.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "About 10 fingernails fit across a card and 15 down it. Estimate its area.",
+          "options": [
+            "About 150 cm²",
+            "About 25 cm²",
+            "About 150 m²",
+            "About 1,500 cm²"
+          ],
+          "answer": "About 150 cm²",
+          "explanation": "10 × 15.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A classroom floor is about 9 window-squares long and 7 wide. Estimate its area.",
+          "options": [
+            "About 63 m²",
+            "About 16 m²",
+            "About 63 cm²",
+            "About 32 m²"
+          ],
+          "answer": "About 63 m²",
+          "explanation": "9 × 7.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Area of a room 6 m by 5 m?",
+          "options": [
+            "30 m²",
+            "22 m²",
+            "11 m²",
+            "30 m"
+          ],
+          "answer": "30 m²",
+          "explanation": "6 × 5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A square garden has sides of 12 m. What is its area?",
+          "options": [
+            "144 m²",
+            "48 m²",
+            "24 m²",
+            "124 m²"
+          ],
+          "answer": "144 m²",
+          "explanation": "12 × 12.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A rectangle has area 40 cm² and length 8 cm. What is its width?",
+          "options": [
+            "5 cm",
+            "32 cm",
+            "48 cm",
+            "4 cm"
+          ],
+          "answer": "5 cm",
+          "explanation": "40 ÷ 8.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which rectangle has an area of 18 cm²?",
+          "options": [
+            "6 cm by 3 cm",
+            "9 cm by 9 cm",
+            "6 cm by 12 cm",
+            "8 cm by 10 cm"
+          ],
+          "answer": "6 cm by 3 cm",
+          "explanation": "6 × 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.5"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Rectangles with the same area always have the same perimeter.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "12 × 2 and 6 × 4 both have 24 cm² but different perimeters.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.3.3.2.5"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name a referent for 1 cm² and one for 1 m², and explain your choices. (b) Find the area of a rectangle 14 m by 6 m and a square of side 9 cm. (c) List all rectangles with whole-number sides and an area of 36 cm², and say which has the smallest perimeter.",
+          "options": [],
+          "answer": "(a) e.g. a fingernail (about 1 cm by 1 cm); a large window or a 1 m by 1 m square of card (about 1 m by 1 m). (b) 14 × 6 = 84 m²; 9 × 9 = 81 cm². (c) 36 × 1, 18 × 2, 12 × 3, 9 × 4, 6 × 6; the 6 × 6 square has the smallest perimeter (24 cm).",
+          "explanation": "Justified referents, correct areas and the full list earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "fingernail",
+            "window",
+            "84 m²",
+            "81 cm²",
+            "6 × 6",
+            "24 cm"
+          ],
+          "indicator_code": "B4.3.3.2.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Area of a 4 cm by 4 cm square?",
+        "options": [
+          "16 cm²",
+          "8 cm²",
+          "16 cm",
+          "12 cm²"
+        ],
+        "answer": "16 cm²",
+        "explanation": "4 × 4.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Area of a 10 m by 3 m hall?",
+        "options": [
+          "30 m²",
+          "26 m²",
+          "13 m²",
+          "300 m²"
+        ],
+        "answer": "30 m²",
+        "explanation": "10 × 3.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Best unit for the area of a postage stamp?",
+        "options": [
+          "cm²",
+          "m²",
+          "km",
+          "m"
+        ],
+        "answer": "cm²",
+        "explanation": "Small.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Area 20 m², width 4 m. Length?",
+        "options": [],
+        "answer": "5 m",
+        "explanation": "20 ÷ 4.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Area of a 1 m by 1 m square?",
+        "options": [],
+        "answer": "1 m²",
+        "explanation": "One square metre.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A 3 × 8 and a 4 × 6 rectangle have equal areas.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "24 each.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Area and perimeter mean the same thing.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Surface vs distance around.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Tiles of 1 m² cost GH₵30 each. How much to tile a 5 m by 4 m floor?",
+        "options": [
+          "GH₵600",
+          "GH₵540",
+          "GH₵270",
+          "GH₵150"
+        ],
+        "answer": "GH₵600",
+        "explanation": "20 × 30.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

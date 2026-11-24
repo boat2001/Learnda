@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_science_2_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "The carbon cycle",
+    "content_standard_code": "JHS2.2.1.1",
+    "indicator_codes": [
+      "JHS2.2.1.1.1",
+      "JHS2.2.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 94–95)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T04:10:07.616Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "The Carbon Cycle",
+      "description": "Trace how carbon moves between the air, living things, oceans and fossil fuels, and explain why the carbon cycle matters to the environment.",
+      "objectives": [
+        "Describe the processes that move carbon through the carbon cycle.",
+        "Explain how photosynthesis and respiration balance each other.",
+        "Explain how human activities disturb the carbon cycle.",
+        "Describe the importance of the carbon cycle to the environment."
+      ],
+      "chunks": [
+        {
+          "heading": "Carbon on the move",
+          "paragraphs": [
+            "<p>Carbon is found in every living thing, in the air as <strong>carbon dioxide (CO₂)</strong>, dissolved in the oceans, and in rocks and fossil fuels such as coal, oil and gas. Carbon atoms move between these stores in a never-ending loop called the <strong>carbon cycle</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Processes in the carbon cycle",
+          "paragraphs": [
+            "<ul><li><strong>Photosynthesis:</strong> green plants take in carbon dioxide from the air and, using sunlight, make sugars. Carbon moves from the air into plants.</li><li><strong>Feeding:</strong> animals eat plants (or other animals), passing the carbon along food chains.</li><li><strong>Respiration:</strong> plants, animals and microbes break down food for energy and release carbon dioxide back into the air.</li><li><strong>Decomposition:</strong> bacteria and fungi break down dead organisms and waste, releasing carbon dioxide.</li><li><strong>Fossilisation:</strong> over millions of years, buried remains can become coal, oil and gas, locking carbon away.</li><li><strong>Combustion:</strong> burning wood, charcoal and fossil fuels releases the stored carbon as carbon dioxide.</li><li><strong>Oceans</strong> absorb and release carbon dioxide at their surface.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Keeping the balance",
+          "paragraphs": [
+            "<p>For a very long time, the carbon dioxide removed by photosynthesis was roughly balanced by the carbon dioxide released by respiration and decomposition, so the amount in the air stayed fairly steady.</p>",
+            "<p>Today, people burn huge amounts of fossil fuels and cut down and burn forests. This adds carbon dioxide faster than plants and oceans can remove it, so the level in the air rises. Extra carbon dioxide traps more heat, contributing to <strong>climate change</strong>. Absorbing extra carbon dioxide is also making seawater more acidic, which harms sea life.</p>"
+          ]
+        },
+        {
+          "heading": "Why the carbon cycle matters",
+          "paragraphs": [
+            "<ul><li>It supplies the carbon dioxide plants need to make food, the base of every food chain.</li><li>It recycles carbon from dead organisms so it can be used again.</li><li>It helps control Earth's temperature through the amount of carbon dioxide in the air.</li><li>It links the living world with the air, oceans and rocks.</li></ul>",
+            "<p>We protect the cycle by planting trees, reducing burning of fuels and bush, using clean energy and protecting forests such as those in Ghana's forest reserves.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Carbon cycle",
+          "meaning": "The continuous movement of carbon between living things, air, oceans and rocks."
+        },
+        {
+          "term": "Photosynthesis",
+          "meaning": "Plants using sunlight to make food from carbon dioxide and water."
+        },
+        {
+          "term": "Respiration",
+          "meaning": "Breaking down food to release energy, giving off carbon dioxide."
+        },
+        {
+          "term": "Combustion",
+          "meaning": "Burning a fuel, releasing carbon dioxide."
+        },
+        {
+          "term": "Fossil fuels",
+          "meaning": "Coal, oil and gas formed from ancient buried organisms."
+        },
+        {
+          "term": "Decomposition",
+          "meaning": "Breakdown of dead matter by decomposers."
+        }
+      ],
+      "summary_points": [
+        "Photosynthesis removes carbon dioxide from the air.",
+        "Respiration, decomposition and combustion return carbon dioxide to the air.",
+        "Burning fossil fuels and forests adds carbon dioxide faster than it is removed.",
+        "The cycle supports food chains and helps control Earth's temperature."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which process removes carbon dioxide from the air?",
+          "options": [
+            "Photosynthesis",
+            "Respiration",
+            "Combustion",
+            "Decomposition"
+          ],
+          "answer": "Photosynthesis",
+          "explanation": "Plants use CO₂ to make food."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Burning charcoal releases carbon into the air as:",
+          "options": [
+            "Carbon dioxide",
+            "Oxygen",
+            "Nitrogen",
+            "Water only"
+          ],
+          "answer": "Carbon dioxide",
+          "explanation": "Combustion produces CO₂."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Animals release carbon dioxide during respiration.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Breaking down food releases CO₂."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name one fossil fuel.",
+          "options": [],
+          "answer": "Coal (or oil, natural gas)",
+          "explanation": "Formed from ancient buried organisms."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How does cutting down forests affect the carbon cycle?",
+          "options": [
+            "Less carbon dioxide is removed from the air",
+            "More oxygen is stored in rocks",
+            "Respiration stops",
+            "Fossil fuels form faster"
+          ],
+          "answer": "Less carbon dioxide is removed from the air",
+          "explanation": "Fewer trees carry out photosynthesis."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: The Carbon Cycle",
+      "description": "Ten questions on carbon cycle processes and their importance.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which organisms return carbon from dead matter to the air?",
+          "options": [
+            "Decomposers (bacteria and fungi)",
+            "Only green plants",
+            "Only lions",
+            "Rocks"
+          ],
+          "answer": "Decomposers (bacteria and fungi)",
+          "explanation": "They respire as they break down remains.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How does carbon pass from plants to animals?",
+          "options": [
+            "Animals eat plants",
+            "Animals breathe out",
+            "Plants respire",
+            "Rain washes it"
+          ],
+          "answer": "Animals eat plants",
+          "explanation": "Feeding moves carbon along food chains.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How are fossil fuels formed?",
+          "options": [
+            "From remains of organisms buried for millions of years",
+            "From rain falling on rocks",
+            "From burning wood quickly",
+            "From the Sun directly"
+          ],
+          "answer": "From remains of organisms buried for millions of years",
+          "explanation": "Heat and pressure change them over time.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Oceans can absorb carbon dioxide from the air.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "CO₂ dissolves at the sea surface.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which pair of processes both release carbon dioxide?",
+          "options": [
+            "Respiration and combustion",
+            "Photosynthesis and respiration",
+            "Photosynthesis and fossilisation",
+            "Photosynthesis only"
+          ],
+          "answer": "Respiration and combustion",
+          "explanation": "Both break down carbon compounds.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is the carbon cycle important for food chains?",
+          "options": [
+            "It supplies carbon dioxide for photosynthesis",
+            "It removes all oxygen",
+            "It stops respiration",
+            "It makes plants grow without light"
+          ],
+          "answer": "It supplies carbon dioxide for photosynthesis",
+          "explanation": "Plants are the start of every food chain.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is the level of carbon dioxide in the air rising today?",
+          "options": [
+            "Burning fossil fuels and forests adds it faster than it is removed",
+            "Plants make too much carbon dioxide",
+            "Oceans produce it from salt",
+            "Respiration has stopped"
+          ],
+          "answer": "Burning fossil fuels and forests adds it faster than it is removed",
+          "explanation": "Human activity upsets the balance.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Extra carbon dioxide in the air contributes to climate change.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It traps heat.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which action best helps restore the balance of the carbon cycle?",
+          "options": [
+            "Planting and protecting trees",
+            "Burning bush before farming",
+            "Using more diesel generators",
+            "Clearing forest reserves"
+          ],
+          "answer": "Planting and protecting trees",
+          "explanation": "Trees absorb carbon dioxide.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.2.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Describe the carbon cycle, naming at least five processes. (b) Explain how human activities are upsetting the carbon cycle and one effect of this. (c) Suggest two things your community can do to help.",
+          "options": [],
+          "answer": "(a) Plants take in carbon dioxide in photosynthesis; animals get carbon by feeding; plants, animals and decomposers release carbon dioxide through respiration; decomposition of dead matter releases carbon dioxide; some remains become fossil fuels; combustion of fuels releases carbon dioxide; oceans absorb and release carbon dioxide. (b) Burning fossil fuels, charcoal and forests releases carbon dioxide faster than plants and oceans can absorb it; deforestation removes trees that absorb it. Effect: more heat is trapped, contributing to climate change (also more acidic oceans). (c) Plant trees; avoid bush burning; use efficient stoves or clean energy.",
+          "explanation": "Processes in a cycle, cause and effect, and practical actions.",
+          "difficulty": "hard",
+          "keywords": [
+            "photosynthesis",
+            "respiration",
+            "decomposition",
+            "combustion",
+            "climate change",
+            "two actions"
+          ],
+          "indicator_code": "JHS2.2.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Plants take in which gas for photosynthesis?",
+        "options": [
+          "Carbon dioxide",
+          "Oxygen",
+          "Nitrogen",
+          "Hydrogen"
+        ],
+        "answer": "Carbon dioxide",
+        "explanation": "They give out oxygen.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which process happens in all living cells and releases CO₂?",
+        "options": [
+          "Respiration",
+          "Photosynthesis",
+          "Fossilisation",
+          "Evaporation"
+        ],
+        "answer": "Respiration",
+        "explanation": "It releases energy from food.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Coal is a form of stored:",
+        "options": [
+          "Carbon",
+          "Iron",
+          "Salt",
+          "Water"
+        ],
+        "answer": "Carbon",
+        "explanation": "From ancient plants.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Burning a fuel is called?",
+        "options": [],
+        "answer": "Combustion",
+        "explanation": "It releases CO₂.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Chemical formula of carbon dioxide?",
+        "options": [],
+        "answer": "CO₂",
+        "explanation": "One carbon, two oxygens.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Decomposers play no part in the carbon cycle.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They release carbon from dead matter.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Bush burning releases carbon dioxide.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "It is combustion.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A community clears a forest and burns the trees to farm. Name two ways this increases carbon dioxide in the air.",
+        "options": [],
+        "answer": "Burning releases CO₂ directly, and fewer trees remain to absorb CO₂ by photosynthesis",
+        "explanation": "Both add to atmospheric CO₂.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

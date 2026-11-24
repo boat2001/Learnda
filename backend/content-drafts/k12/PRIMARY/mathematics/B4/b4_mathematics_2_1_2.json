@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_2_1_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Representing patterns",
+    "content_standard_code": "B4.2.1.2",
+    "indicator_codes": [
+      "B4.2.1.2.1",
+      "B4.2.1.2.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 52–52)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L1",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L1.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:09:14.763Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Representing Patterns",
+      "description": "Turn a pattern shown in a table into a model made of objects or drawings, and turn a model made of objects into a table or chart.",
+      "objectives": [
+        "Build a concrete or pictorial model of a pattern from a table.",
+        "Make a table or chart from a pattern built with objects.",
+        "Describe how the model and the table show the same rule.",
+        "Extend a pattern using both the model and the table."
+      ],
+      "chunks": [
+        {
+          "heading": "From a table to objects",
+          "paragraphs": [
+            "<table><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>Bottle tops</th><td>2</td><td>4</td><td>6</td><td>8</td></tr></table><p>Build it with bottle tops: step 1 – a column of 2; step 2 – two columns of 2; step 3 – three columns of 2…</p><p>●<br>●</p><p>● ●<br>● ●</p><p>● ● ●<br>● ● ●</p><p>Each step adds one more column of 2. The model shows the rule <em>add 2</em> (or <em>2 × step</em>).</p>"
+          ]
+        },
+        {
+          "heading": "From objects to a table",
+          "paragraphs": [
+            "<p>Akosua makes triangles from sticks placed side by side, sharing a side:</p><ul><li>1 triangle: 3 sticks</li><li>2 triangles: 5 sticks</li><li>3 triangles: 7 sticks</li></ul><p>Record it in a table:</p><table><tr><th>Triangles</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>Sticks</th><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td></tr></table><p>Each new triangle needs only 2 more sticks because one side is shared. Rule: sticks = 2 × triangles + 1.</p>"
+          ]
+        },
+        {
+          "heading": "Charts and growing patterns",
+          "paragraphs": [
+            "<p>A <strong>chart</strong> such as a bar chart can also show a pattern. Bars of height 1, 3, 5, 7 grow by 2 each time.</p><p>Square tile pattern: step 1 is 1 tile; step 2 is a 2 × 2 square (4 tiles); step 3 is 3 × 3 (9 tiles).</p><table><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>Tiles</th><td>1</td><td>4</td><td>9</td><td>16</td></tr></table><p>Both the tiles and the table show square numbers.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "concrete representation",
+          "meaning": "a model made with real objects"
+        },
+        {
+          "term": "pictorial representation",
+          "meaning": "a model shown with drawings"
+        },
+        {
+          "term": "table",
+          "meaning": "rows and columns that organise numbers"
+        },
+        {
+          "term": "growing pattern",
+          "meaning": "a pattern that gets bigger each step"
+        },
+        {
+          "term": "step",
+          "meaning": "one stage of a pattern"
+        }
+      ],
+      "summary_points": [
+        "Each column of a table can be built as one step of a model.",
+        "Count the objects in each step to make a table.",
+        "The model and the table show the same rule.",
+        "Shared sides change the rule (triangles: add 2, not 3).",
+        "Use the model to see why the pattern grows the way it does."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A table shows 3, 6, 9, 12. How would step 3 look in bottle tops?",
+          "options": [
+            "3 columns of 3",
+            "3 columns of 2",
+            "9 columns of 3",
+            "1 column of 9 only"
+          ],
+          "answer": "3 columns of 3",
+          "explanation": "9 tops in rows of 3."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Shapes use 4, 8, 12 sticks. What goes in the table for 4 shapes?",
+          "options": [
+            "16",
+            "14",
+            "20",
+            "13"
+          ],
+          "answer": "16",
+          "explanation": "Add 4."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A pattern of 1, 4, 9, 16 tiles makes squares.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Square numbers."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "How many sticks for 6 triangles in Akosua's pattern?",
+          "options": [],
+          "answer": "13",
+          "explanation": "2 × 6 + 1."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Representing Patterns",
+      "description": "Ten questions on moving between tables and concrete or pictorial patterns.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Table: Step 1, 2, 3 → Stones 5, 10, 15. Which model shows step 2?",
+          "options": [
+            "2 groups of 5 stones",
+            "5 groups of 2 stones",
+            "1 group of 10 and 5 more",
+            "2 stones"
+          ],
+          "answer": "2 groups of 5 stones",
+          "explanation": "Rule × 5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Table: Step 1, 2, 3 → Counters 1, 3, 5. What would you add to build step 4?",
+          "options": [
+            "2 more counters",
+            "1 more counter",
+            "3 more counters",
+            "4 more counters"
+          ],
+          "answer": "2 more counters",
+          "explanation": "Up by 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A table 2, 4, 6, 8 can be built as columns of 2 bottle tops.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Add one column each step.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A table shows tiles 1, 4, 9, 16. Which drawing is step 3?",
+          "options": [
+            "A 3 × 3 square",
+            "A row of 3 tiles",
+            "A 3 × 4 rectangle",
+            "9 rows of 1"
+          ],
+          "answer": "A 3 × 3 square",
+          "explanation": "Square pattern.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Squares in a row sharing sides use 4, 7, 10 sticks. What is the table entry for 4 squares?",
+          "options": [
+            "13",
+            "16",
+            "12",
+            "14"
+          ],
+          "answer": "13",
+          "explanation": "Add 3.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kojo stacks cans: row 1 has 1 can, row 2 has 2, row 3 has 3. Which table shows the total cans?",
+          "options": [
+            "1, 3, 6, 10",
+            "1, 2, 3, 4",
+            "1, 4, 9, 16",
+            "2, 4, 6, 8"
+          ],
+          "answer": "1, 3, 6, 10",
+          "explanation": "Running totals.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bead pattern: step 1 has 3 beads, step 2 has 6, step 3 has 9. What heading fits the table?",
+          "options": [
+            "Step | Beads",
+            "Colour | Size",
+            "Day | Price",
+            "Name | Age"
+          ],
+          "answer": "Step | Beads",
+          "explanation": "Record step and count.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "If each new triangle shares a side, the stick count goes up by 3 each time.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It goes up by 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ama builds L-shapes: step 1 has 3 blocks, step 2 has 5, step 3 has 7. How many blocks in step 5?",
+          "options": [
+            "11",
+            "9",
+            "13",
+            "10"
+          ],
+          "answer": "11",
+          "explanation": "Add 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.2.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) The table Step 1, 2, 3, 4 → Chairs 6, 12, 18, 24 shows chairs around tables. Describe how you would build steps 1 to 3 with objects. (b) A pattern of houses made with sticks uses 5 sticks for 1 house, 9 for 2 houses and 13 for 3 houses. Make a table up to 5 houses. (c) Explain why each new house needs 4 sticks, not 5.",
+          "options": [],
+          "answer": "(a) Step 1: one table with 6 chairs; step 2: two tables with 6 chairs each (12); step 3: three tables with 6 chairs each (18). (b) Houses 1, 2, 3, 4, 5 → Sticks 5, 9, 13, 17, 21. (c) Each new house shares one wall with the house before, so only 4 new sticks are needed.",
+          "explanation": "A correct model, a complete table and the shared-side reason earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "6 chairs",
+            "18",
+            "17",
+            "21",
+            "shares",
+            "4 sticks"
+          ],
+          "indicator_code": "B4.2.1.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Table 4, 8, 12, 16. Next entry?",
+        "options": [
+          "20",
+          "18",
+          "24",
+          "17"
+        ],
+        "answer": "20",
+        "explanation": "Add 4.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A 4 × 4 tile square has how many tiles?",
+        "options": [
+          "16",
+          "8",
+          "12",
+          "20"
+        ],
+        "answer": "16",
+        "explanation": "4 × 4.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Steps with 2, 5, 8 beads. Step 4?",
+        "options": [
+          "11",
+          "10",
+          "12",
+          "9"
+        ],
+        "answer": "11",
+        "explanation": "Add 3.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Columns of 3 tops: how many tops in 5 columns?",
+        "options": [],
+        "answer": "15",
+        "explanation": "5 × 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Pattern 10, 20, 30. Step 6?",
+        "options": [],
+        "answer": "60",
+        "explanation": "× 10.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A model and a table can show the same pattern.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Two representations.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Pattern 1, 3, 6, 10 grows by the same amount each time.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "+2, +3, +4.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Triangles made of sticks sharing sides: how many sticks for 10 triangles?",
+        "options": [
+          "21",
+          "30",
+          "20",
+          "23"
+        ],
+        "answer": "21",
+        "explanation": "2 × 10 + 1.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

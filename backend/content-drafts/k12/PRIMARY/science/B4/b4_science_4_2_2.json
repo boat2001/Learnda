@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_science_4_2_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 3",
+    "topic_title": "Parts of an electronic circuit",
+    "content_standard_code": "B4.4.2.2",
+    "indicator_codes": [
+      "B4.4.2.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 33–33)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T10:21:30.689Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Parts of an Electric Circuit",
+      "description": "Identify the basic components of an electric circuit – cell (battery), wires, switch, bulb and other loads – learn their symbols, and understand what makes a circuit complete.",
+      "objectives": [
+        "Name the basic components of a simple electric circuit.",
+        "State the job of each component.",
+        "Recognise circuit symbols.",
+        "Explain the difference between a complete and an incomplete circuit."
+      ],
+      "chunks": [
+        {
+          "heading": "Components and their jobs",
+          "paragraphs": [
+            "<table><tr><th>Component</th><th>Job</th></tr><tr><td>Cell / battery</td><td>source of electrical energy; pushes current round the circuit</td></tr><tr><td>Connecting wires</td><td>carry electric current between parts (copper inside, plastic covering outside)</td></tr><tr><td>Switch</td><td>opens or closes the circuit to turn it off or on</td></tr><tr><td>Bulb (lamp)</td><td>changes electrical energy into light</td></tr><tr><td>Buzzer / bell</td><td>changes electrical energy into sound</td></tr><tr><td>Motor</td><td>changes electrical energy into movement</td></tr><tr><td>Bulb holder</td><td>holds the bulb and connects it to the wires</td></tr></table><p>A battery is two or more cells joined together, but people often call a single cell a 'battery'.</p>"
+          ]
+        },
+        {
+          "heading": "Circuit symbols",
+          "paragraphs": [
+            "<p>Scientists draw circuits with simple symbols:</p><ul><li><strong>Cell</strong>: a long thin line (positive, +) and a short thick line (negative, −) side by side.</li><li><strong>Wire</strong>: a straight line.</li><li><strong>Bulb</strong>: a circle with a cross inside.</li><li><strong>Open switch</strong>: a line with a gap, the lever raised; <strong>closed switch</strong>: the lever touching across.</li><li><strong>Motor</strong>: a circle with M inside.</li></ul><p>Circuit diagrams are drawn with straight lines and square corners.</p>"
+          ]
+        },
+        {
+          "heading": "Complete and incomplete circuits",
+          "paragraphs": [
+            "<p>Current flows only through a <strong>complete (closed) circuit</strong> – an unbroken loop from one end of the cell, through the components, back to the other end.</p><p>The bulb will NOT light if:</p><ul><li>the switch is open;</li><li>a wire is loose or broken;</li><li>the bulb is broken (filament snapped) or not screwed in;</li><li>the cell is flat (used up);</li><li>both wires are joined to the same end of the cell.</li></ul><p>Safety: only use small cells for experiments. Never play with mains sockets – mains electricity can kill.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "circuit",
+          "meaning": "a closed path through which electric current flows"
+        },
+        {
+          "term": "cell",
+          "meaning": "a source of electrical energy; a battery is two or more cells"
+        },
+        {
+          "term": "switch",
+          "meaning": "a device that opens or closes a circuit"
+        },
+        {
+          "term": "current",
+          "meaning": "the flow of electricity"
+        },
+        {
+          "term": "complete circuit",
+          "meaning": "an unbroken loop that lets current flow"
+        },
+        {
+          "term": "circuit diagram",
+          "meaning": "a drawing of a circuit using symbols"
+        }
+      ],
+      "summary_points": [
+        "Basic parts: cell, wires, switch, bulb (or buzzer, motor).",
+        "The cell provides energy; wires carry current; the switch controls it.",
+        "Bulbs give light, buzzers give sound, motors give movement.",
+        "Current flows only in a complete, unbroken loop.",
+        "Never experiment with mains electricity."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which component provides the energy in a circuit?",
+          "options": [
+            "Cell",
+            "Bulb",
+            "Switch",
+            "Wire"
+          ],
+          "answer": "Cell",
+          "explanation": "Energy source."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does a switch do?",
+          "options": [
+            "Opens or closes the circuit",
+            "Makes light",
+            "Stores energy",
+            "Makes sound"
+          ],
+          "answer": "Opens or closes the circuit",
+          "explanation": "On/off."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A bulb lights only in a complete circuit.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Unbroken loop."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which component changes electricity into movement?",
+          "options": [],
+          "answer": "Motor",
+          "explanation": "e.g. a fan."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Parts of an Electric Circuit",
+      "description": "Ten questions on circuit components, symbols and complete circuits.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part carries current between components?",
+          "options": [
+            "Wires",
+            "Bulb",
+            "Buzzer",
+            "Switch lever"
+          ],
+          "answer": "Wires",
+          "explanation": "Conductors.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The circuit symbol 'a circle with a cross inside' stands for a:",
+          "options": [
+            "bulb",
+            "cell",
+            "switch",
+            "motor"
+          ],
+          "answer": "bulb",
+          "explanation": "Lamp symbol.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A buzzer changes electrical energy into sound.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Sound output.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Wires have copper inside and plastic outside. Why plastic?",
+          "options": [
+            "It is an insulator that stops shocks",
+            "It makes the wire heavier",
+            "It conducts electricity well",
+            "It gives light"
+          ],
+          "answer": "It is an insulator that stops shocks",
+          "explanation": "Safety.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A circuit has a cell, wires and a bulb, but the bulb does not light. Which is a possible reason?",
+          "options": [
+            "A wire is loose",
+            "The cell is new",
+            "The wires are long",
+            "The bulb is clean"
+          ],
+          "answer": "A wire is loose",
+          "explanation": "Broken loop.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which component would you add to turn a torch on and off?",
+          "options": [
+            "Switch",
+            "Extra bulb",
+            "Motor",
+            "Buzzer"
+          ],
+          "answer": "Switch",
+          "explanation": "Control.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Joining both wires of a bulb to the same end of a cell makes the bulb light.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "The loop is not complete.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a cell symbol, the long thin line shows the:",
+          "options": [
+            "positive (+) end",
+            "negative (−) end",
+            "switch",
+            "bulb"
+          ],
+          "answer": "positive (+) end",
+          "explanation": "Symbol convention.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which component changes electrical energy into movement in a toy car?",
+          "options": [
+            "Motor",
+            "Bulb",
+            "Switch",
+            "Cell holder"
+          ],
+          "answer": "Motor",
+          "explanation": "Movement.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.4.2.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name four components of a simple circuit and state the job of each. (b) Describe the symbols for a cell, a bulb and a switch. (c) Give three reasons why a bulb in a circuit may not light and one safety rule for working with electricity.",
+          "options": [],
+          "answer": "(a) Cell – provides energy; wires – carry current; switch – opens/closes the circuit; bulb – gives light (also buzzer – sound, motor – movement). (b) Cell: a long thin line and a short thick line; bulb: a circle with a cross; switch: a line with a gap and a raised lever (open) or lever across (closed). (c) Open switch; loose or broken wire; broken bulb; flat cell; both wires on the same terminal. Safety: never put objects into mains sockets / only use small cells.",
+          "explanation": "Correct components, symbols, faults and a safety rule earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "cell",
+            "wires",
+            "switch",
+            "bulb",
+            "circle with a cross",
+            "loose",
+            "mains"
+          ],
+          "indicator_code": "B4.4.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The flow of electricity is called:",
+        "options": [
+          "current",
+          "switch",
+          "circuit",
+          "cell"
+        ],
+        "answer": "current",
+        "explanation": "Flow.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Two or more cells joined together make a:",
+        "options": [
+          "battery",
+          "bulb",
+          "motor",
+          "wire"
+        ],
+        "answer": "battery",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a conductor used in wires?",
+        "options": [
+          "Copper",
+          "Plastic",
+          "Rubber",
+          "Wood"
+        ],
+        "answer": "Copper",
+        "explanation": "Metal.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Component that gives light?",
+        "options": [],
+        "answer": "Bulb",
+        "explanation": "Lamp.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Symbol of a motor?",
+        "options": [],
+        "answer": "A circle with M inside",
+        "explanation": "Convention.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "An open switch stops the current.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Gap in the loop.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "It is safe to experiment with mains sockets.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Dangerous.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A torch has a new cell and a good bulb but does not work when switched on. What should you check next?",
+        "options": [
+          "Whether the switch and connections touch properly",
+          "The colour of the torch",
+          "The weather",
+          "The length of the torch"
+        ],
+        "answer": "Whether the switch and connections touch properly",
+        "explanation": "Loop must be complete.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

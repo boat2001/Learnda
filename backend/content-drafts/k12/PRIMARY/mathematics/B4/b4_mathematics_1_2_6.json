@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_mathematics_1_2_6",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Word problems with the four operations",
+    "content_standard_code": "B4.1.2.6",
+    "indicator_codes": [
+      "B4.1.2.6.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 39–39)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "Primary 4 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-4-Mathematics.pdf"
+    },
+    {
+      "title": "MATHEMATICS TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/MATHEMATICS-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:04:34.176Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Multi-Step Word Problems",
+      "description": "Solve word problems that need more than one of the four operations. Read carefully, plan the steps, calculate, and check that the answer makes sense.",
+      "objectives": [
+        "Read a word problem and find what is being asked.",
+        "Choose the operations needed and the order of the steps.",
+        "Solve multi-step problems using addition, subtraction, multiplication and division.",
+        "Check the answer by estimating or working backwards."
+      ],
+      "chunks": [
+        {
+          "heading": "A plan for word problems",
+          "paragraphs": [
+            "<ol><li><strong>Read</strong> the problem twice. Underline the numbers and the question.</li><li><strong>Plan</strong>: what must I find first? Which operation?</li><li><strong>Do</strong>: work out each step.</li><li><strong>Check</strong>: does the answer make sense? Estimate or work backwards.</li></ol><p>Key words can help: <em>total, altogether</em> → add or multiply; <em>left, change, how many more</em> → subtract; <em>each, share, per</em> → divide or multiply.</p>"
+          ]
+        },
+        {
+          "heading": "Worked examples",
+          "paragraphs": [
+            "<p><strong>Example 1</strong>: Mrs Mensah buys 3 bags of rice at GH₵85 each. She pays with GH₵300. How much change does she get?</p><ul><li>Step 1 (multiply): $3 \\times 85 = 255$.</li><li>Step 2 (subtract): $300 - 255 = 45$.</li><li>Answer: GH₵45 change. Check: $255 + 45 = 300$ ✓.</li></ul>",
+            "<p><strong>Example 2</strong>: A school has 4 classes of 36 pupils. They are put into teams of 8 for sports day. How many teams?</p><ul><li>Step 1: $4 \\times 36 = 144$ pupils.</li><li>Step 2: $144 \\div 8 = 18$ teams.</li></ul><p><strong>Example 3</strong>: Kwame had 250 cocoa pods. He sold 85 on Monday and 97 on Tuesday. How many are left?</p><ul><li>Step 1: $85 + 97 = 182$ sold.</li><li>Step 2: $250 - 182 = 68$ left.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Writing it as one number sentence",
+          "paragraphs": [
+            "<p>You can write the steps together using brackets. Work out the brackets first.</p><ul><li>Example 1: $300 - (3 \\times 85) = 300 - 255 = 45$.</li><li>Example 3: $250 - (85 + 97) = 250 - 182 = 68$.</li></ul><p>Common mistakes: doing the steps in the wrong order, or answering only the first step. Always read the question again at the end.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "multi-step problem",
+          "meaning": "a problem that needs two or more calculations"
+        },
+        {
+          "term": "operation",
+          "meaning": "add, subtract, multiply or divide"
+        },
+        {
+          "term": "change",
+          "meaning": "money given back when you pay more than the cost"
+        },
+        {
+          "term": "brackets",
+          "meaning": "( ) show which part to work out first"
+        },
+        {
+          "term": "estimate",
+          "meaning": "a rough answer used to check"
+        }
+      ],
+      "summary_points": [
+        "Read, plan, do, check.",
+        "Decide what to find first, then use that answer in the next step.",
+        "Key words point to the operation, but always think about the meaning.",
+        "Brackets show the step to do first.",
+        "Check by working backwards or estimating."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Pens cost GH₵4 each. Ama buys 6 pens and pays GH₵30. What is her change?",
+          "options": [
+            "GH₵6",
+            "GH₵24",
+            "GH₵10",
+            "GH₵26"
+          ],
+          "answer": "GH₵6",
+          "explanation": "30 − 24."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is $100 - (5 \\times 12)$?",
+          "options": [
+            "40",
+            "60",
+            "88",
+            "1,140"
+          ],
+          "answer": "40",
+          "explanation": "100 − 60."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In a two-step problem you may need the first answer to do the second step.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That is why order matters."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "3 boxes have 24 mangoes each. The mangoes are shared among 9 children. How many each?",
+          "options": [],
+          "answer": "8",
+          "explanation": "72 ÷ 9."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Multi-Step Word Problems",
+      "description": "Ten multi-step word problems using the four operations.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Kofi has GH₵50. He buys a book for GH₵18 and a pen for GH₵7. How much is left?",
+          "options": [
+            "GH₵25",
+            "GH₵32",
+            "GH₵43",
+            "GH₵75"
+          ],
+          "answer": "GH₵25",
+          "explanation": "50 − 25.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bus carries 45 passengers. It makes 4 trips, but on the last trip only 30 people board. How many passengers in all?",
+          "options": [
+            "165",
+            "180",
+            "150",
+            "195"
+          ],
+          "answer": "165",
+          "explanation": "3 × 45 + 30.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$200 - (4 \\times 25) = 100$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "200 − 100.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "There are 6 crates with 30 eggs each. 12 eggs break. How many good eggs are left?",
+          "options": [
+            "168",
+            "180",
+            "192",
+            "150"
+          ],
+          "answer": "168",
+          "explanation": "180 − 12.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A farmer picks 96 oranges and 64 mangoes. He packs all the fruit into baskets of 8. How many baskets?",
+          "options": [
+            "20",
+            "12",
+            "8",
+            "160"
+          ],
+          "answer": "20",
+          "explanation": "160 ÷ 8.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Esi saves GH₵15 every week. After 8 weeks she spends GH₵45. How much has she left?",
+          "options": [
+            "GH₵75",
+            "GH₵120",
+            "GH₵165",
+            "GH₵60"
+          ],
+          "answer": "GH₵75",
+          "explanation": "120 − 45.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which number sentence solves: 'A class collected 85 bottles on Monday and 67 on Tuesday. They need 200. How many more?'",
+          "options": [
+            "200 − (85 + 67)",
+            "(200 − 85) + 67",
+            "200 + 85 − 67",
+            "85 + 67 + 200"
+          ],
+          "answer": "200 − (85 + 67)",
+          "explanation": "Add first, then subtract.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Ato buys 4 books at GH₵15 each and pays GH₵100. His change is GH₵40.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "4 × 15 = 60; 100 − 60 = 40.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trader buys 5 bags of onions at GH₵120 each and sells them all for GH₵750. What is her profit?",
+          "options": [
+            "GH₵150",
+            "GH₵600",
+            "GH₵630",
+            "GH₵250"
+          ],
+          "answer": "GH₵150",
+          "explanation": "750 − 600.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.1.2.6.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "A school bought 4 boxes of exercise books. Each box has 125 books. The books are shared equally among 10 classes, and each class gives 5 books to the library. (a) How many books were bought? (b) How many books does each class get? (c) How many books does each class keep after giving to the library? Show each step.",
+          "options": [],
+          "answer": "(a) 4 × 125 = 500 books. (b) 500 ÷ 10 = 50 books per class. (c) 50 − 5 = 45 books kept by each class.",
+          "explanation": "Three correct steps in order with working earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "500",
+            "50",
+            "45",
+            "4 × 125",
+            "÷ 10"
+          ],
+          "indicator_code": "B4.1.2.6.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$(6 \\times 5) + 10 = $ ?",
+        "options": [
+          "40",
+          "90",
+          "21",
+          "60"
+        ],
+        "answer": "40",
+        "explanation": "30 + 10.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$(48 \\div 6) \\times 3 = $ ?",
+        "options": [
+          "24",
+          "16",
+          "8",
+          "144"
+        ],
+        "answer": "24",
+        "explanation": "8 × 3.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ama buys 2 loaves at GH₵12 each. She pays GH₵50. Change?",
+        "options": [
+          "GH₵26",
+          "GH₵38",
+          "GH₵24",
+          "GH₵36"
+        ],
+        "answer": "GH₵26",
+        "explanation": "50 − 24.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$100 - (20 + 30)$?",
+        "options": [],
+        "answer": "50",
+        "explanation": "100 − 50.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$(7 \\times 4) - 8$?",
+        "options": [],
+        "answer": "20",
+        "explanation": "28 − 8.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$(10 + 5) \\times 2 = 30$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "15 × 2.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$50 - (10 \\times 3) = 120$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is 20.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "4 friends share a GH₵60 bill equally, and each also tips GH₵2. How much does each pay?",
+        "options": [
+          "GH₵17",
+          "GH₵15",
+          "GH₵62",
+          "GH₵13"
+        ],
+        "answer": "GH₵17",
+        "explanation": "15 + 2.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_science_4_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 2",
+    "topic_title": "Renewable and non-renewable energy",
+    "content_standard_code": "B6.4.1.1",
+    "indicator_codes": [
+      "B6.4.1.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 62–62)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:36:25.888Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Renewable and Non-Renewable Energy Sources",
+      "description": "Compare renewable energy sources (sun, wind, water, biomass) with non-renewable ones (oil, natural gas, coal), their advantages and disadvantages, and Ghana's use of each.",
+      "objectives": [
+        "Explain renewable and non-renewable energy.",
+        "Give examples of each type.",
+        "Compare their advantages and disadvantages.",
+        "Describe energy sources used in Ghana."
+      ],
+      "chunks": [
+        {
+          "heading": "Renewable energy",
+          "paragraphs": [
+            "<p><strong>Renewable</strong> sources are naturally replaced and will not run out if used wisely.</p><ul><li><strong>Solar</strong>: sunlight → electricity (solar panels) or heat (solar water heaters, drying crops).</li><li><strong>Hydro</strong>: flowing water turns turbines – Akosombo, Kpong and Bui dams.</li><li><strong>Wind</strong>: wind turns turbines; coastal areas such as Ada and Anloga have good winds.</li><li><strong>Biomass</strong>: wood, charcoal, crop waste, animal dung, biogas (renewable only if trees are replanted).</li><li><strong>Tidal / wave energy</strong> from the sea.</li></ul>"
+          ]
+        },
+        {
+          "heading": "Non-renewable energy",
+          "paragraphs": [
+            "<p><strong>Non-renewable</strong> sources take millions of years to form and will run out.</p><ul><li><strong>Crude oil</strong> → petrol, diesel, kerosene (Ghana's Jubilee and TEN oil fields off the Western coast).</li><li><strong>Natural gas</strong> → cooking gas (LPG) and power plants (e.g. Aboadze, Atuabo gas processing).</li><li><strong>Coal</strong>.</li><li><strong>Nuclear fuel</strong> (uranium).</li></ul><p>Oil, gas and coal are <strong>fossil fuels</strong>, formed from the remains of ancient plants and animals.</p>"
+          ]
+        },
+        {
+          "heading": "Comparing them",
+          "paragraphs": [
+            "<table><tr><th></th><th>Renewable</th><th>Non-renewable</th></tr><tr><td>Will it run out?</td><td>No (replaced naturally)</td><td>Yes</td></tr><tr><td>Pollution</td><td>little or none (except smoky biomass)</td><td>release CO₂ and smoke – climate change</td></tr><tr><td>Cost</td><td>free fuel; equipment can be costly at first</td><td>fuel must be bought; prices rise</td></tr><tr><td>Reliability</td><td>depends on weather (sun, wind, rainfall for dams)</td><td>available any time if supplies last</td></tr></table><p>Ghana is increasing solar and other renewables to reduce pollution and dependence on fuels.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "renewable energy",
+          "meaning": "energy from sources that are naturally replaced"
+        },
+        {
+          "term": "non-renewable energy",
+          "meaning": "energy from sources that will run out"
+        },
+        {
+          "term": "fossil fuel",
+          "meaning": "fuel formed from ancient remains: oil, gas, coal"
+        },
+        {
+          "term": "biomass",
+          "meaning": "plant and animal material used as fuel"
+        },
+        {
+          "term": "hydroelectricity",
+          "meaning": "electricity from flowing water"
+        },
+        {
+          "term": "turbine",
+          "meaning": "a machine turned by water, wind or steam to make electricity"
+        }
+      ],
+      "summary_points": [
+        "Renewable: solar, wind, hydro, biomass, tidal.",
+        "Non-renewable: oil, natural gas, coal, nuclear fuel.",
+        "Fossil fuels pollute and will run out.",
+        "Renewables are cleaner but can depend on weather.",
+        "Ghana uses hydro dams, thermal (gas) plants and growing solar."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a renewable source?",
+          "options": [
+            "Solar energy",
+            "Crude oil",
+            "Coal",
+            "Natural gas"
+          ],
+          "answer": "Solar energy",
+          "explanation": "Never runs out."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Akosombo Dam produces:",
+          "options": [
+            "hydroelectricity",
+            "solar power",
+            "nuclear power",
+            "coal power"
+          ],
+          "answer": "hydroelectricity",
+          "explanation": "Flowing water."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Fossil fuels will eventually run out.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Non-renewable."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name one fossil fuel.",
+          "options": [],
+          "answer": "Crude oil (or natural gas, coal)",
+          "explanation": "Ancient remains."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Renewable and Non-Renewable Energy",
+      "description": "Ten questions comparing energy sources.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is non-renewable?",
+          "options": [
+            "Petrol",
+            "Wind",
+            "Sunlight",
+            "Flowing water"
+          ],
+          "answer": "Petrol",
+          "explanation": "From oil.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Renewable energy sources are those that:",
+          "options": [
+            "are naturally replaced",
+            "will soon run out",
+            "are always dirty",
+            "come only from coal"
+          ],
+          "answer": "are naturally replaced",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Burning fossil fuels releases carbon dioxide.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Pollution.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A disadvantage of solar energy is that:",
+          "options": [
+            "it depends on sunshine and panels cost money at first",
+            "it pollutes the air",
+            "it will run out soon",
+            "it is a fossil fuel"
+          ],
+          "answer": "it depends on sunshine and panels cost money at first",
+          "explanation": "Weather and cost.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Wood is renewable only if:",
+          "options": [
+            "trees are replanted",
+            "it is burnt quickly",
+            "it is wet",
+            "it is imported"
+          ],
+          "answer": "trees are replanted",
+          "explanation": "Sustainable use.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ghana's offshore Jubilee field produces:",
+          "options": [
+            "crude oil",
+            "solar power",
+            "wind power",
+            "coal"
+          ],
+          "answer": "crude oil",
+          "explanation": "Oil field.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Hydroelectricity can fall when rainfall is low and dam water levels drop.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Weather-dependent.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which advantage do fossil fuels have over solar?",
+          "options": [
+            "They can be used at any time, day or night",
+            "They never run out",
+            "They do not pollute",
+            "They are free"
+          ],
+          "answer": "They can be used at any time, day or night",
+          "explanation": "Reliability.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Biogas is made from:",
+          "options": [
+            "animal dung and plant waste",
+            "sand",
+            "metal",
+            "salt"
+          ],
+          "answer": "animal dung and plant waste",
+          "explanation": "Biomass.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.4.1.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Define renewable and non-renewable energy with three examples each. (b) Compare them under: running out, pollution, cost and reliability. (c) Name two energy sources used in Ghana and say whether each is renewable.",
+          "options": [],
+          "answer": "(a) Renewable – naturally replaced (solar, wind, hydro, biomass, tidal); non-renewable – will run out (crude oil, natural gas, coal, uranium). (b) Running out: renewable no, non-renewable yes. Pollution: renewables little, fossil fuels release CO₂ and smoke. Cost: renewables have free fuel but costly equipment; fossil fuels must be bought and prices rise. Reliability: renewables depend on weather; fossil fuels available any time. (c) e.g. Akosombo/Bui hydro – renewable; Aboadze thermal (gas/oil) – non-renewable; solar farms – renewable; LPG – non-renewable; charcoal – renewable only with replanting.",
+          "explanation": "Definitions, a four-way comparison and Ghanaian examples earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "replaced",
+            "run out",
+            "solar",
+            "crude oil",
+            "pollution",
+            "weather",
+            "Akosombo"
+          ],
+          "indicator_code": "B6.4.1.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Wind energy is:",
+        "options": [
+          "renewable",
+          "non-renewable",
+          "a fossil fuel",
+          "nuclear"
+        ],
+        "answer": "renewable",
+        "explanation": "Replaced.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "LPG comes from:",
+        "options": [
+          "natural gas/oil",
+          "the sun",
+          "wind",
+          "water"
+        ],
+        "answer": "natural gas/oil",
+        "explanation": "Fossil fuel.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A machine turned by water or wind to make electricity:",
+        "options": [
+          "turbine",
+          "kettle",
+          "radio",
+          "torch"
+        ],
+        "answer": "turbine",
+        "explanation": "Generator.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name a hydroelectric dam in Ghana.",
+        "options": [],
+        "answer": "Akosombo (or Kpong, Bui)",
+        "explanation": "Hydro.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Fuels formed from ancient remains?",
+        "options": [],
+        "answer": "Fossil fuels",
+        "explanation": "Oil, gas, coal.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "true_false",
+        "prompt": "Coal is renewable.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Non-renewable.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Solar panels work by using sunlight.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Light → electricity.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A village has lots of sunshine but no grid connection. The best energy source for lighting is:",
+        "options": [
+          "solar",
+          "coal",
+          "a nuclear plant",
+          "a gas pipeline"
+        ],
+        "answer": "solar",
+        "explanation": "Local and clean.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

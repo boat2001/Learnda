@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_computing_6_8_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "PRIMARY:computing",
+    "term": "Term 3",
+    "topic_title": "Internet of Things (IoT)",
+    "content_standard_code": "B5.6.8.1",
+    "indicator_codes": [
+      "B5.6.8.1.1",
+      "B5.6.8.1.2",
+      "B5.6.8.1.3",
+      "B5.6.8.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING B4-B6 (pages 47–48)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/COMPUTING-B4-B6.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "COMPUTING TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/COMPUTING-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-05T14:27:53.812Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Internet of Things (IoT)",
+      "description": "Discover the Internet of Things – everyday objects connected to the internet – its purpose, consumer and industrial examples, its components and the job of smart sensors.",
+      "objectives": [
+        "Explain what the Internet of Things is and why it is useful.",
+        "Give consumer and industrial/business examples of IoT.",
+        "Name the components of an IoT system.",
+        "Describe the role of smart sensors."
+      ],
+      "chunks": [
+        {
+          "heading": "What is IoT and why use it?",
+          "paragraphs": [
+            "<p>The <strong>Internet of Things (IoT)</strong> is a network of everyday objects – lights, watches, fridges, water meters, farm sensors – that have sensors and software and are connected to the internet so they can collect and share data and be controlled from far away.</p><p><strong>Purpose</strong>: to <em>monitor</em> things (check temperature, water level), to <em>automate</em> jobs (switch on a pump when the soil is dry), to <em>save</em> time, energy and money, and to <em>warn</em> people early about problems.</p>"
+          ]
+        },
+        {
+          "heading": "Consumer and industrial examples",
+          "paragraphs": [
+            "<table><tr><th>Consumer (homes and people)</th><th>Industrial / business</th></tr><tr><td>Smart watch counting steps and heartbeat</td><td>Soil-moisture sensors that switch irrigation on a farm</td></tr><tr><td>Smart TV and voice speaker</td><td>Prepaid smart electricity and water meters</td></tr><tr><td>Smart bulbs controlled by phone</td><td>Tracking delivery trucks and cocoa bags with GPS</td></tr><tr><td>Home security camera viewed on a phone</td><td>Factory machines that report when they need repair</td></tr><tr><td>Smart door lock</td><td>Smart traffic lights that change with traffic</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Components of an IoT system",
+          "paragraphs": [
+            "<ol><li><strong>Devices with sensors</strong> – collect data (temperature, movement, light).</li><li><strong>Connectivity</strong> – Wi-Fi, mobile data, Bluetooth that sends the data.</li><li><strong>Cloud / data processing</strong> – servers that store and analyse the data.</li><li><strong>User interface</strong> – an app or website where people see the data and give commands.</li><li><strong>Actuators</strong> – parts that act, e.g. a motor that opens a valve or a switch that turns on a fan.</li></ol>"
+          ]
+        },
+        {
+          "heading": "Smart sensors",
+          "paragraphs": [
+            "<p>A <strong>smart sensor</strong> detects a change in its surroundings, turns it into data and sends it over the network – often doing some processing itself. Examples: temperature, motion, light, smoke, soil-moisture, water-level and GPS sensors.</p><p>Example: a poultry farmer in Dormaa fixes a temperature sensor in the pen. When it gets too hot, the sensor sends data, the system switches on fans (actuator) and the farmer gets an alert on her phone.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Internet of Things",
+          "meaning": "everyday objects connected to the internet to share data"
+        },
+        {
+          "term": "smart device",
+          "meaning": "an object with sensors and software that connects to a network"
+        },
+        {
+          "term": "sensor",
+          "meaning": "a part that detects changes such as heat, light or movement"
+        },
+        {
+          "term": "actuator",
+          "meaning": "a part that carries out an action, such as a motor or switch"
+        },
+        {
+          "term": "cloud",
+          "meaning": "internet servers that store and process data"
+        },
+        {
+          "term": "automate",
+          "meaning": "to make a job happen by itself without a person"
+        }
+      ],
+      "summary_points": [
+        "IoT connects everyday objects so they can share data and be controlled remotely.",
+        "Smart watches and bulbs are consumer IoT; smart meters and farm sensors are industrial.",
+        "IoT parts: sensors/devices, connectivity, cloud, user interface and actuators.",
+        "Smart sensors detect changes and send data for action."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an IoT device?",
+          "options": [
+            "Smart watch",
+            "Wooden chair",
+            "Clay pot",
+            "Pencil"
+          ],
+          "answer": "Smart watch",
+          "explanation": "It connects and shares data."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A sensor detects changes such as heat or movement.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "That is a sensor's job."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What does IoT stand for?",
+          "options": [],
+          "answer": "Internet of Things",
+          "explanation": "IoT."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The part that switches on a fan after receiving a command is the:",
+          "options": [
+            "actuator",
+            "sensor",
+            "cloud",
+            "username"
+          ],
+          "answer": "actuator",
+          "explanation": "Actuators act."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Internet of Things",
+      "description": "Ten questions on the purpose, examples, components and sensors of IoT.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What is a main purpose of the Internet of Things?",
+          "options": [
+            "To let objects collect and share data and be controlled remotely",
+            "To make objects heavier",
+            "To replace all teachers",
+            "To print books"
+          ],
+          "answer": "To let objects collect and share data and be controlled remotely",
+          "explanation": "Monitoring and control.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.8.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Give two benefits of using IoT devices.",
+          "options": [],
+          "answer": "They save time and energy by automating jobs; they monitor things from far away; they warn early of problems such as fire or high temperature; they save money.",
+          "explanation": "Any two benefits.",
+          "difficulty": "medium",
+          "keywords": [
+            "automate",
+            "monitor",
+            "save",
+            "warn"
+          ],
+          "indicator_code": "B5.6.8.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a CONSUMER IoT example?",
+          "options": [
+            "Smart bulb controlled by phone",
+            "Factory machine sensor",
+            "Truck-tracking for a cocoa company",
+            "Smart traffic lights"
+          ],
+          "answer": "Smart bulb controlled by phone",
+          "explanation": "Used at home.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.8.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A water company reads prepaid smart meters from its office. This is an example of:",
+          "options": [
+            "industrial/business IoT",
+            "consumer IoT only",
+            "an analogue device",
+            "a spreadsheet"
+          ],
+          "answer": "industrial/business IoT",
+          "explanation": "Used by a business.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.8.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A smart watch that counts steps is a consumer IoT device.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Personal use.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.8.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which IoT component stores and analyses the data on internet servers?",
+          "options": [
+            "Cloud",
+            "Actuator",
+            "Sensor",
+            "Battery"
+          ],
+          "answer": "Cloud",
+          "explanation": "Cloud processing.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.8.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The phone app a farmer uses to see readings and send commands is the:",
+          "options": [
+            "user interface",
+            "actuator",
+            "sensor",
+            "cable"
+          ],
+          "answer": "user interface",
+          "explanation": "Where people interact.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.8.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Name three components of an IoT system.",
+          "options": [],
+          "answer": "Sensors/devices, connectivity (Wi-Fi or mobile data), cloud/data processing, user interface (app), actuators.",
+          "explanation": "Any three.",
+          "difficulty": "hard",
+          "keywords": [
+            "sensor",
+            "connectivity",
+            "cloud",
+            "interface",
+            "actuator"
+          ],
+          "indicator_code": "B5.6.8.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A sensor in a rice farm tells the system when the soil is dry. It is a:",
+          "options": [
+            "soil-moisture sensor",
+            "smoke sensor",
+            "light sensor",
+            "GPS sensor"
+          ],
+          "answer": "soil-moisture sensor",
+          "explanation": "Measures soil water.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.6.8.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the main role of a smart sensor in IoT?",
+          "options": [
+            "Detect changes and send data",
+            "Print reports",
+            "Type messages",
+            "Store food"
+          ],
+          "answer": "Detect changes and send data",
+          "explanation": "Sensing and sending.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.6.8.1.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "IoT: Internet of …",
+        "options": [
+          "Things",
+          "Tools",
+          "Texts",
+          "Teams"
+        ],
+        "answer": "Things",
+        "explanation": "Internet of Things.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Smoke sensors can be part of IoT.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "They detect and report smoke.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Part that detects heat or movement:",
+        "options": [
+          "sensor",
+          "actuator",
+          "monitor",
+          "keyboard"
+        ],
+        "answer": "sensor",
+        "explanation": "Sensor.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "IoT devices never need any network connection.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Connectivity is essential.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Internet servers that store IoT data are called the …?",
+        "options": [],
+        "answer": "cloud",
+        "explanation": "Cloud.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Smart traffic lights are … IoT.",
+        "options": [
+          "industrial/city",
+          "toy",
+          "analogue",
+          "offline"
+        ],
+        "answer": "industrial/city",
+        "explanation": "Public infrastructure.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A pen gets too hot; the system turns on fans. The fans act as:",
+        "options": [
+          "actuators",
+          "sensors",
+          "cookies",
+          "users"
+        ],
+        "answer": "actuators",
+        "explanation": "They carry out the action.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A camera you watch on your phone while away from home is:",
+        "options": [
+          "a home security IoT device",
+          "a plotter",
+          "a fax",
+          "a calculator"
+        ],
+        "answer": "a home security IoT device",
+        "explanation": "Consumer IoT.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

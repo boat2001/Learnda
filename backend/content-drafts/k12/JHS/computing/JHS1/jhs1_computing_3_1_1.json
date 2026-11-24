@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_computing_3_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "computing",
+    "subject_name": "Computing",
+    "learning_unit_key": "JHS:computing",
+    "term": "Term 3",
+    "topic_title": "Types of computer networks",
+    "content_standard_code": "JHS1.3.1.1",
+    "indicator_codes": [
+      "JHS1.3.1.1.1",
+      "JHS1.3.1.1.2",
+      "JHS1.3.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "COMPUTING (pages 45–45)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/COMPUTING.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-21T11:53:28.946Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Types of Computer Networks and Topologies",
+      "description": "Draw and describe bus, star, ring and mesh topologies, describe PAN, LAN, MAN and WAN, and discuss business opportunities in networking.",
+      "objectives": [
+        "Define a computer network and state its advantages.",
+        "Draw and describe bus, star, ring and mesh topologies.",
+        "Describe PAN, LAN, MAN and WAN with examples.",
+        "Discuss entrepreneurial opportunities in networking."
+      ],
+      "chunks": [
+        {
+          "heading": "What is a network?",
+          "paragraphs": [
+            "<p>A <strong>computer network</strong> is two or more computing devices connected to share data, resources (printers, internet) and communication. Connections can be <strong>wired</strong> (Ethernet cables, fibre optics) or <strong>wireless</strong> (Wi-Fi, Bluetooth, mobile data).</p><p>Devices: <strong>switch</strong> (connects devices in a LAN), <strong>router</strong> (connects networks, e.g. to the internet), <strong>access point</strong> (Wi-Fi), <strong>network interface card</strong>, <strong>modem</strong>.</p><p><strong>Advantages:</strong> share files and printers; share one internet connection; communication (email, messaging); central backup. <strong>Disadvantages:</strong> viruses can spread; set-up costs; security risks.</p>"
+          ]
+        },
+        {
+          "heading": "Network topologies",
+          "paragraphs": [
+            "<p>A <strong>topology</strong> is the layout of how devices are connected.</p><ul><li><strong>Bus:</strong> all devices connect to one main cable (the backbone) with terminators at both ends. Cheap and simple, but if the main cable fails, the whole network stops, and traffic slows it down. <em>Draw: one straight line with computers hanging off it.</em></li><li><strong>Star:</strong> every device connects to a central switch or hub. Most common in schools and offices; one faulty cable affects only one device; easy to add devices; but if the switch fails, all stop. <em>Draw: a central box with lines radiating to each computer.</em></li><li><strong>Ring:</strong> each device connects to two neighbours forming a circle; data travels around the ring. A single break can stop the network. <em>Draw: computers in a circle joined one to the next.</em></li><li><strong>Mesh:</strong> devices connect to many or all others; very reliable because data has many paths, but expensive with many cables. Used in the internet backbone and some wireless networks. <em>Draw: each computer joined to every other.</em></li></ul><p>In a full mesh of <em>n</em> devices, the number of links is n(n − 1) ÷ 2; e.g. 5 devices need 10 links.</p>"
+          ]
+        },
+        {
+          "heading": "Types of networks by size",
+          "paragraphs": [
+            "<table><tr><th>Type</th><th>Coverage</th><th>Example</th></tr><tr><td>PAN – Personal Area Network</td><td>A few metres around one person</td><td>Phone connected to earbuds or a smartwatch by Bluetooth</td></tr><tr><td>LAN – Local Area Network</td><td>A room, building or campus</td><td>School computer lab, office network</td></tr><tr><td>MAN – Metropolitan Area Network</td><td>A city or town</td><td>Network linking a university's campuses in one city; city-wide Wi-Fi</td></tr><tr><td>WAN – Wide Area Network</td><td>Countries and continents</td><td>The internet; a bank linking branches across Ghana</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Entrepreneurial opportunities",
+          "paragraphs": [
+            "<ul><li>Installing and maintaining networks for schools, churches, shops and homes.</li><li>Running internet cafés and Wi-Fi hotspots.</li><li>Selling routers, cables and networking equipment.</li><li>CCTV and smart-home installation.</li><li>Network security services and consultancy.</li><li>Repairing phones and computers.</li><li>Careers: network technician, network engineer, cybersecurity analyst – with certifications such as CompTIA Network+ or Cisco CCNA.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Network topology",
+          "meaning": "The arrangement of connections between devices."
+        },
+        {
+          "term": "Switch",
+          "meaning": "Device that connects computers within a LAN."
+        },
+        {
+          "term": "Router",
+          "meaning": "Device that connects different networks, e.g. to the internet."
+        },
+        {
+          "term": "LAN",
+          "meaning": "Local Area Network covering a small area like a school."
+        },
+        {
+          "term": "WAN",
+          "meaning": "Wide Area Network covering large distances, e.g. the internet."
+        }
+      ],
+      "summary_points": [
+        "Networks share data, resources and internet access.",
+        "Topologies: bus (one cable), star (central switch), ring (circle), mesh (many links).",
+        "By size: PAN < LAN < MAN < WAN.",
+        "Networking offers many business and career opportunities."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which topology connects all devices to a central switch?",
+          "options": [
+            "Star",
+            "Bus",
+            "Ring",
+            "Mesh"
+          ],
+          "answer": "Star",
+          "explanation": "Central device."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Earbuds connected to a phone by Bluetooth form a:",
+          "options": [
+            "PAN",
+            "LAN",
+            "MAN",
+            "WAN"
+          ],
+          "answer": "PAN",
+          "explanation": "Personal area."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The internet is the largest example of a WAN.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Global."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Which device connects a school network to the internet?",
+          "options": [],
+          "answer": "Router",
+          "explanation": "Joins networks."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In which topology does a break in the main cable stop the whole network?",
+          "options": [
+            "Bus",
+            "Star",
+            "Mesh",
+            "Tree with backup"
+          ],
+          "answer": "Bus",
+          "explanation": "Single backbone."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Computer Networks",
+      "description": "Ten BECE-style questions on topologies, network types and opportunities.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In a star topology, what happens if one computer's cable is cut?",
+          "options": [
+            "Only that computer loses connection",
+            "The whole network fails",
+            "All printers stop",
+            "The internet shuts down nationwide"
+          ],
+          "answer": "Only that computer loses connection",
+          "explanation": "Independent links.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which topology arranges devices in a closed loop?",
+          "options": [
+            "Ring",
+            "Bus",
+            "Star",
+            "PAN"
+          ],
+          "answer": "Ring",
+          "explanation": "Circle.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which topology is most reliable because data has many alternative paths?",
+          "options": [
+            "Mesh",
+            "Bus",
+            "Ring",
+            "Star with one switch"
+          ],
+          "answer": "Mesh",
+          "explanation": "Redundant links.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How many links are needed to connect 6 devices in a full mesh?",
+          "options": [
+            "15",
+            "6",
+            "12",
+            "30"
+          ],
+          "answer": "15",
+          "explanation": "6 × 5 ÷ 2 = 15.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The computer lab in your school is an example of a:",
+          "options": [
+            "LAN",
+            "WAN",
+            "MAN",
+            "PAN"
+          ],
+          "answer": "LAN",
+          "explanation": "One building.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bank connects its branches in Accra, Kumasi, Tamale and Takoradi. This is a:",
+          "options": [
+            "WAN",
+            "PAN",
+            "LAN",
+            "Bus"
+          ],
+          "answer": "WAN",
+          "explanation": "Across the country.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A network covering a single city is a:",
+          "options": [
+            "MAN",
+            "PAN",
+            "LAN",
+            "Ring"
+          ],
+          "answer": "MAN",
+          "explanation": "Metropolitan.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is an entrepreneurial opportunity in networking?",
+          "options": [
+            "Installing Wi-Fi and CCTV for businesses",
+            "Selling yam",
+            "Weaving kente",
+            "Fishing"
+          ],
+          "answer": "Installing Wi-Fi and CCTV for businesses",
+          "explanation": "Networking service.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Professional certifications can help someone start a networking career.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "E.g. CCNA.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Describe (in words, as if drawing) the bus, star, ring and mesh topologies, giving one advantage and one disadvantage of each. (b) Explain PAN, LAN, MAN and WAN with a Ghanaian example of each. (c) Your school wants to network 20 computers in one lab. Recommend a topology and explain why. (d) Describe three business opportunities in networking.",
+          "options": [],
+          "answer": "(a) Bus: one main cable with devices attached and terminators at the ends – cheap/easy; main cable failure stops all. Star: each device connected to a central switch – easy to add devices and a single cable fault affects one device; switch failure stops all. Ring: devices connected in a closed loop – simple data flow, no collisions; one break can stop the network. Mesh: each device linked to many/all others – very reliable with alternative paths; expensive, many cables. (b) PAN – phone with Bluetooth earbuds; LAN – school computer lab; MAN – a university network linking its campuses within Accra or city-wide Wi-Fi; WAN – the internet or a bank linking branches across Ghana. (c) Star topology: commonly used, easy to install and expand with a switch, and one faulty cable affects only one computer, making troubleshooting easy. (d) Network installation and maintenance for schools and businesses; running internet cafés/hotspots; selling networking equipment; CCTV and smart-home installation; network security consultancy; repair services.",
+          "explanation": "Accurate topologies, network types and recommendation.",
+          "difficulty": "hard",
+          "keywords": [
+            "bus",
+            "star",
+            "ring",
+            "mesh",
+            "advantages",
+            "disadvantages",
+            "PAN LAN MAN WAN",
+            "star recommendation",
+            "business opportunities"
+          ],
+          "indicator_code": "JHS1.3.1.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The layout of a network is its:",
+        "options": [
+          "topology",
+          "protocol",
+          "bandwidth",
+          "browser"
+        ],
+        "answer": "topology",
+        "explanation": "Arrangement.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which network covers the smallest area?",
+        "options": [
+          "PAN",
+          "LAN",
+          "MAN",
+          "WAN"
+        ],
+        "answer": "PAN",
+        "explanation": "Personal.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Wireless technology for short-range device pairing:",
+        "options": [
+          "Bluetooth",
+          "Fibre optic",
+          "Ethernet",
+          "Coaxial"
+        ],
+        "answer": "Bluetooth",
+        "explanation": "PAN.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Links for a full mesh of 4 devices?",
+        "options": [],
+        "answer": "6",
+        "explanation": "4 × 3 ÷ 2.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "LAN stands for?",
+        "options": [],
+        "answer": "Local Area Network",
+        "explanation": "Small area.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A bus topology uses a central switch.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Uses one backbone cable.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Networks allow several computers to share one printer.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Resource sharing.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "In a star network, every computer suddenly loses connection. What is the most likely faulty device?",
+        "options": [],
+        "answer": "The central switch (or hub)",
+        "explanation": "Single point of failure.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}

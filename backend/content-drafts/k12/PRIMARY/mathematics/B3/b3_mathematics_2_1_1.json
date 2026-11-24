@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b3_mathematics_2_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Patterns and relationships",
+    "content_standard_code": "B3.2.1.1",
+    "indicator_codes": [
+      "B3.2.1.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS LOWER PRIMARY B1-B3 (pages 84–84)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "Primary 3 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-3-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 3 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-3-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 3 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-3-Mathematics.pdf"
+    },
+    {
+      "title": "Primary 3 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-3-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:41:02.807Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Extending Number Patterns",
+      "description": "Extend increasing and decreasing number patterns by the next two or three terms, find the rule, and spot errors or missing terms.",
+      "objectives": [
+        "Find the rule of an increasing or decreasing pattern.",
+        "Extend a pattern by two or three more terms.",
+        "Find missing or wrong numbers in a pattern."
+      ],
+      "chunks": [
+        {
+          "heading": "Finding the rule",
+          "paragraphs": [
+            "<p>Look at the change from one number to the next.</p><p>105, 115, 125, 135: <strong>add 10</strong>.</p><p>500, 450, 400, 350: <strong>subtract 50</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Extending",
+          "paragraphs": [
+            "<p>4, 8, 12, 16, __, __, __ → rule add 4 → 20, 24, 28.</p><p>96, 90, 84, __, __ → rule subtract 6 → 78, 72.</p>"
+          ]
+        },
+        {
+          "heading": "Missing and wrong terms",
+          "paragraphs": [
+            "<p>Missing: 25, 50, __, 100 → add 25 → <strong>75</strong>.</p><p>Wrong: 3, 6, 9, 13, 15 → rule add 3, so 13 should be <strong>12</strong>.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "term",
+          "meaning": "each number in a pattern"
+        },
+        {
+          "term": "rule",
+          "meaning": "what you do to get from one term to the next"
+        },
+        {
+          "term": "extend",
+          "meaning": "continue the pattern"
+        },
+        {
+          "term": "increasing",
+          "meaning": "getting bigger"
+        },
+        {
+          "term": "decreasing",
+          "meaning": "getting smaller"
+        }
+      ],
+      "summary_points": [
+        "Find the rule from the change between terms.",
+        "Use the rule to extend the pattern.",
+        "Check every term to find missing or wrong numbers.",
+        "Rules can add or subtract any amount."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Next: 200, 300, 400, __",
+          "options": [
+            "401",
+            "410",
+            "600",
+            "500"
+          ],
+          "answer": "500",
+          "explanation": "Add 100."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Rule: 81, 72, 63, 54",
+          "options": [
+            "add 9",
+            "subtract 9",
+            "subtract 8",
+            "subtract 10"
+          ],
+          "answer": "subtract 9",
+          "explanation": "Jumps of 9 down."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In 7, 14, 21, 28 the rule is add 7.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Yes."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Missing: 30, 40, __, 60",
+          "options": [],
+          "answer": "50",
+          "explanation": "Add 10."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Extending Number Patterns",
+      "description": "10 questions on extending number patterns.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What are the next two terms? 12, 15, 18, __, __",
+          "options": [
+            "20, 22",
+            "21, 23",
+            "19, 20",
+            "21, 24"
+          ],
+          "answer": "21, 24",
+          "explanation": "Add 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What are the next three terms? 80, 75, 70, __, __, __",
+          "options": [
+            "65, 60, 55",
+            "65, 55, 45",
+            "60, 50, 40",
+            "69, 68, 67"
+          ],
+          "answer": "65, 60, 55",
+          "explanation": "Subtract 5.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the rule? 150, 175, 200, 225",
+          "options": [
+            "add 50",
+            "add 15",
+            "subtract 25",
+            "add 25"
+          ],
+          "answer": "add 25",
+          "explanation": "Jumps of 25.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Missing term: 1000, 900, __, 700",
+          "options": [
+            "800",
+            "850",
+            "600",
+            "890"
+          ],
+          "answer": "800",
+          "explanation": "Subtract 100.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which term is wrong? 5, 10, 15, 21, 25",
+          "options": [
+            "21",
+            "10",
+            "15",
+            "25"
+          ],
+          "answer": "21",
+          "explanation": "Should be 20.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The next term in 64, 56, 48 is 40.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Subtract 8.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "2, 4, 8, 10, 12 follows the rule add 2.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "4 → 8 is add 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Start at 7 and add 6 each time. What is the 4th term?",
+          "options": [
+            "24",
+            "31",
+            "19",
+            "25"
+          ],
+          "answer": "25",
+          "explanation": "7, 13, 19, 25.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A pattern decreases by 4 each time. The 1st term is 40. What is the 5th term?",
+          "options": [
+            "24",
+            "20",
+            "28",
+            "36"
+          ],
+          "answer": "24",
+          "explanation": "40, 36, 32, 28, 24.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B3.2.1.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "Write the next three terms of 9, 18, 27, 36 and explain the rule.",
+          "options": [],
+          "answer": "45, 54, 63. The rule is add 9 each time.",
+          "explanation": "Correct terms and rule.",
+          "difficulty": "hard",
+          "keywords": [
+            "add 9",
+            "45",
+            "63"
+          ],
+          "indicator_code": "B3.2.1.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "short_answer",
+        "prompt": "Next: 11, 22, 33, __",
+        "options": [],
+        "answer": "44",
+        "explanation": "Add 11.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Next: 60, 54, 48, __",
+        "options": [],
+        "answer": "42",
+        "explanation": "Subtract 6.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Rule: 3, 7, 11, 15?",
+        "options": [
+          "add 3",
+          "add 5",
+          "add 4",
+          "subtract 4"
+        ],
+        "answer": "add 4",
+        "explanation": "Jumps of 4.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "500, 400, 300 is increasing.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Decreasing.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Missing in 2, 4, __, 8 is 6.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Add 2.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Wrong term: 10, 20, 30, 45, 50?",
+        "options": [
+          "20",
+          "45",
+          "30",
+          "50"
+        ],
+        "answer": "45",
+        "explanation": "Should be 40.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Akosua saves GH₵15 each week starting with GH₵15 in week 1. How much has she saved by week 6?",
+        "options": [
+          "GH₵90",
+          "GH₵75",
+          "GH₵105",
+          "GH₵60"
+        ],
+        "answer": "GH₵90",
+        "explanation": "15 × 6.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

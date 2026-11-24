@@ -1,0 +1,88 @@
+{
+  "description": "Order in which K12 topic content (lesson, practice set, Arena items) is generated: JHS first, then Upper Primary, Lower Primary, Kindergarten and finally SHS. Progress is counted from backend/content-drafts/k12 by backend/src/scripts/k12_milestones.js, which also writes content-milestones.md.",
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "JHS Mathematics",
+      "goal": "Complete the subject the pilot started, through the BECE year.",
+      "scope": [{ "level": "JHS", "subjects": ["mathematics"] }]
+    },
+    {
+      "id": "M2",
+      "title": "JHS core: English, Science, Social Studies",
+      "goal": "Every BECE core subject has full JHS1–JHS3 content.",
+      "scope": [{ "level": "JHS", "subjects": ["english", "science", "social_studies"] }]
+    },
+    {
+      "id": "M3",
+      "title": "JHS remaining subjects",
+      "goal": "Every other JHS subject except Ghanaian Language.",
+      "scope": [{ "level": "JHS", "subjects": ["rme", "computing", "career_technology", "creative_arts_design", "physical_health_education", "french", "arabic"] }]
+    },
+    {
+      "id": "M4",
+      "title": "Upper Primary core (B4–B6)",
+      "goal": "Mathematics, English and Science for B4–B6.",
+      "scope": [{ "level": "PRIMARY", "subjects": ["mathematics", "english", "science"], "classes": ["B4", "B5", "B6"] }]
+    },
+    {
+      "id": "M5",
+      "title": "Upper Primary remaining subjects (B4–B6)",
+      "goal": "OWOP, Creative Arts, History, RME, Computing and French for B4–B6.",
+      "scope": [{ "level": "PRIMARY", "subjects": ["owop", "creative_arts", "history", "rme", "computing", "french"], "classes": ["B4", "B5", "B6"] }]
+    },
+    {
+      "id": "M6",
+      "title": "Lower Primary core (B1–B3)",
+      "goal": "Mathematics, English and Science for B1–B3, in short, simple lessons.",
+      "scope": [{ "level": "PRIMARY", "subjects": ["mathematics", "english", "science"], "classes": ["B1", "B2", "B3"] }]
+    },
+    {
+      "id": "M7",
+      "title": "Lower Primary remaining subjects (B1–B3)",
+      "goal": "OWOP, Creative Arts, History, RME, Computing and French for B1–B3.",
+      "scope": [{ "level": "PRIMARY", "subjects": ["owop", "creative_arts", "history", "rme", "computing", "french"], "classes": ["B1", "B2", "B3"] }]
+    },
+    {
+      "id": "M8",
+      "title": "Kindergarten themes",
+      "goal": "Adult-led activity lessons for all seven KG1–KG2 themes.",
+      "scope": [{ "level": "KINDERGARTEN" }]
+    },
+    {
+      "id": "M9",
+      "title": "SHS core subjects",
+      "goal": "Every WASSCE core subject has full SHS1–SHS3 content.",
+      "scope": [{ "level": "SHS", "subjects": ["mathematics", "english", "general_science", "social_studies"] }]
+    },
+    {
+      "id": "M10",
+      "title": "SHS science and mathematics electives",
+      "goal": "Electives for the science track.",
+      "scope": [{ "level": "SHS", "subjects": ["additional_mathematics", "biology", "chemistry", "physics", "agricultural_science", "agriculture", "computing", "ict"] }]
+    },
+    {
+      "id": "M11",
+      "title": "SHS business and humanities electives",
+      "goal": "Electives for the business, arts and humanities tracks.",
+      "scope": [{ "level": "SHS", "subjects": ["economics", "geography", "government", "history", "religious_studies", "rme", "literature_in_english", "business_studies", "business_management", "accounting"] }]
+    },
+    {
+      "id": "M12",
+      "title": "SHS STEM, technical, creative and language electives",
+      "goal": "The remaining SHS electives, including the 2023 STEM subjects.",
+      "scope": [{ "level": "SHS", "subjects": ["robotics", "engineering", "aviation_aerospace", "biomedical_science", "manufacturing", "applied_technology", "applied_technology_auto_metal", "applied_technology_building_wood", "applied_technology_electrical_electronic", "design_communication_technology", "home_economics", "art_design_foundation", "art_design_studio", "performing_arts", "peh_core", "peh_elective", "french", "arabic"] }]
+    },
+    {
+      "id": "M13",
+      "title": "Ghanaian languages",
+      "goal": "Ghanaian Language content for Primary, JHS and SHS.",
+      "blocked_by": "Choosing which languages to write first (e.g. Asante Twi, Ewe, Ga, Dagbani, Fante) and confirming each orthography.",
+      "scope": [
+        { "level": "PRIMARY", "subjects": ["ghanaian_language"] },
+        { "level": "JHS", "subjects": ["ghanaian_language"] },
+        { "level": "SHS", "subjects": ["ghanaian_languages"] }
+      ]
+    }
+  ]
+}

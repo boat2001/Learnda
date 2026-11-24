@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b2_mathematics_2_1_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Patterns and Relationships",
+    "content_standard_code": "B2.2.1.1",
+    "indicator_codes": [
+      "B2.2.1.1.1",
+      "B2.2.1.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS LOWER PRIMARY B1-B3 (pages 53–53)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Lower Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Lower-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:33:08.223Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Growing and Shrinking Number Patterns",
+      "description": "Find, continue and make number patterns that go up or down by the same amount, and describe the rule.",
+      "objectives": [
+        "Tell whether a number pattern is going up or going down.",
+        "Find the rule of a pattern made by adding or taking away the same number.",
+        "Continue a pattern and make your own."
+      ],
+      "chunks": [
+        {
+          "heading": "Up and down patterns",
+          "paragraphs": [
+            "<p>An <strong>increasing</strong> pattern gets bigger: 3, 6, 9, 12 …</p><p>A <strong>decreasing</strong> pattern gets smaller: 50, 45, 40, 35 …</p>"
+          ]
+        },
+        {
+          "heading": "Finding the rule",
+          "paragraphs": [
+            "<p>Look at the jump between numbers.</p><p>4, 8, 12, 16: each time <strong>add 4</strong>. That is the rule.</p><p>90, 80, 70, 60: each time <strong>subtract 10</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Skip counting",
+          "paragraphs": [
+            "<p>Skip counting is a pattern: count in 2s: 2, 4, 6, 8; in 5s: 5, 10, 15; in 10s from 7: 7, 17, 27, 37.</p><p>To make a pattern, choose a start number and a rule. Start 1, add 3: 1, 4, 7, 10, 13.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "pattern",
+          "meaning": "numbers that follow a rule"
+        },
+        {
+          "term": "increasing",
+          "meaning": "getting bigger"
+        },
+        {
+          "term": "decreasing",
+          "meaning": "getting smaller"
+        },
+        {
+          "term": "rule",
+          "meaning": "what you do to get the next number"
+        },
+        {
+          "term": "skip count",
+          "meaning": "count by jumps of the same size"
+        }
+      ],
+      "summary_points": [
+        "Increasing patterns go up; decreasing patterns go down.",
+        "Find the rule by looking at the jump.",
+        "Use the rule to find the next numbers.",
+        "Skip counting is a number pattern."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What comes next? 5, 10, 15, 20, __",
+          "options": [
+            "25",
+            "21",
+            "30",
+            "15"
+          ],
+          "answer": "25",
+          "explanation": "Add 5."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the rule? 30, 27, 24, 21",
+          "options": [
+            "subtract 3",
+            "add 3",
+            "subtract 2",
+            "add 10"
+          ],
+          "answer": "subtract 3",
+          "explanation": "Each jump is 3 down."
+        },
+        {
+          "type": "true_false",
+          "prompt": "2, 4, 6, 8 is a decreasing pattern.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It increases."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Next: 100, 90, 80, __",
+          "options": [],
+          "answer": "70",
+          "explanation": "Subtract 10."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Growing and Shrinking Number Patterns",
+      "description": "10 questions on growing and shrinking number patterns.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which pattern is increasing?",
+          "options": [
+            "11, 13, 15, 17",
+            "40, 35, 30, 25",
+            "9, 8, 7, 6",
+            "20, 18, 16, 14"
+          ],
+          "answer": "11, 13, 15, 17",
+          "explanation": "It gets bigger.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which pattern is decreasing?",
+          "options": [
+            "60, 50, 40, 30",
+            "3, 6, 9, 12",
+            "5, 10, 15, 20",
+            "1, 2, 3, 4"
+          ],
+          "answer": "60, 50, 40, 30",
+          "explanation": "It gets smaller.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In the pattern 12, 10, 8, 6, the numbers are getting smaller.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Subtract 2.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What comes next? 46, 44, 42, __",
+          "options": [
+            "41",
+            "44",
+            "40",
+            "38"
+          ],
+          "answer": "40",
+          "explanation": "Subtract 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the rule? 7, 12, 17, 22",
+          "options": [
+            "add 7",
+            "add 5",
+            "subtract 5",
+            "add 2"
+          ],
+          "answer": "add 5",
+          "explanation": "Jumps of 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Find the missing number: 15, 20, __, 30",
+          "options": [
+            "21",
+            "35",
+            "24",
+            "25"
+          ],
+          "answer": "25",
+          "explanation": "Add 5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Skip count in 10s from 3: 3, 13, 23, __",
+          "options": [
+            "24",
+            "30",
+            "43",
+            "33"
+          ],
+          "answer": "33",
+          "explanation": "Add 10.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The rule for 9, 18, 27, 36 is add 9.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Jumps of 9.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Start at 50 and subtract 4 each time. What is the third number?",
+          "options": [
+            "42",
+            "46",
+            "38",
+            "44"
+          ],
+          "answer": "42",
+          "explanation": "50, 46, 42.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.2.1.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "Make your own increasing pattern with 5 numbers. Write the start number and the rule.",
+          "options": [],
+          "answer": "Example: start 2, add 3: 2, 5, 8, 11, 14.",
+          "explanation": "A start number, a rule and 5 correct terms.",
+          "difficulty": "hard",
+          "keywords": [
+            "start",
+            "rule",
+            "add"
+          ],
+          "indicator_code": "B2.2.1.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "short_answer",
+        "prompt": "Next: 2, 4, 6, 8, __",
+        "options": [],
+        "answer": "10",
+        "explanation": "Add 2.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Next: 25, 20, 15, __",
+        "options": [],
+        "answer": "10",
+        "explanation": "Subtract 5.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Rule of 1, 11, 21, 31?",
+        "options": [
+          "add 1",
+          "add 10",
+          "subtract 10",
+          "add 11"
+        ],
+        "answer": "add 10",
+        "explanation": "Jumps of 10.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "80, 70, 60, 50 is increasing.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Decreasing.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The next number after 3, 6, 9 is 12.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Add 3.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Missing: 64, __, 56, 52",
+        "options": [
+          "58",
+          "60",
+          "62",
+          "54"
+        ],
+        "answer": "60",
+        "explanation": "Subtract 4.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Kofi saves GH₵5 each week. He starts with GH₵10. How much has he after 4 more weeks?",
+        "options": [
+          "GH₵30",
+          "GH₵25",
+          "GH₵20",
+          "GH₵35"
+        ],
+        "answer": "GH₵30",
+        "explanation": "10, 15, 20, 25, 30.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

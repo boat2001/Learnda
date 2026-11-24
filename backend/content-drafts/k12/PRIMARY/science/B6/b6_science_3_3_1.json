@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_science_3_3_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 2",
+    "topic_title": "Ecosystem",
+    "content_standard_code": "B6.3.3.1",
+    "indicator_codes": [
+      "B6.3.3.1.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 61–61)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-30T15:36:25.414Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Interactions in an Ecosystem and Their Effects on Humans",
+      "description": "Investigate interactions between living things in an ecosystem – feeding, competition, predation, parasitism and mutualism – and their effects, good and bad, on humans.",
+      "objectives": [
+        "Describe feeding relationships using food chains and food webs.",
+        "Explain competition, predation, parasitism and mutualism.",
+        "Give Ghanaian examples of each interaction.",
+        "Explain how these interactions affect humans."
+      ],
+      "chunks": [
+        {
+          "heading": "Feeding: food chains and webs",
+          "paragraphs": [
+            "<p>Energy passes from producers to consumers. A <strong>food web</strong> joins many food chains:</p><ul><li>grass → grasshopper → lizard → hawk</li><li>grass → grasscutter → python</li><li>maize → rat → snake → hawk</li></ul><p>If rats are wiped out, snakes lose food, but snakes might eat more grasscutters – everything is linked. Decomposers break down dead matter and return nutrients to the soil.</p>"
+          ]
+        },
+        {
+          "heading": "Types of interactions",
+          "paragraphs": [
+            "<table><tr><th>Interaction</th><th>Meaning</th><th>Example</th></tr><tr><td>Predation</td><td>one animal (predator) hunts and eats another (prey)</td><td>hawk and chicks; cat and rat</td></tr><tr><td>Competition</td><td>organisms struggle for the same limited resource</td><td>weeds and maize competing for water, light and nutrients</td></tr><tr><td>Parasitism</td><td>one lives on or in another and harms it</td><td>ticks on cattle; tapeworm in humans; mistletoe on cocoa trees</td></tr><tr><td>Mutualism</td><td>both organisms benefit</td><td>bees and flowers (food for bees, pollination for flowers); bacteria in legume roots</td></tr><tr><td>Commensalism</td><td>one benefits, the other is unaffected</td><td>cattle egrets following cows to catch insects</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Effects on humans",
+          "paragraphs": [
+            "<p><strong>Benefits</strong>: bees pollinate crops like cocoa flowers (midges), fruits and vegetables; predators such as owls and cats control rats that destroy grain; decomposers make soil fertile; forests give food, timber and medicine; fish from Lake Volta.</p><p><strong>Harms</strong>: parasites (mosquitoes carrying malaria parasites, ticks, worms) cause disease; pests like armyworms and rats compete with us for crops; weeds reduce farm yields; removing predators (e.g. killing all snakes) can lead to too many rats.</p><p>Humans also affect ecosystems – bush burning, pollution and over-hunting upset the balance. Protecting ecosystems protects our food and health.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "food web",
+          "meaning": "linked food chains in an ecosystem"
+        },
+        {
+          "term": "predation",
+          "meaning": "one animal hunting and eating another"
+        },
+        {
+          "term": "competition",
+          "meaning": "struggle for the same limited resources"
+        },
+        {
+          "term": "parasitism",
+          "meaning": "one organism living on or in another and harming it"
+        },
+        {
+          "term": "mutualism",
+          "meaning": "a relationship where both organisms benefit"
+        },
+        {
+          "term": "pest",
+          "meaning": "an organism that damages crops or harms people"
+        }
+      ],
+      "summary_points": [
+        "Food webs show many linked feeding relationships.",
+        "Predation, competition, parasitism, mutualism and commensalism are interactions.",
+        "Bees and flowers help each other; ticks harm cattle.",
+        "Interactions give humans pollination, pest control and fertile soil.",
+        "They can also bring disease and crop losses; keep ecosystems balanced."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Bees visiting flowers is an example of:",
+          "options": [
+            "mutualism",
+            "parasitism",
+            "predation",
+            "competition"
+          ],
+          "answer": "mutualism",
+          "explanation": "Both benefit."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ticks feeding on cattle show:",
+          "options": [
+            "parasitism",
+            "mutualism",
+            "commensalism",
+            "decomposition"
+          ],
+          "answer": "parasitism",
+          "explanation": "Host harmed."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Weeds compete with crops for water and nutrients.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Competition."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name an animal that helps farmers by eating rats.",
+          "options": [],
+          "answer": "Owl (or cat, snake)",
+          "explanation": "Predator."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Interactions in an Ecosystem",
+      "description": "Ten questions on ecosystem interactions and their effects on humans.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A hawk catching chicks is:",
+          "options": [
+            "predation",
+            "mutualism",
+            "competition",
+            "parasitism"
+          ],
+          "answer": "predation",
+          "explanation": "Hunter and prey.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Maize and weeds growing together struggle for light. This is:",
+          "options": [
+            "competition",
+            "predation",
+            "mutualism",
+            "commensalism"
+          ],
+          "answer": "competition",
+          "explanation": "Same resource.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In mutualism both organisms benefit.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Definition.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How do mosquitoes affect humans?",
+          "options": [
+            "They spread malaria parasites",
+            "They pollinate cocoa only",
+            "They eat rats",
+            "They make soil fertile"
+          ],
+          "answer": "They spread malaria parasites",
+          "explanation": "Harm.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Cattle egrets following cows to catch disturbed insects is:",
+          "options": [
+            "commensalism",
+            "parasitism",
+            "predation of cows",
+            "competition"
+          ],
+          "answer": "commensalism",
+          "explanation": "Egret benefits; cow unaffected.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "If all snakes in a farming area are killed, what might happen?",
+          "options": [
+            "Rats increase and damage crops",
+            "Rats disappear",
+            "Crops grow better",
+            "Hawks starve immediately"
+          ],
+          "answer": "Rats increase and damage crops",
+          "explanation": "Predator removed.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How do decomposers benefit farmers?",
+          "options": [
+            "They make soil fertile by breaking down dead matter",
+            "They eat crops",
+            "They spread malaria",
+            "They compete with maize"
+          ],
+          "answer": "They make soil fertile by breaking down dead matter",
+          "explanation": "Nutrient recycling.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Mistletoe growing on cocoa trees is a parasite that harms them.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Takes water and nutrients.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In grass → grasshopper → lizard → hawk, if pesticides kill most grasshoppers, which is most directly affected?",
+          "options": [
+            "Lizards",
+            "Grass",
+            "The sun",
+            "Soil"
+          ],
+          "answer": "Lizards",
+          "explanation": "Lose food.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.3.3.1.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain predation, competition, parasitism and mutualism with one Ghanaian example each. (b) Give three ways interactions in an ecosystem benefit humans. (c) Give two ways they harm humans and one way humans can keep ecosystems balanced.",
+          "options": [],
+          "answer": "(a) Predation – one animal eats another (hawk and chicks); competition – struggle for limited resources (weeds and maize); parasitism – one lives on/in another and harms it (ticks on cattle, tapeworm in humans); mutualism – both benefit (bees and flowers, bacteria in groundnut roots). (b) Pollination of crops; predators control pests like rats; decomposers make soil fertile; forests and lakes give food, medicine and timber. (c) Harms: parasites and vectors spread disease (malaria); pests and weeds reduce crop yields. Balance: avoid killing predators, stop bush burning and pollution, protect forests, use integrated pest management.",
+          "explanation": "Clear explanations with examples and effects earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "predation",
+            "competition",
+            "parasitism",
+            "mutualism",
+            "pollination",
+            "malaria",
+            "balance"
+          ],
+          "indicator_code": "B6.3.3.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "An animal that is hunted is:",
+        "options": [
+          "prey",
+          "predator",
+          "parasite",
+          "host"
+        ],
+        "answer": "prey",
+        "explanation": "Hunted.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The organism a parasite lives on:",
+        "options": [
+          "host",
+          "predator",
+          "producer",
+          "decomposer"
+        ],
+        "answer": "host",
+        "explanation": "Harmed.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Linked food chains form a:",
+        "options": [
+          "food web",
+          "habitat",
+          "cycle of rain",
+          "nest"
+        ],
+        "answer": "food web",
+        "explanation": "Network.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Relationship where both benefit?",
+        "options": [],
+        "answer": "Mutualism",
+        "explanation": "Both gain.",
+        "round": "speed",
+        "time_limit_seconds": 8
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name a parasite of humans.",
+        "options": [],
+        "answer": "Tapeworm (or lice, malaria parasite)",
+        "explanation": "Harmful.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Predators help control pest numbers.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Natural control.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Parasites help their hosts.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "They harm hosts.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A farmer sprays insecticide that kills all bees on her farm. Which crop problem may follow?",
+        "options": [
+          "Poor pollination and fewer fruits",
+          "More fruits",
+          "More rain",
+          "Bigger roots"
+        ],
+        "answer": "Poor pollination and fewer fruits",
+        "explanation": "Pollinators lost.",
+        "round": "problem",
+        "time_limit_seconds": 30
+      }
+    ]
+  }
+}

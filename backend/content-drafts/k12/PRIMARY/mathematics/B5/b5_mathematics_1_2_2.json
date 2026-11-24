@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_1_2_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Multiplying by 2- and 3-digit numbers",
+    "content_standard_code": "B5.1.2.2",
+    "indicator_codes": [
+      "B5.1.2.2.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 88–89)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "Primary 5 Mathematics",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/Primary-5-Mathematics.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:33:13.735Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Long Multiplication by 2-Digit Numbers",
+      "description": "Use the area (box) method and the column method of long multiplication to multiply 2-, 3- and 4-digit numbers by 2-digit numbers, and estimate to check.",
+      "objectives": [
+        "Multiply by a 2-digit number using the area (box) method.",
+        "Multiply by a 2-digit number using the column method.",
+        "Estimate a product to check that an answer is sensible.",
+        "Solve word problems with long multiplication."
+      ],
+      "chunks": [
+        {
+          "heading": "The area (box) method",
+          "paragraphs": [
+            "<p>$236 \\times 24$: split each number into place values and multiply in a grid.</p><table><tr><th>×</th><th>200</th><th>30</th><th>6</th></tr><tr><th>20</th><td>4,000</td><td>600</td><td>120</td></tr><tr><th>4</th><td>800</td><td>120</td><td>24</td></tr></table><p>Add all the boxes: $4{,}000 + 600 + 120 + 800 + 120 + 24 = 5{,}664$.</p>"
+          ]
+        },
+        {
+          "heading": "The column method",
+          "paragraphs": [
+            "<p>$236 \\times 24$:</p><ol><li>Multiply by the <strong>ones</strong> digit 4: $236 \\times 4 = 944$.</li><li>Multiply by the <strong>tens</strong> digit 2 (really 20): write a 0 in the ones column first, then $236 \\times 2 = 472$ → 4,720.</li><li>Add: $944 + 4{,}720 = 5{,}664$.</li></ol><p>$1{,}305 \\times 37$: $1{,}305 \\times 7 = 9{,}135$; $1{,}305 \\times 30 = 39{,}150$; total $48{,}285$.</p>"
+          ]
+        },
+        {
+          "heading": "Estimate and solve problems",
+          "paragraphs": [
+            "<p>Estimate by rounding each number: $236 \\times 24 \\approx 200 \\times 25 = 5{,}000$. Our answer 5,664 is close, so it is sensible.</p><p>Example: A cocoa farmer packs 64 kg into each bag and fills 125 bags. Total cocoa = $125 \\times 64$: $125 \\times 4 = 500$; $125 \\times 60 = 7{,}500$; total <strong>8,000 kg</strong>. Estimate: $125 \\times 60 = 7{,}500$, close to 8,000 ✓.</p><p>Common mistake: forgetting the zero placeholder when multiplying by the tens digit.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "long multiplication",
+          "meaning": "a written method for multiplying by numbers with two or more digits"
+        },
+        {
+          "term": "area method",
+          "meaning": "multiplying place-value parts in a grid and adding"
+        },
+        {
+          "term": "partial product",
+          "meaning": "the result of multiplying by one digit"
+        },
+        {
+          "term": "placeholder zero",
+          "meaning": "the 0 written when multiplying by the tens digit"
+        },
+        {
+          "term": "estimate",
+          "meaning": "a rounded answer used to check"
+        }
+      ],
+      "summary_points": [
+        "Box method: split both numbers, multiply each pair, add all boxes.",
+        "Column method: multiply by the ones, then by the tens with a placeholder 0, then add.",
+        "Carry digits carefully in each row.",
+        "Estimate by rounding to check the size of the answer.",
+        "Read word problems to decide what to multiply."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$34 \\times 26 = $ ?",
+          "options": [
+            "884",
+            "874",
+            "784",
+            "894"
+          ],
+          "answer": "884",
+          "explanation": "204 + 680."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In $152 \\times 43$, what is the partial product for the tens digit?",
+          "options": [
+            "6,080",
+            "608",
+            "456",
+            "4,560"
+          ],
+          "answer": "6,080",
+          "explanation": "152 × 40."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$125 \\times 16 = 2{,}000$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "750 + 1,250."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Estimate $298 \\times 31$.",
+          "options": [],
+          "answer": "9,000",
+          "explanation": "300 × 30."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Long Multiplication",
+      "description": "Ten questions on multiplying by 2-digit numbers.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$47 \\times 23 = $ ?",
+          "options": [
+            "1,081",
+            "1,071",
+            "981",
+            "1,181"
+          ],
+          "answer": "1,081",
+          "explanation": "141 + 940.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$318 \\times 15 = $ ?",
+          "options": [
+            "4,770",
+            "4,670",
+            "3,180",
+            "4,870"
+          ],
+          "answer": "4,770",
+          "explanation": "1,590 + 3,180.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "In the column method, you write a 0 before multiplying by the tens digit.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Placeholder.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Using the box method for $56 \\times 32$, which box value is missing: 1,500, 180, ___, 12?",
+          "options": [
+            "100",
+            "50",
+            "1,000",
+            "60"
+          ],
+          "answer": "100",
+          "explanation": "50 × 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$2{,}406 \\times 18 = $ ?",
+          "options": [
+            "43,308",
+            "43,208",
+            "41,308",
+            "24,060"
+          ],
+          "answer": "43,308",
+          "explanation": "19,248 + 24,060.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best estimate for $412 \\times 49$?",
+          "options": [
+            "20,000",
+            "2,000",
+            "16,000",
+            "200,000"
+          ],
+          "answer": "20,000",
+          "explanation": "400 × 50.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A classroom has 28 rows of tiles with 36 tiles in each row. How many tiles?",
+          "options": [
+            "1,008",
+            "908",
+            "1,108",
+            "1,018"
+          ],
+          "answer": "1,008",
+          "explanation": "36 × 8 = 288; 36 × 20 = 720; 288 + 720.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A trader sells 45 bags of sugar at GH₵265 each. How much money?",
+          "options": [
+            "GH₵11,925",
+            "GH₵11,825",
+            "GH₵10,925",
+            "GH₵12,925"
+          ],
+          "answer": "GH₵11,925",
+          "explanation": "1,325 + 10,600.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$99 \\times 99 = 9{,}801$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "9,900 − 99.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.2.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Work out $247 \\times 36$ using the box method. (b) Work out the same product using the column method, showing both partial products. (c) Estimate the product and explain whether your answer is sensible.",
+          "options": [],
+          "answer": "(a) 200 × 30 = 6,000; 40 × 30 = 1,200; 7 × 30 = 210; 200 × 6 = 1,200; 40 × 6 = 240; 7 × 6 = 42; total 8,892. (b) 247 × 6 = 1,482; 247 × 30 = 7,410; 1,482 + 7,410 = 8,892. (c) 250 × 36 ≈ 9,000 (or 200 × 40 = 8,000); 8,892 is close, so it is sensible.",
+          "explanation": "Both methods with correct totals and a reasoned estimate earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "6,000",
+            "1,482",
+            "7,410",
+            "8,892",
+            "estimate",
+            "9,000"
+          ],
+          "indicator_code": "B5.1.2.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$25 \\times 12 = $ ?",
+        "options": [
+          "300",
+          "250",
+          "325",
+          "275"
+        ],
+        "answer": "300",
+        "explanation": "250 + 50.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$63 \\times 10 = $ ?",
+        "options": [
+          "630",
+          "6,300",
+          "603",
+          "73"
+        ],
+        "answer": "630",
+        "explanation": "Annex 0.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$14 \\times 14 = $ ?",
+        "options": [
+          "196",
+          "186",
+          "176",
+          "206"
+        ],
+        "answer": "196",
+        "explanation": "140 + 56.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$20 \\times 45$?",
+        "options": [],
+        "answer": "900",
+        "explanation": "2 × 45 × 10.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$15 \\times 15$?",
+        "options": [],
+        "answer": "225",
+        "explanation": "150 + 75.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "$32 \\times 21 = 672$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "640 + 32.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$48 \\times 25 = 1{,}100$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "1,200.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A hall has 32 rows of 28 seats. 50 seats are broken. How many good seats?",
+        "options": [
+          "846",
+          "896",
+          "946",
+          "796"
+        ],
+        "answer": "846",
+        "explanation": "896 − 50.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b4_science_2_1_5",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B4",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "PRIMARY:science",
+    "term": "Term 2",
+    "topic_title": "Making water safe",
+    "content_standard_code": "B4.2.1.5",
+    "indicator_codes": [
+      "B4.2.1.5.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "SCIENCE UPPER PRIMARY B4-B6 (pages 28–28)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/SCIENCE-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    },
+    {
+      "title": "SCIENCE TRAINING GUIDE JUNE 2 2019",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/06/SCIENCE-TRAINING-GUIDE-JUNE-2-2019.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T10:17:32.712Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Making Water Safe for Use",
+      "description": "Learn why untreated water can make us sick and demonstrate simple ways to make water safe: settling, filtering, boiling, chlorination and solar disinfection, plus safe storage.",
+      "objectives": [
+        "Explain why water from rivers, ponds and wells may be unsafe.",
+        "Demonstrate settling (sedimentation) and filtration.",
+        "Describe boiling, chlorination and solar disinfection.",
+        "State how to store water safely."
+      ],
+      "chunks": [
+        {
+          "heading": "Why water can be unsafe",
+          "paragraphs": [
+            "<p>Water from rivers, streams, ponds, dug-out wells and even rain barrels may contain:</p><ul><li><strong>germs</strong> (bacteria, viruses, worms) from human and animal waste;</li><li><strong>dirt and mud</strong> that make it cloudy;</li><li><strong>chemicals</strong>, for example from illegal mining (galamsey) that pollutes rivers like the Pra and Ankobra.</li></ul><p>Drinking unsafe water can cause <strong>cholera, typhoid, diarrhoea and guinea worm</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Removing dirt: settling and filtering",
+          "paragraphs": [
+            "<p><strong>Sedimentation (settling)</strong>: leave muddy water to stand in a container for several hours. Heavy particles sink to the bottom. Gently pour off (decant) the clearer water on top.</p><p><strong>Filtration</strong>: pour water through a filter to trap particles.</p><ul><li>Simple: a clean cloth folded several times over a container.</li><li>Sand filter: a plastic bottle with layers (from top) of fine sand, coarse sand, small stones and gravel, with cotton wool at the neck.</li></ul><p>Important: filtering makes water <em>clearer</em> but may not kill all germs. Water should then be disinfected.</p>"
+          ]
+        },
+        {
+          "heading": "Killing germs and storing safely",
+          "paragraphs": [
+            "<ul><li><strong>Boiling</strong>: bring water to a rolling boil for at least 1 minute, let it cool, keep it covered.</li><li><strong>Chlorination</strong>: add a small, measured amount of chlorine (tablets or liquid bleach in the right dose) and wait 30 minutes before drinking. This is how water companies treat tap water.</li><li><strong>Solar disinfection (SODIS)</strong>: fill clear plastic bottles with clear water and leave them in full sunshine for at least 6 hours.</li></ul><p><strong>Safe storage</strong>: use clean containers with lids; use a clean cup with a handle or a tap to draw water; do not dip hands into stored water; wash containers regularly.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "sedimentation",
+          "meaning": "letting particles settle to the bottom of water"
+        },
+        {
+          "term": "filtration",
+          "meaning": "passing water through a filter to remove particles"
+        },
+        {
+          "term": "boiling",
+          "meaning": "heating water until it bubbles strongly to kill germs"
+        },
+        {
+          "term": "chlorination",
+          "meaning": "adding chlorine to water to kill germs"
+        },
+        {
+          "term": "germs",
+          "meaning": "tiny living things that can cause disease"
+        },
+        {
+          "term": "water-borne disease",
+          "meaning": "a disease spread through dirty water, e.g. cholera"
+        }
+      ],
+      "summary_points": [
+        "Untreated water may carry germs, dirt and chemicals.",
+        "Settling and filtering remove dirt but may not kill all germs.",
+        "Boiling, chlorination and solar disinfection kill germs.",
+        "Store water in clean, covered containers.",
+        "Unsafe water can cause cholera, typhoid and diarrhoea."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which method kills germs in water?",
+          "options": [
+            "Boiling",
+            "Settling",
+            "Stirring",
+            "Pouring"
+          ],
+          "answer": "Boiling",
+          "explanation": "Heat kills germs."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Letting muddy water stand so dirt sinks is called:",
+          "options": [
+            "sedimentation",
+            "chlorination",
+            "boiling",
+            "evaporation"
+          ],
+          "answer": "sedimentation",
+          "explanation": "Settling."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Filtered water is always free of germs.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Still disinfect it."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name one disease caused by drinking unsafe water.",
+          "options": [],
+          "answer": "Cholera (or typhoid, diarrhoea)",
+          "explanation": "Water-borne."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Making Water Safe",
+      "description": "Ten questions on water treatment and safe storage.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which water source is most likely to be safe to drink without treatment?",
+          "options": [
+            "Treated tap water from a clean tap",
+            "A pond used by animals",
+            "A stream after rain",
+            "An open dug-out well"
+          ],
+          "answer": "Treated tap water from a clean tap",
+          "explanation": "Already treated.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a bottle sand filter, what is the purpose of the sand and stone layers?",
+          "options": [
+            "To trap dirt particles",
+            "To add flavour",
+            "To heat the water",
+            "To add chlorine"
+          ],
+          "answer": "To trap dirt particles",
+          "explanation": "Filtration.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Water should be boiled for at least one minute to kill germs.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Rolling boil.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "After adding chlorine tablets, how long should you wait before drinking the water?",
+          "options": [
+            "About 30 minutes",
+            "No time at all",
+            "One week",
+            "Until it boils"
+          ],
+          "answer": "About 30 minutes",
+          "explanation": "Time to work.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For solar disinfection (SODIS), water is put in:",
+          "options": [
+            "clear plastic bottles in full sunshine for 6 hours",
+            "a dark pot in the shade",
+            "a freezer",
+            "an open bucket at night"
+          ],
+          "answer": "clear plastic bottles in full sunshine for 6 hours",
+          "explanation": "UV from sunlight kills germs.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is a safe way to store drinking water?",
+          "options": [
+            "In a clean container with a lid and a tap",
+            "In an open bucket under a tree",
+            "In a used chemical container",
+            "In a pot where everyone dips their hands"
+          ],
+          "answer": "In a clean container with a lid and a tap",
+          "explanation": "Prevents contamination.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the correct order to treat muddy river water at home?",
+          "options": [
+            "Settle → filter → boil",
+            "Boil → settle → filter",
+            "Filter → drink → boil",
+            "Settle → drink"
+          ],
+          "answer": "Settle → filter → boil",
+          "explanation": "Clear first, then kill germs.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Galamsey can pollute rivers with mud and harmful chemicals.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Illegal mining.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why should boiled water be kept covered?",
+          "options": [
+            "To stop dust and germs getting back in",
+            "To make it hot again",
+            "To add taste",
+            "To make it cloudy"
+          ],
+          "answer": "To stop dust and germs getting back in",
+          "explanation": "Recontamination.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B4.2.1.5.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Give two reasons why water from a stream may be unsafe to drink. (b) Describe how to make a simple sand filter with a plastic bottle and how to use it. (c) Explain why filtered water should still be boiled or chlorinated, and give two rules for storing water safely.",
+          "options": [],
+          "answer": "(a) It may contain germs from human/animal waste; mud and dirt; chemicals from mining or farms. (b) Cut the bottom off a plastic bottle and turn it upside down; put cotton wool in the neck, then layers of gravel, small stones, coarse sand and fine sand on top; pour muddy water in and collect the clearer water underneath. (c) Filtering removes dirt but tiny germs can pass through, so boiling or chlorine is needed to kill them. Storage: use a clean covered container; draw water with a clean cup or tap; do not dip hands in; wash containers often.",
+          "explanation": "Valid reasons, a clear filter design and the germ explanation with storage rules earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "germs",
+            "mud",
+            "cotton wool",
+            "sand",
+            "gravel",
+            "boil",
+            "covered"
+          ],
+          "indicator_code": "B4.2.1.5.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Adding chlorine to water is called:",
+        "options": [
+          "chlorination",
+          "filtration",
+          "sedimentation",
+          "evaporation"
+        ],
+        "answer": "chlorination",
+        "explanation": "Kills germs.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Cholera is spread mainly through:",
+        "options": [
+          "dirty water and food",
+          "mosquito bites",
+          "sunlight",
+          "cold weather"
+        ],
+        "answer": "dirty water and food",
+        "explanation": "Water-borne.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A cloth over a pot used to pour water through is a:",
+        "options": [
+          "filter",
+          "boiler",
+          "tap",
+          "chlorine"
+        ],
+        "answer": "filter",
+        "explanation": "Traps particles.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Name one way to kill germs in water.",
+        "options": [],
+        "answer": "Boiling (or chlorination, SODIS)",
+        "explanation": "Disinfection.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Settling of dirt in water is called…?",
+        "options": [],
+        "answer": "Sedimentation",
+        "explanation": "Particles sink.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Clear-looking water is always safe.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Germs are invisible.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Water containers should be washed regularly.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Safe storage.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A family has only muddy pond water and firewood. Which plan makes it safest?",
+        "options": [
+          "Let it settle, filter through cloth, then boil and cover it",
+          "Drink it quickly",
+          "Add sugar",
+          "Leave it in an open bucket overnight"
+        ],
+        "answer": "Let it settle, filter through cloth, then boil and cover it",
+        "explanation": "Full treatment.",
+        "round": "problem",
+        "time_limit_seconds": 35
+      }
+    ]
+  }
+}

@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_4_1_2",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Energy calculations and images in mirrors",
+    "content_standard_code": "JHS3.4.1.2",
+    "indicator_codes": [
+      "JHS3.4.1.2.1",
+      "JHS3.4.1.2.2",
+      "JHS3.4.1.2.3",
+      "JHS3.4.1.2.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 144–145)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:11:28.434Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Energy Calculations, Cameras, Shadows and Eclipses",
+      "description": "Calculate electrical energy consumed over time and its cost, and explain how pinhole cameras form images and how shadows and eclipses are formed.",
+      "objectives": [
+        "Calculate electrical energy consumed using $E = P \\times t$, in joules and kilowatt-hours.",
+        "Calculate the cost of electricity used.",
+        "Describe how a pinhole camera forms an image.",
+        "Explain the formation of shadows and of solar and lunar eclipses."
+      ],
+      "chunks": [
+        {
+          "heading": "Calculating energy consumed",
+          "paragraphs": [
+            "<p>The energy an appliance uses depends on its <strong>power</strong> (rate of using energy) and the <strong>time</strong> it is on:</p><p>$$E = P \\times t$$</p><ul><li>With $P$ in watts (W) and $t$ in seconds (s), $E$ is in joules (J).</li><li>With $P$ in kilowatts (kW) and $t$ in hours (h), $E$ is in <strong>kilowatt-hours (kWh)</strong>, the \"unit\" on an electricity bill.</li></ul><p>$1 \\text{ kWh} = 1000 \\text{ W} \\times 3600 \\text{ s} = 3\\,600\\,000 \\text{ J} = 3.6 \\text{ MJ}$.</p>",
+            "<p><strong>Example:</strong> a 1500 W electric kettle is used for 2 hours in a week. $E = 1.5 \\text{ kW} \\times 2 \\text{ h} = 3 \\text{ kWh}$. If one unit costs GH₵2.00 (an example tariff), the cost is $3 \\times 2.00 = $ GH₵6.00.</p>",
+            "<p>For several appliances, find the kWh for each and add them up before multiplying by the cost per unit.</p>"
+          ]
+        },
+        {
+          "heading": "Images in a pinhole camera",
+          "paragraphs": [
+            "<p>Light travels in <strong>straight lines</strong> (rectilinear propagation). A <strong>pinhole camera</strong> is a light-tight box with a tiny hole at the front and a translucent screen (tracing paper) at the back.</p>",
+            "<p>Rays from the top of an object pass through the pinhole to the bottom of the screen, and rays from the bottom go to the top. So the image is <strong>inverted</strong> (upside down) and laterally reversed, and it is real (formed on a screen).</p><ul><li>Moving the screen further from the pinhole makes the image larger (but dimmer).</li><li>A larger hole gives a brighter but blurred image, because each point of the object produces an overlapping patch.</li></ul><p>Magnification $= \\dfrac{\\text{image height}}{\\text{object height}} = \\dfrac{\\text{image distance}}{\\text{object distance}}$.</p>"
+          ]
+        },
+        {
+          "heading": "Shadows",
+          "paragraphs": [
+            "<p>A <strong>shadow</strong> forms when an <strong>opaque</strong> object blocks light travelling in straight lines.</p><ul><li>A <strong>point source</strong> (small lamp) gives a sharp, completely dark shadow called the <strong>umbra</strong>.</li><li>An <strong>extended source</strong> (large lamp, the Sun) gives a dark umbra surrounded by a lighter, partly lit region called the <strong>penumbra</strong>.</li></ul><p>Moving the object closer to the light makes its shadow larger.</p>"
+          ]
+        },
+        {
+          "heading": "Eclipses",
+          "paragraphs": [
+            "<p>An eclipse is a shadow on a large scale.</p><ul><li><strong>Solar eclipse:</strong> the Moon passes between the Sun and Earth (order Sun–Moon–Earth). People in the Moon's umbra see a total eclipse; those in the penumbra see a partial eclipse. It can happen only at <strong>new moon</strong>.</li><li><strong>Lunar eclipse:</strong> Earth passes between the Sun and the Moon (order Sun–Earth–Moon) and Earth's shadow falls on the Moon, often making it look reddish. It can happen only at <strong>full moon</strong>.</li></ul><p><strong>Demonstration:</strong> use a torch (Sun), a football (Earth) and a small ball (Moon) in a dark room and move them into each line-up. Never look directly at the Sun during a solar eclipse; use approved eclipse glasses or a pinhole projector.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Kilowatt-hour (kWh)",
+          "meaning": "Energy used by a 1 kW appliance in 1 hour; 3.6 MJ."
+        },
+        {
+          "term": "Rectilinear propagation",
+          "meaning": "Light travelling in straight lines."
+        },
+        {
+          "term": "Umbra",
+          "meaning": "The completely dark part of a shadow."
+        },
+        {
+          "term": "Penumbra",
+          "meaning": "The partly lit outer part of a shadow."
+        },
+        {
+          "term": "Solar eclipse",
+          "meaning": "The Moon blocks sunlight from reaching part of Earth."
+        },
+        {
+          "term": "Lunar eclipse",
+          "meaning": "Earth's shadow falls on the Moon."
+        }
+      ],
+      "summary_points": [
+        "$E = P \\times t$; kW × h gives kWh; 1 kWh = 3.6 MJ.",
+        "Cost = total kWh × price per unit.",
+        "A pinhole camera gives a real, inverted image because light travels in straight lines.",
+        "Shadows have umbra and penumbra; solar eclipse: Sun–Moon–Earth; lunar eclipse: Sun–Earth–Moon."
+      ],
+      "exercises": [
+        {
+          "type": "short_answer",
+          "prompt": "A 100 W bulb is on for 10 hours. How many kWh does it use?",
+          "options": [],
+          "answer": "1 kWh",
+          "explanation": "$0.1 \\times 10 = 1$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The image in a pinhole camera is:",
+          "options": [
+            "Inverted",
+            "Upright",
+            "Always larger",
+            "Coloured differently"
+          ],
+          "answer": "Inverted",
+          "explanation": "Rays cross at the pinhole."
+        },
+        {
+          "type": "true_false",
+          "prompt": "A lunar eclipse can occur only at full moon.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Earth must be between Sun and Moon."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The order Sun–Moon–Earth gives a:",
+          "options": [
+            "Solar eclipse",
+            "Lunar eclipse",
+            "Full moon",
+            "Rainbow"
+          ],
+          "answer": "Solar eclipse",
+          "explanation": "The Moon blocks the Sun."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which source produces only an umbra with no penumbra?",
+          "options": [
+            "A point source",
+            "The Sun",
+            "A long fluorescent tube",
+            "A large window"
+          ],
+          "answer": "A point source",
+          "explanation": "Extended sources make penumbras."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Energy Cost, Cameras, Shadows and Eclipses",
+      "description": "Ten questions, including BECE-style calculations, on energy consumption, pinhole cameras, shadows and eclipses.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A 2000 W heater is used for 30 minutes. How much energy does it use?",
+          "options": [
+            "1 kWh",
+            "60 kWh",
+            "2 kWh",
+            "0.5 kWh"
+          ],
+          "answer": "1 kWh",
+          "explanation": "$2 \\text{ kW} \\times 0.5 \\text{ h} = 1 \\text{ kWh}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Convert 2.5 kWh to joules.",
+          "options": [
+            "9 000 000 J",
+            "2500 J",
+            "900 000 J",
+            "150 000 J"
+          ],
+          "answer": "9 000 000 J",
+          "explanation": "$2.5 \\times 3\\,600\\,000 = 9\\,000\\,000$ J.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Suppose one unit costs GH₵1.80. A household uses a 60 W fan for 5 hours a day for 30 days. What is the cost?",
+          "options": [
+            "GH₵16.20",
+            "GH₵9.00",
+            "GH₵540.00",
+            "GH₵1.62"
+          ],
+          "answer": "GH₵16.20",
+          "explanation": "$0.06 \\times 5 \\times 30 = 9$ kWh; $9 \\times 1.80 = 16.20$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.1"
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Suppose one unit costs GH₵2.00. In a day, a 1200 W iron is used for 0.5 h and a 150 W fridge runs for 20 h. Find the total cost for the day.",
+          "options": [],
+          "answer": "GH₵7.20",
+          "explanation": "Iron $1.2 \\times 0.5 = 0.6$ kWh; fridge $0.15 \\times 20 = 3$ kWh; total 3.6 kWh × 2.00 = GH₵7.20.",
+          "difficulty": "hard",
+          "keywords": [
+            "0.6 kWh",
+            "3 kWh",
+            "3.6 kWh",
+            "7.20"
+          ],
+          "indicator_code": "JHS3.4.1.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What happens to a pinhole camera image if the hole is made much larger?",
+          "options": [
+            "It becomes brighter but blurred",
+            "It becomes sharper and dimmer",
+            "It turns upright",
+            "It disappears completely"
+          ],
+          "answer": "It becomes brighter but blurred",
+          "explanation": "Overlapping patches of light.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A tree 6 m tall is 12 m from a pinhole. The screen is 10 cm from the pinhole. What is the height of the image?",
+          "options": [
+            "5 cm",
+            "20 cm",
+            "2 cm",
+            "50 cm"
+          ],
+          "answer": "5 cm",
+          "explanation": "Image height $= 600 \\text{ cm} \\times \\dfrac{10}{1200} = 5$ cm.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Shadows are formed because:",
+          "options": [
+            "Light travels in straight lines and is blocked by opaque objects",
+            "Light bends round objects",
+            "Objects give off darkness",
+            "Light is reflected by air"
+          ],
+          "answer": "Light travels in straight lines and is blocked by opaque objects",
+          "explanation": "Rectilinear propagation.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Moving an object closer to a lamp makes its shadow on the wall smaller.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It blocks more light, so the shadow gets larger.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "During a lunar eclipse, which body is in the middle?",
+          "options": [
+            "Earth",
+            "Moon",
+            "Sun",
+            "Mars"
+          ],
+          "answer": "Earth",
+          "explanation": "Sun–Earth–Moon.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.1.2.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) With the aid of a labelled diagram description, explain how a total solar eclipse is formed and why some places see only a partial eclipse. (b) Describe how you would demonstrate both types of eclipse in class. (c) State one safety precaution when observing a solar eclipse.",
+          "options": [],
+          "answer": "(a) The Moon moves directly between the Sun and Earth (Sun–Moon–Earth in a straight line) at new moon. The Moon blocks sunlight and casts a shadow on Earth. Places in the umbra (dark central shadow) see a total eclipse; places in the penumbra (partly lit outer shadow) see only a partial eclipse. Labels: Sun, Moon, Earth, rays, umbra, penumbra. (b) In a dark room use a torch as the Sun, a football as Earth and a small ball as the Moon; place the small ball between the torch and the football to show a solar eclipse (shadow on the football), then move the football between the torch and the small ball to show a lunar eclipse (shadow on the small ball). (c) Never look directly at the Sun; use approved eclipse glasses or a pinhole projector.",
+          "explanation": "Correct alignment, umbra/penumbra and safe demonstration.",
+          "difficulty": "hard",
+          "keywords": [
+            "Sun–Moon–Earth",
+            "umbra total",
+            "penumbra partial",
+            "torch and balls",
+            "Sun–Earth–Moon",
+            "do not look at Sun"
+          ],
+          "indicator_code": "JHS3.4.1.2.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "The unit on an electricity bill is the:",
+        "options": [
+          "Kilowatt-hour",
+          "Watt",
+          "Volt",
+          "Ampere"
+        ],
+        "answer": "Kilowatt-hour",
+        "explanation": "A unit of energy.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "1 kWh equals:",
+        "options": [
+          "3.6 MJ",
+          "1000 J",
+          "60 J",
+          "3600 J"
+        ],
+        "answer": "3.6 MJ",
+        "explanation": "$1000 \\times 3600$ J.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A solar eclipse can happen only at:",
+        "options": [
+          "New moon",
+          "Full moon",
+          "First quarter",
+          "Any phase"
+        ],
+        "answer": "New moon",
+        "explanation": "The Moon is between Sun and Earth.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "kWh used by a 500 W iron in 4 h?",
+        "options": [],
+        "answer": "2 kWh",
+        "explanation": "$0.5 \\times 4$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Dark central part of a shadow?",
+        "options": [],
+        "answer": "Umbra",
+        "explanation": "No light reaches it.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A pinhole camera image is real and inverted.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Light rays cross at the hole.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A solar eclipse can be watched safely with the naked eye.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It can damage the eyes.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Suppose one unit costs GH₵1.50. A 40 W LED TV runs 6 hours daily for 30 days. Find the monthly cost.",
+        "options": [],
+        "answer": "GH₵10.80",
+        "explanation": "$0.04 \\times 6 \\times 30 = 7.2$ kWh; $7.2 \\times 1.50 = 10.80$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

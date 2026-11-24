@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_2_1_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 2",
+    "topic_title": "Simultaneous linear relations and their graphs",
+    "content_standard_code": "JHS3.2.1.1",
+    "indicator_codes": [
+      "JHS3.2.1.1.1",
+      "JHS3.2.1.1.2",
+      "JHS3.2.1.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 210–212)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:30:35.685Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Simultaneous Linear Relations and Their Graphs",
+      "description": "Make tables of values for two linear relations, draw them on the same axes, read missing values and solve simultaneous equations from the point of intersection.",
+      "objectives": [
+        "Construct tables of values for two linear relations and draw their graphs on the same axes.",
+        "Use graphs to find missing values in ordered pairs.",
+        "Solve a pair of linear equations by finding where their graphs intersect.",
+        "Apply simultaneous linear relations to real-life comparisons."
+      ],
+      "chunks": [
+        {
+          "heading": "Two relations, one set of axes",
+          "paragraphs": [
+            "<p>Make a table for each relation using the same $x$-values.</p><table><tr><th>$x$</th><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>$y = 2x + 1$</th><td>−1</td><td>1</td><td>3</td><td>5</td><td>7</td></tr><tr><th>$y = -x + 7$</th><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td></tr></table>",
+            "<p>Choose a scale that fits all the values (here $y$ from −1 to 8), plot both sets of points, and draw each straight line with a ruler. Label each line with its equation.</p>"
+          ]
+        },
+        {
+          "heading": "Reading missing values",
+          "paragraphs": [
+            "<p>From a graph, read across or up to find a missing coordinate. On $y = 3x - 2$, the point with $y = 10$ has $x = 4$: go across from 10 to the line, then down.</p>",
+            "<p>Check with the equation: $3(4) - 2 = 10$. ✔ Graph readings are only as accurate as your drawing, so the equation gives the exact value.</p>"
+          ]
+        },
+        {
+          "heading": "Solving by intersection",
+          "paragraphs": [
+            "<p>The point where two lines cross lies on <strong>both</strong> lines, so its coordinates satisfy both equations. That point is the solution of the pair of <strong>simultaneous equations</strong>.</p>",
+            "<p>In the table above, both relations give $y = 5$ when $x = 2$. The lines cross at (2, 5), so the solution of $y = 2x + 1$ and $y = -x + 7$ is $x = 2$, $y = 5$.</p>",
+            "<p>Other examples: $x + y = 6$ and $x - y = 2$ meet at (4, 2); $y = 3x - 2$ and $y = x + 4$ meet at (3, 7). If two lines are <strong>parallel</strong> (same gradient), such as $y = 2x + 1$ and $y = 2x - 3$, they never meet and there is no solution.</p>"
+          ]
+        },
+        {
+          "heading": "Real-life comparisons",
+          "paragraphs": [
+            "<p>Phone plan A costs GH₵20 a month plus GH₵0.50 per minute: $C = 20 + 0.5m$. Plan B has no monthly fee but costs GH₵0.90 per minute: $C = 0.9m$.</p>",
+            "<p>The lines cross where $20 + 0.5m = 0.9m$, so $0.4m = 20$ and $m = 50$ minutes (cost GH₵45). Below 50 minutes plan B is cheaper; above 50 minutes plan A is cheaper.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Simultaneous equations",
+          "meaning": "Two equations that must both be true at the same time."
+        },
+        {
+          "term": "Point of intersection",
+          "meaning": "The point where two graphs cross."
+        },
+        {
+          "term": "Table of values",
+          "meaning": "A table pairing chosen $x$-values with their $y$-values."
+        },
+        {
+          "term": "Parallel lines",
+          "meaning": "Lines with the same gradient that never meet."
+        },
+        {
+          "term": "Break-even point",
+          "meaning": "Where two cost options are equal."
+        }
+      ],
+      "summary_points": [
+        "Use the same $x$-values to tabulate both relations, then plot on one set of axes.",
+        "The intersection point satisfies both equations: it is the solution.",
+        "Parallel lines have no point of intersection, so there is no solution.",
+        "In comparisons, the intersection shows where one option becomes better."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which point solves $y = 2x + 1$ and $y = -x + 7$?",
+          "options": [
+            "(1, 3)",
+            "(2, 5)",
+            "(3, 7)",
+            "(0, 7)"
+          ],
+          "answer": "(2, 5)",
+          "explanation": "Both give $y = 5$ when $x = 2$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "For $y = x + 4$, find $y$ when $x = -2$.",
+          "options": [
+            "−6",
+            "2",
+            "6",
+            "−2"
+          ],
+          "answer": "2",
+          "explanation": "$-2 + 4 = 2$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The point of intersection of two lines satisfies both equations.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It lies on both lines."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Solve $x + y = 10$ and $x - y = 4$.",
+          "options": [],
+          "answer": "$x = 7$, $y = 3$",
+          "explanation": "Adding gives $2x = 14$; then $y = 3$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which pair of equations has no solution?",
+          "options": [
+            "$y = 2x + 1$ and $y = 2x - 3$",
+            "$y = x$ and $y = -x$",
+            "$y = 3x$ and $y = x + 2$",
+            "$x + y = 4$ and $x - y = 0$"
+          ],
+          "answer": "$y = 2x + 1$ and $y = 2x - 3$",
+          "explanation": "Same gradient, different intercepts: the lines are parallel."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Simultaneous Linear Relations",
+      "description": "Ten questions, including BECE-style items, on tables, graphs and solving pairs of equations.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Complete the table for $y = 2x + 1$: when $x = 3$, $y = ?$",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "9"
+          ],
+          "answer": "7",
+          "explanation": "$2(3) + 1 = 7$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Complete the table for $y = -x + 7$: when $x = -1$, $y = ?$",
+          "options": [
+            "6",
+            "8",
+            "−8",
+            "7"
+          ],
+          "answer": "8",
+          "explanation": "$-(-1) + 7 = 8$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The point $(\\square, 10)$ lies on $y = 3x - 2$. Find the missing value.",
+          "options": [
+            "3",
+            "4",
+            "28",
+            "$\\frac{8}{3}$"
+          ],
+          "answer": "4",
+          "explanation": "$3x - 2 = 10$ gives $x = 4$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The point $(k, 13)$ lies on $y = 2x + 1$. Find $k$.",
+          "options": [
+            "6",
+            "7",
+            "27",
+            "5"
+          ],
+          "answer": "6",
+          "explanation": "$2k + 1 = 13$ gives $k = 6$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The graphs of two linear relations cross at (2, 5). What is the solution of the two equations?",
+          "options": [
+            "$x = 2$, $y = 5$",
+            "$x = 5$, $y = 2$",
+            "$x = 7$",
+            "There is no solution"
+          ],
+          "answer": "$x = 2$, $y = 5$",
+          "explanation": "The intersection gives the solution.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $x + y = 6$ and $x - y = 2$.",
+          "options": [
+            "$x = 4$, $y = 2$",
+            "$x = 2$, $y = 4$",
+            "$x = 3$, $y = 3$",
+            "$x = 8$, $y = -2$"
+          ],
+          "answer": "$x = 4$, $y = 2$",
+          "explanation": "Adding: $2x = 8$, so $x = 4$ and $y = 2$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where do $y = 3x - 2$ and $y = x + 4$ intersect?",
+          "options": [
+            "(3, 7)",
+            "(2, 6)",
+            "(1, 5)",
+            "(4, 10)"
+          ],
+          "answer": "(3, 7)",
+          "explanation": "$3x - 2 = x + 4$ gives $x = 3$, $y = 7$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "Two parallel lines have no point of intersection, so their equations have no common solution.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Parallel lines never meet.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Plan A costs $C = 20 + 0.5m$ and plan B costs $C = 0.9m$ for $m$ minutes. For how many minutes do they cost the same?",
+          "options": [
+            "20",
+            "40",
+            "50",
+            "100"
+          ],
+          "answer": "50",
+          "explanation": "$20 + 0.5m = 0.9m$ gives $m = 50$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.2.1.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Taxi A charges GH₵5 plus GH₵2 per km ($C = 5 + 2d$). Taxi B charges GH₵3 per km ($C = 3d$). (a) Make a table of $C$ for both taxis for $d = 0, 2, 4, 6$. (b) Describe the graphs and find where they intersect. (c) Which taxi is cheaper for an 8 km trip, and by how much?",
+          "options": [],
+          "answer": "(a) A: 5, 9, 13, 17. B: 0, 6, 12, 18. (b) Two straight lines; A starts at 5 with gradient 2, B starts at 0 with gradient 3. They intersect where $5 + 2d = 3d$, at $d = 5$, $C = 15$. (c) A: $5 + 16 = 21$; B: $24$. Taxi A is cheaper by GH₵3.",
+          "explanation": "Tabulate, find the intersection, then compare beyond it.",
+          "difficulty": "hard",
+          "keywords": [
+            "5, 9, 13, 17",
+            "0, 6, 12, 18",
+            "(5, 15)",
+            "Taxi A by GH₵3"
+          ],
+          "indicator_code": "JHS3.2.1.1.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Solve $y = x$ and $y = 4 - x$.",
+        "options": [
+          "(2, 2)",
+          "(4, 0)",
+          "(1, 3)",
+          "(0, 4)"
+        ],
+        "answer": "(2, 2)",
+        "explanation": "$x = 4 - x$ gives $x = 2$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which point lies on both $y = 2x$ and $y = x + 3$?",
+        "options": [
+          "(3, 6)",
+          "(2, 4)",
+          "(1, 4)",
+          "(6, 3)"
+        ],
+        "answer": "(3, 6)",
+        "explanation": "$2(3) = 6$ and $3 + 3 = 6$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many solutions do $y = 3x + 1$ and $y = 3x + 5$ have?",
+        "options": [
+          "None",
+          "One",
+          "Two",
+          "Infinitely many"
+        ],
+        "answer": "None",
+        "explanation": "The lines are parallel.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$y = 5x - 1$; find $y$ when $x = 2$.",
+        "options": [],
+        "answer": "9",
+        "explanation": "$10 - 1 = 9$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Solve $x + y = 9$ and $x = 4$: $y = ?$",
+        "options": [],
+        "answer": "5",
+        "explanation": "$4 + y = 9$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Any two straight lines with different gradients meet at exactly one point.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Non-parallel lines cross once.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "true_false",
+        "prompt": "(1, 2) is the solution of $x + y = 3$ and $x - y = 1$.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "$1 - 2 = -1$, not 1; the solution is (2, 1).",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Two pens and one book cost GH₵14; one pen and one book cost GH₵11. Find the cost of a pen and of a book.",
+        "options": [],
+        "answer": "Pen GH₵3, book GH₵8",
+        "explanation": "$2p + b = 14$ and $p + b = 11$; subtracting gives $p = 3$, then $b = 8$.",
+        "round": "problem",
+        "time_limit_seconds": 75
+      }
+    ]
+  }
+}

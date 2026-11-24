@@ -44,6 +44,8 @@ export default function BeeGreetingLine({ heroRef, greetingRef }) {
     observer.observe(hero);
     observer.observe(hero.querySelector('.landing-hero__copy'));
     observer.observe(scene);
+    // The greeting changes language, and its pill width with it.
+    observer.observe(greeting);
     window.addEventListener('resize', measure);
     document.fonts.ready.then(measure);
     measure();

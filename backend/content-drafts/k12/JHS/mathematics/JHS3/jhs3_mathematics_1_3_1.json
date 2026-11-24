@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_mathematics_1_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Problems with fractions of quantities",
+    "content_standard_code": "JHS3.1.3.1",
+    "indicator_codes": [
+      "JHS3.1.3.1.1",
+      "JHS3.1.3.1.2",
+      "JHS3.1.3.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 202–204)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T07:28:38.693Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Problems with Fractions of Quantities",
+      "description": "Combine all four operations on fractions and mixed numbers using BODMAS, and solve multi-step BECE-style word problems.",
+      "objectives": [
+        "Carry out the four operations on fractions and mixed numbers accurately.",
+        "Evaluate fraction expressions using the order of operations, including \"of\".",
+        "Solve multi-step word problems involving fractions of remainders and unknown wholes."
+      ],
+      "chunks": [
+        {
+          "heading": "Mixed numbers in one expression",
+          "paragraphs": [
+            "<p>Change mixed numbers to improper fractions and use one common denominator for all the terms.</p>",
+            "<p>$2\\frac{1}{3} + 1\\frac{3}{4} - 1\\frac{5}{6} = \\frac{7}{3} + \\frac{7}{4} - \\frac{11}{6} = \\frac{28}{12} + \\frac{21}{12} - \\frac{22}{12} = \\frac{27}{12} = 2\\frac{1}{4}$.</p>",
+            "<p>For multiplication and division in a row, work from left to right: $3\\frac{1}{2} \\div 1\\frac{3}{4} \\times \\frac{2}{3} = \\frac{7}{2} \\times \\frac{4}{7} \\times \\frac{2}{3} = 2 \\times \\frac{2}{3} = 1\\frac{1}{3}$.</p>"
+          ]
+        },
+        {
+          "heading": "BODMAS with fractions",
+          "paragraphs": [
+            "<p>The word <strong>of</strong> means multiply and is done before addition and subtraction: $\\frac{2}{3}$ of $4\\frac{1}{2} - \\frac{1}{4} = 3 - \\frac{1}{4} = 2\\frac{3}{4}$.</p>",
+            "<p>Work out each bracket fully before dividing: $\\left(\\frac{3}{4} - \\frac{1}{3}\\right) \\div \\left(1\\frac{1}{2} - \\frac{5}{6}\\right) = \\frac{5}{12} \\div \\frac{2}{3} = \\frac{5}{12} \\times \\frac{3}{2} = \\frac{5}{8}$.</p>",
+            "<p>Look for cancelling before multiplying: $\\left(\\frac{2}{5} + \\frac{1}{3}\\right) \\times \\frac{15}{22} = \\frac{11}{15} \\times \\frac{15}{22} = \\frac{1}{2}$.</p>"
+          ]
+        },
+        {
+          "heading": "Fractions of remainders",
+          "paragraphs": [
+            "<p>Kweku spends $\\frac{1}{4}$ of his money on books and $\\frac{2}{5}$ of the <em>remainder</em> on transport. He has GH₵72 left. How much did he start with?</p>",
+            "<p>After books, $\\frac{3}{4}$ remains. Transport is $\\frac{2}{5} \\times \\frac{3}{4} = \\frac{3}{10}$ of the total. Left: $\\frac{3}{4} - \\frac{3}{10} = \\frac{15}{20} - \\frac{6}{20} = \\frac{9}{20}$ of the total.</p>",
+            "<p>So $\\frac{9}{20}$ of the total is GH₵72: total $= 72 \\times \\frac{20}{9} = $ GH₵160. Check: books 40, transport $\\frac{2}{5} \\times 120 = 48$, left $160 - 40 - 48 = 72$. ✔</p>"
+          ]
+        },
+        {
+          "heading": "Finding the whole from a change",
+          "paragraphs": [
+            "<p>A tank is $\\frac{2}{3}$ full. After 18 litres are used it is $\\frac{1}{2}$ full. The 18 litres are $\\frac{2}{3} - \\frac{1}{2} = \\frac{1}{6}$ of the tank, so the tank holds $18 \\times 6 = 108$ litres.</p>",
+            "<p>Key idea: find which <em>fraction</em> of the whole a known amount represents, then divide the amount by that fraction.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Mixed number",
+          "meaning": "A whole number and a proper fraction together."
+        },
+        {
+          "term": "Improper fraction",
+          "meaning": "A fraction with a numerator greater than its denominator."
+        },
+        {
+          "term": "BODMAS",
+          "meaning": "Brackets, Of/Orders, Division and Multiplication, Addition and Subtraction."
+        },
+        {
+          "term": "Remainder",
+          "meaning": "What is left after a part has been taken."
+        }
+      ],
+      "summary_points": [
+        "Use improper fractions and one common denominator for multi-term sums.",
+        "\"Of\" means multiply and comes before + and −.",
+        "Express each part as a fraction of the whole before comparing.",
+        "Whole = known amount ÷ the fraction it represents."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $3\\frac{1}{2} \\div 1\\frac{3}{4}$.",
+          "options": [
+            "$\\frac{1}{2}$",
+            "2",
+            "$6\\frac{1}{8}$",
+            "$1\\frac{3}{4}$"
+          ],
+          "answer": "2",
+          "explanation": "$\\frac{7}{2} \\times \\frac{4}{7} = 2$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $\\frac{1}{2} + \\frac{1}{4} \\times \\frac{2}{3}$.",
+          "options": [
+            "$\\frac{1}{2}$",
+            "$\\frac{2}{3}$",
+            "$\\frac{3}{4}$",
+            "$\\frac{1}{6}$"
+          ],
+          "answer": "$\\frac{2}{3}$",
+          "explanation": "Multiply first: $\\frac{1}{6}$; then $\\frac{3}{6} + \\frac{1}{6} = \\frac{4}{6}$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "In $\\frac{2}{3}$ of $4\\frac{1}{2} - \\frac{1}{4}$, the \"of\" is worked out before the subtraction.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "\"Of\" means multiply, which comes before subtraction."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Find $\\frac{3}{4}$ of $2\\frac{2}{3}$.",
+          "options": [],
+          "answer": "2",
+          "explanation": "$\\frac{3}{4} \\times \\frac{8}{3} = 2$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $\\left(\\frac{1}{2} + \\frac{1}{3}\\right) \\div \\frac{5}{6}$.",
+          "options": [
+            "$\\frac{25}{36}$",
+            "1",
+            "$\\frac{5}{6}$",
+            "$1\\frac{1}{5}$"
+          ],
+          "answer": "1",
+          "explanation": "$\\frac{5}{6} \\div \\frac{5}{6} = 1$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Fractions and BODMAS",
+      "description": "Ten questions, including BECE-style items, on fraction operations and word problems.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $2\\frac{1}{3} + 1\\frac{3}{4}$.",
+          "options": [
+            "$3\\frac{4}{7}$",
+            "$4\\frac{1}{12}$",
+            "$3\\frac{11}{12}$",
+            "$4\\frac{1}{7}$"
+          ],
+          "answer": "$4\\frac{1}{12}$",
+          "explanation": "$3 + \\frac{4}{12} + \\frac{9}{12} = 3 + \\frac{13}{12}$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $3\\frac{1}{2} - 1\\frac{5}{6}$.",
+          "options": [
+            "$2\\frac{1}{3}$",
+            "$1\\frac{2}{3}$",
+            "$1\\frac{1}{3}$",
+            "$2\\frac{2}{3}$"
+          ],
+          "answer": "$1\\frac{2}{3}$",
+          "explanation": "$\\frac{21}{6} - \\frac{11}{6} = \\frac{10}{6}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $2\\frac{2}{3} \\times 1\\frac{1}{8}$.",
+          "options": [
+            "$2\\frac{1}{12}$",
+            "3",
+            "$3\\frac{1}{3}$",
+            "$2\\frac{2}{3}$"
+          ],
+          "answer": "3",
+          "explanation": "$\\frac{8}{3} \\times \\frac{9}{8} = 3$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\left(\\frac{3}{4} - \\frac{1}{3}\\right) \\div \\left(1\\frac{1}{2} - \\frac{5}{6}\\right)$.",
+          "options": [
+            "$\\frac{5}{18}$",
+            "$\\frac{5}{8}$",
+            "$1\\frac{3}{5}$",
+            "$\\frac{2}{3}$"
+          ],
+          "answer": "$\\frac{5}{8}$",
+          "explanation": "$\\frac{5}{12} \\div \\frac{2}{3} = \\frac{5}{12} \\times \\frac{3}{2}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $2\\frac{1}{3} + 1\\frac{3}{4} - 1\\frac{5}{6}$.",
+          "options": [
+            "$2\\frac{1}{4}$",
+            "$1\\frac{3}{4}$",
+            "$2\\frac{1}{12}$",
+            "$3\\frac{1}{4}$"
+          ],
+          "answer": "$2\\frac{1}{4}$",
+          "explanation": "$\\frac{28 + 21 - 22}{12} = \\frac{27}{12}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$\\frac{2}{3}$ of $4\\frac{1}{2} - \\frac{1}{4} = 2\\frac{3}{4}$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$\\frac{2}{3} \\times \\frac{9}{2} = 3$, then $3 - \\frac{1}{4}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $\\left(\\frac{2}{5} + \\frac{1}{3}\\right) \\times \\frac{15}{22}$.",
+          "options": [
+            "$\\frac{1}{2}$",
+            "$\\frac{11}{22}$",
+            "$\\frac{3}{8}$",
+            "$\\frac{2}{3}$"
+          ],
+          "answer": "$\\frac{1}{2}$",
+          "explanation": "$\\frac{11}{15} \\times \\frac{15}{22} = \\frac{11}{22}$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A tank is $\\frac{2}{3}$ full. After 18 litres are used it is $\\frac{1}{2}$ full. What is the capacity of the tank?",
+          "options": [
+            "36 litres",
+            "54 litres",
+            "108 litres",
+            "72 litres"
+          ],
+          "answer": "108 litres",
+          "explanation": "18 litres is $\\frac{2}{3} - \\frac{1}{2} = \\frac{1}{6}$ of the tank.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Kweku spends $\\frac{1}{4}$ of his money on books and $\\frac{2}{5}$ of the remainder on transport. He has GH₵72 left. How much did he start with?",
+          "options": [
+            "GH₵120",
+            "GH₵144",
+            "GH₵160",
+            "GH₵240"
+          ],
+          "answer": "GH₵160",
+          "explanation": "He keeps $\\frac{3}{4} - \\frac{3}{10} = \\frac{9}{20}$; $72 \\times \\frac{20}{9} = 160$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.1.3.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Three siblings share some money. The eldest gets $\\frac{2}{5}$, the second gets $\\frac{1}{3}$ of the remainder and the youngest gets the rest, which is GH₵4,800. (a) What fraction of the money does each receive? (b) Find the total amount. (c) Find the eldest's and the second sibling's shares, and check the three shares add up.",
+          "options": [],
+          "answer": "(a) Eldest $\\frac{2}{5}$; remainder $\\frac{3}{5}$; second $\\frac{1}{3} \\times \\frac{3}{5} = \\frac{1}{5}$; youngest $\\frac{3}{5} - \\frac{1}{5} = \\frac{2}{5}$. (b) $\\frac{2}{5}$ of the total is 4,800, so total $= $ GH₵12,000. (c) Eldest GH₵4,800, second GH₵2,400; $4800 + 2400 + 4800 = 12\\,000$. ✔",
+          "explanation": "Turn each share into a fraction of the whole, then work back from the known share.",
+          "difficulty": "hard",
+          "keywords": [
+            "1/5 for second",
+            "2/5 for youngest",
+            "GH₵12,000",
+            "GH₵2,400"
+          ],
+          "indicator_code": "JHS3.1.3.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Simplify $\\frac{3}{4} \\div \\frac{3}{8}$.",
+        "options": [
+          "$\\frac{9}{32}$",
+          "$\\frac{1}{2}$",
+          "2",
+          "$\\frac{3}{2}$"
+        ],
+        "answer": "2",
+        "explanation": "$\\frac{3}{4} \\times \\frac{8}{3} = 2$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $\\frac{2}{3}$ of 45?",
+        "options": [
+          "15",
+          "30",
+          "60",
+          "67.5"
+        ],
+        "answer": "30",
+        "explanation": "$45 \\div 3 \\times 2$.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Simplify $1 - \\frac{1}{2} \\times \\frac{1}{2}$.",
+        "options": [
+          "$\\frac{1}{4}$",
+          "$\\frac{3}{4}$",
+          "0",
+          "$\\frac{1}{2}$"
+        ],
+        "answer": "$\\frac{3}{4}$",
+        "explanation": "Multiply first: $1 - \\frac{1}{4}$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$1\\frac{1}{2} \\times 4 = ?$",
+        "options": [],
+        "answer": "6",
+        "explanation": "$\\frac{3}{2} \\times 4 = 6$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$\\frac{5}{6} - \\frac{1}{3} = ?$",
+        "options": [],
+        "answer": "$\\frac{1}{2}$",
+        "explanation": "$\\frac{5}{6} - \\frac{2}{6} = \\frac{3}{6}$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$\\frac{1}{2} \\div \\frac{1}{2} \\times \\frac{1}{2} = 1$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Left to right: $1 \\times \\frac{1}{2} = \\frac{1}{2}$.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "true_false",
+        "prompt": "Half of a quarter is an eighth.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A farmer sells $\\frac{3}{8}$ of his maize on Monday and $\\frac{1}{3}$ of what is left on Tuesday. He has 50 bags left. How many bags did he have at first?",
+        "options": [],
+        "answer": "120 bags",
+        "explanation": "Left after Monday: $\\frac{5}{8}$; after Tuesday: $\\frac{2}{3} \\times \\frac{5}{8} = \\frac{5}{12}$; $50 \\div \\frac{5}{12} = 120$.",
+        "round": "problem",
+        "time_limit_seconds": 90
+      }
+    ]
+  }
+}

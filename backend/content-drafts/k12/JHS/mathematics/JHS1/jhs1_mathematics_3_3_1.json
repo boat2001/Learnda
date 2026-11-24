@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_mathematics_3_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 3",
+    "topic_title": "Reflection and translation",
+    "content_standard_code": "JHS1.3.3.1",
+    "indicator_codes": [
+      "JHS1.3.3.1.1",
+      "JHS1.3.3.1.2",
+      "JHS1.3.3.1.3",
+      "JHS1.3.3.1.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 102–106)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T02:47:33.555Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Reflection and Translation",
+      "description": "Find lines of symmetry, reflect and translate shapes on the coordinate plane, and recognise congruent and similar shapes.",
+      "objectives": [
+        "Identify lines of symmetry in shapes and objects around us.",
+        "Reflect points and shapes in the axes and in other given lines.",
+        "Translate points and shapes by a given column vector.",
+        "Use properties of objects and images to decide whether shapes are congruent or similar."
+      ],
+      "chunks": [
+        {
+          "heading": "Lines of symmetry",
+          "paragraphs": [
+            "<p>A shape has <strong>reflectional (fold) symmetry</strong> if it can be folded along a line so that the two halves match exactly. That fold line is a <strong>line of symmetry</strong>.</p>",
+            "<p>A rectangle has 2 lines of symmetry, a square has 4, an equilateral triangle has 3 and a circle has infinitely many. The letters A, H and M have at least one line of symmetry; F and G have none.</p>",
+            "<p>Look around: a butterfly's wings, the front of a school building, many Adinkra symbols and the repeating blocks in kente cloth all show symmetry.</p>"
+          ]
+        },
+        {
+          "heading": "Reflecting in a line",
+          "paragraphs": [
+            "<p>In a <strong>reflection</strong>, every point moves to the other side of the <strong>mirror line</strong>, the same distance away. The mirror line is the perpendicular bisector of the line joining a point to its image.</p>",
+            "<p><strong>Rules for the axes:</strong></p><ul><li>In the $x$-axis, $(x, y) \\to (x, -y)$: the point $A(2, 3)$ goes to $A'(2, -3)$.</li><li>In the $y$-axis, $(x, y) \\to (-x, y)$: $A(2, 3)$ goes to $A'(-2, 3)$.</li></ul>",
+            "<p><strong>Other lines:</strong> to reflect $(5, 1)$ in the line $x = 2$, notice the point is 3 units to the right of the line. Its image is 3 units to the left: $(-1, 1)$. The $y$-coordinate does not change because the mirror line is vertical.</p>"
+          ]
+        },
+        {
+          "heading": "Translating by a vector",
+          "paragraphs": [
+            "<p>A <strong>translation</strong> slides every point the same distance in the same direction, without turning or flipping. It is described by a column vector $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$: move $a$ across and $b$ up.</p>",
+            "<p>Add the vector to each point: $(x, y) \\to (x + a, y + b)$. Translating $(1, 4)$ by $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$ gives $(4, 2)$.</p>",
+            "<p>For a shape, translate each corner and join the images. Triangle $P(1, 1)$, $Q(4, 1)$, $R(1, 3)$ translated by $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ becomes $P'(3, 4)$, $Q'(6, 4)$, $R'(3, 6)$.</p>",
+            "<p>To find the vector of a translation, subtract: if $A(2, -1)$ maps to $A'(6, 3)$, the vector is $\\begin{pmatrix} 6 - 2 \\\\ 3 - (-1) \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}$.</p>"
+          ]
+        },
+        {
+          "heading": "Congruent and similar shapes",
+          "paragraphs": [
+            "<p>Shapes are <strong>congruent</strong> if they have exactly the same shape and size: all matching sides and angles are equal. Reflections and translations always give an image that is congruent to the object. In the triangle above, $PQ = P'Q' = 3$ units and $PR = P'R' = 2$ units.</p>",
+            "<p>Shapes are <strong>similar</strong> if they have the same shape but may be a different size: matching angles are equal and matching sides are in the same ratio. A 3 cm by 5 cm rectangle and a 6 cm by 10 cm rectangle are similar, because every side is doubled, but they are not congruent.</p>",
+            "<p>In real life, the tiles in a floor pattern are congruent, and a photograph and its enlargement are similar.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Line of symmetry",
+          "meaning": "A line that divides a shape into two matching mirror halves."
+        },
+        {
+          "term": "Reflection",
+          "meaning": "A transformation that flips a shape over a mirror line."
+        },
+        {
+          "term": "Translation",
+          "meaning": "A transformation that slides a shape without turning it."
+        },
+        {
+          "term": "Object and image",
+          "meaning": "The shape before a transformation and the shape after it."
+        },
+        {
+          "term": "Congruent",
+          "meaning": "Exactly the same shape and size."
+        },
+        {
+          "term": "Similar",
+          "meaning": "The same shape, with sides in the same ratio, but possibly a different size."
+        }
+      ],
+      "summary_points": [
+        "A line of symmetry folds a shape into two matching halves.",
+        "Reflection in the $x$-axis: $(x, y) \\to (x, -y)$; in the $y$-axis: $(x, y) \\to (-x, y)$.",
+        "Translation by $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$: $(x, y) \\to (x + a, y + b)$.",
+        "Reflections and translations give congruent images; similar shapes can differ in size."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many lines of symmetry does a square have?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "8"
+          ],
+          "answer": "4",
+          "explanation": "Two through the middles of opposite sides and two along the diagonals."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Reflect $A(2, 3)$ in the $y$-axis.",
+          "options": [
+            "$(2, -3)$",
+            "$(-2, 3)$",
+            "$(-2, -3)$",
+            "$(3, 2)$"
+          ],
+          "answer": "$(-2, 3)$",
+          "explanation": "Reflection in the $y$-axis changes the sign of $x$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Reflecting a point in the $x$-axis changes the sign of its $y$-coordinate.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$(x, y) \\to (x, -y)$."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Translate the point $(-1, 2)$ by $\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$.",
+          "options": [],
+          "answer": "$(4, 3)$",
+          "explanation": "$(-1 + 5, 2 + 1) = (4, 3)$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which statement about similar shapes is true?",
+          "options": [
+            "They have the same shape but may differ in size",
+            "They always have the same size",
+            "They have different angles",
+            "They are always squares"
+          ],
+          "answer": "They have the same shape but may differ in size",
+          "explanation": "Matching angles are equal and sides are in the same ratio."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Reflection and Translation",
+      "description": "Ten questions on symmetry, reflection, translation, and congruent and similar shapes.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How many lines of symmetry does a rectangle (that is not a square) have?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4"
+          ],
+          "answer": "2",
+          "explanation": "One across the middle each way; the diagonals are not lines of symmetry.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which capital letter has no line of symmetry?",
+          "options": [
+            "A",
+            "H",
+            "F",
+            "M"
+          ],
+          "answer": "F",
+          "explanation": "F cannot be folded into two matching halves.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Reflect the point $(2, 5)$ in the $x$-axis.",
+          "options": [
+            "$(-2, 5)$",
+            "$(2, -5)$",
+            "$(5, 2)$",
+            "$(-2, -5)$"
+          ],
+          "answer": "$(2, -5)$",
+          "explanation": "Reflection in the $x$-axis changes the sign of $y$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Reflect the point $(-3, 4)$ in the $y$-axis.",
+          "options": [
+            "$(3, 4)$",
+            "$(-3, -4)$",
+            "$(3, -4)$",
+            "$(4, -3)$"
+          ],
+          "answer": "$(3, 4)$",
+          "explanation": "Reflection in the $y$-axis changes the sign of $x$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Reflect the point $(5, 1)$ in the line $x = 2$.",
+          "options": [
+            "$(-1, 1)$",
+            "$(1, 1)$",
+            "$(-5, 1)$",
+            "$(5, 3)$"
+          ],
+          "answer": "$(-1, 1)$",
+          "explanation": "The point is 3 units right of $x = 2$, so its image is 3 units left: $x = -1$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Translate $(1, 4)$ by $\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix}$.",
+          "options": [
+            "$(4, 2)$",
+            "$(4, 6)$",
+            "$(-2, 6)$",
+            "$(3, -8)$"
+          ],
+          "answer": "$(4, 2)$",
+          "explanation": "$(1 + 3, 4 - 2) = (4, 2)$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$A(2, -1)$ is translated to $A'(6, 3)$. What is the translation vector?",
+          "options": [
+            "$\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} 8 \\\\ 2 \\end{pmatrix}$",
+            "$\\begin{pmatrix} -4 \\\\ -4 \\end{pmatrix}$"
+          ],
+          "answer": "$\\begin{pmatrix} 4 \\\\ 4 \\end{pmatrix}$",
+          "explanation": "$6 - 2 = 4$ and $3 - (-1) = 4$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The image of a shape under a translation is congruent to the shape.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "A translation only slides the shape; sizes and angles stay the same.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.4"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A rectangle measures 3 cm by 5 cm. Another measures 6 cm by 10 cm. Which statement is correct?",
+          "options": [
+            "They are similar but not congruent",
+            "They are congruent",
+            "They are neither similar nor congruent",
+            "They are congruent but not similar"
+          ],
+          "answer": "They are similar but not congruent",
+          "explanation": "Every side is doubled, so the shape is the same but the size is not.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.3.3.1.4"
+        },
+        {
+          "type": "theory",
+          "prompt": "Triangle PQR has vertices $P(1, 1)$, $Q(4, 1)$ and $R(1, 3)$. (a) Find the vertices of its image $P'Q'R'$ after a translation by $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$. (b) Are PQR and $P'Q'R'$ congruent? Give a reason using side lengths.",
+          "options": [],
+          "answer": "(a) $P'(3, 4)$, $Q'(6, 4)$, $R'(3, 6)$. (b) Yes. $PQ = P'Q' = 3$ units and $PR = P'R' = 2$ units, and the right angle at P is kept at P'; a translation does not change size or shape.",
+          "explanation": "Add the vector to each vertex, then compare matching sides.",
+          "difficulty": "hard",
+          "keywords": [
+            "(3, 4)",
+            "(6, 4)",
+            "(3, 6)",
+            "congruent",
+            "same side lengths"
+          ],
+          "indicator_code": "JHS1.3.3.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "How many lines of symmetry does an equilateral triangle have?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "6"
+        ],
+        "answer": "3",
+        "explanation": "One from each vertex to the middle of the opposite side.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Reflect $(0, 4)$ in the $x$-axis.",
+        "options": [
+          "$(0, 4)$",
+          "$(0, -4)$",
+          "$(4, 0)$",
+          "$(-4, 0)$"
+        ],
+        "answer": "$(0, -4)$",
+        "explanation": "The sign of $y$ changes.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Translate the origin by $\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$.",
+        "options": [
+          "$(-2, 5)$",
+          "$(2, -5)$",
+          "$(5, -2)$",
+          "$(0, 0)$"
+        ],
+        "answer": "$(-2, 5)$",
+        "explanation": "$(0 - 2, 0 + 5)$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "How many lines of symmetry does a circle have?",
+        "options": [],
+        "answer": "Infinitely many",
+        "explanation": "Every diameter is a line of symmetry.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Reflect $(3, 0)$ in the $y$-axis.",
+        "options": [],
+        "answer": "$(-3, 0)$",
+        "explanation": "The sign of $x$ changes.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A translation can change the size of a shape.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "A translation only slides a shape; its size stays the same.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "The mirror line is the perpendicular bisector of the line joining a point to its image.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The point and its image are equally far from the mirror line, on a line at right angles to it.",
+        "round": "true_false",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A kente weaver repeats a motif by moving it 4 cm to the right each time. A motif starts at $(1, 2)$. Write the translation vector, and give the motif's position after three repeats.",
+        "options": [],
+        "answer": "$\\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}$; $(13, 2)$",
+        "explanation": "Each repeat adds 4 to $x$: $1 + 3 \\times 4 = 13$, and $y$ stays 2.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

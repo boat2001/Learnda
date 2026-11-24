@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs2_mathematics_1_2_3",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS2",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "JHS:mathematics",
+    "term": "Term 1",
+    "topic_title": "Laws of indices",
+    "content_standard_code": "JHS2.1.2.3",
+    "indicator_codes": [
+      "JHS2.1.2.3.1",
+      "JHS2.1.2.3.2",
+      "JHS2.1.2.3.3",
+      "JHS2.1.2.3.4"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHEMATICS (pages 130–131)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2023/06/MATHEMATICS.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T03:40:26.285Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Laws of Indices",
+      "description": "Learn the laws of indices, use them to simplify and evaluate powers, solve exponential equations and model real-life growth.",
+      "objectives": [
+        "State and explain the laws of indices.",
+        "Use the laws and the order of operations to simplify and evaluate expressions.",
+        "Solve simple exponential equations by matching bases.",
+        "Solve real-life problems involving repeated multiplication."
+      ],
+      "chunks": [
+        {
+          "heading": "Multiplying and dividing powers",
+          "paragraphs": [
+            "<p>$2^3 \\times 2^4 = (2 \\times 2 \\times 2) \\times (2 \\times 2 \\times 2 \\times 2) = 2^7$. When multiplying powers of the <strong>same base</strong>, add the indices:</p><p>$$a^m \\times a^n = a^{m+n}$$</p>",
+            "<p>$5^6 \\div 5^4$: four of the six 5s cancel, leaving $5^2 = 25$. When dividing, subtract the indices:</p><p>$$a^m \\div a^n = a^{m-n}$$</p>",
+            "<p>These laws only work when the bases are the same. $2^3 \\times 3^2$ cannot be combined into one power; evaluate each part: $8 \\times 9 = 72$.</p>"
+          ]
+        },
+        {
+          "heading": "Powers of powers, zero and negative indices",
+          "paragraphs": [
+            "<p><strong>Power of a power:</strong> $(3^2)^3 = 3^2 \\times 3^2 \\times 3^2 = 3^6 = 729$, so $(a^m)^n = a^{mn}$.</p>",
+            "<p><strong>Zero index:</strong> $a^3 \\div a^3 = a^0$, and anything divided by itself is 1, so $a^0 = 1$ (for $a \\neq 0$).</p>",
+            "<p><strong>Negative index:</strong> $a^2 \\div a^4 = a^{-2}$, which is also $\\frac{a \\times a}{a \\times a \\times a \\times a} = \\frac{1}{a^2}$. So $a^{-n} = \\frac{1}{a^n}$; for example $4^{-2} = \\frac{1}{16}$.</p>",
+            "<p><strong>Product to a power:</strong> $(ab)^n = a^n b^n$, for example $(2x)^3 = 8x^3$.</p>"
+          ]
+        },
+        {
+          "heading": "Simplifying and evaluating",
+          "paragraphs": [
+            "<p>Follow the order of operations (brackets, indices, division and multiplication, addition and subtraction).</p>",
+            "<p>$(2^5 \\times 2^3) \\div 2^6 = 2^8 \\div 2^6 = 2^2 = 4$.</p><p>$2^3 \\times 3^2 - 4^0 = 8 \\times 9 - 1 = 71$.</p>",
+            "<p>With letters: $x^7 \\div x^3 = x^4$ and $(y^2)^5 = y^{10}$.</p>"
+          ]
+        },
+        {
+          "heading": "Exponential equations",
+          "paragraphs": [
+            "<p>In an <strong>exponential equation</strong> the unknown is in the index. Write both sides with the same base, then set the indices equal.</p>",
+            "<p>$2^x = 32 = 2^5$, so $x = 5$.</p><p>$3^{x+1} = 81 = 3^4$, so $x + 1 = 4$ and $x = 3$.</p>",
+            "<p>Sometimes you change both bases: $9^x = 27$ becomes $3^{2x} = 3^3$, so $2x = 3$ and $x = \\frac{3}{2}$.</p>"
+          ]
+        },
+        {
+          "heading": "Powers in real life",
+          "paragraphs": [
+            "<p>Repeated doubling or tripling is described by powers. A sample of 100 bacteria doubles every hour. After 5 hours there are $100 \\times 2^5 = 3200$ bacteria.</p>",
+            "<p>To find when there will be 6,400: $100 \\times 2^n = 6400$, so $2^n = 64 = 2^6$ and $n = 6$ hours.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Index (exponent)",
+          "meaning": "The small number showing how many times the base is a factor."
+        },
+        {
+          "term": "Base",
+          "meaning": "The number being raised to a power."
+        },
+        {
+          "term": "Laws of indices",
+          "meaning": "Rules for multiplying, dividing and raising powers."
+        },
+        {
+          "term": "Negative index",
+          "meaning": "A power such as $a^{-n}$, meaning $\\frac{1}{a^n}$."
+        },
+        {
+          "term": "Exponential equation",
+          "meaning": "An equation with the unknown in the index, such as $2^x = 32$."
+        }
+      ],
+      "summary_points": [
+        "$a^m \\times a^n = a^{m+n}$ and $a^m \\div a^n = a^{m-n}$ (same base only).",
+        "$(a^m)^n = a^{mn}$, $a^0 = 1$ and $a^{-n} = \\frac{1}{a^n}$.",
+        "Solve exponential equations by writing both sides with the same base.",
+        "Repeated doubling or tripling is modelled with powers."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $a^5 \\times a^2$.",
+          "options": [
+            "$a^{10}$",
+            "$a^7$",
+            "$a^3$",
+            "$2a^7$"
+          ],
+          "answer": "$a^7$",
+          "explanation": "Add the indices: $5 + 2 = 7$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $5^6 \\div 5^4$.",
+          "options": [
+            "5",
+            "10",
+            "25",
+            "125"
+          ],
+          "answer": "25",
+          "explanation": "$5^{6-4} = 5^2 = 25$."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$(2^2)^3 = 2^5$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "Multiply the indices: $(2^2)^3 = 2^6 = 64$."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Solve $3^{x+1} = 81$.",
+          "options": [],
+          "answer": "$x = 3$",
+          "explanation": "$81 = 3^4$, so $x + 1 = 4$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $10^0 + 10^1$.",
+          "options": [
+            "1",
+            "10",
+            "11",
+            "20"
+          ],
+          "answer": "11",
+          "explanation": "$1 + 10 = 11$."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Laws of Indices",
+      "description": "Ten questions on the laws of indices, exponential equations and growth.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which law is correct?",
+          "options": [
+            "$a^m \\times a^n = a^{m+n}$",
+            "$a^m \\times a^n = a^{mn}$",
+            "$a^m \\times a^n = (2a)^{m+n}$",
+            "$a^m \\times a^n = a^{m-n}$"
+          ],
+          "answer": "$a^m \\times a^n = a^{m+n}$",
+          "explanation": "Multiplying powers of the same base adds the indices.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Simplify $x^7 \\div x^3$.",
+          "options": [
+            "$x^{10}$",
+            "$x^4$",
+            "$x^{21}$",
+            "$x^{2.3}$"
+          ],
+          "answer": "$x^4$",
+          "explanation": "Subtract the indices: $7 - 3 = 4$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $2^3 \\times 2^4$.",
+          "options": [
+            "64",
+            "128",
+            "256",
+            "4,096"
+          ],
+          "answer": "128",
+          "explanation": "$2^7 = 128$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $(3^2)^3$.",
+          "options": [
+            "243",
+            "729",
+            "81",
+            "6,561"
+          ],
+          "answer": "729",
+          "explanation": "$3^6 = 729$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Evaluate $2^3 \\times 3^2 - 4^0$.",
+          "options": [
+            "71",
+            "72",
+            "68",
+            "47"
+          ],
+          "answer": "71",
+          "explanation": "$8 \\times 9 - 1 = 71$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$4^{-2} = \\frac{1}{16}$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "$4^{-2} = \\frac{1}{4^2} = \\frac{1}{16}$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $2^x = 32$.",
+          "options": [
+            "$x = 4$",
+            "$x = 5$",
+            "$x = 6$",
+            "$x = 16$"
+          ],
+          "answer": "$x = 5$",
+          "explanation": "$32 = 2^5$.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $5^{2x-1} = 125$.",
+          "options": [
+            "$x = 1$",
+            "$x = 2$",
+            "$x = 3$",
+            "$x = \\frac{1}{2}$"
+          ],
+          "answer": "$x = 2$",
+          "explanation": "$125 = 5^3$, so $2x - 1 = 3$ and $x = 2$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Solve $9^x = 27$.",
+          "options": [
+            "$x = 3$",
+            "$x = \\frac{2}{3}$",
+            "$x = \\frac{3}{2}$",
+            "$x = 18$"
+          ],
+          "answer": "$x = \\frac{3}{2}$",
+          "explanation": "$3^{2x} = 3^3$, so $2x = 3$.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS2.1.2.3.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "A laboratory sample starts with 100 bacteria, and the number doubles every hour. (a) How many bacteria are there after 5 hours? (b) After how many hours will there be 6,400 bacteria? Show your working with indices.",
+          "options": [],
+          "answer": "(a) $100 \\times 2^5 = 3200$. (b) $100 \\times 2^n = 6400$, so $2^n = 64 = 2^6$ and $n = 6$ hours.",
+          "explanation": "Doubling $n$ times multiplies by $2^n$; then match bases.",
+          "difficulty": "hard",
+          "keywords": [
+            "100 × 2^5",
+            "3,200",
+            "2^n = 64",
+            "6 hours"
+          ],
+          "indicator_code": "JHS2.1.2.3.4"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Evaluate $10^2 \\times 10^3$.",
+        "options": [
+          "1,000",
+          "10,000",
+          "100,000",
+          "1,000,000"
+        ],
+        "answer": "100,000",
+        "explanation": "$10^5 = 100\\,000$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $2^{-1}$?",
+        "options": [
+          "$-2$",
+          "$\\frac{1}{2}$",
+          "0",
+          "$-\\frac{1}{2}$"
+        ],
+        "answer": "$\\frac{1}{2}$",
+        "explanation": "$2^{-1} = \\frac{1}{2}$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is $(5^0)^4$?",
+        "options": [
+          "0",
+          "1",
+          "5",
+          "20"
+        ],
+        "answer": "1",
+        "explanation": "$5^0 = 1$ and $1^4 = 1$.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$2^{10} = ?$",
+        "options": [],
+        "answer": "1,024",
+        "explanation": "$2^{10} = 1024$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$3^3 = ?$",
+        "options": [],
+        "answer": "27",
+        "explanation": "$3 \\times 3 \\times 3$.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$a^m \\times a^n = a^{mn}$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "The indices are added, not multiplied.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Any non-zero number raised to the power 0 equals 1.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "$a^0 = 1$ for $a \\neq 0$.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Ama sends a message to 3 friends. Each friend forwards it to 3 new people, and so on. How many new people receive it in the 4th round?",
+        "options": [],
+        "answer": "81",
+        "explanation": "Round $n$ reaches $3^n$ new people; $3^4 = 81$.",
+        "round": "problem",
+        "time_limit_seconds": 60
+      }
+    ]
+  }
+}

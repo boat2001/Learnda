@@ -187,7 +187,10 @@ export default function AuthModal({
         <header className="auth-shell-header">
           <span className="auth-brand">
             <img src={LOGO_SRC} alt="" className="auth-brand-mark" />
-            <span className="auth-brand-text">Learnda</span>
+            <span className="auth-brand-copy">
+              <span className="auth-brand-text">Learnda</span>
+              <span className="auth-brand-tagline">KG 1 to SHS 3</span>
+            </span>
           </span>
           {!isLockEnforced ? (
             <button
@@ -213,6 +216,7 @@ export default function AuthModal({
             ) : (
               isLogin ? (
                 <Login
+                  returnPath={returnPath}
                   onClose={closeModalUi}
                   onSwitchToRegister={() => handleSwitch('register')}
                   onAuthSuccess={handleAuthSuccess}

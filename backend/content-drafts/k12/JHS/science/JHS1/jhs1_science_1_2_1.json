@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs1_science_1_2_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS1",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 1",
+    "topic_title": "Cell structure and functions",
+    "content_standard_code": "JHS1.1.2.1",
+    "indicator_codes": [
+      "JHS1.1.2.1.1",
+      "JHS1.1.2.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 42–43)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-17T08:01:44.409Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Cell Structure and Functions",
+      "description": "Identify the parts of animal and plant cells, describe what each part does, and compare the two kinds of cell.",
+      "objectives": [
+        "Describe the cell as the basic unit of life.",
+        "Name the parts of an animal cell and state the function of each.",
+        "Name the extra parts of a plant cell and state their functions.",
+        "Compare animal and plant cells."
+      ],
+      "chunks": [
+        {
+          "heading": "The cell: the unit of life",
+          "paragraphs": [
+            "<p>All living things are made of <strong>cells</strong>. Some, such as bacteria, are a single cell; a human body has trillions. Most cells are too small to see without a <strong>microscope</strong>.</p>",
+            "<p>In 1665 the English scientist Robert Hooke looked at thin slices of cork under a microscope and named the tiny boxes he saw \"cells\".</p>",
+            "<p>In the laboratory you can see onion cells by peeling the thin skin from inside an onion layer, adding a drop of iodine stain and viewing it under a microscope.</p>"
+          ]
+        },
+        {
+          "heading": "Parts of an animal cell",
+          "paragraphs": [
+            "<ul><li><strong>Cell membrane:</strong> a thin outer layer that controls what enters and leaves the cell.</li><li><strong>Nucleus:</strong> controls the cell's activities and holds the genetic material (chromosomes made of DNA).</li><li><strong>Cytoplasm:</strong> the jelly-like fluid where most chemical reactions take place.</li><li><strong>Mitochondria:</strong> release energy from food during respiration. Busy cells, such as muscle cells, have many.</li><li><strong>Ribosomes:</strong> tiny parts that make proteins.</li></ul>",
+            "<p>Animal cells may have small, temporary <strong>vacuoles</strong>, and they have no fixed shape: a cheek cell is flat and irregular.</p>"
+          ]
+        },
+        {
+          "heading": "Parts of a plant cell",
+          "paragraphs": [
+            "<p>Plant cells have all the parts of an animal cell, plus three more:</p><ul><li><strong>Cell wall:</strong> a firm layer of cellulose outside the membrane that gives support and a fixed shape.</li><li><strong>Chloroplasts:</strong> contain green chlorophyll, which traps sunlight to make food by <em>photosynthesis</em>.</li><li><strong>Large permanent vacuole:</strong> filled with cell sap; it presses outwards to keep the cell firm.</li></ul>",
+            "<p>When a plant lacks water its vacuoles shrink and the leaves wilt. Watering refills the vacuoles and the plant stands up again.</p>"
+          ]
+        },
+        {
+          "heading": "Comparing animal and plant cells",
+          "paragraphs": [
+            "<table><tr><th>Part</th><th>Animal cell</th><th>Plant cell</th></tr><tr><td>Cell membrane, nucleus, cytoplasm, mitochondria</td><td>Yes</td><td>Yes</td></tr><tr><td>Cell wall</td><td>No</td><td>Yes</td></tr><tr><td>Chloroplasts</td><td>No</td><td>Yes (in green parts)</td></tr><tr><td>Vacuole</td><td>Small, temporary</td><td>Large, permanent</td></tr><tr><td>Shape</td><td>Irregular</td><td>Fixed, often box-like</td></tr></table>",
+            "<p>Root cells underground have no chloroplasts, because there is no light to trap there.</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Cell",
+          "meaning": "The smallest unit of a living thing."
+        },
+        {
+          "term": "Organelle",
+          "meaning": "A part inside a cell with a particular job."
+        },
+        {
+          "term": "Nucleus",
+          "meaning": "The control centre of the cell, containing genetic material."
+        },
+        {
+          "term": "Mitochondria",
+          "meaning": "Organelles that release energy from food."
+        },
+        {
+          "term": "Chloroplast",
+          "meaning": "A plant organelle containing chlorophyll for photosynthesis."
+        },
+        {
+          "term": "Cell wall",
+          "meaning": "A firm cellulose layer that supports a plant cell."
+        }
+      ],
+      "summary_points": [
+        "All living things are made of cells.",
+        "Both cell types have a membrane, nucleus, cytoplasm and mitochondria.",
+        "Plant cells also have a cell wall, chloroplasts and a large permanent vacuole.",
+        "Each part has a job: control, energy release, protein making, support or photosynthesis."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part controls the activities of a cell?",
+          "options": [
+            "Nucleus",
+            "Cell wall",
+            "Vacuole",
+            "Cytoplasm"
+          ],
+          "answer": "Nucleus",
+          "explanation": "It contains the genetic instructions."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part is found in plant cells but NOT in animal cells?",
+          "options": [
+            "Cell wall",
+            "Nucleus",
+            "Cell membrane",
+            "Mitochondria"
+          ],
+          "answer": "Cell wall",
+          "explanation": "Animal cells have no cell wall."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Mitochondria release energy from food.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Respiration takes place in the mitochondria."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "Name the green substance in chloroplasts that traps sunlight.",
+          "options": [],
+          "answer": "Chlorophyll",
+          "explanation": "Chlorophyll absorbs light for photosynthesis."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do leaves wilt when a plant lacks water?",
+          "options": [
+            "The vacuoles shrink and the cells lose firmness",
+            "The nucleus disappears",
+            "The chloroplasts turn into mitochondria",
+            "The cell wall melts"
+          ],
+          "answer": "The vacuoles shrink and the cells lose firmness",
+          "explanation": "Full vacuoles press outwards and keep cells firm."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Cell Structure and Functions",
+      "description": "Ten questions on the parts of animal and plant cells and their functions.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which part of an animal cell controls what enters and leaves it?",
+          "options": [
+            "Cell membrane",
+            "Nucleus",
+            "Ribosome",
+            "Cytoplasm"
+          ],
+          "answer": "Cell membrane",
+          "explanation": "The membrane is a selective barrier.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Where do most chemical reactions in a cell take place?",
+          "options": [
+            "Cytoplasm",
+            "Cell wall",
+            "Vacuole",
+            "Cell membrane"
+          ],
+          "answer": "Cytoplasm",
+          "explanation": "The cytoplasm is where the cell's reactions happen.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which organelles make proteins?",
+          "options": [
+            "Ribosomes",
+            "Mitochondria",
+            "Chloroplasts",
+            "Vacuoles"
+          ],
+          "answer": "Ribosomes",
+          "explanation": "Ribosomes build proteins.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Muscle cells have many mitochondria. Why?",
+          "options": [
+            "They need a lot of energy",
+            "They make a lot of food",
+            "They need a cell wall",
+            "They store water"
+          ],
+          "answer": "They need a lot of energy",
+          "explanation": "Mitochondria release energy for movement.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The nucleus contains the cell's genetic material.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "Chromosomes made of DNA are in the nucleus.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the function of the cell wall in a plant cell?",
+          "options": [
+            "Gives support and a fixed shape",
+            "Makes food",
+            "Controls the cell",
+            "Releases energy"
+          ],
+          "answer": "Gives support and a fixed shape",
+          "explanation": "The cellulose wall is firm.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In which plant organelle does photosynthesis take place?",
+          "options": [
+            "Chloroplast",
+            "Mitochondrion",
+            "Nucleus",
+            "Vacuole"
+          ],
+          "answer": "Chloroplast",
+          "explanation": "Chloroplasts contain chlorophyll.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does the large permanent vacuole of a plant cell contain?",
+          "options": [
+            "Cell sap",
+            "Chlorophyll",
+            "Cellulose",
+            "Blood"
+          ],
+          "answer": "Cell sap",
+          "explanation": "Cell sap is water with dissolved substances.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do cells from the root of a cassava plant have no chloroplasts?",
+          "options": [
+            "Roots are underground with no light for photosynthesis",
+            "Roots are dead cells",
+            "Roots have no nucleus",
+            "Chloroplasts only exist in animals"
+          ],
+          "answer": "Roots are underground with no light for photosynthesis",
+          "explanation": "Chloroplasts are only useful where light reaches.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS1.1.2.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Name three parts found in both plant and animal cells and give the function of each. (b) Name the three extra parts found in plant cells and give the function of each.",
+          "options": [],
+          "answer": "(a) Cell membrane: controls what enters and leaves. Nucleus: controls the cell's activities and holds genetic material. Cytoplasm: where chemical reactions take place. (Mitochondria: release energy, also accepted.) (b) Cell wall: support and shape. Chloroplasts: photosynthesis (make food). Large permanent vacuole: holds cell sap and keeps the cell firm.",
+          "explanation": "Each part should be matched with its correct function.",
+          "difficulty": "hard",
+          "keywords": [
+            "membrane controls entry",
+            "nucleus controls cell",
+            "cytoplasm reactions",
+            "cell wall support",
+            "chloroplast photosynthesis",
+            "vacuole cell sap"
+          ],
+          "indicator_code": "JHS1.1.2.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Who named \"cells\" after looking at cork?",
+        "options": [
+          "Robert Hooke",
+          "Isaac Newton",
+          "Charles Darwin",
+          "Marie Curie"
+        ],
+        "answer": "Robert Hooke",
+        "explanation": "He did so in 1665.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which instrument is used to see cells?",
+        "options": [
+          "Microscope",
+          "Telescope",
+          "Thermometer",
+          "Periscope"
+        ],
+        "answer": "Microscope",
+        "explanation": "It magnifies tiny objects.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Cellulose is found in which part of a plant cell?",
+        "options": [
+          "Cell wall",
+          "Nucleus",
+          "Chloroplast",
+          "Cytoplasm"
+        ],
+        "answer": "Cell wall",
+        "explanation": "The wall is made of cellulose.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Which organelle is the \"powerhouse\" of the cell?",
+        "options": [],
+        "answer": "Mitochondrion (mitochondria)",
+        "explanation": "It releases energy.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Do animal cells have chloroplasts?",
+        "options": [],
+        "answer": "No",
+        "explanation": "Only plant cells (and some algae) have chloroplasts.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "Animal cells have a fixed, box-like shape.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Without a cell wall, animal cells are irregular.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "Both plant and animal cells have a nucleus.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The nucleus is in both.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A learner sees box-shaped cells with green dots under a microscope. Is the sample from a plant or an animal? Give two reasons.",
+        "options": [],
+        "answer": "A plant: box shape shows a cell wall, and the green dots are chloroplasts",
+        "explanation": "Cell walls and chloroplasts are found only in plant cells.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

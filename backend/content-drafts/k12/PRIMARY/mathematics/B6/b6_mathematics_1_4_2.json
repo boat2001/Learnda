@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b6_mathematics_1_4_2",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B6",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 2",
+    "topic_title": "Proportion and rates",
+    "content_standard_code": "B6.1.4.2",
+    "indicator_codes": [
+      "B6.1.4.2.1",
+      "B6.1.4.2.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 157–158)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:58:58.108Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Proportion, Rates and Scales",
+      "description": "Understand proportion as two equal ratios, and use strategies such as unit rates, ratio tables and scale factors to solve problems about rates, prices, speed and map scales.",
+      "objectives": [
+        "Explain proportion as a statement that two ratios are equal.",
+        "Use ratio tables and the unitary method to solve proportion problems.",
+        "Find and use unit rates such as price per item and speed.",
+        "Use scales on maps and drawings to find real distances."
+      ],
+      "chunks": [
+        {
+          "heading": "What is proportion?",
+          "paragraphs": [
+            "<p>Two ratios are in <strong>proportion</strong> when they are equal: $2 : 3 = 8 : 12$.</p><p>Model: 2 bags of cement make 3 blocks of wall; 8 bags make 12 blocks. The ratio stays the same as the amounts grow.</p><p><strong>Ratio table</strong>:</p><table><tr><th>Bags of cement</th><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>Blocks of wall</th><td>3</td><td>6</td><td>9</td><td>12</td></tr></table>"
+          ]
+        },
+        {
+          "heading": "Rates and the unitary method",
+          "paragraphs": [
+            "<p>A <strong>rate</strong> compares quantities of different kinds: GH₵ per kg, km per hour, words per minute. A <strong>unit rate</strong> is for one unit.</p><ul><li>5 kg of rice costs GH₵90 → unit rate GH₵18 per kg → 8 kg costs GH₵144.</li><li>A car travels 240 km in 3 hours → 80 km/h → in 5 hours it travels 400 km.</li><li>Ama types 180 words in 4 minutes → 45 words per minute.</li></ul><p><strong>Best buy</strong>: 500 g of sugar for GH₵6 or 2 kg for GH₵22? Per kg: GH₵12 vs GH₵11 → the 2 kg bag is the better buy.</p>"
+          ]
+        },
+        {
+          "heading": "Scales",
+          "paragraphs": [
+            "<p>A <strong>scale</strong> compares a length on a map or drawing to the real length.</p><ul><li>Scale 1 cm : 5 km. A road is 7 cm long on the map → real length $7 \\times 5 = 35$ km.</li><li>Scale 1 : 100. A classroom drawing is 9 cm by 7 cm → real room $900$ cm by $700$ cm = 9 m by 7 m.</li><li>Accra to Kumasi is about 250 km. On a map with scale 1 cm : 50 km, the distance is $250 \\div 50 = 5$ cm.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "proportion",
+          "meaning": "a statement that two ratios are equal"
+        },
+        {
+          "term": "rate",
+          "meaning": "a comparison of two quantities of different kinds"
+        },
+        {
+          "term": "unit rate",
+          "meaning": "a rate for one unit, e.g. GH₵18 per kg"
+        },
+        {
+          "term": "unitary method",
+          "meaning": "find the value of one unit, then multiply"
+        },
+        {
+          "term": "scale",
+          "meaning": "the ratio of a drawing or map length to the real length"
+        }
+      ],
+      "summary_points": [
+        "Proportion: two equal ratios, e.g. 2 : 3 = 8 : 12.",
+        "Ratio tables show how quantities grow together.",
+        "Find the unit rate first, then multiply (unitary method).",
+        "Compare unit prices to find the best buy.",
+        "Real length = map length × scale value."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Are 3 : 4 and 9 : 12 in proportion?",
+          "options": [
+            "Yes",
+            "No",
+            "Only sometimes",
+            "Cannot tell"
+          ],
+          "answer": "Yes",
+          "explanation": "× 3."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "4 pens cost GH₵10. What do 6 pens cost?",
+          "options": [
+            "GH₵15",
+            "GH₵12",
+            "GH₵16",
+            "GH₵60"
+          ],
+          "answer": "GH₵15",
+          "explanation": "GH₵2.50 each."
+        },
+        {
+          "type": "true_false",
+          "prompt": "On a 1 cm : 10 km map, 4 cm represents 40 km.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "4 × 10."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A cyclist rides 60 km in 4 hours. Speed?",
+          "options": [],
+          "answer": "15 km/h",
+          "explanation": "60 ÷ 4."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Proportion, Rates and Scales",
+      "description": "Ten questions on proportion, rates, best buys and scales.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Complete the proportion: 5 : 8 = 15 : ?",
+          "options": [
+            "24",
+            "18",
+            "20",
+            "40"
+          ],
+          "answer": "24",
+          "explanation": "× 3.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A ratio table: 3 tins of paint cover 12 m². How many m² do 7 tins cover?",
+          "options": [
+            "28 m²",
+            "21 m²",
+            "36 m²",
+            "16 m²"
+          ],
+          "answer": "28 m²",
+          "explanation": "4 m² per tin.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "2 : 7 and 6 : 20 are in proportion.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "2 : 7 = 6 : 21.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "6 exercise books cost GH₵27. What is the cost of 10?",
+          "options": [
+            "GH₵45",
+            "GH₵40",
+            "GH₵54",
+            "GH₵37"
+          ],
+          "answer": "GH₵45",
+          "explanation": "GH₵4.50 each.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A bus travels 180 km in 3 hours. At the same speed, how far in 5 hours?",
+          "options": [
+            "300 km",
+            "240 km",
+            "360 km",
+            "900 km"
+          ],
+          "answer": "300 km",
+          "explanation": "60 km/h.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the better buy?",
+          "options": [
+            "1.5 L oil for GH₵36",
+            "1 L oil for GH₵26",
+            "They cost the same per litre",
+            "Cannot tell"
+          ],
+          "answer": "1.5 L oil for GH₵36",
+          "explanation": "GH₵24 per litre.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Map scale 1 cm : 20 km. Two towns are 6.5 cm apart. Real distance?",
+          "options": [
+            "130 km",
+            "26.5 km",
+            "120 km",
+            "65 km"
+          ],
+          "answer": "130 km",
+          "explanation": "6.5 × 20.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.3"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A drawing uses the scale 1 : 50. A table is 3 cm long in the drawing. How long is the real table?",
+          "options": [
+            "1.5 m",
+            "15 m",
+            "150 m",
+            "53 cm"
+          ],
+          "answer": "1.5 m",
+          "explanation": "150 cm.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.3"
+        },
+        {
+          "type": "true_false",
+          "prompt": "If 1 kg of beans costs GH₵22, then 3.5 kg costs GH₵77.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "22 × 3.5.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B6.1.4.2.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Explain, with a ratio table, why 4 : 6 and 10 : 15 are in proportion. (b) A tap fills 45 litres in 9 minutes. How long to fill a 200-litre drum? (c) On a map with scale 1 cm : 25 km, Tamale is 16 cm from Kumasi. Find the real distance, and the map distance for a 150 km journey.",
+          "options": [],
+          "answer": "(a) Both simplify to 2 : 3; ratio table 2 : 3, 4 : 6, 6 : 9, 8 : 12, 10 : 15 – the ratio stays the same. (b) 45 ÷ 9 = 5 litres per minute; 200 ÷ 5 = 40 minutes. (c) 16 × 25 = 400 km; 150 ÷ 25 = 6 cm.",
+          "explanation": "A clear explanation, unit rate and both scale answers earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "2 : 3",
+            "ratio table",
+            "5 litres per minute",
+            "40 minutes",
+            "400 km",
+            "6 cm"
+          ],
+          "indicator_code": "B6.1.4.2.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "3 mangoes cost GH₵6. One mango costs:",
+        "options": [
+          "GH₵2",
+          "GH₵3",
+          "GH₵18",
+          "GH₵9"
+        ],
+        "answer": "GH₵2",
+        "explanation": "6 ÷ 3.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Speed for 100 km in 2 h?",
+        "options": [
+          "50 km/h",
+          "200 km/h",
+          "102 km/h",
+          "25 km/h"
+        ],
+        "answer": "50 km/h",
+        "explanation": "100 ÷ 2.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "1 : 3 = ? : 12",
+        "options": [
+          "4",
+          "3",
+          "9",
+          "36"
+        ],
+        "answer": "4",
+        "explanation": "× 4.",
+        "round": "general",
+        "time_limit_seconds": 20
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Scale 1 cm : 2 km. 9 cm = ? km",
+        "options": [],
+        "answer": "18 km",
+        "explanation": "9 × 2.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "10 eggs cost GH₵15. Cost of 4?",
+        "options": [],
+        "answer": "GH₵6",
+        "explanation": "GH₵1.50 each.",
+        "round": "speed",
+        "time_limit_seconds": 12
+      },
+      {
+        "type": "true_false",
+        "prompt": "A rate compares quantities of different kinds.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "e.g. km per hour.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "4 : 5 and 8 : 9 are in proportion.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "8 : 10 would be.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "5 workers build a wall in 12 days. At the same rate, how many days for 1 worker?",
+        "options": [
+          "60",
+          "12",
+          "2.4",
+          "17"
+        ],
+        "answer": "60",
+        "explanation": "5 × 12 worker-days.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

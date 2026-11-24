@@ -119,7 +119,9 @@ describe('§7 feature gating by level', () => {
     expect(E.getFeatureAccessForClass('exams', 'B4')).toBe(E.FEATURE_ACCESS.LIMITED);
     expect(E.getFeatureAccessForClass('exams', 'JHS1')).toBe(E.FEATURE_ACCESS.ON);
     expect(E.getFeatureAccessForClass('quizzes', 'B1')).toBe(E.FEATURE_ACCESS.ON);
-    expect(E.getFeatureAccessForClass('community', 'B6')).toBe(E.FEATURE_ACCESS.OFF);
+    expect(E.getFeatureAccessForClass('community', 'B1')).toBe(E.FEATURE_ACCESS.LIMITED);
+    expect(E.getFeatureAccessForClass('community', 'B6')).toBe(E.FEATURE_ACCESS.LIMITED);
+    expect(E.getFeatureAccessForClass('community', 'KG1')).toBe(E.FEATURE_ACCESS.OFF);
     expect(E.getFeatureAccessForClass('community', 'JHS2')).toBe(E.FEATURE_ACCESS.LIMITED);
     expect(E.getFeatureAccessForClass('messaging', 'JHS3')).toBe(E.FEATURE_ACCESS.OFF);
     expect(E.getFeatureAccessForClass('messaging', 'SHS1')).toBe(E.FEATURE_ACCESS.LIMITED);

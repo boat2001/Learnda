@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "jhs3_science_4_3_1",
+  "context": {
+    "level_group": "JHS",
+    "class_level_code": "JHS3",
+    "subject_slug": "science",
+    "subject_name": "Science",
+    "learning_unit_key": "JHS:science",
+    "term": "Term 2",
+    "topic_title": "Energy conversion in everyday life",
+    "content_standard_code": "JHS3.4.3.1",
+    "indicator_codes": [
+      "JHS3.4.3.1.1",
+      "JHS3.4.3.1.2"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "Science Curriculum (pages 147–147)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2022/10/Science-Curriculum.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-18T23:15:48.933Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Energy Conversion in Everyday Life",
+      "description": "Describe how energy changes from one form to another, show that total energy is conserved, and apply these ideas to devices and efficiency.",
+      "objectives": [
+        "Name the main forms of energy.",
+        "Describe energy conversions in common devices and natural processes.",
+        "State the principle of conservation of energy and use it in simple calculations.",
+        "Explain how energy conversion and conservation are applied in daily life, including efficiency."
+      ],
+      "chunks": [
+        {
+          "heading": "Forms of energy",
+          "paragraphs": [
+            "<p>Energy is the ability to do work, measured in joules (J). Forms include <strong>kinetic</strong> (motion), <strong>gravitational potential</strong> (height), <strong>elastic potential</strong> (stretched or squashed objects), <strong>chemical</strong> (food, fuels, batteries), <strong>heat (thermal)</strong>, <strong>light</strong>, <strong>sound</strong>, <strong>electrical</strong> and <strong>nuclear</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Energy conversions",
+          "paragraphs": [
+            "<table><tr><th>Situation</th><th>Conversion</th></tr><tr><td>Photosynthesis</td><td>Light → chemical</td></tr><tr><td>Eating and running</td><td>Chemical → kinetic + heat</td></tr><tr><td>Solar panel</td><td>Light → electrical</td></tr><tr><td>Akosombo hydroelectric dam</td><td>Gravitational potential → kinetic → electrical</td></tr><tr><td>Torch</td><td>Chemical → electrical → light + heat</td></tr><tr><td>Car engine</td><td>Chemical → heat → kinetic</td></tr><tr><td>Microphone</td><td>Sound → electrical</td></tr><tr><td>Catapult</td><td>Elastic potential → kinetic</td></tr></table>",
+            "<p>Many devices involve a <strong>chain</strong> of conversions.</p>"
+          ]
+        },
+        {
+          "heading": "Conservation of energy",
+          "paragraphs": [
+            "<p><strong>Principle of conservation of energy:</strong> energy cannot be created or destroyed, only changed from one form to another. The total energy before a change equals the total after.</p>",
+            "<p>A ball held high has potential energy $mgh$. As it falls, potential energy becomes kinetic energy; just before it hits the ground (ignoring air resistance) all of it is kinetic. A swinging pendulum continually swaps potential and kinetic energy.</p><p><strong>Example:</strong> a 3 kg coconut falls from a height of 8 m ($g = 10$ N/kg). Potential energy at the top $= 3 \\times 10 \\times 8 = 240$ J, so its kinetic energy just before landing is about 240 J.</p>"
+          ]
+        },
+        {
+          "heading": "Useful and wasted energy; efficiency",
+          "paragraphs": [
+            "<p>In real devices some energy is changed into forms we do not want, usually heat (and sound). It is not destroyed; it spreads into the surroundings.</p><p>$$\\text{Efficiency} = \\frac{\\text{useful energy output}}{\\text{total energy input}} \\times 100\\%$$</p><p><strong>Example:</strong> a filament bulb takes in 100 J and gives 10 J of light: efficiency $= 10\\%$; 90 J is wasted as heat. An LED might give 40 J of light from 100 J: $40\\%$.</p>",
+            "<p>Applications in life: choosing efficient appliances, insulating buildings, oiling machines to reduce friction, generating electricity from water and sunlight, and food chains (energy passed from plants to animals).</p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "Energy conversion",
+          "meaning": "A change of energy from one form to another."
+        },
+        {
+          "term": "Conservation of energy",
+          "meaning": "Energy cannot be created or destroyed, only converted."
+        },
+        {
+          "term": "Kinetic energy",
+          "meaning": "Energy of a moving object."
+        },
+        {
+          "term": "Potential energy",
+          "meaning": "Stored energy due to position or condition."
+        },
+        {
+          "term": "Efficiency",
+          "meaning": "Percentage of input energy that is converted usefully."
+        }
+      ],
+      "summary_points": [
+        "Energy exists in many forms and changes between them.",
+        "Total energy is always conserved.",
+        "Falling objects change potential into kinetic energy ($mgh$).",
+        "Efficiency = useful output ÷ total input × 100%; wasted energy is mostly heat."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "A solar panel converts:",
+          "options": [
+            "Light to electrical energy",
+            "Electrical to light energy",
+            "Heat to sound",
+            "Chemical to nuclear"
+          ],
+          "answer": "Light to electrical energy",
+          "explanation": "Photovoltaic cells."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The principle of conservation of energy states that energy:",
+          "options": [
+            "Cannot be created or destroyed",
+            "Is always lost",
+            "Can be created by machines",
+            "Only exists as heat"
+          ],
+          "answer": "Cannot be created or destroyed",
+          "explanation": "It only changes form."
+        },
+        {
+          "type": "true_false",
+          "prompt": "Wasted energy in a device is destroyed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "It spreads out, mostly as heat."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "A machine takes in 200 J and gives 150 J of useful energy. What is its efficiency?",
+          "options": [],
+          "answer": "75%",
+          "explanation": "$150 \\div 200 \\times 100$."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "In a torch the battery stores:",
+          "options": [
+            "Chemical energy",
+            "Kinetic energy",
+            "Sound energy",
+            "Light energy"
+          ],
+          "answer": "Chemical energy",
+          "explanation": "Converted to electrical."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Energy Conversion and Conservation",
+      "description": "Ten questions, including BECE-style items, on energy changes, conservation and efficiency.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Which energy conversion occurs in a microphone?",
+          "options": [
+            "Sound → electrical",
+            "Electrical → sound",
+            "Light → heat",
+            "Chemical → kinetic"
+          ],
+          "answer": "Sound → electrical",
+          "explanation": "A loudspeaker does the reverse.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which sequence describes a hydroelectric power station?",
+          "options": [
+            "Potential → kinetic → electrical",
+            "Chemical → heat → electrical",
+            "Light → electrical",
+            "Electrical → kinetic → potential"
+          ],
+          "answer": "Potential → kinetic → electrical",
+          "explanation": "Water falls and turns turbines.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "A 2 kg stone is lifted 5 m. What potential energy does it gain? ($g = 10$ N/kg)",
+          "options": [
+            "100 J",
+            "10 J",
+            "50 J",
+            "20 J"
+          ],
+          "answer": "100 J",
+          "explanation": "$mgh = 2 \\times 10 \\times 5$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "The stone above is dropped. Ignoring air resistance, what is its kinetic energy just before it hits the ground?",
+          "options": [
+            "100 J",
+            "0 J",
+            "50 J",
+            "200 J"
+          ],
+          "answer": "100 J",
+          "explanation": "All the potential energy becomes kinetic.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "At the highest point of its swing, a pendulum bob has maximum potential energy.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "It is momentarily still there.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "An electric motor uses 500 J and produces 400 J of kinetic energy. How much energy is wasted?",
+          "options": [
+            "100 J",
+            "900 J",
+            "400 J",
+            "0 J"
+          ],
+          "answer": "100 J",
+          "explanation": "$500 - 400 = 100$ J (mostly heat).",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What is the efficiency of the motor above?",
+          "options": [
+            "80%",
+            "20%",
+            "125%",
+            "40%"
+          ],
+          "answer": "80%",
+          "explanation": "$400 \\div 500 \\times 100 = 80\\%$.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Why is oiling the moving parts of a corn mill useful?",
+          "options": [
+            "It reduces friction so less energy is wasted as heat",
+            "It adds energy to the mill",
+            "It makes the mill heavier",
+            "It creates energy"
+          ],
+          "answer": "It reduces friction so less energy is wasted as heat",
+          "explanation": "Raises efficiency.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "A machine can have an efficiency greater than 100%.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "False",
+          "explanation": "That would create energy.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "JHS3.4.3.1.2"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) State the principle of conservation of energy. (b) Describe the energy conversions when (i) a girl eats kenkey and then climbs a hill, and (ii) a torch is switched on. (c) A kettle takes in 2000 J of electrical energy and gives 1600 J of heat to the water. Calculate its efficiency and explain what happens to the rest of the energy. (d) State two ways people apply energy conversion or conservation in daily life.",
+          "options": [],
+          "answer": "(a) Energy cannot be created or destroyed, only changed from one form to another; total energy stays the same. (b)(i) Chemical energy in food → kinetic energy of muscles + heat; as she climbs, kinetic → gravitational potential energy. (ii) Chemical (battery) → electrical → light + heat. (c) Efficiency $= 1600 \\div 2000 \\times 100 = 80\\%$. The other 400 J is not destroyed; it heats the kettle body and surrounding air (and some sound). (d) Using efficient LED bulbs and appliances; generating electricity from hydro or solar power (also insulating, oiling machines, cooking).",
+          "explanation": "Accurate statement, conversion chains and calculation.",
+          "difficulty": "hard",
+          "keywords": [
+            "cannot be created or destroyed",
+            "chemical to kinetic",
+            "kinetic to potential",
+            "chemical electrical light",
+            "80%",
+            "400 J heat to surroundings"
+          ],
+          "indicator_code": "JHS3.4.3.1.2"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Photosynthesis converts light energy into:",
+        "options": [
+          "Chemical energy",
+          "Sound energy",
+          "Kinetic energy",
+          "Nuclear energy"
+        ],
+        "answer": "Chemical energy",
+        "explanation": "Stored in glucose.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A stretched catapult stores:",
+        "options": [
+          "Elastic potential energy",
+          "Chemical energy",
+          "Light energy",
+          "Electrical energy"
+        ],
+        "answer": "Elastic potential energy",
+        "explanation": "Released as kinetic.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The unit of energy is the:",
+        "options": [
+          "Joule",
+          "Watt",
+          "Newton",
+          "Volt"
+        ],
+        "answer": "Joule",
+        "explanation": "Symbol J.",
+        "round": "general",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Main form of wasted energy in most devices?",
+        "options": [],
+        "answer": "Heat",
+        "explanation": "Thermal energy.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "Efficiency if 60 J of 300 J is useful?",
+        "options": [],
+        "answer": "20%",
+        "explanation": "$60 \\div 300 \\times 100$.",
+        "round": "speed",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "A car engine changes chemical energy into kinetic energy and heat.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Fuel burns.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "A loudspeaker changes sound energy into electrical energy.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It changes electrical into sound.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "A 0.5 kg mango falls from a branch 4 m high ($g = 10$ N/kg). Find its kinetic energy just before landing, ignoring air resistance.",
+        "options": [],
+        "answer": "20 J",
+        "explanation": "$0.5 \\times 10 \\times 4 = 20$ J.",
+        "round": "problem",
+        "time_limit_seconds": 45
+      }
+    ]
+  }
+}

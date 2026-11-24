@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b5_mathematics_1_2_4",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B5",
+    "subject_slug": "mathematics",
+    "subject_name": "Mathematics",
+    "learning_unit_key": "PRIMARY:mathematics",
+    "term": "Term 1",
+    "topic_title": "Dividing 3-digit numbers",
+    "content_standard_code": "B5.1.2.4",
+    "indicator_codes": [
+      "B5.1.2.4.1"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "MATHS UPPER PRIMARY B4-B6 (pages 91–91)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/MATHS-UPPER-PRIMARY-B4-B6.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    },
+    {
+      "title": "DL Maths Upper Primary TG L2",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-Maths-Upper-Primary-TG-L2.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-10-29T09:35:16.820Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Dividing 3-Digit Numbers",
+      "description": "Divide 2- and 3-digit numbers by 1-digit numbers using short division and by 2-digit numbers using chunking, interpret remainders, and check answers by multiplying.",
+      "objectives": [
+        "Divide a 3-digit number by a 1-digit number using short division.",
+        "Divide 2- or 3-digit numbers by a 2-digit number using chunking.",
+        "Interpret remainders in word problems.",
+        "Check division answers by multiplication."
+      ],
+      "chunks": [
+        {
+          "heading": "Short division by a 1-digit number",
+          "paragraphs": [
+            "<p>$756 \\div 6$:</p><ol><li>Hundreds: $7 \\div 6 = 1$ r 1. Write 1; carry 1 to the tens → 15.</li><li>Tens: $15 \\div 6 = 2$ r 3. Write 2; carry 3 to the ones → 36.</li><li>Ones: $36 \\div 6 = 6$. Write 6.</li></ol><p>Answer: <strong>126</strong>. Check: $126 \\times 6 = 756$ ✓.</p><p>When the first digit is smaller than the divisor, start with the first two digits: $245 \\div 7$ → $24 \\div 7 = 3$ r 3 → $35 \\div 7 = 5$. Answer <strong>35</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Chunking with a 2-digit divisor",
+          "paragraphs": [
+            "<p>$432 \\div 18$: take away easy multiples of 18.</p><ul><li>$18 \\times 10 = 180$ → $432 - 180 = 252$</li><li>$18 \\times 10 = 180$ → $252 - 180 = 72$</li><li>$18 \\times 4 = 72$ → $72 - 72 = 0$</li></ul><p>Quotient = $10 + 10 + 4 = 24$. Check: $24 \\times 18 = 432$ ✓.</p><p>$95 \\div 12$: $12 \\times 7 = 84$, remainder $95 - 84 = 11$ → <strong>7 r 11</strong>.</p>"
+          ]
+        },
+        {
+          "heading": "Remainders in context",
+          "paragraphs": [
+            "<p>What you do with a remainder depends on the question.</p><ul><li><strong>Round up</strong>: 250 learners travel in buses of 45. $250 \\div 45 = 5$ r 25 → <strong>6 buses</strong> needed.</li><li><strong>Ignore the remainder</strong>: GH₵100 buys how many GH₵15 books? $100 \\div 15 = 6$ r 10 → <strong>6 books</strong>.</li><li><strong>Give the remainder</strong>: 365 days ÷ 7 = 52 weeks and 1 day left over.</li></ul>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "short division",
+          "meaning": "dividing digit by digit, carrying remainders"
+        },
+        {
+          "term": "chunking",
+          "meaning": "subtracting easy multiples of the divisor"
+        },
+        {
+          "term": "remainder",
+          "meaning": "what is left after dividing"
+        },
+        {
+          "term": "divisor",
+          "meaning": "the number you divide by"
+        },
+        {
+          "term": "check by multiplying",
+          "meaning": "quotient × divisor + remainder = dividend"
+        }
+      ],
+      "summary_points": [
+        "Short division: divide each digit and carry the remainder to the next.",
+        "If the first digit is too small, use the first two digits.",
+        "Chunking: take away tens of the divisor first, then smaller chunks.",
+        "Decide whether to round up, ignore or report the remainder.",
+        "Always check with multiplication."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$684 \\div 4 = $ ?",
+          "options": [
+            "171",
+            "161",
+            "181",
+            "170"
+          ],
+          "answer": "171",
+          "explanation": "6 ÷ 4 = 1 r 2; 28 ÷ 4 = 7; 4 ÷ 4 = 1."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$312 \\div 12 = $ ?",
+          "options": [
+            "26",
+            "24",
+            "25",
+            "36"
+          ],
+          "answer": "26",
+          "explanation": "120 + 120 + 72."
+        },
+        {
+          "type": "true_false",
+          "prompt": "$500 \\div 7 = 71$ r 3",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "497 + 3."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "130 eggs are packed in trays of 30. How many full trays?",
+          "options": [],
+          "answer": "4",
+          "explanation": "4 r 10; ignore the remainder."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Dividing 3-Digit Numbers",
+      "description": "Ten questions on short division, chunking and remainders.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "$945 \\div 5 = $ ?",
+          "options": [
+            "189",
+            "179",
+            "199",
+            "188"
+          ],
+          "answer": "189",
+          "explanation": "5 × 189 = 945.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$728 \\div 8 = $ ?",
+          "options": [
+            "91",
+            "81",
+            "90",
+            "910"
+          ],
+          "answer": "91",
+          "explanation": "72 ÷ 8 = 9; 8 ÷ 8 = 1.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "true_false",
+          "prompt": "$396 \\div 3 = 132$",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "3 × 132 = 396.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$538 \\div 6 = $ ?",
+          "options": [
+            "89 r 4",
+            "89 r 2",
+            "90",
+            "88 r 10"
+          ],
+          "answer": "89 r 4",
+          "explanation": "534 + 4.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$375 \\div 15 = $ ?",
+          "options": [
+            "25",
+            "24",
+            "35",
+            "15"
+          ],
+          "answer": "25",
+          "explanation": "150 + 150 + 75.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "$600 \\div 24 = $ ?",
+          "options": [
+            "25",
+            "24",
+            "26",
+            "20"
+          ],
+          "answer": "25",
+          "explanation": "24 × 25 = 600.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which check proves $461 \\div 9 = 51$ r 2?",
+          "options": [
+            "51 × 9 + 2 = 461",
+            "51 + 9 + 2 = 461",
+            "461 × 9 = 51",
+            "9 × 2 + 51 = 461"
+          ],
+          "answer": "51 × 9 + 2 = 461",
+          "explanation": "459 + 2.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "320 learners go on an excursion in buses of 36 seats. How many buses are needed?",
+          "options": [
+            "9",
+            "8",
+            "8 r 32",
+            "10"
+          ],
+          "answer": "9",
+          "explanation": "8 r 32 → round up.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Ama has GH₵250. Each storybook costs GH₵35. How many books can she buy?",
+          "options": [
+            "7",
+            "8",
+            "7 r 5",
+            "6"
+          ],
+          "answer": "7",
+          "explanation": "7 r 5 → ignore the remainder.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B5.1.2.4.1"
+        },
+        {
+          "type": "theory",
+          "prompt": "(a) Work out $852 \\div 4$ by short division, explaining each step. (b) Work out $546 \\div 21$ by chunking. (c) A farmer has 500 yams to pack into baskets of 32. How many full baskets are there, and how many yams are left over? Check your answer.",
+          "options": [],
+          "answer": "(a) 8 ÷ 4 = 2; 5 ÷ 4 = 1 r 1, carry 1 → 12 ÷ 4 = 3; answer 213. (b) 21 × 20 = 420, 546 − 420 = 126; 21 × 6 = 126; quotient 26. (c) 32 × 15 = 480, 500 − 480 = 20 → 15 full baskets, 20 yams left; check 15 × 32 + 20 = 500.",
+          "explanation": "Correct quotients with working and a checked remainder earn full marks.",
+          "difficulty": "hard",
+          "keywords": [
+            "213",
+            "carry",
+            "26",
+            "420",
+            "15 full baskets",
+            "20"
+          ],
+          "indicator_code": "B5.1.2.4.1"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "$480 \\div 6 = $ ?",
+        "options": [
+          "80",
+          "8",
+          "800",
+          "70"
+        ],
+        "answer": "80",
+        "explanation": "48 ÷ 6 = 8.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$144 \\div 12 = $ ?",
+        "options": [
+          "12",
+          "14",
+          "11",
+          "13"
+        ],
+        "answer": "12",
+        "explanation": "12 × 12.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "$255 \\div 5 = $ ?",
+        "options": [
+          "51",
+          "52",
+          "50",
+          "55"
+        ],
+        "answer": "51",
+        "explanation": "250 ÷ 5 + 1.",
+        "round": "general",
+        "time_limit_seconds": 25
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$900 \\div 30$?",
+        "options": [],
+        "answer": "30",
+        "explanation": "90 ÷ 3.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "short_answer",
+        "prompt": "$222 \\div 2$?",
+        "options": [],
+        "answer": "111",
+        "explanation": "Halve each digit.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "$365 \\div 7 = 52$ r 1",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "364 + 1.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "true_false",
+        "prompt": "$420 \\div 14 = 3$",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It is 30.",
+        "round": "true_false",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A rope 840 cm long is cut into 35 equal pieces. How long is each piece?",
+        "options": [
+          "24 cm",
+          "25 cm",
+          "23 cm",
+          "28 cm"
+        ],
+        "answer": "24 cm",
+        "explanation": "35 × 24 = 840.",
+        "round": "problem",
+        "time_limit_seconds": 40
+      }
+    ]
+  }
+}

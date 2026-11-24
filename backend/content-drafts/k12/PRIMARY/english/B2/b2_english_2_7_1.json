@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "kind": "topic_bundle",
+  "topic_id": "b2_english_2_7_1",
+  "context": {
+    "level_group": "PRIMARY",
+    "class_level_code": "B2",
+    "subject_slug": "english",
+    "subject_name": "English Language",
+    "learning_unit_key": "PRIMARY:english",
+    "term": "Term 2",
+    "topic_title": "Understanding what we read",
+    "content_standard_code": "B2.2.7.1",
+    "indicator_codes": [
+      "B2.2.7.1.1",
+      "B2.2.7.1.2",
+      "B2.2.7.1.3"
+    ],
+    "variant": null
+  },
+  "status": "draft",
+  "validation": {
+    "errors": [],
+    "copied_runs": []
+  },
+  "grounding_sources": [
+    {
+      "title": "ENGLISH LOWER PRIMARY B1- B3 (pages 75–75)",
+      "url": "https://nacca.gov.gh/wp-content/uploads/2019/04/ENGLISH-LOWER-PRIMARY-B1-B3.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L3.pdf"
+    },
+    {
+      "title": "DL English Lower Primary TG L3",
+      "url": "https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/08/DL-English-Lower-Primary-TG-L3.pdf"
+    }
+  ],
+  "generation": {
+    "model": "claude-code-session",
+    "mode": "in_session",
+    "generated_at": "2026-11-24T04:31:47.599Z"
+  },
+  "generated": {
+    "lesson": {
+      "title": "Understanding What We Read: Predicting and Answering",
+      "description": "Use pictures, the title and clues to predict during reading, answer fact and thinking questions about a text, and retell it in your own words.",
+      "objectives": [
+        "Make and check predictions while reading.",
+        "Answer factual and inferential questions about a text.",
+        "Retell a text in your own words."
+      ],
+      "chunks": [
+        {
+          "heading": "Text: Selorm's Seed",
+          "paragraphs": [
+            "<p><em>Selorm found a small brown seed in his orange. \"What will happen if I plant it?\" he wondered. He dug a hole near the kitchen, put the seed in and covered it with soil.</em></p><p><em>Every morning before school, Selorm watered the spot. After two weeks, a tiny green shoot came up! Selorm jumped and shouted, \"Mama, come and see!\"</em></p><p><em>Months passed. The little plant grew taller than Selorm. One day, Mama said, \"Look! Little white flowers.\" Selorm smiled. He knew what would come next.</em></p>"
+          ]
+        },
+        {
+          "heading": "Predicting while reading",
+          "paragraphs": [
+            "<p>Stop and think: <em>After he planted the seed – I predict a plant will grow.</em> ✅ (checked)<br><em>The flowers came – I predict oranges will grow next.</em> The last line, <em>\"He knew what would come next\"</em>, is a clue.</p>"
+          ]
+        },
+        {
+          "heading": "Two kinds of questions",
+          "paragraphs": [
+            "<ul><li><strong>Fact (right there):</strong> <em>Where did Selorm plant the seed?</em> – Near the kitchen.</li><li><strong>Inference (think and search):</strong> <em>How did Selorm feel when the shoot came up?</em> – Excited; he jumped and shouted.</li><li><em>Why did Selorm smile at the end?</em> – Because he knew oranges would grow.</li></ul><p><strong>Retell:</strong> <em>Selorm planted an orange seed and watered it every day. It grew into a tall plant with flowers, and he knew oranges would come.</em></p>"
+          ]
+        }
+      ],
+      "key_terms": [
+        {
+          "term": "predict",
+          "meaning": "to say what you think will happen"
+        },
+        {
+          "term": "fact question",
+          "meaning": "a question whose answer is in the text"
+        },
+        {
+          "term": "inference",
+          "meaning": "an answer you work out from clues"
+        },
+        {
+          "term": "shoot",
+          "meaning": "a young plant just coming out of the soil"
+        },
+        {
+          "term": "retell",
+          "meaning": "to tell again in your own words"
+        }
+      ],
+      "summary_points": [
+        "Predict while you read, then check.",
+        "Fact answers are right there in the text.",
+        "Inference answers come from clues.",
+        "Retell the main events in your own words."
+      ],
+      "exercises": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Where did Selorm find the seed?",
+          "options": [
+            "in his orange",
+            "on the road",
+            "in his bag",
+            "in the river"
+          ],
+          "answer": "in his orange",
+          "explanation": "A fact."
+        },
+        {
+          "type": "true_false",
+          "prompt": "The shoot came up after two weeks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "From the text."
+        },
+        {
+          "type": "short_answer",
+          "prompt": "What colour were the flowers?",
+          "options": [],
+          "answer": "white",
+          "explanation": "Little white flowers."
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What do you predict will grow next?",
+          "options": [
+            "oranges",
+            "mangoes",
+            "maize",
+            "rice"
+          ],
+          "answer": "oranges",
+          "explanation": "It was an orange seed."
+        }
+      ]
+    },
+    "practice": {
+      "title": "Practice: Predicting and Answering",
+      "description": "Predictions, fact questions, inferences and retelling 'Selorm's Seed'.",
+      "questions": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Selorm put the seed in a hole. What did you predict next?",
+          "options": [
+            "A plant will grow.",
+            "The seed will fly away.",
+            "It will become a stone.",
+            "Nothing at all."
+          ],
+          "answer": "A plant will grow.",
+          "explanation": "Sensible prediction.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.2.7.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which clue helps you predict the ending?",
+          "options": [
+            "He knew what would come next.",
+            "He dug a hole.",
+            "He went to school.",
+            "It was brown."
+          ],
+          "answer": "He knew what would come next.",
+          "explanation": "Text clue.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.2.7.1.1"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "When did Selorm water the plant?",
+          "options": [
+            "every morning before school",
+            "only on Sundays",
+            "at midnight",
+            "never"
+          ],
+          "answer": "every morning before school",
+          "explanation": "Fact question.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.2.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "How did Selorm feel when the shoot came up?",
+          "options": [
+            "excited",
+            "bored",
+            "angry",
+            "scared"
+          ],
+          "answer": "excited",
+          "explanation": "He jumped and shouted.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.2.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "What does the story tell us about Selorm?",
+          "options": [
+            "He is patient and caring.",
+            "He is lazy.",
+            "He dislikes plants.",
+            "He is unkind to Mama."
+          ],
+          "answer": "He is patient and caring.",
+          "explanation": "He watered daily for months.",
+          "difficulty": "hard",
+          "keywords": [],
+          "indicator_code": "B2.2.7.1.2"
+        },
+        {
+          "type": "true_false",
+          "prompt": "The plant grew taller than Selorm.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": "True",
+          "explanation": "From the text.",
+          "difficulty": "easy",
+          "keywords": [],
+          "indicator_code": "B2.2.7.1.2"
+        },
+        {
+          "type": "multiple_choice",
+          "prompt": "Which is the best retelling?",
+          "options": [
+            "Selorm planted an orange seed, cared for it, and it grew into a plant with flowers.",
+            "Selorm ate an orange.",
+            "Mama planted a tree.",
+            "Selorm went to school."
+          ],
+          "answer": "Selorm planted an orange seed, cared for it, and it grew into a plant with flowers.",
+          "explanation": "Main events.",
+          "difficulty": "medium",
+          "keywords": [],
+          "indicator_code": "B2.2.7.1.3"
+        },
+        {
+          "type": "theory",
+          "prompt": "Retell 'Selorm's Seed' in three sentences in your own words.",
+          "options": [],
+          "answer": "E.g. Selorm found a seed in his orange and planted it. He watered it every morning and it grew. Later it had white flowers and he knew oranges would come.",
+          "explanation": "Marks for main events in order.",
+          "difficulty": "hard",
+          "keywords": [
+            "seed",
+            "planted",
+            "watered",
+            "flowers"
+          ],
+          "indicator_code": "B2.2.7.1.3"
+        }
+      ]
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Where did Selorm plant the seed?",
+        "options": [
+          "near the kitchen",
+          "at school",
+          "in a pot on the roof",
+          "in the market"
+        ],
+        "answer": "near the kitchen",
+        "explanation": "Fact.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "An inference is worked out from clues.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Definition.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A young plant coming out of the soil is a:",
+        "options": [
+          "shoot",
+          "seed",
+          "root",
+          "fruit"
+        ],
+        "answer": "shoot",
+        "explanation": "Definition.",
+        "round": "general",
+        "time_limit_seconds": 15
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who did Selorm call to see the shoot?",
+        "options": [
+          "Mama",
+          "his teacher",
+          "his friend",
+          "Grandpa"
+        ],
+        "answer": "Mama",
+        "explanation": "From the text.",
+        "round": "speed",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "true_false",
+        "prompt": "The seed was green.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "It was brown.",
+        "round": "true_false",
+        "time_limit_seconds": 10
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "You plant a mango seed. What must you do so it grows like Selorm's?",
+        "options": [
+          "water it regularly",
+          "dig it up every day",
+          "pour oil on it",
+          "forget it"
+        ],
+        "answer": "water it regularly",
+        "explanation": "Care like Selorm.",
+        "round": "problem",
+        "time_limit_seconds": 20
+      }
+    ]
+  }
+}
