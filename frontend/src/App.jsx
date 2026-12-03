@@ -41,7 +41,7 @@ const PracticeIndex = lazy(() => import('./pages/practice'));
 const PracticeDetail = lazy(() => import('./pages/practice/PracticeDetail'));
 const PracticeSession = lazy(() => import('./pages/practice/PracticeSession'));
 const SubjectPage = lazy(() => import('./pages/learn/SubjectPage'));
-const LessonViewer = lazy(() => import('./pages/learn/LessonViewer'));
+const LessonPlayer = lazy(() => import('./pages/learn/player/LessonPlayer'));
 const ResourcesIndex = lazy(() => import('./pages/Resources'));
 const ResourceCategory = lazy(() => import('./pages/Resources/Category'));
 const BlogIndex = lazy(() => import('./pages/Blog'));
@@ -453,7 +453,7 @@ function RouteTree() {
             <Route path="analytics" element={<AdminGuard><AdminAnalytics /></AdminGuard>} />
           </Route>
 
-          <Route path="learn/lesson/:lessonId" element={<LessonViewer />} />
+          <Route path="learn/lesson/:lessonId" element={<LessonPlayer />} />
           <Route path="practice/session/:practiceId" element={<PracticeSession />} />
           {FEATURE_FLAGS.studyGroups && (
             <Route path="groups/:groupId" element={

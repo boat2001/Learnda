@@ -206,7 +206,7 @@ export const GamificationProvider = ({ children }) => {
     }
   }, [user, _handleXpResponse]);
 
-  // Called from LessonViewer / PracticeSession after a content.complete response
+  // Called from PracticeSession after a content.complete response
   // that includes `gamification` data returned directly from the backend
   const handleContentComplete = useCallback((gamificationPayload) => {
     if (!gamificationPayload) return;

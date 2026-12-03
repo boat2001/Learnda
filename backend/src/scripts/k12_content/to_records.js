@@ -56,6 +56,20 @@ function kgChunks(lesson) {
   return chunks;
 }
 
+function kgStructure(lesson) {
+  return {
+    note_for_adult: safeText(lesson.note_for_adult),
+    activities: lesson.activities.map((activity) => ({
+      heading: safeText(activity.heading),
+      learning_area: activity.learning_area,
+      materials: activity.materials.map(safeText).filter(Boolean),
+      steps: activity.steps.map(safeText).filter(Boolean),
+      // Line breaks matter here: the player sings the song line by line.
+      song_lines: String(activity.song_or_rhyme || '').split(/\r?\n/).map(safeText).filter(Boolean),
+    })),
+  };
+}
+
 function sourceMetadata(draft, file) {
   return {
     source: 'k12_generated',
@@ -101,7 +115,15 @@ function lessonRecord(draft, { learningUnitId, lessonNumber, creatorId, file }) 
     // Kindergarten has no quizzes (learnda-dev-guide.md §4.1).
     exercises: kg ? [] : normalizeLessonExercises(lesson.exercises),
     objectives: lesson.objectives.map(safeText).filter(Boolean),
-    metadata: { ...sourceMetadata(draft, file), key_terms: lesson.key_terms || [], new_words: lesson.new_words || [] },
+    metadata: {
+      ...sourceMetadata(draft, file),
+      key_terms: lesson.key_terms || [],
+      new_words: lesson.new_words || [],
+      summary_points: (lesson.summary_points || []).map(safeText).filter(Boolean),
+      // The lesson player shows KG activities as interactive cards, so it
+      // needs their structure, not only the HTML chunks.
+      kg: kg ? kgStructure(lesson) : null,
+    },
   };
 }
 
