@@ -1,6 +1,6 @@
 # K12 content: parallel sessions
 
-Remaining K12 content is split into work packages so several Claude Code sessions can write it at once. Each package owns different class/subject pairs, so no two sessions write the same draft or import the same subject. Status on 2026-11-05: 756 / 3061 topics done (M1–M3 done, M4 in progress).
+Remaining K12 content is split into work packages so several Claude Code sessions can write it at once. Each package owns different class/subject pairs, so no two sessions write the same draft or import the same subject. Status on 2026-12-03: 1551 / 3061 topics done (M1–M8 done; SHS M9–M12 not started; M13 blocked).
 
 To start a session, open a new Claude Code session in `D:\Projects\learnda` and send:
 
