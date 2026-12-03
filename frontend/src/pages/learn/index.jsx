@@ -1,41 +1,43 @@
-// The Learn page: a learner's subjects for their own class.
+// The Learn page: the subjects of one class.
 //
-// This is deliberately not a catalog. A Learnda learner sits in exactly one
-// class and studies the subjects that class teaches (§0, §5) -- there is
-// nothing to browse, filter by programme, or discover. What changes between
-// learners is not WHICH subjects appear but HOW they are presented (§8):
-// Kindergarten gets big tappable pictures, Primary gets visual cards, and
-// JHS/SHS get a structured, practice-oriented list.
+// Free roam: every class from KG1 to SHS3 is open to everyone, guests
+// included. A signed-in learner opens on their home class and can wander to
+// any other from the class ladder; a guest picks a class to explore. What
+// changes between levels is HOW subjects are presented (§8): Kindergarten gets
+// big tappable pictures, Primary gets visual cards, and JHS/SHS get a
+// structured, practice-oriented list.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { MdLock, MdHistory, MdRefresh, MdCheck } from 'react-icons/md';
+import { useSearchParams } from 'react-router-dom';
+import { MdExplore, MdHome, MdRefresh, MdCheck } from 'react-icons/md';
 import usePageTitle from '../../hooks/usePageTitle';
+import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
 import {
   ACCESS_MODES,
+  getClassLevel,
   getPresentation,
   getUnitNoun,
   LEVEL_GROUPS,
 } from '../../constants/education';
 import ClassPlacementPrompt from './ClassPlacementPrompt';
+import { readGuestClass, writeGuestClass } from '../../utils/guestProgress';
 import SubjectTile from '../../components/learning/SubjectTile';
 import './Learn.css';
 
 /**
- * The §6.3 class ladder. Past classes open in revision mode, the current class
- * is where new learning happens, and future classes stay visibly locked with
- * "available next academic year" -- so a learner understands the shape of the
- * journey without being able to jump ahead.
+ * The §6.3 class ladder. Every class is open: the learner's home class is
+ * marked, earlier classes carry a tick, and later ones are there to explore.
  */
 function ClassLadder({ levels, activeCode, onSelect }) {
   if (!levels.length) return null;
+  const hasHome = levels.some((level) => level.access === ACCESS_MODES.CURRENT);
 
   return (
-    <nav className="class-ladder" aria-label="Your classes">
+    <nav className="class-ladder" aria-label="Classes">
       <ul className="class-ladder__list">
         {levels.map((level) => {
           const isActive = level.code === activeCode;
-          const isLocked = level.access === ACCESS_MODES.LOCKED;
+          const isHome = level.access === ACCESS_MODES.CURRENT;
           return (
             <li key={level.code}>
               <button
@@ -43,16 +45,15 @@ function ClassLadder({ levels, activeCode, onSelect }) {
                 className={[
                   'class-ladder__item',
                   isActive ? 'is-active' : '',
-                  isLocked ? 'is-locked' : '',
+                  isHome ? 'is-home' : '',
                   level.access === ACCESS_MODES.REVISION ? 'is-revision' : '',
                 ].filter(Boolean).join(' ')}
-                onClick={() => !isLocked && onSelect(level.code)}
-                disabled={isLocked}
+                onClick={() => onSelect(level.code)}
                 aria-current={isActive ? 'true' : undefined}
-                title={isLocked ? level.note : undefined}
+                title={isHome ? 'Your class' : undefined}
               >
                 <span className="class-ladder__label">{level.label}</span>
-                {isLocked && <MdLock className="class-ladder__icon" aria-hidden="true" />}
+                {isHome && <MdHome className="class-ladder__icon" aria-label="Your class" />}
                 {level.access === ACCESS_MODES.REVISION && !isActive && (
                   <MdCheck className="class-ladder__icon" aria-hidden="true" />
                 )}
@@ -62,8 +63,8 @@ function ClassLadder({ levels, activeCode, onSelect }) {
         })}
       </ul>
       <p className="class-ladder__hint">
-        <MdHistory aria-hidden="true" /> Tap an earlier class to revise it.
-        <span><MdLock aria-hidden="true" /> Locked classes open next school year.</span>
+        <MdExplore aria-hidden="true" /> Every class is open. Tap any class to explore it.
+        {hasHome && <span><MdHome aria-hidden="true" /> marks your class.</span>}
       </p>
     </nav>
   );
@@ -79,28 +80,32 @@ const RULE_GROUP_LABELS = {
 };
 
 export default function LearnIndex() {
+  const { isAuthenticated } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [state, setState] = useState({ loading: true, error: '', data: null });
   const [classLevels, setClassLevels] = useState([]);
-  const [viewingClass, setViewingClass] = useState(null);
+
+  // The class being viewed: ?class= wins, then a guest's last pick. Signed-in
+  // learners otherwise get their home class from the server.
+  const requestedClass = searchParams.get('class') || (isAuthenticated ? null : readGuestClass());
 
   const load = useCallback(async () => {
     setState((s) => ({ ...s, loading: true, error: '' }));
     try {
       const [subjectsRes, levelsRes] = await Promise.all([
-        api.subjects.getAll(),
+        api.subjects.getAll({ classLevel: requestedClass }),
         api.subjects.getClassLevels().catch(() => null),
       ]);
       setState({ loading: false, error: '', data: subjectsRes?.data || null });
       setClassLevels(levelsRes?.data?.class_levels || []);
-      setViewingClass(subjectsRes?.data?.class_level || null);
     } catch (err) {
       setState({
         loading: false,
-        error: err?.message || 'We could not load your subjects. Please try again.',
+        error: err?.message || 'We could not load these subjects. Please try again.',
         data: null,
       });
     }
-  }, []);
+  }, [requestedClass]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -114,10 +119,11 @@ export default function LearnIndex() {
 
   usePageTitle(data?.class_label ? `${unitNoun.plural} · ${data.class_label}` : unitNoun.plural);
 
-  // Choosing an earlier class on the ladder puts the page in revision mode:
-  // the subject list stays the learner's own, and each subject opens on that
-  // class's lessons. The API rejects anything above the current class (§5).
-  const handleSelectClass = useCallback((code) => setViewingClass(code), []);
+  const handleSelectClass = useCallback((code) => {
+    if (!isAuthenticated) writeGuestClass(code);
+    if (code === data?.home_class_level) setSearchParams({}, { replace: true });
+    else setSearchParams({ class: code }, { replace: true });
+  }, [isAuthenticated, data?.home_class_level, setSearchParams]);
 
   if (state.loading) {
     return (
@@ -145,13 +151,28 @@ export default function LearnIndex() {
     );
   }
 
-  // A learner with no class cannot be shown any content at all (§5), so the
-  // page becomes the placement prompt rather than an empty list.
+  // A signed-in learner without a class sets their home class first: it is
+  // where their progress is kept. They can still explore every class after.
   if (data?.needs_class_placement) {
     return <ClassPlacementPrompt onPlaced={load} />;
   }
 
-  // SHS without a pathway: §4.4 forbids showing every SHS subject, so ask.
+  // A guest with no class yet: the ladder is the whole page.
+  if (data?.needs_class_selection) {
+    return (
+      <div className="learn-page">
+        <header className="learn-header">
+          <h1 className="learn-header__title">Pick a class to explore</h1>
+          <p className="learn-header__sub">
+            Every class from Kindergarten to SHS 3 is open. No account needed.
+          </p>
+        </header>
+        <ClassLadder levels={classLevels} activeCode={null} onSelect={handleSelectClass} />
+      </div>
+    );
+  }
+
+  // The learner's own SHS class without a pathway: ask, so their electives are right (§4.4).
   if (data?.needs_pathway) {
     return (
       <ClassPlacementPrompt
@@ -164,11 +185,12 @@ export default function LearnIndex() {
 
   const subjects = data?.subjects || [];
   const groups = data?.groups || null;
-  const isRevising = Boolean(viewingClass && data?.class_level && viewingClass !== data.class_level);
-  const revisingLabel = classLevels.find((l) => l.code === viewingClass)?.label || viewingClass;
-  const linkFor = (subject) => (isRevising
-    ? `/learn/${subject.slug}?class=${encodeURIComponent(viewingClass)}`
-    : `/learn/${subject.slug}`);
+  const homeClass = data?.home_class_level || null;
+  const isExploring = Boolean(homeClass && !data?.is_home_class);
+  const homeLabel = getClassLevel(homeClass)?.label || homeClass;
+  const linkFor = (subject) => (data?.is_home_class
+    ? `/learn/${subject.slug}`
+    : `/learn/${subject.slug}?class=${encodeURIComponent(data.class_level)}`);
 
   const renderGrid = (units) => (
     <div className={`subject-grid subject-grid--${presentation.mode}`}>
@@ -177,13 +199,17 @@ export default function LearnIndex() {
           key={subject.id || subject.slug}
           subject={subject}
           mode={presentation.mode}
-          showProgress={!isRevising && presentation.showProgressPercent}
+          showProgress={Boolean(data?.is_home_class) && presentation.showProgressPercent}
           badge={subject.required && groups ? 'Core' : null}
           to={linkFor(subject)}
         />
       ))}
     </div>
   );
+
+  // KG learners in their own class get no ladder: a 4-year-old does not
+  // navigate a class timeline, and §8 asks for the simplest possible flow.
+  const showLadder = !(levelGroup === LEVEL_GROUPS.KINDERGARTEN && data?.is_home_class);
 
   return (
     <div
@@ -193,39 +219,52 @@ export default function LearnIndex() {
       <header className="learn-header">
         <span className="learn-header__class">{data?.class_label}</span>
         <h1 className="learn-header__title">
-          {levelGroup === LEVEL_GROUPS.KINDERGARTEN ? 'What shall we learn?' : `Your ${unitNoun.plural.toLowerCase()}`}
+          {levelGroup === LEVEL_GROUPS.KINDERGARTEN
+            ? 'What shall we learn?'
+            : data?.is_home_class ? `Your ${unitNoun.plural.toLowerCase()}` : unitNoun.plural}
         </h1>
         {presentation.textDensity !== 'minimal' && (
           <p className="learn-header__sub">
             {subjects.length} {subjects.length === 1 ? unitNoun.singular.toLowerCase() : unitNoun.plural.toLowerCase()}
-            {' '}for {data?.class_label}{data?.academic_year ? `, ${data.academic_year}` : ''}.
+            {' '}for {data?.class_label}.
           </p>
         )}
       </header>
 
-      {/* KG has no class ladder: a 4-year-old does not navigate a revision
-          timeline, and §8 asks for the simplest possible flow. */}
-      {levelGroup !== LEVEL_GROUPS.KINDERGARTEN && (
-        <ClassLadder levels={classLevels} activeCode={viewingClass} onSelect={handleSelectClass} />
+      {showLadder && (
+        <ClassLadder levels={classLevels} activeCode={data?.class_level} onSelect={handleSelectClass} />
       )}
 
-      {isRevising && (
+      {isExploring && (
         <div className="revision-banner" role="status">
-          <MdHistory aria-hidden="true" />
-          <span>Revising <strong>{revisingLabel}</strong>. Lessons open in revision mode.</span>
-          <button type="button" onClick={() => setViewingClass(data.class_level)}>
-            Back to {data.class_label}
+          <MdExplore aria-hidden="true" />
+          <span>
+            Exploring <strong>{data.class_label}</strong>.
+            {data.access === ACCESS_MODES.REVISION ? ' A good way to revise.' : ' Have a look ahead.'}
+          </span>
+          <button type="button" onClick={() => handleSelectClass(homeClass)}>
+            Back to {homeLabel}
           </button>
+        </div>
+      )}
+
+      {subjects.length > 0 && data?.content_ready === false && (
+        <div className="learn-coming-soon" role="status">
+          <h2>{data?.class_label} lessons are coming soon</h2>
+          <p>
+            We are still writing lessons for {data?.class_label}. You can look around its {unitNoun.plural.toLowerCase()} now,
+            and lessons will appear here as soon as they are ready.
+          </p>
         </div>
       )}
 
       {subjects.length === 0 ? (
         <div className="learn-empty">
           <h2>No {unitNoun.plural.toLowerCase()} yet</h2>
-          <p>Your {unitNoun.plural.toLowerCase()} for {data?.class_label} are being prepared.</p>
+          <p>{unitNoun.plural} for {data?.class_label} are being prepared.</p>
         </div>
       ) : groups ? (
-        // SHS: grouped by pathway rule, so "choose 3 of these" is legible (§4.4).
+        // SHS home class: grouped by pathway rule, so "choose 3 of these" is legible (§4.4).
         <div className="subject-groups">
           {Object.entries(groups)
             .filter(([, units]) => units.length > 0)

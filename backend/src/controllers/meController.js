@@ -14,7 +14,7 @@ const {
   updateRegistrationSessionForUser,
   recordRegistrationSecurityEvent
 } = require('../services/registrationSessionService');
-const { maybeAdvanceAcademicProgress, buildManualOverride } = require('../utils/academicProgression');
+const { maybeAdvanceAcademicProgress } = require('../utils/academicProgression');
 const { createAuditLog } = require('../utils/adminAccess');
 const {
   LEVEL_GROUPS,
@@ -384,9 +384,9 @@ module.exports = {
     }
   },
 
-  // Initial class placement only. §1.4 and §6.4: once a learner has a class,
-  // they cannot move it themselves -- promotion happens when the academic year
-  // turns, and corrections go through an audited admin/parent override (§6.5).
+  // Sets or changes the learner's home class (free roam, §1). Anyone may
+  // change it at any time; it still moves up automatically each academic year.
+  // Each change after the first is written to the audit log.
   async setClassPlacement(req, res) {
     try {
       const user = await User.findByPk(req.user.id);
@@ -409,17 +409,7 @@ module.exports = {
       const existing = await AcademicProfile.findOne({ where: { user_id: user.id } });
       const completingPathway = existing && existing.class_level === normalizedClassLevel
         && existing.level_group === LEVEL_GROUPS.SHS && !existing.pathway_id && Boolean(pathway_id);
-      // Admins may move their own class to review content across levels; it goes
-      // through the same audited override as a correction (§6.5).
-      const adminSwitch = existing && !completingPathway && user.role === 'admin';
-      if (existing && !completingPathway && !adminSwitch) {
-        return res.status(409).json({
-          success: false,
-          error: 'Your class is already set. It moves up automatically each school year. '
-               + 'If it is wrong, ask a parent or administrator to correct it.',
-          class_level: existing.class_level
-        });
-      }
+      const changingClass = Boolean(existing) && !completingPathway;
 
       const levelGroup = getLevelGroup(normalizedClassLevel);
 
@@ -452,22 +442,15 @@ module.exports = {
       }
 
       const fromClassLevel = existing?.class_level || null;
-      let override = null;
-      if (adminSwitch) {
-        override = buildManualOverride({
-          actorRole: user.role,
-          actorUserId: user.id,
-          toClassLevel: normalizedClassLevel,
-          reason: 'Admin switched own class to review content'
-        });
-        if (!override) return res.status(400).json({ success: false, error: 'That class cannot be selected.' });
-      }
-
       const profile = completingPathway
         ? await existing.update({ pathway_id, is_stem_school: Boolean(is_stem_school) })
-        : override
+        : changingClass
         ? await existing.update({
-          ...override.patch,
+          class_level: normalizedClassLevel,
+          level_group: levelGroup,
+          // Restart the year clock so automatic promotion counts from this choice.
+          academic_year: getAcademicYearLabel(),
+          status: ACADEMIC_PROFILE_STATUSES.ACTIVE,
           pathway_id: levelGroup === LEVEL_GROUPS.SHS ? pathway_id : null,
           is_stem_school: Boolean(is_stem_school)
         })
@@ -483,13 +466,18 @@ module.exports = {
         is_stem_school: Boolean(is_stem_school)
       });
 
-      if (override) {
+      if (changingClass) {
         await createAuditLog(req, {
-          action: override.audit.action,
+          action: 'academic_profile.class_changed',
           section: 'users',
           target_type: 'academic_profile',
           target_id: profile.id,
-          metadata: { ...override.audit, from_class_level: fromClassLevel }
+          metadata: {
+            actor_user_id: user.id,
+            actor_role: user.role,
+            from_class_level: fromClassLevel,
+            to_class_level: normalizedClassLevel
+          }
         });
       }
 

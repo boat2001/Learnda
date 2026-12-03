@@ -1786,3 +1786,12 @@
 .settings-class-card__row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.9rem; }
 .settings-class-card__label { color: var(--ink-soft); }
 .settings-class-card__value { color: var(--ink); }
+
+/* Class switcher: the STEM-school answer sits between the class and the learning area. */
+.settings-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 8px);
+  margin: var(--space-2, 8px) 0;
+  font-weight: 600;
+}

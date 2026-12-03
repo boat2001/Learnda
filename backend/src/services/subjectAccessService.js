@@ -1,24 +1,22 @@
 // services/subjectAccessService.js
 //
 // Decides which learning units (KG Learning Areas, or Primary/JHS/SHS Subjects)
-// a learner may see, and how they may access content at a given class level.
-// See learnda-dev-guide.md §4.4, §5, §6.3.
+// make up a learner's home class, and which units any class teaches when
+// someone explores it. See learnda-dev-guide.md §4.4, §5, §6.3.
 //
-// The rule this file exists to enforce: a learner never sees anything above
-// their own class, and an SHS learner sees only what their class + pathway +
-// school availability allow. Every ambiguous case resolves to "hide".
-const { Op } = require('sequelize');
+// Free roam: every class is open to everyone, guests included. The learner's
+// placement only decides their *home* subjects -- for an SHS learner, the ones
+// their pathway gives them -- not what they are allowed to open.
 const {
   LEVEL_GROUPS,
-  ACCESS_MODES,
   PATHWAY_RULE_GROUPS,
   getAccessMode,
   getAccessibleClassLevels,
-  getLockedClassLevels,
   getClassLevel,
   getLevelGroup,
   getOrdinal,
   isValidClassLevel,
+  normalizeClassLevelCode,
 } = require('../config/educationStructure');
 
 /**
@@ -45,7 +43,7 @@ const resolvePlacement = (source) => {
 };
 
 /**
- * Which learning units are visible to a learner.
+ * A learner's home subjects: the units of their own class.
  *
  * KG / Primary / JHS: every active unit of the learner's level group whose
  * class band covers their class (§4.2 -- all Primary subjects are available to
@@ -142,60 +140,50 @@ const groupUnitsByRuleGroup = (units) => {
 };
 
 /**
- * The class levels a learner may browse, tagged with how (§6.3):
- *   CURRENT  -- their own class, full access
- *   REVISION -- a past class, revision only
- *   LOCKED   -- a future class, shown with "available next academic year"
+ * Every class level, tagged with where it sits relative to the learner's home
+ * class (§6.3): CURRENT, REVISION, AHEAD, or OPEN for a guest. Nothing is locked.
  */
-const getClassLevelAccessMap = (classLevel) => {
-  if (!isValidClassLevel(classLevel)) return [];
-
-  return [...getAccessibleClassLevels(classLevel), ...getLockedClassLevels(classLevel)]
-    .map((code) => {
-      const level = getClassLevel(code);
-      const mode = getAccessMode(classLevel, code);
-      return {
-        code,
-        label: level.label,
-        level_group: level.levelGroup,
-        ordinal: level.ordinal,
-        access: mode,
-        locked: mode === ACCESS_MODES.LOCKED,
-        // Copy the §6.3 UI asks for on locked levels.
-        note: mode === ACCESS_MODES.LOCKED ? 'Available next academic year' : null,
-      };
-    })
-    .sort((a, b) => a.ordinal - b.ordinal);
-};
+const getClassLevelAccessMap = (homeClassLevel = null) => getAccessibleClassLevels()
+  .map((code) => {
+    const level = getClassLevel(code);
+    return {
+      code,
+      label: level.label,
+      level_group: level.levelGroup,
+      ordinal: level.ordinal,
+      access: getAccessMode(homeClassLevel, code),
+    };
+  });
 
 /**
- * A Sequelize `where` fragment restricting content to what a learner may open.
- *
- * Pass this into every topic/lesson/practice query. Returning an impossible
- * condition for an unplaced learner is deliberate: a missing placement must
- * yield no rows, never all rows.
+ * The units any class teaches, for exploring a class that is not the learner's
+ * home class. Below SHS this matches the home view; for SHS it is every active
+ * unit taught in that year, across all pathways.
  */
-const buildClassScopeWhere = (classLevel, { includeRevision = true } = {}) => {
-  if (!isValidClassLevel(classLevel)) {
-    return { class_level_code: { [Op.in]: [] } };
-  }
-
-  const allowed = includeRevision
-    ? getAccessibleClassLevels(classLevel)
-    : [classLevel];
-
-  return { class_level_code: { [Op.in]: allowed } };
+const getUnitsTaughtAt = async (models, classLevelCode) => {
+  const classLevel = normalizeClassLevelCode(classLevelCode);
+  if (!classLevel) return [];
+  const units = await models.LearningUnit.findAll({
+    where: { level_group: getLevelGroup(classLevel), is_active: true },
+    order: [['sort_order', 'ASC'], ['name', 'ASC']],
+  });
+  return units.filter((u) => u.isTaughtAt(classLevel));
 };
 
-/** Whether a learner in `classLevel` may open content tagged `contentClassLevel`. */
-const canOpenContent = (classLevel, contentClassLevel) =>
-  getAccessMode(classLevel, contentClassLevel) !== ACCESS_MODES.LOCKED;
+/** An active learning unit by slug, at any level. */
+const findLearningUnitBySlug = (models, slug) => models.LearningUnit.findOne({
+  where: { slug: String(slug || ''), is_active: true },
+});
+
+/** Whether content tagged `contentClassLevel` can be opened: any real class can. */
+const canOpenContent = (_classLevel, contentClassLevel) => isValidClassLevel(contentClassLevel);
 
 module.exports = {
   resolvePlacement,
   getVisibleLearningUnits,
   groupUnitsByRuleGroup,
   getClassLevelAccessMap,
-  buildClassScopeWhere,
+  getUnitsTaughtAt,
+  findLearningUnitBySlug,
   canOpenContent,
 };

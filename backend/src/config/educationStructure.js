@@ -4,11 +4,15 @@
 // This module is the single source of truth for level groups, class levels,
 // learning types, and progression/access rules. See learnda-dev-guide.md §2, §3, §6, §7.
 //
-// LOCKED RULES (dev guide §1):
+// HARD RULES (dev guide §1):
 //   - Primary classes are Basic 1-6 (B1-B6). "P1"-"P6" must never appear.
 //   - No tertiary concepts (courses, semesters, lecturers).
-//   - Learners cannot change class level manually; progression is by academic year.
-//   - Content is class-scoped: a learner never sees content above their class.
+//
+// FREE ROAM (dev guide §1, §6.3):
+//   - Every class level is open to every learner, and to guests.
+//   - A learner's class is their "home" class: it picks their default subjects
+//     and where progress is tracked. They can change it themselves at any time,
+//     and it still moves up automatically each academic year.
 
 const EDUCATION_STRUCTURE_VERSION = '2026-09-02-k12-v1';
 
@@ -138,43 +142,38 @@ const getPreviousClassLevel = (code) => {
 const isTerminalClassLevel = (code) => getNextClassLevel(code) === null;
 
 // ── Access rules (§5, §6.3) ───────────────────────────────────────────────────
+//
+// Free roam: nothing is locked. The access mode only describes where a class
+// sits relative to the learner's home class, so the UI can label it.
 
 const ACCESS_MODES = Object.freeze({
-  CURRENT: 'CURRENT',     // the learner's own class: full access
-  REVISION: 'REVISION',   // a past class: revision only
-  LOCKED: 'LOCKED',       // a future class: not available until promoted
+  CURRENT: 'CURRENT',     // the learner's home class
+  REVISION: 'REVISION',   // a class below their home class
+  AHEAD: 'AHEAD',         // a class above their home class, open to explore
+  OPEN: 'OPEN',           // no home class (a guest or unplaced learner)
 });
 
 /**
- * Resolves how a learner in `learnerClassCode` may access content tagged
- * `contentClassCode`. Unknown codes resolve to LOCKED: the safe default is
- * always to withhold, never to expose content above a learner's class.
+ * Describes content tagged `contentClassCode` relative to a learner whose home
+ * class is `learnerClassCode` (null for guests). Returns null only when the
+ * content code is not a real class level.
  */
 const getAccessMode = (learnerClassCode, contentClassCode) => {
-  const learner = getOrdinal(learnerClassCode);
   const content = getOrdinal(contentClassCode);
-  if (learner === null || content === null) return ACCESS_MODES.LOCKED;
+  if (content === null) return null;
+  const learner = getOrdinal(learnerClassCode);
+  if (learner === null) return ACCESS_MODES.OPEN;
   if (content === learner) return ACCESS_MODES.CURRENT;
   if (content < learner) return ACCESS_MODES.REVISION;
-  return ACCESS_MODES.LOCKED;
+  return ACCESS_MODES.AHEAD;
 };
 
-const canAccessClassLevel = (learnerClassCode, contentClassCode) =>
-  getAccessMode(learnerClassCode, contentClassCode) !== ACCESS_MODES.LOCKED;
+/** Any real class level can be opened, by anyone. */
+const canAccessClassLevel = (_learnerClassCode, contentClassCode) =>
+  isValidClassLevel(contentClassCode);
 
-/** Class levels a learner may open: their own class and everything below it. */
-const getAccessibleClassLevels = (learnerClassCode) => {
-  const learner = getOrdinal(learnerClassCode);
-  if (learner === null) return [];
-  return CLASS_LEVELS.filter((l) => l.ordinal <= learner).map((l) => l.code);
-};
-
-/** Class levels still locked for a learner, for the "available next year" UI. */
-const getLockedClassLevels = (learnerClassCode) => {
-  const learner = getOrdinal(learnerClassCode);
-  if (learner === null) return CLASS_LEVEL_CODES.slice();
-  return CLASS_LEVELS.filter((l) => l.ordinal > learner).map((l) => l.code);
-};
+/** Every class level, in progression order: free roam opens them all. */
+const getAccessibleClassLevels = () => CLASS_LEVEL_CODES.slice();
 
 // ── Learning unit taxonomy (§4.4 developer model) ─────────────────────────────
 
@@ -277,7 +276,6 @@ module.exports = {
   getAccessMode,
   canAccessClassLevel,
   getAccessibleClassLevels,
-  getLockedClassLevels,
 
   LEARNING_UNIT_CATEGORIES,
   PATHWAY_RULE_GROUPS,

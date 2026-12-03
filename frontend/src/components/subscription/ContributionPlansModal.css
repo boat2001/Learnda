@@ -19,7 +19,95 @@
   background: var(--surface, #ffffff);
   border-radius: 18px;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
-  padding: 22px 22px 28px;
+  padding: 26px 22px 22px;
+  overflow-x: hidden;
+}
+
+.contribution-plans-modal__kente {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--kente);
+}
+
+.contribution-plans-modal__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--tint-orange, #ffeae2);
+  color: var(--ink-orange, #c4441a);
+}
+
+.contribution-plans-modal__tag.is-wall {
+  background: var(--tint-amber, #fff3d6);
+  color: var(--ink-amber, #8a5a00);
+}
+
+.contribution-plans-modal__benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.contribution-plans-modal__benefits li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contribution-plans-modal__benefits svg {
+  flex: none;
+  color: var(--ink-green, #4a7a28);
+  font-size: 1.15rem;
+}
+
+.contribution-plans-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 20px;
+}
+
+.contribution-plans-modal__later {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink-soft, #46546a);
+  cursor: pointer;
+}
+
+.contribution-plans-modal__later:hover { background: var(--surface-sunken, #f6f1e7); }
+
+.contribution-plans-modal__free-link {
+  font-weight: 700;
+  color: var(--ink-blue, #2257b8);
+}
+
+@media (max-width: 640px) {
+  .contribution-modal-overlay { align-items: flex-end; padding: 0; }
+  .contribution-plans-modal {
+    max-height: 94vh;
+    border-radius: 18px 18px 0 0;
+    padding: 24px 16px 20px;
+  }
+  .contribution-plans-modal__grid { grid-template-columns: 1fr; }
 }
 
 .contribution-plans-modal__header {
@@ -27,13 +115,14 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 16px;
 }
 
 .contribution-plans-modal__header h3 {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 .contribution-plans-modal__header p {

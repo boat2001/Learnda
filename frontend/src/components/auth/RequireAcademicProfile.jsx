@@ -13,9 +13,12 @@ import RouteFallback from '../common/RouteFallback';
  * a name gets you into the app, and the class is asked for here, the first time
  * class content is opened.
  *
- * Guests keep browsing public pages freely.
+ * Guests keep browsing public pages freely. With `allowGuests`, a guest is
+ * let through too: the page then works from the class they are exploring
+ * (see utils/guestProgress readGuestClass) and asks for an account only when
+ * something needs saving.
  */
-export default function RequireAcademicProfile({ children }) {
+export default function RequireAcademicProfile({ children, allowGuests = false, guestFeature, guestMessage }) {
   const { isAuthenticated, user, loading, hasChecked, checkAuth } = useAuth();
 
   // Re-read the session so the freshly saved placement reaches this component.
@@ -26,7 +29,13 @@ export default function RequireAcademicProfile({ children }) {
   }
 
   if (!isAuthenticated) {
-    return <GuestGateModal feature="Learning and Practice" message="Sign in to load subjects and practice for your class." />;
+    if (allowGuests) return children;
+    return (
+      <GuestGateModal
+        feature={guestFeature || 'Learning and Practice'}
+        message={guestMessage || 'A free account loads subjects and practice for your class.'}
+      />
+    );
   }
 
   if (isAuthenticated && !hasClassPlacement(user)) {

@@ -21,35 +21,35 @@ export default function GuestGateModal({ feature, message }) {
 
   const title = feature || 'This section is for registered members.';
   const body = message
-    ? `${message} Register if you're new, or sign in if you already have an account.`
-    : "Register if you're new, or sign in if you already have an account.";
+    ? `${message} It takes a minute, and lessons and practice stay open without one.`
+    : 'A free account takes a minute. Lessons and practice stay open without one.';
 
   return createPortal(
     <div
       className="guest-gate-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label="Sign in required"
+      aria-label="Free account needed"
       onClick={handleBack}
     >
       <div className="guest-gate-modal" onClick={(e) => e.stopPropagation()}>
         <div className="guest-gate-icon">
           <FiLock />
         </div>
-        <span className="guest-gate-tag">Members only</span>
+        <span className="guest-gate-tag">Free account</span>
         <h2 className="guest-gate-title">{title}</h2>
         <p className="guest-gate-message">{body}</p>
         <div className="guest-gate-actions">
-          <button className="btn btn-primary" type="button" onClick={handleSignIn}>
-            Sign in
+          <button className="btn btn-primary" type="button" onClick={handleRegister}>
+            Create a free account
           </button>
-          <button className="btn btn-secondary" type="button" onClick={handleRegister}>
-            Register
+          <button className="btn btn-secondary" type="button" onClick={handleSignIn}>
+            Sign in
           </button>
         </div>
         <button className="guest-gate-back" type="button" onClick={handleBack}>
           <FiArrowLeft />
-          Go back
+          Keep exploring
         </button>
       </div>
     </div>,

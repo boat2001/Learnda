@@ -118,3 +118,28 @@
 .practice-detail .practice-empty { padding: 1.5rem 1rem; gap: 0.75rem; }
 .practice-detail .practice-empty h2 { font-size: 1.2rem; }
 @media (max-width: 600px) { .practice-set { align-items: stretch; flex-direction: column; } .practice-set .btn { align-self: flex-start; } }
+
+/* Weekly past-paper allowance (Free Learners) or the guest's free paper. */
+.practice-allowance {
+  margin: 12px 0 4px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--tint-blue, #e6effc);
+  color: var(--ink-soft, #46546a);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.practice-allowance.is-used { background: var(--tint-amber, #fff3d6); }
+.practice-allowance strong { color: var(--ink, #1f3049); }
+
+.practice-allowance__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink-blue, #2257b8);
+  text-decoration: underline;
+  cursor: pointer;
+}

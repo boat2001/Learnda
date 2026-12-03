@@ -15,7 +15,7 @@ import { useAnalytics } from '../../hooks/useAnalytics';
 import api, { resolveUploadUrl } from '../../services/api';
 import { APP_STATE_SCOPES, emitStateChanged } from '../../utils/appEvents';
 import { getUserDisplayContact, isPhonePlaceholderEmail } from '../../utils/displayContact';
-import AdminClassSwitcher from './AdminClassSwitcher';
+import ClassSwitcher from './ClassSwitcher';
 const AvatarCropModal = lazy(() => import('../../components/AvatarCropModal'));
 import './Settings.css';
 
@@ -237,9 +237,9 @@ export default function Profile() {
             <p className="settings-note">You manage the sign-in. Lessons and progress belong to this learner profile.</p>
           </div>
         )}
-        {/* Class placement is read-only (§1.4, §6.4): a learner cannot change
-            their own class, and their subjects follow from it (§5). An editable
-            "Academic Standing" and a "Your Courses" picker used to live here. */}
+        {/* The learner's home class (free roam, §1): where Learn opens and
+            progress is kept. Learners can change it here; every class stays
+            open to explore either way. */}
         <div className="settings-form-section">
           <h3 className="settings-section-title">Your class</h3>
           <div className="settings-class-card">
@@ -256,12 +256,11 @@ export default function Profile() {
               </div>
             )}
           </div>
-          {user?.role === 'admin' ? <AdminClassSwitcher /> : (
-            <p className="settings-note settings-note--info">
-              You move up a class automatically at the start of each school year.
-              If the class is wrong, contact Learnda support for a correction.
-            </p>
-          )}
+          <ClassSwitcher />
+          <p className="settings-note settings-note--info">
+            You move up a class automatically at the start of each school year.
+            Every other class stays open to explore from the Learn page.
+          </p>
         </div>
 
         {success && (

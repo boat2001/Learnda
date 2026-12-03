@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import { useRef } from 'react';
 import {
   MdArrowForward,
-  MdLock,
+  MdExplore,
   MdCheckCircle,
   MdShield,
   MdSignalCellularAlt,
@@ -82,9 +82,9 @@ const PROMISES = [
     text: 'The same subjects and topics your child meets in a Ghanaian classroom.',
   },
   {
-    icon: MdLock,
-    title: 'Their class, nothing above it',
-    text: 'Children see work for their own class. Higher classes stay locked.',
+    icon: MdExplore,
+    title: 'Every class is open',
+    text: 'Start from your own class, revise earlier ones or look ahead. No account needed to explore.',
   },
   {
     icon: MdShield,

@@ -35,6 +35,14 @@ export const contentService = {
       
       return response;
     } catch (error) {
+      // A contribution paywall (premium content, or a Free Learner's weekly
+      // past papers used up): show the contribution plans straight away.
+      if (error?.data?.code === 'CONTRIBUTION_REQUIRED' && typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('openContributionModal', {
+          detail: { reason: error.data.reason, allowance: error.data.allowance || null, source: 'content_paywall' },
+        }));
+        throw error;
+      }
       console.error('Get content by ID error:', error);
       throw error;
     }

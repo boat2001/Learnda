@@ -1,12 +1,13 @@
-// Asks a learner which class they are in, once.
+// Asks a signed-in learner which class they are in: their home class.
 //
 // This replaces Sharether's college / affiliate university / programme / level
 // / semester / index-number gate. A Learnda learner needs exactly one fact
 // before any content can be shown: their class (§5). SHS learners also pick a
 // learning area, because §4.4 forbids showing every SHS subject to everyone.
 //
-// The class is set once and then owned by the academic year (§1.4, §6.4), so
-// this deliberately reads as a one-time setup step, not an editable setting.
+// Free roam (§1): the home class is where Learn opens and progress is kept.
+// Every class stays open to explore, and the home class can be changed later
+// in Settings.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { MdSchool, MdInfoOutline, MdCheck } from 'react-icons/md';
 import api from '../../services/api';
@@ -102,7 +103,7 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
         <p className="placement__sub">
           {mode === 'pathway'
             ? 'Your learning area decides which elective subjects you study.'
-            : 'Your lessons and practice come from your class, so we only need this once.'}
+            : 'Learn opens on your class and keeps your progress there. You can explore every other class too, and change this any time in Settings.'}
         </p>
       </header>
 
@@ -196,7 +197,7 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
 
       <label className="placement__checkbox">
         <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} disabled={saving || !selected} />
-        <span>I confirm this is the learner’s current school class. It cannot be changed in settings.</span>
+        <span>I confirm this is the learner’s current school class. It can be changed later in Settings.</span>
       </label>
 
       {error && <p className="placement__error" role="alert">{error}</p>}

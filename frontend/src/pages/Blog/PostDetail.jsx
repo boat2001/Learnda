@@ -4,7 +4,6 @@ import { useAuth } from '../../hooks/useAuth';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { useContent } from '../../hooks/useContent';
 import usePageTitle from '../../hooks/usePageTitle';
-import { consumeGuestContentView, buildGuestLimitMessage } from '../../utils/guestContentAccess';
 import { sanitizeLessonHtml } from '../../utils/sanitizeHtml';
 import './Blog.css';
 
@@ -23,7 +22,6 @@ export default function PostDetail() {
   const [commentText, setCommentText] = useState('');
   const [submittingComment, setSubmittingComment] = useState(false);
   const [relatedPosts, setRelatedPosts] = useState([]);
-  const [guestAccessBlocked, setGuestAccessBlocked] = useState(null);
   usePageTitle(post?.title || 'Blog Post');
 
   useEffect(() => {
@@ -32,28 +30,9 @@ export default function PostDetail() {
 
   const loadPost = async () => {
     setLoading(true);
-    setGuestAccessBlocked(null);
     try {
       const postData = await fetchContentById(postId);
       if (postData && postData.type === 'blog') {
-        const guestAccess = consumeGuestContentView({
-          isAuthenticated,
-          contentType: postData.type,
-          contentId: postData.id || postId
-        });
-
-        if (!guestAccess.allowed) {
-          setPost(null);
-          setComments([]);
-          setRelatedPosts([]);
-          setGuestAccessBlocked({
-            title: `Daily ${guestAccess.typeLabel} limit reached`,
-            message: buildGuestLimitMessage(guestAccess.typeLabel)
-          });
-          window.dispatchEvent(new CustomEvent('openAuthModal', { detail: 'register' }));
-          return;
-        }
-
         setPost(postData);
         trackEvent('blog_post_viewed', { post_id: postId });
 
@@ -276,33 +255,6 @@ export default function PostDetail() {
   }
 
   if (!post) {
-    if (guestAccessBlocked) {
-      return (
-        <div className="post-gate">
-          <div className="post-gate-card">
-            <h2>{guestAccessBlocked.title}</h2>
-            <p>{guestAccessBlocked.message}</p>
-            <div className="post-gate-actions">
-              <button
-                className="btn btn-primary"
-                onClick={() => window.dispatchEvent(new CustomEvent('openAuthModal', { detail: 'register' }))}
-                type="button"
-              >
-                Sign up for more
-              </button>
-              <button
-                className="btn btn-secondary"
-                onClick={() => navigate('/blog')}
-                type="button"
-              >
-                Back to Blog
-              </button>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
     return (
       <div className="post-not-found">
         <h2>Post Not Found</h2>

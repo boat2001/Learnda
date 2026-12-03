@@ -1307,12 +1307,16 @@ class ApiService {
   // learner's academic profile -- it is never a query parameter, so the client
   // cannot ask for content above the learner's class (§5).
   subjects = {
-    getAll: () => this.request('/subjects', { cacheTtlMs: 60000 }),
+    // Free roam: `classLevel` opens any class; without it, the learner's home class.
+    getAll: ({ classLevel } = {}) => {
+      const params = classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : '';
+      return this.request(`/subjects${params}`, { cacheTtlMs: 60000 });
+    },
 
     getBySlug: (slug) => this.request(`/subjects/${encodeURIComponent(slug)}`),
 
-    // `classLevel` selects a past class to revise. The server rejects anything
-    // at or above the learner's class band rather than clamping it.
+    // `classLevel` picks any class that teaches the subject; without it, the
+    // learner's home class (or the subject's first class for guests).
     getLessons: (slug, { classLevel } = {}) => {
       const params = classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : '';
       return this.request(`/subjects/${encodeURIComponent(slug)}/lessons${params}`, {
@@ -1322,10 +1326,11 @@ class ApiService {
 
     getPractice: (slug, classLevel = null) => {
       const params = classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : '';
-      return this.request(`/subjects/${encodeURIComponent(slug)}/practice${params}`, { cacheTtlMs: 60000 });
+      // Not cached: it carries the learner's weekly past-paper allowance.
+      return this.request(`/subjects/${encodeURIComponent(slug)}/practice${params}`);
     },
 
-    // The §6.3 ladder: which classes are current, revision, or locked.
+    // The §6.3 ladder: every class, tagged relative to the learner's home class.
     getClassLevels: () => this.request('/subjects/class-levels', { cacheTtlMs: 60000 }),
 
     // SHS learning areas for onboarding. STEM appears only for STEM schools.

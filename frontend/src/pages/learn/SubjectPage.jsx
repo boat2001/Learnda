@@ -1,15 +1,15 @@
 // One subject for one class: its lessons, in teaching order.
 //
-// Replaces the tertiary CourseDetail page. By default it shows the learner's
-// current class only (§5). Earlier classes in the same stage can be opened
-// for revision (§6.3), either from the chips here or from the ladder on the
-// Learn page (?class=B2). The API refuses anything above the current class.
+// Replaces the tertiary CourseDetail page. Free roam: it opens on the
+// learner's home class when the subject is taught there (otherwise the
+// subject's first class), and every class that teaches the subject is one tap
+// away, from the chips here or from ?class=B5. Guests can use it too.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   MdArrowBack,
   MdCheck,
-  MdHistory,
+  MdHome,
   MdPlayArrow,
   MdRefresh,
   MdSchedule,
@@ -19,6 +19,7 @@ import api from '../../services/api';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useAuth } from '../../hooks/useAuth';
 import {
+  ACCESS_MODES,
   getClassLabel,
   getLevelGroup,
   getPresentation,
@@ -58,12 +59,19 @@ export default function SubjectPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  const [subjectState, setSubjectState] = useState({ loading: true, error: '', subject: null, classLevels: [] });
+  const [subjectState, setSubjectState] = useState({
+    loading: true, error: '', subject: null, classLevels: [], defaultClass: null, homeClass: null,
+  });
   const [lessonState, setLessonState] = useState({ loading: true, error: '', lessons: [] });
 
-  const currentClass = user?.class_level || subjectState.subject?.class_level || null;
-  const viewingClass = searchParams.get('class') || currentClass;
-  const isRevision = Boolean(viewingClass && currentClass && viewingClass !== currentClass);
+  // homeClass: the learner's own class (null for guests). defaultClass: where
+  // this subject opens without ?class= -- the home class if it teaches it.
+  const homeClass = subjectState.homeClass || user?.class_level || null;
+  const defaultClass = subjectState.defaultClass;
+  const viewingClass = searchParams.get('class') || defaultClass;
+  const isHomeClass = Boolean(homeClass && viewingClass === homeClass);
+  const viewingAccess = subjectState.classLevels.find((l) => l.code === viewingClass)?.access || null;
+  const isRevision = viewingAccess === ACCESS_MODES.REVISION;
 
   const loadSubject = useCallback(async () => {
     setSubjectState((s) => ({ ...s, loading: true, error: '' }));
@@ -74,6 +82,8 @@ export default function SubjectPage() {
         error: '',
         subject: res?.data?.subject || null,
         classLevels: res?.data?.class_levels || [],
+        defaultClass: res?.data?.default_class_level || null,
+        homeClass: res?.data?.home_class_level || null,
       });
     } catch (err) {
       setSubjectState({
@@ -81,6 +91,8 @@ export default function SubjectPage() {
         error: err?.status === 404 ? 'not_found' : (err?.message || 'Could not load this subject.'),
         subject: null,
         classLevels: [],
+        defaultClass: null,
+        homeClass: null,
       });
     }
   }, [slug]);
@@ -100,7 +112,7 @@ export default function SubjectPage() {
   useEffect(() => { loadLessons(); }, [loadLessons]);
 
   const subject = subjectState.subject;
-  const levelGroup = subject?.level_group || getLevelGroup(currentClass);
+  const levelGroup = subject?.level_group || getLevelGroup(viewingClass);
   const presentation = getPresentation(levelGroup);
   const unitNoun = getUnitNoun(levelGroup);
   const { icon: Icon } = getSubjectVisual(slug);
@@ -108,10 +120,10 @@ export default function SubjectPage() {
   const doneCount = lessons.filter(isDone).length;
   const nextLesson = lessons.find((l) => !isDone(l)) || lessons[0] || null;
   const strandGroups = useMemo(() => groupByStrand(lessons), [lessons]);
-  const showPractice = !isRevision && isFeatureEnabled('quizzes', levelGroup);
-
-  // Revision chips: earlier classes of this subject in the same stage.
-  const revisionClasses = subjectState.classLevels.filter((l) => l.code !== currentClass);
+  // Practice records scores against the learner's own class, so it is offered there only.
+  const showPractice = Boolean(user) && isHomeClass && isFeatureEnabled('quizzes', levelGroup);
+  const classChips = subjectState.classLevels;
+  const classPath = (code) => (code && code !== defaultClass ? `/learn/${slug}?class=${code}` : `/learn/${slug}`);
 
   usePageTitle(subject ? `${subject.name} · ${getClassLabel(viewingClass)}` : unitNoun.singular);
 
@@ -124,7 +136,7 @@ export default function SubjectPage() {
     });
     navigate(`/learn/lesson/${lesson.id}`, {
       state: {
-        coursePath: `/learn/${slug}${isRevision ? `?class=${viewingClass}` : ''}`,
+        coursePath: classPath(viewingClass),
         course: subject ? { id: subject.id, title: subject.name, name: subject.name, slug } : null,
         courseId: subject?.id,
         lessonSequence: lessons.map((l) => ({ id: l.id, title: l.title, lesson_number: l.lesson_number })),
@@ -134,7 +146,7 @@ export default function SubjectPage() {
   };
 
   const selectClass = (code) => {
-    if (!code || code === currentClass) setSearchParams({}, { replace: true });
+    if (!code || code === defaultClass) setSearchParams({}, { replace: true });
     else setSearchParams({ class: code }, { replace: true });
   };
 
@@ -143,7 +155,7 @@ export default function SubjectPage() {
       <div className="subject-page">
         <div className="subject-missing">
           <h1>We can’t find that {unitNoun.singular.toLowerCase()}</h1>
-          <p>It may not be part of your class. Your {unitNoun.plural.toLowerCase()} are all on the Learn page.</p>
+          <p>It may have been renamed or removed. Every {unitNoun.singular.toLowerCase()} is on the Learn page.</p>
           <Link to="/learn" className="btn btn-primary">Go to Learn</Link>
         </div>
       </div>
@@ -152,7 +164,10 @@ export default function SubjectPage() {
 
   return (
     <div className={`subject-page subject-page--${presentation.mode}`} style={subjectColorVars(slug)}>
-      <Link to="/learn" className="subject-back">
+      <Link
+        to={viewingClass && !isHomeClass ? `/learn?class=${encodeURIComponent(viewingClass)}` : '/learn'}
+        className="subject-back"
+      >
         <MdArrowBack aria-hidden="true" /> All {unitNoun.plural.toLowerCase()}
       </Link>
 
@@ -160,7 +175,7 @@ export default function SubjectPage() {
         <span className="subject-hero__art" aria-hidden="true"><Icon /></span>
         <div className="subject-hero__copy">
           <span className="subject-hero__class">
-            {getClassLabel(viewingClass)}{isRevision ? ' · Revision' : ''}
+            {getClassLabel(viewingClass)}{isHomeClass ? ' · Your class' : isRevision ? ' · Revision' : ''}
           </span>
           <h1 className="subject-hero__title">
             {subject?.name || (subjectState.loading ? '…' : unitNoun.singular)}
@@ -184,17 +199,9 @@ export default function SubjectPage() {
         )}
       </header>
 
-      {revisionClasses.length > 0 && (
+      {classChips.length > 1 && (
         <nav className="subject-classes" aria-label="Choose a class">
-          <button
-            type="button"
-            className={`subject-classes__chip${!isRevision ? ' is-active' : ''}`}
-            onClick={() => selectClass(currentClass)}
-            aria-pressed={!isRevision}
-          >
-            {getClassLabel(currentClass)} <small>this year</small>
-          </button>
-          {revisionClasses.map((level) => (
+          {classChips.map((level) => (
             <button
               key={level.code}
               type="button"
@@ -202,7 +209,7 @@ export default function SubjectPage() {
               onClick={() => selectClass(level.code)}
               aria-pressed={viewingClass === level.code}
             >
-              <MdHistory aria-hidden="true" /> {level.label}
+              {level.access === ACCESS_MODES.CURRENT && <MdHome aria-label="Your class" />} {level.label}
             </button>
           ))}
         </nav>
@@ -265,7 +272,7 @@ export default function SubjectPage() {
       {showPractice && lessons.length > 0 && (
         <Link to={`/practice/${slug}`} className="subject-practice">
           <strong>Practise {subject?.name}</strong>
-          <span>Questions on the {getClassLabel(currentClass)} topics you have covered.</span>
+          <span>Questions on the {getClassLabel(homeClass)} topics you have covered.</span>
         </Link>
       )}
     </div>

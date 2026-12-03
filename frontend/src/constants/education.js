@@ -59,10 +59,13 @@ export const getClassLevel = (code) => CLASS_LEVEL_BY_CODE[code] || null;
 export const getClassLabel = (code) => CLASS_LEVEL_BY_CODE[code]?.label || '';
 export const getLevelGroup = (code) => CLASS_LEVEL_BY_CODE[code]?.levelGroup || null;
 
+// Free roam: nothing is locked. These label a class relative to the learner's
+// home class; OPEN is every class for a guest.
 export const ACCESS_MODES = Object.freeze({
   CURRENT: 'CURRENT',
   REVISION: 'REVISION',
-  LOCKED: 'LOCKED',
+  AHEAD: 'AHEAD',
+  OPEN: 'OPEN',
 });
 
 // §9 — what a level group calls the things it teaches. KG has Learning Areas;

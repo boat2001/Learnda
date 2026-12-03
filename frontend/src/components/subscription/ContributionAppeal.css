@@ -38,3 +38,36 @@
 }
 
 .contribution-appeal__button:hover { color: #fff; background: var(--primary-hover); }
+
+/* Full appeal, used on the contribution wall: the running costs, spelled out. */
+.contribution-appeal--full { align-items: flex-start; }
+.contribution-appeal--full .contribution-appeal__content p { font-weight: 500; line-height: 1.5; }
+.contribution-appeal--full .contribution-appeal__content p + p { margin-top: var(--space-2, 8px); }
+
+.contribution-appeal__costs {
+  display: grid;
+  gap: 6px;
+  margin: var(--space-3, 12px) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.contribution-appeal__costs li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.contribution-appeal__costs li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-amber);
+}
+
+.contribution-appeal__costs strong { color: var(--ink); }

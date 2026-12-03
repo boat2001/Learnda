@@ -34,13 +34,13 @@ const ALL_FEATURES = [
     id: 'classes',
     icon: FiLayers,
     label: 'Your class',
-    tagline: 'One class per school year',
+    tagline: 'Explore every class, from KG 1 to SHS 3',
     description:
-      'Learnda follows the real school timeline from KG 1 to SHS 3. You study your own class, you can revise every class you have already passed, and classes ahead of you stay locked until the next school year.',
+      'Every class on Learnda is open, to learners and guests alike. Your own class is your home: Learn opens there and keeps your progress. From there you can revise an earlier class or look ahead to a later one.',
     howTo: [
-      'Your class is set once, when you first open Learn.',
-      'Use the class strip at the top of Learn or Practice to revise an earlier class.',
-      'Classes above yours show a padlock and open next academic year.',
+      'Choose your class when you first open Learn. You can change it any time in Settings.',
+      'Use the class strip at the top of Learn to explore any other class.',
+      'Your own class is marked with a house icon.',
     ],
     tips: 'You move up automatically when the school year turns — there is nothing to do.',
   },
@@ -171,11 +171,11 @@ const ALL_SECTIONS = [
       },
       {
         q: 'Which class should I choose?',
-        a: 'Choose the class you are actually in at school this year, from KG 1 to SHS 3. Your lessons and practice all come from that class, so it needs to be right.',
+        a: 'Choose the class you are in at school this year, from KG 1 to SHS 3. Learn opens on that class and your practice comes from it. You can still explore every other class.',
       },
       {
         q: 'I chose the wrong class. Can I change it?',
-        a: 'Your class moves up automatically each school year and cannot be changed in settings. If it is wrong, contact Learnda support for a correction.',
+        a: 'Yes. Open Settings, then Profile, and use Change class. Your class still moves up automatically each school year.',
       },
       {
         q: 'I am in SHS. What is a learning area?',
@@ -188,8 +188,8 @@ const ALL_SECTIONS = [
     title: 'Classes and content',
     items: [
       {
-        q: 'Why can I not see the next class?',
-        a: 'Learnda follows the real school timeline. You study your own class, and classes above yours stay locked until the next academic year. This is deliberate — it keeps you learning at the right level instead of jumping ahead.',
+        q: 'Can I look at the next class?',
+        a: 'Yes. Every class is open. Tap any class on the class strip at the top of Learn to explore it, then tap your own class to come back.',
       },
       {
         q: 'Can I go back to an earlier class?',

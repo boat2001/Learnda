@@ -18,6 +18,7 @@ import RouteFallback from './components/common/RouteFallback';
 import ScrollToTop from './components/common/ScrollToTop';
 import UpgradeModalHost from './components/subscription/UpgradeModalHost';
 import ContributionModalHost from './components/subscription/ContributionModalHost';
+import GuestProgressHost from './components/growth/GuestProgressHost';
 import NotificationAlert from './components/common/NotificationAlert';
 import ConfirmModal from './components/common/ConfirmModal';
 import { useAuth } from './hooks/useAuth';
@@ -379,6 +380,7 @@ function App() {
               <PageViewTracker />
               <UpgradeModalHost />
               <ContributionModalHost />
+              <GuestProgressHost />
               <NotificationAlert />
               <FullscreenAuthModalHost />
               <AcademicStateNoticeHost />
@@ -524,13 +526,16 @@ function RouteTree() {
 
                     {/* Learn Routes */}
                     <Route path="learn">
-                      <Route index element={<RequireAcademicProfile><LearnIndex /></RequireAcademicProfile>} />
-                      <Route path=":courseSlug" element={<RequireAcademicProfile><SubjectPage /></RequireAcademicProfile>} />
+                      {/* Free roam: Learn is open to guests; the page itself asks a
+                          signed-in learner without a class to set one. */}
+                      <Route index element={<LearnIndex />} />
+                      <Route path=":courseSlug" element={<SubjectPage />} />
                     </Route>
 
                     <Route path="practice">
-                      <Route index element={<RequireAcademicProfile><PracticeIndex /></RequireAcademicProfile>} />
-                      <Route path=":courseSlug" element={<RequireAcademicProfile><PracticeDetail /></RequireAcademicProfile>} />
+                      {/* Free roam: guests can practise too; an account is asked for when there is something to save. */}
+                      <Route index element={<RequireAcademicProfile allowGuests><PracticeIndex /></RequireAcademicProfile>} />
+                      <Route path=":courseSlug" element={<RequireAcademicProfile allowGuests><PracticeDetail /></RequireAcademicProfile>} />
                     </Route>
                     
                     {/* §9: My Space — the learner's saved work. */}
@@ -541,9 +546,9 @@ function RouteTree() {
                     } />
 
                     {/* Arena — timed quiz rounds, in My Space's old nav slot. */}
-                    <Route path="arena" element={<RequireAcademicProfile><Arena /></RequireAcademicProfile>} />
-                    <Route path="arena/match/:matchId" element={<RequireAcademicProfile><ArenaMatch /></RequireAcademicProfile>} />
-                    <Route path="arena/challenge/:code" element={<RequireAcademicProfile><ArenaChallenge /></RequireAcademicProfile>} />
+                    <Route path="arena" element={<RequireAcademicProfile guestFeature="The Arena" guestMessage="Arena matches put your name on the leaderboard and challenge real classmates, so they need a free account."><Arena /></RequireAcademicProfile>} />
+                    <Route path="arena/match/:matchId" element={<RequireAcademicProfile guestFeature="The Arena" guestMessage="Arena matches put your name on the leaderboard and challenge real classmates, so they need a free account."><ArenaMatch /></RequireAcademicProfile>} />
+                    <Route path="arena/challenge/:code" element={<RequireAcademicProfile guestFeature="The Arena" guestMessage="Arena matches put your name on the leaderboard and challenge real classmates, so they need a free account."><ArenaChallenge /></RequireAcademicProfile>} />
 
                     {/* PLS retired — old URLs redirect to Learn / Practice */}
                     <Route path="pls" element={<PlsRedirect base="/learn" />} />
@@ -562,8 +567,8 @@ function RouteTree() {
 
                     {/* Resources Routes */}
                     <Route path="resources">
-                      <Route index element={<RequireAcademicProfile><ResourcesIndex /></RequireAcademicProfile>} />
-                      <Route path=":category" element={<RequireAcademicProfile><ResourceCategory /></RequireAcademicProfile>} />
+                      <Route index element={<RequireAcademicProfile guestFeature="Past papers and resources" guestMessage="Downloads are matched to your class and subjects, so they need a free account."><ResourcesIndex /></RequireAcademicProfile>} />
+                      <Route path=":category" element={<RequireAcademicProfile guestFeature="Past papers and resources" guestMessage="Downloads are matched to your class and subjects, so they need a free account."><ResourceCategory /></RequireAcademicProfile>} />
                     </Route>
 
                     {/* Edutainment retired — its content now lives on Home. */}
@@ -628,7 +633,7 @@ function RouteTree() {
                     <Route path="partnerships" element={<Partnerships />} />
                     <Route path="join" element={<Join />} />
                    <Route path="progress" element={
-                     <ProtectedRoute feature="Progress" message="Sign in to view your progress." requiresAcademicProfile disallowedLevelGroups={['KINDERGARTEN']}>
+                     <ProtectedRoute feature="Your progress" message="Progress, streaks and XP are kept on your profile, so they need a free account." requiresAcademicProfile disallowedLevelGroups={['KINDERGARTEN']}>
                        <Progress />
                      </ProtectedRoute>
                    } />

@@ -6,6 +6,7 @@ const { findById, findModelInstance, normalizeRow } = require('../utils/contentL
 const { buildCanonicalPayload } = require('../scripts/clean_edutainment_uploads');
 const { getFileUrl } = require('../config/upload');
 const { buildFeedScope } = require('../middleware/academicContentAccess');
+const contributionAccess = require('../services/contributionAccessService');
 
 const PUBLIC_WHERE = { status: 'published' };
 // Non-learning tags still used for text_lesson filtering across the view
@@ -561,7 +562,17 @@ module.exports = {
     if (!row || row.status !== 'published') return res.status(404).json({ success: false, error: 'Content not found' });
 
     if (row.is_premium && !hasPremiumAccess(req.user)) {
-      return res.status(403).json({ success: false, error: 'Premium plan required' });
+      return res.status(403).json(contributionAccess.paywallBody('premium'));
+    }
+
+    // Free Learners get a weekly allowance of past papers (contributionAccessService).
+    let paperAllowance = null;
+    if (contributionAccess.isPaper(normalizeRow(row).type)) {
+      const claim = await contributionAccess.claimPaper(ContentEngagement, req.user, row.id);
+      if (!claim.allowed) {
+        return res.status(402).json(contributionAccess.paywallBody('paper_limit', claim.allowance));
+      }
+      paperAllowance = claim.allowance;
     }
 
     // Fetch stats and creator in parallel
@@ -646,7 +657,7 @@ module.exports = {
       final_assessment: userInteractions.finalAssessment || null,
     };
 
-    res.json({ success: true, content: payload });
+    res.json({ success: true, content: payload, paper_allowance: paperAllowance });
   },
 
   async create(req, res) {

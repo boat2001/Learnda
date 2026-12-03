@@ -35,6 +35,8 @@ import { usePLS } from '../../hooks/usePLS';
 import usePageTitle from '../../hooks/usePageTitle';
 import UpgradePrompt from '../../components/subscription/UpgradePrompt';
 import FeatureLockModal from '../../components/subscription/FeatureLockModal';
+import { recordGuestCompletion } from '../../utils/guestProgress';
+import ContributionWallPanel, { isContributionRequired } from '../../components/subscription/ContributionWallPanel';
 import UpgradeModalHost from '../../components/subscription/UpgradeModalHost';
 import AuthModal from '../../components/auth/AuthModal';
 import ShareToStudyGroupModal from '../../components/studyGroups/ShareToStudyGroupModal';
@@ -42,7 +44,6 @@ import ShareToCommunityModal from '../../components/community/ShareToCommunityMo
 import ConfettiOverlay from '../../components/gamification/ConfettiOverlay';
 import LessonIllustration from '../../components/content/LessonIllustration';
 import ProgressLeaderboardDrawer from '../ProgressLeaderboardDrawer';
-import { consumeGuestContentView, buildGuestLimitMessage } from '../../utils/guestContentAccess';
 import { FEATURE_FLAGS } from '../../config/featureFlags';
 import { buildCoursePath } from '../../utils/courseRouting';
 import { ONBOARDING_STEPS } from '../../utils/onboarding';
@@ -459,26 +460,6 @@ const saveStoredJson = (key, value) => {
 
 const getUserKey = (user) => String(user?.id || user?.email || 'guest').trim();
 
-const hasStoredAuthHint = () => {
-  if (typeof window === 'undefined') return false;
-
-  return ['token', 'refreshToken', 'user', 'auth-storage'].some((key) => {
-    const value = window.localStorage.getItem(key);
-    return value != null && String(value).trim() !== '';
-  });
-};
-
-const shouldPreferRegisterPrompt = (draft) =>
-  Boolean(
-    draft?.registrationSession?.id ||
-    draft?.registrationSession?.resume_token ||
-    draft?.selectedPlanId ||
-    draft?.onboardingStep ||
-    draft?.profile ||
-    draft?.academicSelection
-  );
-
-
 const normalizeDiscussionReply = (reply = {}, index = 0) => ({
   id: safeText(reply.id) || `reply-${index}`,
   body: safeText(reply.body),
@@ -669,7 +650,7 @@ export default function LessonViewer() {
   );
   const [lesson, setLesson] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [guestAccessBlocked, setGuestAccessBlocked] = useState(null);
+  const [lessonPaywall, setLessonPaywall] = useState(null); // { reason, allowance } from a contribution paywall
   const [timeSpentSeconds, setTimeSpentSeconds] = useState(0);
   const [currentStageIndex, setCurrentStageIndex] = useState(0);
   const [chunkAnimKey, setChunkAnimKey] = useState(0);
@@ -1686,27 +1667,10 @@ export default function LessonViewer() {
     setShowAuthModal(true);
   }, []);
 
-  const resolveGuestCompletionAuthMode = useCallback(() => {
-    const registrationDraft = loadRegistrationDraft();
-    if (shouldPreferRegisterPrompt(registrationDraft)) {
-      return 'register';
-    }
-
-    if (hasStoredAuthHint()) {
-      return 'login';
-    }
-
-    return 'register';
-  }, []);
-
-  const queueGuestCompletionAuthPrompt = useCallback((modeOverride = null) => {
-    if (user || typeof window === 'undefined') return;
-
-    const nextMode = modeOverride || resolveGuestCompletionAuthMode();
-    window.setTimeout(() => {
-      window.dispatchEvent(new CustomEvent('openAuthModal', { detail: nextMode }));
-    }, 150);
-  }, [resolveGuestCompletionAuthMode, user]);
+  // Guests are no longer pushed into the sign-up modal after a lesson. The
+  // completion is kept on the device and GuestProgressHost shows a small,
+  // dismissible "keep your progress" card instead.
+  const queueGuestCompletionAuthPrompt = useCallback(() => {}, []);
 
   const notifyLearningProgressUpdated = useCallback((detail = {}) => {
     if (typeof window === 'undefined') return;
@@ -1898,7 +1862,6 @@ export default function LessonViewer() {
     const loadLesson = async () => {
       try {
         setLoading(true);
-        setGuestAccessBlocked(null);
         setTimeSpentSeconds(0);
         setContentChunkElapsed({});
         setCurrentStageIndex(0);
@@ -1910,23 +1873,6 @@ export default function LessonViewer() {
         setSaveToPlsState({ saved: false, pending: false });
 
         if (previewLessonFromState && String(previewLessonFromState.id || '') === String(lessonId || '')) {
-          const guestAccess = consumeGuestContentView({
-            isAuthenticated: Boolean(user),
-            contentType: previewLessonFromState?.type || 'lesson',
-            contentId: previewLessonFromState?.id || lessonId,
-          });
-
-          if (!guestAccess.allowed) {
-            if (!mounted) return;
-            setLesson(null);
-            setGuestAccessBlocked({
-              title: `Daily ${guestAccess.typeLabel} limit reached`,
-              message: buildGuestLimitMessage(guestAccess.typeLabel),
-            });
-            openAuthPrompt('register');
-            return;
-          }
-
           if (!mounted) return;
 
           setLesson(previewLessonFromState);
@@ -1943,27 +1889,11 @@ export default function LessonViewer() {
           return;
         }
 
+        setLessonPaywall(null);
         const lessonData = await getContentById(lessonId);
         if (!lessonData) {
           if (!mounted) return;
           setLesson(null);
-          return;
-        }
-
-        const guestAccess = consumeGuestContentView({
-          isAuthenticated: Boolean(user),
-          contentType: lessonData?.type || 'lesson',
-          contentId: lessonData?.id || lessonId,
-        });
-
-        if (!guestAccess.allowed) {
-          if (!mounted) return;
-          setLesson(null);
-          setGuestAccessBlocked({
-            title: `Daily ${guestAccess.typeLabel} limit reached`,
-            message: buildGuestLimitMessage(guestAccess.typeLabel),
-          });
-          openAuthPrompt('register');
           return;
         }
 
@@ -1982,7 +1912,14 @@ export default function LessonViewer() {
         setIsLessonComplete(Boolean(lessonData?.user_engagement?.completed));
         completionAwardedRef.current = false;
       } catch (error) {
-        console.error('Error loading lesson:', error);
+        if (isContributionRequired(error)) {
+          if (mounted) {
+            setLesson(null);
+            setLessonPaywall({ reason: error.data.reason, allowance: error.data.allowance || null });
+          }
+        } else {
+          console.error('Error loading lesson:', error);
+        }
         if (lessonLoadKeyRef.current === activeLoadKey) {
           lessonLoadKeyRef.current = '';
         }
@@ -2891,6 +2828,18 @@ export default function LessonViewer() {
     }
 
     if (!user) {
+      // Keep it on this device; GuestProgressHost offers to save it to an account.
+      if (!isVirtualLesson && !completionAwardedRef.current) {
+        completionAwardedRef.current = true;
+        recordGuestCompletion({
+          id: lessonId,
+          kind: 'lesson',
+          title: lesson?.title,
+          durationSeconds: timeSpentSeconds,
+          xp: totalLessonXp,
+          metadata: { lesson_completion_summary: completionSummary },
+        });
+      }
       return;
     }
 
@@ -3263,20 +3212,11 @@ export default function LessonViewer() {
     );
   }
 
-  if (guestAccessBlocked) {
+  if (!lesson && lessonPaywall) {
     return (
       <div className={`lesson-shell lesson-shell-state theme-${lessonTheme}`}>
         <div className="lesson-state-card">
-          <h2>{guestAccessBlocked.title}</h2>
-          <p>{guestAccessBlocked.message}</p>
-          <div className="lesson-state-actions">
-            <button type="button" className="lesson-state-primary" onClick={() => openAuthPrompt('register')}>
-              Sign up for more
-            </button>
-            <Link to={lessonFallbackLink.to} state={lessonFallbackLink.state} className="lesson-state-secondary">
-              {lessonFallbackLink.label}
-            </Link>
-          </div>
+          <ContributionWallPanel reason={lessonPaywall.reason} allowance={lessonPaywall.allowance} source="lesson_viewer" />
         </div>
       </div>
     );
@@ -4298,14 +4238,14 @@ export default function LessonViewer() {
                   <p>{activeLessonCompletionSummary.body}</p>
                   {showGuestCompletionPrompt && (
                     <p className="lesson-complete-guest-note">
-                      This progress will not be saved because you are not in a user account.
+                      Saved on this device for now. To keep it on your profile,
                       {' '}
                       <button
                         type="button"
                         className="lesson-complete-inline-link"
                         onClick={() => openAuthPrompt('login')}
                       >
-                        Login
+                        sign in
                       </button>
                       {' '}
                       or
@@ -4315,10 +4255,9 @@ export default function LessonViewer() {
                         className="lesson-complete-inline-link"
                         onClick={() => openAuthPrompt('register')}
                       >
-                        register
+                        create a free account
                       </button>
-                      {' '}
-                      to save.
+                      .
                     </p>
                   )}
                 </div>

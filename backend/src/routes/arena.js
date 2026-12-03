@@ -407,10 +407,10 @@ async function findChallenge(req) {
   return parent;
 }
 
-/** Whether this learner may play the challenge's questions (§5: nothing above their class). */
+/** Whether this learner may play the challenge's questions: a real class, and subjects on their timetable. */
 async function challengeAccess(parent, scope) {
   if (!canOpenContent(scope.placement.classLevel, parent.class_level_code)) {
-    return { can_play: false, reason: 'This challenge is for a class you haven’t reached yet.' };
+    return { can_play: false, reason: 'This challenge is for a class Learnda doesn’t recognise.' };
   }
   const items = await store.loadItems(parent.item_ids);
   const outside = [...items.values()].some((item) => !scope.slugs.includes(item.subject_slug));

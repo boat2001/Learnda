@@ -1,0 +1,121 @@
+/* The "keep your progress" card: floats bottom-right on desktop, and sits as a
+   bottom sheet above the mobile nav on phones. Never covers the whole page. */
+.guest-save {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1300;
+  width: min(380px, calc(100vw - 32px));
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 18px 40px 16px 16px;
+  background: var(--surface, #fff);
+  color: var(--ink, #1f3049);
+  border: 1px solid var(--line, #e7dfd0);
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(10, 20, 35, 0.18);
+  overflow: hidden;
+  animation: guest-save-in 260ms ease-out;
+}
+
+/* Kente band across the top, the same accent used elsewhere in the app. */
+.guest-save::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--kente);
+}
+
+.guest-save__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  background: var(--tint-blue, #e6effc);
+  color: var(--ink-blue, #2257b8);
+}
+
+.guest-save--done .guest-save__icon {
+  background: var(--tint-green, #ecf4e3);
+  color: var(--ink-green, #4a7a28);
+}
+
+.guest-save__body { min-width: 0; }
+
+.guest-save__title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.guest-save__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-soft, #46546a);
+}
+
+.guest-save--done {
+  align-items: center;
+}
+
+.guest-save__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.guest-save__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-blue, #2257b8);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.guest-save__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-faint, #6b7688);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.guest-save__close:hover { background: var(--surface-sunken, #f6f1e7); }
+
+@media (max-width: 640px) {
+  .guest-save {
+    right: 16px;
+    left: 16px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+  }
+}
+
+@keyframes guest-save-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guest-save { animation: none; }
+}

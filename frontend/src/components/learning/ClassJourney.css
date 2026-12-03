@@ -117,14 +117,23 @@
 
 .journey__stop.is-current .journey__label { color: var(--ink); font-weight: 900; }
 
-.journey__stop.is-locked .journey__dot {
-  border-style: dashed;
-  border-color: var(--line-strong);
-  color: var(--ink-faint);
-  font-size: 0.8rem;
+.journey__link {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-md);
 }
 
-.journey__stop.is-locked .journey__label { color: var(--ink-faint); }
+.journey__link:hover .journey__dot { transform: scale(1.12); }
+.journey__link:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+.journey__dot { transition: transform 0.15s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .journey__dot { transition: none; }
+}
 
 /* Phones: stack the four stages so 14 stops never squeeze. */
 .journey__group-short { display: none; }

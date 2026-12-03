@@ -53,39 +53,33 @@ describe('§6.4 promotion follows the real school timeline', () => {
   });
 });
 
-describe('§6.3 access rules for a Basic 3 learner', () => {
-  it('grants KG1 through B3 and locks B4 upward', () => {
-    expect(E.getAccessibleClassLevels('B3')).toEqual(['KG1', 'KG2', 'B1', 'B2', 'B3']);
-    expect(E.getLockedClassLevels('B3')).toEqual([
-      'B4', 'B5', 'B6', 'JHS1', 'JHS2', 'JHS3', 'SHS1', 'SHS2', 'SHS3',
-    ]);
+describe('§6.3 free-roam access for a Basic 3 learner', () => {
+  it('opens every class level', () => {
+    expect(E.getAccessibleClassLevels()).toEqual([...E.CLASS_LEVEL_CODES]);
   });
 
-  it('classifies own / past / future content', () => {
+  it('labels home / earlier / later content', () => {
     expect(E.getAccessMode('B3', 'B3')).toBe(E.ACCESS_MODES.CURRENT);
     expect(E.getAccessMode('B3', 'B1')).toBe(E.ACCESS_MODES.REVISION);
-    expect(E.getAccessMode('B3', 'B4')).toBe(E.ACCESS_MODES.LOCKED);
+    expect(E.getAccessMode('B3', 'B4')).toBe(E.ACCESS_MODES.AHEAD);
+    expect(E.getAccessMode('JHS1', 'SHS3')).toBe(E.ACCESS_MODES.AHEAD);
   });
 
-  it('§4.3 keeps JHS1 out of JHS2 and JHS3 content', () => {
-    expect(E.getAccessMode('JHS1', 'JHS1')).toBe(E.ACCESS_MODES.CURRENT);
-    expect(E.getAccessMode('JHS1', 'JHS2')).toBe(E.ACCESS_MODES.LOCKED);
-    expect(E.getAccessMode('JHS1', 'JHS3')).toBe(E.ACCESS_MODES.LOCKED);
+  it('labels content OPEN for a guest with no home class', () => {
+    expect(E.getAccessMode(null, 'B1')).toBe(E.ACCESS_MODES.OPEN);
+    expect(E.getAccessMode(undefined, 'SHS2')).toBe(E.ACCESS_MODES.OPEN);
   });
 
-  it('locks unknown or missing codes rather than exposing content', () => {
-    expect(E.getAccessMode('B3', 'ZZ9')).toBe(E.ACCESS_MODES.LOCKED);
-    expect(E.getAccessMode('B3', null)).toBe(E.ACCESS_MODES.LOCKED);
-    expect(E.getAccessMode(null, 'B1')).toBe(E.ACCESS_MODES.LOCKED);
-    expect(E.getAccessMode(undefined, undefined)).toBe(E.ACCESS_MODES.LOCKED);
-    expect(E.getAccessibleClassLevels('P3')).toEqual([]);
+  it('gives no mode for codes that are not real classes', () => {
+    expect(E.getAccessMode('B3', 'ZZ9')).toBeNull();
+    expect(E.getAccessMode('B3', null)).toBeNull();
+    expect(E.getAccessMode('B3', 'P3')).toBeNull();
   });
 
-  it('never reports a future class as accessible, at any level', () => {
+  it('lets any learner open any class', () => {
     E.CLASS_LEVEL_CODES.forEach((learner) => {
       E.CLASS_LEVEL_CODES.forEach((content) => {
-        const ahead = E.getOrdinal(content) > E.getOrdinal(learner);
-        expect(E.canAccessClassLevel(learner, content)).toBe(!ahead);
+        expect(E.canAccessClassLevel(learner, content)).toBe(true);
       });
     });
   });

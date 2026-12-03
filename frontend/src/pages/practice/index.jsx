@@ -9,7 +9,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MdRefresh, MdAutoAwesome, MdTimer, MdEditNote } from 'react-icons/md';
 import usePageTitle from '../../hooks/usePageTitle';
+import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
+import { readGuestClass } from '../../utils/guestProgress';
 import {
   getPresentation,
   getUnitNoun,
@@ -43,12 +45,15 @@ const practiceCopyFor = (levelGroup) => {
 };
 
 export default function PracticeIndex() {
+  const { isAuthenticated } = useAuth();
   const [state, setState] = useState({ loading: true, error: '', data: null });
+  // A guest practises in the class they are exploring on Learn.
+  const guestClass = isAuthenticated ? null : readGuestClass();
 
   const load = useCallback(async () => {
     setState((s) => ({ ...s, loading: true, error: '' }));
     try {
-      const subjectsRes = await api.subjects.getAll();
+      const subjectsRes = await api.subjects.getAll(guestClass ? { classLevel: guestClass } : {});
       setState({ loading: false, error: '', data: subjectsRes?.data || null });
     } catch (err) {
       setState({
@@ -57,7 +62,7 @@ export default function PracticeIndex() {
         data: null,
       });
     }
-  }, []);
+  }, [guestClass]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -90,6 +95,19 @@ export default function PracticeIndex() {
           <button type="button" className="btn btn-primary" onClick={load}>
             <MdRefresh aria-hidden="true" /> Try again
           </button>
+        </div>
+      </div>
+    );
+  }
+
+  // A guest who has not picked a class yet: send them to Learn's class ladder.
+  if (!isAuthenticated && !data?.class_level) {
+    return (
+      <div className="practice-page">
+        <div className="practice-empty">
+          <h2>Pick a class to practise</h2>
+          <p>Choose a class on Learn first. No account needed: practice for that class opens here.</p>
+          <Link to="/learn" className="btn btn-primary">Choose a class</Link>
         </div>
       </div>
     );
@@ -159,7 +177,9 @@ export default function PracticeIndex() {
                 subject={subject}
                 mode={tileMode}
                 showProgress={false}
-                to={`/practice/${subject.slug}`}
+                to={guestClass
+                  ? `/practice/${subject.slug}?class=${encodeURIComponent(guestClass)}`
+                  : `/practice/${subject.slug}`}
               />
             ))}
           </div>

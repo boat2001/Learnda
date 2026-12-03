@@ -1,11 +1,12 @@
 // The school journey from KG 1 to SHS 3, drawn as a path.
 //
-// Display only: it shows where a learner is (§6.3) so the year-by-year model
-// feels like progress rather than a restriction. It never grants access;
-// the API decides what can be opened. With no `current`, it renders the
-// whole journey neutrally (for the guest landing page).
+// It shows where a learner is (§6.3), and every stop is a way in: free roam
+// opens every class, so tapping a stop explores that class on the Learn page.
+// With no `current`, it renders the whole journey neutrally (for the guest
+// landing page).
 import { useEffect, useRef, useState } from 'react';
-import { MdCheck, MdLock } from 'react-icons/md';
+import { Link } from 'react-router-dom';
+import { MdCheck } from 'react-icons/md';
 import { CLASS_LEVELS, LEVEL_GROUP_LABELS, getClassLevel } from '../../constants/education';
 import './ClassJourney.css';
 
@@ -103,23 +104,27 @@ export default function ClassJourney({ current = null, compact = false, animate 
                 if (currentOrdinal !== null) {
                   if (level.ordinal < currentOrdinal) state = 'done';
                   else if (level.ordinal === currentOrdinal) state = 'current';
-                  else state = 'locked';
+                  else state = 'ahead';
                 }
                 return (
                   <li
                     key={level.code}
                     className={`journey__stop is-${state}${animated && level.ordinal <= reached ? ' is-reached' : ''}`}
                     aria-current={state === 'current' ? 'step' : undefined}
-                    title={state === 'locked' ? `${level.label} opens in a later school year` : level.label}
                   >
-                    <span className="journey__dot" aria-hidden="true">
-                      {state === 'done' && <MdCheck />}
-                      {state === 'locked' && <MdLock />}
-                    </span>
-                    <span className="journey__label">
-                      <span className="visually-hidden">{level.label}</span>
-                      <span aria-hidden="true">{shortLabel(level)}</span>
-                    </span>
+                    <Link
+                      className="journey__link"
+                      to={state === 'current' ? '/learn' : `/learn?class=${level.code}`}
+                      title={state === 'current' ? `${level.label} (your class)` : `Explore ${level.label}`}
+                    >
+                      <span className="journey__dot" aria-hidden="true">
+                        {state === 'done' && <MdCheck />}
+                      </span>
+                      <span className="journey__label">
+                        <span className="visually-hidden">{level.label}</span>
+                        <span aria-hidden="true">{shortLabel(level)}</span>
+                      </span>
+                    </Link>
                   </li>
                 );
               })}

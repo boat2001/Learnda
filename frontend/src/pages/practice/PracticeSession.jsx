@@ -33,6 +33,8 @@ import { useContent } from '../../hooks/useContent';
 import { formatOrdinalRank } from '../../utils/formatOrdinalRank';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useAuth } from '../../hooks/useAuth';
+import { canGuestOpenPaper, markGuestPaperOpened, recordGuestCompletion } from '../../utils/guestProgress';
+import ContributionWallPanel, { isContributionRequired } from '../../components/subscription/ContributionWallPanel';
 import { useSubscription } from '../../hooks/useSubscription';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { useGamification } from '../../hooks/useGamification';
@@ -85,6 +87,7 @@ export default function PracticeSession() {
   const [practice, setPractice] = useState(seededPractice);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [paywall, setPaywall] = useState(null); // { reason, allowance } when a plan or account is needed
   const [phase, setPhase] = useState('intro');
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [responses, setResponses] = useState({});
@@ -342,14 +345,27 @@ export default function PracticeSession() {
       try {
         setLoading(true);
         setError('');
+        setPaywall(null);
         const response = await contentService.getContentById(practiceId);
         if (!isMounted) return;
         if (!response?.success || !response.content) {
           throw new Error(response?.error || 'Practice item not found.');
         }
+        // A guest's first past paper is free; the next one asks for a free account.
+        if (!user?.id && response.content.type === 'past_question') {
+          if (!canGuestOpenPaper(practiceId)) {
+            setPaywall({ reason: 'guest_paper' });
+            return;
+          }
+          markGuestPaperOpened(practiceId);
+        }
         setPractice(response.content);
       } catch (loadError) {
         if (!isMounted) return;
+        if (isContributionRequired(loadError)) {
+          setPaywall({ reason: loadError.data.reason, allowance: loadError.data.allowance || null });
+          return;
+        }
         setError(loadError?.message || 'Failed to load this practice item.');
       } finally {
         if (isMounted) {
@@ -363,7 +379,7 @@ export default function PracticeSession() {
     return () => {
       isMounted = false;
     };
-  }, [matchedSamplePractice, practiceId, seededPractice]);
+  }, [matchedSamplePractice, practiceId, seededPractice, user?.id]);
 
   useEffect(() => {
     setRemainingSeconds(timerDurationSeconds);
@@ -377,14 +393,24 @@ export default function PracticeSession() {
   }, []);
 
   const persistCompletion = useCallback(async (summary, evaluations) => {
-    if (!user?.id) return;
-
     const metadata = buildPersistencePayload({
       summary,
       timerDurationSeconds,
       evaluations,
       practiceType: practice?.type || 'quiz',
     });
+
+    if (!user?.id) {
+      // Kept on this device; GuestProgressHost offers to save it to an account.
+      recordGuestCompletion({
+        id: practiceId,
+        kind: practice?.type === 'past_question' ? 'paper' : 'quiz',
+        title: practice?.title,
+        durationSeconds: summary.durationSeconds,
+        metadata,
+      });
+      return;
+    }
 
     await contentService.completeContent(practiceId, {
       duration_seconds: summary.durationSeconds,
@@ -403,7 +429,7 @@ export default function PracticeSession() {
         })
       );
     }
-  }, [location.state?.course?.id, practice?.course?.id, practice?.type, practiceId, timerDurationSeconds, user?.id]);
+  }, [location.state?.course?.id, practice?.course?.id, practice?.title, practice?.type, practiceId, timerDurationSeconds, user?.id]);
 
   const stopTimer = useCallback(() => {
     if (timerRef.current) {
@@ -880,6 +906,20 @@ export default function PracticeSession() {
 
   if (loading) {
     return <CoursePageSkeleton />;
+  }
+
+  if (paywall) {
+    return (
+      <div className="practice-session-shell">
+        <div className="practice-session-panel practice-session-empty">
+          <button type="button" className="practice-session-back" onClick={handleBack}>
+            <FiArrowLeft />
+            <span>Back</span>
+          </button>
+          <ContributionWallPanel reason={paywall.reason} allowance={paywall.allowance} source="practice_session" />
+        </div>
+      </div>
+    );
   }
 
   if (error) {

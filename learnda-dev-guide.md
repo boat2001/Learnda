@@ -29,10 +29,13 @@ Learnda is **not** a free-roam learning app.
 
 3. ❌ No KG exams, quizzes, or community/chat
 
-4. ❌ Learners cannot change class level manually
+4. ✅ **Free roam** (revised 2026-11-27): every class level, KG1 → SHS3, is open
+   to every learner and to guests. No content is locked by class.
 
-5. ❌ No early exposure to higher-class content
-   ✅ Computing & French are **class-scoped**
+5. ✅ A learner's class is their **home class**: where Learn opens, where
+   progress is kept, and what an SHS pathway shapes. Learners can change it
+   themselves (Settings → Profile); each change is audit-logged.
+   ✅ Computing & French content is still **tagged by class**
 
 Violations must be fixed immediately.
 
@@ -172,7 +175,7 @@ All Primary learners **B1–B6** can study **all Primary subjects**, but **conte
 | `french`            | French                      |
 
 ✅ **Computing & French are available from B1–B6**
-❌ Learners must never see content above their class
+✅ Content is tagged by class; every class is open to explore (§1, free roam)
 
 ---
 
@@ -514,9 +517,10 @@ PracticeSet {
 
 Filtering logic:
 
-* Current class → full access
-* Past classes → revision mode
-* Future classes → locked
+* Home class → `CURRENT`
+* Past classes → `REVISION`
+* Later classes → `AHEAD` (open to explore)
+* No home class (guest) → `OPEN`
 
 ---
 
@@ -548,21 +552,25 @@ UserAcademicProfile {
 
 ### 6.3 Access Rules
 
-For a learner in **Basic 3**:
+Free roam. For a learner in **Basic 3**:
 
-* ✅ Access: KG → B3
-* ❌ Locked: B4 → SHS3
+* ✅ Home class: B3 (Learn opens here; progress is kept here)
+* ✅ Revision: KG1 → B2
+* ✅ Explore ahead: B4 → SHS3
+* ✅ Guests: every class, KG1 → SHS3, no account needed
 
 UI must show:
 
-* 🔒 Locked future levels
-* 🕘 “Available next academic year”
+* 🏠 The learner's home class marked on the class ladder
+* Every other class one tap away (nothing locked)
 
 ---
 
 ### 6.4 Promotion Logic
 
-Promotion occurs **only at end of academic year**.
+Automatic promotion occurs **at the end of each academic year**. A learner can
+also change their home class at any time (§1, free roam); the year clock
+restarts from that change.
 
 Examples:
 
@@ -578,7 +586,8 @@ Conditions:
 * Admin / parent confirmation
 * Optional assessment threshold
 
-Learners cannot self-promote.
+Learners may change their own home class; each change is logged as
+`academic_profile.class_changed`.
 
 ---
 
@@ -682,7 +691,7 @@ Before completion:
 * ✅ JHS subjects seeded for JHS1–JHS3 with class-scoped content
 * ✅ All SHS pathways, subjects, and year rules seeded
 * ✅ SHS subjects filtered by class + pathway + school availability
-* ✅ Learners locked to academic year
+* ✅ Every class open to learners and guests (free roam)
 * ✅ Promotion logic enforced
 * ✅ No Sharether identity, data, or traces remain
 * ✅ App builds cleanly
@@ -719,8 +728,8 @@ Learnda is complete when:
 ## FINAL LOCKED STATEMENT
 
 > Learnda follows Ghana’s real education timeline.
-> Subjects are taught **only at the learner’s class level**.
-> SHS subjects are governed by **pathway, class, and school availability**.
-> Progression happens **by academic year**, not by choice.
+> Every class is open to explore; each learner has a **home class**.
+> SHS home subjects are governed by **pathway, class, and school availability**.
+> Home classes move up **by academic year**, and learners can change theirs.
 
 ---
