@@ -33,3 +33,11 @@ Never commit local environment files or credentials.
 ## Verification
 
 Run `npm run build` and `npm test --prefix backend`.
+
+## Database preparation
+
+Production requests do not run schema repair or default-data seeding. Run
+`npm run db:prepare --prefix backend` against the intended database before the
+first deployment or when a release changes the schema, in addition to any release
+migrations. `RUN_STARTUP_MAINTENANCE=true` enables the previous startup maintenance
+behavior explicitly; keep it disabled on serverless production deployments.

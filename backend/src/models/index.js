@@ -394,11 +394,13 @@ CREATE INDEX IF NOT EXISTS arena_live_entries_session_score_idx ON arena_live_en
 async function connectAndSync() {
   await sequelize.authenticate();
   logger.info('Database connection established.');
-  await ensureCommunityReplyMetadataColumn();
-  await ensureAcademicStateColumns();
-  await ensureSpotlightAwardsTable();
-  await ensureAdminAccessColumnsAndLogs();
-  await ensureArenaTables();
+  if (config.startup.runMaintenance) {
+    await ensureCommunityReplyMetadataColumn();
+    await ensureAcademicStateColumns();
+    await ensureSpotlightAwardsTable();
+    await ensureAdminAccessColumnsAndLogs();
+    await ensureArenaTables();
+  }
   const syncMode = config.startup.dbSyncMode;
   if (syncMode === 'force') {
     await sequelize.sync({ force: true });
@@ -415,7 +417,7 @@ async function connectAndSync() {
 
   // Initialize plans if not present
   const shouldSeedPlans = config.startup.seedDefaultPlans;
-  await db.Plan.initializeFreePlan();
+  if (config.startup.runMaintenance) await db.Plan.initializeFreePlan();
   if (shouldSeedPlans && db.Plan && db.Plan.initializeDefaultPlans) {
     await db.Plan.initializeDefaultPlans();
   } else if (db.Plan && db.Plan.initializeDefaultPlans) {

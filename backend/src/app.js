@@ -239,7 +239,7 @@ app.init = () => {
   initializationPromise = (async () => {
     await connectAndSync();
     try {
-      if (config.features.enableGamification && await Badge.count() === 0) {
+      if (config.startup.runMaintenance && config.features.enableGamification && await Badge.count() === 0) {
         const gamificationService = require('./services/gamificationService');
         await gamificationService.initializeDefaultBadges();
       }

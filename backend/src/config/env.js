@@ -150,6 +150,7 @@ module.exports = {
   },
 
   startup: {
+    runMaintenance: parseBoolean(process.env.RUN_STARTUP_MAINTENANCE, process.env.NODE_ENV !== 'production'),
     dbSyncMode: process.env.DB_SYNC || 'none',
     seedDefaultPlans: parseBoolean(process.env.SEED_DEFAULT_PLANS, false),
     runLegacyAcademicBackfill: parseBoolean(process.env.RUN_LEGACY_ACADEMIC_BACKFILL, false),

@@ -84,7 +84,8 @@
     "edutainment:collect:public-domain-readers": "node src/scripts/collect_public_domain_readers.js",
     "docker:build": "docker build -t backend .",
     "docker:up": "docker-compose up -d",
-    "docker:down": "docker-compose down"
+    "docker:down": "docker-compose down",
+    "db:prepare": "node src/scripts/prepare_database.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.102.0",
