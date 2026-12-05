@@ -345,14 +345,15 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--brand-amber);
+  background: var(--tint-amber);
+  color: var(--ink-amber);
   font-size: 1.5rem;
 }
 
+[data-theme="dark"] .promise__icon { background: var(--surface-sunken); color: var(--brand-amber); }
+
 .promise__title { font-size: 1.1rem; font-weight: 800; }
-.promise__text { margin: var(--space-1) 0 0; color: rgba(255, 255, 255, 0.8); }
-[data-theme="dark"] .promise__text { color: var(--ink-soft); }
+.promise__text { margin: var(--space-1) 0 0; color: var(--ink-soft); }
 
 .landing-cta {
   display: grid;
