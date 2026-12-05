@@ -325,13 +325,14 @@
 .landing-parents {
   padding: var(--space-6);
   border-radius: var(--radius-2xl);
-  background: var(--brand-navy);
-  color: #fff;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
 }
 
 .landing-parents h2,
-.landing-parents h3 { color: #fff; }
-.landing-parents .landing-section__eyebrow { color: var(--brand-amber); }
+.landing-parents h3 { color: var(--ink); }
+.landing-parents .landing-section__eyebrow { color: var(--ink-blue); }
 
 [data-theme="dark"] .landing-parents { background: var(--surface); border: 2px solid var(--line); }
 
@@ -463,15 +464,16 @@
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-xl);
-  background: var(--brand-navy);
-  color: #fff;
-  box-shadow: 0 5px 0 #0f1a2b;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: 0 5px 0 var(--press-neutral);
   position: relative;
   overflow: hidden;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.continue-card:hover { color: #fff; }
+.continue-card:hover { color: var(--ink); border-color: var(--brand-blue); }
 .continue-card:active { transform: translateY(5px); box-shadow: none; }
 
 [data-theme="dark"] .continue-card { background: var(--surface-raised); box-shadow: 0 5px 0 #070d17; border: 2px solid var(--line); }
@@ -491,12 +493,12 @@
 .continue-card__play.is-subject { border-radius: var(--radius-md); background: var(--subject); color: #fff; font-size: 1.9rem; }
 
 .continue-card__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.continue-card__eyebrow { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-amber); }
+.continue-card__eyebrow { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-blue); }
 .continue-card__title { font-family: var(--font-family-heading); font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
-.continue-card__meta { color: rgba(255, 255, 255, 0.75); font-weight: 600; font-size: 0.92rem; }
+.continue-card__meta { color: var(--ink-soft); font-weight: 600; font-size: 0.92rem; }
 [data-theme="dark"] .continue-card__meta { color: var(--ink-soft); }
 
-.continue-card__bar { margin-top: var(--space-2); height: 8px; max-width: 18rem; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.continue-card__bar { margin-top: var(--space-2); height: 8px; max-width: 18rem; border-radius: var(--radius-full); background: var(--line); overflow: hidden; }
 .continue-card__bar i { display: block; height: 100%; background: var(--brand-amber); border-radius: inherit; }
 .continue-card__arrow { flex: none; font-size: 1.6rem; margin-right: var(--space-3); }
 
@@ -631,3 +633,19 @@
 [data-theme="dark"] .landing-hero__title span {
   background: linear-gradient(transparent 88%, var(--brand-amber) 88%, var(--brand-amber) 94%, transparent 94%);
 }
+
+/* Home controls and progress use the active theme's surface colours. */
+.learner-home__school { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; font-family: inherit; }
+.learner-home__school:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 3px; }
+.learner-home__stats { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.points-pill { background: var(--tint-blue); color: var(--ink-blue); }
+.continue-card__progress-label { font-size: .75rem; color: var(--ink-soft); }
+progress.continue-card__bar, .home-overall progress { width: 100%; display: block; appearance: none; border: 0; height: 8px; border-radius: var(--radius-full); overflow: hidden; background: var(--line); color: var(--brand-blue); }
+progress.continue-card__bar::-webkit-progress-bar, .home-overall progress::-webkit-progress-bar { background: var(--line); border-radius: inherit; }
+progress.continue-card__bar::-webkit-progress-value, .home-overall progress::-webkit-progress-value { background: var(--brand-blue); border-radius: inherit; }
+progress.continue-card__bar::-moz-progress-bar, .home-overall progress::-moz-progress-bar { background: var(--brand-blue); border-radius: inherit; }
+.home-overall { padding: var(--space-4); background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-xl); display: grid; gap: .75rem; }
+.home-overall > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.home-overall h2 { margin: 0; font-size: 1.1rem; }
+.home-overall p { margin: 0; color: var(--ink-soft); font-size: .85rem; }
+@media(max-width: 640px) { .learner-home__hello { flex-wrap: wrap; } }

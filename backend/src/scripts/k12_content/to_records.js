@@ -77,6 +77,8 @@ function sourceMetadata(draft, file) {
     class_level_code: draft.context.class_level_code,
     subject_slug: draft.context.subject_slug,
     term: draft.context.term,
+    // Preserve sourced weekly/daily placement when supplied; never guess it.
+    schedule: draft.context.schedule || null,
     content_standard_code: draft.context.content_standard_code,
     indicator_codes: draft.context.indicator_codes,
     variant: draft.context.variant,

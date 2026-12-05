@@ -18,8 +18,10 @@ export default function ChildSafety() {
     <div className="page-shell footer-page compact-info-page">
       <PageHeader icon="privacy" title="Child safety" description="A little care helps everyone learn safely. For learners, parents, guardians, and teachers." />
       <section className="page-section" aria-label="Learning safely"><CompactInfoList items={SAFETY_SECTIONS} /></section>
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/report" icon="security" title="Report a safety concern" description="Ask a trusted grown-up to help you tell us what happened." />
       <RelatedPageLink to="/privacy" icon="privacy" title="Privacy & cookies" description="Read how Learnda handles your data." />
+      </section>
     </div>
   );
 }

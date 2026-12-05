@@ -229,11 +229,33 @@ function cmdIngest(args) {
   [...draft.validation.errors, ...draft.validation.copied_runs.map((run) => `copied: "${run}"`)].forEach((e) => console.log(`  - ${e}`));
 }
 
+// Adds (or replaces) only the Arena items of an existing draft, keeping its
+// lesson and practice: --topic=<id> --file=<{"arena": [...]}>. Used for the
+// Kindergarten tournament, whose drafts were written before KG had an Arena.
+function cmdIngestArena(args) {
+  const [item] = selectTopics({ ...args, limit: 1, includeGhanaian: true });
+  if (!item) throw new Error(`Unknown topic ${args.topic}`);
+  const file = draftPath(item);
+  if (!fs.existsSync(file)) throw new Error(`No draft for ${args.topic} yet; ingest the topic first.`);
+  const existing = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const { arena } = JSON.parse(fs.readFileSync(args.file, 'utf8'));
+  if (!Array.isArray(arena)) throw new Error('The file must be {"arena": [...]}.');
+  const generated = { ...existing.generated, arena };
+  const draft = writeDraft(item, groundTopic(item.topic, item.offering), generated, {
+    ...(existing.generation || {}),
+    model: args.author || existing.generation?.model || 'claude-code-session',
+    mode: 'in_session',
+  });
+  console.log(`${draft.status} ${item.topic.id} (arena: ${arena.length})`);
+  [...draft.validation.errors, ...draft.validation.copied_runs.map((run) => `copied: "${run}"`)].forEach((e) => console.log(`  - ${e}`));
+}
+
 async function main() {
   loadEnv();
   const args = parseArgs(process.argv.slice(2));
   if (args.command === 'batch-collect') return cmdBatchCollect(args);
   if (args.command === 'ingest') return cmdIngest(args);
+  if (args.command === 'ingest-arena') return cmdIngestArena(args);
   const items = selectTopics(args);
   if (!items.length) throw new Error('No topics match the filters.');
   if (args.command === 'plan') return cmdPlan(items, args);

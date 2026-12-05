@@ -88,7 +88,44 @@ Items that were already imported are skipped. If the database is unreachable or 
 | P17 | M12 | SHS design_communication_technology, home_economics, art_design_foundation, art_design_studio, performing_arts | SHS1–SHS3 / those slugs | part of 579 |
 | P18 | M12 | SHS peh_core, peh_elective, french, arabic | SHS1–SHS3 / those slugs | part of 579 |
 
-M13 (Ghanaian languages) stays blocked until the user picks the languages and confirms each orthography.
+### Asante Twi packages (M13)
+
+The user chose Asante Twi for Primary and JHS (`ghanaian_language`, 249 topics). KG Twi, SHS Ghanaian Languages and other languages stay blocked (M14).
+
+| Package | Topic prefixes | Import commands (`--class` / `--subject`) | Topics |
+|---|---|---|---|
+| P19 | `b1_ghanaian_language_` | B1 / ghanaian_language | 31 |
+| P20 | `b2_ghanaian_language_` | B2 / ghanaian_language | 30 |
+| P21 | `b3_ghanaian_language_` | B3 / ghanaian_language | 33 |
+| P22 | `b4_ghanaian_language_` | B4 / ghanaian_language | 36 |
+| P23 | `b5_ghanaian_language_` | B5 / ghanaian_language | 35 |
+| P24 | `b6_ghanaian_language_` | B6 / ghanaian_language | 35 |
+| P25 | `jhs1_ghanaian_language_` … `jhs3_ghanaian_language_` | JHS1–JHS3 / ghanaian_language | 49 |
+
+Follow the rules for every session above, plus these.
+
+**Orthography.** Write standard Akan orthography for Asante Twi:
+
+- Always use ɛ and ɔ (Ɛ, Ɔ at the start of a sentence). Never use e/o or 3/) as substitutes.
+- The digraphs are ky, gy, hy, hw, tw, dw, kw, gw, nw, ny.
+- Do not write tone marks.
+- Use Asante forms, not Akuapem or Fante: *Mema wo akye*, *ɛyɛ*, *yɛfrɛ no*, *me din de*.
+- Write words as school textbooks do: *Ghana*, *sukuu*, *kyerɛkyerɛfoɔ*, *abofra*, *maame*, *papa*.
+
+**Language of the lesson.** How much Twi depends on the class:
+
+- B1–B3: English explanations. Every Twi word, song, rhyme, story line and dialogue has an English gloss, as in *Mema wo akye* (Good morning). Questions may be in English about Twi items.
+- B4–B6: lesson text mostly in Twi, with a short English note in each chunk. Key-term meanings are in English. Questions are in Twi, with an English hint in brackets where a learner could get lost.
+- JHS: Twi throughout. English only for key-term meanings and the lesson description.
+
+**Content.**
+
+- Songs, rhymes, poems, stories, proverbs and dialogues are original or widely known traditional pieces, such as common proverbs and Ananse story patterns. Do not copy textbook passages.
+- Culture topics (naming ceremonies, day names, clans, chieftaincy, marriage, funerals) describe Asante practice, and mention other Ghanaian groups only where the indicator asks for comparison.
+- Do not put a topic's indicator wording, which is in English, into objectives.
+- In `multiple_choice`, options that differ only in capitalisation are duplicates, so Twi options must differ by more than case.
+
+**Review.** The user chose to publish now and have native speakers review later. Publish with `--publish` as for other subjects.
 
 **Topic prefixes.** Check the exact id prefix for each subject with the list command before you start; some slugs differ from their display names. For example, SHS ids start with `shs1_`, `shs2_` or `shs3_` (check in the topic map). If a subject in your package has no topics, say so in your report and move on.
 

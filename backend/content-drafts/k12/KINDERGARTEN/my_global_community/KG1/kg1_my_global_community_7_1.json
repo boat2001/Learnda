@@ -34,7 +34,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:22:19.242Z"
+    "generated_at": "2026-12-04T02:11:13.732Z"
   },
   "generated": {
     "lesson": {
@@ -115,6 +115,88 @@
         "cocoa",
         "world"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one flies in the sky?",
+        "options": [
+          "aeroplane",
+          "ship",
+          "bus",
+          "car"
+        ],
+        "answer": "aeroplane",
+        "explanation": "An aeroplane flies to other countries.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one sails on the sea?",
+        "options": [
+          "ship",
+          "aeroplane",
+          "bicycle",
+          "train"
+        ],
+        "answer": "ship",
+        "explanation": "Ships carry people and goods on the sea.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Ghana sells cocoa to other countries.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Cocoa from Ghana makes chocolate around the world.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where is the title of a book?",
+        "options": [
+          "front cover",
+          "back of your hand",
+          "on the floor",
+          "in the sky"
+        ],
+        "answer": "front cover",
+        "explanation": "The title is on the front cover.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A car can fly to another country.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Cars drive on roads. Aeroplanes fly.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "b – u – s. What word?",
+        "options": [
+          "bus",
+          "bat",
+          "bit",
+          "box"
+        ],
+        "answer": "bus",
+        "explanation": "b-u-s makes bus.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

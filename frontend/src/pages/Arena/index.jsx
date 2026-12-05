@@ -2,12 +2,15 @@
 // class leaderboard. Every score is decided by the server (routes/arena.js).
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { MdCalendarToday, MdEmojiEvents, MdGroupAdd, MdLocalFireDepartment, MdQuiz } from 'react-icons/md';
+import { MdCalendarToday, MdEmojiEvents, MdGroupAdd, MdLiveTv, MdLocalFireDepartment, MdQuiz } from 'react-icons/md';
 import api from '../../services/api';
 import { useAuth } from '../../hooks/useAuth';
 import usePageTitle from '../../hooks/usePageTitle';
 import PageHeader from '../../components/common/PageHeader';
-import { isFeatureEnabled } from '../../constants/education';
+import GuestGateModal from '../../components/auth/GuestGateModal';
+import { getLevelGroup, isFeatureEnabled } from '../../constants/education';
+import { readGuestClass, writeGuestClass, writeGuestSchool, writeGuestTerm } from '../../utils/guestProgress';
+import GuestClassPicker from '../learn/GuestClassPicker';
 import { playUiSound } from '../../utils/uiSounds';
 import ArenaLeaderboard from './ArenaLeaderboard';
 import { ROUND_ICONS, formatCountdown, modeLabel } from './arenaFormat';
@@ -60,9 +63,26 @@ function DailyCard({ daily, matchLength, onStart, starting }) {
   );
 }
 
-function StatsStrip({ stats }) {
+/** The way into the class tournaments: your own class, or watch any other. */
+function TournamentBanner({ classLevel, classLabel }) {
+  return (
+    <section className="arena-tourney-banner" aria-labelledby="arena-tourney-title">
+      <span className="arena-tourney-banner__icon" aria-hidden="true"><MdLiveTv /></span>
+      <div className="arena-tourney-banner__body">
+        <h2 id="arena-tourney-title">Class tournaments</h2>
+        <p>Live finals every day at 4 pm and 7 pm. Compete in {classLabel}’s, or watch any class battle it out.</p>
+      </div>
+      <div className="arena-tourney-banner__actions">
+        <Link className="btn btn-primary" to={`/arena/tournaments/${classLevel}`}>Your class tournament</Link>
+        <Link className="btn btn-secondary" to="/arena/tournaments">Watch other classes</Link>
+      </div>
+    </section>
+  );
+}
+
+function StatsStrip({ stats, gentle }) {
   const items = [
-    { label: 'Points this week', value: stats.week_points.toLocaleString(), hint: stats.week_rank ? `#${stats.week_rank} of ${stats.week_participants} in your class` : 'Play a match to get on the board' },
+    { label: gentle ? 'Stars this week' : 'Points this week', value: stats.week_points.toLocaleString(), hint: gentle ? 'A star for every right answer' : stats.week_rank ? `#${stats.week_rank} of ${stats.week_participants} in your class` : 'Play a match to get on the board' },
     { label: 'Best score', value: stats.best_score.toLocaleString(), hint: `${stats.matches_played} ${stats.matches_played === 1 ? 'match' : 'matches'} played` },
     { label: 'Accuracy', value: `${stats.accuracy}%`, hint: 'Correct answers, all matches' },
     { label: 'Daily streak', value: stats.daily_streak, hint: stats.daily_streak === 1 ? 'day in a row' : 'days in a row', icon: MdLocalFireDepartment },
@@ -80,7 +100,7 @@ function StatsStrip({ stats }) {
   );
 }
 
-function QuickMatch({ rounds, subjects, matchLength, onStart, starting }) {
+function QuickMatch({ rounds, subjects, matchLength, onStart, starting, gentle = false }) {
   const [round, setRound] = useState('mixed');
   const [subject, setSubject] = useState('');
   const options = [
@@ -102,7 +122,8 @@ function QuickMatch({ rounds, subjects, matchLength, onStart, starting }) {
               <span className="arena-round__copy">
                 <strong>{option.name}</strong>
                 <span>{option.text}</span>
-                {option.key !== 'mixed' && (
+                {option.key !== 'mixed' && gentle && <small>A star for every right answer</small>}
+                {option.key !== 'mixed' && !gentle && (
                   <small>
                     {option.base} points{option.bonus ? `, up to +${option.bonus} for speed` : ''}{option.penalty ? `, −${option.penalty} for a wrong call` : ''}
                   </small>
@@ -128,17 +149,22 @@ function QuickMatch({ rounds, subjects, matchLength, onStart, starting }) {
   );
 }
 
-function JoinChallenge() {
+function JoinChallenge({ onGuest }) {
   const navigate = useNavigate();
   const [code, setCode] = useState('');
   const clean = code.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  const open = () => {
+    if (clean.length !== 6) return;
+    if (onGuest) onGuest();
+    else navigate(`/arena/challenge/${clean}`);
+  };
   return (
     <section className="arena-panel arena-join" aria-labelledby="arena-join-title">
       <div className="arena-join__icon" aria-hidden="true"><MdGroupAdd /></div>
       <div>
         <h2 id="arena-join-title" className="arena-panel__title">Got a challenge code?</h2>
         <p className="arena-panel__text">A friend can share a match with you. Play the same questions and see who scores more.</p>
-        <form className="arena-join__form" onSubmit={(event) => { event.preventDefault(); if (clean.length === 6) navigate(`/arena/challenge/${clean}`); }}>
+        <form className="arena-join__form" onSubmit={(event) => { event.preventDefault(); open(); }}>
           <label className="visually-hidden" htmlFor="arena-code">Challenge code</label>
           <input
             id="arena-code"
@@ -181,27 +207,56 @@ function RecentMatches({ matches, subjectNames }) {
   );
 }
 
+/** A guest's stand-in for the leaderboard: it names learners, so it needs an account. */
+function LeaderboardTeaser({ classLabel, onUnlock }) {
+  return (
+    <section className="arena-panel arena-board" aria-labelledby="arena-board-title">
+      <h2 id="arena-board-title" className="arena-panel__title">{classLabel ? `${classLabel} leaderboard` : 'Class leaderboard'}</h2>
+      <p className="arena-panel__text">
+        Every match adds to your weekly points. Climb your class board, keep a daily streak and challenge your friends.
+      </p>
+      <button type="button" className="btn btn-secondary" onClick={onUnlock}>See where you’d rank</button>
+    </section>
+  );
+}
+
 export default function Arena() {
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
-  const enabled = isFeatureEnabled('quizzes', user?.level_group);
+  // Guests preview the Arena for the class they picked; playing needs an account.
+  const guestClass = isAuthenticated ? null : readGuestClass();
+  const enabled = isAuthenticated
+    ? isFeatureEnabled('arena', user?.level_group)
+    : !guestClass || isFeatureEnabled('arena', getLevelGroup(guestClass));
   const [state, setState] = useState({ loading: true, data: null, error: '' });
   const [attempt, setAttempt] = useState(0);
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState('');
+  const [pickingClass, setPickingClass] = useState(false);
+  const [gate, setGate] = useState(null);
   usePageTitle('Arena');
 
   useEffect(() => {
-    if (!enabled) return undefined;
+    if (!enabled || (!isAuthenticated && !guestClass)) return undefined;
     let cancelled = false;
     setState((previous) => ({ ...previous, loading: true, error: '' }));
-    api.arena.getOverview()
+    const request = isAuthenticated ? api.arena.getOverview() : api.arena.getPreview(guestClass);
+    request
       .then((response) => { if (!cancelled) setState({ loading: false, data: response.data, error: '' }); })
       .catch((error) => { if (!cancelled) setState({ loading: false, data: null, error: error.message || 'We couldn’t open the Arena.' }); });
     return () => { cancelled = true; };
-  }, [enabled, user?.class_level, attempt]);
+  }, [enabled, isAuthenticated, guestClass, user?.class_level, attempt]);
+
+  // Signing in from the prompt replaces the preview with the real Arena.
+  useEffect(() => { if (isAuthenticated) setGate(null); }, [isAuthenticated]);
+
+  const askForAccount = useCallback((feature) => setGate(feature), []);
 
   const start = useCallback(async (options) => {
+    if (!isAuthenticated) {
+      askForAccount(options?.mode === 'daily' ? 'Play the Daily Challenge' : 'Play Arena matches');
+      return;
+    }
     setStarting(true);
     setStartError('');
     try {
@@ -212,13 +267,30 @@ export default function Arena() {
       setStartError(error.message || 'We couldn’t start the match.');
       setStarting(false);
     }
-  }, [navigate]);
+  }, [navigate, isAuthenticated, askForAccount]);
 
   const data = state.data;
   const subjectNames = useMemo(
     () => Object.fromEntries((data?.subjects || []).map((subject) => [subject.slug, subject.name])),
     [data],
   );
+
+  // A guest with no class yet (or changing it): the same picker as Learn.
+  if (!isAuthenticated && (!guestClass || pickingClass)) {
+    return (
+      <GuestClassPicker
+        initialClass={guestClass}
+        onDone={({ classLevel, term, schoolName }) => {
+          writeGuestClass(classLevel);
+          writeGuestTerm(term);
+          writeGuestSchool(schoolName);
+          setPickingClass(false);
+          setAttempt((value) => value + 1);
+        }}
+        onCancel={guestClass ? () => setPickingClass(false) : undefined}
+      />
+    );
+  }
 
   if (!enabled) {
     return (
@@ -259,6 +331,44 @@ export default function Arena() {
     );
   }
 
+  const gateModal = gate && (
+    <GuestGateModal
+      feature={gate}
+      message="Arena scores, streaks and leaderboards are saved to your account, so playing needs a free account."
+      onClose={() => setGate(null)}
+    />
+  );
+
+  // Guest preview: everything is visible and clickable; playing asks for an account.
+  if (data.preview) {
+    return (
+      <section className="arena">
+        {header}
+        <div className="arena-resume" role="status">
+          <span>You’re previewing the Arena for <strong>{data.class_label}</strong>. Look around. Playing needs a free account.</span>
+          <button type="button" className="btn btn-secondary" onClick={() => setPickingClass(true)}>Change class</button>
+        </div>
+        <TournamentBanner classLevel={data.class_level} classLabel={data.class_label} />
+        <DailyCard
+          daily={{ available: data.total_items >= 3, match: null, resets_at: null }}
+          matchLength={data.match_length}
+          starting={false}
+          onStart={() => start({ mode: 'daily' })}
+        />
+        <div className="arena-grid">
+          <div className="arena-grid__main">
+            <QuickMatch gentle={data.gentle} rounds={data.rounds} subjects={data.subjects} matchLength={data.match_length} starting={false} onStart={(options) => start({ mode: 'training', ...options })} />
+            <JoinChallenge onGuest={() => askForAccount('Accept a friend’s challenge')} />
+          </div>
+          <div className="arena-grid__side">
+            <LeaderboardTeaser classLabel={data.class_label} onUnlock={() => askForAccount('Join your class leaderboard')} />
+          </div>
+        </div>
+        {gateModal}
+      </section>
+    );
+  }
+
   const open = data.in_progress && data.in_progress.mode !== 'daily' ? data.in_progress : null;
   return (
     <section className="arena">
@@ -269,12 +379,13 @@ export default function Arena() {
           <Link className="btn btn-secondary" to={`/arena/match/${open.id}`}>Continue</Link>
         </div>
       )}
+      <TournamentBanner classLevel={data.class_level} classLabel={data.class_label} />
       {startError && <p className="arena-error" role="alert">{startError}</p>}
       <DailyCard daily={data.daily} matchLength={data.match_length} starting={starting} onStart={() => start({ mode: 'daily' })} />
-      <StatsStrip stats={data.stats} />
+      <StatsStrip stats={data.stats} gentle={data.gentle} />
       <div className="arena-grid">
         <div className="arena-grid__main">
-          <QuickMatch rounds={data.rounds} subjects={data.subjects} matchLength={data.match_length} starting={starting} onStart={(options) => start({ mode: 'training', ...options })} />
+          <QuickMatch gentle={data.gentle} rounds={data.rounds} subjects={data.subjects} matchLength={data.match_length} starting={starting} onStart={(options) => start({ mode: 'training', ...options })} />
           <JoinChallenge />
         </div>
         <div className="arena-grid__side">

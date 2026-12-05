@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:58.190Z"
+    "generated_at": "2026-12-04T02:11:33.739Z"
   },
   "generated": {
     "lesson": {
@@ -116,6 +116,88 @@
         "reflect",
         "bulb"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which light is natural?",
+        "options": [
+          "sun",
+          "bulb",
+          "torch",
+          "lantern"
+        ],
+        "answer": "sun",
+        "explanation": "The sun is natural light.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which light is man-made?",
+        "options": [
+          "bulb",
+          "sun",
+          "star",
+          "moon"
+        ],
+        "answer": "bulb",
+        "explanation": "People make bulbs.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A shadow forms when something blocks light.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Stand in the sun and see your shadow!",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "s – u – n. What word?",
+        "options": [
+          "sun",
+          "son",
+          "sin",
+          "sat"
+        ],
+        "answer": "sun",
+        "explanation": "s-u-n makes sun.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A lantern is natural light.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "People make lanterns. It is man-made.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The cup is ___ the plate (on its right side).",
+        "options": [
+          "to the right of",
+          "behind",
+          "under",
+          "inside"
+        ],
+        "answer": "to the right of",
+        "explanation": "Right side means to the right of.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

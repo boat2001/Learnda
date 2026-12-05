@@ -54,6 +54,15 @@ export const writeGuestClass = (code) => {
   try { window.localStorage.setItem(CLASS_KEY, code); } catch { /* storage is optional */ }
 };
 
+// The guest's term and school, shown in the Learn header.
+const TERM_KEY = 'learnda_guest_term';
+const SCHOOL_KEY = 'learnda_guest_school';
+
+export const readGuestTerm = () => read(TERM_KEY, null);
+export const writeGuestTerm = (term) => write(TERM_KEY, term);
+export const readGuestSchool = () => read(SCHOOL_KEY, null);
+export const writeGuestSchool = (name) => (name ? write(SCHOOL_KEY, name) : remove(SCHOOL_KEY));
+
 // ---- Completions ----------------------------------------------------------
 
 /** Every completion this guest has made, oldest first. */

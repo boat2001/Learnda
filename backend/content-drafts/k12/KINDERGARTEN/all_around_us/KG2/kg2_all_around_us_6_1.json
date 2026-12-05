@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:39.796Z"
+    "generated_at": "2026-12-04T02:11:27.699Z"
   },
   "generated": {
     "lesson": {
@@ -118,6 +118,88 @@
         "to the right",
         "to the left"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one breathes?",
+        "options": [
+          "fish",
+          "stone",
+          "pencil",
+          "chair"
+        ],
+        "answer": "fish",
+        "explanation": "A fish is living. It breathes in water.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Living things can have young ones.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Hens have chicks; goats have kids.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one is non-living?",
+        "options": [
+          "car",
+          "tree",
+          "cat",
+          "baby"
+        ],
+        "answer": "car",
+        "explanation": "A car does not grow or breathe.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "The ball is ___ the box (at the back).",
+        "options": [
+          "behind",
+          "in front of",
+          "on top of",
+          "inside"
+        ],
+        "answer": "behind",
+        "explanation": "Behind means at the back.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A table eats food.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "A table is non-living.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one grows?",
+        "options": [
+          "a mango tree",
+          "a bucket",
+          "a shoe",
+          "a radio"
+        ],
+        "answer": "a mango tree",
+        "explanation": "Trees are living and grow.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

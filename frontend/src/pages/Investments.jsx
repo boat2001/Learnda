@@ -155,7 +155,9 @@ export default function Investments() {
           {HIGHLIGHTS.map((item) => <li key={item.title}><strong>{item.title}:</strong> {item.body}</li>)}
         </ul>
       </details>
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/partnerships" icon="partnership" title="Explore partnerships" description="Prefer to collaborate? Find a way to work together." />
+      </section>
     </div>
   );
 }

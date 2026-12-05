@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T00:59:07.565Z"
+    "generated_at": "2026-12-04T02:11:47.543Z"
   },
   "generated": {
     "lesson": {
@@ -117,6 +117,88 @@
         "split",
         "join"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Your friend dislikes okra. You should…",
+        "options": [
+          "respect that",
+          "laugh at them",
+          "force them to eat it",
+          "shout"
+        ],
+        "answer": "respect that",
+        "explanation": "People like different things.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "It is okay for friends to like different things.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "We are all different.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Split 6 into 3 and…",
+        "options": [
+          "3",
+          "2",
+          "4",
+          "6"
+        ],
+        "answer": "3",
+        "explanation": "3 and 3 make 6.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which letter makes the /m/ sound?",
+        "options": [
+          "m",
+          "s",
+          "t",
+          "b"
+        ],
+        "answer": "m",
+        "explanation": "m says /m/.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Honesty means telling the truth.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Honest people tell the truth.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Join 4 and 4. How many?",
+        "options": [
+          "8",
+          "6",
+          "9",
+          "7"
+        ],
+        "answer": "8",
+        "explanation": "4 + 4 = 8.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

@@ -18,6 +18,7 @@ import {
   LEVEL_GROUP_LABELS,
   getLevelGroup,
 } from '../../constants/education';
+import SchoolAndTermFields from './SchoolAndTermFields';
 import './ClassPlacementPrompt.css';
 
 const GROUP_ORDER = [
@@ -27,15 +28,22 @@ const GROUP_ORDER = [
   LEVEL_GROUPS.SHS,
 ];
 
-export default function ClassPlacementPrompt({ mode = 'class', classLevel = null, onPlaced }) {
+export default function ClassPlacementPrompt({ mode = 'class', classLevel = null, onPlaced, onCancel }) {
   const { user, checkAuth } = useAuth();
+  // 'edit' reopens the picker from the Learn header, pre-filled with the
+  // learner's current class, term and school.
+  const isEdit = mode === 'edit';
+  const current = user?.academic_profile || {};
+  const initialClass = classLevel || (isEdit ? current.class_level || null : null);
   const [accountType, setAccountType] = useState(user?.account_type || 'guardian');
   const [learnerName, setLearnerName] = useState(user?.learner_name || '');
-  const [confirmed, setConfirmed] = useState(false);
-  const [selected, setSelected] = useState(classLevel);
-  const [schoolStage, setSchoolStage] = useState(() => getLevelGroup(classLevel) || '');
-  const [pathwayId, setPathwayId] = useState(null);
-  const [isStemSchool, setIsStemSchool] = useState(false);
+  const [confirmed, setConfirmed] = useState(isEdit);
+  const [selected, setSelected] = useState(initialClass);
+  const [schoolStage, setSchoolStage] = useState(() => getLevelGroup(initialClass) || '');
+  const [term, setTerm] = useState(current.term || 'Term 1');
+  const [schoolName, setSchoolName] = useState(current.school_name || '');
+  const [pathwayId, setPathwayId] = useState(isEdit ? current.pathway_id || null : null);
+  const [isStemSchool, setIsStemSchool] = useState(isEdit ? Boolean(current.is_stem_school) : false);
   const [pathways, setPathways] = useState([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -51,8 +59,9 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
   useEffect(() => {
     if (!needsPathway) return;
     let cancelled = false;
+    // The current pathway is kept while the list reloads; the effect below
+    // drops it if the new list no longer offers it.
     setPathways([]);
-    setPathwayId(null);
     setPathwaysLoading(true);
     setPathwaysError('');
     api.subjects.getPathways({ isStemSchool })
@@ -83,6 +92,8 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
           class_level: selected,
           pathway_id: needsPathway ? pathwayId : null,
           is_stem_school: needsPathway ? isStemSchool : false,
+          term,
+          school_name: schoolName.trim() || null,
       });
       window.scrollTo({ top: 0, behavior: 'instant' });
       await checkAuth(true);
@@ -91,23 +102,26 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
       setError(err?.message || 'We could not save your class. Please try again.');
       setSaving(false);
     }
-  }, [canSubmit, selected, needsPathway, pathwayId, isStemSchool, onPlaced, accountType, learnerName, checkAuth]);
+  }, [canSubmit, selected, needsPathway, pathwayId, isStemSchool, onPlaced, accountType, learnerName, checkAuth, term, schoolName]);
 
   return (
     <div className="placement">
       <header className="placement__header">
         <span className="placement__icon" aria-hidden="true"><MdSchool /></span>
         <h1 className="placement__title">
-          {mode === 'pathway' ? 'Choose a learning area' : accountType === 'guardian' ? 'Which class is your child in?' : 'Which class are you in?'}
+          {mode === 'pathway'
+            ? 'Choose a learning area'
+            : isEdit ? 'Change class or term'
+            : accountType === 'guardian' ? 'Which class is your child in?' : 'Which class are you in?'}
         </h1>
         <p className="placement__sub">
           {mode === 'pathway'
             ? 'Your learning area decides which elective subjects you study.'
-            : 'Learn opens on your class and keeps your progress there. You can explore every other class too, and change this any time in Settings.'}
+            : 'Learn opens on this class and keeps your progress there.'}
         </p>
       </header>
 
-      {mode !== 'pathway' && !(user?.account_type === 'guardian' && user?.learner_name) && (
+      {mode !== 'pathway' && !isEdit && !(user?.account_type === 'guardian' && user?.learner_name) && (
         <fieldset className="placement__identity" disabled={saving}>
           <legend>Who is learning?</legend>
           <label className="placement__checkbox"><input type="radio" name="placement-account-type" checked={accountType === 'guardian'} onChange={() => setAccountType('guardian')} />My child, with my help</label>
@@ -118,7 +132,7 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
           </label>}
         </fieldset>
       )}
-      {mode !== 'pathway' && user?.account_type === 'guardian' && user?.learner_name && (
+      {mode !== 'pathway' && !isEdit && user?.account_type === 'guardian' && user?.learner_name && (
         <p className="placement__learner-summary">Learning for <strong>{user.learner_name}</strong>. You manage the account and sign-in.</p>
       )}
       {mode !== 'pathway' && (
@@ -132,7 +146,7 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
           {GROUP_ORDER.filter((group) => group === schoolStage).map((group) => (
             <section key={group} className="placement__group">
               <h2 className="placement__group-title">{LEVEL_GROUP_LABELS[group]}</h2>
-              <div className="placement__options">
+              <div className={`placement__options${[LEVEL_GROUPS.JHS, LEVEL_GROUPS.SHS].includes(group) ? ' placement__options--three' : ''}`}>
                 {CLASS_LEVELS_BY_GROUP[group].map((level) => (
                   <button
                     key={level.code}
@@ -148,6 +162,16 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
               </div>
             </section>
           ))}
+          {selected && (
+            <SchoolAndTermFields
+              levelGroup={selectedGroup}
+              term={term}
+              onTermChange={setTerm}
+              schoolName={schoolName}
+              onSchoolChange={setSchoolName}
+              disabled={saving}
+            />
+          )}
         </div>
       )}
 
@@ -202,14 +226,21 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
 
       {error && <p className="placement__error" role="alert">{error}</p>}
 
-      <button
-        type="button"
-        className="btn btn-primary placement__submit"
-        onClick={handleSubmit}
-        disabled={!canSubmit}
-      >
-        {saving ? 'Saving…' : 'Start learning'}
-      </button>
+      <div className="placement__actions">
+        {onCancel && (
+          <button type="button" className="btn btn-secondary" onClick={onCancel} disabled={saving}>
+            Cancel
+          </button>
+        )}
+        <button
+          type="button"
+          className="btn btn-primary placement__submit"
+          onClick={handleSubmit}
+          disabled={!canSubmit}
+        >
+          {saving ? 'Saving…' : isEdit ? 'Save' : 'Start learning'}
+        </button>
+      </div>
     </div>
   );
 }

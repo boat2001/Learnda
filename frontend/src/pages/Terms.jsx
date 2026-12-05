@@ -31,7 +31,9 @@ export default function Terms() {
         <CompactInfoList items={TERMS} />
       </section>
 
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/policies" icon="privacy" title="Privacy & child safety" description="How we look after your data." />
+      </section>
     </div>
   );
 }

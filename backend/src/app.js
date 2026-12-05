@@ -16,6 +16,8 @@ const contributionRoutes = require('./routes/contribution');
 const analyticsRoutes = require('./routes/analytics');
 const paymentRoutes = require('./routes/payment');
 const gptRoutes = require('./routes/gpt');
+const ttsRoutes = require('./routes/tts');
+const beeRoutes = require('./routes/bee');
 const revenueRoutes = require('./routes/revenue');
 const subjectsRoutes = require('./routes/subjects');
 const arenaRoutes = require('./routes/arena');
@@ -140,6 +142,8 @@ if (config.features.enableAnalytics) {
 }
 app.use('/payment', paymentRoutes);
 app.use('/gpt', gptRoutes);
+app.use('/bee', beeRoutes);
+app.use('/tts', ttsRoutes);
 app.use('/revenue', revenueRoutes);
 app.use('/subjects', subjectsRoutes);
 app.use('/arena', arenaRoutes);
@@ -177,6 +181,8 @@ if (config.features.enableAnalytics) {
 }
 app.use('/api/payment', paymentRoutes);
 app.use('/api/gpt', gptRoutes);
+app.use('/api/tts', ttsRoutes);
+app.use('/api/bee', beeRoutes);
 app.use('/api/revenue', revenueRoutes);
 app.use('/api/subjects', subjectsRoutes);
 app.use('/api/arena', arenaRoutes);

@@ -37,7 +37,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:19:05.037Z"
+    "generated_at": "2026-12-04T02:10:59.553Z"
   },
   "generated": {
     "lesson": {
@@ -118,6 +118,88 @@
         "vaccination",
         "clinic"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one is a fruit?",
+        "options": [
+          "banana",
+          "bread",
+          "rice",
+          "fish"
+        ],
+        "answer": "banana",
+        "explanation": "A banana is a fruit.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which food helps you grow healthy?",
+        "options": [
+          "kontomire",
+          "sweets",
+          "fizzy drink",
+          "toffee"
+        ],
+        "answer": "kontomire",
+        "explanation": "Green leaves like kontomire make us strong.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Children go to the clinic for vaccinations to stay healthy.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Vaccinations protect us from sickness.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word starts with the /b/ sound?",
+        "options": [
+          "banana",
+          "mango",
+          "orange",
+          "egg"
+        ],
+        "answer": "banana",
+        "explanation": "b-b-banana!",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "An orange is a vegetable.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "An orange is a fruit.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one is a vegetable?",
+        "options": [
+          "carrot",
+          "pineapple",
+          "pawpaw",
+          "mango"
+        ],
+        "answer": "carrot",
+        "explanation": "A carrot is a vegetable.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

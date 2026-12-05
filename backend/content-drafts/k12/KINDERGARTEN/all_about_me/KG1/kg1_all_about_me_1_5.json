@@ -37,7 +37,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:19:05.538Z"
+    "generated_at": "2026-12-04T02:11:00.353Z"
   },
   "generated": {
     "lesson": {
@@ -125,6 +125,88 @@
         "box",
         "ball"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Where should rubbish go?",
+        "options": [
+          "in the bin",
+          "on the floor",
+          "in the river",
+          "under the bed"
+        ],
+        "answer": "in the bin",
+        "explanation": "Rubbish goes in the bin.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Dirty water can make mosquitoes grow.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Mosquitoes lay eggs in still, dirty water.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one is round and rolls?",
+        "options": [
+          "ball",
+          "box",
+          "book",
+          "table"
+        ],
+        "answer": "ball",
+        "explanation": "A ball is round, so it rolls.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Sweeping the classroom keeps it clean.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "We sweep to keep our room clean.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What can a dirty place give us?",
+        "options": [
+          "sickness",
+          "sweets",
+          "toys",
+          "flowers"
+        ],
+        "answer": "sickness",
+        "explanation": "Dirt and germs can make us sick.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one has flat sides and corners?",
+        "options": [
+          "box",
+          "ball",
+          "orange",
+          "egg"
+        ],
+        "answer": "box",
+        "explanation": "A box has flat sides and corners.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

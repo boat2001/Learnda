@@ -34,7 +34,9 @@ export default function Schools() {
         </article>)}
       </div>
       {!filtered.length && <p className="academic-note">No schools match. Deselect the filters to show all schools.</p>}
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/partnerships" icon="partnership" title="Add Your School" />
+      </section>
     </div>
   );
 }
@@ -54,8 +56,10 @@ export function SchoolProfile() {
         <div className="academic-sources">{school.sources.map(source => <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>)}</div>
         <p className="school-card__levels">Information checked {SCHOOL_PROFILE_REVIEW_DATE}.</p>
       </section>
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/schools" icon="manual" title="All Schools" />
       <RelatedPageLink to={`/contact?topic=${encodeURIComponent(`School profile: ${school.name}`)}`} icon="contact" title="Suggest a Correction" />
+      </section>
     </div>
   );
 }

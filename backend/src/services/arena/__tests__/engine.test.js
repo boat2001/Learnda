@@ -155,3 +155,49 @@ describe('dates, names and codes', () => {
     expect(engine.isChallengeCode('ABC10O')).toBe(false);
   });
 });
+
+describe('Kindergarten gentle scoring', () => {
+  it('gives one star per right answer, nothing else', () => {
+    expect(engine.isGentleClass('KG1')).toBe(true);
+    expect(engine.isGentleClass('B1')).toBe(false);
+    const right = engine.scoreAnswer({ round: 'speed', correct: true, elapsedMs: 100, timeLimitSeconds: 10, streakBefore: 4, gentle: true });
+    expect(right.points).toBe(1);
+    expect(right.speedBonus).toBe(0);
+    const wrong = engine.scoreAnswer({ round: 'true_false', correct: false, elapsedMs: 100, timeLimitSeconds: 10, gentle: true });
+    expect(wrong.points).toBe(0); // no penalty
+    const slow = engine.scoreAnswer({ round: 'general', correct: true, elapsedMs: 60000, timeLimitSeconds: 10, gentle: true });
+    expect(slow.points).toBe(1); // play, not a race
+  });
+
+  it('earns XP per star', () => {
+    expect(engine.xpForMatch({ score: 0, mode: 'training', class_level_code: 'KG2' })).toBe(10);
+    expect(engine.xpForMatch({ score: 10, mode: 'daily', class_level_code: 'KG2' })).toBe(40);
+  });
+});
+
+describe('live finals clock', () => {
+  const startsAt = '2026-12-04T16:00:00Z';
+  const at = (iso) => engine.livePhase({ startsAt, count: 10, now: new Date(iso) });
+  const step = engine.LIVE.questionSeconds + engine.LIVE.revealSeconds;
+
+  it('moves upcoming → lobby → question → reveal → finished', () => {
+    expect(at('2026-12-04T15:50:00Z').phase).toBe('upcoming');
+    expect(at('2026-12-04T15:59:30Z')).toMatchObject({ phase: 'lobby', remainingMs: 30000 });
+    expect(at('2026-12-04T16:00:05Z')).toMatchObject({ phase: 'question', index: 0, elapsedMs: 5000 });
+    expect(at(new Date(Date.parse(startsAt) + (engine.LIVE.questionSeconds + 1) * 1000).toISOString())).toMatchObject({ phase: 'reveal', index: 0 });
+    expect(at(new Date(Date.parse(startsAt) + step * 1000 + 1000).toISOString())).toMatchObject({ phase: 'question', index: 1 });
+    expect(at(new Date(Date.parse(startsAt) + step * 10 * 1000).toISOString()).phase).toBe('finished');
+  });
+
+  it('gives Kindergarten longer to answer', () => {
+    const kg = engine.livePhase({ startsAt, count: 10, gentle: true, now: new Date(Date.parse(startsAt) + (engine.LIVE.questionSeconds + 1) * 1000) });
+    expect(kg).toMatchObject({ phase: 'question', index: 0 });
+  });
+
+  it('shows the running final, else the next scheduled one', () => {
+    expect(engine.currentLiveStart({ now: new Date('2026-12-04T15:59:00Z') }).toISOString()).toBe('2026-12-04T16:00:00.000Z');
+    expect(engine.currentLiveStart({ now: new Date('2026-12-04T16:02:00Z') }).toISOString()).toBe('2026-12-04T16:00:00.000Z');
+    expect(engine.currentLiveStart({ now: new Date('2026-12-04T17:00:00Z') }).toISOString()).toBe('2026-12-04T19:00:00.000Z');
+    expect(engine.currentLiveStart({ now: new Date('2026-12-04T21:00:00Z') }).toISOString()).toBe('2026-12-05T16:00:00.000Z');
+  });
+});

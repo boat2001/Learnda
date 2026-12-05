@@ -57,8 +57,10 @@ export default function Policies() {
         <CompactInfoList items={COOKIE_SECTIONS} />
       </section>
 
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/contact?topic=Privacy%20and%20data" icon="contact" title="Questions about your data?" description="Write to the team." />
       <RelatedPageLink to="/child-safety" icon="kids" title="Child safety" description="Simple steps for learning safely together." />
+      </section>
     </div>
   );
 }

@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T00:59:10.692Z"
+    "generated_at": "2026-12-04T02:11:50.784Z"
   },
   "generated": {
     "lesson": {
@@ -112,6 +112,88 @@
         "neighbour",
         "friends"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Your neighbour has a different religion. You should…",
+        "options": [
+          "be kind",
+          "be rude",
+          "laugh",
+          "stay away"
+        ],
+        "answer": "be kind",
+        "explanation": "We respect every belief.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Christians, Muslims and others can be good friends.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Friendship is for everyone.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which festival do Muslims celebrate?",
+        "options": [
+          "Eid",
+          "Christmas",
+          "Easter",
+          "Homowo only"
+        ],
+        "answer": "Eid",
+        "explanation": "Muslims celebrate Eid.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which festival do Christians celebrate?",
+        "options": [
+          "Christmas",
+          "Eid",
+          "Ramadan",
+          "Damba"
+        ],
+        "answer": "Christmas",
+        "explanation": "Christians celebrate Christmas.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "We should laugh at people who pray differently.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Respect how others worship.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What comes next? 🌙 ⭐ 🌙 ⭐ 🌙 …",
+        "options": [
+          "⭐",
+          "🌙",
+          "☀️",
+          "🌧️"
+        ],
+        "answer": "⭐",
+        "explanation": "Moon, star… star is next!",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

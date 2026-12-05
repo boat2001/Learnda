@@ -44,6 +44,9 @@
    practice session) opt out of the cap. */
 .content-wrapper:has(> .is-full-bleed) { max-width: none; }
 
+/* Keep pages with their own width cap balanced inside the shared gutter. */
+.content-wrapper > :not(.is-full-bleed) { margin-inline: auto; }
+
 /* Loading state */
 .app-loading {
   display: flex;

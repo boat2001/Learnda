@@ -75,12 +75,19 @@
     },
     {
       "id": "M13",
-      "title": "Ghanaian languages",
-      "goal": "Ghanaian Language content for Primary, JHS and SHS.",
-      "blocked_by": "Choosing which languages to write first (e.g. Asante Twi, Ewe, Ga, Dagbani, Fante) and confirming each orthography.",
+      "title": "Asante Twi (Primary and JHS)",
+      "goal": "Ghanaian Language content in Asante Twi for B1–B6 and JHS1–JHS3, in standard Akan orthography. Bilingual: English-led in B1–B3, mostly Twi in B4–B6, Twi in JHS.",
       "scope": [
         { "level": "PRIMARY", "subjects": ["ghanaian_language"] },
-        { "level": "JHS", "subjects": ["ghanaian_language"] },
+        { "level": "JHS", "subjects": ["ghanaian_language"] }
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "Ghanaian languages: SHS and other languages",
+      "goal": "SHS Ghanaian Languages, Kindergarten Twi, and languages other than Asante Twi.",
+      "blocked_by": "Choosing the next languages and confirming each orthography. A second language needs its own topic ids, because today all languages would share one id per topic.",
+      "scope": [
         { "level": "SHS", "subjects": ["ghanaian_languages"] }
       ]
     }

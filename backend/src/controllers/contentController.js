@@ -598,6 +598,9 @@ module.exports = {
       }
     }
 
+    if (row.content_type === 'lesson') {
+      payload.metadata = require('../services/lessonHierarchy').withLessonHierarchy(payload.metadata);
+    }
     let contentBody = payload.body || payload.metadata?.body || payload.metadata?.content || payload.description || '';
     const lessonDocument = payload.lesson_document || payload.metadata?.lesson_document || payload.metadata?.lesson_payload || null;
     if (lessonDocument && typeof lessonDocument === 'object') {

@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T00:58:55.360Z"
+    "generated_at": "2026-12-04T02:11:25.949Z"
   },
   "generated": {
     "lesson": {
@@ -114,6 +114,88 @@
         "triangle",
         "square"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which thing is unsafe to play with?",
+        "options": [
+          "broken glass",
+          "a ball",
+          "a doll",
+          "a book"
+        ],
+        "answer": "broken glass",
+        "explanation": "Broken glass can cut you.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "It is safe to play near an open gutter.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "You can fall in. Play somewhere safe.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which shape has 3 sides?",
+        "options": [
+          "triangle",
+          "square",
+          "circle",
+          "oval"
+        ],
+        "answer": "triangle",
+        "explanation": "A triangle has 3 sides.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "c – a – t. What word is that?",
+        "options": [
+          "cat",
+          "cup",
+          "cot",
+          "cut"
+        ],
+        "answer": "cat",
+        "explanation": "c-a-t makes cat.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A square has 4 sides.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Count them: 1, 2, 3, 4.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which one is safe to touch?",
+        "options": [
+          "a teddy bear",
+          "a hot iron",
+          "a socket",
+          "a knife"
+        ],
+        "answer": "a teddy bear",
+        "explanation": "Hot irons, sockets and knives can hurt you.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

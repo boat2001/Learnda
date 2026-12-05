@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:56.607Z"
+    "generated_at": "2026-12-04T02:11:32.719Z"
   },
   "generated": {
     "lesson": {
@@ -115,6 +115,88 @@
         "length",
         "breadth"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which soil is best for a garden?",
+        "options": [
+          "loamy",
+          "sandy",
+          "stony",
+          "clay only"
+        ],
+        "answer": "loamy",
+        "explanation": "Loamy soil holds water and food for plants.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Change the first sound: hat → c__",
+        "options": [
+          "cat",
+          "hot",
+          "hit",
+          "hut"
+        ],
+        "answer": "cat",
+        "explanation": "Change h to c: cat!",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "We can measure a garden bed with our steps.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Count your steps along the bed.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many words? 'I dig the soil.'",
+        "options": [
+          "4",
+          "2",
+          "3",
+          "6"
+        ],
+        "answer": "4",
+        "explanation": "I – dig – the – soil: 4 words.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Water stays a long time in sandy soil.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Water drains fast in sandy soil.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Change the first sound: pot → h__",
+        "options": [
+          "hot",
+          "pit",
+          "pat",
+          "top"
+        ],
+        "answer": "hot",
+        "explanation": "Change p to h: hot!",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

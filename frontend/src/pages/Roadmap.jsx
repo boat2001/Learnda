@@ -12,6 +12,7 @@ import {
 } from 'react-icons/fi';
 import api from '../services/api';
 import PageHeader from '../components/common/PageHeader';
+import RelatedPageLink from '../components/common/RelatedPageLink';
 import SectionHeadingIcon from '../components/common/SectionHeadingIcon';
 import './SharedPages.css';
 import './Roadmap.css';
@@ -444,49 +445,10 @@ export default function Roadmap() {
         </p>
       </section>
 
-      <section className="page-section rm-cards">
-        <div className="info-card">
-          <h3>Contribute funds to support the vision</h3>
-          <p>
-            Every contribution helps us build the learning infrastructure Africa's students deserve.
-            No amount is too small — your support keeps this mission alive.
-          </p>
-          <button
-            className="btn btn-primary"
-            type="button"
-            onClick={() => navigate('/contribute')}
-          >
-            Contribute funds
-          </button>
-        </div>
-        <div className="info-card">
-          <h3>Join the revolution</h3>
-          <p>
-            Contribute your skills, spread the word, or become part of the team building this
-            platform. The movement needs people like you.
-          </p>
-          <button
-            className="btn btn-secondary"
-            type="button"
-            onClick={() => navigate('/contribute')}
-          >
-            Get involved
-          </button>
-        </div>
-        <div className="info-card">
-          <h3>Shape what comes next</h3>
-          <p>
-            Have an idea that would reduce friction in your study routine? Suggest it directly to
-            the team.
-          </p>
-          <button
-            className="btn btn-secondary"
-            type="button"
-            onClick={() => navigate('/feature-requests')}
-          >
-            Suggest a feature
-          </button>
-        </div>
+      <section className="related-page-links" aria-label="Explore more">
+        <RelatedPageLink to="/contribute" icon="support" title="Support the mission" description="Every contribution helps Learnda grow." />
+        <RelatedPageLink to="/contribute" icon="join" title="Get involved" description="Support the people building Learnda." />
+        <RelatedPageLink to="/feature-requests" icon="idea" title="Suggest a feature" description="Help shape what comes next." />
       </section>
     </div>
   );

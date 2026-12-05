@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:19:06.017Z"
+    "generated_at": "2026-12-04T02:11:01.349Z"
   },
   "generated": {
     "lesson": {
@@ -117,6 +117,86 @@
         "road",
         "electric"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which thing at home is sharp?",
+        "options": [
+          "knife",
+          "pillow",
+          "cup",
+          "sock"
+        ],
+        "answer": "knife",
+        "explanation": "A knife is sharp. Only grown-ups use it.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "We should play with electric sockets.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Sockets are dangerous. Never touch them.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Before crossing the road, you should…",
+        "options": [
+          "look left and right",
+          "run fast",
+          "close your eyes",
+          "dance"
+        ],
+        "answer": "look left and right",
+        "explanation": "Look both ways and hold a grown-up's hand.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "If a stranger calls you, go with them.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Say no, and tell a grown-up you trust.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who should hold your hand when you cross the road?",
+        "options": [
+          "a grown-up you trust",
+          "a goat",
+          "a stranger",
+          "nobody"
+        ],
+        "answer": "a grown-up you trust",
+        "explanation": "A trusted grown-up keeps you safe.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Fire can burn us.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Stay away from fire.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

@@ -31,6 +31,7 @@ const {
 } = require('../config/educationStructure');
 
 const { LearningUnit, LearningPathway, AcademicProfile, Lesson } = models;
+const { loadClassProgress, summarizeLessonProgress } = require('../services/lessonProgress');
 
 /**
  * What a level group calls its teachable units, for UI copy (§9).
@@ -94,16 +95,23 @@ const loadSubjectRequest = async (req, res) => {
     res.status(400).json({ success: false, error: requested.error });
     return null;
   }
-  const unit = await findLearningUnitBySlug(models, req.params.slug);
+  const profile = await loadPlacement(req);
+  const home = resolvePlacement(profile);
+  const homeClassLevel = home?.classLevel || null;
+  const targetClass = requested.classLevel || homeClassLevel;
+  const unit = await findLearningUnitBySlug(models, req.params.slug, targetClass);
   if (!unit) {
     res.status(404).json({ success: false, error: 'Subject not found' });
     return null;
   }
-  const home = resolvePlacement(await loadPlacement(req));
-  const homeClassLevel = home?.classLevel || null;
+  if (targetClass && !unit.isTaughtAt(targetClass)) {
+    res.status(404).json({ success: false, error: 'Subject is not taught in this class' });
+    return null;
+  }
   return {
     unit,
     homeClassLevel,
+    term: profile?.term || null,
     classLevel: requested.classLevel || defaultClassFor(unit, homeClassLevel),
   };
 };
@@ -150,10 +158,13 @@ router.get('/', optionalAuth, async (req, res) => {
       attributes: ['id'],
     });
 
+    const progress = req.user?.id && isHome
+      ? await loadClassProgress(models, req.user.id, target, units.map((u) => u.id)) : null;
     return res.json({
       success: true,
       data: {
-        subjects: units.map((u) => serializeUnit(u, target)),
+        subjects: units.map((u) => ({ ...serializeUnit(u, target), ...(progress ? { progress: progress.subjects.get(u.id)?.percentage || 0 } : {}) })),
+        learning_progress: progress?.overall || null,
         content_ready: Boolean(publishedLesson),
         // SHS pathway groups ("choose 3 of these"): only for the learner's own SHS class.
         groups: isHome && levelGroup === LEVEL_GROUPS.SHS ? groupUnitsByRuleGroup(units) : null,
@@ -167,6 +178,9 @@ router.get('/', optionalAuth, async (req, res) => {
         learning_type: getLearningType(target),
         unit_noun: unitNounFor(levelGroup),
         pathway_id: isHome ? home.pathwayId : null,
+        // The learner's own term and school, for the Learn header.
+        term: profile?.term || null,
+        school_name: profile?.metadata?.school_name || null,
         needs_class_placement: false,
         needs_class_selection: false,
         needs_pathway: isHome && reason === 'no_pathway_selected',
@@ -246,6 +260,7 @@ router.get('/:slug', optionalAuth, async (req, res) => {
         subject: serializeUnit(unit, classLevel),
         home_class_level: homeClassLevel,
         default_class_level: defaultClassFor(unit, homeClassLevel),
+        term: ctx.term,
         class_levels: getClassLevelAccessMap(homeClassLevel)
           .filter((l) => unit.isTaughtAt(l.code)),
       },
@@ -275,12 +290,19 @@ router.get('/:slug/lessons', optionalAuth, async (req, res) => {
       },
       order: [['lesson_number', 'ASC']],
     });
+    const engagements = req.user?.id && lessons.length ? await models.ContentEngagement.findAll({
+      where: { user_id: req.user.id, content_id: lessons.map((lesson) => lesson.id) },
+      attributes: ['content_id', 'action', 'progress_percentage', 'metadata'], raw: true,
+    }) : [];
 
     return res.json({
       success: true,
       data: {
         subject: serializeUnit(unit, classLevel),
-        lessons,
+        lessons: lessons.map((lesson) => {
+          const progress = summarizeLessonProgress([lesson], engagements);
+          return { ...lesson.toJSON(), progress: progress.percentage, completed: progress.completed === 1 };
+        }),
         class_level: classLevel,
         access: getAccessMode(homeClassLevel, classLevel),
       },

@@ -121,10 +121,10 @@ export default function GuestHome() {
           </p>
           <div className="landing-hero__actions">
             <button type="button" className="btn btn-primary btn-lg" onClick={() => openAuth('register')}>
-              Start learning free <MdArrowForward aria-hidden="true" />
+              Register to start learning <MdArrowForward aria-hidden="true" />
             </button>
             <button type="button" className="btn btn-secondary btn-lg" onClick={() => openAuth('login')}>
-              I already have an account
+              Log in to continue learning
             </button>
           </div>
           <p className="landing-hero__note">Free to join. A parent can set it up in two minutes.</p>
@@ -207,7 +207,7 @@ export default function GuestHome() {
         <p>Pick your class and start your first lesson today.</p>
         <div className="landing-cta__actions">
           <button type="button" className="btn btn-accent btn-lg" onClick={() => openAuth('register')}>
-            Start learning free <MdArrowForward aria-hidden="true" />
+            Register to start learning <MdArrowForward aria-hidden="true" />
           </button>
           <Link to="/user-manual" className="landing-cta__link">How Learnda works</Link>
         </div>

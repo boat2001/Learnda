@@ -1,29 +1,54 @@
 // The lesson player's visual vocabulary, borrowed from a Ghanaian classroom
-// rather than an app store: a string of beads for progress, the teacher's red
+// rather than an app store: a kente strip and the Learnda bee for progress, the teacher's red
 // pen tick, a rubber stamp, tally marks for a run of right answers, and
 // stickers for Kindergarten.
 
-const BEAD_COLOURS = ['var(--brand-amber)', 'var(--brand-green)', 'var(--brand-orange)', 'var(--brand-blue)'];
-
-/** Progress as a string of beads. Checks are square beads so learners can see a question coming. */
-export function BeadTrail({ steps, index, results = {} }) {
-  const shown = steps.filter((s) => s.kind !== 'intro' && s.kind !== 'kg-intro');
-  const offset = steps.length - shown.length;
+/** The Learnda bee, small enough to ride along the progress strip. */
+export function Bee({ size = 34 }) {
   return (
-    <ol className="lp-beads" aria-label={`Step ${Math.max(1, index - offset + 1)} of ${shown.length}`}>
-      {shown.map((step, i) => {
-        const at = i + offset;
-        const state = at < index ? 'done' : at === index ? 'now' : 'todo';
-        const missed = step.kind === 'check' && results[step.id] && !results[step.id].correct;
-        return (
-          <li
-            key={step.id || `${step.kind}-${i}`}
-            className={`lp-bead lp-bead--${state}${step.kind === 'check' ? ' lp-bead--check' : ''}${missed ? ' lp-bead--missed' : ''}`}
-            style={{ '--bead': BEAD_COLOURS[i % BEAD_COLOURS.length] }}
-          />
-        );
-      })}
-    </ol>
+    <svg className="lp-bee" width={size} height={size * 0.85} viewBox="0 0 40 34" aria-hidden="true">
+      <g className="lp-bee__wings">
+        <ellipse cx="13" cy="9" rx="5" ry="8" transform="rotate(-35 13 9)" fill="var(--brand-orange)" />
+        <ellipse cx="11" cy="16" rx="4" ry="6" transform="rotate(-65 11 16)" fill="var(--brand-green)" />
+        <ellipse cx="25" cy="8" rx="5" ry="8" transform="rotate(35 25 8)" fill="var(--brand-amber)" />
+        <ellipse cx="28" cy="15" rx="4" ry="6" transform="rotate(65 28 15)" fill="var(--brand-blue)" />
+      </g>
+      <ellipse cx="20" cy="22" rx="10" ry="9" fill="var(--brand-amber)" stroke="var(--brand-navy)" strokeWidth="2" />
+      <path d="M12 20q8 4 16 0M13 25q7 4 14 0" fill="none" stroke="var(--brand-navy)" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="29" cy="19" r="1.6" fill="var(--brand-navy)" />
+    </svg>
+  );
+}
+
+/**
+ * Progress as a strip of kente that weaves itself as the learner goes, with
+ * the bee flying at its front edge. Every reached step is a stitch the
+ * learner can jump back to.
+ */
+export function ProgressTrail({ count, index, furthest, labelFor, onJump, locked }) {
+  const percent = count > 1 ? (index / (count - 1)) * 100 : 0;
+  return (
+    <nav className="lp-trail" aria-label="Lesson progress">
+      <div className="lp-trail__track">
+        <div className="lp-trail__fill" style={{ width: `${percent}%` }} />
+        <ol className="lp-trail__stitches">
+          {Array.from({ length: count }).map((_, i) => (
+            <li key={i}>
+              <button
+                type="button"
+                className={i <= index ? 'is-woven' : ''}
+                disabled={i > furthest || locked(i) || i === index}
+                aria-current={i === index ? 'step' : undefined}
+                aria-label={`${i + 1}. ${labelFor(i)}`}
+                title={labelFor(i)}
+                onClick={() => onJump(i)}
+              />
+            </li>
+          ))}
+        </ol>
+        <span className="lp-trail__bee" style={{ left: `${percent}%`, transform: `translateX(-${percent}%)` }}><Bee size={30} /></span>
+      </div>
+    </nav>
   );
 }
 

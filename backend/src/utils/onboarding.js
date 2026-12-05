@@ -52,6 +52,8 @@ const getStructuredAcademicProfile = (user) => {
     pathway_id: profile?.pathway_id || null,
     is_stem_school: Boolean(profile?.is_stem_school),
     guardian_user_id: profile?.guardian_user_id || null,
+    // Kept in metadata: a display label only, never used for content access.
+    school_name: typeof metadata.school_name === 'string' ? metadata.school_name : null,
     metadata
   };
 };

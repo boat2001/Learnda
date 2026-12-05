@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube, FaWhatsapp } from "react-icons/fa6";
-import { FiArrowUp, FiInfo, FiBookOpen, FiDownload, FiUsers, FiMail, FiAlertCircle, FiShield, FiSmile, FiFileText, FiGrid, FiHome } from "react-icons/fi";
+import { FiArrowUp, FiInfo, FiBookOpen, FiDownload, FiUsers, FiMail, FiAlertCircle, FiShield, FiSmile, FiFileText, FiGrid, FiHome, FiMap, FiTarget, FiCheckSquare, FiMessageSquare, FiHeart, FiEye } from "react-icons/fi";
 import "./Footer.css";
 import PlatformRating from './PlatformRating';
 
@@ -17,6 +17,8 @@ const LINK_GROUPS = [
       { to: "/about", label: "About Us", Icon: FiInfo },
       { to: "/user-manual", label: "User Guide", Icon: FiBookOpen },
       { to: "/download", label: "Get the App", Icon: FiDownload },
+      { to: "/team", label: "Our Team", Icon: FiUsers },
+      { to: "/roadmap", label: "Roadmap", Icon: FiMap },
     ],
   },
   {
@@ -25,6 +27,8 @@ const LINK_GROUPS = [
       { to: "/curriculums", label: "Curricula", Icon: FiGrid },
       { to: "/schools", label: "Schools", Icon: FiHome },
       { to: "/education-policies", label: "GES & MoE", Icon: FiFileText },
+      { to: "/study-tips", label: "Study Tips", Icon: FiTarget },
+      { to: "/exam-preparation", label: "Exam Prep", Icon: FiCheckSquare },
     ],
   },
   {
@@ -33,6 +37,8 @@ const LINK_GROUPS = [
       { to: "/partnerships", label: "Partnerships", Icon: FiUsers },
       { to: "/contact", label: "Contact Us", Icon: FiMail },
       { to: "/report", label: "Report an Issue", Icon: FiAlertCircle },
+      { to: "/feature-requests", label: "Suggestions", Icon: FiMessageSquare },
+      { to: "/contribute", label: "Contribute", Icon: FiHeart },
     ],
   },
   {
@@ -41,6 +47,8 @@ const LINK_GROUPS = [
       { to: "/privacy", label: "Privacy", Icon: FiShield },
       { to: "/child-safety", label: "Child Safety", Icon: FiSmile },
       { to: "/terms", label: "Terms of Use", Icon: FiFileText },
+      { to: "/community-guidelines", label: "Community Rules", Icon: FiUsers },
+      { to: "/accessibility", label: "Accessibility", Icon: FiEye },
     ],
   },
 ];

@@ -129,10 +129,16 @@ function isPlayable(question) {
  * and the streak after this answer. No answer (the clock ran out on the
  * learner's screen) scores like a late one: nothing, and no penalty.
  */
-function scoreAnswer({ round, correct, answered = true, elapsedMs, timeLimitSeconds, streakBefore = 0 }) {
+function scoreAnswer({ round, correct, answered = true, elapsedMs, timeLimitSeconds, streakBefore = 0, gentle = false }) {
   const rules = ROUNDS[round] || ROUNDS.general;
   const limitMs = Math.max(1, timeLimitSeconds) * 1000;
   const timedOut = !answered || elapsedMs > limitMs + GRACE_MS;
+  // Kindergarten: one star per right answer. No penalties, no speed or streak
+  // bonuses, and a slow answer still counts – it is play, not a race.
+  if (gentle) {
+    const right = answered && correct;
+    return { points: right ? 1 : 0, correct: right, timedOut: !answered, streak: right ? streakBefore + 1 : 0, speedBonus: 0, streakBonus: 0 };
+  }
   if (timedOut || !correct) {
     // Running out of time is not a wrong call, so it costs nothing.
     return { points: timedOut || !rules.penalty ? 0 : -rules.penalty, correct: false, timedOut, streak: 0, speedBonus: 0, streakBonus: 0 };
@@ -145,9 +151,79 @@ function scoreAnswer({ round, correct, answered = true, elapsedMs, timeLimitSeco
 }
 
 /** XP a finished match earns towards the learner's level. */
-function xpForMatch({ score, mode }) {
+function xpForMatch({ score, mode, class_level_code: classLevel }) {
+  // Kindergarten scores are stars (0–10), so they earn a flat amount per star.
+  if (isGentleClass(classLevel)) return Math.min(40, 10 + Math.max(0, score) * 3);
   const xp = Math.min(60, 10 + Math.round(Math.max(0, score) / 25));
   return mode === 'daily' ? xp + 20 : xp;
+}
+
+/** Kindergarten plays the gentle way: stars, no penalties, no ranks. */
+const isGentleClass = (classLevel) => /^KG\d$/.test(String(classLevel || ''));
+
+// ---------------------------------------------------------------------------
+// Live finals: scheduled class tournaments where everyone answers the same
+// question at the same moment. The phase is worked out from the clock alone,
+// so no background worker is needed (the API runs on serverless functions).
+// ---------------------------------------------------------------------------
+
+const LIVE = {
+  // Two finals a day per class, in Ghana time (UTC): after school and evening.
+  slotsUtc: [16, 19],
+  lobbySeconds: 120,
+  questionSeconds: 20,
+  gentleQuestionSeconds: 30,
+  revealSeconds: 8,
+  questions: 10,
+};
+
+/** The scheduled starts of today's and tomorrow's finals, earliest first. */
+function liveStarts(now = new Date()) {
+  const today = startOfDay(now);
+  const starts = [];
+  for (const offset of [-1, 0, 1]) {
+    for (const hour of LIVE.slotsUtc) {
+      const start = new Date(today);
+      start.setUTCDate(start.getUTCDate() + offset);
+      start.setUTCHours(hour, 0, 0, 0);
+      starts.push(start);
+    }
+  }
+  return starts;
+}
+
+const liveQuestionSeconds = (gentle) => (gentle ? LIVE.gentleQuestionSeconds : LIVE.questionSeconds);
+const liveStepMs = (gentle) => (liveQuestionSeconds(gentle) + LIVE.revealSeconds) * 1000;
+const liveDurationMs = (count, gentle) => count * liveStepMs(gentle);
+
+/**
+ * Where a live final is at `now`:
+ *   upcoming (more than the lobby time away) | lobby | question | reveal | finished
+ * with the current question index and the ms left in this phase.
+ */
+function livePhase({ startsAt, count, gentle = false, now = new Date() }) {
+  const start = new Date(startsAt).getTime();
+  const t = now.getTime() - start;
+  if (t < -LIVE.lobbySeconds * 1000) return { phase: 'upcoming', index: null, remainingMs: -t };
+  if (t < 0) return { phase: 'lobby', index: null, remainingMs: -t };
+  const step = liveStepMs(gentle);
+  const index = Math.floor(t / step);
+  if (index >= count) return { phase: 'finished', index: count, remainingMs: 0 };
+  const within = t - index * step;
+  const questionMs = liveQuestionSeconds(gentle) * 1000;
+  return within < questionMs
+    ? { phase: 'question', index, remainingMs: questionMs - within, elapsedMs: within }
+    : { phase: 'reveal', index, remainingMs: step - within };
+}
+
+/** The final to show for a class right now: a running one, else the next. */
+function currentLiveStart({ now = new Date(), count = LIVE.questions, gentle = false } = {}) {
+  const starts = liveStarts(now);
+  const running = starts.find((start) => {
+    const { phase } = livePhase({ startsAt: start, count, gentle, now });
+    return phase === 'lobby' || phase === 'question' || phase === 'reveal';
+  });
+  return running || starts.find((start) => start.getTime() > now.getTime());
 }
 
 // ---------------------------------------------------------------------------
@@ -287,6 +363,13 @@ module.exports = {
   isPlayable,
   scoreAnswer,
   xpForMatch,
+  isGentleClass,
+  LIVE,
+  liveStarts,
+  liveQuestionSeconds,
+  liveDurationMs,
+  livePhase,
+  currentLiveStart,
   seededRandom,
   pickItems,
   optionOrder,

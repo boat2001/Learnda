@@ -34,7 +34,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T00:58:56.905Z"
+    "generated_at": "2026-12-04T02:11:26.742Z"
   },
   "generated": {
     "lesson": {
@@ -115,6 +115,88 @@
         "equal to",
         "longer"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Where is the safest place to cross the road?",
+        "options": [
+          "zebra crossing",
+          "between cars",
+          "in a bend",
+          "anywhere"
+        ],
+        "answer": "zebra crossing",
+        "explanation": "Cross at the black-and-white zebra crossing.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which traffic light means stop?",
+        "options": [
+          "red",
+          "green",
+          "blue",
+          "pink"
+        ],
+        "answer": "red",
+        "explanation": "Red means stop. Green means go.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "If a stranger offers you sweets, take them.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Say no and tell a trusted adult.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which group has more?",
+        "options": [
+          "🥭🥭🥭🥭",
+          "🥭🥭",
+          "🥭",
+          "🥭🥭🥭"
+        ],
+        "answer": "🥭🥭🥭🥭",
+        "explanation": "Four is more than three, two or one.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A teacher or parent is a trusted adult.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Trusted adults keep you safe.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is longer?",
+        "options": [
+          "a bus",
+          "a cup",
+          "a spoon",
+          "a shoe"
+        ],
+        "answer": "a bus",
+        "explanation": "A bus is very long!",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

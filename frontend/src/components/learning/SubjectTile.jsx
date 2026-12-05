@@ -19,7 +19,7 @@ const clampPercent = (value) => {
 export default function SubjectTile({ subject, mode = 'visual', showProgress = true, badge = null, to }) {
   const { icon: Icon } = getSubjectVisual(subject.slug);
   const progress = showProgress ? clampPercent(subject.progress ?? subject.progress_percent) : null;
-  const href = to || `/learn/${subject.slug}`;
+  const href = to || `/learn/${subject.slug}${subject.class_level ? `?class=${encodeURIComponent(subject.class_level)}` : ''}`;
 
   return (
     <article className={`subject-tile subject-tile--${mode}`} style={subjectColorVars(subject.slug)}>

@@ -8,16 +8,17 @@ const icons = {
 };
 
 // "Where next?" card at the bottom of an info page.
-export default function RelatedPageLink({ to, title, description, icon = 'idea' }) {
+export default function RelatedPageLink({ to, title, description, icon = 'idea', onClick }) {
   const Icon = icons[icon] || FiZap;
+  const Card = to ? Link : 'button';
   return (
-    <Link to={to} className="related-page-link">
+    <Card {...(to ? { to } : { type: 'button' })} onClick={onClick} className="related-page-link">
       <span className="related-page-link__icon" aria-hidden="true"><Icon /></span>
       <span className="related-page-link__copy">
         <span className="related-page-link__title">{title}</span>
         {description && <span className="related-page-link__description">{description}</span>}
       </span>
       <FiArrowUpRight className="related-page-link__arrow" aria-hidden="true" />
-    </Link>
+    </Card>
   );
 }

@@ -1,6 +1,6 @@
 /**
  * Short UI feedback tones (Web Audio API). No external assets.
- * Respects prefers-reduced-motion and optional user mute (localStorage + saved preferences).
+ * Respects the user's sound preference independently of motion preferences.
  */
 
 const STORAGE_KEY = 'learnda_ui_sounds_enabled';
@@ -10,19 +10,15 @@ let audioContext = null;
 export function getUiSoundsEnabled() {
   if (typeof window === 'undefined') return false;
   try {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  } catch {
-    /* ignore */
-  }
-  const v = window.localStorage.getItem(STORAGE_KEY);
-  if (v === '0') return false;
-  if (v === '1') return true;
+    const v = window.localStorage.getItem(STORAGE_KEY);
+    if (v === '0') return false;
+  } catch { /* Storage may be unavailable; sound can still play. */ }
   return true;
 }
 
 export function setUiSoundsEnabledLocal(on) {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(STORAGE_KEY, on ? '1' : '0');
+  try { window.localStorage.setItem(STORAGE_KEY, on ? '1' : '0'); } catch { /* ignore */ }
 }
 
 /** Call when preferences load or save so guests and logged-in users stay in sync. */
@@ -37,15 +33,14 @@ function getCtx() {
   if (!AC) return null;
   if (!audioContext) audioContext = new AC();
   if (audioContext.state === 'suspended') {
-    void audioContext.resume();
+    void audioContext.resume().catch(() => {});
   }
   return audioContext;
 }
 
 /** Prime AudioContext after a user gesture (pointerdown). */
 export function resumeUiAudioContext() {
-  const ac = getCtx();
-  if (ac && ac.state === 'suspended') void ac.resume();
+  try { getCtx(); } catch { /* Audio is unavailable in this browser. */ }
 }
 
 // Bell-style chime: gentle attack → sustain → slow ring-out. Used for welcome/arrival tones.
@@ -97,11 +92,26 @@ function playThroughMaster(ac, volume, fn) {
  */
 export function playUiSound(kind) {
   if (!getUiSoundsEnabled()) return;
-  const ac = getCtx();
-  if (!ac) return;
-
   try {
+    const ac = getCtx();
+    if (!ac) return;
     switch (kind) {
+      case 'lessonStart':
+        playThroughMaster(ac, 0.24, (a, m, t0) => {
+          [392, 523.25, 659.25, 783.99].forEach((note, i) => scheduleTone(a, m, note, t0 + i * 0.09, 0.22, 0.1, 'triangle'));
+        });
+        break;
+      case 'lessonCardFlip':
+        playThroughMaster(ac, 0.2, (a, m, t0) => {
+          scheduleTone(a, m, 420, t0, 0.06, 0.1, 'triangle', 840);
+          scheduleTone(a, m, 1050, t0 + 0.05, 0.12, 0.06, 'sine');
+        });
+        break;
+      case 'lessonStreak':
+        playThroughMaster(ac, 0.24, (a, m, t0) => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((note, i) => scheduleSoftChime(a, m, note, t0 + i * 0.1, 0.45, 0.075));
+        });
+        break;
       case 'lessonSwipeForward':
         playThroughMaster(ac, 0.22, (a, m, t0) => {
           scheduleTone(a, m, 520, t0, 0.1, 0.11, 'sine', 880);
@@ -340,6 +350,7 @@ export function playUiSound(kind) {
 }
 
 export const SOUND_IDS = [
+  'lessonStart', 'lessonCardFlip', 'lessonStreak',
   'lessonSwipeForward', 'lessonSwipeBack', 'lessonComplete', 'courseComplete',
   'badgeUnlock', 'levelUp', 'sectionOpen', 'sectionClose',
   'modalOpen', 'modalClose', 'fileDownload', 'groupMessage', 'communityMessage', 'messageSent',

@@ -162,7 +162,9 @@ export default function Contact() {
         </div>
       </section>
 
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/report" icon="idea" title="Something not working?" description="Report a problem instead." />
+      </section>
     </div>
   );
 }

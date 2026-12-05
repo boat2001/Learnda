@@ -143,7 +143,9 @@ export default function FeatureRequests() {
           {PRIORITIES.map((item) => <li key={item.title}><strong>{item.title}:</strong> {item.body}</li>)}
         </ul>
       </details>
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/roadmap" icon="roadmap" title="Explore the roadmap" description="See what is coming next." />
+      </section>
     </div>
   );
 }

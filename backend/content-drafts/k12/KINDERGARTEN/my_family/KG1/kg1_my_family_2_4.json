@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:19:07.821Z"
+    "generated_at": "2026-12-04T02:11:12.785Z"
   },
   "generated": {
     "lesson": {
@@ -109,6 +109,88 @@
         "share",
         "turn"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Who leads the whole school?",
+        "options": [
+          "headteacher",
+          "cook",
+          "driver",
+          "baby"
+        ],
+        "answer": "headteacher",
+        "explanation": "The headteacher leads the school.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "We share and take turns at school.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Sharing makes everyone happy.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which word rhymes with 'pen'?",
+        "options": [
+          "hen",
+          "pot",
+          "cup",
+          "bus"
+        ],
+        "answer": "hen",
+        "explanation": "pen – hen!",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "It is a good rule to push your friends.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "We are gentle with friends.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Ama has 3 sweets. Kofi has 1. Who has more?",
+        "options": [
+          "Ama",
+          "Kofi",
+          "both the same",
+          "nobody"
+        ],
+        "answer": "Ama",
+        "explanation": "3 is more than 1.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who teaches you in class?",
+        "options": [
+          "teacher",
+          "nurse",
+          "farmer",
+          "pilot"
+        ],
+        "answer": "teacher",
+        "explanation": "Our teacher helps us learn.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

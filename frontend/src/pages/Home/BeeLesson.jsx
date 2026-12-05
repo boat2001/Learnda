@@ -1,11 +1,15 @@
+import { useId } from 'react';
 import './BeeLesson.css';
 
 export default function BeeLesson({ greeting }) {
+  const id = useId();
+  const titleId = `${id}-title`;
+  const descriptionId = `${id}-desc`;
   return (
     <div className="bee-lesson">
-      <svg data-bee-scene viewBox="0 0 480 390" preserveAspectRatio="none" role="img" aria-labelledby="bee-lesson-title bee-lesson-desc">
-        <title id="bee-lesson-title">Your friendly learning bee</title>
-        <desc id="bee-lesson-desc">A smiling bee says welcome in Twi, English, Ewe, French, Dagbani and Hausa. With colourful wings, it teaches that two halves make one whole, beside an open book.</desc>
+      <svg data-bee-scene viewBox="0 0 480 390" preserveAspectRatio="none" role="img" aria-labelledby={`${titleId} ${descriptionId}`}>
+        <title id={titleId}>Your friendly learning bee</title>
+        <desc id={descriptionId}>A smiling bee says welcome in Twi, English, Ewe, French, Dagbani and Hausa. With colourful wings, it teaches that two halves make one whole, beside an open book.</desc>
         <circle cx="245" cy="192" r="168" fill="var(--tint-amber)" />
         <g className="bee-lesson__speech" transform="rotate(-4 119 340)">
           <path d="M63 307h63q13-5 23-20-1 13-5 20h31q28 0 28 28v10q0 28-28 28H63q-28 0-28-28v-10q0-28 28-28Z" fill="var(--brand-navy)" opacity=".1" transform="translate(0 5)" />

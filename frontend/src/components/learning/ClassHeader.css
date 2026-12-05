@@ -1,0 +1,125 @@
+/* Class header shared by Learn and Practice, the same on both pages:
+   page icon | class · term + edit, school beneath | progress or back */
+.class-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 2px solid var(--line);
+}
+
+.class-head__logo {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--brand-amber);
+  color: var(--brand-navy);
+  font-size: 1.9rem;
+}
+
+.class-head__info { flex: 1; min-width: 0; display: grid; gap: 0; }
+
+.class-head__class-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); min-width: 0; }
+
+.class-head__class {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.class-head__term { display: inline-flex; align-items: baseline; gap: var(--space-3); font-weight: 700; color: var(--ink-soft); }
+
+.class-head__edit {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.9rem;
+  padding: 0 0.7rem 0 0.55rem;
+  border-radius: var(--radius-full);
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.class-head__edit svg { font-size: 1.15rem; }
+.class-head__edit span { text-decoration: underline dotted; text-underline-offset: 4px; }
+
+.class-head__edit:hover,
+.class-head__edit:focus-visible { background: var(--surface-sunken); color: var(--ink); }
+
+.class-head__school {
+  margin: 0;
+  line-height: 1.25;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.class-head__add-school {
+  justify-self: start;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-faint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.class-head__back {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 2.4rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--brand-amber);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.class-head__progress {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.class-head__track {
+  width: 6rem;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.class-head__track > span { display: block; height: 100%; background: var(--brand-green); border-radius: inherit; }
+
+@media (max-width: 640px) {
+  .class-head { padding: var(--space-3); gap: var(--space-2); }
+  .class-head__track { width: 3rem; }
+  .class-head__back { font-size: 0.82rem; }
+}

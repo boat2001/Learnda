@@ -18,6 +18,9 @@ export default defineConfig(({ command }) => ({
   // .vite/deps hashes). Excluding skips the optimizer for this package; dev cold load
   // is slightly slower but stable.
   optimizeDeps: {
+    // Lessons are lazy loaded. Prepare their maths dependencies up front so
+    // opening a lesson does not trigger a new dependency optimization pass.
+    include: ['katex', 'katex/dist/contrib/auto-render.js'],
     exclude: ['react-icons'],
     esbuildOptions: {
       loader: { '.js': 'jsx' },

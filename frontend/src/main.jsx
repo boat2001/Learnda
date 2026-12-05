@@ -17,7 +17,20 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 );
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(() => undefined);
-  });
+  if (import.meta.env.DEV) {
+    // Local development must always use Vite's current source, including HMR.
+    navigator.serviceWorker.getRegistrations().then((registrations) => Promise.all(
+      registrations.filter((registration) => {
+        const worker = registration.active || registration.waiting || registration.installing;
+        return worker && new URL(worker.scriptURL).pathname === '/sw.js';
+      }).map((registration) => registration.unregister()),
+    )).catch(() => undefined);
+    if ('caches' in window) {
+      caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('learnda-pwa-')).map((key) => caches.delete(key)))).catch(() => undefined);
+    }
+  } else {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    });
+  }
 }

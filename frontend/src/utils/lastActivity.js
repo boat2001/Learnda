@@ -7,6 +7,8 @@
 // unavailable.
 
 const STORAGE_KEY = 'learnda_last_activity';
+const scopedKey = ({ userId, classLevel } = {}) => userId && classLevel
+  ? `${STORAGE_KEY}:${encodeURIComponent(userId)}:${encodeURIComponent(classLevel)}` : null;
 
 export const ACTIVITY_TYPES = {
   LEARNING: 'learning',
@@ -28,12 +30,14 @@ export function recordLastActivity(activity) {
       subtitle: activity.subtitle || '',
       credits: activity.credits || '',
       path: activity.path,
+      userId: activity.userId || null,
+      classLevel: activity.classLevel || null,
       progress: Number.isFinite(Number(activity.progress))
         ? Math.max(0, Math.min(100, Math.round(Number(activity.progress))))
         : null,
       at: Date.now(),
     };
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    window.localStorage.setItem(scopedKey(activity) || STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // Storage is optional — ignore quota/availability errors.
   }
@@ -43,13 +47,17 @@ export function recordLastActivity(activity) {
  * Read the last recorded activity, or null if none/invalid.
  * @returns {{ type: string, title: string, subtitle: string, credits: string, path: string, progress: number | null, at: number } | null}
  */
-export function readLastActivity() {
+export function readLastActivity(scope) {
   if (typeof window === 'undefined') return null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const key = scope ? scopedKey(scope) : STORAGE_KEY;
+    // Unscoped legacy activity cannot be safely assigned to an account/class.
+    if (!key) return null;
+    const raw = window.localStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || !parsed.type || !parsed.path) return null;
+    if (scope && (parsed.userId !== scope.userId || parsed.classLevel !== scope.classLevel)) return null;
     return parsed;
   } catch {
     return null;

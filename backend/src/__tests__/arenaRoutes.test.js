@@ -62,11 +62,14 @@ describe('Arena access', () => {
     expect(res.body.needs_class_placement).toBe(true);
   });
 
-  it('has no competitions in Kindergarten', async () => {
+  it('lets Kindergarten play (the gentle way)', async () => {
     access.getVisibleLearningUnits.mockResolvedValue(placement('KG1', 'KINDERGARTEN'));
-    const res = await auth(request(app).post('/arena/matches').send({ mode: 'daily' }));
-    expect(res.status).toBe(403);
-    expect(res.body.kindergarten).toBe(true);
+    // No KG questions in the pool here, so the match cannot start – but it is
+    // refused for lack of questions, not because the learner is in KG.
+    jest.spyOn(store, 'loadPool').mockResolvedValue([]);
+    const res = await auth(request(app).post('/arena/matches').send({ mode: 'training' }));
+    expect(res.status).toBe(404);
+    expect(res.body.kindergarten).toBeUndefined();
   });
 
   it('rejects subjects outside the learner’s timetable and unknown rounds', async () => {
@@ -134,5 +137,25 @@ describe('answering', () => {
     jest.spyOn(db.ArenaMatch, 'findOne').mockResolvedValue(null);
     expect((await auth(request(app).get(`/arena/matches/${MATCH_ID}`))).status).toBe(404);
     expect((await auth(request(app).get('/arena/matches/not-a-uuid'))).status).toBe(404);
+  });
+});
+
+describe('Class tournaments', () => {
+  const SESSION_ID = '33333333-3333-4333-8333-333333333333';
+
+  it('is 404 for a class that does not exist', async () => {
+    const res = await request(app).get('/arena/tournaments/P3');
+    expect(res.status).toBe(404);
+  });
+
+  it('needs an account to join or answer a final', async () => {
+    expect((await request(app).post('/arena/tournaments/B4/final/join').send({ session_id: SESSION_ID })).status).toBe(401);
+    expect((await request(app).post('/arena/tournaments/B4/final/answer').send({ session_id: SESSION_ID, index: 0, answer: 'x' })).status).toBe(401);
+  });
+
+  it('lets learners play only in their own class', async () => {
+    jest.spyOn(db.AcademicProfile, 'findOne').mockResolvedValue({ class_level: 'B2' });
+    const res = await auth(request(app).post('/arena/tournaments/B4/final/join').send({ session_id: SESSION_ID }));
+    expect(res.status).toBe(403);
   });
 });

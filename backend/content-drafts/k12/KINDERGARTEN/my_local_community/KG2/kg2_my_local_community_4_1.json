@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:29.454Z"
+    "generated_at": "2026-12-04T02:11:43.385Z"
   },
   "generated": {
     "lesson": {
@@ -115,6 +115,88 @@
         "durbar",
         "community"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Where does the chief live?",
+        "options": [
+          "palace",
+          "clinic",
+          "lorry station",
+          "market"
+        ],
+        "answer": "palace",
+        "explanation": "The chief lives in a palace.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where do we board a trotro?",
+        "options": [
+          "lorry station",
+          "palace",
+          "church",
+          "library"
+        ],
+        "answer": "lorry station",
+        "explanation": "Buses and trotros leave from the lorry station.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "At a durbar, chiefs sit and people greet them.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Durbars happen at festivals.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What comes next? ⭐ 🔺 ⭐ 🔺 ⭐ …",
+        "options": [
+          "🔺",
+          "⭐",
+          "🔵",
+          "🟩"
+        ],
+        "answer": "🔺",
+        "explanation": "Star, triangle… triangle comes next!",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A market is a place for buying and selling.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Traders sell food and goods there.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What sound does 'm' make, as in market?",
+        "options": [
+          "/m/",
+          "/s/",
+          "/t/",
+          "/b/"
+        ],
+        "answer": "/m/",
+        "explanation": "m-m-market.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

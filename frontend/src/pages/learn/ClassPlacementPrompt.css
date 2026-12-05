@@ -49,6 +49,9 @@
 
 .placement__options { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: var(--space-2); }
 .placement__options--stack { grid-template-columns: 1fr; }
+.placement__options.placement__options--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.placement__options--three .placement__option { min-width: 0; padding-inline: var(--space-2); gap: 4px; }
+.placement__options--three .placement__option svg { flex-shrink: 0; }
 
 .placement__option {
   display: flex;
@@ -122,6 +125,18 @@
 .placement__error { margin: 0; color: var(--color-error); font-weight: 700; }
 
 .placement__submit { width: 100%; min-height: 3.5rem; font-size: 1.1rem; }
+
+.placement__actions { display: flex; gap: var(--space-3); }
+.placement__actions .placement__submit { flex: 1; }
+.placement__actions .btn-secondary { min-height: 3.5rem; padding: 0 var(--space-5); }
+
+.placement__extras { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); gap: var(--space-3); }
+.placement__extras > :last-child:nth-child(3) { grid-column: 1 / -1; }
+.placement__optional { color: var(--ink-faint); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .placement__extras { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 640px) {
   .placement { padding: var(--space-5) var(--space-4); }

@@ -22,12 +22,32 @@ import {
 } from "../../utils/theme";
 import "./Layout.css";
 
+const NO_FOOTER_PREFIXES = [
+  "/onboarding",
+  "/learn",
+  "/practice",
+  "/arena",
+  "/my-space",
+  "/groups",
+  "/settings",
+  "/progress",
+  "/notifications",
+  "/create",
+  "/reset-password",
+];
+
 export default function Layout() {
   const { user } = useAuth();
   const { pathname } = useLocation();
   // Home, Learn and Practice already ask for the class in the page itself,
   // so the reminder banner would only repeat it there.
   const showGlobalProfileBanner = !["/", "/learn", "/practice"].includes(pathname);
+  // The site footer belongs on home and the public information pages; the
+  // app's working screens (studying, practising, matches, account pages)
+  // stay uncluttered without it.
+  const showFooter = !NO_FOOTER_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
   // Phone-only threshold — tablets and up keep the sidebar. Matches the
   // @media (max-width: 768px) breakpoint used across the layout CSS.
   const getInitialIsMobile = () => {
@@ -191,7 +211,7 @@ export default function Layout() {
             <Suspense fallback={<RouteFallback compact />}>
               <Outlet />
             </Suspense>
-            <Footer />
+            {showFooter && <Footer />}
           </div>
         </main>
 

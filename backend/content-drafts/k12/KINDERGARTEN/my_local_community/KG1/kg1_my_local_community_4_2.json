@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:22:13.260Z"
+    "generated_at": "2026-12-04T02:11:15.736Z"
   },
   "generated": {
     "lesson": {
@@ -117,6 +117,88 @@
         "driver",
         "sentence"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Who grows yam and maize?",
+        "options": [
+          "farmer",
+          "nurse",
+          "tailor",
+          "driver"
+        ],
+        "answer": "farmer",
+        "explanation": "Farmers grow our food.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who sews clothes?",
+        "options": [
+          "tailor",
+          "farmer",
+          "driver",
+          "teacher"
+        ],
+        "answer": "tailor",
+        "explanation": "A tailor sews clothes.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A nurse helps sick people.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Nurses care for the sick.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who drives a trotro?",
+        "options": [
+          "driver",
+          "nurse",
+          "baker",
+          "tailor"
+        ],
+        "answer": "driver",
+        "explanation": "A driver drives cars and buses.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Only some jobs are important.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Every job helps our community.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many words? 'I can run.'",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "5"
+        ],
+        "answer": "3",
+        "explanation": "I – can – run: 3 words.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:36.324Z"
+    "generated_at": "2026-12-04T02:11:46.652Z"
   },
   "generated": {
     "lesson": {
@@ -115,6 +115,88 @@
         "cedi",
         "pesewa"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Who led Ghana to independence?",
+        "options": [
+          "Kwame Nkrumah",
+          "Ananse",
+          "a farmer",
+          "a pilot"
+        ],
+        "answer": "Kwame Nkrumah",
+        "explanation": "Dr Kwame Nkrumah led Ghana to independence.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What is Ghana's money called?",
+        "options": [
+          "cedi",
+          "dollar",
+          "pound",
+          "naira"
+        ],
+        "answer": "cedi",
+        "explanation": "We use cedis and pesewas.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "100 pesewas make 1 cedi.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "1 cedi = 100 pesewas.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Change one sound to rhyme with 'map': c__",
+        "options": [
+          "cap",
+          "cup",
+          "cop",
+          "cat"
+        ],
+        "answer": "cap",
+        "explanation": "map – cap!",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Ghana became independent in 1957.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "6th March 1957.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A sweet costs 1 cedi. You pay 2 cedis. Change?",
+        "options": [
+          "1 cedi",
+          "2 cedis",
+          "3 cedis",
+          "nothing"
+        ],
+        "answer": "1 cedi",
+        "explanation": "2 take away 1 is 1.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

@@ -14,8 +14,11 @@ import {
   MdEditNote,
   MdSchool,
   MdRefresh,
+  MdEdit,
+  MdStars,
 } from 'react-icons/md';
 import api from '../../services/api';
+import ClassPlacementPrompt from '../learn/ClassPlacementPrompt';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useGamification } from '../../hooks/useGamification';
 import SubjectTile from '../../components/learning/SubjectTile';
@@ -48,7 +51,7 @@ const EXAM_FOR = { JHS: 'BECE', SHS: 'WASSCE' };
 /** How many subjects to show on Home before "See all". */
 const HOME_SUBJECT_LIMIT = { playful: 8, visual: 6, structured: 5 };
 
-function ContinueCard({ activity, fallbackSubject }) {
+function ContinueCard({ activity, fallbackSubject, classLevel }) {
   if (activity) {
     return (
       <Link to={activity.path} className="continue-card">
@@ -58,7 +61,7 @@ function ContinueCard({ activity, fallbackSubject }) {
           <strong className="continue-card__title">{activity.title || 'Your last lesson'}</strong>
           {activity.subtitle && <span className="continue-card__meta">{activity.subtitle}</span>}
           {Number.isFinite(activity.progress) && (
-            <span className="continue-card__bar"><i style={{ width: `${activity.progress}%` }} /></span>
+            <><progress className="continue-card__bar" value={Math.max(0, Math.min(100, activity.progress))} max="100" aria-label="Current lesson progress" /><span className="continue-card__progress-label">{Math.round(Math.max(0, Math.min(100, activity.progress)))}% complete</span></>
           )}
         </span>
         <MdArrowForward className="continue-card__arrow" aria-hidden="true" />
@@ -69,7 +72,7 @@ function ContinueCard({ activity, fallbackSubject }) {
   if (!fallbackSubject) return null;
   const { icon: Icon } = getSubjectVisual(fallbackSubject.slug);
   return (
-    <Link to={`/learn/${fallbackSubject.slug}`} className="continue-card is-start" style={subjectColorVars(fallbackSubject.slug)}>
+    <Link to={`/learn/${fallbackSubject.slug}?class=${encodeURIComponent(classLevel || '')}`} className="continue-card is-start" style={subjectColorVars(fallbackSubject.slug)}>
       <span className="continue-card__play is-subject" aria-hidden="true"><Icon /></span>
       <span className="continue-card__body">
         <span className="continue-card__eyebrow">Start here</span>
@@ -102,7 +105,8 @@ function PlacementCard({ needsPathway, isGuardian }) {
 
 export default function LearnerHome({ user }) {
   usePageTitle('Home');
-  const { streak } = useGamification();
+  const { streak, xp } = useGamification();
+  const [editingClass, setEditingClass] = useState(false);
   const [state, setState] = useState({ loading: true, error: '', data: null });
 
   const load = useCallback(async () => {
@@ -122,26 +126,41 @@ export default function LearnerHome({ user }) {
   const levelGroup = data?.level_group || user?.level_group || null;
   const presentation = getPresentation(levelGroup);
   const mode = presentation.mode;
+  // Subjects use the Learn page's picture tiles at every level.
+  const tileMode = 'playful';
   const isKG = levelGroup === LEVEL_GROUPS.KINDERGARTEN;
   const unitNoun = data?.unit_noun || getUnitNoun(levelGroup);
   const subjects = data?.subjects || [];
-  const shownSubjects = subjects.slice(0, HOME_SUBJECT_LIMIT[mode] || 6);
-  const lastActivity = useMemo(() => readLastActivity(), []);
+  const shownSubjects = subjects.slice(0, HOME_SUBJECT_LIMIT[tileMode] || 8);
+  const lastActivity = useMemo(() => {
+    const activity = readLastActivity({ userId: user?.id, classLevel });
+    if (!activity) return null;
+    const id = activity.path.match(/\/learn\/lesson\/([^/?]+)/)?.[1];
+    if (id) {
+      try {
+        const saved = JSON.parse(localStorage.getItem('learnda:lesson-player:' + id) || 'null');
+        if (saved?.percentage != null) return { ...activity, progress: saved.percentage };
+      } catch { /* Saved progress is optional. */ }
+    }
+    return { ...activity, progress: Number(activity.progress) || 0 };
+  }, [user?.id, classLevel]);
   const name = firstName(user);
   const exam = EXAM_FOR[levelGroup];
   const showPractice = levelGroup && isFeatureEnabled('quizzes', levelGroup);
   const needsPlacement = data?.needs_class_placement || (!state.loading && !classLevel);
 
   const greeting = isKG ? `Hello${name ? `, ${name}` : ''}!` : `${greetingFor()}${name ? `, ${name}` : ''}`;
-  const schoolLine = [getClassLabel(classLevel), user?.term, user?.academic_year || data?.academic_year]
+  const schoolLine = [getClassLabel(classLevel), data?.term || user?.term, user?.academic_year || data?.academic_year]
     .filter(Boolean)
     .join(' · ');
+
+  if (editingClass) return <ClassPlacementPrompt mode="edit" classLevel={classLevel} onCancel={() => setEditingClass(false)} onPlaced={async () => { setEditingClass(false); await load(); }} />;
 
   return (
     <div className={`learner-home learner-home--${mode}`} data-level-group={levelGroup || undefined}>
       <header className="learner-home__hello">
         <div>
-          {schoolLine && <span className="learner-home__school">{schoolLine}</span>}
+          {schoolLine && <button type="button" className="learner-home__school" onClick={() => setEditingClass(true)} aria-label="Edit class and term">{schoolLine} <MdEdit aria-hidden="true" /> <span>Edit</span></button>}
           <h1 className="learner-home__greeting">
             {greeting}
             {isKG && (
@@ -159,12 +178,14 @@ export default function LearnerHome({ user }) {
             {isKG ? 'What shall we learn today?' : 'Ready to learn something new today?'}
           </p>
         </div>
-        {!isKG && streak > 0 && (
+        {!isKG && <div className="learner-home__stats"><span className="streak-pill points-pill" title="Total learning points"><MdStars aria-hidden="true" /><strong>{Number(xp || 0).toLocaleString()}</strong> points</span>
+        {streak > 0 && (
           <span className="streak-pill" title={`${streak}-day learning streak`}>
             <MdLocalFireDepartment aria-hidden="true" />
             <strong>{streak}</strong> day{streak === 1 ? '' : 's'}
           </span>
         )}
+        </div>}
       </header>
 
       {needsPlacement || data?.needs_pathway ? (
@@ -172,9 +193,14 @@ export default function LearnerHome({ user }) {
       ) : (
         <>
           {!isKG && (
-            <ContinueCard activity={lastActivity} fallbackSubject={subjects[0]} />
+            <ContinueCard activity={lastActivity} fallbackSubject={subjects[0]} classLevel={classLevel} />
           )}
 
+          {!isKG && data?.learning_progress && <section className="home-overall" aria-labelledby="home-overall-title">
+            <div><h2 id="home-overall-title">Overall class progress</h2><strong>{data.learning_progress.percentage}%</strong></div>
+            <progress value={data.learning_progress.percentage} max="100" aria-label="Overall class lesson progress" />
+            <p>{data.learning_progress.completed} of {data.learning_progress.total} published lessons completed in {getClassLabel(classLevel)}. Includes progress in lessons you have started.</p>
+          </section>}
           <section className="home-block" aria-labelledby="home-subjects">
             <div className="home-block__head">
               <h2 id="home-subjects">{isKG ? 'Tap a picture' : `Your ${unitNoun.plural.toLowerCase()}`}</h2>
@@ -186,7 +212,7 @@ export default function LearnerHome({ user }) {
             </div>
 
             {state.loading ? (
-              <div className={`home-subjects home-subjects--${mode}`} aria-busy="true">
+              <div className={`home-subjects home-subjects--${tileMode}`} aria-busy="true">
                 {Array.from({ length: 4 }).map((_, i) => <span key={i} className="home-skeleton-tile" />)}
               </div>
             ) : state.error ? (
@@ -197,9 +223,9 @@ export default function LearnerHome({ user }) {
                 </button>
               </div>
             ) : (
-              <div className={`home-subjects home-subjects--${mode}`}>
+              <div className={`home-subjects home-subjects--${tileMode}`}>
                 {(isKG ? subjects : shownSubjects).map((subject) => (
-                  <SubjectTile key={subject.id || subject.slug} subject={subject} mode={mode} />
+                  <SubjectTile key={subject.id || subject.slug} subject={subject} mode={tileMode} />
                 ))}
               </div>
             )}

@@ -18,10 +18,11 @@
 // Arena in Kindergarten (learnda-dev-guide.md §1.3, §7).
 const router = require('express').Router();
 const { Op, UniqueConstraintError } = require('sequelize');
-const { authenticate } = require('../middleware/auth');
+const { authenticate, optionalAuth } = require('../middleware/auth');
+const live = require('../services/arena/live');
 const models = require('../models');
-const { getVisibleLearningUnits, canOpenContent } = require('../services/subjectAccessService');
-const { LEVEL_GROUPS, getClassLevel } = require('../config/educationStructure');
+const { getVisibleLearningUnits, getUnitsTaughtAt, canOpenContent } = require('../services/subjectAccessService');
+const { CLASS_LEVEL_CODES, getClassLevel, getLevelGroup, normalizeClassLevelCode } = require('../config/educationStructure');
 const gamificationService = require('../services/gamificationService');
 const logger = require('../config/logger');
 const engine = require('../services/arena/engine');
@@ -57,9 +58,7 @@ async function loadScope(req) {
   const profile = await AcademicProfile.findOne({ where: { user_id: req.user.id } });
   const { units, placement } = await getVisibleLearningUnits(models, profile);
   if (!placement) throw new ArenaError(409, 'Set your class to enter the Arena.', { needs_class_placement: true });
-  if (placement.levelGroup === LEVEL_GROUPS.KINDERGARTEN) {
-    throw new ArenaError(403, 'Kindergarten learning has no competitions, scores or tests.', { kindergarten: true });
-  }
+  // Kindergarten plays too, the gentle way (stars, no penalties): see engine.isGentleClass.
   return { placement, units, slugs: units.map((unit) => unit.slug) };
 }
 
@@ -168,19 +167,8 @@ async function abandonOpenMatches(userId, transaction) {
 // Hub
 // ---------------------------------------------------------------------------
 
-router.get('/', authenticate, handle(async (req, res) => {
-  const { placement, units, slugs } = await loadScope(req);
-  const classLevel = placement.classLevel;
-  const dailyKey = engine.dayKey();
-  const [counts, stats, week, daily, open, recent] = await Promise.all([
-    store.poolCounts({ classLevel, slugs }),
-    store.learnerStats(req.user.id),
-    store.leaderboard({ classLevel, period: 'week', userId: req.user.id, limit: 1 }),
-    ArenaMatch.findOne({ where: { user_id: req.user.id, mode: 'daily', daily_key: dailyKey } }),
-    ArenaMatch.findOne({ where: { user_id: req.user.id, status: 'in_progress' }, order: [['updated_at', 'DESC']] }),
-    ArenaMatch.findAll({ where: { user_id: req.user.id, status: 'completed' }, order: [['completed_at', 'DESC']], limit: 5 }),
-  ]);
-
+/** Rounds and subjects that have questions for this class, with counts. */
+function describePool(units, counts) {
   const total = counts.reduce((sum, row) => sum + row.count, 0);
   const rounds = engine.ROUND_KEYS
     .map((key) => ({
@@ -202,6 +190,23 @@ router.get('/', authenticate, handle(async (req, res) => {
       count: counts.filter((row) => row.subject_slug === unit.slug).reduce((sum, row) => sum + row.count, 0),
     }))
     .filter((subject) => subject.count > 0);
+  return { total, rounds, subjects };
+}
+
+router.get('/', authenticate, handle(async (req, res) => {
+  const { placement, units, slugs } = await loadScope(req);
+  const classLevel = placement.classLevel;
+  const dailyKey = engine.dayKey();
+  const [counts, stats, week, daily, open, recent] = await Promise.all([
+    store.poolCounts({ classLevel, slugs }),
+    store.learnerStats(req.user.id),
+    store.leaderboard({ classLevel, period: 'week', userId: req.user.id, limit: 1 }),
+    ArenaMatch.findOne({ where: { user_id: req.user.id, mode: 'daily', daily_key: dailyKey } }),
+    ArenaMatch.findOne({ where: { user_id: req.user.id, status: 'in_progress' }, order: [['updated_at', 'DESC']] }),
+    ArenaMatch.findAll({ where: { user_id: req.user.id, status: 'completed' }, order: [['completed_at', 'DESC']], limit: 5 }),
+  ]);
+
+  const { total, rounds, subjects } = describePool(units, counts);
   const tomorrow = engine.startOfDay();
   tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
 
@@ -211,6 +216,7 @@ router.get('/', authenticate, handle(async (req, res) => {
       class_level: classLevel,
       class_label: getClassLevel(classLevel)?.label || classLevel,
       level_group: placement.levelGroup,
+      gentle: engine.isGentleClass(classLevel),
       match_length: engine.MATCH_LENGTH,
       total_items: total,
       rounds,
@@ -224,6 +230,34 @@ router.get('/', authenticate, handle(async (req, res) => {
       in_progress: open ? store.summarize(open) : null,
       stats: { ...stats, week_points: week.me?.points || 0, week_rank: week.me?.rank || null, week_participants: week.participants },
       recent: recent.map(store.summarize),
+    },
+  });
+}));
+
+/**
+ * GET /arena/preview?class_level=B4 – public and read-only, so a guest can see
+ * what the Arena offers before making an account. Only the question pool is
+ * described: no leaderboard (it names learners), no stats, and no matches.
+ */
+router.get('/preview', handle(async (req, res) => {
+  const classLevel = normalizeClassLevelCode(req.query.class_level);
+  if (!classLevel) throw new ArenaError(400, 'Choose a class to preview the Arena.');
+  const levelGroup = getLevelGroup(classLevel);
+  const units = await getUnitsTaughtAt(models, classLevel);
+  const counts = await store.poolCounts({ classLevel, slugs: units.map((unit) => unit.slug) });
+  const { total, rounds, subjects } = describePool(units, counts);
+  res.json({
+    success: true,
+    data: {
+      class_level: classLevel,
+      class_label: getClassLevel(classLevel)?.label || classLevel,
+      level_group: levelGroup,
+      gentle: engine.isGentleClass(classLevel),
+      match_length: engine.MATCH_LENGTH,
+      total_items: total,
+      rounds,
+      subjects,
+      preview: true,
     },
   });
 }));
@@ -318,6 +352,7 @@ router.post('/matches/:id/answer', authenticate, handle(async (req, res) => {
       elapsedMs,
       timeLimitSeconds: item.time_limit_seconds,
       streakBefore: match.streak,
+      gentle: engine.isGentleClass(match.class_level_code),
     });
     match.answers = [...match.answers, {
       item_id: currentId,
@@ -476,6 +511,88 @@ router.post('/challenges/:code/accept', authenticate, handle(async (req, res) =>
     const raced = await ArenaMatch.findOne({ where: { user_id: req.user.id, parent_match_id: parent.id } });
     res.json({ success: true, data: { match: store.summarize(raced), resumed: true } });
   }
+}));
+
+// ---------------------------------------------------------------------------
+// Class tournaments: watch any class (public), play your own (signed in).
+// See services/arena/live.js.
+// ---------------------------------------------------------------------------
+
+const liveHandle = (fn) => handle(async (req, res) => {
+  try {
+    await fn(req, res);
+  } catch (error) {
+    if (error instanceof live.LiveError) throw new ArenaError(error.status, error.message);
+    throw error;
+  }
+});
+
+function tournamentClass(req) {
+  const classLevel = normalizeClassLevelCode(req.params.classLevel);
+  if (!classLevel) throw new ArenaError(404, 'That class has no tournament.');
+  return classLevel;
+}
+
+/** The signed-in learner's own class, or null. */
+async function ownClassOf(req) {
+  if (!req.user?.id) return null;
+  const profile = await AcademicProfile.findOne({ where: { user_id: req.user.id }, attributes: ['class_level'] });
+  return profile?.class_level || null;
+}
+
+router.get('/tournaments', optionalAuth, liveHandle(async (req, res) => {
+  const [classes, ownClass] = await Promise.all([live.tournamentsOverview(CLASS_LEVEL_CODES), ownClassOf(req)]);
+  res.json({ success: true, data: { classes, own_class: ownClass } });
+}));
+
+router.get('/tournaments/:classLevel', optionalAuth, liveHandle(async (req, res) => {
+  const classLevel = tournamentClass(req);
+  const [view, ownClass] = await Promise.all([live.tournamentView(classLevel), ownClassOf(req)]);
+  let me = null;
+  if (req.user?.id && view.final) {
+    const session = await models.ArenaLiveSession.findByPk(view.final.session_id);
+    if (session) me = await live.myFinal(session, req.user.id);
+  }
+  res.json({
+    success: true,
+    data: {
+      ...view,
+      own_class: ownClass,
+      can_play: Boolean(ownClass) && ownClass === classLevel,
+      me,
+      server_time: new Date(),
+    },
+  });
+}));
+
+async function requireOwnClass(req, classLevel) {
+  const ownClass = await ownClassOf(req);
+  if (!ownClass) throw new ArenaError(409, 'Set your class to play in its tournament.', { needs_class_placement: true });
+  if (ownClass !== classLevel) throw new ArenaError(403, 'You can watch this class, but you can only play in your own class’s tournament.');
+}
+
+router.post('/tournaments/:classLevel/final/join', authenticate, liveHandle(async (req, res) => {
+  const classLevel = tournamentClass(req);
+  await requireOwnClass(req, classLevel);
+  const sessionId = String(req.body?.session_id || '');
+  if (!UUID.test(sessionId)) throw new ArenaError(404, 'That final was not found.');
+  const session = await live.joinFinal({ classLevel, sessionId, userId: req.user.id });
+  res.json({ success: true, data: { me: await live.myFinal(session, req.user.id) } });
+}));
+
+router.post('/tournaments/:classLevel/final/answer', authenticate, liveHandle(async (req, res) => {
+  const classLevel = tournamentClass(req);
+  await requireOwnClass(req, classLevel);
+  const sessionId = String(req.body?.session_id || '');
+  if (!UUID.test(sessionId)) throw new ArenaError(404, 'That final was not found.');
+  const result = await live.answerFinal({
+    classLevel,
+    sessionId,
+    userId: req.user.id,
+    index: Number(req.body?.index),
+    answer: req.body?.answer ?? null,
+  });
+  res.json({ success: true, data: result });
 }));
 
 module.exports = router;

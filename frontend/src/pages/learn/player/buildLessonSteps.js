@@ -37,6 +37,38 @@ export function lessonLevel(lesson) {
 
 // ---------- school lessons ----------
 
+const GROUP_BREAKERS = new Set(['UL', 'OL', 'TABLE', 'FIGURE', 'BLOCKQUOTE', 'PRE']);
+
+/**
+ * Splits a page's HTML into bite-sized parts the learner reveals one at a
+ * time. A heading stays with what follows it, a short lead-in stays with its
+ * list, and a tiny last bit joins the part before it.
+ */
+export function splitIntoParts(html) {
+  if (typeof DOMParser === 'undefined') return [String(html)];
+  const body = new DOMParser().parseFromString(String(html), 'text/html').body;
+  const parts = [];
+  let current = [];
+  let length = 0;
+  body.childNodes.forEach((node) => {
+    if (node.nodeType === 3 && !node.nodeValue.trim()) return;
+    const tag = node.nodeType === 1 ? node.tagName : 'P';
+    current.push(node.nodeType === 1 ? node.outerHTML : `<p>${node.nodeValue}</p>`);
+    length += text(node.textContent).length;
+    if (/^H[1-6]$/.test(tag)) return;
+    if (length >= 150 || GROUP_BREAKERS.has(tag)) {
+      parts.push(current.join(''));
+      current = [];
+      length = 0;
+    }
+  });
+  if (current.length) {
+    if (parts.length && length < 70) parts[parts.length - 1] += current.join('');
+    else parts.push(current.join(''));
+  }
+  return parts.length ? parts : [String(html)];
+}
+
 function keyTermsOf(lesson, summaryChunk) {
   const fromMeta = (lesson?.metadata?.key_terms || [])
     .map((k) => ({ term: text(k.term), meaning: text(k.meaning) }))
@@ -86,10 +118,10 @@ function schoolSteps(lesson) {
   });
   let checkNumber = 0;
   pages.forEach((chunk, i) => {
-    steps.push({ kind: 'read', id: chunk.id || `chunk_${i}`, heading: text(chunk.heading), html: chunkHtml(chunk), illustration: chunk.illustration || null, page: i + 1, pages: pages.length });
+    steps.push({ kind: 'read', id: chunk.id || `chunk_${i}`, heading: text(chunk.heading), html: chunkHtml(chunk), parts: splitIntoParts(chunkHtml(chunk)), illustration: chunk.illustration || null, page: i + 1, pages: pages.length });
     after[i].forEach((exercise) => {
       checkNumber += 1;
-      steps.push({ kind: 'check', id: exercise.id, exercise, number: checkNumber, total: exercises.length });
+      steps.push({ kind: 'check', id: exercise.id, exercise, context: { heading: text(chunk.heading), html: chunkHtml(chunk) }, number: checkNumber, total: exercises.length });
     });
   });
   if (!pages.length) exercises.forEach((exercise, j) => steps.push({ kind: 'check', id: exercise.id, exercise, number: j + 1, total: exercises.length }));

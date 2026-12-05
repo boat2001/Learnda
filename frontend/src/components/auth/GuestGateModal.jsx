@@ -3,11 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { FiLock, FiArrowLeft } from 'react-icons/fi';
 import './GuestGateModal.css';
 
-export default function GuestGateModal({ feature, message }) {
+// With `onClose`, "Keep exploring" just closes the modal (an in-page action
+// was gated); without it, the whole route was gated and it goes back.
+export default function GuestGateModal({ feature, message, onClose }) {
   const navigate = useNavigate();
 
   const handleBack = () => {
-    if (window.history.length > 1) {
+    if (onClose) {
+      onClose();
+    } else if (window.history.length > 1) {
       navigate(-1);
     } else {
       navigate('/');

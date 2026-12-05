@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T00:58:52.798Z"
+    "generated_at": "2026-12-04T02:11:25.165Z"
   },
   "generated": {
     "lesson": {
@@ -117,6 +117,88 @@
         "heavy",
         "light"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which meal is balanced?",
+        "options": [
+          "rice, fish and vegetables",
+          "only sweets",
+          "only fizzy drink",
+          "only biscuits"
+        ],
+        "answer": "rice, fish and vegetables",
+        "explanation": "A balanced meal has different kinds of food.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Vaccinations help protect children from measles.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Vaccinations keep us safe from sicknesses.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many claps (syllables) in 'ba-na-na'?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "5"
+        ],
+        "answer": "3",
+        "explanation": "ba – na – na: three claps.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is heavier?",
+        "options": [
+          "a yam",
+          "a feather",
+          "a leaf",
+          "a paper"
+        ],
+        "answer": "a yam",
+        "explanation": "A yam is heavy; a feather is light.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Fish gives our body protein to grow.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Fish, eggs and beans help us grow.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where do children go for vaccinations?",
+        "options": [
+          "clinic",
+          "market",
+          "farm",
+          "river"
+        ],
+        "answer": "clinic",
+        "explanation": "Nurses give vaccinations at the clinic.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

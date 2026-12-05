@@ -39,7 +39,9 @@ export default function Curriculums() {
           </article>)}
         </div>
       </section>
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/contact?topic=Curriculum%20request" icon="contact" title="Request a Curriculum" />
+      </section>
     </div>
   );
 }

@@ -82,3 +82,15 @@ describe('groupUnitsByRuleGroup', () => {
     expect(grouped.CORE.map((u) => u.slug)).toEqual(['mathematics']);
   });
 });
+
+
+describe('subject slug resolution', () => {
+  it('selects the JHS record when the same subject slug exists in Primary', async () => {
+    const primary = { id: 'primary-english', level_group: 'PRIMARY' };
+    const jhs = { id: 'jhs-english', level_group: 'JHS' };
+    const models = { LearningUnit: { findOne: jest.fn(({ where }) => Promise.resolve(where.level_group === 'JHS' ? jhs : primary)) } };
+    await expect(S.findLearningUnitBySlug(models, 'english', 'JHS1')).resolves.toBe(jhs);
+    expect(models.LearningUnit.findOne).toHaveBeenCalledWith({ where: { slug: 'english', is_active: true, level_group: 'JHS' } });
+    await expect(S.findLearningUnitBySlug(models, 'english', 'B1')).resolves.toBe(primary);
+  });
+});

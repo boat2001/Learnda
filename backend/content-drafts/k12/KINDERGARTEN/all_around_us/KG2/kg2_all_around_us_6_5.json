@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:51.858Z"
+    "generated_at": "2026-12-04T02:11:30.594Z"
   },
   "generated": {
     "lesson": {
@@ -112,6 +112,88 @@
         "seed",
         "label"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Cassava is which part of the plant?",
+        "options": [
+          "root",
+          "flower",
+          "leaf",
+          "seed"
+        ],
+        "answer": "root",
+        "explanation": "Cassava grows under the ground. It is a root.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Kontomire is which part of the plant?",
+        "options": [
+          "leaf",
+          "root",
+          "fruit",
+          "flower"
+        ],
+        "answer": "leaf",
+        "explanation": "We eat kontomire leaves.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Groundnuts are seeds.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Groundnuts are seeds we eat.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Sugarcane is which part of the plant?",
+        "options": [
+          "stem",
+          "root",
+          "flower",
+          "seed"
+        ],
+        "answer": "stem",
+        "explanation": "We chew the sugarcane stem.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A pawpaw is a root.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "A pawpaw is a fruit.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which part of the plant is a mango?",
+        "options": [
+          "fruit",
+          "root",
+          "stem",
+          "leaf"
+        ],
+        "answer": "fruit",
+        "explanation": "Mangoes are fruits.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

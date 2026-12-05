@@ -58,7 +58,9 @@ const modelDefiners = [
   require('./ReferralDownload'),
   require('./AdminAuditLog'),
   require('./ArenaItem'),
-  require('./ArenaMatch')
+  require('./ArenaMatch'),
+  require('./ArenaLiveSession'),
+  require('./ArenaLiveEntry')
 ];
 
 const db = {};
@@ -353,6 +355,35 @@ CREATE UNIQUE INDEX IF NOT EXISTS arena_matches_challenge_attempt_unique ON aren
 CREATE UNIQUE INDEX IF NOT EXISTS arena_matches_challenge_code_unique ON arena_matches(challenge_code) WHERE challenge_code IS NOT NULL;
 CREATE INDEX IF NOT EXISTS arena_matches_user_status_idx ON arena_matches(user_id, status, created_at);
 CREATE INDEX IF NOT EXISTS arena_matches_leaderboard_idx ON arena_matches(class_level_code, status, completed_at);
+-- "Playing now" on the live tournament page.
+CREATE INDEX IF NOT EXISTS arena_matches_live_idx ON arena_matches(class_level_code, status, updated_at);
+
+-- Scheduled live finals, one per class per start time, and who played them.
+CREATE TABLE IF NOT EXISTS arena_live_sessions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  class_level_code VARCHAR(10) NOT NULL,
+  starts_at TIMESTAMPTZ NOT NULL,
+  item_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+  gentle BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS arena_live_sessions_class_start_unique ON arena_live_sessions(class_level_code, starts_at);
+
+CREATE TABLE IF NOT EXISTS arena_live_entries (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  session_id UUID NOT NULL,
+  user_id UUID NOT NULL,
+  answers JSONB NOT NULL DEFAULT '[]'::jsonb,
+  score INTEGER NOT NULL DEFAULT 0,
+  correct_count SMALLINT NOT NULL DEFAULT 0,
+  streak SMALLINT NOT NULL DEFAULT 0,
+  xp_awarded INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS arena_live_entries_session_user_unique ON arena_live_entries(session_id, user_id);
+CREATE INDEX IF NOT EXISTS arena_live_entries_session_score_idx ON arena_live_entries(session_id, score DESC);
 `);
     logger.info('Arena tables verified.');
   } catch (err) {

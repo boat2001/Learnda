@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T00:58:43.124Z"
+    "generated_at": "2026-12-04T02:11:22.507Z"
   },
   "generated": {
     "lesson": {
@@ -118,6 +118,88 @@
         "set",
         "same"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Where is the title of a book?",
+        "options": [
+          "on the front cover",
+          "under the table",
+          "on your shoe",
+          "in your bag"
+        ],
+        "answer": "on the front cover",
+        "explanation": "The title is on the front cover.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Each person is unique: there is only one of you.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Nobody else is just like you!",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which set has 3 things?",
+        "options": [
+          "🍊🍊🍊",
+          "🍊",
+          "🍊🍊🍊🍊",
+          "🍊🍊"
+        ],
+        "answer": "🍊🍊🍊",
+        "explanation": "Count: 1, 2, 3.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a kind word about yourself?",
+        "options": [
+          "I am wonderful",
+          "I am bad",
+          "I can't",
+          "nobody likes me"
+        ],
+        "answer": "I am wonderful",
+        "explanation": "Speak kindly about yourself.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "We turn the pages of a book one at a time.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Gently, one page at a time.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which set has the same number as ⭐⭐?",
+        "options": [
+          "🍌🍌",
+          "🍌",
+          "🍌🍌🍌",
+          "🍌🍌🍌🍌"
+        ],
+        "answer": "🍌🍌",
+        "explanation": "Two stars and two bananas: the same!",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

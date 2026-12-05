@@ -63,43 +63,9 @@
   background: var(--line);
 }
 
-.sidebar.is-collapsed .sidebar__label,
-.sidebar.is-collapsed .sidebar__class-text { display: none; }
+.sidebar.is-collapsed .sidebar__label { display: none; }
 
 .sidebar.is-collapsed .sidebar__link { justify-content: center; padding: 0; }
-
-/* Class card: where the learner is in the school year (§6.2). */
-.sidebar__class {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 2px solid var(--line);
-}
-
-.sidebar.is-collapsed .sidebar__class { padding: var(--space-2); justify-content: center; }
-
-.sidebar__class-badge {
-  flex: none;
-  display: grid;
-  place-items: center;
-  min-width: 2.6rem;
-  height: 2.6rem;
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-md);
-  background: var(--brand-amber);
-  color: var(--brand-navy);
-  font-family: var(--font-family-heading);
-  font-weight: 800;
-  font-size: 0.9rem;
-  line-height: 1;
-}
-
-.sidebar__class-text { display: grid; line-height: 1.25; min-width: 0; }
-.sidebar__class-text strong { color: var(--ink); font-weight: 800; }
-.sidebar__class-text span { color: var(--ink-faint); font-size: 0.8rem; font-weight: 700; }
 
 .sidebar__signin {
   display: flex;

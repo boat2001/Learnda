@@ -22,7 +22,7 @@ const PRIMARY_ITEMS = [
   { key: "home", name: "Home", path: "/", icon: MdOutlineHome, activeIcon: MdHome, end: true },
   { key: "learn", name: "Learn", path: "/learn", icon: MdOutlineMenuBook, activeIcon: MdMenuBook },
   { key: "practice", name: "Practice", path: "/practice", icon: MdEditNote, activeIcon: MdEditNote, feature: "quizzes" },
-  { key: "arena", name: "Arena", path: "/arena", icon: MdOutlineEmojiEvents, activeIcon: MdEmojiEvents, feature: "quizzes" },
+  { key: "arena", name: "Arena", path: "/arena", icon: MdOutlineEmojiEvents, activeIcon: MdEmojiEvents, feature: "arena" },
 ];
 
 const MORE_ITEMS = [

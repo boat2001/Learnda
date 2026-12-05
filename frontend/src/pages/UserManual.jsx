@@ -167,7 +167,7 @@ const ALL_SECTIONS = [
     items: [
       {
         q: 'How do I create an account?',
-        a: 'Tap "Join free" and choose Parent or guardian, I’m a child, or Independent learner. Parents use their own email or phone and password, and add the child’s first name or nickname. You choose the learner’s current school stage and class when you open Learn.',
+        a: 'Tap "Log in", then "Don’t have an account?" to sign up, and choose Parent or guardian, I’m a child, or Independent learner. Parents use their own email or phone and password, and add the child’s first name or nickname. You choose the learner’s class, term and school when you first open Learn.',
       },
       {
         q: 'Which class should I choose?',
@@ -439,7 +439,7 @@ export default function UserManual() {
         </section>
       ))}
 
-      <section className="page-section about-cta-grid um-help-links">
+      <section className="related-page-links um-help-links">
         <RelatedPageLink to="/contact" icon="contact" title="Contact Support" />
         <RelatedPageLink to="/report" icon="idea" title="Report an Issue" />
       </section>

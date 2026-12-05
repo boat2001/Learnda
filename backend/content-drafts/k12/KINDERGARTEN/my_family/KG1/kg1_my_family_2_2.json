@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:19:06.885Z"
+    "generated_at": "2026-12-04T02:11:11.079Z"
   },
   "generated": {
     "lesson": {
@@ -115,6 +115,88 @@
         "less than",
         "same as"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Your father's father is your…",
+        "options": [
+          "grandfather",
+          "uncle",
+          "brother",
+          "cousin"
+        ],
+        "answer": "grandfather",
+        "explanation": "Your father's father is your grandfather.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A hometown is where your family comes from.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Many families visit their hometown at festivals.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which group has less?",
+        "options": [
+          "🍊",
+          "🍊🍊🍊",
+          "🍊🍊",
+          "🍊🍊🍊🍊"
+        ],
+        "answer": "🍊",
+        "explanation": "One is less than two, three or four.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "🍌🍌 is the same as ⭐⭐.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Two and two are the same.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who can tell you stories from long ago?",
+        "options": [
+          "grandparents",
+          "a baby",
+          "a goat",
+          "a chair"
+        ],
+        "answer": "grandparents",
+        "explanation": "Grandparents remember long ago.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A drawing of your family with grandparents is a…",
+        "options": [
+          "family tree",
+          "shopping list",
+          "weather chart",
+          "map of the sea"
+        ],
+        "answer": "family tree",
+        "explanation": "A family tree shows who is in your family.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

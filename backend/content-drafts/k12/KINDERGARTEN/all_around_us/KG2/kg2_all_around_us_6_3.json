@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:47.921Z"
+    "generated_at": "2026-12-04T02:11:29.105Z"
   },
   "generated": {
     "lesson": {
@@ -115,6 +115,88 @@
         "estimate",
         "well"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which holds more water?",
+        "options": [
+          "bucket",
+          "cup",
+          "spoon",
+          "bottle cap"
+        ],
+        "answer": "bucket",
+        "explanation": "A bucket holds more than a cup.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Throwing rubbish in a river makes the water dirty.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Keep our rivers clean.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How do we keep a well clean?",
+        "options": [
+          "cover it",
+          "throw rubbish in it",
+          "wash clothes in it",
+          "leave it open"
+        ],
+        "answer": "cover it",
+        "explanation": "A cover keeps dirt out.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Join the claps: buck – et. What word?",
+        "options": [
+          "bucket",
+          "basket",
+          "rocket",
+          "pocket"
+        ],
+        "answer": "bucket",
+        "explanation": "buck + et = bucket.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A spoon holds more water than a barrel.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "A barrel holds much more.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which is a source of water?",
+        "options": [
+          "rain",
+          "sand",
+          "stone",
+          "wood"
+        ],
+        "answer": "rain",
+        "explanation": "Rain, rivers and wells give water.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

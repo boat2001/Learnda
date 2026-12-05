@@ -7,6 +7,7 @@ import FormContactIdentity from '../components/common/FormContactIdentity';
 import FormModal from '../components/common/FormModal';
 import CelebrationContributors from '../components/common/CelebrationContributors';
 import PageHeader from '../components/common/PageHeader';
+import RelatedPageLink from '../components/common/RelatedPageLink';
 import SectionHeadingIcon from '../components/common/SectionHeadingIcon';
 import './SharedPages.css';
 import './Contribute.css';
@@ -375,25 +376,9 @@ export default function Contribute() {
         </div>
       </section>
 
-      <section className="page-section split-grid">
-        <div className="info-card">
-          <h3>Ready to chip in?</h3>
-          <p>Pick an amount and a payment channel — card or mobile money. It takes under two minutes.</p>
-          <button className="btn btn-primary" type="button" onClick={() => setShowModal(true)}>
-            Contribute funds
-          </button>
-        </div>
-        <div className="info-card">
-          <h3>Other ways to support</h3>
-          <p>For sponsorships, in-kind support, or institutional partnerships, reach out through the contact page.</p>
-          <button
-            className="btn btn-secondary"
-            type="button"
-            onClick={() => navigate('/contact?topic=Partnerships&message=I%20want%20to%20discuss%20a%20partnership%20or%20non-cash%20support%20option.')}
-          >
-            Contact the team
-          </button>
-        </div>
+      <section className="related-page-links" aria-label="Support Learnda">
+        <RelatedPageLink icon="support" title="Contribute funds" description="Choose an amount and a payment channel." onClick={() => setShowModal(true)} />
+        <RelatedPageLink to="/contact?topic=Partnerships&message=I%20want%20to%20discuss%20a%20partnership%20or%20non-cash%20support%20option." icon="contact" title="Other ways to support" description="Talk to us about partnerships or in-kind support." />
       </section>
     </div>
   );

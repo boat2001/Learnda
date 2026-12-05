@@ -394,8 +394,17 @@ module.exports = {
         return res.status(404).json({ success: false, error: 'User not found' });
       }
 
-      const { class_level, pathway_id, is_stem_school } = req.body || {};
+      const { class_level, pathway_id, is_stem_school, term, school_name } = req.body || {};
       const normalizedClassLevel = normalizeClassLevelCode(class_level);
+
+      // Optional: the current term and the learner's school (a display label).
+      if (term !== undefined && term !== null && !ACADEMIC_TERMS.includes(term)) {
+        return res.status(400).json({ success: false, error: `term must be one of: ${ACADEMIC_TERMS.join(', ')}` });
+      }
+      let schoolName;
+      if (school_name !== undefined) {
+        schoolName = school_name === null ? null : String(school_name).trim().slice(0, 160) || null;
+      }
 
       if (!normalizedClassLevel) {
         return res.status(400).json({
@@ -442,31 +451,39 @@ module.exports = {
       }
 
       const fromClassLevel = existing?.class_level || null;
+      const termUpdate = term ? { term } : {};
+      const metadataUpdate = schoolName !== undefined
+        ? { metadata: { ...(existing?.metadata || {}), school_name: schoolName } }
+        : {};
       const profile = completingPathway
-        ? await existing.update({ pathway_id, is_stem_school: Boolean(is_stem_school) })
+        ? await existing.update({ pathway_id, is_stem_school: Boolean(is_stem_school), ...termUpdate, ...metadataUpdate })
         : changingClass
         ? await existing.update({
           class_level: normalizedClassLevel,
           level_group: levelGroup,
-          // Restart the year clock so automatic promotion counts from this choice.
-          academic_year: getAcademicYearLabel(),
+          // Restart the year clock only when the class itself changes, so
+          // automatic promotion counts from this choice.
+          ...(fromClassLevel !== normalizedClassLevel ? { academic_year: getAcademicYearLabel() } : {}),
           status: ACADEMIC_PROFILE_STATUSES.ACTIVE,
           pathway_id: levelGroup === LEVEL_GROUPS.SHS ? pathway_id : null,
-          is_stem_school: Boolean(is_stem_school)
+          is_stem_school: Boolean(is_stem_school),
+          ...termUpdate,
+          ...metadataUpdate
         })
         : await AcademicProfile.create({
         user_id: user.id,
         class_level: normalizedClassLevel,
         level_group: levelGroup,
         academic_year: getAcademicYearLabel(),
-        term: ACADEMIC_TERMS[0],
+        term: term || ACADEMIC_TERMS[0],
         status: ACADEMIC_PROFILE_STATUSES.ACTIVE,
         auto_progression: true,
         pathway_id: levelGroup === LEVEL_GROUPS.SHS ? pathway_id : null,
-        is_stem_school: Boolean(is_stem_school)
+        is_stem_school: Boolean(is_stem_school),
+        metadata: schoolName ? { school_name: schoolName } : {}
       });
 
-      if (changingClass) {
+      if (changingClass && fromClassLevel !== normalizedClassLevel) {
         await createAuditLog(req, {
           action: 'academic_profile.class_changed',
           section: 'users',
@@ -488,7 +505,8 @@ module.exports = {
           level_group: profile.level_group,
           academic_year: profile.academic_year,
           term: profile.term,
-          pathway_id: profile.pathway_id
+          pathway_id: profile.pathway_id,
+          school_name: profile.metadata?.school_name || null
         }
       });
     } catch (error) {

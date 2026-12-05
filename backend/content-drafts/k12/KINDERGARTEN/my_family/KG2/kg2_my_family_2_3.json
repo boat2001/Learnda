@@ -36,7 +36,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T00:59:04.407Z"
+    "generated_at": "2026-12-04T02:11:39.976Z"
   },
   "generated": {
     "lesson": {
@@ -118,6 +118,88 @@
         "beads",
         "pattern"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What comes next? 🔴 🔵 🔴 🔵 🔴 …",
+        "options": [
+          "🔵",
+          "🔴",
+          "🟢",
+          "🟡"
+        ],
+        "answer": "🔵",
+        "explanation": "Red, blue, red, blue… blue is next!",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Families celebrate festivals to give thanks and be together.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Festivals bring families together.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What do we use to buy things at the market?",
+        "options": [
+          "money",
+          "stones",
+          "leaves",
+          "sand"
+        ],
+        "answer": "money",
+        "explanation": "We pay with cedis.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What do we write before going shopping?",
+        "options": [
+          "a shopping list",
+          "a song",
+          "a story",
+          "a letter to the moon"
+        ],
+        "answer": "a shopping list",
+        "explanation": "A list helps us remember what to buy.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Beads can be threaded to make a pattern.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Krobo beads make beautiful patterns.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which costs more: a ball for 5 cedis or a sweet for 1 cedi?",
+        "options": [
+          "the ball",
+          "the sweet",
+          "both the same",
+          "neither"
+        ],
+        "answer": "the ball",
+        "explanation": "5 is more than 1.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

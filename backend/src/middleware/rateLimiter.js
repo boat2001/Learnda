@@ -105,6 +105,7 @@ const visitorLimiter = createRateLimiter({
 });
 
 module.exports = {
+  createRateLimiter,
   authLimiter,
   subscriptionLimiter,
   visitorLimiter

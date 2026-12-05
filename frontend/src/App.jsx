@@ -32,11 +32,14 @@ import { FEATURE_FLAGS } from './config/featureFlags';
 import './styles/global.css';
 
 const Home = lazy(() => import('./pages/Home'));
+const BeeAssistant = lazy(() => import('./components/bee/BeeAssistant'));
 const LearnIndex = lazy(() => import('./pages/learn'));
 const MySpace = lazy(() => import('./pages/MySpace'));
 const Arena = lazy(() => import('./pages/Arena'));
 const ArenaMatch = lazy(() => import('./pages/Arena/ArenaMatch'));
 const ArenaChallenge = lazy(() => import('./pages/Arena/ArenaChallenge'));
+const TournamentList = lazy(() => import('./pages/Arena/TournamentList'));
+const TournamentLive = lazy(() => import('./pages/Arena/TournamentLive'));
 const PracticeIndex = lazy(() => import('./pages/practice'));
 const PracticeDetail = lazy(() => import('./pages/practice/PracticeDetail'));
 const PracticeSession = lazy(() => import('./pages/practice/PracticeSession'));
@@ -64,6 +67,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Policies = lazy(() => import('./pages/Policies'));
 const ChildSafety = lazy(() => import('./pages/ChildSafety'));
+const FooterGuides = lazy(() => import('./pages/FooterGuides'));
 const Curriculums = lazy(() => import('./pages/academics/Curriculums'));
 const Schools = lazy(() => import('./pages/academics/Schools'));
 const SchoolProfile = lazy(() => import('./pages/academics/Schools').then(module => ({ default: module.SchoolProfile })));
@@ -546,7 +550,11 @@ function RouteTree() {
                     } />
 
                     {/* Arena — timed quiz rounds, in My Space's old nav slot. */}
-                    <Route path="arena" element={<RequireAcademicProfile guestFeature="The Arena" guestMessage="Arena matches put your name on the leaderboard and challenge real classmates, so they need a free account."><Arena /></RequireAcademicProfile>} />
+                    {/* Guests can preview the Arena hub; playing asks for an account. */}
+                    <Route path="arena" element={<RequireAcademicProfile allowGuests><Arena /></RequireAcademicProfile>} />
+                    {/* Class tournaments: anyone can watch any class; playing needs your own class. */}
+                    <Route path="arena/tournaments" element={<TournamentList />} />
+                    <Route path="arena/tournaments/:classLevel" element={<TournamentLive />} />
                     <Route path="arena/match/:matchId" element={<RequireAcademicProfile guestFeature="The Arena" guestMessage="Arena matches put your name on the leaderboard and challenge real classmates, so they need a free account."><ArenaMatch /></RequireAcademicProfile>} />
                     <Route path="arena/challenge/:code" element={<RequireAcademicProfile guestFeature="The Arena" guestMessage="Arena matches put your name on the leaderboard and challenge real classmates, so they need a free account."><ArenaChallenge /></RequireAcademicProfile>} />
 
@@ -617,6 +625,10 @@ function RouteTree() {
                     <Route path="policies" element={<Policies />} />
                     <Route path="privacy" element={<Policies />} />
                     <Route path="child-safety" element={<ChildSafety />} />
+                    <Route path="study-tips" element={<FooterGuides guide="study-tips" />} />
+                    <Route path="exam-preparation" element={<FooterGuides guide="exam-preparation" />} />
+                    <Route path="community-guidelines" element={<FooterGuides guide="community-guidelines" />} />
+                    <Route path="accessibility" element={<FooterGuides guide="accessibility" />} />
                     <Route path="curriculums" element={<Curriculums />} />
                     <Route path="schools" element={<Schools />} />
                     <Route path="schools/:slug" element={<SchoolProfile />} />
@@ -657,6 +669,10 @@ function RouteTree() {
         </Routes>
       </Suspense>
     </ErrorBoundary>
+      {/* The Bee floats over every screen, outside the route error boundary. */}
+      <Suspense fallback={null}>
+        <BeeAssistant />
+      </Suspense>
     </>
   );
 }

@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { MdLogin } from "react-icons/md";
 import { useAuth } from "../../hooks/useAuth";
-import { getClassLabel } from "../../constants/education";
 import { getMoreNav, getPrimaryNav } from "./navItems";
 import "./Sidebar.css";
 
@@ -28,7 +27,6 @@ function SidebarLink({ item, isOpen }) {
 
 export default function Sidebar({ isOpen }) {
   const { user } = useAuth();
-  const classLabel = getClassLabel(user?.class_level);
 
   const openSignIn = () => {
     window.dispatchEvent(new CustomEvent("openAuthModal", { detail: "login" }));
@@ -36,20 +34,6 @@ export default function Sidebar({ isOpen }) {
 
   return (
     <aside className={`sidebar ${isOpen ? "is-open" : "is-collapsed"}`} aria-label="Main">
-      {classLabel && (
-        <div className="sidebar__class" title={!isOpen ? classLabel : undefined}>
-          <span className="sidebar__class-badge" aria-hidden="true">
-            {user.class_level.replace(/^([A-Z]+)(\d)$/, "$1 $2").replace(/^B /, "B")}
-          </span>
-          <span className="sidebar__class-text">
-            <strong>{classLabel}</strong>
-            {(user.term || user.academic_year) && (
-              <span>{[user.term, user.academic_year].filter(Boolean).join(" · ")}</span>
-            )}
-          </span>
-        </div>
-      )}
-
       <nav className="sidebar__nav">
         <ul className="sidebar__list">
           {getPrimaryNav(user).map((item) => (

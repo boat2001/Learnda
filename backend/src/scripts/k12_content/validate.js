@@ -49,6 +49,17 @@ function validateKg(generated) {
   if (!between(lesson.activities.length, 3, 5)) errors.push(`lesson: ${lesson.activities.length} activities (expected 3–5)`);
   if (!lesson.activities.some((a) => a.song_or_rhyme.trim())) errors.push('lesson: no song or rhyme');
   lesson.activities.forEach((a, i) => { if (!between(a.steps.length, 2, 8)) errors.push(`activity ${i + 1}: ${a.steps.length} steps`); });
+  // Optional: gentle Arena questions for the KG tournament. Tap-only (no
+  // typing at this age), short prompts an adult can read aloud.
+  if (generated.arena) {
+    const { arena } = generated;
+    if (!between(arena.length, 6, 10)) errors.push(`arena: ${arena.length} items (expected 6–10)`);
+    arena.forEach((q, i) => {
+      checkQuestion(q, `arena ${i + 1}`, errors);
+      if (!['multiple_choice', 'true_false'].includes(q.type)) errors.push(`arena ${i + 1}: KG questions must be multiple_choice or true_false`);
+      if (q.prompt.split(/\s+/).length > 25) errors.push(`arena ${i + 1}: prompt too long for KG (25 words max)`);
+    });
+  }
   return errors;
 }
 

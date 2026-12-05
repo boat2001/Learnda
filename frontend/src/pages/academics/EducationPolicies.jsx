@@ -68,7 +68,9 @@ export default function EducationPolicies() {
           <div className="academic-sources"><a href={section.href} target="_blank" rel="noopener noreferrer">Source: {section.source}</a></div>
         </section>)}</div>
       </section>)}
+      <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/partnerships" icon="partnership" title="Partner With Learnda" />
+      </section>
     </div>
   );
 }

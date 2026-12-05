@@ -27,7 +27,12 @@ Learnda is **not** a free-roam learning app.
 
 2. ❌ No tertiary concepts (courses, semesters, lecturers)
 
-3. ❌ No KG exams, quizzes, or community/chat
+3. ❌ No KG exams, quizzes (Practice), or community/chat
+   ✅ **Exception (revised 2026-12-04): KG plays the Arena the gentle way.**
+   Every class, KG included, has its own tournament (weekly board + live
+   finals). KG scores are stars (1 per right answer): no penalties, no speed
+   or streak bonuses, longer timers, no ranks, tap-only questions, and a note
+   for the adult to read along. See `services/arena/engine.js` `isGentleClass`.
 
 4. ✅ **Free roam** (revised 2026-11-27): every class level, KG1 → SHS3, is open
    to every learner and to guests. No content is locked by class.

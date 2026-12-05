@@ -171,8 +171,8 @@ const getUnitsTaughtAt = async (models, classLevelCode) => {
 };
 
 /** An active learning unit by slug, at any level. */
-const findLearningUnitBySlug = (models, slug) => models.LearningUnit.findOne({
-  where: { slug: String(slug || ''), is_active: true },
+const findLearningUnitBySlug = (models, slug, classLevel = null) => models.LearningUnit.findOne({
+  where: { slug: String(slug || ''), is_active: true, ...(classLevel ? { level_group: getLevelGroup(classLevel) } : {}) },
 });
 
 /** Whether content tagged `contentClassLevel` can be opened: any real class can. */

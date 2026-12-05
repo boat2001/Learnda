@@ -164,7 +164,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="page-section about-cta-grid">
+      <section className="related-page-links">
         <RelatedPageLink to="/team" icon="join" title="Meet the team" description="The people building Learnda." />
         <RelatedPageLink to="/contribute" icon="support" title="Support the mission" description="Every contribution helps Learnda grow." />
       </section>

@@ -16,6 +16,10 @@ const DEFAULT_META = {
 };
 
 const ROUTE_META = [
+  { match: (path) => path === '/study-tips', title: 'Study Tips | Learnda', description: 'Practical ways to set learning goals, recall ideas, learn from mistakes, and revisit topics.' },
+  { match: (path) => path === '/exam-preparation', title: 'Exam Preparation | Learnda', description: 'Plan revision, practise questions, and prepare for school assessments with a manageable routine.' },
+  { match: (path) => path === '/community-guidelines', title: 'Community Guidelines | Learnda', description: 'Guidelines for respectful discussions, responsible sharing, learner privacy, and reporting concerns.' },
+  { match: (path) => path === '/accessibility', title: 'Accessibility | Learnda', description: 'Find guidance on display settings, keyboard navigation, lesson audio, and reporting access barriers.' },
   { match: (path) => path.startsWith('/schools/'), title: 'School Profile | Learnda', description: 'Explore school information and educational opportunities on Learnda.' },
   { match: (path) => path === '/privacy', title: "Privacy Policy | Learnda", description: "Read how Learnda handles personal information and protects learner privacy." },
   { match: (path) => path === '/child-safety', title: "Child Safety | Learnda", description: "Learn about Learnda safeguards for children and young learners." },

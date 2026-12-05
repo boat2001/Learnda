@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:22:16.531Z"
+    "generated_at": "2026-12-04T02:11:05.604Z"
   },
   "generated": {
     "lesson": {
@@ -113,6 +113,88 @@
         "fruit",
         "seed"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which part of a plant is under the ground?",
+        "options": [
+          "root",
+          "flower",
+          "leaf",
+          "fruit"
+        ],
+        "answer": "root",
+        "explanation": "Roots grow under the ground.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which part of a mango tree do we eat?",
+        "options": [
+          "fruit",
+          "root",
+          "stem",
+          "bark"
+        ],
+        "answer": "fruit",
+        "explanation": "The mango fruit is sweet!",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A leaf is usually green.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Most leaves are green.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which part holds the plant up?",
+        "options": [
+          "stem",
+          "seed",
+          "flower",
+          "fruit"
+        ],
+        "answer": "stem",
+        "explanation": "The stem holds the plant up.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A new plant can grow from a seed.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Plant a seed and it grows!",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which part is often colourful and pretty?",
+        "options": [
+          "flower",
+          "root",
+          "stem",
+          "soil"
+        ],
+        "answer": "flower",
+        "explanation": "Flowers are colourful.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

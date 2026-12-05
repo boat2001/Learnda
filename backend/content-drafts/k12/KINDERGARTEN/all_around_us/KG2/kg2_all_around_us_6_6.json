@@ -34,7 +34,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:54.140Z"
+    "generated_at": "2026-12-04T02:11:31.565Z"
   },
   "generated": {
     "lesson": {
@@ -117,6 +117,88 @@
         "healthy",
         "fewest"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which part of a plant makes its food?",
+        "options": [
+          "leaf",
+          "root",
+          "flower",
+          "seed"
+        ],
+        "answer": "leaf",
+        "explanation": "Leaves use sunlight to make food.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Plants need sunlight to make food.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Sunlight helps leaves make food.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "A young plant is called a…",
+        "options": [
+          "seedling",
+          "stone",
+          "flower pot",
+          "fruit"
+        ],
+        "answer": "seedling",
+        "explanation": "A seedling is a baby plant.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which group has the fewest? ",
+        "options": [
+          "🍋🍋",
+          "🍋🍋🍋🍋🍋",
+          "🍋🍋🍋",
+          "🍋🍋🍋🍋"
+        ],
+        "answer": "🍋🍋",
+        "explanation": "Two is the fewest.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A plant with no water will stay healthy.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Plants dry up without water.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What does good soil give a plant?",
+        "options": [
+          "nutrients",
+          "toys",
+          "light",
+          "music"
+        ],
+        "answer": "nutrients",
+        "explanation": "Good soil feeds the plant.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

@@ -222,6 +222,8 @@ const FEATURE_ACCESS = Object.freeze({ OFF: 'off', LIMITED: 'limited', ON: 'on' 
 const FEATURE_GATES = Object.freeze({
   exams: { KINDERGARTEN: 'off', PRIMARY: 'limited', JHS: 'on', SHS: 'on' },
   quizzes: { KINDERGARTEN: 'off', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
+  // KG plays the Arena the gentle way: stars, no penalties, no ranks.
+  arena: { KINDERGARTEN: 'limited', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
   community: { KINDERGARTEN: 'off', PRIMARY: 'limited', JHS: 'limited', SHS: 'limited' },
   messaging: { KINDERGARTEN: 'off', PRIMARY: 'off', JHS: 'off', SHS: 'limited' },
   audioLessons: { KINDERGARTEN: 'on', PRIMARY: 'on', JHS: 'on', SHS: 'on' },

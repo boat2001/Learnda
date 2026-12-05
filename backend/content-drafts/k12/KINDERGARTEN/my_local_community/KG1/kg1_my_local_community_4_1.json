@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:22:12.815Z"
+    "generated_at": "2026-12-04T02:11:14.530Z"
   },
   "generated": {
     "lesson": {
@@ -112,6 +112,88 @@
         "take away",
         "left"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Where do we buy food?",
+        "options": [
+          "market",
+          "clinic",
+          "river",
+          "school"
+        ],
+        "answer": "market",
+        "explanation": "We buy food at the market.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Where do we go when we are sick?",
+        "options": [
+          "clinic",
+          "market",
+          "park",
+          "farm"
+        ],
+        "answer": "clinic",
+        "explanation": "Nurses help us at the clinic.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "We learn at school.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "School is a place for learning.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "5 mangoes, take away 1. How many are left?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "3"
+        ],
+        "answer": "4",
+        "explanation": "5 take away 1 is 4.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "We go to the market to sleep.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "We go to the market to buy and sell.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "3 balls, take away 2. How many are left?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "answer": "1",
+        "explanation": "3 take away 2 is 1.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

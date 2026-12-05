@@ -39,7 +39,7 @@ const selectApiBaseUrl = (rawValue) => {
   return networkCandidate || localhostCandidate || candidates[0];
 };
 
-const API_BASE_URL = selectApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
+export const API_BASE_URL = selectApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 if (!API_BASE_URL && !PLACEHOLDER_MODE) {
   throw new Error("VITE_API_BASE_URL is not defined");
 }
@@ -607,7 +607,7 @@ class ApiService {
         method: 'POST',
         body: JSON.stringify(payload),
       }).then((response) => {
-        this.invalidateCache(['/content/', '/courses/current', '/courses/', '/pls']);
+        this.invalidateCache(['/content/', '/courses/current', '/courses/', '/pls', '/subjects']);
         return response;
       });
     },
@@ -638,7 +638,7 @@ class ApiService {
         method: 'POST',
         body: JSON.stringify(payload),
       }).then((response) => {
-        this.invalidateCache(['/content/', '/courses/current', '/courses/', '/pls']);
+        this.invalidateCache(['/content/', '/courses/current', '/courses/', '/pls', '/subjects']);
         return response;
       });
     },
@@ -1313,7 +1313,7 @@ class ApiService {
       return this.request(`/subjects${params}`, { cacheTtlMs: 60000 });
     },
 
-    getBySlug: (slug) => this.request(`/subjects/${encodeURIComponent(slug)}`),
+    getBySlug: (slug, { classLevel } = {}) => this.request(`/subjects/${encodeURIComponent(slug)}${classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : ''}`),
 
     // `classLevel` picks any class that teaches the subject; without it, the
     // learner's home class (or the subject's first class for guests).
@@ -1345,6 +1345,21 @@ class ApiService {
   // never cached: every read may serve the next question and start its clock.
   arena = {
     getOverview: () => this.request('/arena'),
+    // Public, read-only: what a guest sees before making an account.
+    getPreview: (classLevel) => this.request(`/arena/preview?class_level=${encodeURIComponent(classLevel)}`),
+    // Class tournaments: watching is public; joining and answering need your own class.
+    getTournaments: () => this.request('/arena/tournaments'),
+    getTournament: (classLevel) => this.request(`/arena/tournaments/${encodeURIComponent(classLevel)}`),
+    joinFinal: (classLevel, sessionId) =>
+      this.request(`/arena/tournaments/${encodeURIComponent(classLevel)}/final/join`, {
+        method: 'POST',
+        body: JSON.stringify({ session_id: sessionId }),
+      }),
+    answerFinal: (classLevel, { sessionId, index, answer }) =>
+      this.request(`/arena/tournaments/${encodeURIComponent(classLevel)}/final/answer`, {
+        method: 'POST',
+        body: JSON.stringify({ session_id: sessionId, index, answer }),
+      }),
     getLeaderboard: (period = 'week') => this.request(`/arena/leaderboard?period=${encodeURIComponent(period)}`),
     getMatches: (limit = 20) => this.request(`/arena/matches?limit=${encodeURIComponent(limit)}`),
     startMatch: ({ mode = 'training', subjectSlug = null, round = null } = {}) =>

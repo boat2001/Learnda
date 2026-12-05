@@ -39,7 +39,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:19:06.467Z"
+    "generated_at": "2026-12-04T02:11:10.206Z"
   },
   "generated": {
     "lesson": {
@@ -118,6 +118,88 @@
         "more than",
         "role"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Who is your mother's mother?",
+        "options": [
+          "grandmother",
+          "sister",
+          "aunt",
+          "cousin"
+        ],
+        "answer": "grandmother",
+        "explanation": "Your mother's mother is your grandmother.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Everyone in a family can help at home.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "We all have jobs to do.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which job can a child do at home?",
+        "options": [
+          "put toys away",
+          "drive a car",
+          "cook on fire alone",
+          "fix the roof"
+        ],
+        "answer": "put toys away",
+        "explanation": "Children help by tidying up.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which group has more?",
+        "options": [
+          "👧👧👧",
+          "👧",
+          "👧👧",
+          "no one"
+        ],
+        "answer": "👧👧👧",
+        "explanation": "Three is more than two.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Ama and Abena start with the same sound.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "A-A: both start with /a/.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Which name starts with K, like Kofi?",
+        "options": [
+          "Kwame",
+          "Ama",
+          "Yaw",
+          "Esi"
+        ],
+        "answer": "Kwame",
+        "explanation": "K-Kofi, K-Kwame.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

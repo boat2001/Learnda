@@ -35,7 +35,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:22:18.142Z"
+    "generated_at": "2026-12-04T02:11:08.186Z"
   },
   "generated": {
     "lesson": {
@@ -116,6 +116,88 @@
         "torch",
         "night"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "What gives us light in the day?",
+        "options": [
+          "sun",
+          "moon",
+          "lamp",
+          "star"
+        ],
+        "answer": "sun",
+        "explanation": "The sun lights up the day.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "We can see the moon and stars at night.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "The night sky has the moon and stars.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What do we use to see in the dark?",
+        "options": [
+          "torch",
+          "spoon",
+          "towel",
+          "ball"
+        ],
+        "answer": "torch",
+        "explanation": "A torch gives light.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What do we usually do at night?",
+        "options": [
+          "sleep",
+          "go to school",
+          "play in the sun",
+          "eat lunch"
+        ],
+        "answer": "sleep",
+        "explanation": "Night is time to rest.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "The sun shines at midnight.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "At night the sun has gone down.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many stars? ⭐⭐⭐⭐⭐⭐⭐",
+        "options": [
+          "7",
+          "4",
+          "9",
+          "5"
+        ],
+        "answer": "7",
+        "explanation": "Count: 1 to 7.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

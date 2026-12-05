@@ -34,7 +34,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-02T15:22:17.564Z"
+    "generated_at": "2026-12-04T02:11:07.385Z"
   },
   "generated": {
     "lesson": {
@@ -115,6 +115,88 @@
         "garden",
         "dig"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Which soil is best for growing crops?",
+        "options": [
+          "loamy",
+          "sandy",
+          "rocky",
+          "no soil"
+        ],
+        "answer": "loamy",
+        "explanation": "Loamy soil is soft and rich.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Clay soil is sticky when wet.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Clay is sticky. We can make pots with it.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What do we use to dig a garden?",
+        "options": [
+          "hoe",
+          "spoon",
+          "comb",
+          "pencil"
+        ],
+        "answer": "hoe",
+        "explanation": "A hoe helps us dig.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "How many tomatoes? 🍅🍅🍅🍅🍅🍅🍅🍅",
+        "options": [
+          "8",
+          "5",
+          "9",
+          "3"
+        ],
+        "answer": "8",
+        "explanation": "Count: 1 to 8.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "Sandy soil holds lots of water.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "Water runs through sandy soil quickly.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What can we make from clay?",
+        "options": [
+          "a pot",
+          "a shirt",
+          "a book",
+          "a phone"
+        ],
+        "answer": "a pot",
+        "explanation": "Potters make pots from clay.",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }

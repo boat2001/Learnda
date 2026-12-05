@@ -9,7 +9,6 @@ import {
   FiMoon,
   FiSun,
   FiMenu,
-  FiUserPlus,
   FiBarChart2,
   FiMessageCircle,
   FiUsers,
@@ -46,11 +45,12 @@ import { getNotificationDisplay } from "../../utils/notifications";
 import { buildCoursePath, buildCourseRouteState } from "../../utils/courseRouting";
 import { buildPracticeSessionPath } from "../../utils/practiceSession";
 import AuthModal from "../auth/AuthModal";
+import GetInModal from "../auth/GetInModal";
+import { markDeviceKnown } from "../../utils/deviceFamiliarity";
 import ConfirmModal from "../common/ConfirmModal";
 import CommunityForumPicker from "../community/CommunityForumPicker";
 import UserAvatar from "../common/UserAvatar";
 import { FEATURE_FLAGS } from "../../config/featureFlags";
-import { getClassLabel } from "../../constants/education";
 import "./Header.css";
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}learnda-logo.webp`;
@@ -340,6 +340,7 @@ function GlobalSearchPanel({
 
 function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle }) {
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showGetIn, setShowGetIn] = useState(false);
   const [authMode, setAuthMode] = useState("login");
   const [authOnboardingStep, setAuthOnboardingStep] = useState(null);
   const [authReturnOnClose, setAuthReturnOnClose] = useState(false);
@@ -362,6 +363,10 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
   const { trackEvent } = useAnalytics();
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    if (user) markDeviceKnown();
+  }, [user]);
 
   const notificationsRef = useRef(null);
   const menuRef = useRef(null);
@@ -726,7 +731,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
 
   // Under the wordmark: the learner's class once placed, otherwise the span
   // of the school system Learnda covers.
-  const brandTagline = getClassLabel(user?.class_level) || "KG 1 to SHS 3";
+  const brandTagline = "Have fun learning";
 
   const menuItems = [
     { text: "Get the app",        icon: <FiDownload />,      action: () => { navigate("/download");     setShowMenu(false); } },
@@ -741,6 +746,16 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
     setAuthReturnOnClose(false);
     setShowAuthModal(true);
     trackEvent("auth_modal_open", { mode });
+  };
+
+  const openGetIn = () => {
+    setShowGetIn(true);
+    trackEvent("get_in_open");
+  };
+
+  const chooseGetIn = (mode) => {
+    setShowGetIn(false);
+    handleAuthClick(mode);
   };
 
   const closeAuthModal = () => {
@@ -1131,13 +1146,13 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                       <button
                         className="menu-dropdown-item menu-login-item"
                         onClick={() => {
-                          handleAuthClick("login");
+                          openGetIn();
                           setShowMenu(false);
                         }}
                         type="button"
                       >
                         <span className="menu-icon"><FiLogIn /></span>
-                        Log in
+                        Get in
                       </button>
                     )}
                     <button
@@ -1277,19 +1292,12 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
               {!user && (
                 <div className="auth-buttons">
                   <button
-                    className="auth-button login-button"
-                    onClick={() => handleAuthClick("login")}
-                    type="button"
-                  >
-                    Log in
-                  </button>
-                  <button
                     className="auth-button register-button"
-                    onClick={() => handleAuthClick("register")}
+                    onClick={openGetIn}
                     type="button"
                   >
-                    <FiUserPlus aria-hidden="true" />
-                    <span>Join free</span>
+                    <FiLogIn aria-hidden="true" />
+                    <span>Get in</span>
                   </button>
                 </div>
               )}
@@ -1307,6 +1315,12 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
         onConfirm={handleSignOut}
         onCancel={() => setShowSignOutConfirm(false)}
         isProcessing={signingOut}
+      />
+
+      <GetInModal
+        isOpen={showGetIn}
+        onClose={() => setShowGetIn(false)}
+        onChoose={chooseGetIn}
       />
 
       <AuthModal

@@ -11,13 +11,18 @@ import { MdRefresh, MdAutoAwesome, MdTimer, MdEditNote } from 'react-icons/md';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
-import { readGuestClass } from '../../utils/guestProgress';
+import {
+  readGuestClass, readGuestSchool, readGuestTerm,
+  writeGuestClass, writeGuestSchool, writeGuestTerm,
+} from '../../utils/guestProgress';
 import {
   getPresentation,
   getUnitNoun,
   getFeatureAccess,
 } from '../../constants/education';
 import ClassPlacementPrompt from '../learn/ClassPlacementPrompt';
+import GuestClassPicker from '../learn/GuestClassPicker';
+import ClassHeader from '../../components/learning/ClassHeader';
 import SubjectTile from '../../components/learning/SubjectTile';
 import './Practice.css';
 
@@ -47,7 +52,8 @@ const practiceCopyFor = (levelGroup) => {
 export default function PracticeIndex() {
   const { isAuthenticated } = useAuth();
   const [state, setState] = useState({ loading: true, error: '', data: null });
-  // A guest practises in the class they are exploring on Learn.
+  const [editing, setEditing] = useState(false);
+  // A guest practises in the class they picked (here or on Learn).
   const guestClass = isAuthenticated ? null : readGuestClass();
 
   const load = useCallback(async () => {
@@ -73,6 +79,22 @@ export default function PracticeIndex() {
   const copy = useMemo(() => practiceCopyFor(levelGroup), [levelGroup]);
 
   usePageTitle('Practice');
+
+  const handleGuestPicked = useCallback(({ classLevel, term, schoolName }) => {
+    const unchanged = classLevel === readGuestClass();
+    writeGuestClass(classLevel);
+    writeGuestTerm(term);
+    writeGuestSchool(schoolName);
+    setEditing(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    // A new class changes guestClass, which reloads; the same class just re-renders.
+    if (unchanged) load();
+  }, [load]);
+
+  const handlePlaced = useCallback(async () => {
+    setEditing(false);
+    await load();
+  }, [load]);
 
   if (state.loading) {
     return (
@@ -100,32 +122,51 @@ export default function PracticeIndex() {
     );
   }
 
-  // A guest who has not picked a class yet: send them to Learn's class ladder.
-  if (!isAuthenticated && !data?.class_level) {
+  // Signed in: no class yet, or changing it from the header.
+  if (data?.needs_class_placement || (isAuthenticated && editing)) {
     return (
-      <div className="practice-page">
-        <div className="practice-empty">
-          <h2>Pick a class to practise</h2>
-          <p>Choose a class on Learn first. No account needed: practice for that class opens here.</p>
-          <Link to="/learn" className="btn btn-primary">Choose a class</Link>
-        </div>
-      </div>
+      <ClassPlacementPrompt
+        mode={data?.needs_class_placement ? 'class' : 'edit'}
+        onPlaced={handlePlaced}
+        onCancel={data?.needs_class_placement ? undefined : () => setEditing(false)}
+      />
     );
   }
 
-  if (data?.needs_class_placement) return <ClassPlacementPrompt onPlaced={load} />;
+  // Guest: no class yet, or changing it from the header.
+  if (!isAuthenticated && (!data?.class_level || editing)) {
+    return (
+      <GuestClassPicker
+        initialClass={data?.class_level || null}
+        onDone={handleGuestPicked}
+        onCancel={data?.class_level ? () => setEditing(false) : undefined}
+      />
+    );
+  }
+
   if (data?.needs_pathway) {
     return <ClassPlacementPrompt mode="pathway" classLevel={data.class_level} onPlaced={load} />;
   }
+
+  const header = (
+    <ClassHeader
+      Icon={MdEditNote}
+      classLabel={data?.class_label}
+      term={isAuthenticated ? data?.term : readGuestTerm() || 'Term 1'}
+      schoolName={isAuthenticated ? data?.school_name : readGuestSchool()}
+      onEdit={() => setEditing(true)}
+    />
+  );
 
   // §4.1 / §7: Kindergarten has no quizzes and no exams. Say so warmly rather
   // than showing an empty list a parent would read as a broken page.
   if (!copy) {
     return (
       <div className="practice-page" data-level-group={levelGroup}>
+        {header}
         <div className="practice-kg">
           <span className="practice-kg__icon" aria-hidden="true"><MdAutoAwesome /></span>
-          <h1 className="practice-kg__title">No tests in Kindergarten</h1>
+          <h2 className="practice-kg__title">No tests in Kindergarten</h2>
           <p className="practice-kg__body">
             Learning at this age is for playing, listening and exploring — not for scores.
             Practice sets begin in Basic 1.
@@ -139,21 +180,20 @@ export default function PracticeIndex() {
   }
 
   const subjects = data?.subjects || [];
-  const tileMode = presentation.mode === 'structured' ? 'structured' : 'visual';
+  // Same picture tiles as the Learn page, so a subject looks the same everywhere.
+  const tileMode = 'playful';
 
   return (
     <div
       className={`practice-page practice-page--${presentation.mode}`}
       data-level-group={levelGroup}
     >
-      <header className="practice-header">
-        <span className="practice-header__icon" aria-hidden="true"><MdEditNote /></span>
-        <div>
-          <span className="practice-header__class">{data?.class_label}</span>
-          <h1 className="practice-header__title">{copy.title}</h1>
-          <p className="practice-header__sub">{copy.sub}</p>
-        </div>
-      </header>
+      {header}
+
+      <div className="practice-intro">
+        <h2 className="practice-title">What shall we practise?</h2>
+        <p className="practice-intro__sub">{copy.sub}</p>
+      </div>
 
       {copy.exam && (
         <p className="practice-tip">
@@ -169,7 +209,6 @@ export default function PracticeIndex() {
         </div>
       ) : (
         <section aria-label={`Practise by ${unitNoun.singular.toLowerCase()}`}>
-          <h2 className="practice-list__title">Choose a {unitNoun.singular.toLowerCase()}</h2>
           <div className={`practice-list practice-list--${tileMode}`}>
             {subjects.map((subject) => (
               <SubjectTile

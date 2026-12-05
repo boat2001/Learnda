@@ -34,7 +34,7 @@
   "generation": {
     "model": "claude-code-session",
     "mode": "in_session",
-    "generated_at": "2026-12-03T01:01:30.820Z"
+    "generated_at": "2026-12-04T02:11:44.138Z"
   },
   "generated": {
     "lesson": {
@@ -108,6 +108,88 @@
         "carpenter",
         "future"
       ]
-    }
+    },
+    "arena": [
+      {
+        "type": "multiple_choice",
+        "prompt": "Who catches fish?",
+        "options": [
+          "fisherman",
+          "weaver",
+          "mechanic",
+          "tailor"
+        ],
+        "answer": "fisherman",
+        "explanation": "Fishermen catch fish in the sea and rivers.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who fixes cars?",
+        "options": [
+          "mechanic",
+          "carpenter",
+          "weaver",
+          "farmer"
+        ],
+        "answer": "mechanic",
+        "explanation": "A mechanic repairs cars.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A carpenter makes tables and chairs from wood.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "True",
+        "explanation": "Carpenters work with wood.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "Who makes kente cloth?",
+        "options": [
+          "weaver",
+          "fisherman",
+          "mechanic",
+          "pilot"
+        ],
+        "answer": "weaver",
+        "explanation": "Weavers weave kente.",
+        "round": "general",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "true_false",
+        "prompt": "A fisherman makes bread.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": "False",
+        "explanation": "A baker makes bread.",
+        "round": "true_false",
+        "time_limit_seconds": 30
+      },
+      {
+        "type": "multiple_choice",
+        "prompt": "What comes next? clap, stamp, clap, stamp, clap…",
+        "options": [
+          "stamp",
+          "clap",
+          "jump",
+          "sit"
+        ],
+        "answer": "stamp",
+        "explanation": "Clap, stamp… stamp is next!",
+        "round": "general",
+        "time_limit_seconds": 30
+      }
+    ]
   }
 }
