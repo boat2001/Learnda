@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useCallback, useMemo } from 'react';
+import React, { createContext, useState, useCallback, useMemo } from 'react';
 import contentService from '../../services/contentService';
 import { useAuth } from '../../hooks/useAuth';
 import { useSubscription } from '../../hooks/useSubscription';
@@ -132,16 +132,7 @@ export const ContentProvider = ({ children }) => {
     }
   }, [user, currentPlan, hasFeature, subscriptionLoading]);
 
-  useEffect(() => {
-    fetchFeatured();
-    fetchTrending();
-  }, [fetchFeatured, fetchTrending]);
-
-  useEffect(() => {
-    if (user) {
-      fetchPersonalized();
-    }
-  }, [user, fetchPersonalized]);
+  // Content is loaded by the page that needs it; avoid feed requests on every route.
 
   const likeContent = async (contentId) => {
     const response = await contentService.likeContent(contentId);

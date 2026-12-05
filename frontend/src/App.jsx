@@ -11,7 +11,7 @@ import AdminGuard from './components/auth/AdminGuard';
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import RequireAcademicProfile from './components/auth/RequireAcademicProfile';
 import AuthRedirect from './components/auth/AuthRedirect';
-import AuthModal from './components/auth/AuthModal';
+import AuthModal from './components/auth/DeferredAuthModal';
 import { ONBOARDING_STEPS } from './utils/onboarding';
 import NotFound from './components/common/NotFound';
 import RouteFallback from './components/common/RouteFallback';

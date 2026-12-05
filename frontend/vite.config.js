@@ -36,15 +36,11 @@ export default defineConfig(({ command }) => ({
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        manualChunks: {
-          // Core React — cached separately; rarely changes between deploys
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          // Icons are large and change infrequently
-          'vendor-icons': ['react-icons'],
-          // Charting library only needed in admin / analytics pages
-          'vendor-charts': ['recharts'],
-          // Misc utilities
-          'vendor-utils': ['dompurify', 'pdfjs-dist'],
+        // Do not pull shared dependencies into the admin charts chunk:
+        // that made the public entry preload the entire charting library.
+        manualChunks(id) {
+          if (/node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id)) return 'vendor-react';
+          if (/node_modules[\\/]react-icons[\\/]/.test(id)) return 'vendor-icons';
         },
       },
     },

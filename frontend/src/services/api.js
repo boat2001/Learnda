@@ -1,9 +1,4 @@
-import {
-  PLACEHOLDER_MODE,
-  placeholderContentApi,
-  placeholderResourcesApi,
-  placeholderCoursesApi,
-} from "./placeholderData";
+
 import { getGoogleOAuthRedirectUri } from "./googleIdentityService";
 
 const normalizeBaseUrl = (value) => String(value || '').trim().replace(/\/+$/, '');
@@ -40,7 +35,7 @@ const selectApiBaseUrl = (rawValue) => {
 };
 
 export const API_BASE_URL = selectApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
-if (!API_BASE_URL && !PLACEHOLDER_MODE) {
+if (!API_BASE_URL) {
   throw new Error("VITE_API_BASE_URL is not defined");
 }
 
@@ -49,6 +44,8 @@ class ApiService {
     this.token = localStorage.getItem('token');
     this.refreshPromise = null;
     this.responseCache = new Map();
+    this.pendingRequests = new Map();
+    this.cacheVersion = 0;
   }
 
   setToken(token) {
@@ -117,6 +114,8 @@ class ApiService {
   }
 
   invalidateCache(patterns = []) {
+    this.cacheVersion += 1;
+    this.pendingRequests.clear();
     if (!patterns.length) {
       this.responseCache.clear();
       return;
@@ -169,6 +168,27 @@ class ApiService {
   }
 
   async request(endpoint, options = {}) {
+    const share = (options.method || 'GET').toUpperCase() === 'GET' &&
+      options.cacheTtlMs > 0 && !options.body && !options.signal && !options.headers &&
+      (!options.responseType || options.responseType === 'json');
+    if (!share) return this.performRequest(endpoint, options);
+    const key = this.getCacheKey(endpoint) + ':' + JSON.stringify([
+      options.cacheTtlMs, !!options.silent, !!options.allowFailure,
+      !!options.staleWhileRevalidate, !!options._retry,
+    ]);
+    let pending = this.pendingRequests.get(key);
+    if (!pending) {
+      pending = this.performRequest(endpoint, options);
+      this.pendingRequests.set(key, pending);
+    }
+    try {
+      return this.cloneCacheValue(await pending);
+    } finally {
+      if (this.pendingRequests.get(key) === pending) this.pendingRequests.delete(key);
+    }
+  }
+
+  async performRequest(endpoint, options = {}) {
     const {
       _retry,
       silent = false,
@@ -182,6 +202,7 @@ class ApiService {
     const isRefreshRequest = endpoint === '/auth/refresh';
     const hadSession = Boolean(this.token || localStorage.getItem('refreshToken'));
     const requestToken = this.token;
+    const requestCacheVersion = this.cacheVersion;
     const requestMethod = String(requestOptions.method || 'GET').toUpperCase();
     const canUseCache =
       requestMethod === 'GET' &&
@@ -201,7 +222,7 @@ class ApiService {
         return hit.value;
       }
     }
-    
+
     const defaultOptions = {
       headers: this.getHeaders(),
       credentials: 'include',
@@ -244,7 +265,7 @@ class ApiService {
         if (cached !== null) return cached.value;
         throw buildRequestError('No cached response available', {}, response.status);
       }
-      
+
       // Handle 401 Unauthorized
       if (response.status === 401) {
         // A request from before sign-out (or a different signed-in account)
@@ -312,7 +333,7 @@ class ApiService {
       } else {
         data = await readJsonBody();
       }
-      
+
       if (!response.ok) {
         const errorMessage = responseType === 'blob'
           ? 'Request failed'
@@ -320,7 +341,7 @@ class ApiService {
           throw buildRequestError(errorMessage, data, response.status);
       }
 
-      if (cacheKey) {
+      if (cacheKey && requestToken === this.token && requestCacheVersion === this.cacheVersion) {
         this.setCachedResponse(cacheKey, data, cacheTtlMs);
       }
 
@@ -348,7 +369,7 @@ class ApiService {
       });
     },
 
-    register: (userData) => 
+    register: (userData) =>
       this.request('/auth/register', {
         method: 'POST',
         body: JSON.stringify(userData),
@@ -437,23 +458,23 @@ class ApiService {
       });
     },
 
-    logout: () => 
+    logout: () =>
       this.request('/auth/logout', {
         method: 'POST',
       }),
 
-    refreshToken: (refreshToken) => 
+    refreshToken: (refreshToken) =>
       this.request('/auth/refresh', {
         method: 'POST',
         body: JSON.stringify({ refreshToken }),
       }),
 
-    verifyEmail: (token) => 
+    verifyEmail: (token) =>
       this.request(`/auth/verify-email/${token}`, {
         method: 'POST',
       }),
 
-    forgotPassword: (email) => 
+    forgotPassword: (email) =>
       this.request('/auth/forgot-password', {
         method: 'POST',
         body: JSON.stringify({ email }),
@@ -465,7 +486,7 @@ class ApiService {
         body: JSON.stringify({ email }),
       }),
 
-    resetPassword: (token, newPassword) => 
+    resetPassword: (token, newPassword) =>
       this.request('/auth/reset-password', {
         method: 'POST',
         body: JSON.stringify({ token, newPassword }),
@@ -480,38 +501,38 @@ class ApiService {
 
   // User endpoints
   user = {
-    getProfile: () => 
+    getProfile: () =>
       this.request('/auth/profile'),
 
-    updateProfile: (userData) => 
+    updateProfile: (userData) =>
       this.request('/auth/profile', {
         method: 'PUT',
         body: JSON.stringify(userData),
       }),
 
-    updateAvatar: (formData) => 
+    updateAvatar: (formData) =>
       this.request('/user/avatar', {
         method: 'POST',
         body: formData,
         headers: {}, // Let browser set content-type for FormData
       }),
 
-    getPreferences: () => 
+    getPreferences: () =>
       this.request('/user/preferences'),
 
-    updatePreferences: (preferences) => 
+    updatePreferences: (preferences) =>
       this.request('/user/preferences', {
         method: 'POST',
         body: JSON.stringify(preferences),
       }),
 
-    changePassword: (currentPassword, newPassword) => 
+    changePassword: (currentPassword, newPassword) =>
       this.request('/user/change-password', {
         method: 'POST',
         body: JSON.stringify({ currentPassword, newPassword }),
       }),
 
-    deleteAccount: () => 
+    deleteAccount: () =>
       this.request('/user/account', {
         method: 'DELETE',
       }),
@@ -521,72 +542,50 @@ class ApiService {
   content = {
     // Content retrieval
     getAll: (params = {}) => {
-      if (PLACEHOLDER_MODE) {
-        return placeholderContentApi.getAll(params);
-      }
+
       const query = new URLSearchParams(params).toString();
       return this.request(`/content?${query}`, { cacheTtlMs: 60000, staleWhileRevalidate: true });
     },
 
     getById: (id) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.getById(id)
-        : this.request(`/content/${id}`, { cacheTtlMs: 120000, staleWhileRevalidate: true }),
+      this.request(`/content/${id}`, { cacheTtlMs: 120000, staleWhileRevalidate: true }),
 
     getShareCard: (contentId) =>
-      PLACEHOLDER_MODE
-        ? Promise.reject(new Error('Share card endpoint unavailable in placeholder mode'))
-        : this.request(`/content/${contentId}/share-card`, {
+      this.request(`/content/${contentId}/share-card`, {
             responseType: 'blob',
           }),
 
     getFeatured: () =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.getFeatured()
-        : this.request('/content/featured', { cacheTtlMs: 600000, staleWhileRevalidate: true }),
+      this.request('/content/featured', { cacheTtlMs: 600000, staleWhileRevalidate: true }),
 
     getTrending: () =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.getTrending()
-        : this.request('/content/trending', { cacheTtlMs: 600000, staleWhileRevalidate: true }),
+      this.request('/content/trending', { cacheTtlMs: 600000, staleWhileRevalidate: true }),
 
     getFavorites: () =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.getFavorites()
-        : this.request('/content/favorites'),
+      this.request('/content/favorites'),
 
     getPersonalized: (userId) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.getPersonalized(userId)
-        : this.request(`/content/personalized/${userId}`, { silent: true }),
+      this.request(`/content/personalized/${userId}`, { silent: true }),
 
     search: (query, filters = {}) => {
-      if (PLACEHOLDER_MODE) {
-        return placeholderContentApi.search(query, filters);
-      }
+
       const params = new URLSearchParams({ q: query, ...filters }).toString();
       return this.request(`/content/search?${params}`);
     },
 
     // Content interactions
     like: (contentId) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.like(contentId)
-        : this.request(`/content/${contentId}/like`, {
+      this.request(`/content/${contentId}/like`, {
             method: 'POST',
           }),
 
     share: (contentId) =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({ success: true, shared: true })
-        : this.request(`/content/${contentId}/share`, {
+      this.request(`/content/${contentId}/share`, {
             method: 'POST',
           }),
 
     save: (contentId) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.save(contentId)
-        : this.request(`/content/${contentId}/save`, {
+      this.request(`/content/${contentId}/save`, {
             method: 'POST',
           }),
 
@@ -599,9 +598,7 @@ class ApiService {
             }
           : { duration: Number(payloadOrDuration || 0) || 0 };
 
-      if (PLACEHOLDER_MODE) {
-        return placeholderContentApi.complete(contentId, payload);
-      }
+
 
       return this.request(`/content/${contentId}/complete`, {
         method: 'POST',
@@ -613,9 +610,7 @@ class ApiService {
     },
 
     getInteractions: (contentId) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.getInteractions(contentId)
-        : this.request(`/content/${contentId}/interactions`),
+      this.request(`/content/${contentId}/interactions`),
 
     trackView: (contentId, payloadOrDuration, progress = 0) => {
       const payload =
@@ -630,9 +625,7 @@ class ApiService {
               progress: Number(progress || 0) || 0,
             };
 
-      if (PLACEHOLDER_MODE) {
-        return placeholderContentApi.trackView(contentId, payload);
-      }
+
 
       return this.request(`/content/${contentId}/track-view`, {
         method: 'POST',
@@ -644,95 +637,67 @@ class ApiService {
     },
 
     react: (contentId, emoji) =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({ success: true, reaction_counts: { [emoji]: 1 }, user_reactions: [emoji] })
-        : this.request(`/content/${contentId}/react`, {
+      this.request(`/content/${contentId}/react`, {
             method: 'POST',
             body: JSON.stringify({ emoji }),
           }),
 
     // Comments
     getComments: (contentId) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.getComments(contentId)
-        : this.request(`/content/${contentId}/comments`),
+      this.request(`/content/${contentId}/comments`),
 
     addComment: (contentId, content) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.addComment(contentId, content)
-        : this.request(`/content/${contentId}/comments`, {
+      this.request(`/content/${contentId}/comments`, {
             method: 'POST',
             body: JSON.stringify({ content }),
           }),
 
     deleteComment: (commentId) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.deleteComment(commentId)
-        : this.request(`/comments/${commentId}`, {
+      this.request(`/comments/${commentId}`, {
             method: 'DELETE',
           }),
 
     upvoteComment: (commentId) =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.upvoteComment(commentId)
-        : this.request(`/comments/${commentId}/upvote`, {
+      this.request(`/comments/${commentId}/upvote`, {
             method: 'POST',
           }),
 
     // Content management (for contributors/admins)
     upload: (formData) =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({
-            success: true,
-            contentId: `placeholder-upload-${Date.now()}`,
-            message: 'Placeholder mode active. Content is not persisted.',
-          })
-        : this.request('/content/upload', {
+      this.request('/content/upload', {
             method: 'POST',
             body: formData,
             headers: {}, // Let browser set content-type for FormData
           }),
 
     create: (contentData) =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({ success: true, content: { ...contentData, id: `placeholder-${Date.now()}` } })
-        : this.request('/content', {
+      this.request('/content', {
             method: 'POST',
             body: JSON.stringify(contentData),
           }),
 
     update: (contentId, contentData) =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({ success: true, contentId, content: contentData })
-        : this.request(`/content/${contentId}`, {
+      this.request(`/content/${contentId}`, {
             method: 'PUT',
             body: JSON.stringify(contentData),
           }),
 
     delete: (contentId) =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({ success: true, contentId })
-        : this.request(`/content/${contentId}`, {
+      this.request(`/content/${contentId}`, {
             method: 'DELETE',
           }),
 
     getMyContent: () =>
-      PLACEHOLDER_MODE
-        ? placeholderContentApi.getAll()
-        : this.request('/content/my-content'),
+      this.request('/content/my-content'),
 
     // Content statistics
     getStats: (contentId) =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({ success: true, stats: { total_views: 0, rating_avg: 0 } })
-        : this.request(`/content/${contentId}/stats`),
+      this.request(`/content/${contentId}/stats`),
   };
 
   contributions = {
     getMine: () =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({ success: true, contributions: [] })
-        : this.request('/contributions/mine'),
+      this.request('/contributions/mine'),
   };
 
   // Onboarding/session endpoints
@@ -1003,42 +968,42 @@ class ApiService {
 
   // Subscription endpoints
   subscription = {
-    getPlans: (options = {}) => 
+    getPlans: (options = {}) =>
       this.request('/subscription/plans', options),
 
     getCurrentPlan: () =>
       this.request('/subscription/current', { cacheTtlMs: 300000, staleWhileRevalidate: true }),
 
-    subscribe: (planId, billingCycle = 'monthly', paymentMethod = null) => 
+    subscribe: (planId, billingCycle = 'monthly', paymentMethod = null) =>
       this.request('/subscription/subscribe', {
         method: 'POST',
         body: JSON.stringify({ planId, billingCycle, paymentMethod }),
       }),
 
-    cancel: () => 
+    cancel: () =>
       this.request('/subscription/cancel', {
         method: 'POST',
       }),
 
-    upgrade: (newPlanId) => 
+    upgrade: (newPlanId) =>
       this.request('/subscription/upgrade', {
         method: 'POST',
         body: JSON.stringify({ newPlanId }),
       }),
 
-    getInvoices: () => 
+    getInvoices: () =>
       this.request('/subscription/invoices'),
 
-    getPaymentMethods: () => 
+    getPaymentMethods: () =>
       this.request('/subscription/payment-methods'),
 
-    addPaymentMethod: (paymentMethod) => 
+    addPaymentMethod: (paymentMethod) =>
       this.request('/subscription/payment-methods', {
         method: 'POST',
         body: JSON.stringify(paymentMethod),
       }),
 
-    removePaymentMethod: (paymentMethodId) => 
+    removePaymentMethod: (paymentMethodId) =>
       this.request(`/subscription/payment-methods/${paymentMethodId}`, {
         method: 'DELETE',
       }),
@@ -1121,7 +1086,7 @@ class ApiService {
 
   // PLS (Personal Learning Space) endpoints
   pls = {
-    getDashboard: () => 
+    getDashboard: () =>
       this.request('/pls/dashboard'),
 
     getItems: (filters = {}) => {
@@ -1132,33 +1097,33 @@ class ApiService {
     getFolders: () =>
       this.request('/pls/folders'),
 
-    addToPLS: (contentId, type = 'course') => 
+    addToPLS: (contentId, type = 'course') =>
       this.request('/pls/save', {
         method: 'POST',
         body: JSON.stringify({ content_id: contentId, item_type: type }),
       }),
 
-    removeFromPLS: (itemId) => 
+    removeFromPLS: (itemId) =>
       this.request(`/pls/items/${itemId}`, {
         method: 'DELETE',
       }),
 
-    createFolder: (name) => 
+    createFolder: (name) =>
       this.request('/pls/folders', {
         method: 'POST',
         body: JSON.stringify({ name }),
       }),
 
-    updateFolder: (folderId, updates) => 
+    updateFolder: (folderId, updates) =>
       this.request(`/pls/folders/${folderId}`, {
         method: 'PUT',
         body: JSON.stringify(updates),
       }),
 
-    deleteFolder: (folderId) => 
+    deleteFolder: (folderId) =>
       this.request(`/pls/folders/${folderId}`, { method: 'DELETE' }),
 
-    moveToFolder: (itemId, folderId) => 
+    moveToFolder: (itemId, folderId) =>
       this.request(`/pls/folders/${itemId}/move`, {
         method: 'POST',
         body: JSON.stringify({ folder_id: folderId, item_id: itemId }),
@@ -1176,7 +1141,7 @@ class ApiService {
     getBadges: () =>
       this.request('/gamification/badges'),
 
-    getEarnedBadges: () => 
+    getEarnedBadges: () =>
       this.request('/gamification/badges/earned'),
 
     getLeaderboard: (type = 'global', timeFrame = 'weekly') => {
@@ -1202,22 +1167,22 @@ class ApiService {
         }),
       }),
 
-    addXp: (amount, reason) => 
+    addXp: (amount, reason) =>
       this.request('/gamification/xp', {
         method: 'POST',
         body: JSON.stringify({ amount, reason }),
       }),
 
-    earnBadge: (badgeId) => 
+    earnBadge: (badgeId) =>
       this.request('/gamification/badges/earn', {
         method: 'POST',
         body: JSON.stringify({ badgeId }),
       }),
 
-    getXpHistory: (limit = 50) => 
+    getXpHistory: (limit = 50) =>
       this.request(`/gamification/xp/history?limit=${limit}`),
 
-    shareAchievement: (achievementType, achievementId) => 
+    shareAchievement: (achievementType, achievementId) =>
       this.request('/gamification/share', {
         method: 'POST',
         body: JSON.stringify({ achievementType, achievementId }),
@@ -1226,7 +1191,7 @@ class ApiService {
 
   // Analytics endpoints (for tracking user behavior)
   analytics = {
-    trackEvent: (eventName, properties = {}) => 
+    trackEvent: (eventName, properties = {}) =>
       this.request('/analytics/event', {
         silent: true,
         allowFailure: true,
@@ -1234,7 +1199,7 @@ class ApiService {
         body: JSON.stringify({ eventName, properties }),
       }),
 
-    trackPageView: (page, properties = {}) => 
+    trackPageView: (page, properties = {}) =>
       this.request('/analytics/pageview', {
         silent: true,
         allowFailure: true,
@@ -1242,46 +1207,36 @@ class ApiService {
         body: JSON.stringify({ page, properties }),
       }),
 
-    getUsageStats: (timeRange = '30d') => 
+    getUsageStats: (timeRange = '30d') =>
       this.request(`/analytics/usage?range=${timeRange}`),
 
-    getLearningStats: () => 
+    getLearningStats: () =>
       this.request('/analytics/learning'),
   };
 
   // Resource endpoints
   resources = {
     getFiles: (filters = {}) => {
-      if (PLACEHOLDER_MODE) {
-        return placeholderResourcesApi.getFiles(filters);
-      }
+
       const params = new URLSearchParams(filters).toString();
       return this.request(`/resources/files?${params}`, { cacheTtlMs: 60000, staleWhileRevalidate: true });
     },
 
     trackView: (fileId) =>
-      PLACEHOLDER_MODE
-        ? placeholderResourcesApi.trackView(fileId)
-        : this.request(`/resources/${fileId}/view`, {
+      this.request(`/resources/${fileId}/view`, {
             method: 'POST',
           }),
 
     getAccessedFileIds: () =>
-      PLACEHOLDER_MODE
-        ? Promise.resolve({ success: true, data: { file_ids: [] } })
-        : this.request('/resources/accessed-ids', { cacheTtlMs: 30000 }),
+      this.request('/resources/accessed-ids', { cacheTtlMs: 30000 }),
 
     downloadFile: (fileId) =>
-      PLACEHOLDER_MODE
-        ? placeholderResourcesApi.downloadFile(fileId)
-        : this.request(`/resources/download/${fileId}`, {
+      this.request(`/resources/download/${fileId}`, {
             responseType: 'blob',
           }),
 
     uploadFile: (formData) =>
-      PLACEHOLDER_MODE
-        ? placeholderResourcesApi.uploadFile(formData)
-        : this.request('/resources/upload', {
+      this.request('/resources/upload', {
             method: 'POST',
             body: formData,
             headers: {},
@@ -1291,9 +1246,7 @@ class ApiService {
           }),
 
     deleteFile: (fileId) =>
-      PLACEHOLDER_MODE
-        ? placeholderResourcesApi.deleteFile(fileId)
-        : this.request(`/resources/${fileId}`, {
+      this.request(`/resources/${fileId}`, {
             method: 'DELETE',
           }).then((response) => {
             this.invalidateCache(['/resources/files']);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'learnda-pwa-v9';
+const CACHE_NAME = 'learnda-pwa-v10';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   '/learnda-logo.webp',
 ];
 
-const HASHED_ASSET = /\/assets\/[^/]+\.[a-f0-9]{8,}\.(js|css|woff2?)$/i;
+const HASHED_ASSET = /\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(js|css|woff2?|ttf)$/;
 const STATIC_IMAGE = /\.(jpg|jpeg|png|webp|gif|svg|ico)$/i;
 
 self.addEventListener('install', (event) => {

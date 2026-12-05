@@ -18,6 +18,41 @@ function createClient(values = {}) {
 
 const response = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
 
+test('simultaneous cached reads share one fetch and return independent values', async () => {
+  const client = createClient();
+  let finish;
+  client.fetch.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+  const first = client.api.subjects.getAll();
+  const second = client.api.subjects.getAll();
+  expect(client.fetch).toHaveBeenCalledTimes(1);
+  finish(response(200, { data: { subjects: ['maths'] } }));
+  const [a, b] = await Promise.all([first, second]);
+  a.data.subjects.push('changed');
+  expect(b.data.subjects).toEqual(['maths']);
+});
+
+test('a failed shared read can be retried', async () => {
+  const client = createClient();
+  client.fetch.mockRejectedValueOnce(new Error('offline'))
+    .mockResolvedValueOnce(response(200, { success: true }));
+  await expect(client.api.subjects.getAll()).rejects.toThrow('offline');
+  await expect(client.api.subjects.getAll()).resolves.toMatchObject({ success: true });
+  expect(client.fetch).toHaveBeenCalledTimes(2);
+});
+
+test('an invalidated in-flight read cannot repopulate the cache', async () => {
+  const client = createClient();
+  let finish;
+  client.fetch.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }))
+    .mockResolvedValueOnce(response(200, { version: 'new' }));
+  const old = client.api.subjects.getAll();
+  client.api.invalidateCache(['/subjects']);
+  finish(response(200, { version: 'old' }));
+  await old;
+  await expect(client.api.subjects.getAll()).resolves.toMatchObject({ version: 'new' });
+  expect(client.fetch).toHaveBeenCalledTimes(2);
+});
+
 test('expired sessions reject instead of returning a false successful submission', async () => {
   const client = createClient({ token: 'expired', user: '{}' });
   client.fetch.mockResolvedValue(response(401, { error: 'Invalid authentication token' }));

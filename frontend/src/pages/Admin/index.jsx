@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import {
@@ -9,25 +9,25 @@ import {
 } from 'react-icons/fi';
 import api from '../../services/api';
 import { saveThemePreference, resolveThemePreference, getStoredThemePreference } from '../../utils/theme';
-import OverviewSection from './sections/OverviewSection';
-import VisitsSection from './sections/VisitsSection';
-import UsersSection from './sections/UsersSection';
-import UsageSection from './sections/UsageSection';
-import ContributionsSection from './sections/ContributionsSection';
-import ContentSection from './sections/ContentSection';
-import PagesSection from './sections/PagesSection';
-import NotificationsSection from './sections/NotificationsSection';
-import MessagesSection from './sections/MessagesSection';
-import RevenueSection from './sections/RevenueSection';
-import ApplicationsSection from './sections/ApplicationsSection';
-import PlansSection from './sections/PlansSection';
-import AmbassadorsSection from './sections/AmbassadorsSection';
-import PublishingSection from './sections/PublishingSection';
-import ContributorOpsSection from './sections/ContributorOpsSection';
-import RoadmapSection from './sections/RoadmapSection';
-import ServicesSection from './sections/ServicesSection';
-import SocialLinksSection from './sections/SocialLinksSection';
-import AdminAccessSection from './sections/AdminAccessSection';
+const OverviewSection = lazy(() => import('./sections/OverviewSection'));
+const VisitsSection = lazy(() => import('./sections/VisitsSection'));
+const UsersSection = lazy(() => import('./sections/UsersSection'));
+const UsageSection = lazy(() => import('./sections/UsageSection'));
+const ContributionsSection = lazy(() => import('./sections/ContributionsSection'));
+const ContentSection = lazy(() => import('./sections/ContentSection'));
+const PagesSection = lazy(() => import('./sections/PagesSection'));
+const NotificationsSection = lazy(() => import('./sections/NotificationsSection'));
+const MessagesSection = lazy(() => import('./sections/MessagesSection'));
+const RevenueSection = lazy(() => import('./sections/RevenueSection'));
+const ApplicationsSection = lazy(() => import('./sections/ApplicationsSection'));
+const PlansSection = lazy(() => import('./sections/PlansSection'));
+const AmbassadorsSection = lazy(() => import('./sections/AmbassadorsSection'));
+const PublishingSection = lazy(() => import('./sections/PublishingSection'));
+const ContributorOpsSection = lazy(() => import('./sections/ContributorOpsSection'));
+const RoadmapSection = lazy(() => import('./sections/RoadmapSection'));
+const ServicesSection = lazy(() => import('./sections/ServicesSection'));
+const SocialLinksSection = lazy(() => import('./sections/SocialLinksSection'));
+const AdminAccessSection = lazy(() => import('./sections/AdminAccessSection'));
 import './Admin.css';
 
 const NAV = [
@@ -354,7 +354,9 @@ export default function AdminDashboard() {
         </header>
 
         <main className="adm-content">
-          <CurrentSection period={period} />
+          <Suspense fallback={<p role="status">Loading section...</p>}>
+            <CurrentSection period={period} />
+          </Suspense>
         </main>
       </div>
     </div>

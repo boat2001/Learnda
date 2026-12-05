@@ -8,10 +8,10 @@ export const contentService = {
       
       if (response.success) {
         // Track content fetch
-        await api.analytics.trackEvent('content_fetched', {
+        void api.analytics.trackEvent('content_fetched', {
           filter_count: Object.keys(filters).length,
           content_count: response.content.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -27,10 +27,10 @@ export const contentService = {
       const response = await api.content.getById(contentId);
       
       if (response.success) {
-        await api.analytics.trackEvent('content_viewed', {
+        void api.analytics.trackEvent('content_viewed', {
           content_id: contentId,
           content_type: response.content.type,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -54,9 +54,9 @@ export const contentService = {
       const response = await api.content.getFeatured();
       
       if (response.success) {
-        await api.analytics.trackEvent('featured_content_fetched', {
+        void api.analytics.trackEvent('featured_content_fetched', {
           count: response.content.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -72,9 +72,9 @@ export const contentService = {
       const response = await api.content.getTrending();
       
       if (response.success) {
-        await api.analytics.trackEvent('trending_content_fetched', {
+        void api.analytics.trackEvent('trending_content_fetched', {
           count: response.content.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -90,10 +90,10 @@ export const contentService = {
       const response = await api.content.getPersonalized(userId);
       
       if (response.success) {
-        await api.analytics.trackEvent('personalized_content_fetched', {
+        void api.analytics.trackEvent('personalized_content_fetched', {
           user_id: userId,
           count: response.content.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -113,10 +113,10 @@ export const contentService = {
       const response = await api.content.search(query, filters);
       
       if (response.success) {
-        await api.analytics.trackEvent('content_searched', {
+        void api.analytics.trackEvent('content_searched', {
           query,
           result_count: (response.content || response.results || []).length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -132,10 +132,10 @@ export const contentService = {
       const response = await api.content.like(contentId);
       
       if (response.success) {
-        await api.analytics.trackEvent('content_liked', {
+        void api.analytics.trackEvent('content_liked', {
           content_id: contentId,
           liked: response.liked,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -150,7 +150,7 @@ export const contentService = {
     try {
       const response = await api.content.react(contentId, emoji);
       if (response?.success) {
-        await api.analytics.trackEvent('content_reacted', { content_id: contentId, emoji });
+        void api.analytics.trackEvent('content_reacted', { content_id: contentId, emoji }).catch(() => undefined);
       }
       return response;
     } catch (error) {
@@ -165,10 +165,10 @@ export const contentService = {
       const response = await api.content.save(contentId);
       
       if (response.success) {
-        await api.analytics.trackEvent('content_saved', {
+        void api.analytics.trackEvent('content_saved', {
           content_id: contentId,
           saved: response.saved,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -184,9 +184,9 @@ export const contentService = {
       const response = await api.content.share(contentId);
 
       if (response.success) {
-        await api.analytics.trackEvent('content_shared', {
+        void api.analytics.trackEvent('content_shared', {
           content_id: contentId,
-        });
+        }).catch(() => undefined);
       }
 
       return response;
@@ -227,10 +227,10 @@ export const contentService = {
           : Number(payloadOrDuration || 0);
       
       if (response.success) {
-        await api.analytics.trackEvent('content_completed', {
+        void api.analytics.trackEvent('content_completed', {
           content_id: contentId,
           duration,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -254,11 +254,11 @@ export const contentService = {
           : Number(progress || 0);
       
       if (response.success) {
-        await api.analytics.trackEvent('content_view_tracked', {
+        void api.analytics.trackEvent('content_view_tracked', {
           content_id: contentId,
           duration,
           progress_percentage: progressValue,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -274,10 +274,10 @@ export const contentService = {
       const response = await api.content.getComments(contentId);
       
       if (response.success) {
-        await api.analytics.trackEvent('comments_fetched', {
+        void api.analytics.trackEvent('comments_fetched', {
           content_id: contentId,
           comment_count: response.comments.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -293,10 +293,10 @@ export const contentService = {
       const response = await api.content.addComment(contentId, content);
       
       if (response.success) {
-        await api.analytics.trackEvent('comment_added', {
+        void api.analytics.trackEvent('comment_added', {
           content_id: contentId,
           comment_id: response.comment.id,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -332,10 +332,10 @@ export const contentService = {
       const response = await api.content.upload(formData);
       
       if (response.success) {
-        await api.analytics.trackEvent('content_uploaded', {
+        void api.analytics.trackEvent('content_uploaded', {
           content_id: response.contentId,
           content_type: formData.get('content_type'),
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -381,9 +381,9 @@ export const contentService = {
       const response = await api.content.getStats(contentId);
       
       if (response.success) {
-        await api.analytics.trackEvent('content_stats_fetched', {
+        void api.analytics.trackEvent('content_stats_fetched', {
           content_id: contentId,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -399,10 +399,10 @@ export const contentService = {
       const response = await api.content.getAll({ course });
       
       if (response.success) {
-        await api.analytics.trackEvent('course_content_fetched', {
+        void api.analytics.trackEvent('course_content_fetched', {
           course,
           count: response.content.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -418,10 +418,10 @@ export const contentService = {
       const response = await api.content.getAll({ level });
       
       if (response.success) {
-        await api.analytics.trackEvent('level_content_fetched', {
+        void api.analytics.trackEvent('level_content_fetched', {
           level,
           count: response.content.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -437,9 +437,9 @@ export const contentService = {
       const response = await api.content.getAll({ is_premium: true });
       
       if (response.success) {
-        await api.analytics.trackEvent('premium_content_fetched', {
+        void api.analytics.trackEvent('premium_content_fetched', {
           count: response.content.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;
@@ -455,9 +455,9 @@ export const contentService = {
       const response = await api.content.getAll({ is_premium: false });
       
       if (response.success) {
-        await api.analytics.trackEvent('free_content_fetched', {
+        void api.analytics.trackEvent('free_content_fetched', {
           count: response.content.length,
-        });
+        }).catch(() => undefined);
       }
       
       return response;

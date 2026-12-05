@@ -38,7 +38,7 @@ import { useAuth } from '../hooks/useAuth';
 import usePageTitle from '../hooks/usePageTitle';
 import useChatSidePanelMobileLayout, { CHAT_SIDE_PANEL_MOBILE_MQ } from '../hooks/useChatSidePanelMobileLayout';
 import api, { resolveUploadUrl } from '../services/api';
-import AuthModal from '../components/auth/AuthModal';
+import AuthModal from '../components/auth/DeferredAuthModal';
 import { LearndaChatBackdrop } from '../components/common/LearndaChatBackdrop';
 import { lockBodyScroll } from '../utils/bodyScrollLock';
 import {

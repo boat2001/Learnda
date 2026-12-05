@@ -1,6 +1,7 @@
 import React, { createContext, useState, useCallback, useEffect } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
+import { useLocation } from 'react-router-dom';
 import { APP_EVENTS, APP_STATE_SCOPES } from '../../utils/appEvents';
 
 export const PLSContext = createContext();
@@ -30,6 +31,8 @@ const normalizeItem = (item) => {
 
 export const PLSProvider = ({ children }) => {
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  const active = pathname === '/my-space' || pathname.startsWith('/groups');
   const [courses, setCourses] = useState([]);
   const [currentCourses, setCurrentCourses] = useState([]);
   const [currentResources, setCurrentResources] = useState([]);
@@ -232,12 +235,11 @@ export const PLSProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    if (!user) return;
-    refreshPLS();
-  }, [refreshPLS, user]);
+    if (!user || active) refreshPLS();
+  }, [active, refreshPLS, user]);
 
   useEffect(() => {
-    if (!user || typeof window === 'undefined') return undefined;
+    if (!user || !active || typeof window === 'undefined') return undefined;
 
     const handleStateChanged = (event) => {
       const scopes = event?.detail?.scopes || [];
@@ -247,10 +249,10 @@ export const PLSProvider = ({ children }) => {
 
     window.addEventListener(APP_EVENTS.STATE_CHANGED, handleStateChanged);
     return () => window.removeEventListener(APP_EVENTS.STATE_CHANGED, handleStateChanged);
-  }, [refreshPLS, user]);
+  }, [active, refreshPLS, user]);
 
   useEffect(() => {
-    if (!user || typeof window === 'undefined') return undefined;
+    if (!user || !active || typeof window === 'undefined') return undefined;
 
     let timeoutId = null;
     const handleLearningProgressUpdated = () => {
@@ -269,7 +271,7 @@ export const PLSProvider = ({ children }) => {
       }
       window.removeEventListener('learnda:learning-progress-updated', handleLearningProgressUpdated);
     };
-  }, [refreshPLS, user]);
+  }, [active, refreshPLS, user]);
 
   const value = {
     courses,
