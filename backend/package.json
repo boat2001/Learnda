@@ -85,7 +85,9 @@
     "docker:build": "docker build -t backend .",
     "docker:up": "docker-compose up -d",
     "docker:down": "docker-compose down",
-    "db:prepare": "node src/scripts/prepare_database.js"
+    "db:prepare": "node src/scripts/prepare_database.js",
+    "lessons:import:k12": "node src/scripts/import_k12_drafts.js",
+    "lessons:check": "node src/scripts/check_lesson_sources.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.102.0",

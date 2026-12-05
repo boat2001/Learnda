@@ -34,6 +34,13 @@ Never commit local environment files or credentials.
 
 Run `npm run build` and `npm test --prefix backend`.
 
+## Lesson editing
+
+Lessons are editable JSON files under `backend/content-drafts/k12`.
+See [the lesson editing guide](backend/content-drafts/README.md) for validation
+and importing a single edited lesson while preserving its ID and learner progress.
+Run `npm run lessons:check --prefix backend` to check all sources offline.
+
 ## Database preparation
 
 Production requests do not run schema repair or default-data seeding. Run

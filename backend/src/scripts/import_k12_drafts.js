@@ -43,6 +43,7 @@ function parseArgs(argv) {
     else if (key === 'force') args.force = true;
     else if (key === 'include-review') args.includeReview = true;
     else if (key === 'publish') args.publish = true;
+    else if (key === 'lessons-only') args.lessonsOnly = true;
     else args[key] = value;
   }
   return args;
@@ -121,7 +122,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const db = require('../models');
   await db.sequelize.authenticate();
-  if (!args.dryRun) await db.ensureArenaTables();
+  if (!args.dryRun && !args.lessonsOnly) await db.ensureArenaTables();
   const creator = await db.User.findOne({ where: { role: { [Op.in]: ['admin', 'contributor', 'lecturer'] } }, order: [['created_at', 'ASC']] });
   if (!creator && !args.dryRun) throw new Error('No admin, contributor or lecturer user to assign as creator.');
   if (!creator) console.log('No admin, contributor or lecturer user yet; a real import will need one.');
@@ -135,6 +136,7 @@ async function main() {
     const file = path.relative(BACKEND_ROOT, filePath).replace(/\\/g, '/');
     const draft = JSON.parse(fs.readFileSync(filePath, 'utf8'));
     const { context } = draft;
+    if (args.topic && draft.topic_id !== args.topic) continue;
     if (args.level && context.level_group !== args.level.toUpperCase()) continue;
     if (args.class && context.class_level_code !== args.class.toUpperCase()) continue;
     if (args.subject && context.subject_slug !== args.subject) continue;
@@ -150,12 +152,12 @@ async function main() {
     const lesson = await upsert(db.Lesson, await byTopic(db.Lesson, draft.topic_id), lessonRecord(draft, options), args);
     count(`lesson ${lesson.status}`);
     results.push(lesson);
-    if (draft.kind !== 'kg_lesson') {
+    if (!args.lessonsOnly && draft.kind !== 'kg_lesson') {
       const practice = await upsert(db.TextItem, await byTopic(db.TextItem, draft.topic_id, { subtype: 'quiz' }), practiceRecord(draft, options), args);
       count(`practice ${practice.status}`);
       results.push(practice);
     }
-    const arena = await importArena(db, draft, options, args);
+    const arena = args.lessonsOnly ? null : await importArena(db, draft, options, args);
     if (arena) count(`arena ${arena}`);
     for (const id of results.filter((r) => ['created', 'updated'].includes(r.status)).map((r) => r.id)) {
       await db.ContentStats.findOrCreate({ where: { content_id: id }, defaults: { content_id: id, total_views: 0, last_updated: new Date() } });
@@ -164,7 +166,7 @@ async function main() {
   console.log(tally);
 }
 
-main()
+if (require.main === module) main()
   .catch((error) => {
     console.error(error);
     process.exitCode = 1;
@@ -176,3 +178,5 @@ main()
       // Ignore shutdown errors.
     }
   });
+
+module.exports = { walkDrafts, lessonNumbers, parseArgs };
