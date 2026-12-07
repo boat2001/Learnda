@@ -4,6 +4,7 @@ import Header from "./Header";
 import Sidebar from "./Sidebar";
 import BottomNav from "./BottomNav";
 import Footer from "./Footer";
+import PageEnd from "./PageEnd";
 import { useAnalytics } from "../../hooks/useAnalytics";
 import { useAuth } from "../../hooks/useAuth";
 import FeatureLockModal from "../subscription/FeatureLockModal";
@@ -211,7 +212,7 @@ export default function Layout() {
             <Suspense fallback={<RouteFallback compact />}>
               <Outlet />
             </Suspense>
-            {showFooter && <Footer />}
+            {showFooter ? <Footer /> : <PageEnd />}
           </div>
         </main>
 

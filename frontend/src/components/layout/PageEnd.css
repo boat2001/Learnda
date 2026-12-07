@@ -1,0 +1,27 @@
+.page-end {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding: var(--space-4) 0 0;
+  text-align: center;
+}
+
+/* Only a little room below the end mark, at every screen size. */
+.content-wrapper:has(> .page-end) { padding-bottom: var(--space-3); }
+
+.page-end__kente {
+  display: block;
+  width: 7.5rem;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--kente);
+  opacity: 0.85;
+}
+
+.page-end p {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-faint);
+}

@@ -13,8 +13,13 @@
   border-right: 1px solid var(--line);
   overflow-y: auto;
   overflow-x: hidden;
+  /* Still scrolls on short screens, without showing a scrollbar. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   transition: width var(--transition-base);
 }
+
+.sidebar::-webkit-scrollbar { display: none; }
 
 .sidebar.is-open { width: var(--sidebar-width); }
 

@@ -7,6 +7,7 @@ import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter, FaYoutube, FaWhatsapp }
 import { FiArrowUp, FiInfo, FiBookOpen, FiDownload, FiUsers, FiMail, FiAlertCircle, FiShield, FiSmile, FiFileText, FiGrid, FiHome, FiMap, FiTarget, FiCheckSquare, FiMessageSquare, FiHeart, FiEye } from "react-icons/fi";
 import "./Footer.css";
 import PlatformRating from './PlatformRating';
+import { BRAND_NAME, BRAND_TAGLINE } from '../../constants/brand';
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}learnda-logo.webp`;
 
@@ -47,7 +48,7 @@ const LINK_GROUPS = [
       { to: "/privacy", label: "Privacy", Icon: FiShield },
       { to: "/child-safety", label: "Child Safety", Icon: FiSmile },
       { to: "/terms", label: "Terms of Use", Icon: FiFileText },
-      { to: "/community-guidelines", label: "Community Rules", Icon: FiUsers },
+      { to: "/community-guidelines", label: "Community", Icon: FiUsers },
       { to: "/accessibility", label: "Accessibility", Icon: FiEye },
     ],
   },
@@ -78,10 +79,10 @@ export default function Footer() {
         <div className="footer__inner">
           <div className="footer__brand">
             <Link to="/" className="footer__logo" aria-label="Learnda home">
-              <img src={LOGO_SRC} alt="" width="48" height="48" />
+              <img src={LOGO_SRC} alt="" width="44" height="44" />
               <span className="footer__brand-copy">
-                <span className="footer__brand-name">Learnda</span>
-                <span className="footer__tagline">One class at a time.</span>
+                <span className="footer__brand-name">{BRAND_NAME}</span>
+                <span className="footer__tagline">{BRAND_TAGLINE}</span>
               </span>
             </Link>
             <PlatformRating />
@@ -103,7 +104,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__legal">
-          &copy; {new Date().getFullYear()} Learnda. Made in Ghana for Ghanaian learners.
+          &copy; {new Date().getFullYear()} Learnda. Made with love for learners.
           </p>
           <ul className="footer__socials" aria-label="Learnda on social media">
             {SOCIALS.map(({ href, label, Icon }) => (

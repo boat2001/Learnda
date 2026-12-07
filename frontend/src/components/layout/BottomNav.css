@@ -8,7 +8,8 @@
   justify-content: space-around;
   align-items: stretch;
   height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
-  padding: var(--space-1) var(--space-1) env(safe-area-inset-bottom);
+  /* A little room under the active pill so it never touches the screen edge. */
+  padding: var(--space-1) var(--space-1) calc(var(--space-2) + env(safe-area-inset-bottom));
   background: var(--surface);
   border-top: 1px solid var(--line);
   box-shadow: 0 -4px 16px rgba(31, 48, 73, 0.06);
@@ -22,7 +23,7 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font-family: var(--font-family-sans);
   font-size: 0.74rem;
   font-weight: 800;
@@ -41,8 +42,11 @@
 
 .bottom-nav__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-.bottom-nav__item.is-active { color: var(--ink-blue); }
-.bottom-nav__item.is-active .bottom-nav__icon { background: var(--tint-blue); }
+/* The active tab is one solid pill over both the icon and its name. */
+.bottom-nav__item { margin: 2px 3px; border-radius: 1rem; transition: background-color var(--transition-fast), color var(--transition-fast); }
+.bottom-nav__item.is-active { color: #fff; background: var(--brand-blue); box-shadow: 0 3px 0 #1a4594; }
+.bottom-nav__item.is-active .bottom-nav__icon { background: none; }
+.bottom-nav__item.is-active .bottom-nav__label { font-weight: 900; }
 .bottom-nav__item:active .bottom-nav__icon { transform: scale(0.94); }
 
 /* More sheet */

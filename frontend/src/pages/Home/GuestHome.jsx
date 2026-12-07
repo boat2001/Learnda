@@ -134,7 +134,7 @@ export default function GuestHome() {
 
       <section className="landing-section" aria-labelledby="journey-title">
         <header className="landing-section__head">
-          <h2 id="journey-title">Every class, KG 1 to SHS 3</h2>
+          <h2 id="journey-title">Every class</h2>
           <p>Learnda moves with your child through school, one class each school year.</p>
         </header>
         <div className="landing-journey">
