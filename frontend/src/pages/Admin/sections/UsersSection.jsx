@@ -108,11 +108,13 @@ function ActivenessTable({ users }) {
   );
 }
 
-const ROLES = ['student', 'teacher', 'admin'];
+// Teachers are stored with the backend's 'lecturer' role.
+const ROLES = ['student', 'lecturer', 'admin'];
+const ROLE_LABEL = { student: 'Student', lecturer: 'Teacher', admin: 'Admin', contributor: 'Contributor' };
 
 const ROLE_BADGE = {
   admin:       'adm-badge-red',
-  teacher:     'adm-badge-blue',
+  lecturer:    'adm-badge-blue',
   contributor: 'adm-badge-teal',
   student:     'adm-badge-gray',
 };
@@ -511,7 +513,7 @@ function UserManagementTable() {
                         <UserIdentityCell user={u} />
                       </td>
                       <td style={{ display: 'flex', gap: 4, flexWrap: 'wrap', alignItems: 'center' }}>
-                        <span className={`adm-badge ${ROLE_BADGE[role] || 'adm-badge-gray'}`}>{role}</span>
+                        <span className={`adm-badge ${ROLE_BADGE[role] || 'adm-badge-gray'}`}>{ROLE_LABEL[role] || role}</span>
                         {u.is_contributor && role !== 'admin' && (
                           <span className="adm-badge adm-badge-teal">contributor</span>
                         )}
@@ -543,7 +545,7 @@ function UserManagementTable() {
                           onChange={(e) => handleRoleChange(u, e.target.value)}
                         >
                           {ROLES.map((r) => (
-                            <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>
+                            <option key={r} value={r}>{ROLE_LABEL[r]}</option>
                           ))}
                         </select>
                         {changing[u.id] && (

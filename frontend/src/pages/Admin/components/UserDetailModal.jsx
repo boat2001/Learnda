@@ -6,7 +6,7 @@ import { displayContact, isPhoneEmail } from '../adminUtils';
 
 const ROLE_BADGE = {
   admin:       { cls: 'adm-badge-red',   label: 'Admin'       },
-  teacher:     { cls: 'adm-badge-blue',  label: 'Teacher'     },
+  lecturer:    { cls: 'adm-badge-blue',  label: 'Teacher'     },
   contributor: { cls: 'adm-badge-teal',  label: 'Contributor' },
   student:     { cls: 'adm-badge-gray',  label: 'Student'     },
 };
@@ -33,7 +33,7 @@ function Field({ label, value, icon: Icon }) {
   );
 }
 
-const ROLES = ['student', 'teacher', 'admin'];
+const ROLES = ['student', 'lecturer', 'admin'];
 
 export default function UserDetailModal({ user, onClose, onRoleChanged }) {
   const [tab, setTab]       = useState('info');
@@ -147,7 +147,7 @@ export default function UserDetailModal({ user, onClose, onRoleChanged }) {
             </div>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
               <select className="adm-select" value={role} onChange={(e) => setRole(e.target.value)} disabled={saving}>
-                {ROLES.map((r) => <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>)}
+                {ROLES.map((r) => <option key={r} value={r}>{ROLE_BADGE[r].label}</option>)}
               </select>
               <button type="button" className="adm-btn adm-btn-primary" onClick={handleSaveRole} disabled={saving || role === user.role}>
                 {saving ? 'Saving…' : 'Update Role'}
