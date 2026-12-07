@@ -191,3 +191,8 @@
   border-color: rgba(151, 168, 188, 0.35);
   color: #c8d8e8;
 }
+
+/* Desktop: a little roomier. */
+@media (min-width: 861px) {
+  .guest-gate-modal { width: min(520px, 100%); }
+}

@@ -3054,3 +3054,10 @@
 .auth-modal-container .text-link { color: var(--primary-color); font-weight: 800; }
 
 .close-btn { border: 2px solid var(--line); background: var(--surface); color: var(--ink-soft); }
+
+/* Desktop: roomier auth popups. Phones and tablets keep the compact sizes. */
+@media (min-width: 861px) {
+  .auth-modal-container { width: min(100%, 640px); max-width: 640px; }
+  .auth-modal-container.auth-onboarding-container { width: min(100%, 880px); max-width: 880px; }
+  .auth-modal-container.auth-guard-modal { max-width: 640px; }
+}
