@@ -1,13 +1,13 @@
-// The class header shared by Learn and Practice.
+// The class header shared by Learn, Practice and Arena.
 //
-// The page's icon on the left; beside it the class and term with an edit
+// The page's icon on the left; beside it the page name, class and term with an edit
 // button, and the learner's school beneath. On the right, at most one thing:
 // class progress, or a way back to the learner's own class. Logging in is
 // left to the global header.
 import { MdEdit, MdHome } from 'react-icons/md';
 import './ClassHeader.css';
 
-export default function ClassHeader({ Icon, classLabel, term, schoolName, onEdit, progress = null, backTo = null }) {
+export default function ClassHeader({ Icon, pageName = '', classLabel, term, schoolName, onEdit, progress = null, backTo = null }) {
   let action = null;
   if (backTo) {
     action = (
@@ -32,17 +32,16 @@ export default function ClassHeader({ Icon, classLabel, term, schoolName, onEdit
       <div className="class-head__info">
         <div className="class-head__class-row">
           <h1 className="class-head__class">
+            {pageName && <><span className="class-head__page">{pageName}</span><span className="class-head__separator" aria-hidden="true">·</span>{' '}</>}
             {classLabel}
             {term && <span className="class-head__term"><span className="class-head__separator" aria-hidden="true">·</span>{' '}{term}</span>}
           </h1>
-          <button type="button" className="class-head__edit" onClick={onEdit} title="Change class or term">
+          <button type="button" className="class-head__edit" onClick={onEdit} title="Change class or term" aria-label="Change class or term">
             <MdEdit aria-hidden="true" />
             <span>Change</span>
           </button>
         </div>
-        {schoolName
-          ? <p className="class-head__school">{schoolName}</p>
-          : <button type="button" className="class-head__add-school" onClick={onEdit}>Add your school</button>}
+        {schoolName && <p className="class-head__school">{schoolName}</p>}
       </div>
       {action}
     </header>

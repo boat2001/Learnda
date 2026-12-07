@@ -92,20 +92,6 @@
 .subject-lessons {
   display: grid;
   gap: var(--space-3);
-  position: relative;
-  isolation: isolate;
-}
-.subject-lessons::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  transform: translateX(-50%);
-  top: calc(-1 * var(--space-3));
-  bottom: 1.5rem;
-  width: 4px;
-  border-radius: 2px;
-  background: var(--line-strong);
 }
 
 .subject-classes { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
@@ -129,7 +115,7 @@
 .subject-classes__chip.is-active { border-color: var(--subject); background: var(--subject-tint); color: var(--subject-ink); }
 .subject-classes__chip.is-active small { color: inherit; }
 
-/* Lesson path: numbered stepping stones joined by a line. */
+/* Lesson path: numbered stepping stones. */
 .lesson-group { display: grid; gap: var(--space-3); }
 
 .lesson-group__title {

@@ -17,7 +17,7 @@ const CATEGORY_FOR_GROUP = {
 };
 
 export default function SchoolAndTermFields({
-  levelGroup, term, onTermChange, schoolName, onSchoolChange, disabled = false,
+  levelGroup, term, onTermChange, schoolName, onSchoolChange, disabled = false, showSchool = true,
 }) {
   const schools = useMemo(() => {
     const category = CATEGORY_FOR_GROUP[levelGroup];
@@ -36,7 +36,7 @@ export default function SchoolAndTermFields({
         </select>
       </label>
 
-      <label className="placement__name">School <span className="placement__optional">(optional)</span>
+      {showSchool && <label className="placement__name">School <span className="placement__optional">(optional)</span>
         <select
           value={selectValue}
           disabled={disabled}
@@ -57,9 +57,9 @@ export default function SchoolAndTermFields({
           ))}
           <option value={OTHER}>Other school…</option>
         </select>
-      </label>
+      </label>}
 
-      {choosingOther && (
+      {showSchool && choosingOther && (
         <label className="placement__name">School name
           <input
             value={schoolName || ''}

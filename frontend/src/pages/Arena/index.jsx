@@ -6,10 +6,11 @@ import { MdCalendarToday, MdEmojiEvents, MdGroupAdd, MdLiveTv, MdLocalFireDepart
 import api from '../../services/api';
 import { useAuth } from '../../hooks/useAuth';
 import usePageTitle from '../../hooks/usePageTitle';
-import PageHeader from '../../components/common/PageHeader';
+import ClassHeader from '../../components/learning/ClassHeader';
+import ClassTermModal from '../learn/ClassTermModal';
 import GuestGateModal from '../../components/auth/GuestGateModal';
-import { getLevelGroup, isFeatureEnabled } from '../../constants/education';
-import { readGuestClass, writeGuestClass, writeGuestSchool, writeGuestTerm } from '../../utils/guestProgress';
+import { getClassLabel, getLevelGroup, isFeatureEnabled } from '../../constants/education';
+import { readGuestClass, readGuestSchool, readGuestTerm, writeGuestClass, writeGuestSchool, writeGuestTerm } from '../../utils/guestProgress';
 import GuestClassPicker from '../learn/GuestClassPicker';
 import { playUiSound } from '../../utils/uiSounds';
 import ArenaLeaderboard from './ArenaLeaderboard';
@@ -232,9 +233,28 @@ export default function Arena() {
   const [attempt, setAttempt] = useState(0);
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState('');
-  const [pickingClass, setPickingClass] = useState(false);
   const [gate, setGate] = useState(null);
+  const [editing, setEditing] = useState(false);
+  const [classContext, setClassContext] = useState({ term: null, schoolName: null });
   usePageTitle('Arena');
+
+  // Term and school for the class header, from the same source as Learn and Practice.
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    let cancelled = false;
+    api.subjects.getAll()
+      .then((response) => { if (!cancelled) setClassContext({ term: response?.data?.term || null, schoolName: response?.data?.school_name || null }); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [isAuthenticated, attempt]);
+
+  const guestDone = useCallback(({ classLevel, term, schoolName }) => {
+    writeGuestClass(classLevel);
+    writeGuestTerm(term);
+    writeGuestSchool(schoolName);
+    setEditing(false);
+    setAttempt((value) => value + 1);
+  }, []);
 
   useEffect(() => {
     if (!enabled || (!isAuthenticated && !guestClass)) return undefined;
@@ -275,35 +295,51 @@ export default function Arena() {
     [data],
   );
 
-  // A guest with no class yet (or changing it): the same picker as Learn.
-  if (!isAuthenticated && (!guestClass || pickingClass)) {
+  // A guest with no class yet: the same picker as Learn.
+  if (!isAuthenticated && !guestClass) {
     return (
       <GuestClassPicker
         initialClass={guestClass}
-        onDone={({ classLevel, term, schoolName }) => {
-          writeGuestClass(classLevel);
-          writeGuestTerm(term);
-          writeGuestSchool(schoolName);
-          setPickingClass(false);
-          setAttempt((value) => value + 1);
-        }}
-        onCancel={guestClass ? () => setPickingClass(false) : undefined}
+        onDone={guestDone}
       />
     );
   }
 
+  // The same class header as Learn and Practice: class, term and school, with "Change".
+  const header = (
+    <>
+      <ClassTermModal
+        isOpen={editing}
+        isAuthenticated={isAuthenticated}
+        classLevel={isAuthenticated ? user?.class_level : guestClass}
+        onPlaced={() => { setEditing(false); setAttempt((value) => value + 1); }}
+        onGuestDone={guestDone}
+        onClose={() => setEditing(false)}
+      />
+      <ClassHeader
+        pageName="Arena"
+        Icon={MdEmojiEvents}
+        classLabel={data?.class_label || getClassLabel(isAuthenticated ? user?.class_level : guestClass)}
+        term={isAuthenticated ? classContext.term : readGuestTerm() || 'Term 1'}
+        schoolName={isAuthenticated ? classContext.schoolName : readGuestSchool()}
+        onEdit={() => setEditing(true)}
+      />
+    </>
+  );
+
   if (!enabled) {
     return (
       <section className="arena">
-        <PageHeader icon="arena" title="Let’s learn through play" description="Kindergarten learning has no competitions, scores or tests." />
-        <Link className="btn btn-primary arena__cta" to="/learn">Open learning areas</Link>
+        {header}
+        <div className="arena-empty">
+          <MdEmojiEvents aria-hidden="true" className="arena-empty__icon" />
+          <h2>Let’s learn through play</h2>
+          <p>Kindergarten learning has no competitions, scores or tests.</p>
+          <Link className="btn btn-primary" to="/learn">Open learning areas</Link>
+        </div>
       </section>
     );
   }
-
-  const header = (
-    <PageHeader icon="arena" title="Arena" description={data ? `Timed quiz rounds for ${data.class_label}. Score points, climb your class board and challenge your friends.` : 'Timed quiz rounds. Score points, climb your class board and challenge your friends.'} />
-  );
 
   if (state.loading && !data) return <section className="arena">{header}<p role="status" className="arena-muted">Opening the Arena…</p></section>;
   if (state.error) {
@@ -344,9 +380,10 @@ export default function Arena() {
     return (
       <section className="arena">
         {header}
+        <h2 className="arena-title">Ready to compete?</h2>
         <div className="arena-resume" role="status">
           <span>You’re previewing the Arena for <strong>{data.class_label}</strong>. Look around. Playing needs a free account.</span>
-          <button type="button" className="btn btn-secondary" onClick={() => setPickingClass(true)}>Change class</button>
+          <button type="button" className="btn btn-secondary" onClick={() => setEditing(true)}>Change class</button>
         </div>
         <TournamentBanner classLevel={data.class_level} classLabel={data.class_label} />
         <DailyCard
@@ -373,6 +410,7 @@ export default function Arena() {
   return (
     <section className="arena">
       {header}
+      <h2 className="arena-title">Ready to compete?</h2>
       {open && (
         <div className="arena-resume" role="status">
           <span>You have an unfinished {modeLabel(open).toLowerCase()}: question {open.answered + 1} of {open.total}.</span>

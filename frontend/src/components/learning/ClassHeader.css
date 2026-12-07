@@ -25,12 +25,12 @@
 
 .class-head__info { flex: 1; min-width: 0; display: grid; gap: 0; }
 
-.class-head__class-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); min-width: 0; }
+/* Class, term and edit stay on one line: the class text shortens with an
+   ellipsis, and on small screens the edit button drops its label. */
+.class-head__class-row { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-4); min-width: 0; }
 
 .class-head__class {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
+  display: block; /* a text line, so a long class and term end in "…" */
   margin: 0;
   min-width: 0;
   font-size: clamp(1.25rem, 3vw, 1.6rem);
@@ -41,7 +41,11 @@
   text-overflow: ellipsis;
 }
 
-.class-head__term { display: inline-flex; align-items: baseline; gap: var(--space-3); font-weight: 700; color: var(--ink-soft); }
+.class-head__term { margin-left: var(--space-3); font-weight: 700; color: var(--ink-soft); }
+/* The page's name leads the line ("Learn · JHS 1 · Term 1"), in the brand blue. */
+.class-head__page { color: var(--ink-blue); }
+.class-head__page + .class-head__separator { margin-left: var(--space-3); color: var(--ink-faint); }
+.class-head__separator { margin-right: calc(var(--space-3) - 0.25em); }
 
 .class-head__edit {
   flex-shrink: 0;
@@ -73,15 +77,6 @@
   text-overflow: ellipsis;
 }
 
-.class-head__add-school {
-  justify-self: start;
-  padding: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--ink-faint);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 .class-head__back {
   flex-shrink: 0;
@@ -122,4 +117,16 @@
   .class-head { padding: var(--space-3); gap: var(--space-2); }
   .class-head__track { width: 3rem; }
   .class-head__back { font-size: 0.82rem; }
+  .class-head__class-row { gap: var(--space-1); }
+  .class-head__class { font-size: 1.15rem; }
+  .class-head__term { margin-left: var(--space-2); }
+  .class-head__separator { margin-right: calc(var(--space-2) - 0.25em); }
+  .class-head__school { font-size: 0.9rem; }
+  .class-head__edit { width: 2rem; height: 2rem; padding: 0; justify-content: center; }
+  .class-head__edit span { display: none; }
+}
+
+@media (max-width: 400px) {
+  .class-head__logo { width: 2.75rem; height: 2.75rem; font-size: 1.5rem; }
+  .class-head__track { display: none; }
 }

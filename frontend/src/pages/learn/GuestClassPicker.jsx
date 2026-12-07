@@ -16,19 +16,21 @@ import './ClassPlacementPrompt.css';
 
 const GROUP_ORDER = [LEVEL_GROUPS.KINDERGARTEN, LEVEL_GROUPS.PRIMARY, LEVEL_GROUPS.JHS, LEVEL_GROUPS.SHS];
 
-export default function GuestClassPicker({ initialClass = null, onDone, onCancel }) {
+// inModal: shown inside the change-class modal, which supplies the title.
+// Changing class keeps the school already chosen; it is not asked again.
+export default function GuestClassPicker({ initialClass = null, onDone, onCancel, inModal = false }) {
   const [selected, setSelected] = useState(initialClass);
   const [schoolStage, setSchoolStage] = useState(() => getLevelGroup(initialClass) || '');
   const [term, setTerm] = useState(() => readGuestTerm() || 'Term 1');
   const [schoolName, setSchoolName] = useState(() => readGuestSchool() || '');
 
   return (
-    <div className="placement">
-      <header className="placement__header">
+    <div className={`placement${inModal ? ' placement--in-modal' : ''}`}>
+      {!inModal && <header className="placement__header">
         <span className="placement__icon" aria-hidden="true"><MdSchool /></span>
         <h1 className="placement__title">{initialClass ? 'Change class or term' : 'Which class are you in?'}</h1>
         <p className="placement__sub"></p>
-      </header>
+      </header>}
 
       <div className="placement__groups">
         <label className="placement__name">School stage
@@ -68,6 +70,7 @@ export default function GuestClassPicker({ initialClass = null, onDone, onCancel
             onTermChange={setTerm}
             schoolName={schoolName}
             onSchoolChange={setSchoolName}
+            showSchool={!initialClass}
           />
         )}
       </div>

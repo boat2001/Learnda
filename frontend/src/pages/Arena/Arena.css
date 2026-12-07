@@ -2,7 +2,9 @@
    design tokens in styles/variables.css, so dark mode follows automatically. */
 
 .arena { display: grid; gap: var(--space-5); min-width: 0; }
-.arena__cta, .arena > .btn { justify-self: start; }
+.arena > .btn { justify-self: start; }
+/* Matches the "What shall we learn/practise?" line under the class header. */
+.arena-title { margin: var(--space-1) 0 0; font-size: clamp(1.35rem, 3vw, 1.7rem); font-weight: 800; }
 
 .arena-eyebrow {
   margin: 0;

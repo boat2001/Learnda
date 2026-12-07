@@ -28,7 +28,8 @@ const GROUP_ORDER = [
   LEVEL_GROUPS.SHS,
 ];
 
-export default function ClassPlacementPrompt({ mode = 'class', classLevel = null, onPlaced, onCancel }) {
+// inModal: shown inside the change-class modal, which supplies the title.
+export default function ClassPlacementPrompt({ mode = 'class', classLevel = null, onPlaced, onCancel, inModal = false }) {
   const { user, checkAuth } = useAuth();
   // 'edit' reopens the picker from the Learn header, pre-filled with the
   // learner's current class, term and school.
@@ -105,8 +106,8 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
   }, [canSubmit, selected, needsPathway, pathwayId, isStemSchool, onPlaced, accountType, learnerName, checkAuth, term, schoolName]);
 
   return (
-    <div className="placement">
-      <header className="placement__header">
+    <div className={`placement${inModal ? ' placement--in-modal' : ''}`}>
+      {!inModal && <header className="placement__header">
         <span className="placement__icon" aria-hidden="true"><MdSchool /></span>
         <h1 className="placement__title">
           {mode === 'pathway'
@@ -119,7 +120,7 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
             ? 'Your learning area decides which elective subjects you study.'
             : 'Learn opens on this class and keeps your progress there.'}
         </p>
-      </header>
+      </header>}
 
       {mode !== 'pathway' && !isEdit && !(user?.account_type === 'guardian' && user?.learner_name) && (
         <fieldset className="placement__identity" disabled={saving}>
@@ -170,6 +171,7 @@ export default function ClassPlacementPrompt({ mode = 'class', classLevel = null
               schoolName={schoolName}
               onSchoolChange={setSchoolName}
               disabled={saving}
+              showSchool={!isEdit}
             />
           )}
         </div>

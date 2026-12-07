@@ -7,7 +7,7 @@
 // assessments; JHS and SHS get the full practice-heavy surface.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MdRefresh, MdAutoAwesome, MdTimer, MdEditNote } from 'react-icons/md';
+import { MdRefresh, MdAutoAwesome, MdEditNote } from 'react-icons/md';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
@@ -22,6 +22,7 @@ import {
 } from '../../constants/education';
 import ClassPlacementPrompt from '../learn/ClassPlacementPrompt';
 import GuestClassPicker from '../learn/GuestClassPicker';
+import ClassTermModal from '../learn/ClassTermModal';
 import ClassHeader from '../../components/learning/ClassHeader';
 import SubjectTile from '../../components/learning/SubjectTile';
 import './Practice.css';
@@ -122,26 +123,14 @@ export default function PracticeIndex() {
     );
   }
 
-  // Signed in: no class yet, or changing it from the header.
-  if (data?.needs_class_placement || (isAuthenticated && editing)) {
-    return (
-      <ClassPlacementPrompt
-        mode={data?.needs_class_placement ? 'class' : 'edit'}
-        onPlaced={handlePlaced}
-        onCancel={data?.needs_class_placement ? undefined : () => setEditing(false)}
-      />
-    );
+  // Signed in with no class yet. (Changing it later opens a modal instead.)
+  if (data?.needs_class_placement) {
+    return <ClassPlacementPrompt mode="class" onPlaced={handlePlaced} />;
   }
 
-  // Guest: no class yet, or changing it from the header.
-  if (!isAuthenticated && (!data?.class_level || editing)) {
-    return (
-      <GuestClassPicker
-        initialClass={data?.class_level || null}
-        onDone={handleGuestPicked}
-        onCancel={data?.class_level ? () => setEditing(false) : undefined}
-      />
-    );
+  // Guest with no class yet.
+  if (!isAuthenticated && !data?.class_level) {
+    return <GuestClassPicker onDone={handleGuestPicked} />;
   }
 
   if (data?.needs_pathway) {
@@ -149,13 +138,24 @@ export default function PracticeIndex() {
   }
 
   const header = (
+    <>
+    <ClassTermModal
+      isOpen={editing}
+      isAuthenticated={isAuthenticated}
+      classLevel={data?.class_level}
+      onPlaced={handlePlaced}
+      onGuestDone={handleGuestPicked}
+      onClose={() => setEditing(false)}
+    />
     <ClassHeader
+      pageName="Practice"
       Icon={MdEditNote}
       classLabel={data?.class_label}
       term={isAuthenticated ? data?.term : readGuestTerm() || 'Term 1'}
       schoolName={isAuthenticated ? data?.school_name : readGuestSchool()}
       onEdit={() => setEditing(true)}
     />
+    </>
   );
 
   // §4.1 / §7: Kindergarten has no quizzes and no exams. Say so warmly rather
@@ -192,15 +192,7 @@ export default function PracticeIndex() {
 
       <div className="practice-intro">
         <h2 className="practice-title">What shall we practise?</h2>
-        <p className="practice-intro__sub">{copy.sub}</p>
       </div>
-
-      {copy.exam && (
-        <p className="practice-tip">
-          <MdTimer aria-hidden="true" />
-          Open a subject to choose quick practice or a timed {copy.exam}-style paper.
-        </p>
-      )}
 
       {subjects.length === 0 ? (
         <div className="practice-empty">

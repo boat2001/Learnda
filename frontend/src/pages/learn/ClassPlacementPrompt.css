@@ -142,3 +142,6 @@
   .placement { padding: var(--space-5) var(--space-4); }
   .placement__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Inside the change-class modal: the modal is the card. */
+.placement--in-modal { max-width: none; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }

@@ -15,6 +15,7 @@ import api from '../../services/api';
 import { getClassLevel, getPresentation, getUnitNoun } from '../../constants/education';
 import ClassPlacementPrompt from './ClassPlacementPrompt';
 import GuestClassPicker from './GuestClassPicker';
+import ClassTermModal from './ClassTermModal';
 import {
   readGuestClass, readGuestSchool, readGuestTerm,
   writeGuestClass, writeGuestSchool, writeGuestTerm,
@@ -110,26 +111,14 @@ export default function LearnIndex() {
     );
   }
 
-  // Signed in: no class yet, or changing it from the header.
-  if (data?.needs_class_placement || (isAuthenticated && editing)) {
-    return (
-      <ClassPlacementPrompt
-        mode={data?.needs_class_placement ? 'class' : 'edit'}
-        onPlaced={handlePlaced}
-        onCancel={data?.needs_class_placement ? undefined : () => setEditing(false)}
-      />
-    );
+  // Signed in with no class yet. (Changing it later opens a modal instead.)
+  if (data?.needs_class_placement) {
+    return <ClassPlacementPrompt mode="class" onPlaced={handlePlaced} />;
   }
 
-  // Guest: no class yet, or changing it from the header.
-  if (data?.needs_class_selection || (!isAuthenticated && editing)) {
-    return (
-      <GuestClassPicker
-        initialClass={data?.needs_class_selection ? null : data?.class_level}
-        onDone={handleGuestPicked}
-        onCancel={data?.needs_class_selection ? undefined : () => setEditing(false)}
-      />
-    );
+  // Guest with no class yet.
+  if (data?.needs_class_selection) {
+    return <GuestClassPicker onDone={handleGuestPicked} />;
   }
 
   // The learner's own SHS class without a pathway: ask, so their electives are right (§4.4).
@@ -182,6 +171,7 @@ export default function LearnIndex() {
       data-level-group={levelGroup}
     >
       <ClassHeader
+        pageName="Learn"
         Icon={MdMenuBook}
         classLabel={data?.class_label}
         term={isExploring ? null : term}
@@ -189,6 +179,15 @@ export default function LearnIndex() {
         onEdit={() => setEditing(true)}
         progress={classProgress}
         backTo={isExploring ? { label: homeLabel, onClick: () => setSearchParams({}, { replace: true }) } : null}
+      />
+
+      <ClassTermModal
+        isOpen={editing}
+        isAuthenticated={isAuthenticated}
+        classLevel={data?.class_level}
+        onPlaced={handlePlaced}
+        onGuestDone={handleGuestPicked}
+        onClose={() => setEditing(false)}
       />
 
       <h2 className="learn-title">What shall we learn?</h2>
