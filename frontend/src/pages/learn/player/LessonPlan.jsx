@@ -1,20 +1,68 @@
-import { scheduleLabel, lessonSchedule } from '../lessonSchedule';
+import { useMemo } from 'react';
+import { FiArrowLeft, FiDownload, FiPrinter } from 'react-icons/fi';
+import { getClassLabel } from '../../../constants/education';
+import { buildLessonPlan, planFileName } from './lessonPlanModel';
+import { downloadBlob, lessonPlanDocx, printLessonPlan } from './lessonPlanExport';
 
-export default function LessonPlan({ lesson, steps, onClose }) {
-  const schedule = lessonSchedule(lesson);
-  const objectives = lesson.objectives || lesson.metadata?.objectives || [];
-  const activities = steps.filter((s) => s.kind === 'read' || s.kind === 'activity');
-  return <section className="lp-page lp-plan" aria-label="Daily lesson plan">
-    <button type="button" className="lp-tool" onClick={onClose}>Back to lesson</button>
-    <p className="lp-kicker">Teacher & learner guide</p>
-    <h2>Daily lesson plan</h2><h3>{lesson.title}</h3>
-    <p>{scheduleLabel(lesson)}</p>
-    <p>{schedule.verified ? 'Scheme placement verified against the linked source.' : 'Suggested lesson guide. Term and weekly placement need scheme-of-learning review.'}</p>
-    {schedule.source && <a href={schedule.source} target="_blank" rel="noreferrer">View scheme source</a>}
-    {objectives.length > 0 && <><h3>Learning goals</h3><ul>{objectives.map((o, i) => <li key={i}>{o}</li>)}</ul></>}
-    <h3>1. Spark curiosity</h3><p>What do you already know about {lesson.title}? Share a prediction or a question before exploring.</p>
-    <h3>2. Explore & practise</h3><ol>{activities.map((s, i) => <li key={s.id || i}><strong>{s.heading || s.activity?.heading}</strong>{s.activity ? <ul>{s.activity.steps.map((t, j) => <li key={j}>{t}</li>)}</ul> : <p>Explore the section, explain an idea in your own words, then try its check or memory challenge.</p>}</li>)}</ol>
-    <h3>3. Check understanding</h3><p>Try the lesson questions and explain why each answer works. Revisit any tricky ideas together.</p>
-    <h3>4. Exit ticket</h3><p>Share one thing you learned, one example, and one question you still have. Use these to choose what to revisit next time.</p>
+// The lesson plan in the layout Ghanaian teachers use: header fields, then
+// the Starter / Main / Plenary table. Downloads as Word (editable) or PDF.
+export default function LessonPlan({ lesson, lessonNumber, subjectName, onClose }) {
+  const classCode = String(lesson?.metadata?.class_level_code || lesson?.class_level_code || '').toUpperCase();
+  const plan = useMemo(
+    () => buildLessonPlan(lesson, { lessonNumber, subjectName, className: getClassLabel(classCode) || classCode }),
+    [lesson, lessonNumber, subjectName, classCode],
+  );
+  const fileName = planFileName(plan, plan.header);
+  const list = (items) => items.length ? <ul>{items.map((item, i) => <li key={i}>{item}</li>)}</ul> : <span className="lp-plan__blank" />;
+
+  return <section className="lp-page lp-plan" aria-label="Lesson plan">
+    <div className="lp-plan__bar">
+      <button type="button" className="lp-tool" onClick={onClose} aria-label="Back to lesson"><FiArrowLeft aria-hidden="true" /> Back<span className="lp-plan__wide"> to lesson</span></button>
+      <div className="lp-plan__downloads">
+        <button type="button" className="lp-tool" onClick={() => downloadBlob(lessonPlanDocx(plan), `${fileName}.docx`)} aria-label="Download as Word"><FiDownload aria-hidden="true" /> Word</button>
+        <button type="button" className="lp-tool" onClick={() => printLessonPlan(plan, fileName)} aria-label="Download as PDF or print"><FiPrinter aria-hidden="true" /> PDF<span className="lp-plan__wide"> / Print</span></button>
+      </div>
+    </div>
+    <p className="lp-kicker">For teachers and parents</p>
+    <h2>Lesson plan</h2>
+    <h3>{plan.title}</h3>
+    {!plan.scheduleVerified && <p className="lp-plan__note">Week ending, day and class size are left blank for you to fill in. The Word file can be edited.</p>}
+
+    <table className="lp-plan__table lp-plan__header">
+      <tbody>
+        {Array.from({ length: Math.ceil(plan.header.length / 2) }, (_, row) => (
+          <tr key={row}>
+            {plan.header.slice(row * 2, row * 2 + 2).map(([label, value]) => (
+              <td key={label}><b>{label}:</b> {value || <span className="lp-plan__blank" />}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <table className="lp-plan__table lp-plan__details">
+      <tbody>
+        <tr><th scope="row">Performance indicator</th><td>{list(plan.performanceIndicator)}</td></tr>
+        <tr><th scope="row">Core competencies</th><td>{list(plan.competencies)}</td></tr>
+        <tr><th scope="row">Key words</th><td>{plan.keyWords.length ? plan.keyWords.join(', ') : <span className="lp-plan__blank" />}</td></tr>
+        <tr><th scope="row">Teaching / learning resources</th><td>{list(plan.resources)}</td></tr>
+        {plan.references.length > 0 && <tr><th scope="row">References</th><td><ul>{plan.references.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{r.title}</a></li>)}</ul></td></tr>}
+      </tbody>
+    </table>
+
+    <div className="lp-plan__scroll">
+      <table className="lp-plan__table lp-plan__phases">
+        <thead><tr><th scope="col">Phase / Duration</th><th scope="col">Learner activities</th><th scope="col">Resources</th></tr></thead>
+        <tbody>
+          {plan.phases.map((phase) => (
+            <tr key={phase.name}>
+              <th scope="row"><b>{phase.name}</b><span>{phase.minutes} minutes</span><small>{phase.purpose}</small></th>
+              <td>{list(phase.activities)}</td>
+              <td>{phase.resources.length ? list(phase.resources) : null}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </section>;
 }

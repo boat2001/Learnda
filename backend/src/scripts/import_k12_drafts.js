@@ -77,6 +77,18 @@ function lessonNumbers() {
   return numbers;
 }
 
+// Strand and sub-strand per topic, for the NaCCA-style lesson plan header.
+function curriculumPlacements() {
+  const map = JSON.parse(fs.readFileSync(TOPIC_MAP, 'utf8'));
+  const placements = new Map();
+  for (const offering of map.offerings) {
+    for (const topic of offering.topics) {
+      placements.set(topic.id, { strand: topic.strand || null, sub_strand: topic.sub_strand || null });
+    }
+  }
+  return placements;
+}
+
 const byTopic = (model, topicId, extra = {}) => model.findOne({
   where: { ...extra, [Op.and]: [Sequelize.where(Sequelize.json('metadata.k12_topic_id'), topicId)] },
 });
@@ -128,6 +140,7 @@ async function main() {
   if (!creator) console.log('No admin, contributor or lecturer user yet; a real import will need one.');
 
   const numbers = lessonNumbers();
+  const placements = curriculumPlacements();
   const units = new Map((await db.LearningUnit.findAll()).map((unit) => [`${unit.level_group}:${unit.slug}`, unit]));
   const tally = {};
   const count = (status) => { tally[status] = (tally[status] || 0) + 1; };
@@ -135,6 +148,7 @@ async function main() {
   for (const filePath of walkDrafts(DRAFT_ROOT)) {
     const file = path.relative(BACKEND_ROOT, filePath).replace(/\\/g, '/');
     const draft = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    draft.context = { ...placements.get(draft.topic_id), ...draft.context };
     const { context } = draft;
     if (args.topic && draft.topic_id !== args.topic) continue;
     if (args.level && context.level_group !== args.level.toUpperCase()) continue;
@@ -179,4 +193,4 @@ if (require.main === module) main()
     }
   });
 
-module.exports = { walkDrafts, lessonNumbers, parseArgs };
+module.exports = { walkDrafts, lessonNumbers, curriculumPlacements, parseArgs };
