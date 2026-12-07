@@ -4,18 +4,35 @@
 // stickers for Kindergarten.
 
 /** The Learnda bee, small enough to ride along the progress strip. */
+// The same bee as on the home page (BeeLesson): front-facing, four wing
+// colours, striped body and a smile. Drawn without the pointer so it reads
+// at the small sizes the lesson uses.
 export function Bee({ size = 34 }) {
   return (
-    <svg className="lp-bee" width={size} height={size * 0.85} viewBox="0 0 40 34" aria-hidden="true">
-      <g className="lp-bee__wings">
-        <ellipse cx="13" cy="9" rx="5" ry="8" transform="rotate(-35 13 9)" fill="var(--brand-orange)" />
-        <ellipse cx="11" cy="16" rx="4" ry="6" transform="rotate(-65 11 16)" fill="var(--brand-green)" />
-        <ellipse cx="25" cy="8" rx="5" ry="8" transform="rotate(35 25 8)" fill="var(--brand-amber)" />
-        <ellipse cx="28" cy="15" rx="4" ry="6" transform="rotate(65 28 15)" fill="var(--brand-blue)" />
+    <svg className="lp-bee" width={size} height={size} viewBox="52 98 202 202" aria-hidden="true" focusable="false">
+      <g stroke="var(--brand-navy)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <g className="lp-bee__wing lp-bee__wing--left">
+          <ellipse cx="107" cy="175" rx="28" ry="46" transform="rotate(-38 107 175)" fill="var(--brand-orange)" />
+          <ellipse cx="100" cy="211" rx="24" ry="32" transform="rotate(-62 100 211)" fill="var(--brand-green)" />
+        </g>
+        <g className="lp-bee__wing lp-bee__wing--right">
+          <ellipse cx="199" cy="175" rx="28" ry="46" transform="rotate(38 199 175)" fill="var(--brand-amber)" />
+          <ellipse cx="206" cy="211" rx="24" ry="32" transform="rotate(62 206 211)" fill="var(--brand-blue)" />
+        </g>
+        <path d="m141 276-9 17m35-17 9 17" fill="none" />
+        <ellipse cx="153" cy="236" rx="43" ry="49" fill="var(--brand-amber)" />
+        <path d="M113 227Q153 247 193 227M117 251Q153 271 188 251" fill="none" strokeWidth="13" />
+        <path d="M136 144q-8-25-21-28m53 28q8-25 21-28" fill="none" />
+        <circle cx="114" cy="115" r="6" fill="var(--brand-navy)" />
+        <circle cx="190" cy="115" r="6" fill="var(--brand-navy)" />
+        <ellipse cx="153" cy="175" rx="48" ry="42" fill="var(--brand-amber)" />
+        <g fill="var(--brand-navy)" stroke="none">
+          <ellipse cx="137" cy="173" rx="6" ry="9" /><ellipse cx="170" cy="173" rx="6" ry="9" />
+        </g>
+        <circle cx="122" cy="187" r="7" fill="var(--brand-orange)" opacity=".5" stroke="none" />
+        <circle cx="184" cy="187" r="7" fill="var(--brand-orange)" opacity=".5" stroke="none" />
+        <path d="M141 189q12 13 24 0" fill="none" strokeWidth="4" />
       </g>
-      <ellipse cx="20" cy="22" rx="10" ry="9" fill="var(--brand-amber)" stroke="var(--brand-navy)" strokeWidth="2" />
-      <path d="M12 20q8 4 16 0M13 25q7 4 14 0" fill="none" stroke="var(--brand-navy)" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="29" cy="19" r="1.6" fill="var(--brand-navy)" />
     </svg>
   );
 }
@@ -46,7 +63,7 @@ export function ProgressTrail({ count, index, furthest, labelFor, onJump, locked
             </li>
           ))}
         </ol>
-        <span className="lp-trail__bee" style={{ left: `${percent}%`, transform: `translateX(-${percent}%)` }}><Bee size={30} /></span>
+        <span className="lp-trail__bee" style={{ left: `${percent}%`, transform: `translateX(-${percent}%)` }}><Bee size={24} /></span>
       </div>
     </nav>
   );

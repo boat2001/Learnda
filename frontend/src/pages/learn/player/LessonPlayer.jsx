@@ -9,7 +9,7 @@
 // once, and puts the next lesson in front of the learner.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { FiArrowLeft, FiVolume2, FiVolumeX, FiHeadphones, FiSquare, FiMoon, FiSun, FiAward } from 'react-icons/fi';
+import { FiArrowLeft, FiVolume2, FiVolumeX, FiHeadphones, FiSquare, FiMoon, FiSun, FiBookOpen, FiMenu, FiClipboard, FiLogOut, FiChevronDown } from 'react-icons/fi';
 import { useAuth } from '../../../hooks/useAuth';
 import { useContent } from '../../../hooks/useContent';
 import { useGamification } from '../../../hooks/useGamification';
@@ -49,7 +49,7 @@ function runs(steps, results, upTo) {
 
 function xpFor(level, summary) {
   if (level === 'kg') return 10;
-  return 20 + summary.firstTry * 4 + (summary.checks - summary.firstTry - summary.missed) * 2;
+  return 20 + summary.firstTry * 4 + (summary.checks - summary.firstTry - summary.missed) * 2 + summary.stars;
 }
 
 export default function LessonPlayer() {
@@ -82,6 +82,22 @@ export default function LessonPlayer() {
   const startedAt = useRef(Date.now());
   const completedRef = useRef(false);
   const topRef = useRef(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [openPanel, setOpenPanel] = useState(null); // 'menu' | 'words' | 'stars' | null
+  const menuRef = useRef(null);
+  const wordsRef = useRef(null);
+  const starsRef = useRef(null);
+  const togglePanel = (name) => { playUiSound('click'); setOpenPanel((open) => (open === name ? null : name)); };
+
+  useEffect(() => {
+    if (!openPanel) return undefined;
+    const holder = { menu: menuRef, words: wordsRef, stars: starsRef }[openPanel];
+    const onDown = (event) => { if (!holder.current?.contains(event.target)) setOpenPanel(null); };
+    const onKey = (event) => { if (event.key === 'Escape') setOpenPanel(null); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [openPanel]);
 
   usePageTitle(lesson?.title || 'Lesson');
 
@@ -310,10 +326,26 @@ export default function LessonPlayer() {
   const pageCount = steps.filter((s) => s.kind === 'read').length;
   const minutes = Math.max(kg ? 10 : 5, Number(lesson.duration_minutes) || 0);
   const earnedStars = Object.values(results).reduce((total, result) => total + (result.stars || 0), 0);
+  // Stars count as points: they show on the points card as they are earned and
+  // are paid into XP with the lesson (first completion only, like the rest).
+  const countsStars = !completedBefore;
+  const shownPoints = Number(totalXp || 0) + (countsStars && !summary ? earnedStars : 0);
+  const doneChecks = Object.values(results).filter((r) => r.done);
+  const paidLater = summary ? 'Added' : 'Added when you finish';
+  const starSources = !countsStars ? [] : kg ? [
+    { label: 'Finishing the lesson', note: paidLater, stars: 10 },
+  ] : [
+    { label: 'Question stars', note: '3 for right first time, 1 on the second go', stars: earnedStars },
+    { label: 'Right-answer bonus', note: paidLater, stars: doneChecks.filter((r) => r.correct).reduce((n, r) => n + (r.tries === 1 ? 4 : 2), 0) },
+    { label: 'Finishing the lesson', note: paidLater, stars: 20 },
+  ];
   const phase = step.kind === 'check' ? 'try' : step.kind === 'words' || step.kind === 'recap' ? 'remember' : isEnd ? 'finish' : 'explore';
   const stepLabel = (item) => ({ intro: 'Start', read: item.heading || `Read ${item.page}`, check: `Question ${item.number}`, words: 'Key words', recap: 'Before you go', finish: 'Results', 'kg-intro': 'Getting ready', activity: item.activity?.heading || 'Activity', 'kg-finish': 'Finished' }[item.kind]);
 
-  const curriculumPath = [meta.strand || lesson.strand, meta.sub_strand || meta.substrand || lesson.sub_strand].filter(Boolean).join(' / ') || lesson.title;
+  // Curriculum names arrive as "2. Sub-strand name"; split off the number for display.
+  const numbered = (value) => { const m = String(value || '').trim().match(/^(\d+)[.)]\s*(.+)$/); return m ? { n: m[1], name: m[2] } : value ? { n: '', name: String(value).trim() } : null; };
+  const strand = numbered(meta.strand || lesson.strand);
+  const subStrand = numbered(meta.sub_strand || meta.substrand || lesson.sub_strand);
   const positionLabel = planOpen ? 'Lesson plan' : step.kind === 'read' ? `Read ${step.page} of ${step.pages}` : step.kind === 'check' ? `Try ${step.number} of ${step.total}` : step.kind === 'activity' ? `Play ${step.number} of ${step.total}` : ({ intro: 'Get ready', 'kg-intro': 'Get ready', words: 'Key words', recap: 'Review', finish: 'Well done', 'kg-finish': 'Well done' }[step.kind] || 'Lesson');
 
   const result = step.kind === 'check' ? results[step.id] : null;
@@ -330,33 +362,110 @@ export default function LessonPlayer() {
     activity: step.kind === 'activity' && step.number === step.total ? 'We did it!' : 'Done! Next one',
   }[step.kind];
 
+  const toggleSound = () => { setUiSoundsEnabledLocal(!soundOn); setSoundOn(!soundOn); if (!soundOn) playUiSound('toggleOn'); };
+  const toggleTheme = () => { const next = theme === 'dark' ? 'light' : 'dark'; saveThemePreference(next); setTheme(next); };
+
+  // Sound and theme sit in the header on desktop and inside the lesson menu on
+  // tablets and phones (CSS shows one copy or the other).
+  const settingButtons = (
+    <>
+      <button type="button" className="lp-hud lp-hud--icon" aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Turn sound off' : 'Turn sound on'} onClick={toggleSound}>{soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}</button>
+      <button type="button" className="lp-hud lp-hud--icon" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>{theme === 'dark' ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</button>
+    </>
+  );
+
   return (
     <div className={`lp lp--${level} lp-phase--${phase}`} ref={topRef}>
       <header className="lp-top">
-        <div className="lp-top__identity">
-          <Link to="/learn" className="lp-brand" aria-label="Learnda home" onClick={() => stopSpeaking()}><img src={`${import.meta.env.BASE_URL}learnda-logo.webp`} width="40" height="40" alt="" /><span>Learnda</span></Link>
-          <div className="lp-context">
-            <Link to={backTo} className="lp-context__subject">{siblings.subjectName || meta.subject_name || 'Lesson'}<span>{getClassLabel(classCode)}</span></Link>
-            <p className="lp-context__path" title={curriculumPath}>{curriculumPath}</p>
+        <Link to="/learn" className="lp-brand" aria-label="Learnda home" title="Learnda home" onClick={() => stopSpeaking()}><img src={`${import.meta.env.BASE_URL}learnda-logo.webp`} width="64" height="64" alt="" /></Link>
+        <div className="lp-top__middle">
+          <div className="lp-top__tools">
+            <div className="lp-top__context" role="group" aria-label="Subject and class">
+              <Link to={backTo} className="lp-tag lp-tag--subject" onClick={() => stopSpeaking()}>{siblings.subjectName || meta.subject_name || 'Lesson'}</Link>
+              {classCode && <span className="lp-tag">{getClassLabel(classCode)}</span>}
+              {lessonNumber && <span className="lp-tag">Lesson {lessonNumber}</span>}
+            </div>
+            <span className="lp-top__spacer" />
+            <div className="lp-top__score">
+              <div className="lp-pop" ref={starsRef}>
+                <button type="button" className="lp-hud lp-total-points" aria-expanded={openPanel === 'stars'} aria-haspopup="dialog" title="Where your stars came from" aria-label={`${shownPoints.toLocaleString()} stars. See where they came from`} onClick={() => togglePanel('stars')}><Star size={20} /><strong>{shownPoints.toLocaleString()}</strong><span>stars</span>{starPop && countsStars && <span key={starPop.key} className="lp-purse__pop" aria-hidden="true" onAnimationEnd={() => setStarPop(null)}>+{starPop.n}</span>}</button>
+                {openPanel === 'stars' && (
+                  <div className="lp-pop__panel lp-pop__panel--stars" role="dialog" aria-label="Where your stars came from">
+                    <p className="lp-pop__title">{shownPoints.toLocaleString()} stars</p>
+                    <p className="lp-pop__note">From this lesson</p>
+                    <ul className="lp-sources">
+                      {starSources.map((src) => (
+                        <li key={src.label}><span>{src.label}<small>{src.note}</small></span><strong>+{src.stars}</strong></li>
+                      ))}
+                    </ul>
+                    <p className="lp-pop__note">{completedBefore ? 'You finished this lesson before, so going again adds no new stars.' : 'Your other lessons and practice add to your total too.'}</p>
+                  </div>
+                )}
+              </div>
+              {kg && <span className="lp-purse lp-purse--kg" aria-label={`${stickers} stickers`}><Sticker n={Math.max(0, stickers - 1)} size={24} earned={stickers > 0} />{stickers}</span>}
+              {!kg && streak >= 2 && <span className="lp-streak" title={`${streak} right in a row`}><Tally count={streak} /></span>}
+              {terms.length > 0 && (
+                <div className="lp-pop" ref={wordsRef}>
+                  <button type="button" className="lp-hud" aria-expanded={openPanel === 'words'} aria-haspopup="dialog" onClick={() => togglePanel('words')}><FiBookOpen aria-hidden="true" /><span>Key words</span><strong>{terms.length}</strong></button>
+                  {openPanel === 'words' && (
+                    <div className="lp-pop__panel lp-pop__panel--words" role="dialog" aria-label="Key words">
+                      <p className="lp-pop__title">Key words</p>
+                      <dl className="lp-wordlist">
+                        {terms.map((t) => <div key={t.term}><dt>{t.term}</dt><dd>{t.meaning}</dd></div>)}
+                      </dl>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="lp-top__toggles" role="group" aria-label="Sound and theme">{settingButtons}</div>
           </div>
-          <span className="lp-total-points" title="Total learning points" aria-label={`${Number(totalXp || 0).toLocaleString()} total points`}><FiAward aria-hidden="true" /><strong>{Number(totalXp || 0).toLocaleString()}</strong><span>points</span></span>
-          <div className="lp-settings" role="group" aria-label="Lesson settings">
-            <button type="button" className="lp-icon" aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Turn sound off' : 'Turn sound on'} onClick={() => { setUiSoundsEnabledLocal(!soundOn); setSoundOn(!soundOn); if (!soundOn) playUiSound('toggleOn'); }}>{soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}</button>
-            <button type="button" className="lp-icon" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => { const next = theme === 'dark' ? 'light' : 'dark'; saveThemePreference(next); setTheme(next); }}>{theme === 'dark' ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</button>
-          </div>
-        </div>
-        <div className="lp-top__journey">
-          <button type="button" className="lp-icon lp-top__back" aria-label={planOpen ? 'Back to lesson' : index > 0 ? 'Previous step' : backLabel} title={planOpen ? 'Back to lesson' : index > 0 ? 'Previous step' : backLabel} onClick={() => planOpen ? setPlanOpen(false) : index > 0 ? back() : navigate(backTo)}><FiArrowLeft aria-hidden="true" /></button>
-          <span className="lp-top__position">{positionLabel}</span>
           <ProgressTrail count={steps.length} index={index} furthest={furthest} labelFor={(i) => stepLabel(steps[i])} locked={(i) => steps[i].kind.includes('finish') && !summary} onJump={(i) => { playUiSound(i < index ? 'lessonSwipeBack' : 'lessonSwipeForward'); goTo(i); }} />
-          {kg ? <span className="lp-purse lp-purse--kg" aria-label={`${stickers} stickers`}><Sticker n={Math.max(0, stickers - 1)} size={26} earned={stickers > 0} />{stickers}</span> : <span className="lp-purse" title="Stars earned in this lesson" aria-label={`${earnedStars} lesson stars`}><Star size={18} />{earnedStars}{starPop && <span key={starPop.key} className="lp-purse__pop" onAnimationEnd={() => setStarPop(null)}>+{starPop.n}</span>}</span>}
-          {!kg && streak >= 2 && <span className="lp-streak" title={`${streak} right in a row`}><Tally count={streak} /></span>}
+        </div>
+        <div className="lp-pop lp-menu" ref={menuRef}>
+          <button type="button" className="lp-menu__button" aria-expanded={openPanel === 'menu'} aria-haspopup="menu" aria-label="Lesson menu" title="Lesson menu" onClick={() => togglePanel('menu')}><FiMenu aria-hidden="true" /></button>
+          {openPanel === 'menu' && (
+            <div className="lp-pop__panel lp-pop__panel--menu">
+              <div className="lp-menu__toggles" role="group" aria-label="Sound and theme">
+                <button type="button" role="switch" aria-checked={soundOn} className="lp-menu__setting" onClick={toggleSound}>
+                  {soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}<span>Sound</span><span className="lp-switch" aria-hidden="true" />
+                </button>
+                <button type="button" role="switch" aria-checked={theme === 'dark'} className="lp-menu__setting" onClick={toggleTheme}>
+                  {theme === 'dark' ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}<span>Dark mode</span><span className="lp-switch" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="lp-menu__lesson">
+                <button type="button" className="lp-menu__head" aria-expanded={detailsOpen} aria-controls="lp-lesson-details" onClick={() => setDetailsOpen((open) => !open)}>
+                  <span>Lesson details</span><FiChevronDown aria-hidden="true" />
+                </button>
+                {detailsOpen && (
+                  <div className="lp-menu__details" id="lp-lesson-details">
+                    <p className="lp-menu__eyebrow">{[siblings.subjectName || meta.subject_name, getClassLabel(classCode), lessonNumber && `Lesson ${lessonNumber}`].filter(Boolean).join(' · ')}</p>
+                    <strong className="lp-menu__title">{lesson.title}</strong>
+                    {(strand || subStrand) && (
+                      <dl className="lp-menu__curriculum">
+                        {strand && <div><dt>Strand</dt><dd>{strand.n && <span className="lp-menu__num">{strand.n}</span>}{strand.name}</dd></div>}
+                        {subStrand && <div><dt>Sub-strand</dt><dd>{subStrand.n && <span className="lp-menu__num">{subStrand.n}</span>}{subStrand.name}</dd></div>}
+                      </dl>
+                    )}
+                    <span className="lp-menu__position">Now: {positionLabel}</span>
+                  </div>
+                )}
+              </div>
+              <div role="menu" aria-label="Lesson menu">
+                <p className="lp-menu__group" aria-hidden="true">For teachers and parents</p>
+                <button type="button" role="menuitem" onClick={() => { setOpenPanel(null); stopSpeaking(); setPlanOpen(true); }}><FiClipboard aria-hidden="true" />Lesson plan</button>
+                <hr className="lp-menu__rule" role="separator" />
+                <Link role="menuitem" to={backTo} onClick={() => stopSpeaking()}><FiLogOut aria-hidden="true" />{backLabel}</Link>
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
       <main className="lp-stage" key={planOpen ? 'plan' : `${step.kind}-${index}`}>
         {planOpen ? (
-          <LessonPlan lesson={lesson} steps={steps} onClose={() => setPlanOpen(false)} />
+          <LessonPlan lesson={lesson} lessonNumber={lessonNumber} subjectName={siblings.subjectName || meta.subject_name} onClose={() => setPlanOpen(false)} />
         ) : (
           <>
             {step.kind === 'intro' && (
@@ -404,9 +513,12 @@ export default function LessonPlayer() {
       {!isEnd && !planOpen && (
         <footer className={`lp-bar${verdictTone ? ` lp-bar--${verdictTone}` : ''}`}>
           <div className="lp-bar__inner">
-            {verdictTone && <div className="lp-bar__verdict" key={`${step.id}-${result.tries}`} role="status"><Verdict step={step} result={result} showStars /></div>}
-            <div className="lp-bar__actions">
-              {step.kind === 'read' && canSpeak() ? <button type="button" className={`lp-listen lp-bar__listen${readingAloud ? ' is-on' : ''}`} onClick={() => readPageRef.current?.toggleSpeech()} aria-pressed={readingAloud} aria-label={readingAloud ? 'Stop reading aloud' : 'Listen to this reading'}>{readingAloud ? <FiSquare aria-hidden="true" /> : <FiHeadphones aria-hidden="true" />}{readingAloud ? 'Stop' : 'Listen'}</button> : <span className="lp-bar__hint">{getClassLabel(classCode)}{lessonNumber ? ` · Lesson ${lessonNumber}` : ''}</span>}
+            <button type="button" className="lp-icon lp-icon--back" aria-label={index > 0 ? 'Previous step' : backLabel} title={index > 0 ? 'Previous step' : backLabel} onClick={() => (index > 0 ? back() : navigate(backTo))}><FiArrowLeft aria-hidden="true" /></button>
+            <div className="lp-bar__feedback">
+              {verdictTone && <div className="lp-bar__verdict" key={`${step.id}-${result.tries}`} role="status"><Verdict step={step} result={result} showStars /></div>}
+            </div>
+            <div className="lp-bar__end">
+              {step.kind === 'read' && canSpeak() && <button type="button" className={`lp-listen lp-bar__listen${readingAloud ? ' is-on' : ''}`} onClick={() => readPageRef.current?.toggleSpeech()} aria-pressed={readingAloud} aria-label={readingAloud ? 'Stop reading aloud' : 'Listen to this reading'}>{readingAloud ? <FiSquare aria-hidden="true" /> : <FiHeadphones aria-hidden="true" />}{readingAloud ? 'Stop' : 'Listen'}</button>}
               <button
                 type={checking ? 'submit' : 'button'}
                 form={checking ? 'lp-check-form' : undefined}
