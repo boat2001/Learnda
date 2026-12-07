@@ -3055,9 +3055,104 @@
 
 .close-btn { border: 2px solid var(--line); background: var(--surface); color: var(--ink-soft); }
 
+.auth-back-to-learner {
+  align-self: flex-start;
+  margin: 0 0 8px;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-weight: 600;
+  color: var(--auth-accent-strong);
+  cursor: pointer;
+}
+
+/* ---------- Brand: the same lock-up as the site header ---------- */
+/* Logo on a white tile, "Learnda" in the heading face, the tagline under it. */
+.auth-shell-header .auth-brand {
+  gap: 0.6rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.auth-brand-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.auth-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.auth-shell-header .auth-brand-copy { display: grid; gap: 0; line-height: 1; }
+.auth-shell-header .auth-brand-text {
+  font-family: var(--font-family-heading);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.auth-shell-header .auth-brand-tagline {
+  margin-top: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ink-faint);
+}
+.auth-shell-header .close-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink-soft);
+  box-shadow: 0 3px 0 var(--line);
+}
+.auth-shell-header .close-btn:hover { color: var(--ink); border-color: var(--line-strong); transform: none; }
+.auth-shell-header .close-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+
+@media (max-width: 400px) {
+  .auth-shell-header .auth-brand-text { font-size: 1.5rem; }
+  .auth-brand-logo { width: 2.5rem; height: 2.5rem; }
+}
+
+/* ---------- Learner sign-in and registration card ---------- */
+/* A compact card on warm paper, with an amber edge so it reads as Learnda. */
+.auth-modal-container.auth-modal-container--learner {
+  width: 100%;
+  max-width: 480px;
+  border: 1px solid var(--line-strong);
+  border-top: 5px solid var(--brand-amber);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 var(--line-strong), 0 30px 70px rgba(12, 16, 20, 0.32);
+}
+.auth-modal-container--learner .auth-shell-header {
+  padding: 14px 18px;
+  background: var(--paper);
+  border-bottom: 1px dashed var(--line);
+}
+.auth-modal-container--learner .auth-panel {
+  padding: 22px 24px calc(26px + env(safe-area-inset-bottom));
+  background: var(--paper);
+}
+[data-theme="dark"] .auth-modal-container.auth-modal-container--learner,
+[data-theme="dark"] .auth-modal-container--learner .auth-shell-header,
+[data-theme="dark"] .auth-modal-container--learner .auth-panel { background: var(--paper); }
+[data-theme="dark"] .auth-modal-container.auth-modal-container--learner { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4), 0 30px 70px rgba(0, 0, 0, 0.6); }
+
+@media (max-width: 480px) {
+  .auth-modal-container.auth-modal-container--learner { border-radius: 20px; }
+  .auth-modal-container--learner .auth-shell-header { padding: 12px 14px; }
+  .auth-modal-container--learner .auth-panel { padding: 18px 16px calc(22px + env(safe-area-inset-bottom)); }
+}
+
 /* Desktop: roomier auth popups. Phones and tablets keep the compact sizes. */
 @media (min-width: 861px) {
   .auth-modal-container { width: min(100%, 640px); max-width: 640px; }
   .auth-modal-container.auth-onboarding-container { width: min(100%, 880px); max-width: 880px; }
+  .auth-modal-container.auth-modal-container--learner { max-width: 600px; }
   .auth-modal-container.auth-guard-modal { max-width: 640px; }
 }

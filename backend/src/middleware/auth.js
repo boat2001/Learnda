@@ -3,6 +3,7 @@ const { User, Subscription, Plan } = require('../models');
 const subscriptionService = require('../services/subscriptionService');
 const config = require('../config/env');
 const { hasContributorAccess } = require('../utils/contributorAccess');
+const { isSessionLive } = require('../utils/sessionClaims');
 
 // How often we refresh last_active_at for an authenticated user. Keeps DAU/WAU/MAU
 // analytics accurate (real activity, not just fresh logins) without a write per request.
@@ -67,9 +68,15 @@ const authenticate = async (req, res, next) => {
       return res.status(401).json({ success: false, error: 'Invalid authentication token' });
     }
 
-    if (decoded.sessionToken !== user.session_token) {
-      return res.status(401).json({ success: false, error: 'Session replaced by new login' });
+    if (!(await isSessionLive(decoded, user))) {
+      // A removed remembered device just expires; only a password session is
+      // "replaced" by a login elsewhere (the app warns about that one).
+      return res.status(401).json({
+        success: false,
+        error: decoded.dcid ? 'Session expired' : 'Session replaced by new login'
+      });
     }
+    req.deviceCredentialId = decoded.dcid || null;
 
     const accessError = getAccountAccessError(user);
     if (accessError) {
@@ -120,7 +127,8 @@ const optionalAuth = async (req, res, next) => {
         ]
       });
 
-      if (user && decoded.sessionToken && decoded.sessionToken === user.session_token) {
+      if (user && await isSessionLive(decoded, user)) {
+        req.deviceCredentialId = decoded.dcid || null;
         if (getAccountAccessError(user)) {
           return next();
         }

@@ -38,6 +38,17 @@ export const useAuthStore = create(
       error: null,
       hasChecked: false,
 
+      // Learner access: the session comes from a remembered device, a Learnda
+      // ID + PIN, the parent's phone, or registration.
+      startSession: (response) => {
+        const payload = authService.persistSession(response);
+        if (!payload?.success || !payload.user) return { success: false };
+        const nextStep = resolveNextStep(payload.user, payload.next_step);
+        setIncompleteOnboardingFlag(nextStep);
+        set({ user: payload.user, isAuthenticated: true, nextStep, loading: false, error: null, hasChecked: true });
+        return { success: true, next_step: nextStep };
+      },
+
       login: async (email, password) => {
         set({ loading: true, error: null });
 

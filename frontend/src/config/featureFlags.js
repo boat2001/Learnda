@@ -5,4 +5,8 @@
 export const FEATURE_FLAGS = {
   studyGroups: false,
   community: true,
+  // Learners sign in with their photo on a remembered device, a Learnda ID +
+  // PIN, or the parent's phone. Email and Google stay reachable behind "Use
+  // email instead"; set VITE_LEARNER_ACCESS=false to make them the default again.
+  learnerAccess: import.meta.env.VITE_LEARNER_ACCESS !== 'false',
 };

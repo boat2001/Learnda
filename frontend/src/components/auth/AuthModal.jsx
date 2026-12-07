@@ -3,11 +3,14 @@ import { createPortal } from 'react-dom';
 import Login from './Login';
 import Register from './Register';
 import AuthOnboardingFlow from './AuthOnboardingFlow';
+import LearnerAccess from './learner/LearnerAccess';
+import { FEATURE_FLAGS } from '../../config/featureFlags';
 import { useAuth } from '../../hooks/useAuth';
 import { ONBOARDING_STEPS } from '../../utils/onboarding';
 import { lockBodyScroll } from '../../utils/bodyScrollLock';
 import { loadRegistrationDraft } from '../../utils/registrationDraft';
 import { playUiSound } from '../../utils/uiSounds';
+import { BRAND_NAME, BRAND_TAGLINE } from '../../constants/brand';
 import './Auth.css';
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}learnda-logo.webp`;
@@ -46,6 +49,10 @@ export default function AuthModal({
   const [authMode, setAuthMode] = useState(resolvedMode);
   const wasOpenRef = useRef(false);
   const [authContext, setAuthContext] = useState(null);
+  // Learners register and sign in without email or Google. The email and
+  // Google forms stay in the code for other countries: they only show when
+  // VITE_LEARNER_ACCESS=false turns learner access off.
+  const useLearnerAccess = FEATURE_FLAGS.learnerAccess;
   const [flowMode, setFlowMode] = useState(
     (forceOnboardingStep && forceOnboardingStep !== ONBOARDING_STEPS.DONE) || draftOnboardingStep
       ? 'onboarding'
@@ -179,17 +186,17 @@ export default function AuthModal({
   const modalContent = (
     <div className="auth-modal-overlay" onClick={handleOverlayClick}>
       <div
-        className={`auth-modal-container ${isOnboardingFlow ? 'auth-onboarding-container' : ''}`.trim()}
+        className={`auth-modal-container ${isOnboardingFlow ? 'auth-onboarding-container' : useLearnerAccess ? 'auth-modal-container--learner' : ''}`.trim()}
         role="dialog"
         aria-modal="true"
         aria-label="Authentication"
       >
         <header className="auth-shell-header">
           <span className="auth-brand">
-            <img src={LOGO_SRC} alt="" className="auth-brand-mark" />
+            <span className="auth-brand-logo"><img src={LOGO_SRC} alt="" width="44" height="44" /></span>
             <span className="auth-brand-copy">
-              <span className="auth-brand-text">Learnda</span>
-              <span className="auth-brand-tagline">KG 1 to SHS 3</span>
+              <span className="auth-brand-text">{BRAND_NAME}</span>
+              <span className="auth-brand-tagline">{BRAND_TAGLINE}</span>
             </span>
           </span>
           {!isLockEnforced ? (
@@ -213,8 +220,15 @@ export default function AuthModal({
                 returnPath={returnPath}
                 onDone={closeModalUi}
               />
+            ) : useLearnerAccess ? (
+              <LearnerAccess
+                key={authMode}
+                mode={authMode}
+                onAuthSuccess={handleAuthSuccess}
+              />
             ) : (
-              isLogin ? (
+              <>
+              {isLogin ? (
                 <Login
                   returnPath={returnPath}
                   onClose={closeModalUi}
@@ -230,7 +244,8 @@ export default function AuthModal({
                   onSwitchToLogin={(nextContext = null) => handleSwitch('login', nextContext)}
                   onAuthSuccess={handleAuthSuccess}
                 />
-              )
+              )}
+              </>
             )}
           </div>
         </div>

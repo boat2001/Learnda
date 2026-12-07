@@ -84,6 +84,19 @@ const uploadCommunity = multer({
   limits: { fileSize: 200 * 1024 * 1024 },
 });
 
+/** Profile photos: images only, 5 MB (phone cameras are usually under 4 MB). */
+const AVATAR_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const uploadAvatar = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (_, file, cb) => {
+    if (AVATAR_TYPES.has(file.mimetype)) return cb(null, true);
+    const error = new Error('The photo must be a JPG, PNG or WebP image.');
+    error.code = 'LIMIT_FILE_TYPE';
+    return cb(error);
+  },
+});
+
 // Resolve the public URL of an uploaded file
 const getFileUrl = (file) => {
   if (r2Configured && process.env.R2_PUBLIC_URL) {
@@ -119,6 +132,7 @@ module.exports = {
   uploadDir,
   upload,
   uploadCommunity,
+  uploadAvatar,
   getFileUrl,
   handleUploadError,
   isR2: Boolean(r2Configured),

@@ -5,15 +5,26 @@ const { sequelize } = require('../models');
 
 const router = express.Router();
 
+// Each rater counts once, with their latest rating: a signed-in user by their
+// account, a guest by the rater id their device sends. Ratings from before
+// rater ids were sent cannot be matched up, so each of those counts on its own.
 router.get('/rating-summary', async (req, res) => {
   try {
     const [rows] = await sequelize.query(`
       SELECT COUNT(rating)::integer AS count, ROUND(AVG(rating), 1) AS average
       FROM (
-        SELECT CASE WHEN event_data->>'rating' ~ '^[1-5]$'
-          THEN (event_data->>'rating')::integer ELSE NULL END AS rating
-        FROM events WHERE event_type = 'platform_rating'
-      ) AS ratings
+        SELECT DISTINCT ON (rater) rating
+        FROM (
+          SELECT
+            COALESCE('u:' || user_id::text, 'v:' || visitor_id, 'e:' || id::text) AS rater,
+            CASE WHEN event_data->>'rating' ~ '^[1-5]$'
+              THEN (event_data->>'rating')::integer ELSE NULL END AS rating,
+            created_at
+          FROM events WHERE event_type = 'platform_rating'
+        ) AS all_ratings
+        WHERE rating IS NOT NULL
+        ORDER BY rater, created_at DESC
+      ) AS latest
     `);
     const count = Number(rows[0]?.count || 0);
     res.json({ success: true, count, average: count ? Number(rows[0].average) : null });
@@ -23,9 +34,15 @@ router.get('/rating-summary', async (req, res) => {
   }
 });
 
-router.post('/event', async (req, res) => {
+// Ratings need to know who is rating (to keep only their latest), so they
+// check the sign-in token; other events skip that lookup.
+const authForRatings = (req, res, next) => (req.body?.eventName === 'platform_rating' ? optionalAuth(req, res, next) : next());
+const RATER_ID = /^[A-Za-z0-9-]{8,64}$/;
+
+router.post('/event', authForRatings, async (req, res) => {
   try {
     const { eventName, properties } = req.body || {};
+    const isRating = eventName === 'platform_rating';
 
     if (eventName === 'platform_rating' && (!Number.isInteger(properties?.rating) || properties.rating < 1 || properties.rating > 5)) {
       return res.status(400).json({ success: false, error: 'Choose a rating from 1 to 5' });
@@ -34,8 +51,10 @@ router.post('/event', async (req, res) => {
     const event = await analyticsService.trackEvent({
       event_type: eventName || 'event',
       event_data: properties || {},
-      user_id: properties?.user_id,
-      visitor_id: properties?.visitor_id,
+      // For a rating, who rated comes from the token or the device's rater id,
+      // never from a user_id the browser could make up.
+      user_id: isRating ? (req.user?.id || null) : properties?.user_id,
+      visitor_id: isRating ? (RATER_ID.test(String(properties?.rater_id || '')) ? properties.rater_id : null) : properties?.visitor_id,
       session_id: properties?.session_id,
       page_url: properties?.url,
       referrer_url: properties?.referrer,

@@ -132,6 +132,10 @@ async function main() {
   await client.connect();
   console.log('Connected. Running migrations...');
   await client.query(SQL);
+  // Learner access: device-remembered accounts, Learnda IDs and PINs.
+  const learnerAccess = require('fs').readFileSync(
+    require('path').join(__dirname, '..', '..', 'migrations', '20261207_learner_access.sql'), 'utf8');
+  await client.query(learnerAccess);
   console.log('Done. All tables are up to date.');
   await client.end();
 }

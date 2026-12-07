@@ -1,3 +1,4 @@
+import { BRAND_TAGLINE } from '../../constants/brand';
 import { useState, useRef, useEffect, useCallback, memo } from "react";
 import { toDisplayName } from "../../utils/contributionPlans";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -47,6 +48,7 @@ import { buildPracticeSessionPath } from "../../utils/practiceSession";
 import AuthModal from "../auth/DeferredAuthModal";
 import GetInModal from "../auth/GetInModal";
 import { markDeviceKnown } from "../../utils/deviceFamiliarity";
+import { hasDeviceAccounts } from "../../utils/deviceAccounts";
 import ConfirmModal from "../common/ConfirmModal";
 import CommunityForumPicker from "../community/CommunityForumPicker";
 import UserAvatar from "../common/UserAvatar";
@@ -359,7 +361,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
   const [searchResults, setSearchResults] = useState(createEmptySearchResults);
   const [plans, setPlans] = useState([]);
   const [upgradingPlan, setUpgradingPlan] = useState(null);
-  const { user, isAuthenticated, nextStep, logout, checkAuth } = useAuth();
+  const { user, isAuthenticated, nextStep, logout, checkAuth, hasChecked, loading: authLoading } = useAuth();
   const { trackEvent } = useAnalytics();
   const navigate = useNavigate();
   const location = useLocation();
@@ -731,7 +733,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
 
   // Under the wordmark: the learner's class once placed, otherwise the span
   // of the school system Learnda covers.
-  const brandTagline = "Have fun learning";
+  const brandTagline = BRAND_TAGLINE;
 
   const menuItems = [
     { text: "Get the app",        icon: <FiDownload />,      action: () => { navigate("/download");     setShowMenu(false); } },
@@ -749,9 +751,32 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
   };
 
   const openGetIn = () => {
+    // A device that remembers learners goes straight to "Who's learning?".
+    if (FEATURE_FLAGS.learnerAccess && hasDeviceAccounts()) {
+      handleAuthClick("login");
+      return;
+    }
     setShowGetIn(true);
     trackEvent("get_in_open");
   };
+
+  // Arriving signed out on a device that remembers learners: show their
+  // photos once per visit, so a learner can tap in.
+  useEffect(() => {
+    if (!FEATURE_FLAGS.learnerAccess || !hasChecked || authLoading || isAuthenticated) return;
+    if (/^\/(auth|reset-password|invite)/.test(location.pathname)) return;
+    if (!hasDeviceAccounts()) return;
+    try {
+      if (sessionStorage.getItem("learnda.picker.shown") === "1") return;
+      sessionStorage.setItem("learnda.picker.shown", "1");
+    } catch {
+      // storage blocked: still show it
+    }
+    setAuthMode("login");
+    setAuthOnboardingStep(null);
+    setAuthReturnOnClose(false);
+    setShowAuthModal(true);
+  }, [hasChecked, authLoading, isAuthenticated, location.pathname]);
 
   const chooseGetIn = (mode) => {
     setShowGetIn(false);
@@ -846,9 +871,13 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
 
   const handleSignOut = async () => {
     setSigningOut(true);
+    // Learners stay remembered on this device: signing out goes back to
+    // "Who's learning?" so the next learner can tap in.
+    const backToPicker = FEATURE_FLAGS.learnerAccess && user?.sign_in_method === "device" && hasDeviceAccounts();
     try {
       await logout();
       navigate("/", { replace: true });
+      if (backToPicker) handleAuthClick("login");
     } finally {
       setSigningOut(false);
       setShowSignOutConfirm(false);
@@ -1115,9 +1144,10 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
 
               <div className="menu-container" ref={menuRef}>
                 <button
-                  className="control-button"
+                  className="control-button menu-button"
                   onClick={() => setShowMenu(!showMenu)}
                   aria-label="Menu"
+                  aria-expanded={showMenu}
                   type="button"
                 >
                   <FiMenu />
@@ -1309,7 +1339,9 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
       <ConfirmModal
         isOpen={showSignOutConfirm}
         title="Sign out of Learnda?"
-        message="You will be logged out on this device and need to sign in again to access your dashboard."
+        message={user?.sign_in_method === "device"
+          ? "Your account stays on this device. Tap your photo to come back."
+          : "You will be logged out on this device and need to sign in again to access your dashboard."}
         confirmLabel={signingOut ? "Signing out..." : "Sign out"}
         cancelLabel="Stay signed in"
         onConfirm={handleSignOut}

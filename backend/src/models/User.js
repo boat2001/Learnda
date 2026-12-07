@@ -241,6 +241,47 @@ module.exports = (sequelize) => {
     session_token: {
       type: DataTypes.STRING(128),
       allowNull: true
+    },
+
+    // ---- Learner access (migrations/20261207_learner_access.sql) ----
+    // 'password': email/phone + password (or Google). 'device': remembered
+    // devices, Learnda ID + PIN, or the parent's phone.
+    sign_in_method: {
+      type: DataTypes.STRING(20),
+      allowNull: false,
+      defaultValue: 'password'
+    },
+    // Memorable ID for Class 4 and above, e.g. "ama4821".
+    learner_id: {
+      type: DataTypes.STRING(32),
+      allowNull: true
+    },
+    pin_hash: {
+      type: DataTypes.TEXT,
+      allowNull: true
+    },
+    pin_failed_attempts: {
+      type: DataTypes.SMALLINT,
+      allowNull: false,
+      defaultValue: 0
+    },
+    pin_locked_until: {
+      type: DataTypes.DATE,
+      allowNull: true
+    },
+    guardian_name: {
+      type: DataTypes.STRING(120),
+      allowNull: true
+    },
+    // Normalised (+233...). Several children can share one parent phone.
+    guardian_phone: {
+      type: DataTypes.STRING(20),
+      allowNull: true
+    },
+    interests: {
+      type: DataTypes.JSONB,
+      allowNull: false,
+      defaultValue: []
     }
   }, {
     tableName: 'users',
@@ -281,6 +322,7 @@ module.exports = (sequelize) => {
     delete values.login_otp_challenge_token;
     delete values.login_otp_expires_at;
     delete values.login_otp_attempts;
+    delete values.pin_hash;
     return values;
   };
 

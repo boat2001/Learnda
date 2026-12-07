@@ -61,6 +61,10 @@ const persistSession = (response) => {
 };
 
 export const authService = {
+  // Stores a session that learner access (remembered devices, Learnda ID +
+  // PIN, parent's phone) already obtained. See services/learnerAccessApi.js.
+  persistSession,
+
   // Login with email and password
   login: async (email, password) => {
     try {

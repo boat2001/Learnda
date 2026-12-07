@@ -16,6 +16,8 @@ const modelDefiners = [
   require('./RegistrationSession'),
   require('./AcademicProfile'),
   require('./AuthSession'),
+  require('./DeviceCredential'),
+  require('./PhoneVerification'),
   require('./RegistrationSecurityEvent'),
   require('./Progress'),
   require('./Lesson'),
@@ -391,6 +393,17 @@ CREATE INDEX IF NOT EXISTS arena_live_entries_session_score_idx ON arena_live_en
   }
 }
 
+/** Learner access columns and tables (migrations/20261207_learner_access.sql). */
+async function ensureLearnerAccessSchema() {
+  try {
+    const sqlPath = require('path').join(__dirname, '..', '..', 'migrations', '20261207_learner_access.sql');
+    await sequelize.query(require('fs').readFileSync(sqlPath, 'utf8'));
+    logger.info('Learner access schema verified.');
+  } catch (err) {
+    logger.error(`Failed to ensure learner access schema: ${err.message}`);
+  }
+}
+
 async function connectAndSync() {
   await sequelize.authenticate();
   logger.info('Database connection established.');
@@ -400,6 +413,7 @@ async function connectAndSync() {
     await ensureSpotlightAwardsTable();
     await ensureAdminAccessColumnsAndLogs();
     await ensureArenaTables();
+    await ensureLearnerAccessSchema();
   }
   const syncMode = config.startup.dbSyncMode;
   if (syncMode === 'force') {
@@ -426,4 +440,4 @@ async function connectAndSync() {
 
 }
 
-module.exports = { ...db, connectAndSync, ensureArenaTables };
+module.exports = { ...db, connectAndSync, ensureArenaTables, ensureLearnerAccessSchema };

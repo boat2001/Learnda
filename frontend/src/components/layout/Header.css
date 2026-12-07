@@ -92,13 +92,13 @@
 .brand-text {
   font-family: var(--font-family-heading);
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.85rem;
   line-height: 1;
   letter-spacing: -0.01em;
 }
 
 .brand-tagline {
-  margin-top: 3px;
+  margin-top: 0;
   font-size: 0.74rem;
   font-weight: 800;
   color: var(--ink-faint);
@@ -154,6 +154,19 @@
 
 .control-button:hover { background: var(--surface); border-color: var(--line); color: var(--ink); }
 
+/* Theme, notifications and menu are raised buttons with a lip, like the rest of the app. */
+.control-button.desktop-theme-toggle,
+.control-button.notification-button,
+.control-button.menu-button { border-radius: var(--radius-md); border: 2px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: 0 3px 0 var(--line); transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform 0.08s ease, box-shadow 0.08s ease; }
+.control-button.menu-button { font-size: 1.35rem; }
+.control-button.desktop-theme-toggle:hover,
+.control-button.notification-button:hover,
+.control-button.menu-button:hover { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+.control-button.desktop-theme-toggle:active,
+.control-button.notification-button:active,
+.control-button.menu-button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.control-button.menu-button[aria-expanded="true"] { border-color: var(--brand-blue); background: var(--tint-blue); color: var(--ink-blue); box-shadow: 0 3px 0 var(--brand-blue); }
+
 .notification-count {
   position: absolute;
   top: 2px;
@@ -170,6 +183,8 @@
   font-weight: 900;
   border: 2px solid var(--paper);
 }
+/* On the raised bell the count sits on its corner, outside the outline. */
+.notification-button .notification-count { top: -7px; right: -7px; }
 
 /* Guest actions */
 .auth-buttons { display: flex; align-items: center; gap: var(--space-2); }
@@ -522,7 +537,7 @@
 }
 
 @media (max-width: 400px) {
-  .brand-text { font-size: 1.3rem; }
+  .brand-text { font-size: 1.5rem; }
   .brand-logo { width: 2.5rem; height: 2.5rem; }
   .auth-button { padding: 0 var(--space-3); }
 }

@@ -63,6 +63,7 @@ const subscriptionService = require('../services/subscriptionService');
 const notificationService = require('../services/notificationService');
 const config = require('../config/env');
 const { buildPaystackCallbackUrl } = require('../utils/callbackUrl');
+const { deviceSessionClaims, isSessionLive } = require('../utils/sessionClaims');
 const { getFileUrl } = require('../config/upload');
 
 const googleClientId = /^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(String(process.env.GOOGLE_CLIENT_ID || '').trim())
@@ -359,10 +360,15 @@ class AuthController {
     };
   }
 
-  async buildAuthResponse(user, req = null, metadata = {}) {
+  /**
+   * deviceCredentialId: the session belongs to a remembered device (learner
+   * access). Such sessions live alongside each other instead of replacing
+   * the previous login, and end when the device credential is revoked.
+   */
+  async buildAuthResponse(user, req = null, metadata = {}, { deviceCredentialId = null } = {}) {
     const context = await this.loadAuthContext(user);
-    const accessToken = this.generateToken(user);
-    const refreshToken = this.generateRefreshToken(user);
+    const accessToken = this.generateToken(user, deviceCredentialId);
+    const refreshToken = this.generateRefreshToken(user, deviceCredentialId);
     if (req) {
       await this.recordAuthSession(user, req, metadata);
     }
@@ -2903,7 +2909,7 @@ class AuthController {
         });
       }
 
-      if (!decoded.sessionToken || decoded.sessionToken !== user.session_token) {
+      if (!(await isSessionLive(decoded, user))) {
         return res.status(401).json({
           success: false,
           error: 'Session expired'
@@ -2911,8 +2917,8 @@ class AuthController {
       }
 
       // Generate new tokens
-      const newToken = this.generateToken(user);
-      const newRefreshToken = this.generateRefreshToken(user);
+      const newToken = this.generateToken(user, decoded.dcid || null);
+      const newRefreshToken = this.generateRefreshToken(user, decoded.dcid || null);
 
       res.json({
         success: true,
@@ -3283,7 +3289,9 @@ class AuthController {
   // Logout
   async logout(req, res) {
     try {
-      if (req.user) {
+      // A remembered-device session just closes on this device; the
+      // account stays remembered and other devices stay signed in.
+      if (req.user && !req.deviceCredentialId) {
         req.user.session_token = null;
         await req.user.save();
       }
@@ -3311,13 +3319,13 @@ class AuthController {
   }
 
   // Generate JWT token
-  generateToken(user) {
+  generateToken(user, deviceCredentialId = null) {
     return jwt.sign(
       {
         userId: user.id,
         email: user.email,
         role: user.role,
-        sessionToken: user.session_token
+        ...deviceSessionClaims(user, deviceCredentialId)
       },
       config.jwt.secret,
       { expiresIn: config.jwt.expiresIn }
@@ -3325,11 +3333,11 @@ class AuthController {
   }
 
   // Generate refresh token
-  generateRefreshToken(user) {
+  generateRefreshToken(user, deviceCredentialId = null) {
     return jwt.sign(
       {
         userId: user.id,
-        sessionToken: user.session_token
+        ...deviceSessionClaims(user, deviceCredentialId)
       },
       config.jwt.refreshSecret,
       { expiresIn: config.jwt.refreshExpiresIn }

@@ -1,0 +1,535 @@
+/* Learner sign-in and registration screens.
+   Same language as the rest of Learnda: warm paper, flat brand colours and
+   pressable buttons with a lip underneath. Everything uses the app's theme
+   tokens, so dark mode follows on its own. */
+.la-root {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 4px 0 8px;
+  color: var(--ink);
+}
+
+.la-screen,
+.la-form,
+.la-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.la-title {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+}
+
+.la-subtitle {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.la-lead {
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.la-hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.la-center {
+  text-align: center;
+  align-self: center;
+  align-items: center;
+}
+
+.la-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--brand-orange) 35%, transparent);
+  background: var(--tint-orange);
+  color: var(--ink-orange);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.la-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.la-footer-actions {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+
+/* Registration progress: one dot per step, the current one stretched. */
+.la-steps {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.la-steps li {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.la-steps li.is-done { background: var(--brand-green); }
+.la-steps li.is-on { width: 28px; background: var(--brand-blue); }
+
+/* Buttons: flat colour with a lip that sinks when pressed. */
+.la-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font: inherit;
+  font-family: var(--font-family-heading);
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+
+.la-btn:active:not(:disabled) { transform: translateY(3px); }
+.la-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.la-btn--primary {
+  background: var(--brand-blue);
+  color: #fff;
+  box-shadow: 0 4px 0 #1a4594;
+}
+
+.la-btn--primary:hover:not(:disabled) { filter: brightness(1.06); }
+.la-btn--primary:active:not(:disabled) { box-shadow: 0 1px 0 #1a4594; }
+
+.la-btn--secondary {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--line-strong);
+}
+
+.la-btn--secondary:active:not(:disabled) { box-shadow: 0 1px 0 var(--line-strong); }
+
+.la-btn--ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.la-btn--ghost:hover:not(:disabled) { border-color: var(--line-strong); color: var(--ink); }
+
+.la-btn--small {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+.la-link {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink-blue);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--brand-blue) 35%, transparent);
+}
+
+.la-link:hover:not(:disabled) { text-decoration-color: currentColor; }
+.la-link:disabled { color: var(--ink-faint); text-decoration: none; cursor: default; }
+
+.la-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.la-back:hover { color: var(--ink); border-color: var(--line-strong); }
+
+.la-icon-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-orange);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.la-icon-btn:hover { border-color: var(--brand-orange); background: var(--tint-orange); }
+
+/* Fields */
+.la-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.la-field legend { margin-bottom: 6px; padding: 0; }
+
+.la-field input,
+.la-field select,
+.la-inline input {
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.la-field input::placeholder,
+.la-inline input::placeholder { color: var(--ink-faint); font-weight: 500; }
+
+.la-field input:focus,
+.la-field select:focus,
+.la-inline input:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-blue) 18%, transparent);
+}
+
+.la-code-input,
+.la-id-input {
+  text-align: center;
+  font-family: var(--font-family-heading);
+  font-size: 1.45rem !important;
+  letter-spacing: 0.3em;
+  font-weight: 800 !important;
+}
+
+.la-id-input { letter-spacing: 0.12em; }
+
+.la-inline {
+  display: flex;
+  gap: 8px;
+}
+
+.la-inline input { flex: 1; min-width: 0; }
+
+/* "I am a student" / "I am a parent" cards */
+.la-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.la-choice strong { font-family: var(--font-family-heading); font-size: 1.08rem; }
+.la-choice span { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
+.la-choice:hover { border-color: var(--brand-blue); box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-blue) 45%, var(--line)); }
+.la-choice:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+
+/* Interest chips */
+.la-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.la-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.la-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+
+.la-chip.is-on {
+  background: var(--tint-blue);
+  border-color: var(--brand-blue);
+  color: var(--ink-blue);
+  font-weight: 800;
+}
+
+/* ID / phone switch */
+.la-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+}
+
+.la-tabs button {
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.la-tabs button.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--line-strong);
+}
+
+/* Avatars and remembered accounts */
+.la-avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--brand-amber);
+  background: var(--tint-amber);
+  color: var(--ink-amber);
+  font-family: var(--font-family-heading);
+  font-weight: 800;
+}
+
+.la-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.la-avatar--md { width: 54px; height: 54px; font-size: 1.15rem; }
+.la-avatar--lg { width: 96px; height: 96px; font-size: 2rem; }
+
+.la-who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.la-accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.la-accounts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.la-account {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.la-account:hover:not(:disabled) { border-color: var(--brand-blue); }
+.la-account:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+.la-account:disabled { cursor: default; }
+
+.la-account__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.la-account__name { font-family: var(--font-family-heading); font-weight: 800; font-size: 1.08rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.la-account__meta { color: var(--ink-soft); font-size: 0.86rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+
+/* Photo */
+.la-photo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 2px dashed var(--line-strong);
+  background: var(--surface-sunken);
+}
+
+.la-photo__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* PIN pad */
+.la-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.la-pin__dots {
+  display: flex;
+  gap: 16px;
+}
+
+.la-pin__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-blue);
+  transition: background-color 0.12s ease, transform 0.12s ease;
+}
+
+.la-pin__dot.is-filled {
+  background: var(--brand-blue);
+  transform: scale(1.12);
+}
+
+.la-pin__pad {
+  display: grid;
+  grid-template-columns: repeat(3, 74px);
+  gap: 12px;
+}
+
+.la-pin__key {
+  width: 74px;
+  height: 60px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+  font: inherit;
+  font-family: var(--font-family-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.la-pin__key:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); background: var(--tint-blue); }
+.la-pin__key:disabled { opacity: 0.5; }
+.la-pin__key--back { font-size: 1.3rem; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-soft); }
+
+.la-pin-create { display: flex; flex-direction: column; gap: 14px; }
+
+/* The Learnda ID shown after registration */
+.la-idcard {
+  padding: 18px;
+  border-radius: 18px;
+  border: 2px dashed var(--brand-amber);
+  background: var(--tint-amber);
+  text-align: center;
+}
+
+.la-idcard__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-amber);
+}
+
+.la-idcard__id {
+  display: block;
+  margin: 4px 0 8px;
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.la-idcard p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+@media (max-width: 380px) {
+  .la-pin__pad { grid-template-columns: repeat(3, 66px); }
+  .la-pin__key { width: 66px; height: 56px; }
+  .la-title { font-size: 1.45rem; }
+}
+
+/* Desktop: use the wider learner card. */
+@media (min-width: 861px) {
+  .la-root { max-width: 520px; }
+}
