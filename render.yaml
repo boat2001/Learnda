@@ -32,8 +32,9 @@ services:
         value: https://beta.learnda.app
       # Comma-separated frontend origins only (no paths). Required for Google OAuth redirectUri validation.
       # Add https://learnda.app when apex DNS points at learnda-web. See docs/deploy/GOOGLE_OAUTH_RENDER.md.
+      # https://localhost is the Android app (Capacitor); capacitor://localhost is the iOS app.
       - key: CORS_ORIGIN
-        value: https://beta.learnda.app,https://learnda-web.onrender.com,https://learnda.app
+        value: https://beta.learnda.app,https://learnda-web.onrender.com,https://learnda.app,https://localhost,capacitor://localhost
       - key: JWT_EXPIRES_IN
         value: 24h
       - key: JWT_REFRESH_EXPIRES_IN
@@ -142,6 +143,16 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
+    # Built files carry a content hash in their name, so they never change:
+    # browsers may keep them for a year without asking again. sw.js must
+    # always be rechecked so a deploy is picked up on the next visit.
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
     envVars:
       - key: NODE_VERSION
         value: 20.19.0

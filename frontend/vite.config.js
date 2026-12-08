@@ -20,7 +20,7 @@ export default defineConfig(({ command }) => ({
   optimizeDeps: {
     // Lessons are lazy loaded. Prepare their maths dependencies up front so
     // opening a lesson does not trigger a new dependency optimization pass.
-    include: ['katex', 'katex/dist/contrib/auto-render.js'],
+    include: ['katex', 'katex/contrib/auto-render'],
     exclude: ['react-icons'],
     esbuildOptions: {
       loader: { '.js': 'jsx' },

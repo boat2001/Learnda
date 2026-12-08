@@ -31,14 +31,18 @@ export default function ClassJourney({ current = null, compact = false, animate 
   const animated = animate && currentOrdinal === null;
 
   useEffect(() => {
-    if (!animated) return;
+    // Hold the elements themselves: on unmount React clears the refs before this
+    // cleanup runs, and a last animation frame or resize callback can land between.
+    const journey = journeyRef.current;
+    const traveler = travelerRef.current;
+    if (!animated || !journey || !traveler) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame;
     let points = [];
     let started;
     const measure = () => {
-      const bounds = journeyRef.current.getBoundingClientRect();
-      points = [...journeyRef.current.querySelectorAll('.journey__dot')].map((dot) => {
+      const bounds = journey.getBoundingClientRect();
+      points = [...journey.querySelectorAll('.journey__dot')].map((dot) => {
         const rect = dot.getBoundingClientRect();
         return { x: rect.left - bounds.left + rect.width / 2, y: rect.top - bounds.top + rect.height / 2,
           color: getComputedStyle(dot).getPropertyValue('--group') };
@@ -55,7 +59,6 @@ export default function ClassJourney({ current = null, compact = false, animate 
       const from = points[index];
       const to = points[next];
       if (from && to) {
-        const traveler = travelerRef.current;
         traveler.style.transform = `translate(${from.x + (to.x - from.x) * eased}px, ${from.y + (to.y - from.y) * eased}px) translate(-50%, -50%)`;
         traveler.style.background = from.color;
         traveler.style.opacity = '1';
@@ -66,7 +69,7 @@ export default function ClassJourney({ current = null, compact = false, animate 
     const start = () => {
       cancelAnimationFrame(frame);
       started = undefined;
-      travelerRef.current.style.opacity = '0';
+      traveler.style.opacity = '0';
       setReached(-1);
       if (!motion.matches) {
         measure();
@@ -74,7 +77,7 @@ export default function ClassJourney({ current = null, compact = false, animate 
       }
     };
     const observer = new ResizeObserver(measure);
-    observer.observe(journeyRef.current);
+    observer.observe(journey);
     motion.addEventListener('change', start);
     start();
     return () => {

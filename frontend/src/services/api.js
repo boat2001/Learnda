@@ -237,6 +237,13 @@ class ApiService {
       },
     };
 
+    // A body-less request has nothing to describe, and a JSON Content-Type
+    // forces a CORS preflight round trip. Without it a guest GET is a "simple"
+    // request that goes straight to the API.
+    if (requestOptions.body == null && !requestOptions.headers?.['Content-Type']) {
+      delete config.headers['Content-Type'];
+    }
+
     if (requestOptions.body instanceof FormData) {
       delete config.headers['Content-Type'];
     }

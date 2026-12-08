@@ -10,9 +10,17 @@
     "build": "vite build",
     "preview": "vite preview",
     "compress-images": "node scripts/compress-images.js",
+    "build:app": "cross-env VITE_API_BASE_URL=https://learnda-api.vercel.app/api VITE_SITE_URL=https://learnda-web.vercel.app vite build --mode capacitor",
+    "cap:sync": "npm run build:app && cap sync android",
+    "cap:open": "cap open android",
     "build:analyze": "cross-env ANALYZE=true vite build"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
     "dompurify": "^3.2.7",
     "katex": "^0.16.21",
     "react": "^18.2.0",
@@ -25,6 +33,7 @@
     "zustand": "^4.5.2"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
     "@vitejs/plugin-react": "^4.2.0",
     "cross-env": "^10.1.0",
     "rollup-plugin-visualizer": "^7.0.1",

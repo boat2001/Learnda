@@ -16,7 +16,7 @@ const pick = (list, seed) => list[Math.abs(seed) % list.length];
 
 let katexAutoRender;
 const loadAutoRender = () => {
-  katexAutoRender ||= import('katex/dist/contrib/auto-render.js').then((m) => m.default || m);
+  katexAutoRender ||= import('katex/contrib/auto-render').then((m) => m.default || m);
   return katexAutoRender;
 };
 

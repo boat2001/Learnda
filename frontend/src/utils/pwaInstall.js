@@ -19,7 +19,9 @@ export const isPwaStandalone = () =>
   typeof window !== 'undefined' &&
   (window.matchMedia?.('(display-mode: standalone)').matches ||
     window.matchMedia?.('(display-mode: window-controls-overlay)').matches ||
-    window.navigator?.standalone === true);
+    window.navigator?.standalone === true ||
+    // The Capacitor app is already installed from a store.
+    Boolean(window.Capacitor?.isNativePlatform?.()));
 
 /**
  * @returns {{ platform: 'ios' | 'android' | 'desktop', isInAppBrowser: boolean }}

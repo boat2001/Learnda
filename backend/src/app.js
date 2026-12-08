@@ -87,7 +87,10 @@ app.use(cors({
     error.status = 403;
     return callback(error);
   },
-  credentials: true
+  credentials: true,
+  // Let browsers cache the preflight (Chrome caps this at 2h). Without it every
+  // authenticated or JSON request to the API costs an extra round trip.
+  maxAge: 7200
 }));
 app.use(express.json({
   limit: '10mb',

@@ -224,7 +224,7 @@ const parseDurationTextToSeconds = (value) => {
   return Number.isFinite(bareMinutes) && bareMinutes > 0 ? Math.round(bareMinutes * 60) : 0;
 };
 
-export const buildPracticeSessionPath = (practiceId) => `/practice/session/${practiceId}`;
+export { buildPracticeSessionPath } from './practicePaths';
 
 export const buildPracticeQuestions = (practice = {}) => {
   const explicitQuestions = extractExplicitQuestions(practice);

@@ -44,7 +44,7 @@ import { getUserDisplayContact } from "../../utils/displayContact";
 import { formatDisplayName } from "../../utils/helpers";
 import { getNotificationDisplay } from "../../utils/notifications";
 import { buildCoursePath, buildCourseRouteState } from "../../utils/courseRouting";
-import { buildPracticeSessionPath } from "../../utils/practiceSession";
+import { buildPracticeSessionPath } from "../../utils/practicePaths";
 import AuthModal from "../auth/DeferredAuthModal";
 import GetInModal from "../auth/GetInModal";
 import { markDeviceKnown } from "../../utils/deviceFamiliarity";

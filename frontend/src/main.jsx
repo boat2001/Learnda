@@ -5,6 +5,9 @@ import { initLearndaPwa } from "./utils/pwaInstall";
 
 initLearndaPwa();
 
+// Capacitor injects window.Capacitor before the page loads.
+const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <BrowserRouter
     future={{
@@ -16,7 +19,12 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   </BrowserRouter>
 );
 
-if ("serviceWorker" in navigator) {
+if (isNativeApp) {
+  import("./native/capacitor").then((native) => native.initNativeShell()).catch(() => undefined);
+}
+
+// The app ships its files inside the install, so it needs no service worker.
+if ("serviceWorker" in navigator && !isNativeApp) {
   if (import.meta.env.DEV) {
     // Local development must always use Vite's current source, including HMR.
     navigator.serviceWorker.getRegistrations().then((registrations) => Promise.all(

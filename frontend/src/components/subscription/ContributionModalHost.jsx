@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
-import ContributionPlansModal from './ContributionPlansModal';
+
+// Loaded on first open, so the plans and their cards stay out of the startup bundle.
+const ContributionPlansModal = lazy(() => import('./ContributionPlansModal'));
 
 // The occasional appeal: after every APPEAL_EVERY finished lessons or practice
 // sets, at most once per APPEAL_GAP_MS, a signed-in Free Learner sees the
@@ -77,13 +79,20 @@ export default function ContributionModalHost() {
     return () => window.removeEventListener('learnda:learning-progress-updated', handleProgress);
   }, [isAuthenticated, user]);
 
+  const [requested, setRequested] = useState(false);
+  useEffect(() => { if (state.open) setRequested(true); }, [state.open]);
+  // Mount only once opened; after that it stays mounted so closing can animate.
+  if (!requested && !state.open) return null;
+
   return (
-    <ContributionPlansModal
-      isOpen={state.open}
-      source={state.source}
-      reason={state.reason}
-      allowance={state.allowance}
-      onClose={() => setState((prev) => ({ ...prev, open: false }))}
-    />
+    <Suspense fallback={null}>
+      <ContributionPlansModal
+        isOpen={state.open}
+        source={state.source}
+        reason={state.reason}
+        allowance={state.allowance}
+        onClose={() => setState((prev) => ({ ...prev, open: false }))}
+      />
+    </Suspense>
   );
 }
