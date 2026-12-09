@@ -1,26 +1,41 @@
 // Kindergarten play time: a grown-up and a child do one activity at a time.
 // Big targets, very little reading for the child, and everything can be read
 // aloud. No questions or scores (dev guide §4.1); a sticker for each activity.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { playUiSound } from '../../../utils/uiSounds';
 import { canSpeak, speak, speakLines, stopSpeaking } from './speech';
+import { buildReadAlong } from '../../../utils/readAlong';
 import { AREA_INFO, AreaIcon, RedTick, Stamp, Sticker } from './marks';
 
+// Reads lines aloud. Given the elements that show those lines, each word
+// lights up as it is spoken.
 function useSpeaker() {
   const [line, setLine] = useState(-1);
   const [stop, setStop] = useState(null);
-  useEffect(() => () => stopSpeaking(), []);
-  const play = (lines, rate = 0.85) => {
-    if (stop) { stop(); setStop(null); return; }
-    const halt = speakLines(lines, { rate, onLine: (i) => { setLine(i); if (i < 0) setStop(null); } });
+  const alongRef = useRef(null);
+  const clearAlong = () => { alongRef.current?.clear(); alongRef.current = null; };
+  useEffect(() => () => { stopSpeaking(); clearAlong(); }, []);
+  const play = (lines, rate = 0.85, elements = null) => {
+    if (stop) { stop(); setStop(null); clearAlong(); return; }
+    const along = elements?.length === lines.length ? buildReadAlong(elements) : null;
+    alongRef.current = along;
+    const halt = speakLines(along ? along.lines : lines, {
+      rate,
+      onLine: (i) => { setLine(i); if (i < 0) { setStop(null); clearAlong(); } },
+      onWord: along ? (i, at) => along.show(i, at) : null,
+    });
     setStop(() => halt);
   };
   return { line, playing: Boolean(stop), play };
 }
 
+/** The elements inside `root` that show each line, for the read-along glow. */
+const lineElements = (root, selector) => (root ? [...root.querySelectorAll(selector)] : []);
+
 export function KgIntro({ lesson, step, gathered, onGather }) {
   const speaker = useSpeaker();
+  const noteRef = useRef(null);
   return (
     <section className="lp-page kg-intro">
       <p className="lp-kicker">Play time</p>
@@ -28,10 +43,10 @@ export function KgIntro({ lesson, step, gathered, onGather }) {
       {step.note && (
         <aside className="kg-adult">
           <h2>For the grown-up</h2>
-          <p>{step.note}</p>
+          <p ref={noteRef}>{step.note}</p>
           {canSpeak() && (
-            <button type="button" className="lp-listen" onClick={() => speaker.play([step.note], 0.95)}>
-              {speaker.playing ? 'Stop' : 'Read this to me'}
+            <button type="button" className={`lp-listen${speaker.playing ? ' is-on' : ''}`} onClick={() => speaker.play([step.note], 0.95, [noteRef.current])}>
+              {speaker.playing ? 'Stop' : 'Read to me'}
             </button>
           )}
         </aside>
@@ -60,6 +75,8 @@ export function ActivityPage({ step, doneSteps, onToggleStep }) {
   const area = AREA_INFO[activity.learning_area] || AREA_INFO.our_world_our_people;
   const song = useSpeaker();
   const reader = useSpeaker();
+  const songRef = useRef(null);
+  const stepsRef = useRef(null);
 
   useEffect(() => () => stopSpeaking(), [step.id]);
 
@@ -82,15 +99,15 @@ export function ActivityPage({ step, doneSteps, onToggleStep }) {
           <div className="kg-song__head">
             <h3>Sing together</h3>
             {canSpeak() && (
-              <button type="button" className={`lp-listen${song.playing ? ' is-on' : ''}`} onClick={() => song.play(activity.song_lines, 0.8)}>
+              <button type="button" className={`lp-listen${song.playing ? ' is-on' : ''}`} onClick={() => song.play(activity.song_lines, 0.8, lineElements(songRef.current, '.kg-song__line'))}>
                 {song.playing ? 'Stop' : 'Sing with me'}
               </button>
             )}
           </div>
-          <ol className="kg-song__lines">
+          <ol className="kg-song__lines" ref={songRef}>
             {activity.song_lines.map((l, i) => (
               <li key={i}>
-                <button type="button" className={song.line === i ? 'is-now' : ''} onClick={() => speak(l, { rate: 0.8 })}>{l}</button>
+                <button type="button" className={song.line === i ? 'is-now' : ''} onClick={() => speak(l, { rate: 0.8 })}><span className="kg-song__line">{l}</span></button>
               </li>
             ))}
           </ol>
@@ -101,12 +118,12 @@ export function ActivityPage({ step, doneSteps, onToggleStep }) {
         <div className="kg-steps__head">
           <h3>What to do</h3>
           {canSpeak() && (
-            <button type="button" className={`lp-listen${reader.playing ? ' is-on' : ''}`} onClick={() => reader.play(activity.steps, 0.9)}>
-              {reader.playing ? 'Stop' : 'Read the steps'}
+            <button type="button" className={`lp-listen${reader.playing ? ' is-on' : ''}`} onClick={() => reader.play(activity.steps, 0.9, lineElements(stepsRef.current, '.kg-step__text'))}>
+              {reader.playing ? 'Stop' : 'Read to me'}
             </button>
           )}
         </div>
-        <ol>
+        <ol ref={stepsRef}>
           {activity.steps.map((s, i) => (
             <li key={i}>
               <button
@@ -116,7 +133,7 @@ export function ActivityPage({ step, doneSteps, onToggleStep }) {
                 aria-pressed={doneSteps.has(i)}
               >
                 <span className="kg-tickrow__box">{doneSteps.has(i) ? <RedTick size={30} /> : <span className="kg-tickrow__n">{i + 1}</span>}</span>
-                <span>{s}</span>
+                <span className="kg-step__text">{s}</span>
               </button>
             </li>
           ))}

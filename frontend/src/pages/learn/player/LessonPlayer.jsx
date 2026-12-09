@@ -29,6 +29,7 @@ import { getStoredThemePreference, resolveThemePreference, saveThemePreference }
 import { describeLessonStep, useBeePageContext } from '../../../components/bee/beeContext';
 import LessonPlan from './LessonPlan';
 import './LessonPlayer.css';
+import './LessonLevels.css';
 
 const SAVE_KEY = (id) => `learnda:lesson-player:${id}`;
 const readSaved = (id) => { try { return JSON.parse(localStorage.getItem(SAVE_KEY(id)) || 'null'); } catch { return null; } };
@@ -140,6 +141,7 @@ export default function LessonPlayer() {
   const subjectSlug = meta.subject_slug || '';
   const classCode = String(meta.class_level_code || lesson?.class_level_code || '').toUpperCase();
   const terms = useMemo(() => steps.find((s) => s.kind === 'words')?.terms || (meta.key_terms || []), [steps, meta.key_terms]);
+  const lessonInfo = useMemo(() => ({ subject: subjectSlug, subjectName: meta.subject_name || '', classCode }), [subjectSlug, meta.subject_name, classCode]);
   const backTo = subjectSlug ? `/learn/${subjectSlug}${classCode ? `?class=${encodeURIComponent(classCode)}` : ''}` : '/learn';
   const completedBefore = Boolean(lesson?.user_engagement?.completed);
 
@@ -259,6 +261,11 @@ export default function LessonPlayer() {
     playUiSound('click');
     setShown((prev) => ({ ...prev, [step.id]: Math.min(partsOf(step), (prev[step.id] ?? shownOn(index)) + 1) }));
   }, [step, index, shown, furthest]);
+
+  const revealAll = useCallback(() => {
+    if (!step || step.kind !== 'read') return;
+    setShown((prev) => ({ ...prev, [step.id]: partsOf(step) }));
+  }, [step]);
 
   const advance = useCallback(() => {
     if (!canAdvance) return;
@@ -476,7 +483,7 @@ export default function LessonPlayer() {
                 <button type="button" className="lp-linkish lp-plan-link" onClick={() => { stopSpeaking(); setPlanOpen(true); }}>Lesson plan for teachers and parents</button>
               </>
             )}
-            {step.kind === 'read' && <ReadPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} terms={terms} shown={shownOn(index)} onRevealMore={revealMore} speechLang={subjectSlug === 'ghanaian_language' ? 'twi' : null} />}
+            {step.kind === 'read' && <ReadPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} terms={terms} shown={shownOn(index)} onRevealMore={revealMore} onRevealAll={revealAll} speechLang={subjectSlug === 'ghanaian_language' ? 'twi' : null} lessonInfo={lessonInfo} />}
             {step.kind === 'check' && <CheckPage step={step} result={result} onReady={setAnswerReady} onResult={(v) => onCheckResult(step.id, v)} />}
             {step.kind === 'words' && <WordsPage terms={step.terms} onComplete={() => setPageDone(true)} />}
             {step.kind === 'recap' && <RecapPage points={step.points} onComplete={() => setPageDone(true)} />}
@@ -518,7 +525,7 @@ export default function LessonPlayer() {
               {verdictTone && <div className="lp-bar__verdict" key={`${step.id}-${result.tries}`} role="status"><Verdict step={step} result={result} showStars /></div>}
             </div>
             <div className="lp-bar__end">
-              {step.kind === 'read' && canSpeak() && <button type="button" className={`lp-listen lp-bar__listen${readingAloud ? ' is-on' : ''}`} onClick={() => readPageRef.current?.toggleSpeech()} aria-pressed={readingAloud} aria-label={readingAloud ? 'Stop reading aloud' : 'Listen to this reading'}>{readingAloud ? <FiSquare aria-hidden="true" /> : <FiHeadphones aria-hidden="true" />}{readingAloud ? 'Stop' : 'Listen'}</button>}
+              {step.kind === 'read' && canSpeak() && <button type="button" className={`lp-listen lp-bar__listen${readingAloud ? ' is-on' : ''}`} onClick={() => readPageRef.current?.toggleSpeech()} aria-pressed={readingAloud} aria-label={readingAloud ? 'Stop reading aloud' : 'Read this page to me'}>{readingAloud ? <FiSquare aria-hidden="true" /> : <FiHeadphones aria-hidden="true" />}{readingAloud ? 'Stop' : 'Read to me'}</button>}
               <button
                 type={checking ? 'submit' : 'button'}
                 form={checking ? 'lp-check-form' : undefined}

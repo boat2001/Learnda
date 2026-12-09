@@ -1,0 +1,140 @@
+/* Each school stage gets its own feel in the lesson player, plus the
+   "Read to me" read-along glow.
+     KG       a playroom: polka dots, big bouncy buttons, a sunny highlighter
+     Primary  a bright exercise book: wavy headings, a fat marker pen
+     JHS      clean and lively: a tidy blue marker
+     SHS      a study desk: graph paper, crisp type, a fine underline.
+   Loaded after LessonPlayer.css. */
+
+.lp {
+  --read-hl: color-mix(in srgb, var(--brand-blue) 30%, transparent);
+  --read-hl-ink: inherit;
+  --read-hl-line: var(--brand-blue);
+  --read-line: color-mix(in srgb, var(--tone) 8%, transparent);
+  --read-dim: .55;
+}
+
+/* ---------- Read-along ---------- */
+
+::highlight(read-along) {
+  background-color: var(--read-hl, rgba(250, 184, 44, .6));
+  color: var(--read-hl-ink, inherit);
+  text-decoration: underline 3px;
+  text-decoration-color: var(--read-hl-line, currentColor);
+}
+
+/* The line being read stands out; the rest steps back a little. */
+.lp-read.is-reading-aloud .lp-prose :is(p, li, h3, h4, blockquote, td, th, figcaption):not(.is-reading):not(:has(.is-reading)) { opacity: var(--read-dim); transition: opacity .25s ease; }
+.lp .is-reading { background: var(--read-line); border-radius: 8px; box-shadow: 0 0 0 .35rem var(--read-line); transition: background .2s ease, box-shadow .2s ease; }
+.lp-heading.is-reading { box-shadow: 0 0 0 .4rem var(--read-line); }
+
+/* "Read to me": a pressable button that pulses sound waves while reading. */
+.lp .lp-listen {
+  position: relative;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--line);
+  transition: transform .1s ease, box-shadow .1s ease, background .15s ease, border-color .15s ease;
+}
+.lp .lp-listen:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.lp .lp-listen.is-on { border-color: var(--tone); background: var(--tone); color: #fff; box-shadow: 0 3px 0 var(--tone-press); }
+.lp .lp-listen.is-on::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--tone);
+  animation: lp-waves 1.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes lp-waves { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.25, 1.6); } }
+
+/* ---------- Kindergarten: a playroom ---------- */
+
+.lp--kg {
+  --read-hl: #ffd84d;
+  --read-hl-ink: #1b2440;
+  --read-hl-line: #f7811f;
+  --read-line: color-mix(in srgb, #ffd84d 22%, transparent);
+  --read-dim: .5;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--brand-amber) 22%, transparent) 2.5px, transparent 3px) 0 0 / 34px 34px,
+    radial-gradient(circle, color-mix(in srgb, var(--brand-blue) 16%, transparent) 2.5px, transparent 3px) 17px 17px / 34px 34px,
+    var(--paper);
+}
+.lp--kg .lp-listen { padding: .65rem 1.2rem; font-size: 1.05rem; border-color: var(--brand-amber); background: var(--brand-amber); color: #1b2440; box-shadow: 0 4px 0 #c98c0b; }
+.lp--kg .lp-listen::before { content: '🐝'; font-size: 1.2em; }
+.lp--kg .lp-listen:hover { color: #1b2440; filter: brightness(1.05); }
+.lp--kg .lp-listen.is-on { background: #1b2440; border-color: #1b2440; color: #fff; box-shadow: 0 4px 0 #000; }
+.lp--kg .lp-listen.is-on::before { content: '🔊'; }
+.lp--kg .kg-title { animation: lp-kg-hello .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes lp-kg-hello { from { transform: scale(.85) rotate(-2deg); opacity: 0; } }
+.lp--kg .kg-tickrow { border-radius: 20px; transition: transform .12s ease; }
+.lp--kg .kg-tickrow:active { transform: scale(.97); }
+.lp--kg .kg-tickrow.is-done { animation: lp-kg-yay .4s ease; }
+@keyframes lp-kg-yay { 40% { transform: scale(1.04) rotate(-1deg); } }
+.lp--kg .kg-song, .lp--kg .kg-adult, .lp--kg .kg-band { border-radius: 24px; }
+.lp--kg .kg-word { border-radius: 18px; transition: transform .12s ease; }
+.lp--kg .kg-word:hover { transform: rotate(-3deg) scale(1.05); }
+.lp--kg .lp-btn { border-radius: 999px; font-size: 1.15rem; }
+.lp--kg .lp-btn--go:not(:disabled) { animation: lp-kg-nudge 2.8s ease-in-out infinite; }
+@keyframes lp-kg-nudge { 0%, 85%, 100% { transform: translateY(0); } 90% { transform: translateY(-4px); } 95% { transform: translateY(0); } }
+.lp--kg .is-reading { box-shadow: 0 0 0 .45rem var(--read-line); }
+
+/* ---------- Primary: a bright exercise book ---------- */
+
+.lp--primary {
+  --read-hl: color-mix(in srgb, #ffd84d 85%, transparent);
+  --read-hl-ink: #1b2440;
+  --read-hl-line: #f7811f;
+  --read-line: color-mix(in srgb, var(--brand-amber) 14%, transparent);
+}
+.lp--primary .lp-heading, .lp--primary .lp-cover__title {
+  text-decoration: underline wavy color-mix(in srgb, var(--tone) 70%, transparent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: .3em;
+}
+.lp--primary .lp-listen { padding: .5rem 1rem; border-color: var(--brand-amber); background: var(--tint-amber); color: var(--ink-amber); box-shadow: 0 3px 0 color-mix(in srgb, var(--brand-amber) 70%, #000); }
+.lp--primary .lp-listen::before { content: '📖'; }
+.lp--primary .lp-bar__listen::before { content: none; }
+.lp--primary .lp-cover__plan { border-radius: 20px; }
+.lp--primary .lp-option { border-radius: 18px; }
+.lp--primary .lp-prose ul > li::before { background: var(--brand-amber); }
+.lp--primary .lp-more { border-radius: 18px; }
+.lp--primary .lp-kicker { border-radius: 999px; }
+
+/* ---------- JHS: clean and lively ---------- */
+
+.lp--jhs {
+  --read-hl: color-mix(in srgb, var(--brand-blue) 32%, transparent);
+  --read-hl-line: var(--brand-blue);
+}
+.lp--jhs .lp-heading { padding-bottom: .35rem; background: linear-gradient(var(--tone), var(--tone)) left bottom / 3.5rem 4px no-repeat; }
+
+/* ---------- SHS: a study desk ---------- */
+
+.lp--shs {
+  --read-hl: color-mix(in srgb, var(--tone) 20%, transparent);
+  --read-hl-line: var(--tone);
+  --read-line: transparent;
+  --read-dim: .7;
+  background:
+    linear-gradient(color-mix(in srgb, var(--brand-blue) 6%, transparent) 1px, transparent 1px) 0 0 / 100% 26px,
+    linear-gradient(90deg, color-mix(in srgb, var(--brand-blue) 6%, transparent) 1px, transparent 1px) 0 0 / 26px 100%,
+    var(--paper);
+}
+.lp--shs .lp-heading { padding-left: .85rem; border-left: 4px solid var(--tone); letter-spacing: -0.015em; }
+.lp--shs .lp-cover__title { letter-spacing: -0.03em; }
+.lp--shs .lp-cover__plan { border-width: 1.5px; box-shadow: 3px 3px 0 var(--brand-navy); border-radius: 10px; }
+.lp--shs .lp-option { border-radius: 12px; }
+.lp--shs .lp-listen { border-radius: 10px; }
+.lp--shs .lp-prose { line-height: 1.7; }
+.lp--shs .is-reading { box-shadow: -0.75rem 0 0 -0.5rem var(--tone); background: none; border-radius: 0; }
+.lp--shs .lp-heading.is-reading { box-shadow: none; }
+
+/* Dark mode: highlighters glow a touch softer. */
+[data-theme="dark"] .lp--kg { --read-line: color-mix(in srgb, #ffd84d 14%, transparent); }
+[data-theme="dark"] .lp--primary { --read-line: color-mix(in srgb, var(--brand-amber) 12%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp .lp-listen.is-on::after, .lp--kg .kg-title, .lp--kg .kg-tickrow.is-done, .lp--kg .lp-btn--go:not(:disabled) { animation: none !important; }
+}

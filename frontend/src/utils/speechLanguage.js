@@ -34,6 +34,7 @@ export function classifyRun(text, { emphasised = false } = {}) {
 
 const BLOCK = /^(P|DIV|LI|H[1-6]|BLOCKQUOTE|TR|TD|TH|SECTION|ARTICLE|FIGCAPTION|UL|OL|TABLE)$/;
 const SKIP = /^(SCRIPT|STYLE|BUTTON|SVG|MATH)$/;
+const READING_WORDS = '.lp-kw, .lp-bw'; // key words and big words
 
 /**
  * Reads a rendered lesson element into speech items, one or more per block:
@@ -76,7 +77,9 @@ export function twiLessonItems(root, heading) {
 
   const walk = (node, emphasised) => {
     if (node.nodeType === 3) { addText(node.nodeValue, emphasised); return; }
-    if (node.nodeType !== 1 || SKIP.test(node.tagName) || node.getAttribute('aria-hidden') === 'true') return;
+    if (node.nodeType !== 1 || node.getAttribute('aria-hidden') === 'true') return;
+    // Tappable words in the reading are buttons too, but they are part of it.
+    if (SKIP.test(node.tagName) && !node.matches?.(READING_WORDS)) return;
     const block = BLOCK.test(node.tagName);
     if (block || node.tagName === 'BR') flush();
     const emph = emphasised || node.tagName === 'EM' || node.tagName === 'I';

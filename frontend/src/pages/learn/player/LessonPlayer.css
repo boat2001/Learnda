@@ -507,6 +507,19 @@
 }
 .lp-kw:hover, .lp-kw:focus-visible { background: var(--tone-tint); outline: none; }
 
+/* Big words, a soft dashed underline: tap for meaning, word class and example */
+.lp-bw {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dashed color-mix(in srgb, var(--brand-amber) 80%, transparent);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+}
+.lp-bw:hover, .lp-bw:focus-visible { background: var(--tint-amber); outline: none; }
+
 /* Sticky note with a strip of tape */
 .lp-note {
   position: fixed;
@@ -536,6 +549,28 @@
   transform: translateX(-50%) rotate(2deg);
 }
 .lp-note strong { font-family: var(--font-family-heading); font-size: 1.3rem; }
+.lp-note__head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding-right: 1.2rem; }
+.lp-note__say {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.lp-note__say:hover, .lp-note__say:focus-visible { opacity: 1; }
+.lp-note__meta { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.lp-note__syll { font-size: 1.05rem; letter-spacing: 0.04em; font-weight: 700; }
+.lp-note__class { font-size: 0.85rem; opacity: 0.75; }
+.lp-note__eg { font-style: italic; opacity: 0.85; }
+.lp-note__wait { opacity: 0.75; }
 .lp-note__close { position: absolute; top: 0.3rem; right: 0.5rem; border: 0; background: none; color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 @keyframes lp-note-in { from { opacity: 0; transform: translateX(-50%) translateY(12px) rotate(-1.2deg); } }
 
@@ -619,10 +654,41 @@
 .lp-lookback .lp-prose { font-size: 0.95rem; }
 
 /* The verdict lives in the action bar */
-.lp-verdict { display: flex; align-items: flex-start; gap: 0.75rem; }
-.lp-verdict > svg { flex: none; }
-.lp-verdict strong { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-family: var(--font-family-heading); font-size: 1.45rem; line-height: 1.2; }
-.lp-verdict p { margin: 0.25rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+.lp-verdict { display: flex; align-items: center; gap: 0.85rem; text-align: left; }
+.lp-verdict__text { min-width: 0; }
+.lp-verdict strong { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; font-family: var(--font-family-heading); font-size: 1.45rem; line-height: 1.2; }
+.lp-verdict p { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.45; color: var(--ink-soft); }
+
+/* The big emoji that pops in, with confetti flying out when the answer is right. */
+.lp-verdict__burst { position: relative; flex: none; display: grid; place-items: center; width: 3.2rem; height: 3.2rem; }
+.lp-verdict__emoji { font-size: 2.3rem; line-height: 1; animation: lp-cheer-pop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+.lp-verdict--retry .lp-verdict__emoji { animation: lp-cheer-pop .45s cubic-bezier(.3, 1.6, .5, 1) both, lp-wobble .6s .4s ease-in-out 2; }
+.lp-verdict--missed .lp-verdict__emoji { animation: lp-cheer-pop .45s cubic-bezier(.3, 1.6, .5, 1) both, lp-glow 1.4s .4s ease-in-out 2; }
+.lp-verdict__burst i {
+  --angle: calc(var(--i) * 36deg);
+  position: absolute; top: 50%; left: 50%;
+  width: 7px; height: 11px; margin: -5px 0 0 -3px; border-radius: 2px;
+  background: var(--brand-amber);
+  opacity: 0;
+  animation: lp-confetti .8s .08s cubic-bezier(.15, .7, .3, 1) both;
+}
+.lp-verdict__burst i:nth-child(3n) { background: var(--brand-green); }
+.lp-verdict__burst i:nth-child(3n + 1) { background: var(--brand-blue); }
+.lp-verdict__burst i:nth-child(4n) { background: #ec4899; border-radius: 50%; width: 7px; height: 7px; }
+.lp-verdict--right .lp-verdict__stars { animation: lp-stars-bounce .7s .25s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes lp-cheer-pop { 0% { transform: scale(0) rotate(-30deg); } 60% { transform: scale(1.35) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes lp-confetti {
+  0% { opacity: 1; transform: rotate(var(--angle)) translateY(0) rotate(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateY(-2.3rem) rotate(200deg); }
+}
+@keyframes lp-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+@keyframes lp-glow { 50% { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(255, 200, 60, .9)); } }
+@keyframes lp-stars-bounce { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .lp-verdict__emoji, .lp-verdict--right .lp-verdict__stars { animation: none; }
+  .lp-verdict__burst i { display: none; }
+}
 .lp-verdict__stars {
   display: inline-flex;
   align-items: center;
@@ -826,7 +892,8 @@
 .lp-bar .lp-verdict p { font-size: .92rem; }
 .lp-bar__listen { flex: none; min-height: 3.25rem; padding-inline: 1rem; }
 .lp-icon--back { border: 2px solid var(--line); width: 3.25rem; height: 3.25rem; border-radius: 14px; color: var(--ink-soft); }
-.lp-bar__verdict { animation: lp-rise 0.28s cubic-bezier(0.3, 1.3, 0.5, 1); max-height: 30vh; overflow-y: auto; }
+/* Padding inside (and a matching negative margin) gives the confetti room: this box scrolls, so it clips. */
+.lp-bar__verdict { animation: lp-rise 0.28s cubic-bezier(0.3, 1.3, 0.5, 1); max-height: 30vh; overflow-y: auto; padding: 1rem; margin: -1rem; }
 @keyframes lp-rise { from { opacity: 0; transform: translateY(18px); } }
 
 .lp-bar--right { background: var(--tint-green); border-top-color: var(--brand-green); --tone: #5f9238; --tone-press: #3d6520; }
@@ -1052,9 +1119,10 @@
   .lp-bar { padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
   .lp-bar__inner { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "feedback feedback" "start end"; gap: .6rem; }
   /* Answer feedback sits centred above the buttons. */
-  .lp-bar__feedback { justify-content: center; text-align: center; }
-  .lp-bar__feedback .lp-verdict { justify-content: center; }
-  .lp-bar__feedback .lp-verdict strong { justify-content: center; }
+  .lp-bar__feedback { justify-content: center; }
+  .lp-bar__feedback .lp-verdict { justify-content: center; text-align: left; }
+  .lp-verdict__burst { width: 2.8rem; height: 2.8rem; }
+  .lp-verdict__emoji { font-size: 2rem; }
   .lp-bar__feedback:empty { display: none; }
   .lp-bar__inner:has(> .lp-bar__feedback:empty) { grid-template-areas: "start end"; }
   .lp-bar__end { gap: .6rem; min-width: 0; }

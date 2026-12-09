@@ -62,7 +62,8 @@ const modelDefiners = [
   require('./ArenaItem'),
   require('./ArenaMatch'),
   require('./ArenaLiveSession'),
-  require('./ArenaLiveEntry')
+  require('./ArenaLiveEntry'),
+  require('./WordMeaning')
 ];
 
 const db = {};

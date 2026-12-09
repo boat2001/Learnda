@@ -11,6 +11,11 @@
 //                on 2027-01-06, so treat this as temporary.
 //   none       - disabled; the app falls back to the browser's own voice.
 //
+// ElevenLabs also returns when each character is spoken. Those timings are
+// kept beside the audio (<hash>.json) so the lesson player can light up each
+// word exactly as the voice says it; other providers give none, and the
+// player estimates from how far the audio has played instead.
+//
 // Asante Twi is read by Khaya (GhanaNLP, api.khaya.ai) whenever KHAYA_API_KEY
 // is set, whatever TTS_PROVIDER says: the English voices cannot pronounce it.
 // Inside a Twi lesson the English glosses are read by Khaya too ("eng"), so
@@ -35,14 +40,15 @@ const PROVIDERS = {
     modelFor: (purpose) => (purpose === 'bee'
       ? process.env.ELEVENLABS_BEE_MODEL || 'eleven_flash_v2_5'
       : process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2'),
+    timings: true,
     async synthesize(text, { voice, model }) {
-      const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}?output_format=mp3_44100_128`;
+      const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voice)}/with-timestamps?output_format=mp3_44100_128`;
       const response = await fetch(url, {
         method: 'POST',
         headers: {
           'xi-api-key': process.env.ELEVENLABS_API_KEY,
           'Content-Type': 'application/json',
-          Accept: 'audio/mpeg',
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           text,
@@ -51,7 +57,9 @@ const PROVIDERS = {
         }),
       });
       if (!response.ok) throw await providerError('ElevenLabs', response);
-      return Buffer.from(await response.arrayBuffer());
+      const body = await response.json();
+      if (!body?.audio_base64) throw new Error('ElevenLabs TTS returned no audio.');
+      return { audio: Buffer.from(body.audio_base64, 'base64'), words: wordTimings(text, body.alignment) };
     },
   },
   openai: {
@@ -105,6 +113,22 @@ const PROVIDERS = {
     },
   },
 };
+
+/**
+ * Word start times from a character alignment: [[charIndex, ms], ...], one
+ * per word of `text`. Null when the alignment does not line up with the text.
+ */
+function wordTimings(text, alignment) {
+  const chars = alignment?.characters;
+  const starts = alignment?.character_start_times_seconds;
+  if (!Array.isArray(chars) || !Array.isArray(starts) || chars.join('') !== text) return null;
+  const words = [];
+  for (let i = 0; i < chars.length; i += 1) {
+    const startsWord = !/\s/.test(chars[i]) && (i === 0 || /\s/.test(chars[i - 1]));
+    if (startsWord && Number.isFinite(starts[i])) words.push([i, Math.round(starts[i] * 1000)]);
+  }
+  return words.length ? words : null;
+}
 
 async function providerError(name, response) {
   let detail = '';
@@ -170,25 +194,46 @@ async function ensureSpeech(rawText, { purpose = 'lesson', lang = 'en' } = {}) {
   const hash = crypto.createHash('sha256').update([providerName, model, voice, text].join('\u0000')).digest('hex');
   const file = filePathFor(hash, format);
 
-  if (fs.existsSync(file)) return { hash, format, cached: true };
+  const timingsFile = filePathFor(hash, 'json');
+  // A line saved before timings were kept is made again once, to get them.
+  if (fs.existsSync(file) && (!provider.timings || fs.existsSync(timingsFile))) {
+    return { hash, format, cached: true, words: readTimings(timingsFile) };
+  }
   if (inFlight.has(hash)) return inFlight.get(hash);
 
   const job = (async () => {
     try {
-      const audio = await provider.synthesize(text, { voice, model });
+      const result = await provider.synthesize(text, { voice, model });
+      const audio = Buffer.isBuffer(result) ? result : result.audio;
+      const words = Buffer.isBuffer(result) ? null : result.words;
       await fs.promises.mkdir(CACHE_DIR, { recursive: true });
       // Write then rename, so a half-written file is never served.
-      const temp = `${file}.${process.pid}.tmp`;
-      await fs.promises.writeFile(temp, audio);
-      await fs.promises.rename(temp, file);
+      await writeAtomic(file, audio);
+      if (provider.timings) await writeAtomic(timingsFile, JSON.stringify({ words }));
       logger.info(`TTS: synthesised ${text.length} chars with ${providerName}/${model}`);
-      return { hash, format, cached: false };
+      return { hash, format, cached: false, words };
     } finally {
       inFlight.delete(hash);
     }
   })();
   inFlight.set(hash, job);
   return job;
+}
+
+async function writeAtomic(file, data) {
+  const temp = `${file}.${process.pid}.tmp`;
+  await fs.promises.writeFile(temp, data);
+  await fs.promises.rename(temp, file);
+}
+
+/** Saved word timings for a line, or null. */
+function readTimings(file) {
+  try {
+    const words = JSON.parse(fs.readFileSync(file, 'utf8'))?.words;
+    return Array.isArray(words) ? words : null;
+  } catch (_) {
+    return null;
+  }
 }
 
 /** The cached file and its content type for "<hash>.<format>", or null. */
@@ -207,4 +252,5 @@ module.exports = {
   ensureSpeech,
   audioFileFor,
   normalizeText,
+  wordTimings,
 };

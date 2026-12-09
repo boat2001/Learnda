@@ -6,8 +6,11 @@ import MathText from '../../../components/common/MathText';
 import { evaluateExercise } from '../../../utils/lessonAssessment';
 import { playUiSound } from '../../../utils/uiSounds';
 import { starsForTries } from './buildLessonSteps';
-import { speakLines, stopSpeaking } from './speech';
+import { FiVolume2 } from 'react-icons/fi';
+import { primeAudio, speak, speakLines, stopSpeaking } from './speech';
 import { twiLessonItems } from '../../../utils/speechLanguage';
+import { buildReadAlong, readingBlocks } from '../../../utils/readAlong';
+import { bandForClass, lookUpWord, markBigWords, sentenceAround } from '../../../utils/bigWords';
 import { Bee, RedCross, RedTick, Stamp, Star } from './marks';
 
 const PRAISE_FIRST = ['Well done!', 'Spot on.', 'Exactly right.', "You've got it.", 'Good thinking.', 'Correct!', 'Sharp!', 'Ayekoo!'];
@@ -110,40 +113,129 @@ export function IntroPage({ lesson, subjectName, classLabel, lessonNumber, pageC
 
 // ---------- reading, one part at a time ----------
 
-function Part({ html, terms, used, onSettled }) {
+// bigWords: { band, used, skip } to mark hard words, or null (Twi lessons).
+function Part({ html, terms, used, bigWords, onSettled }) {
   const ref = useRef(null);
-  useEffect(() => typeset(ref.current, () => { markKeyTerms(ref.current, terms, used); onSettled?.(ref.current); }), [html]);
+  useEffect(() => typeset(ref.current, () => {
+    markKeyTerms(ref.current, terms, used);
+    if (bigWords) markBigWords(ref.current, bigWords);
+    onSettled?.(ref.current);
+  }), [html]);
   return <div ref={ref} className="lp-part" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+/** The card for a tapped word: a key term, or a big word being looked up. */
+function WordNote({ note, onClose }) {
+  const word = note.kind === 'term' ? note.term : note.word;
+  const entry = note.entry;
+  const say = () => speak(word, { rate: 0.75 });
+  return (
+    <aside className="lp-note" role="note" aria-live="polite">
+      <button type="button" className="lp-note__close" onClick={onClose} aria-label="Close">×</button>
+      <div className="lp-note__head">
+        <strong><MathText text={word} /></strong>
+        <button type="button" className="lp-note__say" onClick={say} aria-label={`Say ${word}`}><FiVolume2 aria-hidden="true" />Say it</button>
+      </div>
+      {note.kind === 'term' && <span><MathText text={note.meaning} /></span>}
+      {note.kind === 'word' && note.status === 'loading' && <span className="lp-note__wait">Looking it up…</span>}
+      {note.kind === 'word' && note.status === 'error' && <span className="lp-note__wait">{note.error}</span>}
+      {note.kind === 'word' && entry && (
+        <>
+          {(entry.syllables || entry.word_class) && (
+            <span className="lp-note__meta">
+              {entry.syllables && <span className="lp-note__syll">{entry.syllables}</span>}
+              {entry.word_class && <em className="lp-note__class">{entry.word_class}</em>}
+            </span>
+          )}
+          <span>{entry.meaning}</span>
+          {entry.example && <span className="lp-note__eg">“{entry.example}”</span>}
+        </>
+      )}
+    </aside>
+  );
+}
+
 // speechLang "twi": an Asante Twi lesson, read by the Twi voice (Khaya).
-export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRevealMore, speechLang = null, onSpeakingChange }, listenRef) {
+// lessonInfo: { subject, subjectName, classCode } for big-word meanings.
+export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRevealMore, onRevealAll, speechLang = null, onSpeakingChange, lessonInfo = {} }, listenRef) {
   const [note, setNote] = useState(null);
   const [speaking, setSpeaking] = useState(false);
   const used = useMemo(() => new Set(), [step.id]);
   const proseRef = useRef(null);
+  const headingRef = useRef(null);
+  const alongRef = useRef(null);
+  const runRef = useRef(0);
   const meanings = useMemo(() => new Map(terms.map((t) => [t.term.toLowerCase(), t])), [terms]);
+  const lookupRef = useRef(0);
+  // Big words are English-only, so Twi lessons do not mark them.
+  const bigWords = useMemo(() => (speechLang === 'twi' ? null : {
+    band: bandForClass(lessonInfo.classCode),
+    used: new Set(),
+    skip: new Set(terms.flatMap((t) => [t.term.toLowerCase(), ...t.term.toLowerCase().split(/\s+/)])),
+  }), [step.id, speechLang, lessonInfo.classCode, terms]);
   const parts = step.parts?.length ? step.parts : [step.html];
   const visible = Math.min(shown, parts.length);
   const left = parts.length - visible;
 
-  useEffect(() => () => { stopSpeaking(); setSpeaking(false); setNote(null); }, [step.id]);
+  const endReadAlong = useCallback(() => { alongRef.current?.clear(); alongRef.current = null; }, []);
+  useEffect(() => () => { runRef.current += 1; stopSpeaking(); endReadAlong(); setSpeaking(false); setNote(null); }, [step.id, endReadAlong]);
 
   const onClick = (event) => {
-    const button = event.target.closest('.lp-kw');
-    if (!button) return;
-    const found = meanings.get(button.dataset.term.toLowerCase());
-    if (found) { setNote(found); playUiSound('click'); }
+    const term = event.target.closest('.lp-kw');
+    if (term) {
+      const found = meanings.get(term.dataset.term.toLowerCase());
+      if (found) { lookupRef.current += 1; setNote({ kind: 'term', ...found }); playUiSound('click'); }
+      return;
+    }
+    const big = event.target.closest('.lp-bw');
+    if (!big) return;
+    playUiSound('click');
+    const word = big.dataset.word;
+    const ticket = ++lookupRef.current;
+    setNote({ kind: 'word', word, status: 'loading' });
+    lookUpWord({ word, sentence: sentenceAround(big), subject: lessonInfo.subject, subjectName: lessonInfo.subjectName, classCode: lessonInfo.classCode })
+      .then((entry) => { if (ticket === lookupRef.current) setNote({ kind: 'word', word, status: 'ready', entry }); })
+      .catch((error) => { if (ticket === lookupRef.current) setNote({ kind: 'word', word, status: 'error', error: error.message }); });
   };
 
-  const toggleSpeech = useCallback(() => {
-    if (speaking) { stopSpeaking(); setSpeaking(false); return; }
-    const lines = speechLang === 'twi'
-      ? twiLessonItems(proseRef.current, step.heading)
-      : [step.heading, ...(proseRef.current?.innerText || '').split(/\n+/)].map((l) => l.trim()).filter(Boolean);
+  // "Read to me": open the whole reading, then read it aloud with each word
+  // lighting up as it is spoken.
+  const toggleSpeech = useCallback(async () => {
+    if (speaking) { runRef.current += 1; stopSpeaking(); endReadAlong(); setSpeaking(false); return; }
+    const run = ++runRef.current;
+    primeAudio(); // phones allow the voice to start after the wait below
     setSpeaking(true);
-    speakLines(lines, { rate: 0.92, onLine: (i) => { if (i < 0) setSpeaking(false); } });
-  }, [speaking, speechLang, step.heading]);
+    if (visible < parts.length) {
+      onRevealAll?.();
+      // Wait for the new parts to render and their maths to typeset.
+      for (let waited = 0; waited < 1500; waited += 50) {
+        await new Promise((r) => setTimeout(r, 50));
+        if ((proseRef.current?.children.length || 0) >= parts.length) break;
+      }
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    if (run !== runRef.current) return;
+    const done = (i) => { if (i < 0 && run === runRef.current) { setSpeaking(false); endReadAlong(); } };
+    const along = buildReadAlong([headingRef.current, ...readingBlocks(proseRef.current)].filter(Boolean));
+    alongRef.current = along;
+    if (speechLang === 'twi') {
+      // Twi lessons speak each language run separately; find each run on
+      // screen so its words light up too.
+      const items = twiLessonItems(proseRef.current, step.heading);
+      const places = along.locate(items);
+      speakLines(items, {
+        rate: 0.92,
+        onLine: done,
+        onWord: (i, at) => { const place = places[i]; if (place && run === runRef.current) along.show(place.line, place.offset + at); },
+      });
+      return;
+    }
+    speakLines(along.lines, {
+      rate: 0.92,
+      onLine: done,
+      onWord: (i, at) => { if (run === runRef.current) along.show(i, at); },
+    });
+  }, [speaking, speechLang, step.heading, visible, parts.length, onRevealAll, endReadAlong]);
   useImperativeHandle(listenRef, () => ({ toggleSpeech }), [toggleSpeech]);
   useEffect(() => { onSpeakingChange?.(speaking); }, [speaking, onSpeakingChange]);
   useEffect(() => () => onSpeakingChange?.(false), [onSpeakingChange]);
@@ -156,8 +248,8 @@ export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRev
   };
 
   return (
-    <section className="lp-page lp-read">
-      <h2 className="lp-heading">{step.heading}</h2>
+    <section className={`lp-page lp-read${speaking ? ' is-reading-aloud' : ''}`}>
+      <h2 ref={headingRef} className="lp-heading">{step.heading}</h2>
       {step.illustration?.image_url && (
         <figure className="lp-figure">
           <img src={step.illustration.image_url} alt={step.illustration.alt || ''} loading="lazy" />
@@ -166,7 +258,7 @@ export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRev
       )}
       <div ref={proseRef} className="lp-prose" onClick={onClick}>
         {parts.slice(0, visible).map((html, i) => (
-          <Part key={`${step.id}-${i}`} html={html} terms={terms} used={used} onSettled={onSettled} />
+          <Part key={`${step.id}-${i}`} html={html} terms={terms} used={used} bigWords={bigWords} onSettled={onSettled} />
         ))}
       </div>
       {left > 0 && (
@@ -175,14 +267,8 @@ export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRev
           <span>Tap to read on</span>
         </button>
       )}
-      {left === 0 && terms.length > 0 && used.size > 0 && <p className="lp-hint">Dotted words have a meaning behind them. Tap one.</p>}
-      {note && (
-        <aside className="lp-note" role="note">
-          <button type="button" className="lp-note__close" onClick={() => setNote(null)} aria-label="Close">×</button>
-          <strong>{note.term}</strong>
-          <span><MathText text={note.meaning} /></span>
-        </aside>
-      )}
+      {left === 0 && (used.size > 0 || bigWords?.used.size > 0) && <p className="lp-hint">Underlined words have a meaning behind them. Tap one to see what it means and hear it said.</p>}
+      {note && <WordNote note={note} onClose={() => { lookupRef.current += 1; setNote(null); }} />}
     </section>
   );
 });
@@ -242,13 +328,13 @@ export function CheckPage({ step, result, onResult, onReady }) {
     const verdict = evaluateExercise(exercise, response);
     const nextTries = tries + 1;
     if (verdict.correct) {
-      playUiSound('success');
+      playUiSound('answerRight');
       onResult({ tries: nextTries, correct: true, done: true, stars: starsForTries(nextTries, true), choice: response, struck });
     } else if (nextTries >= maxTries) {
-      playUiSound('error');
+      playUiSound('answerMissed');
       onResult({ tries: nextTries, correct: false, done: true, stars: 0, choice: response, struck: [...struck, response] });
     } else {
-      playUiSound('error');
+      playUiSound('answerRetry');
       setShake((n) => n + 1);
       onResult({ tries: nextTries, correct: false, done: false, stars: 0, choice: response, struck: [...struck, response] });
       setChoice('');
@@ -306,32 +392,40 @@ export function CheckPage({ step, result, onResult, onReady }) {
   );
 }
 
-/** What the bottom bar says once a question is answered (or needs a second go). */
+const CHEER_EMOJI = ['🎉', '🌟', '🙌', '🥳', '🔥', '💪'];
+const CONFETTI = 10;
+
+/**
+ * What the bottom bar says once a question is answered (or needs a second go).
+ * The tick or cross stays on the answer itself; here a big emoji pops in
+ * instead (with confetti when right), and the words sit beside it.
+ */
 export function Verdict({ step, result, showStars }) {
   const { exercise } = step;
-  if (!result?.done) {
-    const hint = exercise.type === 'short_answer' ? 'Check your working and type it again.' : 'The crossed-out answer is not it.';
-    return <div className="lp-verdict"><RedCross size={30} /><div><strong>Not quite. One more go.</strong><p>{hint}</p></div></div>;
-  }
-  if (result.correct) {
-    return (
-      <div className="lp-verdict">
-        <RedTick size={42} />
-        <div>
-          <strong>
-            {result.tries === 1 ? pick(PRAISE_FIRST, step.number + exercise.prompt.length) : pick(PRAISE_SECOND, step.number)}
-            {showStars && result.stars > 0 && <span className="lp-verdict__stars">+{result.stars} <Star size={18} /></span>}
-          </strong>
-          {exercise.explanation && <p><MathText text={exercise.explanation} /></p>}
-        </div>
-      </div>
-    );
+  const tone = !result?.done ? 'retry' : result.correct ? 'right' : 'missed';
+  const emoji = tone === 'right' ? pick(CHEER_EMOJI, step.number + exercise.prompt.length) : tone === 'retry' ? '🤔' : '💡';
+  let title;
+  let note = exercise.explanation;
+  if (tone === 'retry') {
+    title = 'Not quite. One more go!';
+    note = exercise.type === 'short_answer' ? 'Check your working and type it again.' : 'The crossed-out answer is not it.';
+  } else if (tone === 'right') {
+    title = result.tries === 1 ? pick(PRAISE_FIRST, step.number + exercise.prompt.length) : pick(PRAISE_SECOND, step.number);
+  } else {
+    title = <>The answer is <MathText text={exercise.correctAnswer} /></>;
   }
   return (
-    <div className="lp-verdict">
-      <div>
-        <strong>The answer is <MathText text={exercise.correctAnswer} /></strong>
-        {exercise.explanation && <p><MathText text={exercise.explanation} /></p>}
+    <div className={`lp-verdict lp-verdict--${tone}`}>
+      <span className="lp-verdict__burst" aria-hidden="true">
+        <span className="lp-verdict__emoji">{emoji}</span>
+        {tone === 'right' && Array.from({ length: CONFETTI }, (_, i) => <i key={i} style={{ '--i': i }} />)}
+      </span>
+      <div className="lp-verdict__text">
+        <strong>
+          <span>{title}</span>
+          {tone === 'right' && showStars && result.stars > 0 && <span className="lp-verdict__stars">+{result.stars} <Star size={18} /></span>}
+        </strong>
+        {note && <p><MathText text={note} /></p>}
       </div>
     </div>
   );

@@ -43,9 +43,12 @@ function serverLangFor(lang, voices) {
   return voices.english ? 'en' : null;
 }
 
-const urlCache = new Map(); // `${purpose}|${lang}|${text}` -> Promise<string>
+const urlCache = new Map(); // `${purpose}|${lang}|${text}` -> Promise<{ url, words }>
 
-/** Resolves to a playable URL for one line, synthesising it on first use. */
+/**
+ * Resolves to { url, words } for one line, synthesising it on first use.
+ * words: [[charIndex, ms], ...] when the voice reports when each word starts.
+ */
 function audioUrlFor(text, purpose, lang = 'en') {
   const key = `${purpose}|${lang}|${text}`;
   if (!urlCache.has(key)) {
@@ -58,7 +61,8 @@ function audioUrlFor(text, purpose, lang = 'en') {
         if (!r.ok) throw new Error(`tts ${r.status}`);
         const body = await r.json();
         failures = 0;
-        return `${API_BASE_URL}${body.data.url}`;
+        const words = Array.isArray(body.data.words) ? body.data.words : null;
+        return { url: `${API_BASE_URL}${body.data.url}`, words };
       })
       .catch((error) => {
         urlCache.delete(key);
@@ -112,6 +116,45 @@ export function primeAudio() {
 // early readers) slow the audio down gently instead of matching exactly.
 const playbackRateFor = (rate) => (rate >= 0.9 ? 1 : Math.max(0.7, rate + 0.1));
 
+// ---------------------------------------------------------------- word timing
+
+/**
+ * For voices that report no word timings: a function from the share (0..1)
+ * of the audio played to the character the voice has reached in `text`.
+ * Speech pauses at commas and full stops, so those count for more than a
+ * letter does.
+ */
+export function progressEstimator(text) {
+  const weights = [];
+  let total = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text[i];
+    total += /[.!?]/.test(c) ? 7 : /[,;:]/.test(c) ? 4 : 1;
+    weights.push(total);
+  }
+  return (share) => charAtWeight(weights, Math.max(0, Math.min(1, share)) * total);
+}
+
+function charAtWeight(weights, target) {
+  let lo = 0;
+  let hi = weights.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (weights[mid] < target) lo = mid + 1; else hi = mid;
+  }
+  return lo;
+}
+
+/** The start of the word being said at `ms`, from [[charIndex, ms], ...]. */
+export function timedAt(words, ms) {
+  let at = words[0][0];
+  for (const [index, start] of words) {
+    if (start > ms) break;
+    at = index;
+  }
+  return at;
+}
+
 // ---------------------------------------------------------------- queue
 
 // The server reads at most 2000 characters at once; split longer lines at
@@ -143,10 +186,16 @@ let activeQueue = null;
  * string (English) or { text, lang } with lang "en", "twi" or "en-twi".
  *   onLine(i)  fires as the i-th added line starts; onLine(-1) when
  *   everything has finished or been stopped.
+ *   onWord(i, at)  fires as speech moves through line i: `at` is the
+ *   character position in that line's text (whitespace collapsed to single
+ *   spaces and trimmed), for highlighting the word being read. The browser
+ *   voice reports exact words, and so does the natural voice when the server
+ *   sends word timings (ElevenLabs); otherwise it is estimated from how far
+ *   the audio has played.
  */
-export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = () => {} } = {}) {
+export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = () => {}, onWord = null } = {}) {
   if (activeQueue) activeQueue.stop();
-  const lines = []; // { text, lang, source }
+  const lines = []; // { text, lang, source, offset }
   let added = 0;
   let index = 0;
   let playing = false;
@@ -161,9 +210,15 @@ export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = ()
     onLine(-1);
   };
 
-  const speakBrowser = (text) => new Promise((resolve) => {
+  const speakBrowser = (text, line = null) => new Promise((resolve) => {
     if (!hasBrowserVoice()) { resolve(); return; }
     const utterance = new window.SpeechSynthesisUtterance(text);
+    if (onWord && line) {
+      onWord(line.source, line.offset);
+      utterance.onboundary = (event) => {
+        if (!stopped && event.name === 'word') onWord(line.source, line.offset + event.charIndex);
+      };
+    }
     const voice = pickBrowserVoice();
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang || 'en-GB';
@@ -174,20 +229,42 @@ export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = ()
   });
 
   const speakNatural = async (i, lang) => {
-    const url = await audioUrlFor(lines[i].text, purpose, lang);
+    const { url, words } = await audioUrlFor(lines[i].text, purpose, lang);
     // Warm the next line while this one plays.
     const next = lines[i + 1];
     const nextLang = next && serverLangFor(next.lang, voices);
     if (nextLang) audioUrlFor(next.text, purpose, nextLang).catch(() => {});
     if (stopped) return;
     const audio = audioElement();
-    await new Promise((resolve, reject) => {
-      audio.onended = resolve;
-      audio.onerror = () => reject(new Error('audio failed'));
-      audio.src = url;
-      audio.playbackRate = playbackRateFor(rate);
-      audio.play().catch(reject);
-    });
+    const line = lines[i];
+    // Follow the audio: exact word starts when the server sent them,
+    // otherwise an estimate from the share of the line played so far.
+    let frame = 0;
+    let last = -1;
+    const timed = words?.length ? words : null;
+    const estimate = timed ? null : progressEstimator(line.text);
+    const follow = () => {
+      if (stopped) return;
+      let at = -1;
+      if (timed) at = timedAt(timed, audio.currentTime * 1000);
+      else if (audio.duration > 0 && Number.isFinite(audio.duration)) at = estimate(audio.currentTime / audio.duration);
+      if (at >= 0) {
+        at = Math.min(line.text.length - 1, at);
+        if (at !== last) { last = at; onWord(line.source, line.offset + at); }
+      }
+      frame = requestAnimationFrame(follow);
+    };
+    try {
+      await new Promise((resolve, reject) => {
+        audio.onended = resolve;
+        audio.onerror = () => reject(new Error('audio failed'));
+        audio.src = url;
+        audio.playbackRate = playbackRateFor(rate);
+        audio.play().then(() => { if (onWord) follow(); }).catch(reject);
+      });
+    } finally {
+      cancelAnimationFrame(frame);
+    }
   };
 
   const pump = async () => {
@@ -201,10 +278,10 @@ export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = ()
     const lang = naturalBroken ? null : serverLangFor(line.lang, voices);
     try {
       if (lang) await speakNatural(i, lang);
-      else await speakBrowser(line.text);
+      else await speakBrowser(line.text, line);
     } catch (_) {
       // The natural voice failed for this line: say it with the browser voice.
-      if (!stopped) await speakBrowser(line.text);
+      if (!stopped) await speakBrowser(line.text, line);
     }
     playing = false;
     index = i + 1;
@@ -218,7 +295,12 @@ export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = ()
       const lang = (line && typeof line === 'object' && line.lang) || 'en';
       const text = String((line && typeof line === 'object' ? line.text : line) || '').replace(/\s+/g, ' ').trim();
       if (!text || stopped) return;
-      splitLong(text, MAX_LINE[lang] || MAX_LINE.en).forEach((part) => lines.push({ text: part, lang, source }));
+      let from = 0;
+      splitLong(text, MAX_LINE[lang] || MAX_LINE.en).forEach((part) => {
+        const offset = Math.max(0, text.indexOf(part, from));
+        from = offset + part.length;
+        lines.push({ text: part, lang, source, offset });
+      });
       pump();
     },
     close() { closed = true; if (!playing) pump(); },
@@ -265,11 +347,11 @@ export function stopSpeaking() {
  * utils/speechLanguage.js). onLine(i) reports the index in `lines`. Returns a
  * stop function.
  */
-export function speakLines(lines, { rate = 0.92, onLine = () => {}, purpose = 'lesson' } = {}) {
+export function speakLines(lines, { rate = 0.92, onLine = () => {}, onWord = null, purpose = 'lesson' } = {}) {
   const all = lines || [];
   const hasText = (l) => String((l && typeof l === 'object' ? l.text : l) || '').trim();
   if (!all.some(hasText)) return () => {};
-  const queue = createSpeechQueue({ rate, purpose, onLine });
+  const queue = createSpeechQueue({ rate, purpose, onLine, onWord });
   all.forEach((line) => queue.add(line)); // empty lines keep their index
   queue.close();
   return () => queue.stop();
