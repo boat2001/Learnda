@@ -28,7 +28,6 @@ const NO_FOOTER_PREFIXES = [
   "/learn",
   "/practice",
   "/arena",
-  "/my-space",
   "/groups",
   "/settings",
   "/progress",
@@ -209,9 +208,13 @@ export default function Layout() {
           <PwaInstallBanner />
           {showGlobalProfileBanner && <ProfileCompletionBanner />}
           <div className="content-wrapper">
-            <Suspense fallback={<RouteFallback compact />}>
-              <Outlet />
-            </Suspense>
+            {/* Grows to fill the screen, so the footer always sits at the
+                bottom, even while the page is still loading. */}
+            <div className="content-main">
+              <Suspense fallback={<RouteFallback compact />}>
+                <Outlet />
+              </Suspense>
+            </div>
             {showFooter ? <Footer /> : <PageEnd />}
           </div>
         </main>

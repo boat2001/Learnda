@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import CelebrationContributors from '../components/common/CelebrationContributors';
+import { HeroWall } from '../components/superheroes/Superheroes';
 import { FiArrowRight, FiFacebook, FiGithub, FiInstagram, FiLinkedin, FiLink, FiMail, FiPhone, FiTwitter, FiX, FiYoutube } from 'react-icons/fi';
 import { FaWhatsapp, FaTelegramPlane } from 'react-icons/fa';
 import { SiTiktok } from 'react-icons/si';
@@ -9,10 +9,12 @@ import { lockBodyScroll } from '../utils/bodyScrollLock';
 import api, { resolveUploadUrl } from '../services/api';
 import PageHeader from '../components/common/PageHeader';
 import SectionHeadingIcon from '../components/common/SectionHeadingIcon';
+import BeeAvatar from '../components/bee/BeeAvatar';
+import '../components/bee/BeeAssistant.css';
 import './SharedPages.css';
 import './Team.css';
 
-const ACCENTS = ['#38bdf8', '#34d399', '#f97316'];
+const ACCENTS = ['var(--brand-blue)', 'var(--brand-green)', 'var(--brand-orange)', 'var(--brand-amber)'];
 
 const SOCIAL_ICONS = {
   twitter:   FiTwitter,
@@ -28,9 +30,10 @@ const SOCIAL_ICONS = {
   website:   FiLink,
 };
 const ACCENT_GRADIENTS = [
-  'linear-gradient(135deg, #38bdf8 0%, #34d399 100%)',
-  'linear-gradient(135deg, #34d399 0%, #f97316 100%)',
-  'linear-gradient(135deg, #f97316 0%, #38bdf8 100%)',
+  'linear-gradient(135deg, var(--brand-blue), var(--brand-green))',
+  'linear-gradient(135deg, var(--brand-green), var(--brand-amber))',
+  'linear-gradient(135deg, var(--brand-orange), var(--brand-amber))',
+  'linear-gradient(135deg, var(--brand-amber), var(--brand-blue))',
 ];
 
 const BASE_ASSET = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
@@ -63,11 +66,13 @@ function TeamAvatar({ name, photo, className }) {
   return <div className={className}>{getInitials(name)}</div>;
 }
 
-// Learnda has no published team roster yet. The forked platform's roster (real people, photos,
-// personal socials, and COE testimonials) was removed per dev guide §10 / §11.
-// Populate via the site-content admin endpoint, or fill these arrays.
+// Shown until the site-content endpoint answers; keep in step with the
+// defaults in backend/src/routes/siteContent.js. More of the team to come.
 const FALLBACK_TEAM = {
-  core_team: [],
+    core_team: [
+      { id: 'kwabena-boateng', name: 'Kwabena Boateng', fullName: 'Mr. Kwabena Boateng', role: 'Learnda team', bio: [] },
+      { id: 'joseph-gyamfi', name: 'Joseph Gyamfi', fullName: 'Mr. Joseph Gyamfi', role: 'Learnda team', bio: [] },
+    ],
   content_support: [],
   notable_mentions: [],
   donors: [],
@@ -79,6 +84,8 @@ export default function Team() {
   const [selected, setSelected] = useState(null);
   const [team, setTeam] = useState(FALLBACK_TEAM);
   const userDisplayName = user?.full_name || user?.name || user?.email || 'Learnda User';
+  const firstName = userDisplayName.split(' ')[0];
+  const hiveIsEmpty = !(team.core_team?.length || team.content_support?.length || team.notable_mentions?.length);
 
   useEffect(() => {
     api.siteContent.getTeam()
@@ -98,26 +105,37 @@ export default function Team() {
 
 
   return (
-    <div className="page-shell team-page">
+    <div className="page-shell footer-page team-page">
 
       {/* Hero */}
-      <PageHeader icon="team" title="Our team" description="The people behind Learnda." />
+      <PageHeader bee="Meet my friends!" icon="team" title="Our team" description="Meet the busy bees who build Learnda." />
 
       {/* Celebratory callout */}
       <div className="tm-celebrate">
         <span className="tm-celebrate__mark" aria-hidden="true">&ldquo;</span>
         <blockquote className="tm-celebrate__line">
-          Behind every resource downloaded, every lesson completed, every student
-          who found what they needed &mdash; there is someone on this page who made
-          it happen. This is their platform as much as it is yours. Let&rsquo;s honour them all. 🎉
+          Every lesson you open and every game you play was made by someone in
+          our hive. Let&rsquo;s say a big thank you! 🎉
         </blockquote>
       </div>
 
+      {/* Nobody listed yet: the Bee explains */}
+      {hiveIsEmpty && (
+        <section className="tm-hive-empty" aria-label="Our hive">
+          <span className="tm-hive-empty__bee" aria-hidden="true"><BeeAvatar size={84} mood="speaking" /></span>
+          <div>
+            <strong>The hive is getting ready!</strong>
+            <p>My friends are buzzing about, getting their photos ready. Come back soon to meet them.</p>
+          </div>
+        </section>
+      )}
+
       {/* Section 1: Immediate team */}
+      {team.core_team?.length > 0 && (
       <section className="page-section">
         <div className="section-heading">
-          <h2><SectionHeadingIcon name="community" /><span className="section-heading__title">Immediate team</span></h2>
-          <p>The people who build, curate, and run Learnda.</p>
+          <h2><SectionHeadingIcon name="community" /><span className="section-heading__title">The busy bees</span></h2>
+          <p>The people who build Learnda every day.</p>
         </div>
         <div className="tm-grid">
           {(team.core_team || []).map((m, i) => {
@@ -135,22 +153,25 @@ export default function Team() {
               <div className="tm-card__body">
                 <span className="tm-badge">{m.role}</span>
                 <strong className="tm-card__name">{m.name}</strong>
-                <span className="tm-card__aka">&ldquo;{m.aka}&rdquo;</span>
+                {m.aka ? <span className="tm-card__aka">&ldquo;{m.aka}&rdquo;</span> : null}
               </div>
               <span className="tm-card__cta">
-                View info <FiArrowRight aria-hidden="true" />
+                Say hi <FiArrowRight aria-hidden="true" />
               </span>
             </button>
             );
           })}
         </div>
+        <p className="tm-more-soon">More of the hive is coming soon. 🐝</p>
       </section>
+      )}
 
       {/* Section 2: Content and Support */}
+      {team.content_support?.length > 0 && (
       <section className="page-section">
         <div className="section-heading">
-          <h2><SectionHeadingIcon name="support" /><span className="section-heading__title">Content and Support</span></h2>
-          <p>People who did unimaginable things for Learnda.</p>
+          <h2><SectionHeadingIcon name="support" /><span className="section-heading__title">Helper bees</span></h2>
+          <p>Friends who write lessons and help Learnda grow.</p>
         </div>
         <div className="tm-contrib-grid">
           {(team.content_support || []).map((m, i) => {
@@ -172,19 +193,21 @@ export default function Team() {
                   {m.aka && <span className="tm-contrib-aka">{m.aka}</span>}
                 </div>
                 <span className="tm-card__cta">
-                  View profile <FiArrowRight aria-hidden="true" />
+                  Say hi <FiArrowRight aria-hidden="true" />
                 </span>
               </button>
             );
           })}
         </div>
       </section>
+      )}
 
       {/* Section 3: Notable Mentions */}
+      {team.notable_mentions?.length > 0 && (
       <section className="page-section">
         <div className="section-heading">
-          <h2><SectionHeadingIcon name="award" /><span className="section-heading__title">Notable Mentions</span></h2>
-          <p>People who helped shape what Learnda is today.</p>
+          <h2><SectionHeadingIcon name="award" /><span className="section-heading__title">Special thanks</span></h2>
+          <p>People who helped make Learnda what it is today.</p>
         </div>
         <div className="tm-contrib-grid">
           {(team.notable_mentions || []).map((m, i) => {
@@ -206,27 +229,28 @@ export default function Team() {
                   {m.aka && <span className="tm-contrib-aka">{m.aka}</span>}
                 </div>
                 <span className="tm-card__cta">
-                  View profile <FiArrowRight aria-hidden="true" />
+                  Say hi <FiArrowRight aria-hidden="true" />
                 </span>
               </button>
             );
           })}
         </div>
       </section>
+      )}
 
       {/* And you */}
       <section className="page-section tm-you-section">
         <div className="section-heading">
-          <h2><SectionHeadingIcon name="community" /><span className="section-heading__title">And you.</span></h2>
-          <p>Every great platform is shaped by many hands. Yours too.</p>
+          <h2><SectionHeadingIcon name="community" /><span className="section-heading__title">And you!</span></h2>
+          <p>Yes, you. You are part of the hive too.</p>
         </div>
 
         <div className="tm-contrib-grid tm-you-card-outer">
           <div
             className="tm-you-card"
             style={{
-              '--tm-color': '#2b62c4',
-              '--tm-gradient': 'linear-gradient(135deg, #2b62c4 0%, #38bdf8 55%, #34d399 100%)',
+              '--tm-color': 'var(--brand-blue)',
+              '--tm-gradient': 'linear-gradient(135deg, var(--brand-blue), var(--brand-green), var(--brand-amber))',
             }}
           >
             <div className="tm-you-card__top" aria-hidden="true" />
@@ -237,7 +261,7 @@ export default function Team() {
             />
             <div className="tm-you-card__body">
               <span className="tm-badge">
-                {isAuthenticated ? (user?.role || 'Member') : 'Visitor'}
+                {isAuthenticated ? 'Learnda bee' : 'Future bee'}
               </span>
               <strong className="tm-you-card__name">
                 {isAuthenticated ? userDisplayName : 'You.'}
@@ -247,13 +271,13 @@ export default function Team() {
               )}
               <p className="tm-you-card__message">
                 {isAuthenticated
-                  ? `${userDisplayName.split(' ')[0]}, you're not just a user here — you're the reason this platform exists. Every resource you access, every session you show up for, is what makes Learnda worth building.`
-                  : "We don't know your name yet. But every single feature on this platform was built with someone exactly like you in mind — curious, determined, and showing up."}
+                  ? `${firstName}, every lesson you finish makes our hive buzz! We built Learnda for learners just like you.`
+                  : 'We do not know your name yet, but we built Learnda for someone just like you: curious and ready to learn.'}
               </p>
               <p className="tm-you-thanks">
                 {isAuthenticated && user
-                  ? `Thank you, ${userDisplayName.split(' ')[0]}. Genuinely.`
-                  : 'Thank you for being here. This place is yours too.'}
+                  ? `Keep buzzing, ${firstName}! 🐝`
+                  : 'Thank you for being here! 🐝'}
               </p>
             </div>
           </div>
@@ -265,18 +289,19 @@ export default function Team() {
       {/* Contributors — celebration stage */}
       <section className="page-section">
         <div className="section-heading" style={{ textAlign: 'center', alignItems: 'center' }}>
-          <h2><SectionHeadingIcon name="stories" /><span className="section-heading__title">Then our superheroes.</span></h2>
+          <h2><SectionHeadingIcon name="stories" /><span className="section-heading__title">Our superheroes 🦸</span></h2>
         </div>
-        <CelebrationContributors contributors={team.donors || []} totalAmount={1888} />
+        <p className="tm-superhero-intro">They brought their friends to Learnda. Every friend who signs up and finishes a lesson makes them stronger.</p>
+        <HeroWall />
         <div className="tm-superhero-cta">
           <button
             className="btn btn-primary"
             type="button"
-            onClick={() => navigate('/contribute?open=1')}
+            onClick={() => navigate(isAuthenticated ? '/invite-friends' : '/invite')}
           >
             Become a superhero too
           </button>
-          <p className="tm-superhero-cta__sub">Contribute to join them.</p>
+          <p className="tm-superhero-cta__sub">Share Learnda with a friend. When they finish a lesson, you join the heroes.</p>
         </div>
       </section>
 

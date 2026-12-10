@@ -100,10 +100,12 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
   if (selected && (mode === 'pin' || mode === 'setup')) {
     return (
       <div className="la-screen">
-        <button type="button" className="la-back" onClick={back}><FiArrowLeft aria-hidden="true" /> Not you?</button>
-        <div className="la-who">
-          <AccountAvatar name={selected.name} url={selected.avatar_url} size="lg" />
-          <h2 className="la-title">Hi, {selected.name.split(' ')[0]}!</h2>
+        <div className="la-headrow la-headrow--who">
+          <button type="button" className="la-back" onClick={back} aria-label="Not you? Pick another account"><FiArrowLeft aria-hidden="true" /> <span>Not you?</span></button>
+          <div className="la-who">
+            <AccountAvatar name={selected.name} url={selected.avatar_url} size="lg" />
+            <h2 className="la-title">Hi, {selected.name.split(' ')[0]}!</h2>
+          </div>
         </div>
         {mode === 'setup' ? (
           <>

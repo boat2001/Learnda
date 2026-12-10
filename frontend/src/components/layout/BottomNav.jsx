@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { MdMoreHoriz, MdClose } from "react-icons/md";
+import { MdOutlineGridView, MdGridView, MdClose } from "react-icons/md";
 import { useAuth } from "../../hooks/useAuth";
 import { getMoreNav, getPrimaryNav } from "./navItems";
 import "./BottomNav.css";
@@ -57,7 +57,7 @@ export default function BottomNav() {
           aria-haspopup="dialog"
           aria-expanded={moreOpen}
         >
-          <span className="bottom-nav__icon" aria-hidden="true"><MdMoreHoriz /></span>
+          <span className="bottom-nav__icon" aria-hidden="true">{isMoreActive || moreOpen ? <MdGridView /> : <MdOutlineGridView />}</span>
           <span className="bottom-nav__label">More</span>
         </button>
       </nav>

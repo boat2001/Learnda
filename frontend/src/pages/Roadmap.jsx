@@ -1,171 +1,109 @@
+// Learnda's roadmap, told as an adventure map a child can follow.
+//
+// Five stops along a winding path. The Bee hovers over the stop we are on now;
+// finished stops get a tick and future ones say "Coming soon". Each stop has a
+// kid-sized name and one line, then the things built there. Those items (and
+// the version, label and years) can be edited by admins and come from the
+// server when it answers; the copy here is the fallback.
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  FiFileText, FiList, FiMapPin, FiClipboard,
-  FiUsers, FiBookOpen, FiEdit, FiFilter, FiZap, FiRefreshCw,
-  FiSmartphone, FiFolder, FiPlay, FiCheckSquare, FiTv, FiLayers,
-  FiMessageSquare, FiDollarSign, FiAward, FiFlag,
-  FiDownload, FiCpu, FiVideo, FiBriefcase, FiActivity, FiTarget, FiUserPlus,
-  FiSliders, FiShield, FiStar,
-  FiGlobe, FiNavigation, FiCompass, FiTrendingUp, FiLink,
-  FiShare2,
+  FiFileText, FiList, FiClipboard, FiUsers, FiBookOpen, FiZap, FiAward,
+  FiCpu, FiBriefcase, FiUserPlus, FiGlobe, FiNavigation, FiCompass, FiTrendingUp,
+  FiLink, FiShare2, FiCheck, FiLock, FiHeadphones, FiWifiOff, FiHome, FiMessageCircle,
 } from 'react-icons/fi';
 import api from '../services/api';
 import PageHeader from '../components/common/PageHeader';
 import RelatedPageLink from '../components/common/RelatedPageLink';
-import SectionHeadingIcon from '../components/common/SectionHeadingIcon';
+import BeeAvatar from '../components/bee/BeeAvatar';
+import '../components/bee/BeeAssistant.css';
 import './SharedPages.css';
 import './Roadmap.css';
 
-/*
-  SVG viewBox: 0 0 1200 500  (preserveAspectRatio="none")
-  CSS % → SVG: left% × 12 = svgX,  top% × 5 = svgY
-  Phase dots: v1(156,360)  v2(384,285)  v3(612,210)  v4(840,145)  v5(1044,100)
-  DONE  portion: start → v3 Platform (current phase)
-  FUTURE portion: v3 → end  (dashed)
-*/
-const DONE_CURVE =
-  'M 40 356 C 80 354, 118 357, 156 360 C 220 315, 350 268, 384 285 C 440 255, 560 185, 612 210';
-
-const FUTURE_CURVE =
-  'M 612 210 C 650 200, 775 125, 840 145 C 880 140, 990 85, 1044 100 C 1090 105, 1130 90, 1160 86';
-
-const FULL_GLOW_PATH =
-  'M 40 356 C 80 354, 118 357, 156 360 C 220 315, 350 268, 384 285 C 440 255, 560 185, 612 210 C 650 200, 775 125, 840 145 C 880 140, 990 85, 1044 100 C 1090 105, 1130 90, 1160 86';
-
-// Learnda's roadmap. The previous phases traced the forked platform's history
-// through a single college of education, UCC-affiliated colleges and COEs,
-// with "Lecturers onboard" and "Institutions onboard" milestones -- none of
-// which apply to a K-12 product (dev guide §1.2, §10).
-const PHASES = [
+// status: done | now | soon. Change `now` here when Learnda reaches the next stop.
+const STOPS = [
   {
     id: 'v1',
-    label: 'Foundation',
-    version: 'v1.0',
-    years: '2026',
-    color: '#3e7fdd',
-    cx: 13,
-    cy: 72,
-    canvasItems: [
-      { icon: FiList,      text: 'KG to SHS class structure' },
-      { icon: FiClipboard, text: 'NaCCA-aligned subjects' },
-      { icon: FiFileText,  text: 'Class-scoped lessons' },
-      { icon: FiCompass,   text: 'Academic year progression' },
-    ],
-    mobileItems: [
-      { icon: FiList,      text: 'KG to SHS class structure' },
-      { icon: FiClipboard, text: 'NaCCA-aligned subjects' },
-      { icon: FiFileText,  text: 'Class-scoped lessons' },
-      { icon: FiCompass,   text: 'Academic year progression' },
+    status: 'done',
+    title: 'Build the school',
+    line: 'We set up every class from KG to SHS, with all the subjects you learn.',
+    label: 'Foundation', version: 'v1.0', years: '2026',
+    tone: 'blue',
+    items: [
+      { icon: FiHome, text: 'Every class from KG 1 to SHS 3' },
+      { icon: FiClipboard, text: 'All your school subjects' },
+      { icon: FiFileText, text: 'Lessons for your class and term' },
+      { icon: FiCompass, text: 'Move up a class each year' },
     ],
   },
   {
     id: 'v2',
-    label: 'Learning',
-    version: 'v2.0',
-    years: '2026 – 2027',
-    color: '#73a24b',
-    cx: 32,
-    cy: 55,
-    canvasItems: [
-      { icon: FiFileText,  text: 'Audio-first KG lessons' },
-      { icon: FiCpu,       text: 'Animated explainers' },
-      { icon: FiClipboard, text: 'Practice sets per class' },
-      { icon: FiList,      text: 'BECE preparation' },
-      { icon: FiGlobe,     text: 'Offline access' },
-    ],
-    mobileItems: [
-      { icon: FiFileText,  text: 'Audio-first KG lessons' },
-      { icon: FiCpu,       text: 'Animated explainers' },
-      { icon: FiClipboard, text: 'Practice sets per class' },
-      { icon: FiList,      text: 'BECE preparation' },
-      { icon: FiGlobe,     text: 'Offline access' },
+    status: 'done',
+    title: 'Fill the classrooms',
+    line: 'Lessons, practice and games for every class, so learning is fun.',
+    label: 'Learning', version: 'v2.0', years: '2026 – 2027',
+    tone: 'green',
+    items: [
+      { icon: FiHeadphones, text: 'Lessons you can listen to' },
+      { icon: FiCpu, text: 'Fun explainers' },
+      { icon: FiAward, text: 'Practice and the Arena' },
+      { icon: FiList, text: 'Get ready for the BECE' },
+      { icon: FiWifiOff, text: 'Learn without internet' },
     ],
   },
   {
     id: 'v3',
-    label: 'Platform',
-    version: 'v3.0',
-    years: '2027 – 2028',
-    color: '#fab82c',
-    cx: 51,
-    cy: 40,
-    canvasItems: [
-      { icon: FiCompass,   text: 'SHS pathways and electives' },
-      { icon: FiClipboard, text: 'WASSCE preparation' },
-      { icon: FiList,      text: 'My Space' },
-      { icon: FiUserPlus,  text: 'Parent accounts' },
-      { icon: FiTrendingUp, text: 'Progress reports' },
-    ],
-    mobileItems: [
-      { icon: FiCompass,   text: 'SHS pathways and electives' },
-      { icon: FiClipboard, text: 'WASSCE preparation' },
-      { icon: FiList,      text: 'My Space' },
-      { icon: FiUserPlus,  text: 'Parent accounts' },
-      { icon: FiTrendingUp, text: 'Progress reports' },
+    status: 'now',
+    title: 'Make it yours',
+    line: 'Your own space, your progress, and a way for parents to cheer you on.',
+    label: 'Platform', version: 'v3.0', years: '2027 – 2028',
+    tone: 'amber',
+    items: [
+      { icon: FiCompass, text: 'SHS programmes and electives' },
+      { icon: FiClipboard, text: 'Get ready for the WASSCE' },
+      { icon: FiBookOpen, text: 'My Space, just for you' },
+      { icon: FiUserPlus, text: 'Parents can follow along' },
+      { icon: FiTrendingUp, text: 'See how much you have grown' },
     ],
   },
   {
     id: 'v4',
-    label: 'Ecosystem',
-    version: 'v4.0',
-    years: '2028 – 2029',
-    color: '#fb6334',
-    cx: 70,
-    cy: 30,
-    future: true,
-    canvasItems: [
-      { icon: FiBriefcase, text: 'Schools onboard' },
-      { icon: FiUserPlus,  text: 'Teacher content tools' },
-      { icon: FiGlobe,     text: 'Ghanaian language lessons' },
-      { icon: FiUsers,     text: 'Live sessions' },
-      { icon: FiCpu,       text: 'AI study help' },
-    ],
-    mobileItems: [
-      { icon: FiBriefcase, text: 'Schools onboard' },
-      { icon: FiUserPlus,  text: 'Teacher content tools' },
-      { icon: FiGlobe,     text: 'Ghanaian language lessons' },
-      { icon: FiUsers,     text: 'Live sessions' },
-      { icon: FiCpu,       text: 'AI study help' },
+    status: 'soon',
+    title: 'Bring everyone in',
+    line: 'Schools and teachers join us, with lessons in Ghanaian languages too.',
+    label: 'Ecosystem', version: 'v4.0', years: '2028 – 2029',
+    tone: 'orange',
+    items: [
+      { icon: FiBriefcase, text: 'Your school joins Learnda' },
+      { icon: FiUserPlus, text: 'Teachers make lessons' },
+      { icon: FiGlobe, text: 'Lessons in Ghanaian languages' },
+      { icon: FiUsers, text: 'Live classes' },
+      { icon: FiMessageCircle, text: 'Learnda Bee helps you study' },
     ],
   },
   {
     id: 'v5',
-    label: 'Expansion',
-    version: 'v5.0',
-    years: '2029 – 2032',
-    color: '#1f3049',
-    cx: 87,
-    cy: 20,
-    future: true,
-    canvasItems: [
-      { icon: FiGlobe,      text: 'Beyond Ghana' },
-      { icon: FiNavigation, text: 'Anglophone Africa' },
-      { icon: FiCompass,    text: 'Francophone Africa' },
-      { icon: FiLink,       text: 'Curriculum partnerships' },
-      { icon: FiTrendingUp, text: 'Continent-wide platform' },
-    ],
-    mobileItems: [
-      { icon: FiGlobe,      text: 'Beyond Ghana' },
-      { icon: FiNavigation, text: 'Anglophone Africa' },
-      { icon: FiCompass,    text: 'Francophone Africa' },
-      { icon: FiLink,       text: 'Curriculum partnerships' },
-      { icon: FiTrendingUp, text: 'Continent-wide platform' },
+    status: 'soon',
+    title: 'Fly across Africa',
+    line: 'Learnda flies beyond Ghana, so children everywhere can learn with us.',
+    label: 'Expansion', version: 'v5.0', years: '2029 – 2032',
+    tone: 'navy',
+    items: [
+      { icon: FiGlobe, text: 'Beyond Ghana' },
+      { icon: FiNavigation, text: 'English-speaking Africa' },
+      { icon: FiCompass, text: 'French-speaking Africa' },
+      { icon: FiLink, text: 'New school friends' },
+      { icon: FiTrendingUp, text: 'All across Africa' },
     ],
   },
 ];
 
-const PHASE_ICONS = {
-  v1:        [FiFileText, FiList, FiClipboard, FiMapPin],
-  v2:        [FiUsers, FiBookOpen, FiEdit, FiFilter, FiZap, FiRefreshCw, FiDollarSign],
-  platform:  [FiSmartphone, FiFolder, FiPlay, FiCheckSquare, FiUsers, FiTv, FiLayers, FiMessageSquare, FiDollarSign, FiAward, FiUsers],
-  ecosystem: [FiDownload, FiCpu, FiVideo, FiBriefcase, FiActivity, FiTarget, FiSliders, FiUserPlus, FiShield, FiStar, FiFlag],
-  expansion: [FiGlobe, FiNavigation, FiCompass, FiLink, FiLink, FiBriefcase, FiCpu, FiTrendingUp],
-};
+const FALLBACK_ICONS = [FiZap, FiBookOpen, FiAward, FiCompass, FiTrendingUp];
 
 const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://learnda.app';
 const ROADMAP_SVG = '/learnda-roadmap.svg';
-const FILENAME    = 'learnda-platform-roadmap.png';
+const FILENAME = 'learnda-platform-roadmap.png';
+const SHARE_TEXT = "Learnda's adventure map: from every class in Ghana to children all across Africa.";
 
 function triggerDownload(url, filename) {
   const link = document.createElement('a');
@@ -184,17 +122,19 @@ async function svgToPngBlob(svgUrl, scale = 2) {
     image.src = svgUrl;
   });
   const canvas = document.createElement('canvas');
-  canvas.width  = img.naturalWidth  * scale;
+  canvas.width = img.naturalWidth * scale;
   canvas.height = img.naturalHeight * scale;
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
   ctx.drawImage(img, 0, 0);
-  return new Promise(res => canvas.toBlob(res, 'image/png'));
+  return new Promise((res) => canvas.toBlob(res, 'image/png'));
 }
+
+const STATUS_TEXT = { done: 'We did it!', now: 'We are here', soon: 'Coming soon' };
 
 export default function Roadmap() {
   const navigate = useNavigate();
-  const [capturing, setCapturing] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [apiPhases, setApiPhases] = useState(null);
 
   useEffect(() => {
@@ -203,252 +143,103 @@ export default function Roadmap() {
       .catch(() => {});
   }, []);
 
-  const phases = useMemo(() => {
-    if (!apiPhases) return PHASES;
-    return PHASES.map((phase) => {
-      const apiPhase = apiPhases.find((p) => p.id === phase.id);
-      if (!apiPhase) return phase;
-      const icons = PHASE_ICONS[phase.id] || [FiZap];
-      const items = (apiPhase.items?.length ? apiPhase.items : phase.canvasItems.map((i) => i.text))
-        .map((text, i) => ({ icon: icons[i % icons.length], text }));
-      return {
-        ...phase,
-        label: apiPhase.label ?? phase.label,
-        version: apiPhase.version ?? phase.version,
-        years: apiPhase.years ?? phase.years,
-        canvasItems: items,
-        mobileItems: items,
-      };
-    });
-  }, [apiPhases]);
+  // Admin edits from the server replace the label, version, years and items.
+  const stops = useMemo(() => STOPS.map((stop) => {
+    const fromApi = apiPhases?.find((phase) => phase.id === stop.id);
+    if (!fromApi) return stop;
+    const items = fromApi.items?.length
+      ? fromApi.items.map((text, i) => ({ icon: stop.items[i]?.icon || FALLBACK_ICONS[i % FALLBACK_ICONS.length], text }))
+      : stop.items;
+    return {
+      ...stop,
+      label: fromApi.label ?? stop.label,
+      version: fromApi.version ?? stop.version,
+      years: fromApi.years ?? stop.years,
+      items,
+    };
+  }), [apiPhases]);
+
+  const doneCount = stops.filter((stop) => stop.status === 'done').length;
+  const nowIndex = stops.findIndex((stop) => stop.status === 'now');
 
   const handleShare = async () => {
-    if (capturing) return;
-    setCapturing(true);
+    if (sharing) return;
+    setSharing(true);
     try {
       const blob = await svgToPngBlob(ROADMAP_SVG);
       const file = new File([blob], FILENAME, { type: 'image/png' });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'Learnda Platform Roadmap',
-          text: "The 10-year roadmap for Learnda — building the learning infrastructure Africa's students deserve.",
-        });
+        await navigator.share({ files: [file], title: 'Learnda adventure map', text: SHARE_TEXT });
       } else if (navigator.share) {
-        await navigator.share({
-          title: 'Learnda Platform Roadmap',
-          text: "The 10-year roadmap for Learnda — building the learning infrastructure Africa's students deserve.",
-          url: `${SITE_URL}/roadmap`,
-        });
+        await navigator.share({ title: 'Learnda adventure map', text: SHARE_TEXT, url: `${SITE_URL}/roadmap` });
       } else {
         triggerDownload(URL.createObjectURL(blob), FILENAME);
       }
     } catch (err) {
-      console.error('Share failed:', err);
+      if (err?.name !== 'AbortError') console.error('Share failed:', err);
     } finally {
-      setCapturing(false);
+      setSharing(false);
     }
   };
 
   return (
-    <div className="page-shell">
-      <PageHeader icon="roadmap" title="Roadmap" description="Where Learnda is headed, from KG–SHS in Ghana to the rest of Africa.">
-        <button
-          className="btn btn-primary"
-          type="button"
-          onClick={() => navigate('/feature-requests')}
-        >
-          Suggest a feature
+    <div className="page-shell footer-page rm-page">
+      <PageHeader icon="roadmap" title="Our adventure map" description="Follow Learnda Bee! See where Learnda has been and where we are flying next.">
+        <button className="btn btn-primary" type="button" onClick={() => navigate('/feature-requests')}>
+          Share an idea
         </button>
-        <button
-          className="btn btn-secondary"
-          type="button"
-          onClick={() => navigate('/blog')}
-        >
-          Read blog
+        <button className="btn btn-secondary" type="button" onClick={handleShare} disabled={sharing}>
+          <FiShare2 aria-hidden="true" /> {sharing ? 'Getting it ready…' : 'Share the map'}
         </button>
       </PageHeader>
 
-      <section className="page-section">
-        <div className="section-heading">
-          <h2><SectionHeadingIcon name="journey" /><span className="section-heading__title">The Learnda journey</span></h2>
-          <p>
-            Five versions, five phases, each with its own milestone, team, and set of students it was built to serve.
-          </p>
+      {/* How far along we are, as five stars */}
+      <section className="rm-progress" aria-label={`We have finished ${doneCount} of ${stops.length} stops`}>
+        <div className="rm-progress__bee"><BeeAvatar size={64} /></div>
+        <div className="rm-progress__copy">
+          <strong>We have finished {doneCount} of {stops.length} stops!</strong>
+          <span>{nowIndex >= 0 ? `Right now we are at stop ${nowIndex + 1}: ${stops[nowIndex].title}.` : 'On to the next adventure.'}</span>
         </div>
-
-        {/* Outer container — position:relative so the action buttons anchor to it */}
-        <div className="rm-viz-container">
-
-        {/* Snapshot wrapper — only this div is captured */}
-        <div className="rm-snapshot">
-
-        {/* Desktop canvas — aria-hidden; mobile timeline provides accessible content */}
-        <div className="rm-canvas" aria-hidden="true">
-          {/* Brand watermark — top-left */}
-          <div className="rm-brand-mark">
-            <img src="/learnda-logo.webp" alt="" className="rm-brand-mark__logo" />
-            <div className="rm-brand-mark__text">
-              <span className="rm-brand-mark__name">Learnda</span>
-              <span className="rm-brand-mark__tagline">Learn Like Never Before</span>
-            </div>
-          </div>
-          {/* 10 Year Vision label — bottom-center */}
-          <div className="rm-vision-label">10 Year Vision</div>
-          <svg
-            className="rm-canvas__svg"
-            viewBox="0 0 1200 500"
-            preserveAspectRatio="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient
-                id="rm-curve-grad"
-                x1="60" y1="380"
-                x2="612" y2="210"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop offset="0%"   stopColor="#26c9d0" stopOpacity="0.9" />
-                <stop offset="50%"  stopColor="#38bdf8" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.9" />
-              </linearGradient>
-            </defs>
-            {/* Glow over full path */}
-            <path
-              className="rm-glow-path"
-              d={FULL_GLOW_PATH}
-              fill="none"
-              strokeWidth="28"
-              strokeLinecap="round"
-            />
-            {/* Done portion — solid gradient */}
-            <path
-              d={DONE_CURVE}
-              fill="none"
-              stroke="url(#rm-curve-grad)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-            {/* Future portion — dashed */}
-            <path
-              className="rm-future-path"
-              d={FUTURE_CURVE}
-              fill="none"
-              stroke="rgba(100, 116, 139, 0.55)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray="7 5"
-            />
-          </svg>
-
-          {/* Labels above each dot */}
-          {phases.map((phase) => (
-            <div
-              key={`above-${phase.id}`}
-              className={`rm-above-group${phase.future ? ' rm-above-group--future' : ''}`}
-              style={{ left: `${phase.cx}%`, top: `${phase.cy}%`, '--rm-color': phase.color }}
-            >
-              <div className="rm-phase-label">
-                <span className="rm-phase-label__version">{phase.version}</span>
-                <span className="rm-phase-label__name">{phase.label}</span>
-                {phase.current && <span className="rm-phase-label__now">Now</span>}
-                <span className="rm-phase-label__years">{phase.years}</span>
-              </div>
-            </div>
-          ))}
-
-          {/* Phase dots on the curve */}
-          {phases.map((phase) => (
-            <div
-              key={`dot-${phase.id}`}
-              className={`rm-phase-dot${phase.current ? ' rm-phase-dot--current' : ''}${phase.future ? ' rm-phase-dot--future' : ''}`}
-              style={{ left: `${phase.cx}%`, top: `${phase.cy}%`, '--rm-color': phase.color }}
-            />
-          ))}
-
-          {/* Item columns below each dot */}
-          {phases.map((phase) => (
-            <div
-              key={`below-${phase.id}`}
-              className={`rm-below-group${phase.future ? ' rm-below-group--future' : ''}`}
-              style={{ left: `${phase.cx}%`, top: `${phase.cy}%`, '--rm-color': phase.color }}
-            >
-              {phase.canvasItems.map((item) => (
-                <div key={item.text} className="rm-item-row">
-                  <item.icon className="rm-item-icon" />
-                  <span>{item.text}</span>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile fallback — shown below 900 px */}
-        <div className="rm-mobile-timeline">
-          {/* Mobile header card */}
-          <div className="rm-mobile-header">
-            <div className="rm-mobile-header__brand">
-              <img src="/learnda-logo.webp" alt="" className="rm-mobile-header__logo" />
-              <div>
-                <span className="rm-mobile-header__name">Learnda</span>
-                <span className="rm-mobile-header__tagline">Learn Like Never Before</span>
-              </div>
-            </div>
-            <span className="rm-mobile-header__badge">10 Year Vision</span>
-          </div>
-          {phases.map((phase) => (
-            <div
-              key={phase.id}
-              className={`rm-phase-block${phase.future ? ' rm-phase-block--future' : ''}`}
-              style={{ '--rm-color': phase.color }}
-            >
-              <div className="rm-phase-block__header">
-                <span className="rm-phase-block__version">{phase.version}</span>
-                <div className="rm-phase-block__name-row">
-                  <span className="rm-phase-block__name">{phase.label}</span>
-                  {phase.current && <span className="rm-phase-block__now">Now</span>}
-                  <span className="rm-phase-block__years">{phase.years}</span>
-                </div>
-              </div>
-              <div className="rm-phase-block__items">
-                {phase.mobileItems.map((item) => (
-                  <span key={item.text} className="rm-phase-block__item">
-                    <item.icon />
-                    {item.text}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        </div>{/* end rm-snapshot */}
-
-        {/* Action button — outside snapshot so it doesn't appear in the captured image */}
-        {!capturing && (
-          <div className="rm-actions">
-            <button
-              className="rm-action-btn rm-action-btn--share"
-              type="button"
-              onClick={handleShare}
-            >
-              <FiShare2 />
-              Share roadmap
-            </button>
-          </div>
-        )}
-
-        </div>{/* end rm-viz-container */}
-
-        <p>
-          Hey, that's our secret. Don't tell anyone. 😊
-        </p>
+        <ol className="rm-progress__stars" aria-hidden="true">
+          {stops.map((stop) => <li key={stop.id} className={`is-${stop.status}`}>★</li>)}
+        </ol>
       </section>
 
+      {/* The map: a winding path of stops */}
+      <ol className="rm-map">
+        {stops.map((stop, index) => (
+          <li key={stop.id} className={`rm-stop rm-stop--${stop.status} rm-tone--${stop.tone}`}>
+            <div className="rm-stop__marker" aria-hidden="true">
+              {stop.status === 'done' ? <FiCheck /> : stop.status === 'soon' ? <FiLock /> : <span>{index + 1}</span>}
+              {stop.status === 'now' && <span className="rm-stop__bee"><BeeAvatar size={54} mood="speaking" /></span>}
+            </div>
+            <article className="rm-stop__card">
+              <header className="rm-stop__head">
+                <span className="rm-stop__number">Stop {index + 1}</span>
+                <span className={`rm-stop__status rm-stop__status--${stop.status}`}>{STATUS_TEXT[stop.status]}</span>
+              </header>
+              <h2 className="rm-stop__title">{stop.title}</h2>
+              <p className="rm-stop__line">{stop.line}</p>
+              <ul className="rm-stop__items">
+                {stop.items.map((item) => (
+                  <li key={item.text}><item.icon aria-hidden="true" />{item.text}</li>
+                ))}
+              </ul>
+              <p className="rm-stop__meta">{stop.label} · {stop.version} · {stop.years}</p>
+            </article>
+          </li>
+        ))}
+        <li className="rm-finish" aria-hidden="true">
+          <span>And then… the sky!</span>
+        </li>
+      </ol>
+
+      <p className="rm-secret">Psst… this map is our big plan. Help us get there by learning every day! <span aria-hidden="true">🐝</span></p>
+
       <section className="related-page-links" aria-label="Explore more">
-        <RelatedPageLink to="/contribute" icon="support" title="Support the mission" description="Every contribution helps Learnda grow." />
-        <RelatedPageLink to="/contribute" icon="join" title="Get involved" description="Support the people building Learnda." />
-        <RelatedPageLink to="/feature-requests" icon="idea" title="Suggest a feature" description="Help shape what comes next." />
+        <RelatedPageLink to="/feature-requests" icon="idea" title="Share an idea" description="Tell us what you want to see next." />
+        <RelatedPageLink to="/contribute" icon="support" title="Support the mission" description="Every bit of help makes Learnda grow." />
+        <RelatedPageLink to="/blog" icon="manual" title="Read our news" description="See what we have been building." />
       </section>
     </div>
   );

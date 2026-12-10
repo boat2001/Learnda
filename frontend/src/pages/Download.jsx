@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { FaApple } from 'react-icons/fa6';
 import { MdAndroid, MdAppShortcut } from 'react-icons/md';
 import FormModal from '../components/common/FormModal';
+import BeeSays from '../components/common/BeeSays';
 import PageHeader from '../components/common/PageHeader';
 import {
   getManualInstallInstructions,
@@ -33,6 +34,12 @@ const IOS_BENEFITS = [
   'Install from the App Store.',
   'Tuned for iPhone and iPad screens.',
   'Works with Family Sharing.',
+];
+
+const BEE_LINES = [
+  { emoji: '📱', text: 'Learnda works in your phone or computer browser right now.' },
+  { emoji: '🏠', text: 'Add it to your home screen and open it like an app.' },
+  { emoji: '📶', text: 'Lessons you have opened keep working, even without internet.' },
 ];
 
 export default function Download() {
@@ -87,7 +94,8 @@ export default function Download() {
 
   return (
     <div className="page-shell footer-page download-page">
-      <PageHeader icon="download" title="Get the app" description="The web app is ready today. Play Store and App Store are coming." />
+      <PageHeader bee="Take me with you!" icon="download" title="Get the app" description="The web app is ready today. Play Store and App Store are coming." />
+      <BeeSays title="Learnda in your pocket" lines={BEE_LINES} />
       <section className="page-section download-page__content">
 
         <div className="download-install-grid">

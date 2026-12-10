@@ -434,10 +434,43 @@
 }
 
 .la-photo__actions {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
+}
+
+/* Choose and Take sit side by side, wrapping only when there is no room. */
+.la-photo__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.la-photo__buttons .la-btn { flex: 0 0 auto; }
+
+/* Back button and title on one row. The empty third column mirrors the back
+   button's column, so the title stays centred. */
+.la-headrow {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  column-gap: 8px;
+}
+.la-headrow > :first-child { grid-column: 1; justify-self: start; }
+.la-headrow .la-title { grid-column: 2; }
+.la-headrow .la-back { align-self: center; }
+.la-headrow .la-who { grid-column: 2; }
+/* PIN screen: the button lines up with the photo, not the whole profile block. */
+.la-headrow--who { align-items: start; }
+.la-headrow--who .la-back { align-self: start; margin-top: 30px; }
+
+@media (max-width: 420px) {
+  /* Narrow phones: the back button is just the arrow. */
+  .la-headrow .la-back { width: 36px; padding: 0; justify-content: center; }
+  .la-headrow .la-back span { display: none; }
+  .la-headrow .la-title { font-size: 1.3rem; }
 }
 
 /* PIN pad */

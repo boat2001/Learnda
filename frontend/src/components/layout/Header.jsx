@@ -24,7 +24,7 @@ import {
   FiFileText,
   FiPlayCircle,
   FiClipboard,
-  FiLayers,
+  FiChevronRight,
   FiX,
   FiShield,
 } from "react-icons/fi";
@@ -50,9 +50,12 @@ import GetInModal from "../auth/GetInModal";
 import { markDeviceKnown } from "../../utils/deviceFamiliarity";
 import { hasDeviceAccounts } from "../../utils/deviceAccounts";
 import ConfirmModal from "../common/ConfirmModal";
+import AccountProgress from "./AccountProgress";
 import CommunityForumPicker from "../community/CommunityForumPicker";
 import UserAvatar from "../common/UserAvatar";
 import { FEATURE_FLAGS } from "../../config/featureFlags";
+import BeeAvatar from "../bee/BeeAvatar";
+import "../bee/BeeAssistant.css";
 import "./Header.css";
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}learnda-logo.webp`;
@@ -75,6 +78,20 @@ const GLOBAL_SEARCH_SECTIONS = [
   { key: "jocular", label: "Jokes", icon: <FiMessageCircle /> },
   FEATURE_FLAGS.studyGroups && { key: "groups", label: "Study groups", icon: <FiUsers /> },
 ].filter(Boolean);
+// Ideas a child can tap. The search box also cycles through them as its hint.
+const SEARCH_IDEAS = [
+  { emoji: "🍕", term: "Fractions" },
+  { emoji: "🦁", term: "Animals" },
+  { emoji: "🌱", term: "Plants" },
+  { emoji: "🪐", term: "Planets" },
+  { emoji: "🔺", term: "Shapes" },
+  { emoji: "📖", term: "Reading" },
+  { emoji: "💧", term: "Water" },
+  { emoji: "⭐", term: "Ghana" },
+];
+// One colour per result group, so each group looks like its own sticker set.
+const SECTION_TONES = ["blue", "green", "orange", "amber"];
+
 const GLOBAL_SEARCH_SECTION_ORDER = GLOBAL_SEARCH_SECTIONS.map((section) => section.key);
 const CONTENT_SEARCH_SECTION_KEYS = [
   "textLessons",
@@ -256,6 +273,7 @@ function GlobalSearchPanel({
   onClear,
   onClose,
   onOpenResult,
+  onPick,
 }) {
   const trimmed = query.trim();
   const hasQuery = trimmed.length >= GLOBAL_SEARCH_MIN_CHARS;
@@ -266,8 +284,8 @@ function GlobalSearchPanel({
     <div id="global-search-panel" className="global-search-panel" role="dialog" aria-label="Global search results">
       <div className="global-search-panel-head">
         <div>
-          <strong>{hasQuery ? `Search results for "${trimmed}"` : "Search Learnda"}</strong>
-          <span>{hasQuery ? `${total} found` : "Type at least 2 characters to search."}</span>
+          <strong>{hasQuery ? (total ? `Found ${total} for "${trimmed}"!` : `Looking for "${trimmed}"`) : "What shall we find today?"}</strong>
+          <span>{hasQuery ? (total ? "Tap one to open it." : "Learnda Bee is on it.") : "Type a word, or tap an idea below."}</span>
         </div>
         <button type="button" className="global-search-close" onClick={onClose} aria-label="Close search results">
           <FiX />
@@ -276,26 +294,44 @@ function GlobalSearchPanel({
 
       {!hasQuery ? (
         <div className="global-search-hint">
-          <FiLayers />
-          <p>Find lessons, practice and notes for your class.</p>
+          <span className="global-search-bee is-hello"><BeeAvatar size={64} mood="speaking" /></span>
+          <p>Find lessons, practice and fun facts for your class.</p>
+          <div className="global-search-ideas">
+            {SEARCH_IDEAS.map((idea, index) => (
+              <button key={idea.term} type="button" className={`global-search-idea is-${SECTION_TONES[index % SECTION_TONES.length]}`} onClick={() => onPick(idea.term)}>
+                <span aria-hidden="true">{idea.emoji}</span>{idea.term}
+              </button>
+            ))}
+          </div>
         </div>
       ) : loading && total === 0 ? (
-        <div className="global-search-loading">Searching...</div>
+        <div className="global-search-loading" role="status">
+          <span className="global-search-bee is-flying"><BeeAvatar size={64} mood="thinking" /></span>
+          <p>Learnda Bee is looking<span className="global-search-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+        </div>
       ) : error && total === 0 ? (
         <div className="global-search-empty">
           <p>{error}</p>
         </div>
       ) : total === 0 ? (
         <div className="global-search-empty">
-          <p>Nothing found. Try a shorter word.</p>
-          <button type="button" onClick={onClear}>Clear search</button>
+          <span className="global-search-bee"><BeeAvatar size={64} mood="thinking" /></span>
+          <p><strong>Hmm, I could not find that.</strong> Try a shorter word, or one of these:</p>
+          <div className="global-search-ideas">
+            {SEARCH_IDEAS.map((idea, index) => (
+              <button key={idea.term} type="button" className={`global-search-idea is-${SECTION_TONES[index % SECTION_TONES.length]}`} onClick={() => onPick(idea.term)}>
+                <span aria-hidden="true">{idea.emoji}</span>{idea.term}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="global-search-clear" onClick={onClear}>Clear search</button>
         </div>
       ) : (
         <div className="global-search-results">
-          {loading ? <div className="global-search-inline-loading">Updating results...</div> : null}
-          {sections.map((section) =>
+          {loading ? <div className="global-search-inline-loading">Learnda Bee is finding more…</div> : null}
+          {sections.filter((section) => section.items.length).map((section, sectionIndex) =>
             section.items.length ? (
-              <section key={section.key} className={`global-search-section is-${section.key}`}>
+              <section key={section.key} className={`global-search-section is-${section.key} tone-${SECTION_TONES[sectionIndex % SECTION_TONES.length]}`}>
                 <div className="global-search-section-title">
                   <span>{section.icon}</span>
                   <strong>{section.label}</strong>
@@ -327,6 +363,7 @@ function GlobalSearchPanel({
                           <strong>{title}</strong>
                           <span>{[code, meta].filter(Boolean).join(" • ") || section.label}</span>
                         </span>
+                        <FiChevronRight className="global-search-card-go" aria-hidden="true" />
                       </button>
                     );
                   })}
@@ -359,12 +396,20 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState("");
   const [searchResults, setSearchResults] = useState(createEmptySearchResults);
+  const [ideaIndex, setIdeaIndex] = useState(0);
   const [plans, setPlans] = useState([]);
   const [upgradingPlan, setUpgradingPlan] = useState(null);
   const { user, isAuthenticated, nextStep, logout, checkAuth, hasChecked, loading: authLoading } = useAuth();
   const { trackEvent } = useAnalytics();
   const navigate = useNavigate();
   const location = useLocation();
+
+  // While the search box sits idle and empty, its hint cycles through ideas.
+  useEffect(() => {
+    if (searchOpen || searchQuery) return undefined;
+    const timer = window.setInterval(() => setIdeaIndex((index) => (index + 1) % SEARCH_IDEAS.length), 3000);
+    return () => window.clearInterval(timer);
+  }, [searchOpen, searchQuery]);
 
   useEffect(() => {
     if (user) markDeviceKnown();
@@ -534,9 +579,14 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
       });
 
       runSource(async () => {
-        const response = await api.resources.getFiles({ q: query, limit: 6 });
+        const responses = await Promise.allSettled([
+          api.resources.getFiles({ q: query, limit: 6 }),
+          api.resources.getCatalog({ q: query }),
+        ]);
+        const files = responses.filter((result) => result.status === 'fulfilled')
+          .flatMap(({ value }) => getList(value?.files, value?.data?.files, value?.data));
         applyResults({
-          files: getList(response?.files, response?.data?.files, response?.data).slice(0, 6),
+          files: [...new Map(files.map((file) => [file.sha256 || file.id, file])).values()].slice(0, 6),
         });
         finishRequest();
       });
@@ -919,6 +969,12 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
     trackEvent("search_focus");
   };
 
+  const pickSearchIdea = (term) => {
+    setSearchQuery(term);
+    setSearchOpen(true);
+    trackEvent("search_idea", { term });
+  };
+
   const handleSearchInputChange = (event, surface = "desktop") => {
     setSearchSurface(surface);
     setSearchQuery(event.target.value);
@@ -957,7 +1013,11 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
     if (sectionKey === "files") {
       const params = new URLSearchParams();
       if (searchQuery.trim()) params.set("q", searchQuery.trim());
-      navigate(`/resources${params.toString() ? `?${params.toString()}` : ""}`, {
+      const questionCategories = ['exam', 'marking_scheme', 'worked_solutions', 'sample_questions', 'quiz_internal', 'quiz_external'];
+      const base = questionCategories.includes(item.category) ? '/past-questions' : '/files';
+      const tab = ['marking_scheme', 'worked_solutions'].includes(item.category) ? '/answers-solutions'
+        : ['sample_questions', 'quiz_internal', 'quiz_external'].includes(item.category) ? '/past-quizzes' : '';
+      navigate(`${base}${tab}${params.toString() ? `?${params.toString()}` : ""}`, {
         state: { selectedFileId: item.id || item.file_id || null },
       });
       return;
@@ -965,6 +1025,8 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
 
     navigate(getContentRoute(item));
   };
+
+  const searchHint = `Search for ${SEARCH_IDEAS[ideaIndex].term.toLowerCase()} ${SEARCH_IDEAS[ideaIndex].emoji}`;
 
   const renderGlobalSearchPanel = (surface = "desktop") =>
     searchOpen && searchSurface === surface ? (
@@ -976,6 +1038,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
         onClear={clearSearch}
         onClose={closeSearch}
         onOpenResult={handleOpenSearchResult}
+        onPick={pickSearchIdea}
       />
     ) : null;
 
@@ -1044,7 +1107,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
               <FiSearch className="search-icon" />
               <input
                 type="text"
-                placeholder="Search your lessons"
+                placeholder={searchHint}
                 className="search-input"
                 onFocus={() => handleSearchInputFocus("desktop")}
                 value={searchQuery}
@@ -1160,7 +1223,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                           <FiSearch className="menu-search-icon" />
                           <input
                             type="text"
-                            placeholder="Search your lessons"
+                            placeholder={searchHint}
                             className="menu-search-input"
                             onFocus={() => handleSearchInputFocus("menu")}
                             value={searchQuery}
@@ -1263,6 +1326,9 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                           </span>
                         </span>
                       </button>
+                      {user?.level_group !== 'KINDERGARTEN' && (
+                        <AccountProgress onOpen={() => { setShowAccountMenu(false); navigate('/progress'); }} />
+                      )}
                       {upgradablePlans.map((plan) => {
                         const isMaster = plan.name?.toLowerCase().includes('master');
                         return (
@@ -1306,6 +1372,14 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                         <FiAward />
                         My progress
                       </button>}
+                      <button
+                        type="button"
+                        className="account-item"
+                        onClick={() => { setShowAccountMenu(false); navigate('/invite-friends'); }}
+                      >
+                        <span className="account-item__emoji" aria-hidden="true">🦸</span>
+                        Bring a friend, be a superhero
+                      </button>
                       <button
                         type="button"
                         className="account-item account-signout"

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   FiCheck,
   FiClipboard,
@@ -21,6 +21,8 @@ import {
 } from 'react-icons/fa6';
 import { useAuth } from '../hooks/useAuth';
 import PageHeader from '../components/common/PageHeader';
+import api from '../services/api';
+import { HeroCard } from '../components/superheroes/Superheroes';
 import './SharedPages.css';
 
 const encode = (value) => encodeURIComponent(value);
@@ -30,15 +32,28 @@ export default function InviteFriends() {
   const [copied, setCopied] = useState(false);
   const [copiedChannel, setCopiedChannel] = useState('');
 
-  const inviteLink = useMemo(() => {
-    if (typeof window === 'undefined') return '';
-    const code = user?.referral_code || user?.referralCode || user?.id || '';
-    const url = new URL('/invite', window.location.origin);
-    if (code) url.searchParams.set('ref', code);
-    return url.toString();
+  const [hero, setHero] = useState(null);
+
+  // Your own invite code, and how many friends you have brought in so far.
+  useEffect(() => {
+    if (!user) return undefined;
+    let cancelled = false;
+    api.rewards.getMyHero()
+      .then((result) => { if (!cancelled && result?.success) setHero(result); })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, [user]);
 
-  const inviteText = `Study with me on Learnda — the smarter way to learn together: ${inviteLink}`;
+  const inviteLink = useMemo(() => {
+    if (typeof window === 'undefined') return '';
+    const code = hero?.invite_code || user?.invite_code || '';
+    if (!code) return '';
+    const url = new URL('/invite', window.location.origin);
+    url.searchParams.set('ref', code);
+    return url.toString();
+  }, [hero, user]);
+
+  const inviteText = `Learn with me on Learnda! Fun lessons for every class. Join here: ${inviteLink}`;
 
   const copyInvite = async () => {
     if (!inviteLink) return;
@@ -156,7 +171,9 @@ export default function InviteFriends() {
 
   return (
     <div className="page-shell invite-friends-page">
-      <PageHeader icon="invite" title="Invite friends" description="Learning is better together. Share your invite link." />
+      <PageHeader icon="invite" title="Bring a friend, be a superhero" description="Share your link. When a friend signs up and finishes a lesson, you climb the superhero levels." />
+
+      {user && <HeroCard friends={hero?.friends || 0} waiting={hero?.waiting || 0} />}
 
       <section className="invite-share-section">
         <div className="invite-link-row">

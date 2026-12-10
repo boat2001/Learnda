@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import api from '../../services/api';
 import { playUiSound } from '../../utils/uiSounds';
 
+const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
+
 const PERIODS = [
   { key: 'today', label: 'Today' },
   { key: 'week', label: 'This week' },
@@ -11,7 +13,7 @@ const PERIODS = [
 function Row({ entry }) {
   return (
     <li className={`arena-board__row${entry.is_current_user ? ' is-me' : ''}${entry.rank <= 3 ? ` is-top is-top-${entry.rank}` : ''}`}>
-      <span className="arena-board__rank">{entry.rank}</span>
+      <span className="arena-board__rank">{MEDALS[entry.rank] || entry.rank}</span>
       <span className="arena-board__name">{entry.name}{entry.is_current_user && <small> (you)</small>}</span>
       <span className="arena-board__points">{entry.points.toLocaleString()}</span>
     </li>
@@ -52,8 +54,8 @@ export default function ArenaLeaderboard({ classLabel, initialPeriod = 'week', r
           ))}
         </div>
       </div>
-      <p className="arena-panel__text">
-        {period === 'today' ? 'Daily Challenge scores. Ties go to whoever finished first.' : 'All points scored since Monday.'}
+      <p className="arena-board__note">
+        {period === 'today' ? 'Daily Challenge · ties go to the first to finish' : 'Every point since Monday'}
       </p>
       {state.loading && !board ? <p role="status" className="arena-muted">Loading…</p>
         : state.error ? <p role="alert" className="arena-error">{state.error}</p>

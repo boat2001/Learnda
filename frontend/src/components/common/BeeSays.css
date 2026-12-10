@@ -1,0 +1,56 @@
+.bee-says {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+.bee-says__bee { flex: none; margin-top: 0.4rem; animation: bee-says-bob 3s ease-in-out infinite; }
+.bee-says__bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.15rem 1.05rem;
+  border: 2px solid color-mix(in srgb, var(--brand-amber) 55%, var(--line));
+  border-radius: 1.3rem;
+  background: var(--tint-amber);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-amber) 55%, var(--line));
+}
+/* The bubble's tail, pointing at the Bee. */
+.bee-says__bubble::before {
+  content: '';
+  position: absolute;
+  top: 1.6rem;
+  left: -0.62rem;
+  width: 1rem;
+  height: 1rem;
+  background: var(--tint-amber);
+  border-left: 2px solid color-mix(in srgb, var(--brand-amber) 55%, var(--line));
+  border-bottom: 2px solid color-mix(in srgb, var(--brand-amber) 55%, var(--line));
+  transform: rotate(45deg);
+}
+.bee-says__title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-family-heading);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.bee-says__lines { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.bee-says__lines li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.bee-says__emoji { flex: none; font-size: 1.2rem; line-height: 1.2; }
+
+@keyframes bee-says-bob { 50% { transform: translateY(-5px) rotate(-3deg); } }
+
+@media (max-width: 600px) {
+  .bee-says { flex-direction: column; align-items: stretch; gap: 0.2rem; }
+  .bee-says__bee { align-self: flex-start; margin: 0 0 0 0.5rem; }
+  .bee-says__bubble::before { top: -0.6rem; left: 1.9rem; border-left: 2px solid color-mix(in srgb, var(--brand-amber) 55%, var(--line)); border-bottom: 0; border-top: 2px solid color-mix(in srgb, var(--brand-amber) 55%, var(--line)); }
+  .bee-says__lines li { font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bee-says__bee { animation: none; } }

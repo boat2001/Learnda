@@ -1,3 +1,4 @@
+import BeeSays from '../components/common/BeeSays';
 import CompactInfoList from '../components/common/CompactInfoList';
 import PageHeader from '../components/common/PageHeader';
 import RelatedPageLink from '../components/common/RelatedPageLink';
@@ -7,6 +8,12 @@ import './SharedPages.css';
 const GUIDES = {
   'study-tips': {
     title: 'Study tips', icon: 'manual',
+    hello: 'Ready, set, learn!',
+    bee: { title: "Bee's top tips", lines: [
+      { emoji: '🎯', text: 'Pick one small thing to learn today.' },
+      { emoji: '🙈', text: 'Cover your notes and try to remember. Then check!' },
+      { emoji: '🔁', text: 'Come back to it another day, so it sticks.' },
+    ] },
     description: 'Small, practical ways to make your next lesson count. Work at your own pace, or try these with a teacher or grown-up.',
     sections: [
       { title: 'Choose one small goal', body: 'Pick a topic and decide what you want to explain or do by the end. “I can compare two fractions” is easier to follow than “study maths”.' },
@@ -23,6 +30,12 @@ const GUIDES = {
   },
   'exam-preparation': {
     title: 'Exam preparation', icon: 'manual',
+    hello: 'You can do it!',
+    bee: { title: "Bee's exam plan", lines: [
+      { emoji: '📝', text: 'Make a list of your topics and tick the ones you know.' },
+      { emoji: '⏱️', text: 'Practise a few questions with a timer.' },
+      { emoji: '😴', text: 'Pack your bag the night before and get a good sleep.' },
+    ] },
     description: 'A revision routine for class tests and preparation towards BECE or WASSCE. Confirm your syllabus, timetable, and exam instructions with your school.',
     sections: [
       { title: 'Start with your actual topics', body: 'Use your teacher’s topic list and the syllabus for your class and subjects. Mark what you can explain, what needs practice, and what needs teaching again.' },
@@ -39,6 +52,12 @@ const GUIDES = {
   },
   'community-guidelines': {
     title: 'Community guidelines', icon: 'team',
+    hello: 'Be a good friend!',
+    bee: { title: 'The short version', lines: [
+      { emoji: '🤝', text: 'Be kind. No bullying or rude words.' },
+      { emoji: '🧠', text: 'Help others learn, but let them do their own work.' },
+      { emoji: '🙋', text: 'See something bad? Do not share it. Tell a grown-up and report it.' },
+    ] },
     description: 'Help keep Learnda a respectful place to learn. Follow these guidelines wherever you share content or take part in a discussion.',
     sections: [
       { title: 'Respect the person behind the screen', body: 'Discuss ideas without insulting people. Bullying, harassment, threats, hate speech, and sexual content have no place in a learning space.' },
@@ -56,6 +75,12 @@ const GUIDES = {
   },
   accessibility: {
     title: 'Accessibility', icon: 'support',
+    hello: 'Learnda is for everyone!',
+    bee: { title: 'The short version', lines: [
+      { emoji: '🔍', text: 'Make the words bigger with your device’s zoom.' },
+      { emoji: '🔊', text: 'Tap Listen in a lesson and I will read it to you.' },
+      { emoji: '💬', text: 'Something hard to use? Tell us and we will try to fix it.' },
+    ] },
     description: 'Find ways to make Learnda easier to use, and tell us when a page or activity gets in your way.',
     sections: [
       { title: 'Adjust the view', body: 'Use your browser’s zoom or your device’s text and display settings to find a comfortable size. If text overlaps or controls disappear, please tell us which page and zoom level you used.' },
@@ -77,7 +102,8 @@ export default function FooterGuides({ guide }) {
   const page = GUIDES[guide];
   usePageTitle(page.title);
   return <div className="page-shell footer-page compact-info-page">
-    <PageHeader icon={page.icon} title={page.title} description={page.description} />
+    <PageHeader bee={page.hello} icon={page.icon} title={page.title} description={page.description} />
+    {page.bee && <BeeSays title={page.bee.title} lines={page.bee.lines} />}
     <section className="page-section" aria-label={page.title}><CompactInfoList items={page.sections} /></section>
     <section className="related-page-links" aria-label="Explore more">{page.links.map((link) => <RelatedPageLink key={link.to} {...link} />)}</section>
   </div>;

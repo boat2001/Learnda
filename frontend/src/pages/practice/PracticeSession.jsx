@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ScoreRing from './ScoreRing';
 import {
-  safeText, getOrCreateAudioContext, playPracticeCompletionTone,
+  safeText, playPracticeCompletionTone,
   firstText, normalizeText, getUserRankFromEntries,
   getPracticePillLabel, getPracticeActionLabel,
   getBackTarget, getQuestionState, buildPersistencePayload,
@@ -180,10 +180,6 @@ export default function PracticeSession() {
       getUserRankFromEntries(leaderboard, user?.id) ??
       getUserRank(),
     [getUserRank, leaderboard, leaderboardRank, user?.id]
-  );
-  const answeredQuestionCount = useMemo(
-    () => practiceQuestions.filter((question) => safeText(responses[question.id])).length,
-    [practiceQuestions, responses]
   );
   const isCurrentChecked = phase === 'active' && currentQuestion ? Boolean(questionEvals[currentQuestion.id]) : false;
   const currentImmediateEval = phase === 'active' && currentQuestion ? (questionEvals[currentQuestion.id] || null) : null;

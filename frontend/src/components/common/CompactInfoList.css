@@ -1,42 +1,78 @@
+/* Title/body pairs as bright, numbered sticker cards. Each card takes the
+   next logo wing colour in turn. */
 .page-shell.compact-info-page { gap: 1.25rem; }
 .compact-info-list {
+  counter-reset: info;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.9rem;
   margin: 0;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface);
-  box-shadow: 0 3px 0 var(--press-neutral);
-  overflow: hidden;
 }
 .compact-info-list__row {
+  --row-tone: var(--brand-blue);
+  --row-tint: var(--tint-blue);
+  --row-ink: var(--ink-blue);
+  counter-increment: info;
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(10rem, 0.35fr) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.5rem 1.25rem;
-  padding: 0.9rem 1rem;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  grid-template-areas: "num title" "num body";
+  align-content: start;
+  gap: 0.3rem 0.8rem;
+  padding: 1rem 1.05rem 1.05rem;
+  border: 2px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease, border-color 180ms ease;
 }
-.compact-info-list__row + .compact-info-list__row { border-top: 1px dashed var(--line); }
-.compact-info-list dt {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 700;
+.compact-info-list__row:nth-child(4n + 2) { --row-tone: var(--brand-orange); --row-tint: var(--tint-orange); --row-ink: var(--ink-orange); }
+.compact-info-list__row:nth-child(4n + 3) { --row-tone: var(--brand-amber); --row-tint: var(--tint-amber); --row-ink: var(--ink-amber); }
+.compact-info-list__row:nth-child(4n + 4) { --row-tone: var(--brand-green); --row-tint: var(--tint-green); --row-ink: var(--ink-green); }
+.compact-info-list__row:hover {
+  transform: translateY(-3px) rotate(-0.5deg);
+  border-color: var(--row-tone);
+  box-shadow: 0 7px 0 var(--row-tone);
 }
-/* A small dot per row, cycling through the logo wing colours. */
-.compact-info-list dt::before {
-  content: '';
-  flex: 0 0 auto;
-  width: 0.55rem;
-  height: 0.55rem;
+/* The number badge */
+.compact-info-list__row::before {
+  content: counter(info);
+  grid-area: num;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
   border-radius: 50%;
-  background: var(--brand-blue);
+  background: var(--row-tone);
+  color: #fff;
+  font-family: var(--font-family-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--row-tone) 60%, #000);
+  transform: rotate(-6deg);
 }
-.compact-info-list__row:nth-child(4n + 2) dt::before { background: var(--brand-orange); }
-.compact-info-list__row:nth-child(4n + 3) dt::before { background: var(--brand-amber); }
-.compact-info-list__row:nth-child(4n + 4) dt::before { background: var(--brand-green); }
-.compact-info-list dd { margin: 0; color: var(--ink-soft); font-size: 0.86rem; line-height: 1.5; }
+.compact-info-list__row:nth-child(4n + 3)::before { color: var(--brand-navy); }
+.compact-info-list dt {
+  grid-area: title;
+  align-self: center;
+  color: var(--ink);
+  font-family: var(--font-family-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.compact-info-list dd {
+  grid-area: body;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
 @media (max-width: 600px) {
-  .compact-info-list__row { grid-template-columns: 1fr; gap: 0.2rem; }
-  .compact-info-list dd { padding-left: 1.05rem; }
+  .compact-info-list__row { grid-template-columns: 2.1rem minmax(0, 1fr); padding: 0.9rem; }
+  .compact-info-list__row::before { width: 2.1rem; height: 2.1rem; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compact-info-list__row { transition: none; }
+  .compact-info-list__row:hover { transform: none; }
 }

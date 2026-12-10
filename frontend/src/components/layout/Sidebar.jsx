@@ -41,13 +41,17 @@ export default function Sidebar({ isOpen }) {
           ))}
         </ul>
 
-        <span className="sidebar__divider" aria-hidden="true" />
-
-        <ul className="sidebar__list sidebar__list--secondary">
-          {getMoreNav(user).map((item) => (
-            <li key={item.key}><SidebarLink item={item} isOpen={isOpen} /></li>
-          ))}
-        </ul>
+        {/* "More": the same group the phone's More tab opens. It sits at the
+            bottom of the sidebar when the screen is tall enough. */}
+        <div className="sidebar__more">
+          <p className="sidebar__heading" id="sidebar-more">More</p>
+          <span className="sidebar__divider" aria-hidden="true" />
+          <ul className="sidebar__list sidebar__list--secondary" aria-labelledby="sidebar-more">
+            {getMoreNav(user).map((item) => (
+              <li key={item.key}><SidebarLink item={item} isOpen={isOpen} /></li>
+            ))}
+          </ul>
+        </div>
       </nav>
 
       {!user && (

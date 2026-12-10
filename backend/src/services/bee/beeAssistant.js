@@ -196,7 +196,7 @@ function buildMessages(history, context) {
 async function chat({ history, context, user, emit, signal }) {
   const messages = buildMessages(history, context);
   if (!messages) {
-    const error = new Error('Send a message for the Bee.');
+    const error = new Error('Send a message for Learnda Bee.');
     error.status = 400;
     throw error;
   }

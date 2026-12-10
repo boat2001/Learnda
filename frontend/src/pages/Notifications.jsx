@@ -131,7 +131,7 @@ export default function Notifications() {
             <p>
               {filter === 'unread'
                 ? 'No unread notifications right now.'
-                : "We'll show course updates, replies, study-group activity, and milestones here."}
+                : "We'll show course updates, replies, and milestones here."}
             </p>
           </div>
         ) : (

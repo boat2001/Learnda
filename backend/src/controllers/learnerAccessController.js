@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const models = require('../models');
 const access = require('../services/learnerAccess');
 const authController = require('./authController');
-const { getFileUrl } = require('../config/upload');
+const { getAvatarUrl } = require('../config/upload');
 const {
   ACADEMIC_TERMS,
   ACADEMIC_PROFILE_STATUSES,
@@ -117,7 +117,17 @@ class LearnerAccessController {
     let createdUser = null; // set inside the transaction
     try {
       const body = req.body || {};
-      const guardianPhone = await access.phoneFromProof(body.proof, 'register');
+      // Registration no longer texts a code: the parent's number is taken as
+      // typed (it must be a Ghana mobile number). A proof from the old SMS
+      // step is still accepted, for apps that have not updated yet. Signing in
+      // with the parent's phone on a new device still needs the SMS code.
+      let guardianPhone;
+      if (body.proof) {
+        guardianPhone = await access.phoneFromProof(body.proof, 'register');
+      } else {
+        guardianPhone = access.normalizeGhanaPhone(body.guardian_phone);
+        if (!guardianPhone) throw httpError(400, "Enter the parent's mobile number, like 024 123 4567.", 'PHONE_INVALID');
+      }
 
       const studentName = clean(body.student_name, 80);
       const guardianName = clean(body.guardian_name, 80);
@@ -142,6 +152,11 @@ class LearnerAccessController {
       }
 
       const learnerId = await access.createLearnerId(studentName);
+      // Came through a friend's invite link: credit the friend (a superhero).
+      const referralCode = clean(body.referral_code, 40);
+      const referrer = referralCode
+        ? await User.findOne({ where: { invite_code: referralCode }, attributes: ['id'] })
+        : null;
       const levelGroup = getLevelGroup(classLevel);
 
       await models.sequelize.transaction(async (transaction) => {
@@ -154,7 +169,7 @@ class LearnerAccessController {
           sign_in_method: 'device',
           full_name: studentName,
           role: 'student',
-          avatar_url: req.file ? getFileUrl(req.file) : null,
+          avatar_url: req.file ? getAvatarUrl(req.file) : null,
           learner_id: learnerId,
           pin_hash: needsPin ? await access.hashPin(body.pin) : null,
           guardian_name: guardianName,
@@ -163,6 +178,8 @@ class LearnerAccessController {
           profile_complete: true,
           last_active_at: new Date(),
           session_token: crypto.randomUUID(),
+          referral_code: referrer ? referralCode : null,
+          referred_by_user_id: referrer?.id || null,
           preferences: {
             learner_identity: { account_type: 'learner', learner_name: studentName },
             registration_identity: {

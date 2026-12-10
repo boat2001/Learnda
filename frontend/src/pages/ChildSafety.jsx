@@ -1,8 +1,15 @@
+import BeeSays from '../components/common/BeeSays';
 import CompactInfoList from '../components/common/CompactInfoList';
 import PageHeader from '../components/common/PageHeader';
 import RelatedPageLink from '../components/common/RelatedPageLink';
 import usePageTitle from '../hooks/usePageTitle';
 import './SharedPages.css';
+
+const BEE_LINES = [
+  { emoji: '🤫', text: 'Keep your PIN, home address and phone number a secret.' },
+  { emoji: '😊', text: 'Use kind words. Everyone is here to learn.' },
+  { emoji: '🙋', text: 'If something feels wrong, stop and tell a grown-up you trust.' },
+];
 
 const SAFETY_SECTIONS = [
   { title: 'Learn at your own level', body: 'Start with your school class. A parent or guardian can help you choose the right class and guide your learning.' },
@@ -16,7 +23,8 @@ export default function ChildSafety() {
   usePageTitle('Child safety');
   return (
     <div className="page-shell footer-page compact-info-page">
-      <PageHeader icon="privacy" title="Child safety" description="A little care helps everyone learn safely. For learners, parents, guardians, and teachers." />
+      <PageHeader bee="Stay safe, have fun!" icon="privacy" title="Child safety" description="A little care helps everyone learn safely. For learners, parents, guardians, and teachers." />
+      <BeeSays title="Bee's safety rules" lines={BEE_LINES} />
       <section className="page-section" aria-label="Learning safely"><CompactInfoList items={SAFETY_SECTIONS} /></section>
       <section className="related-page-links" aria-label="Explore more">
       <RelatedPageLink to="/report" icon="security" title="Report a safety concern" description="Ask a trusted grown-up to help you tell us what happened." />

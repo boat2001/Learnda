@@ -21,10 +21,11 @@ import {
   getFeatureAccess,
 } from '../../constants/education';
 import ClassPlacementPrompt from '../learn/ClassPlacementPrompt';
-import GuestClassPicker from '../learn/GuestClassPicker';
+import GuestClassGate from '../learn/GuestClassGate';
 import ClassTermModal from '../learn/ClassTermModal';
 import ClassHeader from '../../components/learning/ClassHeader';
 import SubjectTile from '../../components/learning/SubjectTile';
+import { ClassPageSkeleton } from '../../components/common/Skeletons';
 import './Practice.css';
 
 /** §7: what practice looks like at this level, in the learner's own words. */
@@ -99,13 +100,7 @@ export default function PracticeIndex() {
 
   if (state.loading) {
     return (
-      <div className="practice-page" aria-busy="true">
-        <div className="practice-page__skeleton">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="practice-page__skeleton-row" />
-          ))}
-        </div>
-      </div>
+      <ClassPageSkeleton variant="rows" label="Opening Practice" />
     );
   }
 
@@ -130,7 +125,7 @@ export default function PracticeIndex() {
 
   // Guest with no class yet.
   if (!isAuthenticated && !data?.class_level) {
-    return <GuestClassPicker onDone={handleGuestPicked} />;
+    return <GuestClassGate onDone={handleGuestPicked} />;
   }
 
   if (data?.needs_pathway) {
@@ -153,6 +148,7 @@ export default function PracticeIndex() {
       classLabel={data?.class_label}
       term={isAuthenticated ? data?.term : readGuestTerm() || 'Term 1'}
       schoolName={isAuthenticated ? data?.school_name : readGuestSchool()}
+      addSchoolTo={isAuthenticated && data ? '/settings?tab=school' : null}
       onEdit={() => setEditing(true)}
     />
     </>

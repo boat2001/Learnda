@@ -1,13 +1,15 @@
 // The class header shared by Learn, Practice and Arena.
 //
 // The page's icon on the left; beside it the page name, class and term with an edit
-// button, and the learner's school beneath. On the right, at most one thing:
+// button, and the learner's school beneath (changed in Settings, not in the
+// class modal; `addSchoolTo` links there when no school is set). On the right, at most one thing:
 // class progress, or a way back to the learner's own class. Logging in is
 // left to the global header.
-import { MdEdit, MdHome } from 'react-icons/md';
+import { Link } from 'react-router-dom';
+import { MdEdit, MdHome, MdSchool } from 'react-icons/md';
 import './ClassHeader.css';
 
-export default function ClassHeader({ Icon, pageName = '', classLabel, term, schoolName, onEdit, progress = null, backTo = null }) {
+export default function ClassHeader({ Icon, pageName = '', classLabel, term, schoolName, addSchoolTo = null, onEdit, progress = null, backTo = null }) {
   let action = null;
   if (backTo) {
     action = (
@@ -41,7 +43,9 @@ export default function ClassHeader({ Icon, pageName = '', classLabel, term, sch
             <span>Change</span>
           </button>
         </div>
-        {schoolName && <p className="class-head__school">{schoolName}</p>}
+        {schoolName
+          ? <p className="class-head__school"><MdSchool aria-hidden="true" /> {schoolName}</p>
+          : addSchoolTo && <Link className="class-head__add-school" to={addSchoolTo}><MdSchool aria-hidden="true" /> Add your school</Link>}
       </div>
       {action}
     </header>

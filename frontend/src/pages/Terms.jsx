@@ -1,7 +1,14 @@
+import BeeSays from '../components/common/BeeSays';
 import CompactInfoList from '../components/common/CompactInfoList';
 import PageHeader from '../components/common/PageHeader';
 import RelatedPageLink from '../components/common/RelatedPageLink';
 import './SharedPages.css';
+
+const BEE_LINES = [
+  { emoji: '🔐', text: 'Look after your account and keep your PIN to yourself.' },
+  { emoji: '✍️', text: 'Do your own work, and be kind when you talk with others.' },
+  { emoji: '⚠️', text: 'If someone breaks the rules or is unsafe, their account can be stopped.' },
+];
 
 const TERMS = [
   {
@@ -25,7 +32,9 @@ const TERMS = [
 export default function Terms() {
   return (
     <div className="page-shell footer-page compact-info-page">
-      <PageHeader icon="terms" title="Terms of use" description="The ground rules for using Learnda well and safely." />
+      <PageHeader bee="Our ground rules" icon="terms" title="Terms of use" description="The ground rules for using Learnda well and safely." />
+
+      <BeeSays lines={BEE_LINES} />
 
       <section className="page-section">
         <CompactInfoList items={TERMS} />

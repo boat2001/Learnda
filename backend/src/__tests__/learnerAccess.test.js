@@ -130,7 +130,8 @@ describe('registration', () => {
 
     const res = await registerChild(proof);
     expect(res.status).toBe(201);
-    expect(res.body.learner_id).toMatch(/^ama\d{4}$/);
+    // Initials + 3 digits ("Ama Mensah" -> am427); 4 digits if 3 keep clashing.
+    expect(res.body.learner_id).toMatch(/^am\d{3,4}$/);
     expect(res.body.device_account).toMatchObject({ name: 'Ama Mensah', class_level: 'B5', pin_required: true, needs_pin_setup: false });
     expect(res.body.token).toBeTruthy();
 

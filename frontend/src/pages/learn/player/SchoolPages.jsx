@@ -289,7 +289,7 @@ function ReadingContext({ context }) {
   );
 }
 
-export function CheckPage({ step, result, onResult, onReady }) {
+export const CheckPage = forwardRef(function CheckPage({ step, result, onResult, onReady, onSpeakingChange }, listenRef) {
   const { exercise } = step;
   const [choice, setChoice] = useState('');
   const [typed, setTyped] = useState('');
@@ -341,6 +341,34 @@ export function CheckPage({ step, result, onResult, onReady }) {
     }
   };
 
+  // "Read to me": the question, then each answer still in play, with every
+  // word lit up as it is spoken (the same read-along as the reading pages).
+  const formRef = useRef(null);
+  const alongRef = useRef(null);
+  const runRef = useRef(0);
+  const [speaking, setSpeaking] = useState(false);
+  const endReadAlong = useCallback(() => { alongRef.current?.clear(); alongRef.current = null; }, []);
+  useEffect(() => () => { runRef.current += 1; stopSpeaking(); endReadAlong(); setSpeaking(false); }, [step.id, endReadAlong]);
+  const toggleSpeech = useCallback(() => {
+    if (speaking) { runRef.current += 1; stopSpeaking(); endReadAlong(); setSpeaking(false); return; }
+    const form = formRef.current;
+    if (!form) return;
+    const run = ++runRef.current;
+    primeAudio();
+    setSpeaking(true);
+    const blocks = [form.querySelector('.lp-question'), ...form.querySelectorAll('.lp-option:not(.is-struck) .lp-option__text')].filter(Boolean);
+    const along = buildReadAlong(blocks);
+    alongRef.current = along;
+    speakLines(along.lines, {
+      rate: 0.92,
+      onLine: (i) => { if (i < 0 && run === runRef.current) { setSpeaking(false); endReadAlong(); } },
+      onWord: (i, at) => { if (run === runRef.current) along.show(i, at); },
+    });
+  }, [speaking, endReadAlong]);
+  useImperativeHandle(listenRef, () => ({ toggleSpeech }), [toggleSpeech]);
+  useEffect(() => { onSpeakingChange?.(speaking); }, [speaking, onSpeakingChange]);
+  useEffect(() => () => onSpeakingChange?.(false), [onSpeakingChange]);
+
   const optionState = (option) => {
     if (done && option === exercise.correctAnswer) return 'is-right';
     if (struck.includes(option)) return 'is-struck';
@@ -349,7 +377,7 @@ export function CheckPage({ step, result, onResult, onReady }) {
   };
 
   return (
-    <form id="lp-check-form" onSubmit={(event) => { event.preventDefault(); check(); }} className={`lp-page lp-check${done ? (result.correct ? ' is-correct' : ' is-missed') : ''}`}>
+    <form id="lp-check-form" ref={formRef} onSubmit={(event) => { event.preventDefault(); check(); }} className={`lp-page lp-check${done ? (result.correct ? ' is-correct' : ' is-missed') : ''}${speaking ? ' is-reading-aloud' : ''}`}>
       <p className="lp-kicker">Question {step.number} of {step.total}</p>
       <h2 className="lp-question"><MathText text={exercise.prompt} /></h2>
 
@@ -390,7 +418,7 @@ export function CheckPage({ step, result, onResult, onReady }) {
       {step.context && <ReadingContext context={step.context} />}
     </form>
   );
-}
+});
 
 const CHEER_EMOJI = ['🎉', '🌟', '🙌', '🥳', '🔥', '💪'];
 const CONFETTI = 10;

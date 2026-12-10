@@ -1,7 +1,7 @@
 // services/learnerAccess.js
 //
 // How Ghanaian learners get into Learnda without email or Google:
-//   * Learnda ID  - first name + 4 digits ("ama4821"), for Class 4 and above.
+//   * Learnda ID  - initials + 3 digits ("kab427"), for Class 4 and above.
 //   * PIN         - 4 digits, Class 4 and above. Five wrong tries lock the
 //                   account for 15 minutes.
 //   * Devices     - each device remembers its accounts with a device
@@ -96,22 +96,33 @@ async function setPin(user, pin) {
 
 // ---------------------------------------------------------------- Learnda ID
 
-const ID_PATTERN = /^[a-z]{2,12}[0-9]{4}$/;
+// A Learnda ID is the learner's initials plus three digits, e.g. "Kwame Asante
+// Boateng" -> kab427 (shown as KAB427). A one-word name uses its first two
+// letters. If three digits keep clashing, four are used. IDs made before
+// 2026-12-07 were the first name plus four digits (ama4821); they still work.
+const ID_PATTERN = /^[a-z]{2,12}[0-9]{3,4}$/;
 
-/** Lower-case ASCII letters of the first name, e.g. "Ɛfua Mensah" -> "efua". */
-function idStem(fullName) {
-  const first = String(fullName || '').trim().split(/\s+/)[0] || '';
-  const ascii = first
+/** Plain lower-case ASCII for a name part, e.g. "Ɛfua" -> "efua". */
+function asciiWord(word) {
+  return String(word || '')
     .replace(/[Ɛɛ]/g, 'e').replace(/[Ɔɔ]/g, 'o').replace(/[Ŋŋ]/g, 'n')
     .normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .toLowerCase().replace(/[^a-z]/g, '');
-  return (ascii.length >= 2 ? ascii : 'learner').slice(0, 12);
+}
+
+/** Initials of the first two or three names, e.g. "Ama Mensah" -> "am". */
+function idStem(fullName) {
+  const words = String(fullName || '').trim().split(/\s+/).map(asciiWord).filter(Boolean);
+  if (words.length >= 2) return words.slice(0, 3).map((word) => word[0]).join('');
+  if (words[0]?.length >= 2) return words[0].slice(0, 2);
+  return 'ld';
 }
 
 async function createLearnerId(fullName) {
   const stem = idStem(fullName);
-  for (let attempt = 0; attempt < 20; attempt += 1) {
-    const candidate = `${stem}${crypto.randomInt(1000, 10000)}`;
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    const digits = attempt < 15 ? crypto.randomInt(100, 1000) : crypto.randomInt(1000, 10000);
+    const candidate = `${stem}${digits}`;
     // eslint-disable-next-line no-await-in-loop
     const taken = await User.count({ where: { learner_id: candidate } });
     if (!taken) return candidate;

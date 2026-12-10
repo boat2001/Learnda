@@ -7,6 +7,7 @@ import { useAuth } from '../hooks/useAuth';
 import api from '../services/api';
 import FormContactIdentity from '../components/common/FormContactIdentity';
 import FormModal from '../components/common/FormModal';
+import BeeSays from '../components/common/BeeSays';
 import PageHeader from '../components/common/PageHeader';
 import RelatedPageLink from '../components/common/RelatedPageLink';
 import './SharedPages.css';
@@ -15,6 +16,12 @@ import './SharedPages.css';
 const getDisplayName = (user) =>
   user?.full_name || user?.name ||
   [user?.first_name, user?.last_name].filter(Boolean).join(' ') || '';
+
+const BEE_LINES = [
+  { emoji: '🧑‍🏫', text: 'Ask a grown-up to help you write to us.' },
+  { emoji: '💬', text: 'Tell us your question in a few words. We read every message!' },
+  { emoji: '🤫', text: 'Never send us your PIN or password.' },
+];
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
@@ -127,7 +134,8 @@ export default function Contact() {
         )}
       </FormModal>
 
-      <PageHeader icon="contact" title="Contact us" description="Questions from parents, teachers or learners. We reply within 24‑48 hours." />
+      <PageHeader bee="Say hello!" icon="contact" title="Contact us" description="Questions from parents, teachers or learners. We reply within 24‑48 hours." />
+      <BeeSays title="Before you write" lines={BEE_LINES} />
 
       <section className="page-section">
         <div className="contact-grid">

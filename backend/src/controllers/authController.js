@@ -64,7 +64,7 @@ const notificationService = require('../services/notificationService');
 const config = require('../config/env');
 const { buildPaystackCallbackUrl } = require('../utils/callbackUrl');
 const { deviceSessionClaims, isSessionLive } = require('../utils/sessionClaims');
-const { getFileUrl } = require('../config/upload');
+const { getAvatarUrl } = require('../config/upload');
 
 const googleClientId = /^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/i.test(String(process.env.GOOGLE_CLIENT_ID || '').trim())
   ? process.env.GOOGLE_CLIENT_ID.trim() : null;
@@ -2161,7 +2161,7 @@ class AuthController {
         return res.status(400).json({ success: false, error: 'Avatar file is required' });
       }
       const session = await this.resolveRegistrationSessionAccess(req);
-      const avatarUrl = getFileUrl(req.file);
+      const avatarUrl = getAvatarUrl(req.file);
       const metadata = session.metadata && typeof session.metadata === 'object'
         ? { ...session.metadata }
         : {};

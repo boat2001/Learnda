@@ -256,6 +256,35 @@ export function playUiSound(kind) {
           scheduleTone(a, m, 783.99, t0 + 0.19, 0.14, 0.11, 'sine');
         });
         break;
+      // Lesson answers: a bright ta-da with sparkles, a springy "boing" for
+      // one more go, and a soft two-note "here's the answer".
+      // The lesson Bee pipes up: a quick two-note "bzz-ip".
+      case 'beeChirp':
+        playThroughMaster(ac, 0.16, (a, m, t0) => {
+          scheduleTone(a, m, 620, t0, 0.07, 0.07, 'sawtooth', 700);
+          scheduleTone(a, m, 880, t0 + 0.07, 0.1, 0.08, 'triangle', 1240);
+        });
+        break;
+      case 'answerRight':
+        playThroughMaster(ac, 0.24, (a, m, t0) => {
+          scheduleTone(a, m, 659.25, t0, 0.08, 0.09, 'triangle');
+          scheduleTone(a, m, 783.99, t0 + 0.07, 0.08, 0.09, 'triangle');
+          scheduleTone(a, m, 1046.5, t0 + 0.14, 0.22, 0.11, 'triangle');
+          [1568, 2093, 1760, 2349].forEach((note, i) => scheduleSoftChime(a, m, note, t0 + 0.24 + i * 0.055, 0.28, 0.035));
+        });
+        break;
+      case 'answerRetry':
+        playThroughMaster(ac, 0.2, (a, m, t0) => {
+          scheduleTone(a, m, 330, t0, 0.16, 0.1, 'sine', 520);
+          scheduleTone(a, m, 520, t0 + 0.15, 0.18, 0.08, 'sine', 300);
+        });
+        break;
+      case 'answerMissed':
+        playThroughMaster(ac, 0.18, (a, m, t0) => {
+          scheduleSoftChime(a, m, 587.33, t0, 0.35, 0.07);
+          scheduleSoftChime(a, m, 880, t0 + 0.14, 0.45, 0.07);
+        });
+        break;
       case 'error':
         playThroughMaster(ac, 0.18, (a, m, t0) => {
           scheduleTone(a, m, 320, t0,       0.10, 0.09, 'triangle');
@@ -356,6 +385,7 @@ export const SOUND_IDS = [
   'modalOpen', 'modalClose', 'fileDownload', 'groupMessage', 'communityMessage', 'messageSent',
   'quizOptionSelect',
   'click', 'nav', 'toggleOn', 'toggleOff', 'tab', 'formSubmit', 'success', 'error',
+  'answerRight', 'answerRetry', 'answerMissed', 'beeChirp',
   'welcomeGuest', 'welcomeAuth',
   'pageArriveLearn', 'pageArrivePractice', 'pageArrivePLS', 'pageArriveResources',
   'pageArriveBlog', 'pageArriveSettings', 'pageArriveEdutainment',

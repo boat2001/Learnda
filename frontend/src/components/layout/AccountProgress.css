@@ -1,0 +1,49 @@
+/* Progress card in the header profile menu: a raised tile in the learner's
+   category colour, with a bar towards the next category. */
+.acct-progress {
+  display: grid;
+  gap: .5rem;
+  width: 100%;
+  margin: 2px 0 4px;
+  padding: .7rem .75rem .65rem;
+  border: 2px solid color-mix(in srgb, var(--tier-color) 45%, var(--line));
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--tier-color) 9%, var(--surface));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tier-color) 45%, var(--line));
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.acct-progress:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--tier-color) 45%, var(--line)); }
+
+.acct-progress__top { display: flex; align-items: center; gap: .55rem; }
+.acct-progress__badge {
+  display: grid; place-items: center; flex: none;
+  width: 2.3rem; height: 2.3rem;
+  border-radius: .75rem;
+  background: var(--surface);
+  border: 2px solid color-mix(in srgb, var(--tier-color) 55%, var(--line));
+  font-size: 1.3rem;
+}
+.acct-progress__tier { display: grid; flex: 1; min-width: 0; line-height: 1.1; }
+.acct-progress__tier small { font-size: .68rem; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: .06em; }
+.acct-progress__tier strong { font-family: var(--font-family-heading); font-size: 1.1rem; font-weight: 800; }
+.acct-progress__stars { flex: none; font-size: .85rem; font-weight: 800; color: var(--ink); }
+
+.acct-progress__track { display: block; height: .55rem; border-radius: var(--radius-full); background: color-mix(in srgb, var(--tier-color) 16%, var(--surface-sunken)); overflow: hidden; }
+.acct-progress__track > span { display: block; height: 100%; border-radius: inherit; background: var(--tier-color); transition: width .4s ease; }
+
+.acct-progress__foot { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; font-size: .76rem; font-weight: 700; color: var(--ink-soft); }
+.acct-progress__foot > span:first-child { flex: 1; min-width: 8rem; }
+.acct-progress__foot strong { color: var(--ink); }
+.acct-progress__chip { padding: .1rem .45rem; border-radius: var(--radius-full); background: var(--surface); border: 1px solid var(--line); font-size: .72rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.acct-progress__chip--hero { border-color: color-mix(in srgb, var(--brand-amber) 55%, var(--line)); background: var(--tint-amber); color: var(--ink-amber); }
+.account-dropdown:has(.acct-progress) { min-width: 18.5rem; }
+@media (max-width: 400px) {
+  .account-dropdown:has(.acct-progress) { min-width: 0; width: calc(100vw - 1.5rem); }
+  .acct-progress { padding: .6rem .6rem .55rem; }
+  .acct-progress__badge { width: 2rem; height: 2rem; font-size: 1.1rem; }
+  .acct-progress__tier strong { font-size: 1rem; }
+}

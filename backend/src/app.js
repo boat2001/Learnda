@@ -40,11 +40,12 @@ const meRoutes = require('./routes/me');
 const billingRoutes = require('./routes/billing');
 const commentsRoutes = require('./routes/comments');
 const siteContentRoutes = require('./routes/siteContent');
+const schoolsRoutes = require('./routes/schools');
 const publicConfigRoutes = require('./routes/publicConfig');
 const cronRoutes = require('./routes/cron');
 const contentController = require('./controllers/contentController');
 const { optionalAuth } = require('./middleware/auth');
-const { uploadDir } = require('./config/upload');
+const { uploadDir, r2Client } = require('./config/upload');
 const wrapAsyncRoutes = require('./utils/wrapAsyncRoutes');
 
 const app = express();
@@ -90,7 +91,7 @@ app.use(cors({
   },
   credentials: true,
   // Let browsers cache the preflight (Chrome caps this at 2h). Without it every
-  // authenticated or JSON request to the API costs an extra round trip.
+  // authenticated or JSON request to api.learnda.app costs an extra round trip.
   maxAge: 7200
 }));
 app.use(express.json({
@@ -111,6 +112,24 @@ if (r2PublicBase) {
   app.use('/uploads', (req, res) => {
     const normalizedPath = String(req.path || '').replace(/^\/+/, '');
     return res.redirect(`${r2PublicBase}/uploads/${normalizedPath}`);
+  });
+}
+if (!r2PublicBase && r2Client) {
+  // Private bucket: stream /uploads/<name> from R2 (profile photos, see getAvatarUrl).
+  app.get('/uploads/:name', async (req, res) => {
+    const name = String(req.params.name || '');
+    if (!/^[A-Za-z0-9._-]+$/.test(name)) return res.status(404).end();
+    try {
+      const { GetObjectCommand } = require('@aws-sdk/client-s3');
+      const object = await r2Client.send(new GetObjectCommand({ Bucket: process.env.R2_BUCKET, Key: `uploads/${name}` }));
+      if (object.ContentType) res.type(object.ContentType);
+      res.set('Cache-Control', 'public, max-age=86400');
+      object.Body.pipe(res);
+    } catch (error) {
+      const status = error?.$metadata?.httpStatusCode;
+      if (status !== 404 && error?.name !== 'NoSuchKey') console.error('[uploads] R2 read failed:', error?.name, error?.message);
+      res.status(404).end();
+    }
   });
 }
 
@@ -173,6 +192,7 @@ app.use('/me', meRoutes);
 app.use('/billing', billingRoutes);
 app.use('/comments', commentsRoutes);
 app.use('/site-content', siteContentRoutes);
+app.use('/schools', schoolsRoutes);
 app.use('/public-config', publicConfigRoutes);
 app.use('/cron', cronRoutes);
 
@@ -214,6 +234,7 @@ app.use('/api/me', meRoutes);
 app.use('/api/billing', billingRoutes);
 app.use('/api/comments', commentsRoutes);
 app.use('/api/site-content', siteContentRoutes);
+app.use('/api/schools', schoolsRoutes);
 app.use('/api/public-config', publicConfigRoutes);
 app.use('/api/cron', cronRoutes);
 

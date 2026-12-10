@@ -110,6 +110,19 @@ const getFileUrl = (file) => {
 };
 
 /**
+ * The URL to store for a profile photo. Like getFileUrl, except that with a
+ * private R2 bucket (no R2_PUBLIC_URL) it returns /uploads/<name>, which the
+ * backend streams from R2 (app.js); R2's own endpoint URL needs credentials
+ * and would show as a broken image.
+ */
+const getAvatarUrl = (file) => {
+  if (r2Configured && !process.env.R2_PUBLIC_URL && file?.key) {
+    return `/uploads/${String(file.key).replace(/^uploads\//, '')}`;
+  }
+  return getFileUrl(file);
+};
+
+/**
  * Express error-handling middleware for multer errors.
  * Drop this after any upload middleware to return JSON instead of HTML on failure.
  */
@@ -134,6 +147,7 @@ module.exports = {
   uploadCommunity,
   uploadAvatar,
   getFileUrl,
+  getAvatarUrl,
   handleUploadError,
   isR2: Boolean(r2Configured),
   r2Client,

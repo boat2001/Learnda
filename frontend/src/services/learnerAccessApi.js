@@ -3,6 +3,7 @@
 // screens can react (PIN_INCORRECT, PIN_LOCKED, CODE_INCORRECT, ...).
 import { API_BASE_URL } from './api';
 import { getDeviceId, deviceLabel } from '../utils/deviceAccounts';
+import { readReferralCode } from '../utils/referral';
 
 export class AccessError extends Error {
   constructor(body, status) {
@@ -38,10 +39,10 @@ export const learnerAccessApi = {
   sendCode: (phone, purpose) => call('/phone/send', { phone, purpose }).then((r) => r.data),
   verifyCode: (phone, purpose, code) => call('/phone/verify', { phone, purpose, code }).then((r) => r.data),
 
-  /** fields: proof, student_name, school_name, class_level, interests[], guardian_name, pin, registered_by; photo: File */
+  /** fields: guardian_phone, student_name, school_name, class_level, interests[], guardian_name, pin, registered_by; photo: File */
   register: (fields, photo) => {
     const form = new FormData();
-    Object.entries({ ...fields, ...device() }).forEach(([key, value]) => {
+    Object.entries({ referral_code: readReferralCode(), ...fields, ...device() }).forEach(([key, value]) => {
       if (value === undefined || value === null) return;
       form.append(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
     });

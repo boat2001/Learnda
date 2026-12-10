@@ -145,3 +145,66 @@
 
 /* Inside the change-class modal: the modal is the card. */
 .placement--in-modal { max-width: none; padding: 0; border: 0; border-radius: 0; background: none; overflow: visible; }
+
+/* Guest class picker: class and term side by side, stacked on phones. */
+.placement.guest-picker { width: 100%; margin: 0; gap: var(--space-5); }
+.placement.guest-picker::before { display: none; }
+
+/* What sits behind the first-visit modal, and what stays if it is closed. */
+.guest-gate { display: grid; justify-items: center; gap: var(--space-3); max-width: 28rem; margin: var(--space-8, 4rem) auto; padding: var(--space-6) var(--space-5); border: 2px dashed var(--line); border-radius: var(--radius-2xl); text-align: center; }
+.guest-gate__emoji { font-size: 2.5rem; line-height: 1; }
+.guest-gate h1 { margin: 0; font-family: var(--font-family-heading); font-size: 1.4rem; color: var(--ink); }
+.guest-gate p { margin: 0; color: var(--ink-soft); font-weight: 600; }
+@media (max-width: 640px) {
+  .guest-gate { margin: var(--space-5) var(--space-3); padding: var(--space-5) var(--space-4); }
+}
+
+/* ---------- Compact, playful class and term fields (every class modal) ---------- */
+.ct-fields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
+.ct-fields__class { flex: 2 1 13rem; }
+.ct-fields__term { flex: 1 1 10rem; min-width: 0; }
+.ct-fields__label { display: inline-flex; align-items: center; gap: .35rem; padding: 0; font-size: .9rem; font-weight: 800; color: var(--ink); }
+.ct-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.ct-term {
+  position: relative;
+  display: grid; place-items: center;
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--line);
+  font-family: var(--font-family-heading);
+  font-size: 1.15rem; font-weight: 800; color: var(--ink-soft);
+  cursor: pointer;
+  transition: transform .12s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.ct-term:hover { border-color: var(--line-strong); color: var(--ink); }
+.ct-term input { position: absolute; opacity: 0; pointer-events: none; }
+.ct-term:has(input:focus-visible) { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
+.ct-term.is-on {
+  border-color: var(--brand-blue);
+  background: var(--tint-blue);
+  color: var(--ink-blue);
+  box-shadow: 0 3px 0 var(--brand-blue);
+  transform: translateY(-2px);
+  animation: ct-pop .25s ease;
+}
+@keyframes ct-pop { 50% { transform: translateY(-2px) scale(1.08); } }
+.ct-term:has(input:disabled) { opacity: .6; cursor: default; }
+@media (max-width: 640px) { .ct-term { min-height: 46px; } }
+.ct-confirm { padding: .65rem .8rem; border-radius: 14px; background: var(--tint-amber); color: var(--ink); font-weight: 700; font-size: .92rem; }
+
+/* The modal around it: a cheerful header with a bobbing bag */
+.ct-modal { width: min(30rem, 100%); }
+.ct-modal .fm-header { position: relative; background: color-mix(in srgb, var(--brand-amber) 10%, transparent); }
+.ct-modal .fm-header::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--kente); }
+.ct-modal .fm-title { font-family: var(--font-family-heading); font-size: 1.25rem; font-weight: 800; }
+.ct-modal .fm-body { padding-top: 18px; }
+.ct-modal .placement__actions .placement__submit, .ct-modal .placement__actions .btn-secondary { min-height: 3rem; font-size: 1rem; }
+
+@media (max-width: 640px) {
+  .ct-fields { flex-direction: column; align-items: stretch; }
+  .ct-fields__class, .ct-fields__term { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ct-term.is-on { animation: none; } }
+.placement__submit svg { font-size: 1.3em; vertical-align: -0.2em; margin-right: .15rem; }

@@ -42,7 +42,7 @@ export function Bee({ size = 34 }) {
  * the bee flying at its front edge. Every reached step is a stitch the
  * learner can jump back to.
  */
-export function ProgressTrail({ count, index, furthest, labelFor, onJump, locked }) {
+export function ProgressTrail({ count, index, furthest, labelFor, onJump, locked, bubble = null, onBee = null, onBubbleClose = null }) {
   const percent = count > 1 ? (index / (count - 1)) * 100 : 0;
   return (
     <nav className="lp-trail" aria-label="Lesson progress">
@@ -63,7 +63,15 @@ export function ProgressTrail({ count, index, furthest, labelFor, onJump, locked
             </li>
           ))}
         </ol>
-        <span className="lp-trail__bee" style={{ left: `${percent}%`, transform: `translateX(-${percent}%)` }}><Bee size={24} /></span>
+        {onBee
+          ? <button type="button" className={`lp-trail__bee lp-trail__bee--buddy${bubble ? ` is-talking is-${bubble.mood}` : ''}`} style={{ left: `${percent}%`, transform: `translateX(-${percent}%)` }} onClick={onBee} aria-label="Talk to Bee" title="Talk to Bee"><Bee size={24} /></button>
+          : <span className="lp-trail__bee" style={{ left: `${percent}%`, transform: `translateX(-${percent}%)` }}><Bee size={24} /></span>}
+        {bubble && (
+          <div key={bubble.key} className={`lp-buddy lp-buddy--${bubble.mood}`} style={{ '--p': percent / 100, left: `${percent}%`, transform: `translateX(-${percent}%)` }} role="status" aria-live="polite">
+            <p>{bubble.text}</p>
+            {onBubbleClose && <button type="button" className="lp-buddy__close" onClick={onBubbleClose} aria-label="Close Bee's message">×</button>}
+          </div>
+        )}
       </div>
     </nav>
   );

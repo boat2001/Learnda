@@ -1,21 +1,20 @@
 import { useState, useEffect } from 'react';
 import {
-  FiSliders,
-  FiMonitor,
   FiSun,
   FiMoon,
   FiMonitor as FiAutoTheme,
   FiRotateCcw,
   FiSave,
   FiCheckCircle,
-  FiVolume2,
 } from 'react-icons/fi';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import api from '../../services/api';
 import { APP_STATE_SCOPES, emitStateChanged, emitThemeChanged } from '../../utils/appEvents';
 import { normalizeThemePreference, saveThemePreference, getStoredThemePreference } from '../../utils/theme';
 import { syncUiSoundsFromPreference } from '../../utils/uiSounds';
+import { Sk } from '../../components/common/Skeletons';
 import './Settings.css';
+import './SettingsFun.css';
 
 const DEFAULT_PREFERENCES = {
   difficulty_level: 'intermediate',
@@ -31,6 +30,9 @@ const DEFAULT_PREFERENCES = {
   push_notifications: true,
   auto_update_academic_state: true,
 };
+
+const THEME_EMOJI = { light: '☀️', dark: '🌙', auto: '🌗' };
+const THEME_HINT = { light: 'Bright and sunny', dark: 'Easy at night', auto: 'Follows your device' };
 
 const themes = [
   { value: 'light', label: 'Light', icon: <FiSun /> },
@@ -148,118 +150,95 @@ export default function Preferences() {
 
   if (loading) {
     return (
-      <div className="preferences-loading">
-        <div className="spinner"></div>
-        <p>Loading...</p>
+      <div className="sk-rows" role="status" aria-busy="true">
+        <span className="sk-sr">Loading your settings…</span>
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className="sk-card sk-row" aria-hidden="true">
+            <div className="sk-stack"><Sk w="min(12rem, 55%)" h="1rem" /><Sk w="min(18rem, 75%)" h="0.75rem" /></div>
+            <Sk w="2.75rem" h="1.5rem" className="sk--button" />
+          </div>
+        ))}
       </div>
     );
   }
 
   return (
-    <div className="preferences-settings">
-      <div className="settings-title-row">
-        <span className="settings-title-icon"><FiSliders /></span>
-        <h2>Preferences</h2>
-      </div>
-
-      <div className="preferences-sections">
-        <div className="preferences-section">
-          <h3 className="settings-section-title">
-            <FiMonitor />
-            <span>Display</span>
-          </h3>
-
-          <div className="preference-row">
-            <div className="preference-label">Theme</div>
-            <div className="theme-selector">
-              {themes.map((theme) => (
-                <button
-                  key={theme.value}
-                  className={`theme-btn ${preferences.theme === theme.value ? 'active' : ''}`}
-                  onClick={() => handleChange('theme', theme.value)}
-                  type="button"
-                  title={theme.label}
-                >
-                  <span className="theme-icon">{theme.icon}</span>
-                  <span className="theme-label">{theme.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="preference-row preference-row--sounds">
-            <div className="sounds-row-content">
-              <span className="sounds-icon" aria-hidden><FiVolume2 /></span>
-              <div className="sounds-details">
-                <div className="preference-label">Interface sounds</div>
-                <div className="preference-toggle-hint">
-                  Short tones for lessons, downloads, chat, and dialogs
-                </div>
-              </div>
-            </div>
-            <label className="toggle-switch" title={preferences.ui_sounds ? 'Turn off sounds' : 'Turn on sounds'}>
-              <input
-                type="checkbox"
-                checked={Boolean(preferences.ui_sounds)}
-                onChange={(e) => handleChange('ui_sounds', e.target.checked)}
-              />
-              <span className="toggle-slider" />
-            </label>
-          </div>
+    <div className="preferences-settings st-panel">
+      <header className="st-panel__head">
+        <span className="st-panel__emoji" aria-hidden="true">🎨</span>
+        <div>
+          <h2>Looks &amp; sounds</h2>
+          <p>Light or dark, sounds on or off. Make Learnda feel like yours.</p>
         </div>
+      </header>
 
-        <div className="preferences-section">
-          <h3 className="settings-section-title">
-            <FiSliders />
-            <span>Academic</span>
-          </h3>
-
-          <div className="preference-row preference-row--sounds">
-            <div className="sounds-row-content">
-              <span className="sounds-icon" aria-hidden><FiRotateCcw /></span>
-              <div className="sounds-details">
-                <div className="preference-label">Class progression</div>
-                <div className="preference-toggle-hint">
-                  Your learner moves up with the school year. Earlier classes stay open for revision. Contact support if the class needs correcting.
-                </div>
-              </div>
-            </div>
-            <span className="settings-note">Automatic</span>
-          </div>
+      {/* Theme: three picture cards, each a tiny preview of the app */}
+      <section className="st-card st-looks" aria-labelledby="st-theme-title">
+        <h3 id="st-theme-title" className="st-card__title">Pick your colours</h3>
+        <div className="st-themes" role="radiogroup" aria-labelledby="st-theme-title">
+          {themes.map((theme) => {
+            const on = preferences.theme === theme.value;
+            return (
+              <button
+                key={theme.value}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                className={`st-theme st-theme--${theme.value}${on ? ' is-on' : ''}`}
+                onClick={() => handleChange('theme', theme.value)}
+              >
+                <span className="st-theme__preview" aria-hidden="true">
+                  <span className="st-theme__bar" />
+                  <span className="st-theme__line" />
+                  <span className="st-theme__line st-theme__line--short" />
+                  <span className="st-theme__emoji">{THEME_EMOJI[theme.value]}</span>
+                </span>
+                <span className="st-theme__label">{theme.label}</span>
+                <span className="st-theme__hint">{THEME_HINT[theme.value]}</span>
+                {on && <span className="st-theme__tick" aria-hidden="true">✓</span>}
+              </button>
+            );
+          })}
         </div>
-      </div>
+      </section>
 
-      {success && (
-        <div className="settings-success-message">
-          <span className="success-icon"><FiCheckCircle /></span>
-          {success}
+      {/* Sounds */}
+      <section className="st-card st-toggle-card">
+        <span className="st-toggle-card__emoji" aria-hidden="true">{preferences.ui_sounds ? '🔊' : '🔇'}</span>
+        <div className="st-toggle-card__copy">
+          <h3 className="st-card__title" id="st-sounds-title">Fun sounds</h3>
+          <p className="st-muted">Little dings and pops when you tap, finish a lesson or win.</p>
         </div>
-      )}
+        <label className="st-switch" title={preferences.ui_sounds ? 'Turn off sounds' : 'Turn on sounds'}>
+          <input
+            type="checkbox"
+            aria-labelledby="st-sounds-title"
+            checked={Boolean(preferences.ui_sounds)}
+            onChange={(e) => handleChange('ui_sounds', e.target.checked)}
+          />
+          <span className="st-switch__track" aria-hidden="true"><span className="st-switch__knob" /></span>
+        </label>
+      </section>
 
-      {error && (
-        <div className="settings-error-message">
-          {error}
+      {/* Moving up */}
+      <section className="st-card st-toggle-card st-toggle-card--info">
+        <span className="st-toggle-card__emoji" aria-hidden="true">🎒</span>
+        <div className="st-toggle-card__copy">
+          <h3 className="st-card__title">Moving up a class</h3>
+          <p className="st-muted">When the school year ends, you move up by yourself. Your old classes stay open for revision.</p>
         </div>
-      )}
+        <span className="st-pill">Automatic</span>
+      </section>
 
-      <div className="preferences-actions">
-        <button
-          className="settings-reset-btn"
-          onClick={resetToDefaults}
-          disabled={saving}
-          type="button"
-        >
-          <FiRotateCcw />
-          <span>Reset</span>
+      {success && <p className="st-success" role="status"><FiCheckCircle aria-hidden="true" /> {success}</p>}
+      {error && <p className="st-error" role="alert">{error}</p>}
+
+      <div className="st-actions st-actions--split">
+        <button className="st-btn st-btn--soft" onClick={resetToDefaults} disabled={saving} type="button">
+          <FiRotateCcw aria-hidden="true" /> Start again
         </button>
-        <button
-          className="settings-save-btn"
-          onClick={savePreferences}
-          disabled={saving}
-          type="button"
-        >
-          <FiSave />
-          <span>{saving ? 'Saving...' : 'Save'}</span>
+        <button className="st-btn st-btn--primary" onClick={savePreferences} disabled={saving} type="button">
+          <FiSave aria-hidden="true" /> {saving ? 'Saving…' : 'Save'}
         </button>
       </div>
     </div>

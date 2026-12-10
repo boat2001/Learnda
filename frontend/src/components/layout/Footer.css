@@ -167,6 +167,8 @@
 .platform-rating__question span { font-size: .74rem; font-weight: 600; color: var(--ink-faint); }
 .platform-rating__question span.is-error { color: var(--ink-orange); font-weight: 800; }
 /* One scrolling row of reasons keeps this step as short as the faces. */
+.platform-rating__send-row { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.platform-rating__send-row .platform-rating__chips { flex: 1; min-width: 0; }
 .platform-rating__chips { display: flex; flex-wrap: nowrap; gap: .4rem; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
 .platform-rating__chips::-webkit-scrollbar { display: none; }
 .platform-rating__chips > * { flex: none; }
@@ -178,14 +180,18 @@
 @keyframes rating-thanks { from { opacity: 0; transform: translateY(6px) scale(.98); } }
 @keyframes rating-sparkle { 0% { opacity: 0; transform: translate(0,0) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--spark-x),var(--spark-y)) rotate(25deg) scale(.8); } }
 @media (prefers-reduced-motion: reduce) { .platform-rating__burst { display: none; } .platform-rating__face, .platform-rating__view { transition: none; } }
-.platform-rating__submit { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.6rem; padding: .4rem .9rem; border: 0; border-radius: .8rem; background: var(--brand-blue); color: #fff; box-shadow: 0 3px 0 #1a4594; font: inherit; font-family: var(--font-family-heading); font-size: .92rem; font-weight: 800; cursor: pointer; transition: transform .08s ease, box-shadow .08s ease; }
+.platform-rating__submit { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.25rem; padding: .3rem .8rem; border: 0; border-radius: .75rem; background: var(--brand-blue); color: #fff; box-shadow: 0 3px 0 #1a4594; font: inherit; font-family: var(--font-family-heading); font-size: .92rem; font-weight: 800; cursor: pointer; transition: transform .08s ease, box-shadow .08s ease; }
 .platform-rating__submit:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #1a4594; }
 .platform-rating__submit:disabled { opacity: .65; cursor: wait; }
 .platform-rating__thanks { animation: rating-thanks .3s ease-out; display: flex; align-items: center; gap: .7rem; padding: .7rem; border-radius: .9rem; background: var(--tint-green); border: 1px solid color-mix(in srgb, var(--brand-green) 35%, transparent); }
 .platform-rating__thanks strong { flex: 1; display: flex; align-items: center; gap: .3rem; font-size: .88rem; color: var(--ink-green); }
 .platform-rating__thanks-face { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .8rem; border: 2px solid var(--face-color); background: var(--face-tint); color: var(--face-ink); font-size: 1.7rem; }
 @media (min-width: 961px) {
-  .platform-rating { margin-top: var(--space-4); }
+  /* The brand column fills the row and the rating card sits at its foot, so
+     the card's bottom lines up with the last row of footer links. */
+  .footer__brand { align-self: stretch; display: flex; flex-direction: column; }
+  .footer__brand .footer__logo { align-self: flex-start; }
+  .platform-rating { margin-top: auto; }
   .footer__group { align-self: start; }
 }
 @media (min-width: 769px) and (max-width: 1100px) {

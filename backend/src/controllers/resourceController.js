@@ -204,7 +204,7 @@ class ResourceController {
       }
       if (type && type !== 'all') where.file_type = type;
       // Apply after client filters: a query can narrow scope, never expand it.
-      where[Op.and] = [resourceScopeWhere(await getResourceScope(require('../models'), req.user))];
+      where[Op.and] = [resourceScopeWhere(await getResourceScope(require('../models'), req.user, req.query.class_level))];
 
       const query = (search || q || '').trim();
       if (query) {
@@ -314,7 +314,7 @@ class ResourceController {
       if (!file) {
         return res.status(404).json({ success: false, error: 'Resource not found' });
       }
-      if (!canReadResource(await getResourceScope(require('../models'), req.user), file)) {
+      if (!canReadResource(await getResourceScope(require('../models'), req.user, req.query.class_level), file)) {
         return res.status(403).json({ success: false, error: 'This resource is not available for your class and subjects.' });
       }
 
@@ -436,7 +436,7 @@ class ResourceController {
       if (!file) {
         return res.status(404).json({ success: false, error: 'Resource not found' });
       }
-      if (!canReadResource(await getResourceScope(require('../models'), req.user), file)) {
+      if (!canReadResource(await getResourceScope(require('../models'), req.user, req.query.class_level), file)) {
         return res.status(403).json({ success: false, error: 'This resource is not available for your class and subjects.' });
       }
 

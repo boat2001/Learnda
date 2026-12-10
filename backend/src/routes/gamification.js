@@ -403,36 +403,63 @@ router.get('/overview', authenticate, async (req, res) => {
   }
 });
 
+// Leaderboard by total stars (XP). type=class ranks the learner against their
+// own class only; anything else is everyone. Only the top rows are loaded, and
+// the learner's own rank is counted separately so they always know where they stand.
 router.get('/leaderboard', optionalAuth, async (req, res) => {
   try {
     const limit = Math.min(250, toPositiveInteger(req.query.limit, 100));
-
-    const rows = await UserProgress.findAll({
-      include: [
-        {
-          model: User,
-          as: 'user',
-          attributes: ['id', 'full_name', 'avatar_url'],
-        },
-      ],
-      order: [
-        ['xp', 'DESC'],
-        ['level', 'DESC'],
-        ['streak', 'DESC'],
-      ],
-    });
-
     const currentUserId = req.user?.id || null;
-    const rankedRows = rows.map((row, index) => formatLeaderboardEntry(row, index + 1, currentUserId));
-    const leaderboard = rankedRows.slice(0, limit);
-    const currentUserEntry = rankedRows.find((entry) => entry.is_current_user) || null;
+
+    let classLevel = null;
+    if (req.query.type === 'class' && currentUserId) {
+      const profile = await db.AcademicProfile.findOne({ where: { user_id: currentUserId }, attributes: ['class_level'] });
+      classLevel = profile?.class_level || null;
+    }
+    const scope = classLevel ? 'class' : 'global';
+    const classJoin = classLevel
+      ? 'JOIN academic_profiles ap ON ap.user_id = up.user_id AND ap.class_level = :classLevel'
+      : '';
+    const from = `FROM user_progress up
+      JOIN users u ON u.id = up.user_id AND u.deleted_at IS NULL
+      ${classJoin}`;
+
+    const rows = await gamSeq.query(
+      `SELECT up.user_id, up.xp, up.level, up.streak, u.full_name, u.avatar_url
+       ${from}
+       ORDER BY up.xp DESC, up.level DESC, up.streak DESC
+       LIMIT :limit`,
+      { replacements: { classLevel, limit }, type: gamSeq.QueryTypes.SELECT }
+    );
+
+    const leaderboard = rows.map((row, index) => formatLeaderboardEntry({
+      ...row,
+      user: { id: row.user_id, full_name: row.full_name, avatar_url: row.avatar_url },
+    }, index + 1, currentUserId));
+
+    let currentUserRank = leaderboard.find((entry) => entry.is_current_user)?.rank || null;
+    if (!currentUserRank && currentUserId) {
+      const [mine] = await gamSeq.query(
+        `SELECT up.xp ${from} WHERE up.user_id = :uid`,
+        { replacements: { classLevel, uid: currentUserId }, type: gamSeq.QueryTypes.SELECT }
+      );
+      if (mine) {
+        const [{ ahead }] = await gamSeq.query(
+          `SELECT COUNT(*)::int AS ahead ${from} WHERE up.xp > :xp`,
+          { replacements: { classLevel, xp: Number(mine.xp) || 0 }, type: gamSeq.QueryTypes.SELECT }
+        );
+        currentUserRank = Number(ahead) + 1;
+      }
+    }
 
     res.json({
       success: true,
       leaderboard,
-      current_user_rank: currentUserEntry?.rank || null,
-      type: req.query.type || 'global',
-      timeFrame: req.query.timeFrame || 'weekly',
+      current_user_rank: currentUserRank,
+      type: scope,
+      class_level: classLevel,
+      class_label: classLevel ? (getClassLevel(classLevel)?.label || classLevel) : null,
+      timeFrame: req.query.timeFrame || 'all',
     });
   } catch (error) {
     res.status(500).json({

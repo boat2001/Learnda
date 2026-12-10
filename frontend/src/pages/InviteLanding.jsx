@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import api from '../services/api';
 import './SharedPages.css';
+import { saveReferralCode } from '../utils/referral';
 
 const VISITOR_KEY = 'learnda_visitor_id';
 
@@ -20,7 +21,7 @@ export default function InviteLanding() {
 
   useEffect(() => {
     if (!referralCode) return;
-    localStorage.setItem('referral_code', referralCode);
+    saveReferralCode(referralCode);
 
     const visitorId = getVisitorId();
     const trackedKey = `referral_download_tracked_${referralCode}`;

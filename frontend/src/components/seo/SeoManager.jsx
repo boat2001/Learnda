@@ -60,9 +60,14 @@ const ROUTE_META = [
     description: 'Work through practice questions and past exams for your courses.'
   },
   {
-    match: (path) => path.startsWith('/resources/') && path !== '/resources',
-    title: 'Resources | Learnda',
-    description: 'Browse and download study files, notes, and academic resources on Learnda.'
+    match: (path) => path === '/past-questions' || path.startsWith('/past-questions/'),
+    title: 'Past Questions | Learnda',
+    description: 'Browse BECE and WASSCE past exam papers, marking schemes and answers by subject and year.'
+  },
+  {
+    match: (path) => path === '/files' || path.startsWith('/files/'),
+    title: 'Files & Resources | Learnda',
+    description: 'Download syllabuses, learning materials, study notes and guides for your class.'
   },
 
   // ─── Core platform pages ──────────────────────────────────────────────────────

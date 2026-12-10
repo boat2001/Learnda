@@ -20,7 +20,7 @@ function ById({ onSignedIn }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [padKey, setPadKey] = useState(0);
-  const idReady = /^[A-Za-z]{2,}\s*-?\s*\d{4}$/.test(learnerId.trim());
+  const idReady = /^[A-Za-z]{2,}\s*-?\s*\d{3,4}$/.test(learnerId.trim());
 
   const submit = async (pin) => {
     setBusy(true);
@@ -47,7 +47,7 @@ function ById({ onSignedIn }) {
           autoCapitalize="characters"
           autoComplete="username"
           spellCheck={false}
-          placeholder="e.g. AMA4821"
+          placeholder="e.g. KAB427"
           value={learnerId}
           onChange={(e) => setLearnerId(e.target.value.toUpperCase().slice(0, 24))}
         />
@@ -178,8 +178,10 @@ export default function FindAccount({ initialMethod = 'id', onSignedIn, onBack, 
   const [method, setMethod] = useState(initialMethod);
   return (
     <div className="la-screen">
-      {onBack ? <button type="button" className="la-back" onClick={onBack}><FiArrowLeft aria-hidden="true" /> Back</button> : null}
-      <h2 className="la-title">Find my account</h2>
+      <div className="la-headrow">
+        {onBack ? <button type="button" className="la-back" onClick={onBack} aria-label="Back"><FiArrowLeft aria-hidden="true" /><span>Back</span></button> : <span />}
+        <h2 className="la-title">Find my account</h2>
+      </div>
       <div className="la-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={method === 'id'} className={method === 'id' ? 'is-active' : ''} onClick={() => setMethod('id')}>
           Learnda ID + PIN

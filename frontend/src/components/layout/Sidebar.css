@@ -23,7 +23,7 @@
 
 .sidebar.is-open { width: var(--sidebar-width); }
 
-.sidebar__nav { display: flex; flex-direction: column; gap: var(--space-2); }
+.sidebar__nav { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--space-2); }
 
 .sidebar__list { list-style: none; display: grid; gap: var(--space-1); }
 
@@ -58,6 +58,22 @@
   font-size: 1.55rem;
 }
 
+/* The "More" group keeps its normal spacing and drops to the bottom of the
+   sidebar on tall screens; on short ones it follows the main links and scrolls. */
+.sidebar__more { margin-top: auto; display: grid; gap: var(--space-1); }
+
+.sidebar__heading {
+  margin: 0;
+  padding: var(--space-1) calc(var(--space-3) + 2px) 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.sidebar.is-collapsed .sidebar__heading { display: none; }
+
 .sidebar__list--secondary .sidebar__link { min-height: 2.6rem; font-size: 0.92rem; font-weight: 700; }
 .sidebar__list--secondary .sidebar__icon { font-size: 1.3rem; }
 
@@ -74,6 +90,7 @@
 
 .sidebar__signin {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
@@ -88,4 +105,4 @@
 .sidebar__signin svg { font-size: 1.3rem; }
 .sidebar.is-collapsed .sidebar__signin .sidebar__label { display: none; }
 
-.sidebar__band { margin-top: auto; height: 5px; flex: none; }
+.sidebar__band { height: 5px; flex: none; }

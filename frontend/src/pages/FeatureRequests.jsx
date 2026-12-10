@@ -70,7 +70,7 @@ export default function FeatureRequests() {
   };
 
   return (
-    <div className="page-shell action-page">
+    <div className="page-shell footer-page action-page">
       <FormModal
         isOpen={showModal}
         onClose={closeModal}
@@ -126,7 +126,7 @@ export default function FeatureRequests() {
         )}
       </FormModal>
 
-      <PageHeader icon="feature" title="Suggest a feature" description="Share what would make Learnda better.">
+      <PageHeader bee="Got a big idea?" icon="feature" title="Suggest a feature" description="Share what would make Learnda better.">
         <button className="btn btn-primary" type="button" onClick={() => setShowModal(true)}>
           Make a wish
         </button>

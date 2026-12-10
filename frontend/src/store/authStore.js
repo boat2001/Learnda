@@ -366,7 +366,7 @@ export const useAuthStore = create(
           return { success: true, token };
         } catch (error) {
           console.error('Token refresh failed:', error);
-          get().logout();
+          if (error.status === 401 || error.status === 403) get().logout();
           return { success: false, error: error.message };
         }
       },
@@ -386,6 +386,12 @@ export const useAuthStore = create(
             token = await authService.refreshAccessToken();
           } catch (error) {
             console.error('Token refresh failed:', error);
+            if (error.status !== 401 && error.status !== 403) {
+              let user = get().user;
+              try { user = user || JSON.parse(userStr || 'null'); } catch { /* Keep current user. */ }
+              set({ user, isAuthenticated: Boolean(user), loading: false, error: null });
+              return;
+            }
             clearStoredAuthSession();
             set({
               user: null,

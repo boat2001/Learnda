@@ -53,7 +53,7 @@ router.get('/status', optionalAuth, (req, res) => {
 
 router.post('/chat', optionalAuth, (req, res, next) => {
   if (!bee.isConfigured()) {
-    return res.status(503).json({ success: false, error: 'The Bee is resting right now. Please try again later.' });
+    return res.status(503).json({ success: false, error: 'Learnda Bee is resting right now. Please try again later.' });
   }
   return next();
 }, dailyAllowance, async (req, res) => {

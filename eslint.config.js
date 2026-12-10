@@ -65,4 +65,15 @@ export default defineConfig([
     },
     rules: commonRules,
   },
+  {
+    // Frontend tests are ES modules run with node:test.
+    files: ['frontend/src/**/*.test.js'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+    },
+  },
 ]);

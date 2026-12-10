@@ -27,7 +27,8 @@ const PRIMARY_ITEMS = [
 
 const MORE_ITEMS = [
   { key: "progress", name: "My progress", path: "/progress", icon: MdInsights, requiresAuth: true, feature: "quizzes" },
-  { key: "files", name: "Past Questions", shortName: "Past Qs", path: "/resources", icon: MdFolderOpen, feature: "exams" },
+  { key: "past-questions", name: "Past Questions", shortName: "Past Qs", path: "/past-questions", icon: MdEditNote, feature: "exams" },
+  { key: "files", name: "Files & Resources", shortName: "Files", path: "/files", icon: MdFolderOpen },
   { key: "community", name: "Community", path: "/forum", icon: MdForum, feature: "community", flag: "community" },
   { key: "settings", name: "Settings", path: "/settings", icon: MdSettings },
   { key: "help", name: "Help", path: "/user-manual", icon: MdHelpOutline },

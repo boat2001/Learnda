@@ -147,7 +147,7 @@ export default function Partnerships() {
         )}
       </FormModal>
 
-      <PageHeader icon="partnerships" title="For schools" description="Bring Learnda to your school, class or community." />
+      <PageHeader bee="Learn with us!" icon="partnerships" title="For schools" description="Bring Learnda to your school, class or community." />
       <PrimaryPageAction icon="partnership" label="Start a partnership" onClick={() => setShowModal(true)} />
       <details className="action-page-details">
         <summary>Ways to partner</summary>

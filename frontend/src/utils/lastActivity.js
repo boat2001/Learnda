@@ -16,9 +16,12 @@ export const ACTIVITY_TYPES = {
   FILES: 'files',
 };
 
+/** Curriculum names arrive as "2. Sub-strand name" or "2.1 Name": drop the number. */
+export const curriculumName = (value) => String(value || '').trim().replace(/^\d+(\.\d+)*[.)]?\s+/, '');
+
 /**
  * Persist the most recent activity.
- * @param {{ type: string, title?: string, subtitle?: string, credits?: string, path: string, progress?: number }} activity
+ * @param {{ type: string, title?: string, subtitle?: string, subject?: string, strand?: string, subStrand?: string, credits?: string, path: string, progress?: number }} activity
  */
 export function recordLastActivity(activity) {
   if (typeof window === 'undefined') return;
@@ -28,6 +31,9 @@ export function recordLastActivity(activity) {
       type: activity.type,
       title: activity.title || '',
       subtitle: activity.subtitle || '',
+      subject: activity.subject || '',
+      strand: curriculumName(activity.strand),
+      subStrand: curriculumName(activity.subStrand),
       credits: activity.credits || '',
       path: activity.path,
       userId: activity.userId || null,
@@ -45,7 +51,7 @@ export function recordLastActivity(activity) {
 
 /**
  * Read the last recorded activity, or null if none/invalid.
- * @returns {{ type: string, title: string, subtitle: string, credits: string, path: string, progress: number | null, at: number } | null}
+ * @returns {{ type: string, title: string, subtitle: string, subject?: string, strand?: string, subStrand?: string, credits: string, path: string, progress: number | null, at: number } | null}
  */
 export function readLastActivity(scope) {
   if (typeof window === 'undefined') return null;

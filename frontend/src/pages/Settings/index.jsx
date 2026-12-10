@@ -1,35 +1,42 @@
+// Settings, made for children first: a short hello card (photo, name, then
+// Learnda ID, class and school), a slim "profile power" bar that shows only
+// while something is missing, and big emoji tabs. Grown-up things (plan, payouts, password)
+// sit under "Plan & account".
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import {
-  FiUser,
-  FiSliders,
-  FiCreditCard,
-  FiSettings,
-} from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth';
-import { getUserDisplayContact } from '../../utils/displayContact';
-import { toDisplayName } from '../../utils/contributionPlans';
+import { getClassLabel } from '../../constants/education';
 import Profile from './Profile';
+import SchoolAndClass from './SchoolAndClass';
+import PinSettings from './PinSettings';
 import Preferences from './Preferences';
 import AccountManagement from './AccountManagement';
 import ConfettiOverlay from '../../components/gamification/ConfettiOverlay';
+import BeeAvatar from '../../components/bee/BeeAvatar';
 import api from '../../services/api';
 import UserAvatar from '../../components/common/UserAvatar';
 import { playUiSound } from '../../utils/uiSounds';
 import './Settings.css';
+import './SettingsFun.css';
 
-const tabs = [
-  { id: 'account', label: 'Account', icon: <FiCreditCard /> },
-  { id: 'profile', label: 'Profile', icon: <FiUser /> },
-  { id: 'preferences', label: 'Preferences', icon: <FiSliders /> },
-];
+
+// Older links used ?tab=profile and ?tab=preferences.
+const ALIASES = { profile: 'me', preferences: 'looks' };
 
 export default function Settings() {
   const { user, isAuthenticated } = useAuth();
-  const displayContact = getUserDisplayContact(user);
   const [searchParams, setSearchParams] = useSearchParams();
   const [confettiActive, setConfettiActive] = useState(false);
   const confettiShownRef = useRef(false);
+
+  const hasPin = Boolean(user?.has_pin);
+  const tabs = useMemo(() => [
+    { id: 'me', emoji: '🙋', label: 'About me', tone: 'amber' },
+    { id: 'school', emoji: '🏫', label: 'School & class', tone: 'blue' },
+    hasPin && { id: 'pin', emoji: '🔐', label: 'My PIN', tone: 'green' },
+    { id: 'looks', emoji: '🎨', label: 'Looks & sounds', tone: 'orange' },
+    { id: 'account', emoji: '⭐', label: 'Plan & account', tone: 'navy' },
+  ].filter(Boolean), [hasPin]);
 
   useEffect(() => {
     const id = setTimeout(() => playUiSound('pageArriveSettings'), 500);
@@ -50,99 +57,114 @@ export default function Settings() {
     }).catch(() => null);
   }, [isAuthenticated, user?.id]);
 
+  const tabsRef = useRef(null);
+
   const activeTab = useMemo(() => {
-    const tab = searchParams.get('tab') || 'account';
-    return tabs.some((item) => item.id === tab) ? tab : 'account';
-  }, [searchParams]);
+    const raw = searchParams.get('tab') || 'me';
+    const tab = ALIASES[raw] || raw;
+    return tabs.some((item) => item.id === tab) ? tab : 'me';
+  }, [searchParams, tabs]);
+
+  // On phones the tabs are a swipeable strip: keep the open one in view.
+  useEffect(() => {
+    const strip = tabsRef.current;
+    const active = strip?.querySelector('.st-tab.is-active');
+    if (!strip || !active || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2, behavior: 'smooth' });
+  }, [activeTab]);
 
   if (!isAuthenticated) {
     return (
-      <div className="settings-auth-required">
-        <div className="auth-message">
-          <h2>Settings</h2>
-          <p>Sign in to manage your account settings and preferences.</p>
-          <button 
-            className="settings-auth-btn"
-            onClick={() => window.dispatchEvent(new CustomEvent('openAuthModal'))}
-          >
-            Sign In
+      <div className="st-page">
+        <section className="st-signedout">
+          <BeeAvatar size={84} mood="speaking" />
+          <h1>Make Learnda yours!</h1>
+          <p>Get in to add your photo, pick your colours and keep your stars safe.</p>
+          <button className="st-btn st-btn--primary" type="button" onClick={() => window.dispatchEvent(new CustomEvent('openAuthModal'))}>
+            Get in
           </button>
-        </div>
+        </section>
       </div>
     );
   }
 
-  const handleTabChange = (tabId) => {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.set('tab', tabId);
-    setSearchParams(nextParams, { replace: true });
+  const openTab = (tabId) => {
+    if (tabId === activeTab) return;
+    playUiSound('tab');
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', tabId);
+    setSearchParams(next, { replace: true });
   };
 
-  const renderContent = () => {
-    switch (activeTab) {
-      case 'account':
-        return <AccountManagement />;
-      case 'profile':
-        return <Profile />;
-      case 'preferences':
-        return <Preferences />;
-      default:
-        return <AccountManagement />;
-    }
-  };
+  // Profile power: one star for each thing that makes the account feel yours.
+  const steps = [
+    { id: 'photo', label: 'A photo', done: Boolean(user.avatar_url), tab: 'me' },
+    { id: 'school', label: 'Your school', done: Boolean(user.school_name), tab: 'school' },
+    { id: 'interests', label: '3 things you love', done: (user.interests?.length || 0) >= 3, tab: 'me' },
+    hasPin ? { id: 'pin', label: 'PIN', done: true, tab: 'pin' } : null,
+  ].filter(Boolean);
+  const doneCount = steps.filter((s) => s.done).length;
+  const power = Math.round((doneCount / steps.length) * 100);
+  const nextStep = steps.find((step) => !step.done) || null;
+  const firstName = (user.full_name || '').trim().split(/\s+/)[0] || 'there';
+
+  const content = {
+    me: <Profile />,
+    school: <SchoolAndClass />,
+    pin: <PinSettings />,
+    looks: <Preferences />,
+    account: <AccountManagement />,
+  }[activeTab];
 
   return (
-    <div className="settings-container">
+    <div className="st-page">
       <ConfettiOverlay active={confettiActive} mode="fireworks" onDone={() => setConfettiActive(false)} />
-      <div className="settings-header">
-        <span className="settings-header-icon"><FiSettings /></span>
-        <h1>Settings</h1>
-        <p className="settings-subtitle">Control center</p>
-      </div>
 
-      <div className="settings-content">
-        <div className="settings-sidebar">
-          <div className="user-info">
-            <button
-              type="button"
-              className="user-avatar user-avatar--clickable"
-              onClick={() => handleTabChange('profile')}
-              title="Edit profile photo"
-            >
-              <UserAvatar
-                src={user.avatar_url}
-                name={user.full_name}
-                fallbackClassName="avatar-fallback"
-              />
-            </button>
-            <div className="user-details">
-              <h3>{user.full_name}</h3>
-              <p className="user-email">{displayContact || 'No contact added'}</p>
-              <p className="user-plan">Contribution plan: {toDisplayName(user.current_plan || user.subscription?.plan?.name || 'Basic Student')}</p>
-            </div>
-          </div>
-
-          <div className="settings-tabs">
-            {tabs.map(tab => (
-              <button
-                key={tab.id}
-                className={`settings-tab ${activeTab === tab.id ? 'active' : ''}`}
-                onClick={() => handleTabChange(tab.id)}
-                type="button"
-                title={tab.label}
-                aria-label={tab.label}
-              >
-                <span className="tab-icon">{tab.icon}</span>
-                <span className="tab-label">{tab.label}</span>
-              </button>
-            ))}
+      <section className="st-hero">
+        <button type="button" className="st-hero__avatar" onClick={() => openTab('me')} title="Change your photo">
+          <UserAvatar src={user.avatar_url} name={user.full_name} fallbackClassName="st-photo__fallback" />
+        </button>
+        <div className="st-hero__text">
+          <h1>Hi, {firstName}! 👋</h1>
+          <div className="st-hero__tags">
+            {user.learner_id ? <span className="st-tag st-tag--id">🆔 {user.learner_id.toUpperCase()}</span> : null}
+            {user.class_level ? <span className="st-tag">🎒 {getClassLabel(user.class_level)}</span> : null}
+            {user.school_name
+              ? <span className="st-tag st-tag--school" title={user.school_name}>🏫 {user.school_name}</span>
+              : <button type="button" className="st-tag st-tag--add" onClick={() => openTab('school')}>🏫 Add your school</button>}
           </div>
         </div>
+        {/* Profile power only while something is missing: one button, one next step. */}
+        {nextStep ? (
+          <button
+            type="button"
+            className="st-power st-power--slim"
+            onClick={() => openTab(nextStep.tab)}
+            aria-label={`Profile power ${power}%. Add ${nextStep.label.toLowerCase()}`}
+          >
+            <span className="st-power__label" aria-hidden="true">⚡ Profile power <strong>{power}%</strong></span>
+            <span className="st-power__track" aria-hidden="true"><span style={{ width: `${power}%` }} /></span>
+            <span className="st-power__step" aria-hidden="true">＋ Add {nextStep.label.toLowerCase()}</span>
+          </button>
+        ) : null}
+      </section>
 
-        <div className="settings-main">
-          {renderContent()}
-        </div>
-      </div>
+      <nav className="st-tabs" aria-label="Settings sections" ref={tabsRef}>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={`st-tab st-tab--${tab.tone}${activeTab === tab.id ? ' is-active' : ''}`}
+            aria-current={activeTab === tab.id ? 'page' : undefined}
+            onClick={() => openTab(tab.id)}
+          >
+            <span className="st-tab__emoji" aria-hidden="true">{tab.emoji}</span>
+            <span className="st-tab__label">{tab.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <div className="st-body">{content}</div>
     </div>
   );
 }

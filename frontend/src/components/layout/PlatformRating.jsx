@@ -19,7 +19,7 @@ const OPTIONS = [
   { label: 'Love it!', Icon: MdSentimentVerySatisfied, tone: 'blue' },
 ];
 // Reasons to tap, matched to the mood of the rating.
-const LIKES = ['Fun lessons', 'Easy to use', 'Helps with exams', 'The Bee', 'Arena games', 'Clear explanations'];
+const LIKES = ['Fun lessons', 'Easy to use', 'Helps with exams', 'Learnda Bee', 'Arena games', 'Clear explanations'];
 const FIXES = ['Hard to use', 'Too slow', 'Lessons are confusing', 'Not enough lessons', 'Too many errors', 'Hard to read'];
 const MAX_REASONS = 3;
 const STORAGE_KEY = 'learnda-platform-rating';
@@ -167,16 +167,20 @@ export default function PlatformRating() {
               <span className={error ? 'is-error' : ''} role={error ? 'alert' : undefined}>{error || `Pick up to ${MAX_REASONS}, if you like`}</span>
             </p>
           </div>
-          <div className="platform-rating__chips">
-            {reasonList.map((reason) => (
-              <button key={reason} type="button" className={`platform-rating__chip${reasons.includes(reason) ? ' is-on' : ''}`} aria-pressed={reasons.includes(reason)} onClick={() => toggleReason(reason)}>
-                {reason}
-              </button>
-            ))}
+          {/* Reasons and the send button share one row, so this step is no
+              taller than the faces and the card keeps one height. */}
+          <div className="platform-rating__send-row">
+            <div className="platform-rating__chips">
+              {reasonList.map((reason) => (
+                <button key={reason} type="button" className={`platform-rating__chip${reasons.includes(reason) ? ' is-on' : ''}`} aria-pressed={reasons.includes(reason)} onClick={() => toggleReason(reason)}>
+                  {reason}
+                </button>
+              ))}
+            </div>
+            <button className="platform-rating__submit" type="submit" disabled={sending || view !== 'reasons'} aria-label={sending ? 'Sending rating' : 'Send rating'}>
+              <FiSend aria-hidden="true" /> {sending ? '…' : 'Send'}
+            </button>
           </div>
-          <button className="platform-rating__submit" type="submit" disabled={sending || view !== 'reasons'}>
-            <FiSend aria-hidden="true" /> {sending ? 'Sending…' : 'Send rating'}
-          </button>
         </fieldset>
 
         <div className="platform-rating__view platform-rating__view--thanks" role="status" aria-hidden={view !== 'thanks'}>

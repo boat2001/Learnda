@@ -48,7 +48,6 @@ export default function VisitsSection({ period }) {
   }
 
   const visitSeries = visits?.visit_series || [];
-  const totalVisits    = visits?.total_visits ?? 0;
   const registeredTotal = visitSeries.reduce((s, r) => s + (r.users || 0), 0);
   const guestTotal      = visitSeries.reduce((s, r) => s + (r.guests || 0), 0);
   const visitorTotal    = registeredTotal + guestTotal || 1;

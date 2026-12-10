@@ -90,6 +90,65 @@
 
 [data-theme='dark'] .simple-page-header::after { opacity: 0.6; }
 
+/* ---------- The Bee in the header (children's pages) ---------- */
+.simple-page-header__bee {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  animation: page-header-bee 3s ease-in-out infinite;
+}
+.simple-page-header__bubble {
+  position: relative;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.simple-page-header__bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -0.42rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-top: -0.33rem;
+  background: var(--paper);
+  border-top: 2px solid var(--line);
+  border-right: 2px solid var(--line);
+  transform: rotate(45deg);
+}
+@keyframes page-header-bee { 50% { transform: translateY(-4px); } }
+
+/* ---------- Footer pages: bigger, brighter and more playful ---------- */
+.footer-page .simple-page-header {
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border: 2px solid color-mix(in srgb, var(--header-tone) 45%, var(--line));
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 62% 22%, color-mix(in srgb, var(--brand-amber) 55%, transparent) 0 4px, transparent 5px),
+    radial-gradient(circle at 74% 78%, color-mix(in srgb, var(--brand-blue) 45%, transparent) 0 3px, transparent 4px),
+    radial-gradient(circle at 54% 70%, color-mix(in srgb, var(--brand-orange) 45%, transparent) 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 30%, color-mix(in srgb, var(--brand-green) 50%, transparent) 0 4px, transparent 5px),
+    var(--surface);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--header-tone) 45%, var(--line));
+}
+.footer-page .simple-page-header::after { width: 11rem; height: 11rem; top: -4rem; right: -3rem; }
+.footer-page .simple-page-header__icon {
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1.15rem;
+  font-size: 1.7rem;
+  box-shadow: 0 4px 0 var(--header-press);
+}
+.footer-page .simple-page-header__copy h1 { font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 800; }
+.footer-page .simple-page-header__copy p { font-size: 0.98rem; font-weight: 600; }
+
 @media (max-width: 600px) {
   .simple-page-header { flex-wrap: wrap; gap: 0.75rem; padding: 0.8rem 0.85rem; }
   .simple-page-header__icon { width: 2.6rem; height: 2.6rem; font-size: 1.2rem; }
@@ -97,9 +156,20 @@
   .simple-page-header__copy h1 { font-size: 1.1rem; }
   .simple-page-header__copy p { font-size: 0.82rem; }
   .simple-page-header__actions { width: 100%; }
+  .simple-page-header--bee { padding-right: 4.2rem; }
+  .simple-page-header__bee { position: absolute; top: 0.55rem; right: 0.6rem; }
+  .simple-page-header__bee svg { width: 46px; height: 46px; }
+  .simple-page-header__bubble { display: none; }
+  .footer-page .simple-page-header { padding: 1rem 4.2rem 1rem 1rem; }
+  .footer-page .simple-page-header__icon { width: 3rem; height: 3rem; font-size: 1.45rem; }
+  .footer-page .simple-page-header__copy { flex-basis: calc(100% - 4rem); }
+}
+@media (max-width: 900px) and (min-width: 601px) {
+  .simple-page-header__bubble { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .simple-page-header__icon { transition: none; }
+  .simple-page-header__bee { animation: none; }
   .simple-page-header:hover .simple-page-header__icon { transform: rotate(-4deg); }
 }

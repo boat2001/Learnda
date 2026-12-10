@@ -1,28 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  FiActivity,
   FiAward,
-  FiBarChart2,
-  FiBookOpen,
   FiCheck,
-  FiChevronLeft,
   FiClipboard,
-  FiDownload,
-  FiEye,
-  FiFeather,
-  FiFlag,
   FiGlobe,
-  FiInfo,
   FiLock,
-  FiMessageSquare,
   FiShare2,
-  FiSmile,
-  FiStar,
-  FiTarget,
-  FiTrendingUp,
   FiUsers,
   FiX,
-  FiZap,
 } from 'react-icons/fi';
 import { FaWhatsapp, FaXTwitter, FaTelegram } from 'react-icons/fa6';
 import FormModal from '../components/common/FormModal';
@@ -31,7 +16,9 @@ import ContributionAppeal from '../components/subscription/ContributionAppeal';
 import ShareToStudyGroupModal from '../components/studyGroups/ShareToStudyGroupModal';
 import ShareToCommunityModal from '../components/community/ShareToCommunityModal';
 import { formatOrdinalRank } from '../utils/formatOrdinalRank';
-import useHeaderSheen from '../hooks/useHeaderSheen';
+import BeeAvatar from '../components/bee/BeeAvatar';
+import '../components/bee/BeeAssistant.css';
+import { Sk } from '../components/common/Skeletons';
 import { useAuth } from '../hooks/useAuth';
 import { useGamification } from '../hooks/useGamification';
 import api, { resolveUploadUrl } from '../services/api';
@@ -127,137 +114,173 @@ function compareBadgeProgression(a, b) {
   return 0;
 }
 
-function humanizeRarity(key) {
-  if (!key || typeof key !== 'string') return 'Common';
-  return key.charAt(0).toUpperCase() + key.slice(1);
-}
+// Kid-friendly names and a sticker colour for each rarity.
+const RARITY_LOOKS = {
+  common: { name: 'Everyday', emoji: '🙂' },
+  uncommon: { name: 'Special', emoji: '✨' },
+  rare: { name: 'Rare', emoji: '💎' },
+  epic: { name: 'Super rare', emoji: '🌟' },
+  legendary: { name: 'Legendary', emoji: '👑' },
+};
 
+// An emoji for each kind of badge, used when it has no picture of its own.
+const BADGE_EMOJI = {
+  first_lesson: '🎒',
+  streak: '🔥',
+  level: '🚀',
+  first_contribution: '💡',
+  perfect_quizzes: '💯',
+  lessons_per_day: '⚡',
+};
+
+const badgeEmoji = (criteria) => BADGE_EMOJI[criteria?.type] || '🏅';
+
+/** How to win a badge, in words a child can follow. */
 function formatHowToEarn(criteria) {
-  const type = criteria?.type;
   const value = Number(criteria?.value);
   const n = Number.isFinite(value) ? value : null;
-  switch (type) {
+  switch (criteria?.type) {
     case 'streak':
       return n != null
-        ? `Maintain a consecutive daily learning streak: complete a qualifying learning activity every day until you reach ${n} days in a row. Missing a day resets the streak.`
-        : 'Maintain a consecutive daily learning streak by learning at least once per day.';
+        ? `Learn something every day for ${n} days in a row. If you miss a day, the count starts again, so keep your fire going!`
+        : 'Learn something every day, without missing a day.';
     case 'level':
       return n != null
-        ? `Reach the ${RANK_NAMES[n] || `rank ${n}`} rank by earning enough total XP across lessons, practice, and other activities that award XP.`
-        : 'Reach the required rank through total XP earned.';
+        ? `Collect stars from lessons and practice until you become ${/^[aeiou]/i.test(RANK_NAMES[n] || '') ? 'an' : 'a'} ${RANK_NAMES[n] || `rank ${n} learner`}.`
+        : 'Collect stars from lessons and practice to move up the ranks.';
     case 'first_lesson':
-      return 'Complete any course lesson on Learnda. Your first completed lesson unlocks this badge.';
+      return 'Finish your very first lesson. Any lesson counts!';
     case 'first_contribution':
-      return 'Submit resources or suggestions through the contribution flow and have one submission reviewed and approved by the team.';
+      return 'Share an idea or a resource with Learnda, and have the team say yes to it.';
     case 'perfect_quizzes':
       return n != null
-        ? `Earn a perfect score on at least ${n} separate quizzes or practice checks (each completion must be flawless to count).`
-        : 'Earn perfect scores on the required number of quizzes or practice checks.';
+        ? `Get every question right in ${n} different practice sets. Take your time and check your answers!`
+        : 'Get every question right in your practice sets.';
     case 'lessons_per_day':
       return n != null
-        ? `Within a single calendar day, complete at least ${n} course lessons. Progress is counted when lessons are marked complete.`
-        : 'Complete multiple lessons within one calendar day.';
+        ? `Finish ${n} lessons in one day.`
+        : 'Finish lots of lessons in one day.';
     default:
-      return 'Keep learning, practicing, and engaging on Learnda. This badge unlocks automatically when the tracked conditions are met.';
+      return 'Keep learning and practising. This badge appears by itself when you are ready!';
   }
 }
 
-function BadgeModalHero({ badge }) {
+/**
+ * How close the learner is to a badge, when we can tell from what we know:
+ * streaks, ranks and first lessons. Others return null (no bar).
+ */
+function badgeProgress(criteria, { streak, level, lessons }) {
+  const target = Number(criteria?.value);
+  switch (criteria?.type) {
+    case 'streak':
+      return Number.isFinite(target) && target > 0 ? { have: Math.min(streak, target), need: target, unit: 'days' } : null;
+    case 'level':
+      return Number.isFinite(target) && target > 0 ? { have: Math.min(level, target), need: target, unit: 'ranks' } : null;
+    case 'first_lesson':
+      return { have: Math.min(lessons, 1), need: 1, unit: 'lesson' };
+    default:
+      return null;
+  }
+}
+
+/** The medal itself: a coin with the badge's picture or emoji, on ribbons. */
+function Medal({ badge, earned, size = 'md' }) {
   const [iconFailed, setIconFailed] = useState(false);
-  const rarityColor = RARITY_COLORS[resolveBadgeRarity(badge)] || RARITY_COLORS.common;
   const iconSrc = badge.icon_url ? resolveUploadUrl(badge.icon_url) : '';
   return (
-    <div className="pg-badge-modal__hero" style={{ '--badge-color': rarityColor }}>
-      <div className="pg-badge-modal__hero-ring" aria-hidden="true" />
-      <div className="pg-badge-modal__hero-icon">
-        {iconSrc && !iconFailed ? (
-          <img
-            src={iconSrc}
-            alt=""
-            loading="eager"
-            decoding="async"
-            onError={() => setIconFailed(true)}
-          />
-        ) : (
-          <FiAward aria-hidden="true" />
-        )}
-      </div>
-    </div>
+    <span className={`pgb-medal pgb-medal--${size}${earned ? ' is-earned' : ' is-locked'}`} aria-hidden="true">
+      <span className="pgb-medal__ribbon pgb-medal__ribbon--left" />
+      <span className="pgb-medal__ribbon pgb-medal__ribbon--right" />
+      <span className="pgb-medal__coin">
+        {iconSrc && !iconFailed
+          ? <img src={iconSrc} alt="" loading="lazy" decoding="async" onError={() => setIconFailed(true)} />
+          : <span className="pgb-medal__emoji">{badgeEmoji(parseBadgeCriteria(badge))}</span>}
+      </span>
+      {!earned && <span className="pgb-medal__lock">🔒</span>}
+    </span>
+  );
+}
+
+function ProgressBar({ progress, small }) {
+  if (!progress) return null;
+  const pct = Math.round((progress.have / progress.need) * 100);
+  return (
+    <span className={`pgb-progress${small ? ' pgb-progress--small' : ''}`}>
+      <span className="pgb-progress__track"><span className="pgb-progress__fill" style={{ width: `${pct}%` }} /></span>
+      <span className="pgb-progress__text">{progress.have}/{progress.need}{small ? '' : ` ${progress.unit}`}</span>
+    </span>
   );
 }
 
 function BadgeDetailModal({ detail, onClose, displayName }) {
   const badge = detail?.badge;
-  const earned = detail?.earned;
-  const earnedAt = detail?.earnedAt;
-  const earnedDateStr = earnedAt ? formatEarnedDate(earnedAt) : '';
-
   if (!detail || !badge) return null;
 
+  const { earned, earnedAt, progress } = detail;
+  const earnedDateStr = earnedAt ? formatEarnedDate(earnedAt) : '';
   const criteria = parseBadgeCriteria(badge);
   const rarity = resolveBadgeRarity(badge);
   const rarityColor = RARITY_COLORS[rarity] || RARITY_COLORS.common;
-  const standFor = String(badge.description || '').trim()
-    || 'This badge celebrates progress on your learning journey with Learnda.';
-  const howTo = formatHowToEarn(criteria);
-  const xpReward = Number(badge.xp_reward) || 0;
+  const look = RARITY_LOOKS[rarity] || RARITY_LOOKS.common;
+  const standFor = String(badge.description || '').trim() || 'A badge for growing on your learning adventure.';
+  const bonus = Number(badge.xp_reward) || 0;
+  const left = progress ? progress.need - progress.have : null;
 
   return (
     <FormModal
       isOpen
       onClose={onClose}
       title={badge.name || 'Badge'}
-      modalClassName="pg-badge-detail-modal"
-      modalStyle={{ borderTopColor: rarityColor }}
+      modalClassName={`pg-badge-detail-modal pgb-modal${earned ? ' is-earned' : ' is-locked'}`}
+      modalStyle={{ '--badge-rarity': rarityColor }}
     >
-      <div className="pg-badge-modal" style={{ '--badge-rarity': rarityColor }}>
-        <BadgeModalHero badge={badge} />
-        <div className="pg-badge-modal__pills">
-          <span className="pg-badge-modal__pill pg-badge-modal__pill--rarity" style={{ '--pill-accent': rarityColor }}>
-            {humanizeRarity(rarity)}
-          </span>
-          {earned ? (
-            <span className="pg-badge-modal__pill pg-badge-modal__pill--earned">
-              <FiCheck aria-hidden="true" />
-              {earnedDateStr ? `Earned ${earnedDateStr}` : 'Earned'}
-            </span>
-          ) : (
-            <span className="pg-badge-modal__pill pg-badge-modal__pill--locked">
-              <FiLock aria-hidden="true" />
-              Not earned yet
+      <div className="pgb-modal__body">
+        <div className="pgb-modal__stage">
+          {earned && (
+            <span className="pgb-confetti" aria-hidden="true">
+              {Array.from({ length: 14 }, (_, i) => (
+                <i key={i} style={{ '--x': `${(i % 7) * 15 - 45}%`, '--d': `${i * 70}ms`, '--c': `var(--brand-${['amber', 'orange', 'blue', 'green'][i % 4]})` }} />
+              ))}
             </span>
           )}
+          <Medal badge={badge} earned={earned} size="lg" />
+        </div>
+
+        <div className="pgb-modal__tags">
+          <span className="pgb-tag pgb-tag--rarity"><span aria-hidden="true">{look.emoji}</span>{look.name}</span>
+          {earned
+            ? <span className="pgb-tag pgb-tag--won"><FiCheck aria-hidden="true" />{earnedDateStr ? `Won ${earnedDateStr}` : 'Won!'}</span>
+            : <span className="pgb-tag pgb-tag--locked"><FiLock aria-hidden="true" />Not won yet</span>}
         </div>
 
         {earned ? (
-          <div className="pg-badge-modal__recipient">
-            <span className="pg-badge-modal__recipient-label">Awarded to</span>
-            <span className="pg-badge-modal__recipient-name">{displayName}</span>
+          <div className="pgb-ribbon">
+            <span className="pgb-ribbon__label">Proudly won by</span>
+            <strong className="pgb-ribbon__name">{displayName}</strong>
+            <span className="pgb-ribbon__cheer">You did it! 🎉</span>
           </div>
-        ) : null}
+        ) : (
+          <div className="pgb-cheer">
+            <span className="pgb-cheer__bee" aria-hidden="true"><BeeAvatar size={56} mood="speaking" /></span>
+            <div className="pgb-cheer__bubble">
+              <strong>{left != null && left > 0 ? `Only ${left} ${left === 1 ? progress.unit.replace(/s$/, '') : progress.unit} to go!` : 'You can win this one!'}</strong>
+              {progress && <ProgressBar progress={progress} />}
+            </div>
+          </div>
+        )}
 
-        <section className="pg-badge-modal__block">
-          <h3 className="pg-badge-modal__block-title">
-            <FiAward aria-hidden="true" />
-            What it stands for
-          </h3>
-          <p className="pg-badge-modal__copy">{standFor}</p>
+        <section className="pgb-block pgb-block--what">
+          <h3><span aria-hidden="true">🌟</span> What it means</h3>
+          <p>{standFor}</p>
         </section>
-        <section className="pg-badge-modal__block">
-          <h3 className="pg-badge-modal__block-title">
-            <FiTarget aria-hidden="true" />
-            How to earn it
-          </h3>
-          <p className="pg-badge-modal__copy">{howTo}</p>
+        <section className="pgb-block pgb-block--how">
+          <h3><span aria-hidden="true">🎯</span> {earned ? 'How you won it' : 'How to win it'}</h3>
+          <p>{formatHowToEarn(criteria)}</p>
         </section>
-        {xpReward > 0 && (
-          <p className="pg-badge-modal__xp">
-            <FiZap aria-hidden="true" />
-            <span>
-              <strong>{xpReward.toLocaleString()} bonus XP</strong>
-              {' '}
-              when you unlock this badge.
-            </span>
+        {bonus > 0 && (
+          <p className="pgb-bonus">
+            <span aria-hidden="true">⭐</span>
+            <span>{earned ? 'You got' : 'Win it and get'} <strong>{bonus.toLocaleString()} bonus {bonus === 1 ? 'star' : 'stars'}</strong>{earned ? ' for this badge!' : '!'}</span>
           </p>
         )}
       </div>
@@ -266,193 +289,53 @@ function BadgeDetailModal({ detail, onClose, displayName }) {
 }
 
 // ── sub-components ────────────────────────────────────────────────────────────
-function XpLevelBar({
-  xp,
-  level,
-  serverProgressPct,
-  serverXpInCurrentLevel,
-  serverXpForNextLevel,
-}) {
-  const band = Number(serverXpForNextLevel);
-  const inBand = Number(serverXpInCurrentLevel);
-  const srvPct = Number(serverProgressPct);
-  const hasServerBand = Number.isFinite(band) && band > 0 && Number.isFinite(srvPct);
-  const pct = hasServerBand
-    ? Math.min(100, Math.max(0, Math.round(srvPct)))
-    : levelProgress(xp, level);
-  const color = RANK_COLORS[level] || '#6366f1';
-  const name = RANK_NAMES[level] || 'Unknown';
-  const remaining = hasServerBand
-    ? Math.max(0, band - (Number.isFinite(inBand) ? inBand : 0))
-    : Math.max(0, xpNextLevel(level) - xp);
-  const atMaxLevel = level >= 10;
+const STREAK_GOALS = [3, 7, 14, 21, 30, 60, 100];
 
-  return (
-    <div className="pg-xp-card">
-      <div className="pg-xp-card__level" style={{ '--lv-color': color }}>
-        <span className="pg-xp-card__level-num">{name.charAt(0)}</span>
-      </div>
-      <div className="pg-xp-card__info">
-        <div className="pg-xp-card__header">
-          <div className="pg-xp-card__name-block">
-            <span className="pg-xp-card__rank-label">Rank</span>
-            <span className="pg-xp-card__name" style={{ color }}>{name}</span>
-          </div>
-          {!atMaxLevel && (
-            <span className="pg-xp-card__next-lv">
-              → {RANK_NAMES[level + 1]}
-            </span>
-          )}
-        </div>
-        <div
-          className="pg-xp-card__bar-wrap"
-          role="progressbar"
-          aria-valuenow={pct}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-label={`Rank progress: ${pct}%`}
-        >
-          <div className="pg-xp-card__bar" style={{ '--pct': `${pct}%`, '--lv-color': color }} />
-        </div>
-        <div className="pg-xp-card__meta">
-          <span>{xp.toLocaleString()} XP</span>
-          {!atMaxLevel ? (
-            <span>{remaining.toLocaleString()} XP to {RANK_NAMES[level + 1]}</span>
-          ) : (
-            <span>Max rank reached!</span>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
+const articleFor = (word) => (/^[aeiou]/i.test(word) ? 'an' : 'a');
 
-function StatCard({ icon, label, value, tooltip, color, onActivate }) {
-  const valueText = typeof value === 'number' ? value.toLocaleString() : value;
+/** One big number on a coloured sticker; a button when it opens something. */
+function NumberSticker({ emoji, value, label, tone, onClick }) {
   const body = (
     <>
-      <div className="pg-stat__icon" style={color ? { '--stat-color': color } : {}}>
-        {icon}
-      </div>
-      <div className="pg-stat__body">
-        <div className="pg-stat__value">{valueText}</div>
-        <div className="pg-stat__label">{label}</div>
-      </div>
+      <span className="pgx-sticker__emoji" aria-hidden="true">{emoji}</span>
+      <strong>{typeof value === 'number' ? value.toLocaleString() : value}</strong>
+      <span>{label}</span>
     </>
   );
-  if (onActivate) {
-    return (
-      <button
-        type="button"
-        className={`pg-stat pg-stat--actionable${tooltip ? ' pg-stat--tipped' : ''}`}
-        title={tooltip || undefined}
-        onClick={onActivate}
-      >
-        {body}
-      </button>
-    );
-  }
   return (
-    <div className={`pg-stat${tooltip ? ' pg-stat--tipped' : ''}`} title={tooltip || undefined}>
-      {body}
-    </div>
+    <li className={`pgx-sticker pgx-tone--${tone}`}>
+      {onClick ? <button type="button" className="pgx-sticker__inner" onClick={onClick}>{body}</button> : <div className="pgx-sticker__inner">{body}</div>}
+    </li>
   );
 }
 
-function StatGroup({ title, children }) {
-  return (
-    <div className="pg-stat-group">
-      <h2 className="pg-stat-group__title">{title}</h2>
-      <div className="pg-stats-grid">{children}</div>
-    </div>
-  );
-}
-
-function StreakBar({ streak }) {
-  const milestones = [3, 7, 14, 21, 30, 60, 100];
-  const next = milestones.find((m) => m > streak) ?? null;
-  const pct = next ? Math.min(100, Math.round((streak / next) * 100)) : 100;
-
-  return (
-    <div className="pg-streak-bar">
-      <div className="pg-streak-bar__left">
-        <FiZap className="pg-streak-bar__icon" aria-hidden="true" />
-        <span className="pg-streak-bar__count">{streak}</span>
-        <span className="pg-streak-bar__label">day streak</span>
-      </div>
-      <div className="pg-streak-bar__right">
-        {next !== null ? (
-          <>
-            <div className="pg-streak-bar__track">
-              <div className="pg-streak-bar__fill" style={{ '--spct': `${pct}%` }} />
-            </div>
-            <span className="pg-streak-bar__next">{next - streak} days to {next}-day milestone</span>
-          </>
-        ) : (
-          <span className="pg-streak-bar__next">All milestones reached!</span>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function BadgeItem({ badge, earned, earnedAt, onOpenDetails }) {
-  const [iconFailed, setIconFailed] = useState(false);
+function BadgeItem({ badge, earned, earnedAt, progress, onOpenDetails }) {
   const rarity = resolveBadgeRarity(badge);
   const rarityColor = RARITY_COLORS[rarity] || RARITY_COLORS.common;
-  const iconSrc = badge.icon_url ? resolveUploadUrl(badge.icon_url) : '';
+  const look = RARITY_LOOKS[rarity] || RARITY_LOOKS.common;
   const label = badge.name || 'Badge';
   const earnedDateStr = earnedAt ? formatEarnedDate(earnedAt) : '';
 
   return (
     <button
       type="button"
-      className={`pg-badge ${earned ? 'pg-badge--earned' : 'pg-badge--locked'}`}
+      className={`pgb-card ${earned ? 'is-earned' : 'is-locked'}`}
       style={{ '--badge-rarity': rarityColor }}
-      onClick={() => onOpenDetails({ badge, earned, earnedAt })}
+      onClick={() => onOpenDetails({ badge, earned, earnedAt, progress })}
       aria-haspopup="dialog"
       aria-label={
         earned
-          ? `${label}, earned${earnedDateStr ? ` on ${earnedDateStr}` : ''}. Open for details.`
-          : `${label}, not earned yet. Open for how to earn.`
+          ? `${label}, won${earnedDateStr ? ` on ${earnedDateStr}` : ''}. Open for details.`
+          : `${label}, not won yet${progress ? `, ${progress.have} of ${progress.need} ${progress.unit}` : ''}. Open to see how to win it.`
       }
     >
-      <span className="pg-badge__rarity-bar" aria-hidden="true" />
-      <span className="pg-badge__shine" aria-hidden="true" />
-      <div className="pg-badge__icon-wrap">
-        {earned ? (
-          <span className="pg-badge__earned-mark" aria-hidden="true">
-            <FiCheck />
-          </span>
-        ) : (
-          <span className="pg-badge__lock-mark" aria-hidden="true">
-            <FiLock />
-          </span>
-        )}
-        <div
-          className="pg-badge__icon"
-          style={earned ? { '--badge-color': rarityColor } : { '--badge-color': RARITY_COLORS.common }}
-        >
-          {iconSrc && !iconFailed ? (
-            <img
-              src={iconSrc}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              onError={() => setIconFailed(true)}
-            />
-          ) : (
-            <FiAward aria-hidden="true" />
-          )}
-        </div>
-      </div>
-      <div className="pg-badge__label">{label}</div>
-      {earned && earnedDateStr ? (
-        <div className="pg-badge__date">Earned {earnedDateStr}</div>
-      ) : (
-        <div className="pg-badge__locked-pill">Not earned</div>
-      )}
-      <span className="pg-badge__tap-hint">Details</span>
+      {earned && <span className="pgb-card__shine" aria-hidden="true" />}
+      <span className="pgb-card__rarity" aria-hidden="true">{look.emoji} {look.name}</span>
+      <Medal badge={badge} earned={earned} />
+      <span className="pgb-card__name">{label}</span>
+      {earned
+        ? <span className="pgb-card__won">{earnedDateStr ? `Won ${earnedDateStr}` : 'Won!'}</span>
+        : progress ? <ProgressBar progress={progress} small /> : <span className="pgb-card__todo">Not yet</span>}
     </button>
   );
 }
@@ -460,7 +343,6 @@ function BadgeItem({ badge, earned, earnedAt, onOpenDetails }) {
 // ── main page ─────────────────────────────────────────────────────────────────
 export default function Progress() {
   const { user } = useAuth();
-  const { headerSheenReady, headerSheenCycle } = useHeaderSheen();
   const firstName = useMemo(() => {
     const raw = String(user?.full_name || user?.name || 'there').trim();
     if (!raw) return 'there';
@@ -479,7 +361,6 @@ export default function Progress() {
     badges,
     earnedBadges,
     loading: gamLoading,
-    leaderboard,
     leaderboardRank,
     refreshProgress,
     refreshBadges,
@@ -635,226 +516,155 @@ export default function Progress() {
   const levelRowReady = progressSnapshot != null || !gamLoading;
   const streakRowReady = progressSnapshot != null || !gamLoading;
 
+  // The rank road: how far along the current rank, and stars still to go.
+  const hasServerBand = xpForNextLevel > 0;
+  const rankPct = Math.min(100, Math.max(0, Math.round(hasServerBand ? levelProgressPct : levelProgress(displayXp, displayLevel))));
+  const starsToNext = hasServerBand
+    ? Math.max(0, xpForNextLevel - xpInCurrentLevel)
+    : Math.max(0, xpNextLevel(displayLevel) - displayXp);
+  const atMaxRank = displayLevel >= RANK_NAMES.length - 1;
+  const rankName = RANK_NAMES[displayLevel] || RANK_NAMES[1];
+  const nextRankName = RANK_NAMES[displayLevel + 1] || rankName;
+  const rankColor = RANK_COLORS[displayLevel] || RANK_COLORS[1];
+  const nextStreakGoal = STREAK_GOALS.find((goal) => goal > displayStreak) ?? null;
+
+  const cheer = displayStreak >= 3
+    ? `You are on fire, ${firstName}!`
+    : totalLessons > 0
+      ? `Great work, ${firstName}!`
+      : `Let’s get started, ${firstName}!`;
+
   return (
-    <div className={`learn-redesign pls-page pg-page ${headerSheenReady ? 'page-header-sheen-ready' : ''}`}>
+    <div className="learn-redesign pls-page pg-page pgx-page">
       <ConfettiOverlay active={pgConfettiActive} mode="fireworks" onDone={() => setPgConfettiActive(false)} />
       <div className={`pg-progress-layout ${leaderboardOpen ? 'pg-progress-layout--open' : ''}`}>
         <div className="pg-progress-main">
-          <section className="pls-dashboard-header pg-dashboard-header">
-            <div className="pls-dashboard-header-main">
-              <div className="pg-dashboard-header-title-row">
-                <h1 className="header-sheen-copy" key={`pg-header-title-${headerSheenCycle}`}>My Progress</h1>
-                <button
-                  type="button"
-                  className={`pg-lb-header-toggle pg-lb-header-toggle--in-title${leaderboardOpen ? ' pg-lb-header-toggle--open' : ''}`}
-                  onClick={() => setLeaderboardOpen((o) => !o)}
-                  aria-expanded={leaderboardOpen}
-                  aria-controls="pg-leaderboard-drawer"
-                  title={leaderboardOpen ? 'Close leaderboard' : 'Open leaderboard'}
-                >
-                  <FiChevronLeft aria-hidden />
-                  <span className="visually-hidden">
-                    {leaderboardOpen ? 'Close leaderboard' : 'Open leaderboard'}
-                  </span>
-                </button>
-              </div>
-              <p className="pls-dashboard-tagline header-sheen-copy" key={`pg-header-tagline-${headerSheenCycle}`}>
-                Your stats, streak, and badges in one place.
-              </p>
+          {/* The Bee cheers the learner on, with their rank, stars and streak */}
+          <section className="pgx-hero" aria-label="My progress">
+            <span className="pgx-hero__bee" aria-hidden="true"><BeeAvatar size={92} mood="speaking" /></span>
+            <div className="pgx-hero__copy">
+              <p className="pgx-hero__cheer">{cheer}</p>
+              <h1 className="pgx-hero__title">My Progress</h1>
+              <ul className="pgx-hero__chips" aria-label="At a glance">
+                <li className="pgx-chip" style={{ '--chip': rankColor }}><span aria-hidden="true">🏅</span>{rankName}</li>
+                <li className="pgx-chip pgx-chip--stars"><span aria-hidden="true">⭐</span>{displayXp.toLocaleString()} {displayXp === 1 ? 'star' : 'stars'}</li>
+                <li className="pgx-chip pgx-chip--streak"><span aria-hidden="true">🔥</span>{displayStreak} {displayStreak === 1 ? 'day' : 'days'} in a row</li>
+              </ul>
             </div>
-            <div className="pls-dashboard-header-meta">
-              <div className="pls-meta-row pls-meta-inline pg-dashboard-header-meta-row">
-                <span
-                  className="pls-meta-pill header-sheen-copy"
-                  key={`pg-pill-level-${headerSheenCycle}`}
-                  style={{ '--pill-accent': RANK_COLORS[displayLevel] || '#6366f1' }}
-                >
-                  <span className="pg-pill-rank-prefix">Rank</span>{RANK_NAMES[displayLevel] || 'Newcomer'}
-                </span>
-                <span className="pls-meta-pill header-sheen-copy" key={`pg-pill-xp-${headerSheenCycle}`}>
-                  {displayXp.toLocaleString()} XP
-                </span>
-                <span className="pls-meta-pill header-sheen-copy" key={`pg-pill-streak-${headerSheenCycle}`}>
-                  <FiZap aria-hidden="true" style={{ marginRight: '0.25rem', verticalAlign: 'middle' }} />
-                  {displayStreak} day{displayStreak === 1 ? '' : 's'} streak
-                </span>
-                <button
-                  type="button"
-                  className="pls-meta-pill header-sheen-copy pg-lb-rank-pill"
-                  key={`pg-pill-rank-${headerSheenCycle}`}
-                  onClick={openLeaderboard}
-                  title={rankSub}
-                >
-                  <FiTrendingUp className="pg-lb-rank-pill__icon" aria-hidden />
-                  <span aria-hidden>{rankLabel}</span>
-                  <span className="visually-hidden">Leaderboard rank {rankLabel}</span>
-                </button>
-                <button
-                  type="button"
-                  className={`pg-lb-header-toggle pg-lb-header-toggle--in-meta${leaderboardOpen ? ' pg-lb-header-toggle--open' : ''}`}
-                  onClick={() => setLeaderboardOpen((o) => !o)}
-                  aria-expanded={leaderboardOpen}
-                  aria-controls="pg-leaderboard-drawer"
-                  title={leaderboardOpen ? 'Close leaderboard' : 'Open leaderboard'}
-                >
-                  <FiChevronLeft aria-hidden />
-                  <span className="visually-hidden">
-                    {leaderboardOpen ? 'Close leaderboard' : 'Open leaderboard'}
-                  </span>
-                </button>
-              </div>
-            </div>
+            <button
+              type="button"
+              className={`pgx-board${leaderboardOpen ? ' is-open' : ''}`}
+              onClick={() => setLeaderboardOpen((open) => !open)}
+              aria-expanded={leaderboardOpen}
+              aria-controls="pg-leaderboard-drawer"
+              title={rankSub}
+            >
+              <span className="pgx-board__cup" aria-hidden="true">🏆</span>
+              <span className="pgx-board__copy">
+                <span>Leaderboard</span>
+                <strong>{rankLabel}</strong>
+              </span>
+            </button>
           </section>
 
-      <section className="pg-section pg-level-streak-section" aria-label="Rank and streak">
-        <div className="pg-level-streak-row">
-          <div className="pg-level-streak-row__cell">
+          {/* Rank journey: every rank as a stepping stone */}
+          <section className="pgx-card pgx-journey" aria-labelledby="pgx-journey-title">
+            <div className="pgx-card__head">
+              <h2 id="pgx-journey-title">My rank journey</h2>
+              {levelRowReady && (
+                <span className="pgx-card__note">
+                  {atMaxRank ? 'You reached the top! 🎉' : `⭐ ${starsToNext.toLocaleString()} more ${starsToNext === 1 ? 'star' : 'stars'} to become ${articleFor(nextRankName)} ${nextRankName}!`}
+                </span>
+              )}
+            </div>
             {!levelRowReady ? (
-              <div className="pg-shimmer pg-shimmer--bar" />
+              <Sk w="100%" h="5.5rem" />
             ) : (
-              <XpLevelBar
-                xp={displayXp}
-                level={displayLevel}
-                serverProgressPct={progressSnapshot?.progress_percentage ?? progressSnapshot?.progressPercentage}
-                serverXpInCurrentLevel={progressSnapshot?.xp_in_current_level}
-                serverXpForNextLevel={progressSnapshot?.xp_for_next_level}
-              />
+              <>
+                <ol className="pgx-stones">
+                  {RANK_NAMES.slice(1).map((name, index) => {
+                    const rank = index + 1;
+                    const state = rank < displayLevel ? 'done' : rank === displayLevel ? 'now' : 'soon';
+                    return (
+                      <li key={name} className={`pgx-stone is-${state}`} style={{ '--stone': RANK_COLORS[rank] }} aria-current={state === 'now' ? 'step' : undefined}>
+                        <span className="pgx-stone__dot" aria-hidden="true">{state === 'done' ? '✓' : state === 'now' ? '★' : rank}</span>
+                        <span className="pgx-stone__name">{name}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
+                {!atMaxRank && (
+                  <div className="pgx-bar" role="progressbar" aria-valuenow={rankPct} aria-valuemin={0} aria-valuemax={100} aria-label={`On the way to ${nextRankName}: ${rankPct}%`}>
+                    <span className="pgx-bar__fill" style={{ width: `${rankPct}%`, '--fill': rankColor }} />
+                    <span className="pgx-bar__label">{rankName} → {nextRankName} · {rankPct}%</span>
+                  </div>
+                )}
+              </>
             )}
-          </div>
-          <div className="pg-level-streak-row__cell">
-            {!streakRowReady ? (
-              <div className="pg-shimmer pg-shimmer--bar" />
+          </section>
+
+          {/* Streak */}
+          <section className="pgx-card pgx-streak" aria-label="Learning streak">
+            {!streakRowReady ? <Sk w="100%" h="4rem" /> : (
+              <>
+                <div className="pgx-streak__count">
+                  <span className="pgx-streak__flame" aria-hidden="true">🔥</span>
+                  <strong>{displayStreak}</strong>
+                  <span>{displayStreak === 1 ? 'day' : 'days'} in a row</span>
+                </div>
+                <div className="pgx-streak__goal">
+                  {nextStreakGoal ? (
+                    <>
+                      <ol className="pgx-flames" aria-hidden="true">
+                        {Array.from({ length: Math.min(nextStreakGoal, 14) }, (_, i) => (
+                          <li key={i} className={i < Math.round(displayStreak / nextStreakGoal * Math.min(nextStreakGoal, 14)) ? 'is-lit' : ''} />
+                        ))}
+                      </ol>
+                      <span>{nextStreakGoal - displayStreak} more {nextStreakGoal - displayStreak === 1 ? 'day' : 'days'} to reach {nextStreakGoal} days!</span>
+                    </>
+                  ) : <span>Every streak goal reached. Amazing! 🌟</span>}
+                  <small>Learn something every day to keep your fire going.</small>
+                </div>
+              </>
+            )}
+          </section>
+
+          {/* My numbers */}
+          <section className="pgx-numbers-section" aria-labelledby="pgx-numbers-title">
+            <h2 id="pgx-numbers-title" className="pgx-title">My numbers</h2>
+            {loading ? (
+              <div className="pgx-numbers">{[1, 2, 3, 4].map((i) => <Sk key={i} w="100%" h="7.5rem" className="sk--tile" />)}</div>
             ) : (
-              <StreakBar streak={displayStreak} />
+              <ul className="pgx-numbers">
+                <NumberSticker emoji="📚" value={totalLessons} label="lessons finished" tone="blue" />
+                <NumberSticker emoji="✏️" value={totalQuizzes} label="practice sets done" tone="green" />
+                <NumberSticker emoji="🏅" value={`${earnedBadgeCount}/${progressBadges.length || 0}`} label="badges won" tone="amber" />
+                <NumberSticker emoji="🏆" value={rankLabel} label="on the leaderboard" tone="orange" onClick={openLeaderboard} />
+                {FEATURE_FLAGS.studyGroups && <NumberSticker emoji="👥" value={groupsJoined} label="study groups" tone="blue" />}
+                {FEATURE_FLAGS.community && <NumberSticker emoji="💬" value={communityPosts + communityReplies} label="posts and replies" tone="green" />}
+              </ul>
             )}
-          </div>
-        </div>
-      </section>
-
-      {loading ? (
-        <div className="pg-stats-grid pg-section">
-          {[1, 2, 3, 4].map((i) => <div key={i} className="pg-shimmer pg-shimmer--stat" />)}
-        </div>
-      ) : (
-        <StatGroup title="Standing &amp; rank">
-          <StatCard
-            icon={<FiTrendingUp />}
-            label="Leaderboard rank"
-            value={rankLabel}
-            tooltip={rankSub}
-            color="#6366f1"
-            onActivate={openLeaderboard}
-          />
-          <StatCard
-            icon={<FiTarget />}
-            label="Rank progress"
-            value={`${Math.round(levelProgressPct)}%`}
-            tooltip="How far you are through the current rank band (from your saved XP on the server)."
-            color="#0891b2"
-          />
-          <StatCard
-            icon={<FiBarChart2 />}
-            label="XP this rank"
-            value={xpInCurrentLevel}
-            tooltip={
-              xpForNextLevel > 0
-                ? `XP earned within this rank so far. This rank spans ${xpForNextLevel.toLocaleString()} XP total.`
-                : undefined
-            }
-            color="#d97706"
-          />
-          <StatCard
-            icon={<FiAward />}
-            label="Badges earned"
-            value={`${earnedBadgeCount} / ${progressBadges.length || '—'}`}
-            tooltip="Badges you have unlocked out of every achievement on Learnda, including Speed Learner."
-            color="#8b5cf6"
-          />
-        </StatGroup>
-      )}
-
-      {/* Learning activity */}
-      {loading ? (
-        <div className="pg-stats-grid pg-section">
-          {[1, 2, 3, 4, 5, 6].map((i) => <div key={i} className="pg-shimmer pg-shimmer--stat" />)}
-        </div>
-      ) : (
-        <StatGroup title="Learning Activity">
-          <StatCard
-            icon={<FiFlag />}
-            label="Next rank at"
-            value={nextLevelThresholdXp > 0 ? nextLevelThresholdXp.toLocaleString() : '—'}
-            tooltip="Total cumulative XP required to reach the next rank."
-            color="#6366f1"
-          />
-          <StatCard
-            icon={<FiBookOpen />}
-            label="Lessons Completed"
-            value={totalLessons}
-            color="#0891b2"
-            tooltip="Distinct text or video lessons you have marked complete (from your completion history)."
-          />
-          <StatCard
-            icon={<FiClipboard />}
-            label="Practice Quizzes"
-            value={totalQuizzes}
-            color="#2b62c4"
-            tooltip="Distinct quizzes and past-paper items you have marked complete (from your completion history)."
-          />
-          <StatCard
-            icon={<FiEye />}
-            label="Files Viewed"
-            value={filesViewed}
-            color="#7c3aed"
-            tooltip="Content views (lessons, materials, etc.) plus resource library file previews you opened while signed in."
-          />
-          <StatCard
-            icon={<FiDownload />}
-            label="Files Downloaded"
-            value={filesDownloaded}
-            color="#fab82c"
-            tooltip="Content saves or bookmarks plus completed resource downloads tracked from your account."
-          />
-        </StatGroup>
-      )}
-
-      {/* Study groups */}
-      {FEATURE_FLAGS.studyGroups && (loading ? (
-        <div className="pg-stats-grid pg-section">
-          {[1, 2].map((i) => <div key={i} className="pg-shimmer pg-shimmer--stat" />)}
-        </div>
-      ) : (
-        <StatGroup title="Study Groups">
-          <StatCard icon={<FiUsers />} label="Groups Joined" value={groupsJoined} color="#8b5cf6" />
-          <StatCard
-            icon={<FiActivity />}
-            label="Activeness score"
-            value={networkActivenessScore}
-            color="#2b62c4"
-            tooltip="Combines active group memberships and study-group messages you have posted (5 points per group, 1 per message)."
-          />
-        </StatGroup>
-      ))}
-
-      {/* Community engagement */}
-      {FEATURE_FLAGS.community && (loading ? (
-        <div className="pg-stats-grid pg-section">
-          {[1, 2, 3].map((i) => <div key={i} className="pg-shimmer pg-shimmer--stat" />)}
-        </div>
-      ) : (
-        <StatGroup title="Community Engagement">
-          <StatCard icon={<FiMessageSquare />} label="Posts" value={communityPosts} color="#fab82c" />
-          <StatCard icon={<FiMessageSquare />} label="Replies" value={communityReplies} color="#f97316" />
-          <StatCard icon={<FiTrendingUp />} label="Engagement Score" value={communityScore} color="#fb6334" />
-        </StatGroup>
-      ))}
+            {!loading && (
+              <details className="pgx-grownups">
+                <summary>More numbers for grown-ups</summary>
+                <dl>
+                  <div><dt>Stars in this rank</dt><dd>{xpInCurrentLevel.toLocaleString()}{xpForNextLevel > 0 ? ` of ${xpForNextLevel.toLocaleString()}` : ''}</dd></div>
+                  <div><dt>Total stars for the next rank</dt><dd>{nextLevelThresholdXp > 0 ? nextLevelThresholdXp.toLocaleString() : '—'}</dd></div>
+                  <div><dt>Lessons and materials opened</dt><dd>{filesViewed.toLocaleString()}</dd></div>
+                  <div><dt>Saved or downloaded</dt><dd>{filesDownloaded.toLocaleString()}</dd></div>
+                  {FEATURE_FLAGS.studyGroups && <div><dt>Study group activity score</dt><dd>{networkActivenessScore.toLocaleString()}</dd></div>}
+                  {FEATURE_FLAGS.community && <div><dt>Community score</dt><dd>{communityScore.toLocaleString()}</dd></div>}
+                </dl>
+              </details>
+            )}
+          </section>
 
       {/* Badges */}
       <section className="pg-section" aria-label="Badges">
-        <div className="pg-section-title">
-          <h2>Badges</h2>
+        <div className="pg-section-title pgx-badges-head">
+          <h2 className="pgx-title">My badges</h2>
           <span className="pg-badge-count">
-            {earnedBadgeCount} / {progressBadges.length} earned
+            {earnedBadgeCount} of {progressBadges.length} won · tap one to see how to win it
           </span>
         </div>
 
@@ -870,13 +680,14 @@ export default function Progress() {
             <p>No badges available yet. Keep learning to unlock them!</p>
           </div>
         ) : (
-          <div className="pg-badge-grid">
+          <div className="pg-badge-grid pgb-grid">
             {sortedBadges.map((badge) => (
               <BadgeItem
                 key={badge.id}
                 badge={badge}
                 earned={earnedMap[String(badge.id)] != null}
                 earnedAt={earnedMap[String(badge.id)]}
+                progress={badgeProgress(parseBadgeCriteria(badge), { streak: displayStreak, level: displayLevel, lessons: totalLessons })}
                 onOpenDetails={setBadgeDetail}
               />
             ))}
@@ -1081,11 +892,7 @@ export default function Progress() {
             <ProgressLeaderboardDrawer
               open={leaderboardOpen}
               onClose={closeLeaderboard}
-              leaderboard={Array.isArray(leaderboard) ? leaderboard : []}
-              leaderboardRank={leaderboardRank}
               userId={user?.id}
-              loadingInitial={gamLoading && (!Array.isArray(leaderboard) || leaderboard.length === 0)}
-              refreshLeaderboard={refreshLeaderboard}
             />
           </aside>
         </div>

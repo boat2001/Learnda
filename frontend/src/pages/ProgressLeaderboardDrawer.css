@@ -328,3 +328,257 @@
     animation: none !important;
   }
 }
+
+/* ---------- Tabs: My class · Everyone · Arena (live) ---------- */
+.pg-lb-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; padding: .65rem 1rem 0; }
+.pg-lb-tab { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.2rem; border: 2px solid var(--line); border-radius: .75rem; background: var(--surface); color: var(--ink-soft); font: inherit; font-size: .82rem; font-weight: 800; box-shadow: 0 3px 0 var(--line); cursor: pointer; transition: transform .08s ease, box-shadow .08s ease; }
+.pg-lb-tab:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.pg-lb-tab.is-on { border-color: var(--brand-blue); background: var(--tint-blue); color: var(--ink-blue); box-shadow: 0 3px 0 var(--brand-blue); }
+.pg-lb-live { width: .5rem; height: .5rem; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 0 rgba(229, 72, 77, .6); animation: pg-lb-live 1.6s ease-out infinite; }
+@keyframes pg-lb-live { 70% { box-shadow: 0 0 0 6px rgba(229, 72, 77, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0); } }
+
+/* The six learner categories, Starter to Genius. */
+.pg-lb-ladder { list-style: none; margin: 0; padding: .65rem 1rem .5rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: .25rem; border-bottom: 1px solid var(--line); }
+.pg-lb-ladder li { display: grid; justify-items: center; gap: 2px; padding: .3rem 0; border-radius: .6rem; background: color-mix(in srgb, var(--tier-color) 10%, transparent); font-size: 1.05rem; cursor: help; }
+.pg-lb-ladder small { font-size: .58rem; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+
+.pg-lb-tier { padding: 0 .4rem; border-radius: var(--radius-full); background: color-mix(in srgb, var(--tier-color) 16%, transparent); color: var(--ink); font-weight: 800; }
+
+@media (prefers-reduced-motion: reduce) { .pg-lb-live { animation: none; } }
+
+@media (max-width: 480px) {
+  .pg-lb-tabs { padding: .5rem .75rem 0; gap: .3rem; }
+  .pg-lb-tab { min-height: 2rem; font-size: .76rem; border-radius: .65rem; }
+  .pg-lb-ladder { padding: .5rem .75rem .45rem; gap: .2rem; }
+  .pg-lb-ladder li { font-size: .9rem; padding: .25rem 0; min-width: 0; }
+  .pg-lb-ladder small { font-size: .52rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .pg-lb-stats-line { flex-wrap: wrap; row-gap: 2px; }
+}
+
+/* ═══════════════ The fun leaderboard ═══════════════
+   A trophy header, emoji tabs, a podium for the top three, sticker rows and
+   the Bee in the notes. Scoped to .pg-lb-fun so it wins over the older copies
+   of these rules in Progress.css, in light and dark. */
+.pg-lb-fun.pg-lb-drawer-inner {
+  background: var(--paper);
+  border-left: 2px solid var(--line);
+}
+
+/* Header */
+.pg-lb-fun .pg-lb-drawer-header {
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem 0.75rem;
+  border-bottom: 0;
+  background:
+    radial-gradient(circle at 78% 25%, color-mix(in srgb, var(--brand-blue) 45%, transparent) 0 3px, transparent 4px),
+    radial-gradient(circle at 64% 75%, color-mix(in srgb, var(--brand-orange) 45%, transparent) 0 3px, transparent 4px),
+    var(--tint-amber);
+}
+.pg-lb-fun .pg-lb-trophy {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: var(--brand-amber);
+  font-size: 1.7rem;
+  box-shadow: 0 3px 0 #c98a05;
+  transform: rotate(-6deg);
+  animation: pg-lb-trophy 3s ease-in-out infinite;
+}
+.pg-lb-fun .pg-lb-drawer-heading { flex: 1; min-width: 0; }
+.pg-lb-fun .pg-lb-drawer-title { font-family: var(--font-family-heading); font-size: 1.4rem; color: var(--ink); }
+.pg-lb-fun .pg-lb-drawer-sub { color: var(--ink-soft); font-size: 0.8rem; font-weight: 700; }
+.pg-lb-fun .pg-lb-drawer-close {
+  border: 2px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  color: var(--ink-soft);
+  box-shadow: 0 3px 0 var(--line);
+}
+.pg-lb-fun .pg-lb-drawer-close:hover { color: var(--ink); background: var(--surface); }
+.pg-lb-fun .pg-lb-drawer-close:active { transform: translateY(2px); box-shadow: none; }
+
+/* Tabs */
+.pg-lb-fun .pg-lb-tabs { padding-top: 0.75rem; }
+.pg-lb-fun .pg-lb-tab { border-radius: 0.9rem; font-size: 0.85rem; }
+.pg-lb-fun .pg-lb-tab.is-on { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); box-shadow: 0 3px 0 #1a4594; }
+
+/* Category ladder as little stickers */
+.pg-lb-fun .pg-lb-ladder { border-bottom: 0; }
+.pg-lb-fun .pg-lb-ladder li { border: 2px solid color-mix(in srgb, var(--tier-color) 35%, var(--line)); border-radius: 0.8rem; background: color-mix(in srgb, var(--tier-color) 12%, var(--surface)); }
+
+/* List */
+.pg-lb-fun .pg-lb-list { position: relative; padding: 0.4rem 0.8rem 1rem; }
+
+/* ---------- Podium ---------- */
+.pg-lb-fun .pg-lb-podium {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0.9rem;
+  padding: 1.6rem 0.25rem 0;
+  border-radius: 1.3rem;
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--brand-amber) 22%, transparent), transparent 70%);
+}
+.pg-lb-fun .pg-lb-step {
+  --step: var(--brand-blue);
+  --step-h: 3.4rem;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  min-width: 0;
+  text-align: center;
+  animation: pg-lb-rise 600ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+.pg-lb-fun .pg-lb-step--1 { --step: var(--brand-amber); --step-h: 4.8rem; animation-delay: 240ms; }
+.pg-lb-fun .pg-lb-step--2 { --step: #9aa7b8; --step-h: 3.8rem; animation-delay: 80ms; }
+.pg-lb-fun .pg-lb-step--3 { --step: var(--brand-orange); --step-h: 3rem; animation-delay: 160ms; }
+.pg-lb-fun .pg-lb-crown {
+  position: absolute;
+  top: -1.45rem;
+  left: 50%;
+  font-size: 1.5rem;
+  transform: translateX(-50%) rotate(-10deg);
+  animation: pg-lb-crown 2.4s ease-in-out infinite;
+}
+.pg-lb-fun .pg-lb-step__avatar {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  border: 3px solid var(--step);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--step) 60%, #000);
+}
+.pg-lb-fun .pg-lb-step--1 .pg-lb-step__avatar { width: 3.8rem; height: 3.8rem; }
+.pg-lb-fun .pg-lb-step__avatar img,
+.pg-lb-fun .pg-lb-step__avatar > * { width: 100%; height: 100%; object-fit: cover; }
+.pg-lb-fun .pg-lb-step__name {
+  max-width: 100%;
+  margin-top: 0.25rem;
+  font-family: var(--font-family-heading);
+  font-size: 0.9rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pg-lb-fun .pg-lb-step.is-you .pg-lb-step__name { color: var(--ink-blue); }
+.pg-lb-fun .pg-lb-step__score { font-size: 0.75rem; font-weight: 800; color: var(--ink-soft); }
+.pg-lb-fun .pg-lb-step__block {
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  height: var(--step-h);
+  margin-top: 0.3rem;
+  padding-top: 0.35rem;
+  border-radius: 0.8rem 0.8rem 0.3rem 0.3rem;
+  background: linear-gradient(var(--step), color-mix(in srgb, var(--step) 75%, #000));
+  font-size: 1.5rem;
+  box-shadow: inset 0 3px 0 color-mix(in srgb, #fff 35%, transparent);
+}
+.pg-lb-fun .pg-lb-step.is-you .pg-lb-step__block { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
+
+/* ---------- Rows ---------- */
+.pg-lb-fun .pg-lb-row {
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 3px 0 var(--line);
+}
+.pg-lb-fun .pg-lb-row--you {
+  border-color: var(--brand-blue);
+  background: var(--tint-blue);
+  box-shadow: 0 3px 0 var(--brand-blue);
+}
+.pg-lb-fun .pg-lb-rank { width: 2.3rem; }
+.pg-lb-fun .pg-lb-rank__num {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--ink-soft);
+  font-family: var(--font-family-heading);
+  font-size: 0.9rem;
+}
+.pg-lb-fun .pg-lb-row--you .pg-lb-rank__num { background: var(--brand-blue); color: #fff; }
+.pg-lb-fun .pg-lb-medal { font-size: 1.6rem; }
+.pg-lb-fun .pg-lb-avatar { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--tint-blue); color: var(--ink-blue); }
+.pg-lb-fun .pg-lb-user-meta { flex: 1; }
+.pg-lb-fun .pg-lb-name { color: var(--ink); font-size: 0.92rem; }
+.pg-lb-fun .pg-lb-name__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pg-lb-fun .pg-lb-you {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--brand-blue);
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+}
+.pg-lb-fun .pg-lb-stats-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; color: var(--ink-soft); font-size: 0.74rem; }
+.pg-lb-fun .pg-lb-score {
+  flex: none;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--tint-amber);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Moving up or down flashes the row */
+.pg-lb-fun .pg-lb-row--moved-up { animation: pg-lb-up 0.9s ease-out; }
+.pg-lb-fun .pg-lb-row--moved-down { animation: pg-lb-down 0.9s ease-out; }
+
+/* Skeleton rows */
+.pg-lb-fun .pg-lb-row--skeleton { background: var(--surface); }
+.pg-lb-fun .pg-lb-skel-rank,
+.pg-lb-fun .pg-lb-skel-avatar,
+.pg-lb-fun .pg-lb-skel-text {
+  background: linear-gradient(90deg, var(--surface-sunken) 25%, var(--surface) 50%, var(--surface-sunken) 75%);
+  background-size: 200% 100%;
+}
+.pg-lb-fun .pg-lb-skel-rank, .pg-lb-fun .pg-lb-skel-avatar { border-radius: 50%; width: 2.2rem; height: 2.2rem; }
+
+/* Notes from the Bee */
+.pg-lb-fun .pg-lb-footnote--bee {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 0.8rem 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid color-mix(in srgb, var(--brand-amber) 55%, var(--line));
+  border-radius: 1.1rem;
+  background: var(--tint-amber);
+  color: var(--ink);
+  font-weight: 600;
+}
+.pg-lb-fun .pg-lb-footnote__bee { flex: none; animation: pg-lb-bee 3s ease-in-out infinite; }
+
+@keyframes pg-lb-trophy { 50% { transform: rotate(6deg) scale(1.06); } }
+@keyframes pg-lb-crown { 50% { transform: translateX(-50%) translateY(-3px) rotate(8deg); } }
+@keyframes pg-lb-rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes pg-lb-bee { 50% { transform: translateY(-4px) rotate(-4deg); } }
+@keyframes pg-lb-up {
+  0% { transform: translateX(-4px); background: var(--tint-green); border-color: var(--brand-green); }
+}
+@keyframes pg-lb-down {
+  0% { transform: translateX(4px); background: var(--tint-orange); border-color: var(--brand-orange); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-lb-fun .pg-lb-trophy, .pg-lb-fun .pg-lb-crown, .pg-lb-fun .pg-lb-step, .pg-lb-fun .pg-lb-footnote__bee,
+  .pg-lb-fun .pg-lb-row--moved-up, .pg-lb-fun .pg-lb-row--moved-down { animation: none; }
+}

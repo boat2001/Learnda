@@ -46,7 +46,7 @@ export function useVoiceInput({ onFinal }) {
         return;
       }
       if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-        setError('Allow the microphone to talk to the Bee.');
+        setError('Allow the microphone to talk to Learnda Bee.');
       } else if (event.error === 'no-speech') {
         setError("I didn't hear anything. Tap the mic and try again.");
       } else if (event.error !== 'aborted') {

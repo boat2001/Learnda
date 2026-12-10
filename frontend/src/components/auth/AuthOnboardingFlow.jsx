@@ -12,10 +12,6 @@ import {
 } from '../../utils/registrationDraft';
 import OnboardingContent from './AuthOnboardingFlow/OnboardingContent';
 import ContributionAppeal from '../subscription/ContributionAppeal';
-import {
-  getProgramCategoryCode,
-  buildIndexNumberExample,
-} from '../../utils/studentIdentity';
 import './Auth.css';
 
 const STEP_SEQUENCE = [
@@ -57,7 +53,7 @@ const AUTO_RENEW_FIELDS = [
 ];
 const DURATION_FIELDS = ['duration_months', 'durationMonths', 'billing_months', 'billingMonths'];
 const PLAN_DESCRIPTION_OVERRIDES = {
-  'Serious Student': 'Unlock all core course content, more downloads, and full access to study groups.',
+  'Serious Student': 'Unlock all core course content and more downloads.',
   'Master Student': 'Everything Learnda offers — core and elective courses, unlimited downloads, all features.',
   'Basic Student': 'Access notes, past questions, and resources — free, always. Upgrade when you need more.',
 };
@@ -279,7 +275,6 @@ export default function AuthOnboardingFlow({
   const [plans, setPlans] = useState([]);
   const [plansLoading, setPlansLoading] = useState(false);
   const [processingPlanId, setProcessingPlanId] = useState(null);
-  const [avatarFile, setAvatarFile] = useState(null);
   const [avatarPreview, setAvatarPreview] = useState(user?.avatar_url || null);
   const [avatarError, setAvatarError] = useState('');
   const [completionSummary, setCompletionSummary] = useState(null);
@@ -648,10 +643,30 @@ export default function AuthOnboardingFlow({
       const buffer = await file.arrayBuffer();
       const stable = new File([buffer], file.name, { type: file.type, lastModified: file.lastModified });
       setAvatarError('');
-      setAvatarFile(stable);
       setAvatarPreview(URL.createObjectURL(stable));
-    } catch {
-      setAvatarError('Could not read this photo. Please try selecting it again.');
+      // Upload straight away: to the account once signed in, otherwise to the
+      // registration in progress (it moves onto the account when that is made).
+      let response;
+      if (isAuthenticated) {
+        const formData = new FormData();
+        formData.append('avatar', stable, stable.name || 'photo.jpg');
+        response = await api.user.updateAvatar(formData);
+        if (response?.success) await checkAuth(true);
+      } else if (registrationSession?.id && registrationSession?.resume_token) {
+        response = await authService.uploadRegistrationAvatar({
+          registration_session_id: registrationSession.id,
+          resume_token: registrationSession.resume_token,
+          file: stable,
+        });
+      } else {
+        return;
+      }
+      if (!response?.success) throw new Error(response?.error || 'upload failed');
+      if (response.avatar_url) setAvatarPreview(response.avatar_url);
+    } catch (err) {
+      setAvatarError(err?.message && err.message !== 'upload failed'
+        ? err.message
+        : 'Could not upload this photo. Please try again.');
     }
   };
 
@@ -775,13 +790,6 @@ export default function AuthOnboardingFlow({
     }
   };
 
-  const goToPersonalInfo = () => {
-    setCompletionSummary(null);
-    setError('');
-    setStatus('');
-    setCurrentStep(ONBOARDING_STEPS.PROFILE);
-    setProfileSubStep('personal');
-  };
 
   const goToPreviousStep = () => {
     if (currentStep === ONBOARDING_STEPS.PLAN) {
@@ -811,7 +819,6 @@ export default function AuthOnboardingFlow({
       submitPersonalInfo={submitPersonalInfo}
       setProfileForm={setProfileForm}
       submitPassword={submitPassword}
-      goToPersonalInfo={goToPersonalInfo}
       password={password}
       setPassword={setPassword}
       confirmPassword={confirmPassword}

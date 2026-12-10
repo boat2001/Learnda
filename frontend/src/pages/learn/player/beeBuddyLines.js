@@ -1,0 +1,78 @@
+// What the progress-bar Bee says as a learner works through a lesson.
+//
+// Every line has `text` (shown in the bubble, may greet the learner by name)
+// and `say` (spoken aloud). Spoken lines never hold a name or a lesson title:
+// the server synthesises each distinct sentence once and caches it, so a
+// fixed set of sentences costs nothing after the first time it is played.
+//
+// Two voices: `young` for Kindergarten and Primary, `older` for JHS and SHS.
+
+const line = (text, say = text) => ({ text, say });
+const withName = (name, greeting, rest) => line(name ? `${greeting}, ${name}! ${rest}` : `${greeting}! ${rest}`, `${greeting}! ${rest}`);
+
+const LINES = {
+  young: {
+    start: [
+      (n) => withName(n, 'Hello', "I'm Bee, and I'll learn with you today. Let's go!"),
+      (n) => withName(n, 'Hi', "I'm so happy you're here. We'll do this together!"),
+    ],
+    resume: [(n) => withName(n, 'Welcome back', "Let's carry on from where we stopped.")],
+    readFirst: [line('Let’s read together! Tap “Read to me” and I’ll read it out loud.')],
+    read: [line('On to the next part. You’re doing great!'), line('Keep reading, little star!'), line('Ooh, this part is fun. Let’s see!')],
+    halfway: [line('Halfway there! Buzz buzz, keep going!')],
+    checkFirst: [line('Question time! Tap “Read to me” and I’ll read it with you.')],
+    check: [line('Here’s another one. I believe in you!'), line('Take your time. You can do it!')],
+    checkChoice: [line('Ready? Pick the answer you think is right.')],
+    checkTrueFalse: [line('True or false? You decide!')],
+    checkTyped: [line('Type your answer in the box. You can do it!')],
+    right: [line('Yay! You got it!'), line('Woohoo! Well done!'), line('Super! That’s right!'), line('Ayekoo! You are so clever!')],
+    rightSecond: [line('Yes! You kept trying and you got it!'), line('See? Trying again works!')],
+    streak: [line('Three in a row! You’re on fire!'), line('Wow, so many right! You’re a star!')],
+    retry: [line('Oops! That’s okay. Try another one!'), line('Almost! Have one more go.')],
+    missed: [line('That’s okay! Now you know the answer. That’s learning!'), line('Don’t give up! Every mistake helps you grow.')],
+    words: [line('Let’s play with the key words!')],
+    recap: [line('Nearly done! Let’s remember what we learnt.')],
+    activity: [line('Let’s play and learn!'), line('This one’s fun. Let’s do it together!')],
+    finish: [(n) => line(n ? `You did it, ${n}! I’m so proud of you! 🎉` : 'You did it! I’m so proud of you! 🎉', 'You did it! I’m so proud of you!')],
+    idle: [line('Are you still there? I’m waiting for you!'), line('Take your time. Tap the big button when you’re ready.')],
+    idleCheck: [line('Not sure? Peek at the reading. It’s just below!')],
+    idleLong: [line('I miss you! Let’s keep going together.')],
+    poke: [line('Buzz! I’m right here with you.'), line('You’re doing so well!'), line('Learning is fun with you!'), line('Hee hee, that tickles!')],
+  },
+  older: {
+    start: [
+      (n) => withName(n, 'Hey', "I'm Bee. I'll be with you all the way through this lesson."),
+      (n) => withName(n, 'Hi', "Ready? Let's take it one step at a time."),
+    ],
+    resume: [(n) => withName(n, 'Welcome back', "Let's pick up right where you stopped.")],
+    readFirst: [line('Read it through first. Tap “Read to me” if you’d like to listen.')],
+    read: [line('Good progress. Next part.'), line('Keep going. You’re building it up.'), line('Nice and steady. On we go.')],
+    halfway: [line('Halfway through. Keep that focus!')],
+    checkFirst: [line('Time to test yourself. No rush. Tap “Read to me” to hear it.')],
+    check: [line('Next question. You’ve got this.'), line('No rush. Think it through.')],
+    checkChoice: [line('Read it carefully, then pick.')],
+    checkTrueFalse: [line('True or false. Trust your thinking.')],
+    checkTyped: [line('Type your answer. Check your spelling before you press Check.')],
+    right: [line('Spot on!'), line('Correct. Well thought out!'), line('Nailed it!'), line('Sharp work!')],
+    rightSecond: [line('Got there! That’s how you learn.'), line('Second try, still a win.')],
+    streak: [line('Three in a row. You’re in the zone!'), line('That’s a streak. Keep it going!')],
+    retry: [line('Not that one. Have another look.'), line('Close. Rethink it and try again.')],
+    missed: [line('Now you know it. That counts.'), line('Mistakes are part of learning. Never give up!')],
+    words: [line('Key words now. Lock them in.')],
+    recap: [line('Almost done. Quick look back at the big ideas.')],
+    activity: [line('Let’s try this one.')],
+    finish: [(n) => line(n ? `Lesson complete, ${n}! Proud of you. 🎉` : 'Lesson complete! Proud of you. 🎉', 'Lesson complete! Proud of you.')],
+    idle: [line('Still with me? Carry on when you’re ready.'), line('Take a moment if you need it. I’ll wait.')],
+    idleCheck: [line('Stuck? Peek at the reading below the answers.')],
+    idleLong: [line('Don’t stop now. You’re closer than you think!')],
+    poke: [line('I’m here with you.'), line('You’re doing really well.'), line('One step at a time.'), line('Keep going, you’ve got this!')],
+  },
+};
+
+/** A line for `moment`, varied by `seed` so repeats don't sound the same. */
+export function beeLine(level, moment, seed = 0, name = '') {
+  const set = LINES[level === 'kg' || level === 'primary' ? 'young' : 'older'];
+  const pool = set[moment] || set.poke;
+  const pick = pool[Math.abs(seed) % pool.length];
+  return typeof pick === 'function' ? pick(name) : pick;
+}

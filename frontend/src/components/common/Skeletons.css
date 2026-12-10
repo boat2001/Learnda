@@ -1,0 +1,87 @@
+/* Shared loading placeholders. Grey shapes on the page's own card surfaces,
+   with one highlight sweeping across. */
+.sk-page { display: grid; gap: var(--space-4); width: 100%; }
+.sk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.sk {
+  position: relative;
+  display: block;
+  flex: none;
+  max-width: 100%;
+  border-radius: 0.55rem;
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+.sk--round { border-radius: 50%; }
+.sk--tile { border-radius: 1rem; }
+.sk--button { border-radius: 0.9rem; }
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 75%, transparent), transparent);
+  animation: sk-sweep 1.4s ease-in-out infinite;
+}
+@keyframes sk-sweep { to { transform: translateX(100%); } }
+
+/* Cards in the app's raised look, so the outline matches what loads. */
+.sk-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+}
+.sk-stack { flex: 1; min-width: 0; display: grid; gap: 0.5rem; }
+
+/* Learn, Practice, Arena */
+.sk-classhead { border-radius: var(--radius-xl); box-shadow: none; }
+.sk-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.sk-tile { flex-direction: column; justify-content: center; gap: var(--space-3); min-height: 11rem; padding: var(--space-5) var(--space-3) var(--space-4); }
+.sk-rows { display: grid; gap: var(--space-3); }
+.sk-row { padding: var(--space-3); }
+.sk-hero { padding: var(--space-5); min-height: 9rem; }
+
+/* Info pages */
+.sk-pagehead { padding: 1.15rem 1.25rem; border-radius: 1.5rem; }
+.sk-bubble { flex-direction: column; align-items: stretch; gap: 0.55rem; margin-left: 5.5rem; }
+.sk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.9rem; }
+.sk-infocard { align-items: flex-start; padding: 1rem 1.05rem; }
+.sk-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+
+/* Account pages */
+.sk-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.sk-stat { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+
+@media (max-width: 960px) { .sk-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .sk-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .sk-tile { min-height: 9rem; }
+  .sk-links { grid-template-columns: 1fr; }
+  .sk-bubble { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .sk-hide-sm { display: none; }
+  .sk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+  .sk-stat { padding: var(--space-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk::after { animation: none; display: none; }
+}
+
+/* Subject page */
+.sk-subjecthero { padding: var(--space-4) var(--space-5); border-radius: var(--radius-xl); }
+.sk-path { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.sk-step { padding: var(--space-3); }
+
+/* Progress */
+.sk-journey { flex-direction: column; align-items: stretch; gap: 0.9rem; }
+.sk-stones { display: flex; justify-content: space-between; gap: 0.5rem; overflow: hidden; }
+.sk-stats--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sk-stat--center { align-items: center; }
+@media (max-width: 760px) { .sk-stats--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

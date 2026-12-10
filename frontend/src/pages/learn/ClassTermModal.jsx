@@ -7,10 +7,10 @@ import GuestClassPicker from './GuestClassPicker';
 
 export default function ClassTermModal({ isOpen, isAuthenticated, classLevel, onPlaced, onGuestDone, onClose }) {
   return (
-    <FormModal isOpen={isOpen} onClose={onClose} title="Change class or term">
+    <FormModal isOpen={isOpen} onClose={onClose} title="🎒 Change class or term" subtitle="Pick where you are in school right now." modalClassName="ct-modal">
       {isAuthenticated
         ? <ClassPlacementPrompt mode="edit" inModal onPlaced={onPlaced} onCancel={onClose} />
-        : <GuestClassPicker inModal initialClass={classLevel} onDone={onGuestDone} onCancel={onClose} />}
+        : <GuestClassPicker initialClass={classLevel} onDone={onGuestDone} onCancel={onClose} />}
     </FormModal>
   );
 }

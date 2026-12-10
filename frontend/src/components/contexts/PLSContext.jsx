@@ -32,7 +32,8 @@ const normalizeItem = (item) => {
 export const PLSProvider = ({ children }) => {
   const { user } = useAuth();
   const { pathname } = useLocation();
-  const active = pathname === '/my-space' || pathname.startsWith('/groups');
+  // Home holds My Space now; /groups still reads the same data.
+  const active = pathname === '/' || pathname.startsWith('/groups');
   const [courses, setCourses] = useState([]);
   const [currentCourses, setCurrentCourses] = useState([]);
   const [currentResources, setCurrentResources] = useState([]);

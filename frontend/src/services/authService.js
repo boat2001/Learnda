@@ -2,6 +2,7 @@ import api from './api';
 import { ONBOARDING_STEPS, getNextOnboardingStep } from '../utils/onboarding';
 import { collectClientContext } from '../utils/clientContext';
 import { sanitizeAuthContact, sanitizeEmailAddress } from '../utils/authContact';
+import { readReferralCode } from '../utils/referral';
 
 const safeTrackEvent = async (eventName, properties = {}) => {
   try {
@@ -102,6 +103,7 @@ export const authService = {
         phone_number: userData?.phone_number ? sanitizeAuthContact(userData.phone_number, 'phone') : userData?.phone_number,
       };
       const response = persistSession(await api.auth.register({
+        referral_code: readReferralCode(),
         ...normalizedUserData,
         client_context: collectClientContext(),
       }));

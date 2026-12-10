@@ -34,6 +34,52 @@ Never commit local environment files or credentials.
 
 Run `npm run build` and `npm test --prefix backend`.
 
+## Resource catalogue
+
+Past Questions (`/past-questions`) opens on exam papers; marking schemes,
+answers and sample questions have their own tabs. Files & Resources (`/files`)
+contains syllabuses, learning materials, notes and guides. Existing `/resources`
+links redirect to the appropriate page.
+
+Both pages combine uploads with downloaded PDFs organised into category,
+exam/level, subject and year folders under `backend/resource-library`. The library manifest records original
+sources, SHA-256 hashes, sizes and download failures. Identical PDFs share one
+file. The catalogue at `backend/src/data/resource_catalog.json` provides the
+class, subject and category metadata. Only locally saved catalogue resources
+appear on the page; downloads use the backend's class-scoped endpoint.
+
+Run `npm run resources:collect --prefix backend` to refresh public listings.
+With the local syllabus archive present, this also rebuilds those entries from
+its manifest. Failed sources retain their previous entries and are reported in
+the catalogue's `failures` field. For an offline rebuild of the existing syllabus
+index, run `node backend/src/scripts/collect_resource_catalog.js --offline`.
+
+Run `npm run resources:collect-papers --prefix backend` to expand the BECE and
+WASSCE catalogue from additional public PDF indexes. Then run
+`node backend/src/scripts/download_resource_library.js --new-only` to save newly
+found files without retrying a publisher that has already reached its daily
+limit. Omit `--new-only` for a later retry of unavailable downloads. Existing
+audited files and their metadata corrections are retained during collection.
+
+Run `npm run resources:download --prefix backend` to download available PDFs or
+resume an interrupted run. Existing syllabus files are copied from the local
+`backend/k12-sources` archive when available. Public paper pages are followed
+only when they offer a PDF download; unavailable sources are recorded instead
+of saving HTML as a PDF. Copy the entire `backend/resource-library` directory
+to the backend server when moving the library. No server upload is performed
+by either command.
+
+For a full integrity and structure audit, install PyMuPDF and run
+`python backend/src/scripts/audit_resource_library.py`. Run
+`npm run resources:organise --prefix backend` after the audit to apply readable
+names, category folders and catalogue corrections. PDF bytes are preserved;
+invalid files are quarantined. The audit and organisation reports are retained
+inside the library. Scanned covers without extractable text are flagged for
+visual review, and confirmed source-label corrections live in
+`backend/resource-library/metadata-overrides.json`.
+For an incremental check of newly downloaded PDFs, append `--new-only` to the
+audit command; unchanged, previously audited files retain their earlier results.
+
 ## Lesson editing
 
 Lessons are editable JSON files under `backend/content-drafts/k12`.

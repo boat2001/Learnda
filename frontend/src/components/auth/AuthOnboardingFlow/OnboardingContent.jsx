@@ -4,6 +4,7 @@ import { ONBOARDING_STEPS } from '../../../utils/onboarding';
 import ConfettiOverlay from '../../gamification/ConfettiOverlay';
 import { toDisplayName, getPlanCopy } from '../../../utils/contributionPlans';
 import { BILLING_DURATION_OPTIONS } from '../../../utils/billingUpgrade';
+import { resolveUploadUrl } from '../../../services/api';
 
 export default function OnboardingContent({
   completionSummary,
@@ -15,7 +16,6 @@ export default function OnboardingContent({
   submitPersonalInfo,
   setProfileForm,
   submitPassword,
-  goToPersonalInfo,
   password,
   setPassword,
   confirmPassword,
@@ -128,7 +128,7 @@ export default function OnboardingContent({
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') avatarInputRef.current?.click(); }}
               >
                 {avatarPreview
-                  ? <img src={avatarPreview} alt="Your photo" className="onboarding-avatar-preview" />
+                  ? <img src={avatarPreview.startsWith('/') ? resolveUploadUrl(avatarPreview) : avatarPreview} alt="Your photo" className="onboarding-avatar-preview" />
                   : <span className="onboarding-avatar-placeholder">+</span>}
               </div>
               <input

@@ -1,21 +1,24 @@
 // Registering a learner without email or Google: the student's name, photo,
 // class, school and interests; the parent's name and phone (checked by SMS);
-// and a 4-number PIN from Basic 4 up. A student can do it, or a parent for
+// and a 4-number PIN from Basic 4 up. The phone is not sent a code at
+// registration; signing in with it on a new device still is. A student can do it, or a parent for
 // their ward. The account is remembered on this device straight away.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FiArrowLeft, FiCamera, FiCheck, FiImage, FiPlus } from 'react-icons/fi';
 import learnerAccessApi from '../../../services/learnerAccessApi';
 import { rememberAccount } from '../../../utils/deviceAccounts';
-import { CLASS_LEVELS } from '../../../constants/education';
-import { SCHOOL_PROFILES } from '../../../pages/academics/schoolProfiles';
-import { AccountAvatar, PhoneCheck, PinCreate, classLabel, classNeedsPin } from './pieces';
+import { CLASS_LEVELS, getLevelGroup } from '../../../constants/education';
+import SchoolPicker from '../../common/SchoolPicker';
+import { INTERESTS, MAX_INTERESTS } from '../../../constants/interests';
+import { AccountAvatar, PinCreate, classLabel, classNeedsPin } from './pieces';
 
-const INTERESTS = [
-  'Football', 'Reading', 'Drawing', 'Music', 'Dancing', 'Science', 'Maths puzzles',
-  'Computers', 'Games', 'Cooking', 'Writing stories', 'Animals', 'Nature',
-  'Building things', 'Singing', 'Drama', 'Sports', 'Space', 'Languages', 'Fashion',
-];
-const MAX_INTERESTS = 10;
+
+/** A Ghana mobile number (02x or 05x), with or without +233: the same rule as the server. */
+const isGhanaMobile = (raw) => {
+  const digits = String(raw || '').replace(/\D/g, '');
+  const local = digits.startsWith('233') ? `0${digits.slice(3)}` : digits;
+  return /^0[25][0-9]{8}$/.test(local);
+};
 const PHOTO_SIZE = 512;
 
 /** Shrinks the photo to a 512px square JPEG: smaller uploads on mobile data. */
@@ -57,12 +60,14 @@ function PhotoPicker({ photo, onChange, name }) {
         ? <span className="la-avatar la-avatar--lg"><img src={preview} alt="Profile" /></span>
         : <AccountAvatar name={name} size="lg" />}
       <div className="la-photo__actions">
-        <button type="button" className="la-btn la-btn--secondary la-btn--small" onClick={() => cameraRef.current?.click()}>
-          <FiCamera aria-hidden="true" /> Take a photo
-        </button>
-        <button type="button" className="la-btn la-btn--ghost la-btn--small" onClick={() => galleryRef.current?.click()}>
-          <FiImage aria-hidden="true" /> Choose a photo
-        </button>
+        <div className="la-photo__buttons">
+          <button type="button" className="la-btn la-btn--secondary la-btn--small" onClick={() => galleryRef.current?.click()}>
+            <FiImage aria-hidden="true" /> Choose a photo
+          </button>
+          <button type="button" className="la-btn la-btn--ghost la-btn--small" onClick={() => cameraRef.current?.click()}>
+            <FiCamera aria-hidden="true" /> Take a photo
+          </button>
+        </div>
         {photo ? (
           <button type="button" className="la-link" onClick={() => onChange(null)}>Remove</button>
         ) : null}
@@ -85,8 +90,7 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
   const [interests, setInterests] = useState([]);
   const [customInterest, setCustomInterest] = useState('');
   const [guardianName, setGuardianName] = useState('');
-  const [proof, setProof] = useState(null);
-  const [maskedPhone, setMaskedPhone] = useState('');
+  const [guardianPhone, setGuardianPhone] = useState('');
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
 
@@ -120,7 +124,7 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
     setError('');
     try {
       const response = await learnerAccessApi.register({
-        proof,
+        guardian_phone: guardianPhone.trim(),
         student_name: studentName.trim(),
         school_name: schoolName.trim(),
         class_level: classLevel,
@@ -134,8 +138,7 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
       setStep('done');
     } catch (err) {
       setError(err.message);
-      if (err.code === 'PROOF_EXPIRED' || err.code === 'PROOF_REQUIRED') {
-        setProof(null);
+      if (err.code === 'PHONE_INVALID' || err.code === 'TOO_MANY_CHILDREN') {
         setStep('parent');
       } else if (err.code === 'PIN_INVALID') {
         setStep('pin');
@@ -167,15 +170,18 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
 
   const header = (title, sub) => (
     <>
-      {step !== 'done' && step !== 'saving' ? (
-        <button type="button" className="la-back" onClick={goBack}><FiArrowLeft aria-hidden="true" /> Back</button>
-      ) : null}
+      {/* Back button and title share one row; the title stays centred. */}
+      <div className="la-headrow">
+        {step !== 'done' && step !== 'saving' ? (
+          <button type="button" className="la-back" onClick={goBack} aria-label="Back"><FiArrowLeft aria-hidden="true" /><span>Back</span></button>
+        ) : <span />}
+        <h2 className="la-title">{title}</h2>
+      </div>
       {trail.includes(step) ? (
         <ol className="la-steps" aria-label={`Step ${trail.indexOf(step) + 1} of ${trail.length}`}>
           {trail.map((s, i) => <li key={s} className={i < trail.indexOf(step) ? 'is-done' : s === step ? 'is-on' : ''} />)}
         </ol>
       ) : null}
-      <h2 className="la-title">{title}</h2>
       {sub ? <p className="la-lead">{sub}</p> : null}
     </>
   );
@@ -225,11 +231,8 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
         </fieldset>
         <label className="la-field">
           <span>School name</span>
-          <input type="text" list="la-schools" value={schoolName} maxLength={160}
-            onChange={(e) => setSchoolName(e.target.value)} placeholder="Type the school's name" required />
-          <datalist id="la-schools">
-            {SCHOOL_PROFILES.map((school) => <option key={school.slug} value={school.name} />)}
-          </datalist>
+          <SchoolPicker value={schoolName} onChange={(name) => setSchoolName(name)}
+            levelGroup={getLevelGroup(classLevel)} placeholder="Type the school's name" required />
         </label>
         {error ? <p className="la-error" role="alert">{error}</p> : null}
         <button className="la-btn la-btn--primary" type="submit" disabled={!ready}>Next</button>
@@ -268,45 +271,29 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
   }
 
   if (step === 'parent') {
-    const nameReady = guardianName.trim().length >= 2;
+    const ready = guardianName.trim().length >= 2 && isGhanaMobile(guardianPhone);
     return (
-      <div className="la-screen">
-        {header(byParent ? 'About you' : "Your parent or guardian",
+      <form className="la-screen" onSubmit={(e) => { e.preventDefault(); if (!ready) return; setError(''); if (needsPin) setStep('pin'); else submit(); }}>
+        {header(byParent ? 'About you' : 'Your parent or guardian',
           byParent
             ? 'Your phone lets you help if the PIN is forgotten or the account is needed on another device.'
-            : 'Their phone gets a code now, and can help you later if you forget your PIN.')}
+            : 'Their phone can help you later if you forget your PIN or use another device.')}
         <label className="la-field">
           <span>{byParent ? 'Your name' : "Parent's or guardian's name"}</span>
-          <input type="text" value={guardianName} maxLength={80}
+          <input type="text" value={guardianName} maxLength={80} autoComplete="name"
             onChange={(e) => setGuardianName(e.target.value)} placeholder="e.g. Kofi Mensah" required />
         </label>
-        {proof ? (
-          <div className="la-form">
-            <p className="la-lead"><FiCheck aria-hidden="true" /> Phone checked: <strong>{maskedPhone}</strong></p>
-            {error ? <p className="la-error" role="alert">{error}</p> : null}
-            <button className="la-btn la-btn--primary" type="button" disabled={!nameReady}
-              onClick={() => (needsPin ? setStep('pin') : submit())}>
-              {needsPin ? 'Next' : 'Create account'}
-            </button>
-            <button type="button" className="la-link" onClick={() => setProof(null)}>Use a different phone</button>
-          </div>
-        ) : nameReady ? (
-          <>
-            {error ? <p className="la-error" role="alert">{error}</p> : null}
-            <PhoneCheck
-              purpose="register"
-              onVerified={(data) => {
-                setProof(data.proof);
-                setMaskedPhone(data.masked_phone);
-                setError('');
-                if (needsPin) setStep('pin');
-              }}
-            />
-          </>
-        ) : (
-          <p className="la-hint">Enter the name first, then the phone number.</p>
-        )}
-      </div>
+        <label className="la-field">
+          <span>{byParent ? 'Your phone number' : "Parent's phone number"}</span>
+          <input type="tel" inputMode="tel" autoComplete="tel" value={guardianPhone} placeholder="024 123 4567"
+            onChange={(e) => setGuardianPhone(e.target.value.replace(/[^\d+ ]/g, '').slice(0, 16))} required />
+        </label>
+        {guardianPhone && !isGhanaMobile(guardianPhone) ? <p className="la-hint">Use a mobile number that starts with 02 or 05, like 024 123 4567.</p> : null}
+        {error ? <p className="la-error" role="alert">{error}</p> : null}
+        <button className="la-btn la-btn--primary" type="submit" disabled={!ready}>
+          {needsPin ? 'Next' : 'Create account'}
+        </button>
+      </form>
     );
   }
 

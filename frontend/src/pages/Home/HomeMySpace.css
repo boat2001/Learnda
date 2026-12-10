@@ -1,0 +1,182 @@
+/* My Space on Home: a school bag with folder stickers and saved things. */
+.hms-count {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--tint-amber);
+  color: var(--ink-amber, var(--ink));
+  font-weight: 800;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.hms-bag {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid var(--brand-amber);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 100% 0, var(--tint-amber) 0 5rem, transparent 5.05rem),
+    var(--surface);
+  box-shadow: 0 5px 0 var(--brand-amber);
+}
+
+/* Folders: a wrapping row of coloured stickers. */
+.hms-folders { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+
+.hms-folder {
+  --tone: var(--brand-amber);
+  --tone-tint: var(--tint-amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 0.35rem 0.8rem;
+  border: 2px solid var(--tone);
+  border-radius: 0.9rem;
+  background: var(--tone-tint);
+  box-shadow: 0 3px 0 var(--tone);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+.hms-folder--blue { --tone: var(--brand-blue); --tone-tint: var(--tint-blue); }
+.hms-folder--green { --tone: var(--brand-green); --tone-tint: var(--tint-green); }
+.hms-folder--orange { --tone: var(--brand-orange); --tone-tint: var(--tint-orange); }
+.hms-folder--navy { --tone: var(--brand-navy); --tone-tint: var(--tint-navy, var(--tint-blue)); }
+.hms-folder__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hms-folder__count {
+  min-width: 1.5rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.hms-folder--new {
+  --tone: var(--line-strong);
+  border-style: dashed;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.hms-folder--new:hover { color: var(--ink); transform: translateY(-1px); }
+.hms-folder--new:active { transform: translateY(3px); box-shadow: 0 0 0 var(--tone); }
+
+.hms-folder--loading,
+.hms-item--loading {
+  width: 7rem;
+  border-color: var(--line);
+  background: var(--surface-sunken);
+  box-shadow: none;
+  animation: hms-pulse 1.2s ease-in-out infinite;
+}
+
+.hms-newfolder { display: flex; gap: var(--space-2); flex: 1 1 16rem; min-width: 0; }
+.hms-newfolder input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0.35rem 0.8rem;
+  border: 2px solid var(--brand-amber);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.hms-newfolder input:focus-visible { outline: 3px solid var(--tint-amber); outline-offset: 1px; }
+.hms-newfolder__ok,
+.hms-newfolder__cancel {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border: 2px solid var(--brand-amber);
+  border-radius: 0.9rem;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hms-newfolder__ok { background: var(--brand-amber); color: var(--brand-navy); box-shadow: 0 3px 0 var(--brand-orange); }
+.hms-newfolder__ok:disabled { opacity: 0.55; cursor: default; }
+.hms-newfolder__cancel { padding: 0 0.7rem; background: var(--surface); color: var(--ink-soft); }
+
+.hms-error { margin: 0; color: var(--color-error, #c62828); font-weight: 700; font-size: 0.9rem; }
+
+/* Saved things: two columns on wide screens, one on phones. */
+.hms-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hms-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: var(--paper, var(--surface));
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+a.hms-item:hover { border-color: var(--brand-amber); transform: translateY(-1px); }
+a.hms-item:hover .hms-item__arrow { transform: translateX(3px); }
+.hms-item__emoji { font-size: 1.4rem; line-height: 1; }
+.hms-item__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hms-item__arrow { flex: none; color: var(--ink-faint); transition: transform 0.12s ease; }
+.hms-item--loading { width: auto; height: 52px; }
+
+.hms-more {
+  justify-self: center;
+  padding: 0.35rem 1rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Empty bag */
+.hms-empty { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.hms-empty > div { flex: 1 1 14rem; min-width: 0; }
+.hms-empty strong { font-family: var(--font-family-heading); font-size: 1.1rem; }
+.hms-empty p { margin: 2px 0 0; color: var(--ink-soft); }
+.hms-empty__bag { font-size: 2.6rem; line-height: 1; animation: hms-wobble 3s ease-in-out infinite; }
+.hms-empty__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--brand-amber);
+  color: var(--brand-navy);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--brand-orange);
+  white-space: nowrap;
+}
+.hms-empty__go:active { transform: translateY(4px); box-shadow: none; }
+
+@keyframes hms-pulse { 50% { opacity: 0.55; } }
+@keyframes hms-wobble { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-8deg); } 20% { transform: rotate(6deg); } 30% { transform: rotate(0); } }
+
+@media (max-width: 600px) {
+  .hms-bag { padding: var(--space-3); border-radius: 1rem; }
+  .hms-folder { min-height: 36px; padding: 0.3rem 0.65rem; font-size: 0.85rem; }
+  .hms-empty__go { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hms-empty__bag, .hms-folder--loading, .hms-item--loading { animation: none; }
+}

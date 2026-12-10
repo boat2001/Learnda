@@ -1142,3 +1142,74 @@
   .lp *, .lp *::before, .lp-stage { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .lp-tick path, .lp-cross path { stroke-dashoffset: 0; }
 }
+
+/* ---------- The progress-bar Bee as a talking companion ---------- */
+.lp-trail__bee--buddy {
+  pointer-events: auto;
+  padding: 0; border: 0; background: none;
+  cursor: pointer;
+  z-index: 3;
+}
+.lp-trail__bee--buddy:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; border-radius: 50%; }
+.lp-trail__bee--buddy:hover .lp-bee { animation: lp-bee-giggle .5s ease-in-out; }
+.lp-trail__bee--buddy.is-talking .lp-bee { animation: lp-bee-talk .35s ease-in-out infinite alternate; }
+.lp-trail__bee--buddy.is-party .lp-bee { animation: lp-bee-party .6s cubic-bezier(.3, 1.6, .5, 1) 2, lp-hover 2.4s 1.2s ease-in-out infinite; }
+.lp-trail__bee--buddy.is-oops .lp-bee { animation: lp-bee-giggle .5s ease-in-out 2; }
+@keyframes lp-bee-talk { from { transform: translateY(0) scale(1); } to { transform: translateY(-3px) scale(1.12); } }
+@keyframes lp-bee-party { 0% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-10px) rotate(-20deg) scale(1.3); } 70% { transform: translateY(-4px) rotate(14deg) scale(1.15); } 100% { transform: translateY(0) rotate(0); } }
+@keyframes lp-bee-giggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-16deg); } 75% { transform: rotate(16deg); } }
+
+.lp-buddy {
+  --tail: calc(12px + (100% - 24px) * var(--p, 0));
+  position: absolute;
+  top: calc(100% + 16px);
+  z-index: 25;
+  width: max-content;
+  max-width: min(19rem, calc(100vw - 2rem));
+  display: flex; align-items: flex-start; gap: .35rem;
+  padding: .6rem .45rem .6rem .85rem;
+  border: 2px solid var(--brand-amber);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-amber) 70%, transparent), 0 12px 26px rgba(31, 48, 73, .18);
+  color: var(--ink);
+  pointer-events: auto;
+  transform-origin: var(--tail) 0;
+  animation: lp-buddy-in .38s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+/* The tail points up at the Bee, wherever it is along the trail. */
+.lp-buddy::before, .lp-buddy::after {
+  content: ''; position: absolute; left: var(--tail);
+  border: solid transparent; pointer-events: none;
+}
+.lp-buddy::before { bottom: 100%; margin-left: -10px; border-width: 0 10px 11px; border-bottom-color: var(--brand-amber); }
+.lp-buddy::after { bottom: calc(100% - 3px); margin-left: -7px; border-width: 0 7px 8px; border-bottom-color: var(--surface); }
+.lp-buddy p { margin: 0; font-weight: 700; font-size: .95rem; line-height: 1.4; }
+.lp-buddy__close {
+  flex: none; display: grid; place-items: center;
+  width: 1.6rem; height: 1.6rem; margin-top: -.15rem;
+  border: 0; border-radius: 50%; background: none;
+  color: var(--ink-faint); font-size: 1.15rem; line-height: 1; cursor: pointer;
+}
+.lp-buddy__close:hover { background: var(--surface-sunken); color: var(--ink); }
+.lp-buddy--party { border-color: var(--brand-green, #5f9238); box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-green, #5f9238) 70%, transparent), 0 12px 26px rgba(31, 48, 73, .18); }
+.lp-buddy--party::before { border-bottom-color: var(--brand-green, #5f9238); }
+.lp-buddy--oops { border-color: var(--brand-orange); box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-orange) 70%, transparent), 0 12px 26px rgba(31, 48, 73, .18); }
+.lp-buddy--oops::before { border-bottom-color: var(--brand-orange); }
+.lp-buddy--nudge { border-color: var(--brand-blue); box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-blue) 70%, transparent), 0 12px 26px rgba(31, 48, 73, .18); animation: lp-buddy-in .38s cubic-bezier(.3, 1.6, .5, 1) both, lp-buddy-nudge .5s .6s ease-in-out 2; }
+.lp-buddy--nudge::before { border-bottom-color: var(--brand-blue); }
+@keyframes lp-buddy-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@keyframes lp-buddy-nudge { 50% { translate: 0 -4px; } }
+/* Kindergarten: a bigger, rounder bubble. */
+.lp--kg .lp-buddy { border-radius: 22px; padding: .75rem .55rem .75rem 1rem; }
+.lp--kg .lp-buddy p { font-size: 1.05rem; }
+/* SHS: calmer and crisper. */
+.lp--shs .lp-buddy { border-radius: 12px; }
+@media (max-width: 640px) {
+  .lp-buddy { top: calc(100% + 13px); max-width: calc(100vw - 1.5rem); }
+  .lp-buddy p { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-buddy, .lp-buddy--nudge { animation: none; }
+  .lp-trail__bee--buddy .lp-bee, .lp-trail__bee--buddy.is-talking .lp-bee, .lp-trail__bee--buddy.is-party .lp-bee, .lp-trail__bee--buddy.is-oops .lp-bee { animation: none; }
+}

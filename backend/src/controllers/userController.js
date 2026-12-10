@@ -1,5 +1,5 @@
 const { User } = require('../models');
-const { getFileUrl } = require('../config/upload');
+const { getAvatarUrl } = require('../config/upload');
 
 const DEFAULT_PREFERENCES = {
   difficulty_level: 'intermediate',
@@ -152,7 +152,7 @@ class UserController {
         return res.status(404).json({ success: false, error: 'User not found' });
       }
 
-      const avatarUrl = getFileUrl(req.file);
+      const avatarUrl = getAvatarUrl(req.file);
       user.avatar_url = avatarUrl;
       await user.save();
 

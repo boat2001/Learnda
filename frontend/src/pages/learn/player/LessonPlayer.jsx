@@ -22,6 +22,7 @@ import { getUiSoundsEnabled, playUiSound, setUiSoundsEnabledLocal } from '../../
 import { buildLessonSteps, lessonLevel } from './buildLessonSteps';
 import { lessonSchedule } from '../lessonSchedule';
 import { ProgressTrail, Star, Sticker, Tally } from './marks';
+import useBeeBuddy from './useBeeBuddy';
 import { CheckPage, FinishPage, IntroPage, ReadPage, RecapPage, Verdict, WordsPage } from './SchoolPages';
 import { ActivityPage, KgFinish, KgIntro } from './KgPages';
 import { canSpeak, stopSpeaking } from './speech';
@@ -145,6 +146,21 @@ export default function LessonPlayer() {
   const backTo = subjectSlug ? `/learn/${subjectSlug}${classCode ? `?class=${encodeURIComponent(classCode)}` : ''}` : '/learn';
   const completedBefore = Boolean(lesson?.user_engagement?.completed);
 
+  // The progress-bar Bee: a companion that talks the learner through the lesson.
+  const buddy = useBeeBuddy({
+    ready: status === 'ready',
+    step,
+    index,
+    total: steps.length,
+    result: step?.kind === 'check' ? results[step.id] : null,
+    streak: steps.length ? runs(steps, results, index).current : 0,
+    level,
+    name: String(user?.first_name || user?.full_name || '').trim().split(/\s+/)[0] || '',
+    resumeAt,
+    soundOn,
+    readingAloud,
+  });
+
   // Let the floating Bee see this lesson and the step on screen.
   const beeContext = useMemo(() => (lesson ? {
     lessonTitle: lesson.title,
@@ -172,12 +188,19 @@ export default function LessonPlayer() {
       .sort((a, b) => a.lesson_number - b.lesson_number)[0] || null;
   }, [siblings.lessons, lessonId, lessonNumber]);
 
+  // What the Home "continue" card shows about this lesson.
+  const activityPlace = {
+    subject: siblings.subjectName || meta.subject_name || '',
+    strand: meta.strand || lesson?.strand || '',
+    subStrand: meta.sub_strand || meta.substrand || lesson?.sub_strand || '',
+  };
+
   // ---- save as you go ----
   useEffect(() => {
     if (status !== 'ready' || !step || step.kind === 'finish' || step.kind === 'kg-finish') return;
     if (index > 0) writeSaved(lessonId, { index, results, kgTicks, percentage: Math.round(Math.max(index, furthest, resumeAt) / Math.max(1, steps.length - 1) * 100) });
-    recordLastActivity({ userId: user?.id, classLevel: classCode, type: ACTIVITY_TYPES.LEARNING, path: `/learn/lesson/${lessonId}`, title: lesson.title, progress: Math.round(Math.max(index, furthest, resumeAt) / Math.max(1, steps.length - 1) * 100) });
-  }, [status, index, results, kgTicks, lessonId, step, furthest, resumeAt, user?.id, classCode]);
+    recordLastActivity({ userId: user?.id, classLevel: classCode, type: ACTIVITY_TYPES.LEARNING, path: `/learn/lesson/${lessonId}`, title: lesson.title, ...activityPlace, progress: Math.round(Math.max(index, furthest, resumeAt) / Math.max(1, steps.length - 1) * 100) });
+  }, [status, index, results, kgTicks, lessonId, step, furthest, resumeAt, user?.id, classCode, activityPlace.subject, activityPlace.strand, activityPlace.subStrand]);
 
   useEffect(() => {
     if (status !== 'ready' || !user || index === 0 || !steps.length) return;
@@ -209,7 +232,7 @@ export default function LessonPlayer() {
     const result = { ...base, xp };
     setSummary(result);
     clearSaved(lessonId);
-    recordLastActivity({ userId: user?.id, classLevel: classCode, type: ACTIVITY_TYPES.LEARNING, path: `/learn/lesson/${lessonId}`, title: lesson?.title, progress: 100 });
+    recordLastActivity({ userId: user?.id, classLevel: classCode, type: ACTIVITY_TYPES.LEARNING, path: `/learn/lesson/${lessonId}`, title: lesson?.title, ...activityPlace, progress: 100 });
     playUiSound('lessonComplete');
     if (completedRef.current) return;
     completedRef.current = true;
@@ -427,7 +450,7 @@ export default function LessonPlayer() {
             </div>
             <div className="lp-top__toggles" role="group" aria-label="Sound and theme">{settingButtons}</div>
           </div>
-          <ProgressTrail count={steps.length} index={index} furthest={furthest} labelFor={(i) => stepLabel(steps[i])} locked={(i) => steps[i].kind.includes('finish') && !summary} onJump={(i) => { playUiSound(i < index ? 'lessonSwipeBack' : 'lessonSwipeForward'); goTo(i); }} />
+          <ProgressTrail count={steps.length} index={index} furthest={furthest} labelFor={(i) => stepLabel(steps[i])} locked={(i) => steps[i].kind.includes('finish') && !summary} onJump={(i) => { playUiSound(i < index ? 'lessonSwipeBack' : 'lessonSwipeForward'); goTo(i); }} bubble={buddy.bubble} onBee={buddy.poke} onBubbleClose={buddy.dismiss} />
         </div>
         <div className="lp-pop lp-menu" ref={menuRef}>
           <button type="button" className="lp-menu__button" aria-expanded={openPanel === 'menu'} aria-haspopup="menu" aria-label="Lesson menu" title="Lesson menu" onClick={() => togglePanel('menu')}><FiMenu aria-hidden="true" /></button>
@@ -484,7 +507,7 @@ export default function LessonPlayer() {
               </>
             )}
             {step.kind === 'read' && <ReadPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} terms={terms} shown={shownOn(index)} onRevealMore={revealMore} onRevealAll={revealAll} speechLang={subjectSlug === 'ghanaian_language' ? 'twi' : null} lessonInfo={lessonInfo} />}
-            {step.kind === 'check' && <CheckPage step={step} result={result} onReady={setAnswerReady} onResult={(v) => onCheckResult(step.id, v)} />}
+            {step.kind === 'check' && <CheckPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} result={result} onReady={setAnswerReady} onResult={(v) => onCheckResult(step.id, v)} />}
             {step.kind === 'words' && <WordsPage terms={step.terms} onComplete={() => setPageDone(true)} />}
             {step.kind === 'recap' && <RecapPage points={step.points} onComplete={() => setPageDone(true)} />}
             {step.kind === 'finish' && summary && (
@@ -525,7 +548,7 @@ export default function LessonPlayer() {
               {verdictTone && <div className="lp-bar__verdict" key={`${step.id}-${result.tries}`} role="status"><Verdict step={step} result={result} showStars /></div>}
             </div>
             <div className="lp-bar__end">
-              {step.kind === 'read' && canSpeak() && <button type="button" className={`lp-listen lp-bar__listen${readingAloud ? ' is-on' : ''}`} onClick={() => readPageRef.current?.toggleSpeech()} aria-pressed={readingAloud} aria-label={readingAloud ? 'Stop reading aloud' : 'Read this page to me'}>{readingAloud ? <FiSquare aria-hidden="true" /> : <FiHeadphones aria-hidden="true" />}{readingAloud ? 'Stop' : 'Read to me'}</button>}
+              {(step.kind === 'read' || (step.kind === 'check' && !result?.done)) && canSpeak() && <button type="button" className={`lp-listen lp-bar__listen${readingAloud ? ' is-on' : ''}`} onClick={() => readPageRef.current?.toggleSpeech()} aria-pressed={readingAloud} aria-label={readingAloud ? 'Stop reading aloud' : step.kind === 'check' ? 'Read this question to me' : 'Read this page to me'}>{readingAloud ? <FiSquare aria-hidden="true" /> : <FiHeadphones aria-hidden="true" />}{readingAloud ? 'Stop' : 'Read to me'}</button>}
               <button
                 type={checking ? 'submit' : 'button'}
                 form={checking ? 'lp-check-form' : undefined}

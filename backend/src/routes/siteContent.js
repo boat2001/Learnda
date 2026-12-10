@@ -11,7 +11,11 @@ const DEFAULT_CONTENT = {
   // Learnda ships with no default roster. The forked platform's team data (real names, photos,
   // personal social accounts, COE donor testimonials) was removed per dev guide §10 / §11.
   team: {
-    core_team: [],
+    core_team: [
+      // Roles, photos and bios to come; edit them in the admin site content (matched by id).
+      { id: 'kwabena-boateng', name: 'Kwabena Boateng', fullName: 'Mr. Kwabena Boateng', role: 'Learnda team', bio: [] },
+      { id: 'joseph-gyamfi', name: 'Joseph Gyamfi', fullName: 'Mr. Joseph Gyamfi', role: 'Learnda team', bio: [] },
+    ],
     content_support: [],
     notable_mentions: [],
     donors: [],

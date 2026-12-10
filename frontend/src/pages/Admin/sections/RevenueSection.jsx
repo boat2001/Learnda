@@ -133,10 +133,6 @@ export default function RevenueSection({ period }) {
     { name: 'Master',  value: masterRevenue  },
   ].filter((d) => d.value > 0);
 
-  const payingUserData = [
-    { name: 'Serious', count: seriousUsers },
-    { name: 'Master',  count: masterUsers  },
-  ];
 
   return (
     <>

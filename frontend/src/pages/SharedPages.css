@@ -2624,3 +2624,114 @@
 .page-section[id] {
   scroll-margin-top: calc(var(--header-height, 4.25rem) + 1rem);
 }
+
+/* ═══════════════ Footer pages: the playful layer ═══════════════
+   Cards get the app's raised lip, take the logo wing colours in turn, tilt a
+   touch, and bounce on hover. Scoped to .footer-page so app pages stay calm. */
+.footer-page .contact-box,
+.footer-page .download-option,
+.footer-page .academic-card {
+  --fun-tone: var(--brand-blue);
+  --fun-tint: var(--tint-blue);
+  --fun-ink: var(--ink-blue);
+  border: 2px solid var(--line);
+  border-radius: 1.3rem;
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--line);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+.footer-page .contact-box:nth-child(4n + 2),
+.footer-page .download-option:nth-child(4n + 2),
+.footer-page .academic-card:nth-child(4n + 2) { --fun-tone: var(--brand-green); --fun-tint: var(--tint-green); --fun-ink: var(--ink-green); }
+.footer-page .contact-box:nth-child(4n + 3),
+.footer-page .download-option:nth-child(4n + 3),
+.footer-page .academic-card:nth-child(4n + 3) { --fun-tone: var(--brand-orange); --fun-tint: var(--tint-orange); --fun-ink: var(--ink-orange); }
+.footer-page .contact-box:nth-child(4n + 4),
+.footer-page .download-option:nth-child(4n + 4),
+.footer-page .academic-card:nth-child(4n + 4) { --fun-tone: var(--brand-amber); --fun-tint: var(--tint-amber); --fun-ink: var(--ink-amber); }
+.footer-page .download-option,
+.footer-page .academic-card { border-top: 7px solid var(--fun-tone); }
+.footer-page .contact-box:hover,
+.footer-page .download-option:hover,
+.footer-page .academic-card:hover {
+  transform: translateY(-3px) rotate(-0.6deg);
+  border-color: var(--fun-tone);
+  box-shadow: 0 8px 0 var(--fun-tone);
+}
+.footer-page .contact-box:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--fun-tone); }
+.footer-page .contact-box__icon,
+.footer-page .download-option__icon {
+  border-radius: 0.9rem;
+  background: var(--fun-tone);
+  color: #fff;
+  transform: rotate(-6deg);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.footer-page .contact-box:hover .contact-box__icon,
+.footer-page .download-option:hover .download-option__icon { transform: rotate(8deg) scale(1.1); }
+.footer-page .contact-box__label { font-weight: 800; color: var(--fun-ink); }
+.footer-page .contact-box__value { font-weight: 700; color: var(--ink); }
+.footer-page .download-option__title,
+.footer-page .academic-card h2,
+.footer-page .academic-card h3 { font-family: var(--font-family-heading); font-weight: 800; color: var(--ink); }
+.footer-page .academic-card__badge { border-radius: 999px; background: var(--fun-tint); color: var(--fun-ink); font-weight: 800; }
+
+/* The one big button on form pages: a sparkle and a wiggling icon. */
+.footer-page .primary-page-action {
+  position: relative;
+  overflow: hidden;
+  min-height: 84px;
+  border-radius: 1.4rem;
+  font-family: var(--font-family-heading);
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+}
+.footer-page .primary-page-action::after {
+  content: '✦ ★';
+  position: absolute;
+  right: 3.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--brand-amber);
+  font-size: 1.2rem;
+  letter-spacing: 0.4em;
+  opacity: 0.8;
+  animation: fun-twinkle 2s ease-in-out infinite;
+  pointer-events: none;
+}
+.footer-page .primary-page-action__icon { flex-basis: 3rem; height: 3rem; font-size: 1.5rem; transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.footer-page .primary-page-action:hover .primary-page-action__icon { transform: rotate(10deg) scale(1.12); }
+
+/* "What makes a good report" and similar */
+.footer-page .action-page-details {
+  border: 2px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+}
+.footer-page .action-page-details summary { font-size: 1rem; font-weight: 800; color: var(--ink); }
+.footer-page .action-page-details[open] { border-color: var(--brand-green); box-shadow: 0 4px 0 var(--brand-green); }
+.footer-page .action-page-details ul { font-size: 0.95rem; }
+
+/* Section headings: bigger, friendlier */
+.footer-page .section-heading h2 { font-family: var(--font-family-heading); font-size: clamp(1.3rem, 2.8vw, 1.6rem); font-weight: 800; }
+.footer-page .section-heading p { font-size: 0.98rem; font-weight: 600; }
+
+@keyframes fun-twinkle { 50% { opacity: 0.35; } }
+
+@media (max-width: 600px) {
+  .footer-page .primary-page-action::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-page .contact-box, .footer-page .download-option, .footer-page .academic-card,
+  .footer-page .contact-box__icon, .footer-page .download-option__icon, .footer-page .primary-page-action__icon { transition: none; }
+  .footer-page .primary-page-action::after { animation: none; }
+}
+
+/* Invite page: room under the superhero card, and the link box in the
+   chunky field style. */
+.invite-friends-page .hero-card { margin-bottom: var(--space-5); }
+.invite-friends-page .invite-link-row { border: 2px solid var(--line); border-radius: 14px; box-shadow: 0 3px 0 var(--line); }
+@media (max-width: 560px) {
+  .invite-friends-page .hero-card { margin-bottom: var(--space-4); }
+  .invite-friends-page .invite-link-row { padding: .4rem .4rem .4rem .75rem; gap: .5rem; }
+}

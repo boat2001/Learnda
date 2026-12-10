@@ -970,3 +970,103 @@
     margin-top: -40px;
   }
 }
+
+/* ═══════════════ The hive: kid-friendly look ═══════════════
+   Avatars become honeycomb cells, cards get the app's raised lip and a
+   playful tilt, and an empty hive shows the Bee instead of blank sections. */
+.team-page .tm-card,
+.team-page .tm-contrib-card,
+.team-page .tm-you-card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 1.4rem;
+  box-shadow: 0 5px 0 var(--line);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease, border-color 180ms ease;
+}
+.team-page .tm-card:nth-child(odd),
+.team-page .tm-contrib-card:nth-child(odd) { transform: rotate(-1deg); }
+.team-page .tm-card:nth-child(even),
+.team-page .tm-contrib-card:nth-child(even) { transform: rotate(1deg); }
+.team-page .tm-card:hover,
+.team-page .tm-contrib-card:hover {
+  transform: translateY(-4px) rotate(0);
+  border-color: var(--tm-color);
+  box-shadow: 0 8px 0 var(--tm-color);
+}
+.team-page .tm-card::before { height: 7px; }
+
+/* Honeycomb-cell avatars */
+.team-page .tm-card__avatar,
+.team-page .tm-contrib-avatar,
+.team-page .tm-you-card__avatar,
+.team-page .tm-modal__avatar {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--tm-color) 22%, var(--surface));
+  clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  font-family: var(--font-family-heading);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.team-page .tm-card:hover .tm-card__avatar,
+.team-page .tm-contrib-card:hover .tm-contrib-avatar { transform: rotate(8deg) scale(1.06); box-shadow: none; }
+
+.team-page .tm-badge {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tm-color) 18%, var(--surface));
+  color: var(--ink);
+  font-weight: 800;
+}
+.team-page .tm-card__cta {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--tm-color);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tm-color) 60%, #000);
+}
+
+/* The thank-you banner */
+.team-page .tm-celebrate {
+  border: 2px solid color-mix(in srgb, var(--brand-amber) 55%, var(--line));
+  border-radius: 1.5rem;
+  background: var(--tint-amber);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--brand-amber) 55%, var(--line));
+}
+.team-page .tm-celebrate__line { font-size: clamp(1.05rem, 2.4vw, 1.25rem); font-weight: 700; color: var(--ink); }
+.team-page .tm-celebrate__mark { color: var(--brand-amber); }
+
+/* Empty hive */
+.tm-hive-empty {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.4rem 1.5rem;
+  border: 2px dashed color-mix(in srgb, var(--brand-amber) 60%, var(--line));
+  border-radius: 1.5rem;
+  /* A soft honeycomb pattern behind the Bee. */
+  background:
+    radial-gradient(circle at 0 0, transparent 0 1.1rem, color-mix(in srgb, var(--brand-amber) 14%, transparent) 1.15rem 1.3rem, transparent 1.35rem) 0 0 / 2.6rem 2.6rem,
+    var(--surface);
+}
+.tm-hive-empty__bee { flex: none; animation: tm-hive-bob 2.8s ease-in-out infinite; }
+.tm-hive-empty strong { display: block; font-family: var(--font-family-heading); font-size: 1.3rem; color: var(--ink); }
+.tm-hive-empty p { margin: 0.25rem 0 0; font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
+@keyframes tm-hive-bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
+
+@media (max-width: 600px) {
+  .tm-hive-empty { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-hive-empty__bee { animation: none; }
+  .team-page .tm-card, .team-page .tm-contrib-card, .team-page .tm-card__avatar, .team-page .tm-contrib-avatar { transition: none; }
+}
+
+.tm-superhero-intro { max-width: 38rem; margin: 0 auto var(--space-5); text-align: center; color: var(--ink-soft); font-weight: 600; }
+
+.tm-more-soon {
+  margin: var(--space-4, 1rem) 0 0;
+  text-align: center;
+  color: var(--ink-soft, #5b6670);
+  font-weight: 600;
+}

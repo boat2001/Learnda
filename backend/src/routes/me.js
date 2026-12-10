@@ -11,6 +11,7 @@ router.patch('/profile', authenticate, authLimiter, meController.updateProfile);
 router.put('/class-placement', authenticate, authLimiter, meController.setClassPlacement);
 router.post('/promotion-notice/seen', authenticate, authLimiter, meController.markPromotionNoticeSeen);
 router.patch('/password', authenticate, authLimiter, meController.updatePassword);
+router.patch('/pin', authenticate, authLimiter, meController.updatePin);
 router.post('/select-plan', authenticate, authLimiter, meController.selectPlan);
 
 module.exports = router;

@@ -18,7 +18,6 @@ export default function PlanCard({
   onUpgrade,
   upgradeDisabled = false,
   upgradeLabel = null,
-  minFeatureRows = 0,
   variant = "card",
   enforcePlanLock = true,
 }) {
@@ -66,7 +65,6 @@ export default function PlanCard({
   };
 
   const displayFeatures = normalizePlanFeatures(features);
-  const placeholderCount = Math.max(0, Number(minFeatureRows || 0) - displayFeatures.length);
   const displayPrice = formatAmount(price);
 
   // Always show first 2 benefits; rest behind toggle

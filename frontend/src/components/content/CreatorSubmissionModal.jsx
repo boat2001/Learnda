@@ -508,7 +508,7 @@ function VideoForm({ draft }) {
 
 function StudyGroupForm({ draft }) {
   const [visibility, setVisibility] = useState(() => readDraftField(draft, 'creator-group-visibility') || 'open');
-  const [programs, setPrograms] = useState([]);
+  const [programs] = useState([]);
 
 
   return (

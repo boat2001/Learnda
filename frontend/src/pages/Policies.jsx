@@ -1,8 +1,15 @@
+import BeeSays from '../components/common/BeeSays';
 import CompactInfoList from '../components/common/CompactInfoList';
 import PageHeader from '../components/common/PageHeader';
 import RelatedPageLink from '../components/common/RelatedPageLink';
 import SectionHeadingIcon from '../components/common/SectionHeadingIcon';
 import './SharedPages.css';
+
+const BEE_LINES = [
+  { emoji: '📚', text: 'We only keep what helps you learn, like your class and the lessons you finish.' },
+  { emoji: '🚫', text: 'We never use your information for adverts.' },
+  { emoji: '🗑️', text: 'A grown-up can ask us to show or delete your information at any time.' },
+];
 
 const PRIVACY_SECTIONS = [
   {
@@ -41,7 +48,9 @@ const COOKIE_SECTIONS = [
 export default function Policies() {
   return (
     <div className="page-shell footer-page compact-info-page">
-      <PageHeader icon="privacy" title="Privacy & cookies" description="How Learnda handles your data. Only what helps learning, never for ads." />
+      <PageHeader bee="Your secrets are safe" icon="privacy" title="Privacy & cookies" description="How Learnda handles your data. Only what helps learning, never for ads." />
+
+      <BeeSays lines={BEE_LINES} />
 
       <section className="page-section">
         <div className="section-heading">

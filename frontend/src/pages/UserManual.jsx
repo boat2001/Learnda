@@ -5,18 +5,20 @@ import {
   FiUploadCloud, FiAward, FiSearch, FiSettings,
   FiMessageSquare,
   FiBarChart2, FiStar, FiX, FiArrowRight, FiLayers,
-  FiZap,
+  FiZap, FiChevronDown,
 } from 'react-icons/fi';
 import { FEATURE_FLAGS } from '../config/featureFlags';
 import PageHeader from '../components/common/PageHeader';
 import RelatedPageLink from '../components/common/RelatedPageLink';
-import SectionHeadingIcon from '../components/common/SectionHeadingIcon';
 import './SharedPages.css';
+import './UserManual.css';
 
 /* ─── Feature card data ─────────────────────────────────────────────────── */
 const ALL_FEATURES = [
   {
     id: 'learn',
+    emoji: '📚',
+    tone: 'blue',
     icon: FiBookOpen,
     label: 'Learn',
     tagline: 'Your subjects, for your class',
@@ -32,6 +34,8 @@ const ALL_FEATURES = [
   },
   {
     id: 'classes',
+    emoji: '🏫',
+    tone: 'green',
     icon: FiLayers,
     label: 'Your class',
     tagline: 'Explore every class, from KG 1 to SHS 3',
@@ -46,6 +50,8 @@ const ALL_FEATURES = [
   },
   {
     id: 'practice',
+    emoji: '⚡',
+    tone: 'orange',
     icon: FiZap,
     label: 'Practice',
     tagline: 'Questions for your class',
@@ -61,6 +67,8 @@ const ALL_FEATURES = [
   },
   {
     id: 'my-space',
+    emoji: '🎒',
+    tone: 'amber',
     icon: FiFolder,
     label: 'My Space',
     tagline: 'Everything you saved',
@@ -68,13 +76,15 @@ const ALL_FEATURES = [
       'My Space holds the lessons and files you have saved, organised into folders you create.',
     howTo: [
       'Save a lesson or file while reading it.',
-      'Open My Space from the bottom navigation.',
-      'Create folders to group what you have saved.',
+      'Find My Space on your Home page, under your subjects.',
+      'Tap “New folder” to group what you have saved.',
     ],
-    href: '/my-space',
+    href: '/#my-space',
   },
   {
     id: 'search',
+    emoji: '🔍',
+    tone: 'blue',
     icon: FiSearch,
     label: 'Search',
     tagline: 'Find a subject or lesson',
@@ -82,11 +92,14 @@ const ALL_FEATURES = [
       'Search looks across the subjects and lessons available to your class. It will never return content from a class above yours.',
     howTo: [
       'Type a subject or topic in the search bar at the top of any page.',
+      'No idea what to look for? Tap one of the Bee’s ideas.',
       'Tap a result to open it.',
     ],
   },
   {
     id: 'progress',
+    emoji: '⭐',
+    tone: 'green',
     icon: FiBarChart2,
     label: 'Progress',
     tagline: 'Points, stages and streaks',
@@ -101,6 +114,8 @@ const ALL_FEATURES = [
   },
   {
     id: 'groups',
+    emoji: '👥',
+    tone: 'orange',
     icon: FiUsers,
     label: 'Study groups',
     tagline: 'Study together, JHS and SHS',
@@ -113,6 +128,8 @@ const ALL_FEATURES = [
   },
   {
     id: 'forum',
+    emoji: '💬',
+    tone: 'amber',
     icon: FiMessageSquare,
     label: 'Community',
     tagline: 'Ask and answer, Primary to SHS',
@@ -125,6 +142,8 @@ const ALL_FEATURES = [
   },
   {
     id: 'create',
+    emoji: '✏️',
+    tone: 'blue',
     icon: FiUploadCloud,
     label: 'Contribute',
     tagline: 'Share what you know',
@@ -138,6 +157,8 @@ const ALL_FEATURES = [
   },
   {
     id: 'settings',
+    emoji: '⚙️',
+    tone: 'green',
     icon: FiSettings,
     label: 'Settings',
     tagline: 'Your account',
@@ -166,8 +187,20 @@ const ALL_SECTIONS = [
     title: 'Getting started',
     items: [
       {
-        q: 'How do I create an account?',
-        a: 'Tap "Log in", then "Don’t have an account?" to sign up, and choose Parent or guardian, I’m a child, or Independent learner. Parents use their own email or phone and password, and add the child’s first name or nickname. You choose the learner’s class, term and school when you first open Learn.',
+        q: 'How do I join Learnda?',
+        a: 'Tap Get in, then join. Add your name and photo, your class and school, and the things you like. Then a parent or guardian adds their name and phone number. From Basic 4, you also make a 4-digit PIN.',
+      },
+      {
+        q: 'How do I sign in next time?',
+        a: 'On the same phone or computer, tap your photo. From Basic 4, type your PIN too. Below Basic 4 there is no PIN: tap your photo and you are in.',
+      },
+      {
+        q: 'What is my Learnda ID?',
+        a: 'From Basic 4 you get a Learnda ID: the first letters of your names and three numbers, like KAB427 for Kwame Asante Boateng. On a new phone or computer, type your Learnda ID and your PIN.',
+      },
+      {
+        q: 'I forgot my PIN or my Learnda ID. What now?',
+        a: 'Ask your parent or guardian. On the sign-in screen, choose to use their phone number. We send a code to that phone, then you can find your account and make a new PIN.',
       },
       {
         q: 'Which class should I choose?',
@@ -210,8 +243,8 @@ const ALL_SECTIONS = [
     title: 'For Kindergarten and parents',
     items: [
       {
-        q: 'Does my child need an email, phone or password?',
-        a: 'No. Choose Parent or guardian when joining. You own the sign-in and help your child use their learner profile. One learner profile is supported per sign-in. Keep your password with you.',
+        q: 'Does my child need an email or password?',
+        a: 'No. Children join with their name and photo, and you add your name and phone number. Young children have no PIN: on your device they tap their photo to start. Your phone number is how you get back in on a new device.',
       },
       {
         q: 'Are there tests in Kindergarten?',
@@ -279,15 +312,22 @@ const ALL_SECTIONS = [
   },
 ];
 
-// Heading icon for each FAQ section (names from SectionHeadingIcon).
-const SECTION_ICONS = {
-  'getting-started': 'journey',
-  'classes-and-content': 'school',
-  kindergarten: 'kids',
-  progress: 'award',
-  community: 'community',
-  account: 'help',
+// An emoji and a colour for each group of questions.
+const SECTION_LOOKS = {
+  'getting-started': { emoji: '🚀', tone: 'blue' },
+  'classes-and-content': { emoji: '🏫', tone: 'green' },
+  kindergarten: { emoji: '🧸', tone: 'amber' },
+  progress: { emoji: '⭐', tone: 'orange' },
+  community: { emoji: '👥', tone: 'blue' },
+  account: { emoji: '🛟', tone: 'green' },
 };
+
+// Three steps to get going, shown at the top.
+const START_STEPS = [
+  { emoji: '📸', title: 'Join', text: 'Add your name, photo and class.', tone: 'blue' },
+  { emoji: '📚', title: 'Learn', text: 'Pick a subject and open a lesson.', tone: 'green' },
+  { emoji: '⭐', title: 'Shine', text: 'Earn stars, practise and play in the Arena.', tone: 'orange' },
+];
 
 const SECTIONS = ALL_SECTIONS.filter(
   (section) => section.id !== 'community' || FEATURE_FLAGS.studyGroups || FEATURE_FLAGS.community
@@ -308,15 +348,15 @@ function FeatureModal({ feature, onClose }) {
   return (
     <div className="um-modal-overlay" role="presentation" onMouseDown={onClose}>
       <div
-        className="um-modal"
+        className={`um-modal um-tone--${feature.tone}`}
         role="dialog"
         aria-modal="true"
         aria-label={feature.label}
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="um-modal-header">
-          <div className="um-modal-icon">
-            <Icon size={20} />
+          <div className="um-modal-icon" aria-hidden="true">
+            {feature.emoji || <Icon size={20} />}
           </div>
           <div className="um-modal-header-copy">
             <span className="um-modal-tagline">{feature.tagline}</span>
@@ -331,7 +371,7 @@ function FeatureModal({ feature, onClose }) {
           <p className="um-modal-description">{feature.description}</p>
 
           <div className="um-modal-how">
-            <p className="um-modal-section-label">How to use it</p>
+            <p className="um-modal-section-label">How to do it</p>
             <ol className="um-modal-steps">
               {feature.howTo.map((step, i) => (
                 <li key={i}>{step}</li>
@@ -382,66 +422,74 @@ export default function UserManual() {
         />
       )}
 
-      <PageHeader icon="manual" title="User Guide" />
+      <PageHeader bee="Let me show you!" icon="manual" title="User Guide" description="Everything you can do on Learnda, explained by the Bee." />
 
-      <section className="page-section">
-        <div className="section-heading">
-          <h2><SectionHeadingIcon name="resources" /><span className="section-heading__title">Platform features</span></h2>
-        </div>
-        <div className="trending-highlights-grid">
-          {FEATURES.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <button
-                key={feature.id}
-                type="button"
-                className="info-card um-feature-card"
-                onClick={() => setActiveFeature(feature)}
-              >
-                <div className="um-card-icon-row">
-                  <span className="um-card-icon"><Icon size={16} /></span>
-                  <h3>{feature.label}</h3>
-                </div>
-                <p>{feature.tagline}</p>
-              </button>
-            );
-          })}
+      {/* Start here */}
+      <section className="um-start" aria-labelledby="um-start-title">
+        <h2 id="um-start-title" className="um-title">Start here <span aria-hidden="true">👇</span></h2>
+        <ol className="um-steps">
+          {START_STEPS.map((step, index) => (
+            <li key={step.title} className={`um-step um-tone--${step.tone}`}>
+              <span className="um-step__number" aria-hidden="true">{index + 1}</span>
+              <span className="um-step__emoji" aria-hidden="true">{step.emoji}</span>
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* What you can do */}
+      <section className="um-features-section" aria-labelledby="um-features-title">
+        <h2 id="um-features-title" className="um-title">What can I do? <span className="um-title__hint">Tap a card to find out</span></h2>
+        <div className="um-features">
+          {FEATURES.map((feature) => (
+            <button
+              key={feature.id}
+              type="button"
+              className={`um-feature um-tone--${feature.tone}`}
+              onClick={() => setActiveFeature(feature)}
+            >
+              <span className="um-feature__emoji" aria-hidden="true">{feature.emoji}</span>
+              <strong>{feature.label}</strong>
+              <span>{feature.tagline}</span>
+            </button>
+          ))}
         </div>
       </section>
 
-      {SECTIONS.map((section) => (
-        <section key={section.id} id={section.id} className="page-section">
-          <div className="section-heading">
-            <h2>
-              <SectionHeadingIcon name={SECTION_ICONS[section.id]} />
-              <span className="section-heading__title">{section.title}</span>
-            </h2>
-          </div>
-          <div className="faq-list">
-            {section.items.map((item) => {
-              const id = `${section.id}-${item.q}`;
-              return (
-                <div key={id} className="faq-item">
-                  <button
-                    className="faq-toggle"
-                    type="button"
-                    onClick={() => toggle(id)}
-                    aria-expanded={openItem === id}
-                  >
-                    <span>{item.q}</span>
-                    <span className="faq-chevron">{openItem === id ? '−' : '+'}</span>
-                  </button>
-                  {openItem === id && <div className="faq-body">{item.a}</div>}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      {/* Questions */}
+      <h2 className="um-title">Questions and answers <span aria-hidden="true">🙋</span></h2>
+      {SECTIONS.map((section) => {
+        const look = SECTION_LOOKS[section.id] || { emoji: '❓', tone: 'blue' };
+        return (
+          <section key={section.id} id={section.id} className={`um-faq um-tone--${look.tone}`} aria-labelledby={`${section.id}-title`}>
+            <h3 id={`${section.id}-title`} className="um-faq__title">
+              <span className="um-faq__emoji" aria-hidden="true">{look.emoji}</span>{section.title}
+            </h3>
+            <div className="um-faq__list">
+              {section.items.map((item) => {
+                const id = `${section.id}-${item.q}`;
+                const open = openItem === id;
+                return (
+                  <div key={id} className={`um-q${open ? ' is-open' : ''}`}>
+                    <button className="um-q__toggle" type="button" onClick={() => toggle(id)} aria-expanded={open}>
+                      <span className="um-q__badge" aria-hidden="true">?</span>
+                      <span className="um-q__text">{item.q}</span>
+                      <FiChevronDown className="um-q__chevron" aria-hidden="true" />
+                    </button>
+                    {open && <div className="um-q__answer">{item.a}</div>}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
 
       <section className="related-page-links um-help-links">
-        <RelatedPageLink to="/contact" icon="contact" title="Contact Support" />
-        <RelatedPageLink to="/report" icon="idea" title="Report an Issue" />
+        <RelatedPageLink to="/contact" icon="contact" title="Still stuck?" description="Ask a grown-up to write to us." />
+        <RelatedPageLink to="/report" icon="idea" title="Something broken?" description="Tell us and we will fix it." />
       </section>
     </div>
   );

@@ -1,0 +1,75 @@
+/* ---------- Your superhero card ---------- */
+.hero-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 2px solid color-mix(in srgb, var(--hero-color) 45%, var(--line));
+  border-top: 5px solid var(--hero-color);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--hero-color) 7%, var(--surface));
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--hero-color) 35%, var(--line));
+}
+.hero-card__top { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.hero-card__top > div:not(.hero-card__count) { flex: 1; min-width: 12rem; }
+.hero-card__emoji { display: grid; place-items: center; flex: none; width: 4rem; height: 4rem; border-radius: 1.1rem; background: var(--surface); border: 2px solid color-mix(in srgb, var(--hero-color) 55%, var(--line)); font-size: 2.2rem; animation: hero-bob 2.6s ease-in-out infinite; }
+@keyframes hero-bob { 50% { transform: translateY(-4px) rotate(-4deg); } }
+.hero-card__eyebrow { margin: 0; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.hero-card__title { margin: .1rem 0 .2rem; font-family: var(--font-family-heading); font-size: 1.6rem; line-height: 1.1; color: var(--ink); }
+.hero-card__line { margin: 0; color: var(--ink-soft); font-weight: 600; }
+.hero-card__count { display: grid; justify-items: center; flex: none; padding: .5rem .9rem; border-radius: 1rem; background: var(--surface); border: 2px solid var(--line); }
+.hero-card__count strong { font-family: var(--font-family-heading); font-size: 1.9rem; line-height: 1; color: var(--ink); }
+.hero-card__count small { font-size: .72rem; font-weight: 700; color: var(--ink-faint); }
+.hero-card__progress { display: grid; gap: .35rem; }
+.hero-card__progress p { margin: 0; font-size: .85rem; font-weight: 700; color: var(--ink-soft); }
+.hero-card__progress strong { color: var(--ink); }
+.hero-card__track { display: block; height: .7rem; border-radius: var(--radius-full); background: color-mix(in srgb, var(--hero-color) 15%, var(--surface-sunken)); overflow: hidden; }
+.hero-card__track > span { display: block; height: 100%; border-radius: inherit; background: var(--hero-color); }
+.hero-card__waiting { margin: 0; padding: .55rem .75rem; border-radius: .8rem; background: var(--tint-amber); color: var(--ink-amber); font-size: .85rem; font-weight: 700; }
+
+/* ---------- The five levels ---------- */
+.hero-ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .45rem; }
+.hero-ladder li { display: grid; justify-items: center; gap: 2px; padding: .55rem .25rem; border: 2px dashed var(--line); border-radius: .9rem; background: var(--surface); text-align: center; opacity: .6; filter: grayscale(.7); }
+.hero-ladder li.is-reached { opacity: 1; filter: none; border-style: solid; border-color: var(--hero-color); background: color-mix(in srgb, var(--hero-color) 12%, var(--surface)); }
+.hero-ladder__emoji { font-size: 1.5rem; }
+.hero-ladder strong { font-size: .78rem; color: var(--ink); line-height: 1.15; }
+.hero-ladder small { font-size: .66rem; font-weight: 700; color: var(--ink-faint); }
+/* Small phones: everything tighter, the five levels stay on one row. */
+@media (max-width: 560px) {
+  .hero-card { gap: var(--space-3); padding: var(--space-4) var(--space-3); border-radius: 1rem; }
+  .hero-card__top { gap: var(--space-3); flex-wrap: nowrap; align-items: flex-start; }
+  .hero-card__top > div:not(.hero-card__count) { min-width: 0; }
+  .hero-card__emoji { width: 2.9rem; height: 2.9rem; border-radius: .85rem; font-size: 1.6rem; }
+  .hero-card__title { font-size: 1.2rem; }
+  .hero-card__line { font-size: .82rem; }
+  .hero-card__count { padding: .35rem .55rem; border-radius: .8rem; }
+  .hero-card__count strong { font-size: 1.4rem; }
+  .hero-card__count small { font-size: .6rem; max-width: 4.5rem; text-align: center; line-height: 1.15; }
+  .hero-card__waiting { font-size: .78rem; }
+  .hero-ladder { gap: .25rem; }
+  .hero-ladder li { padding: .4rem .1rem; border-radius: .7rem; }
+  .hero-ladder__emoji { font-size: 1.15rem; }
+  .hero-ladder strong { font-size: .6rem; }
+  .hero-ladder small { display: none; }
+  .hero-wall { gap: var(--space-4); }
+  .hero-wall__title { font-size: 1.05rem; }
+  .hero-wall__people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .hero-wall__person { padding: var(--space-3) var(--space-2); }
+  .hero-wall__avatar { width: 2.75rem; height: 2.75rem; }
+  .hero-wall__name { font-size: .85rem; }
+  .hero-wall__empty { padding: var(--space-4) var(--space-3); font-size: .88rem; }
+}
+
+/* ---------- The wall of superheroes (Team page) ---------- */
+.hero-wall { display: grid; gap: var(--space-5); }
+.hero-wall__group { display: grid; gap: var(--space-3); }
+.hero-wall__title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem; margin: 0; font-family: var(--font-family-heading); font-size: 1.2rem; color: var(--ink); }
+.hero-wall__title small { font-family: var(--font-family-sans); font-size: .78rem; font-weight: 700; color: var(--ink-faint); }
+.hero-wall__people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-3); }
+.hero-wall__person { display: grid; justify-items: center; gap: .3rem; padding: var(--space-4) var(--space-3); border: 2px solid color-mix(in srgb, var(--hero-color) 45%, var(--line)); border-radius: 1rem; background: color-mix(in srgb, var(--hero-color) 8%, var(--surface)); box-shadow: 0 3px 0 color-mix(in srgb, var(--hero-color) 35%, var(--line)); text-align: center; }
+.hero-wall__avatar { width: 3.5rem; height: 3.5rem; border-radius: 50%; overflow: hidden; border: 3px solid var(--hero-color); display: grid; place-items: center; background: var(--surface); }
+.hero-wall__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hero-wall__name { font-weight: 800; color: var(--ink); line-height: 1.2; }
+.hero-wall__friends { font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
+.hero-wall__empty { margin: 0; padding: var(--space-5); border: 2px dashed var(--line); border-radius: 1rem; text-align: center; font-weight: 700; color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) { .hero-card__emoji { animation: none; } }

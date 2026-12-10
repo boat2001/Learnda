@@ -341,6 +341,27 @@ module.exports = {
         updates.avatar_url = avatar_url ? String(avatar_url).trim() : null;
       }
 
+      // Hobbies and interests, picked at registration and edited in Settings.
+      if (req.body?.interests !== undefined) {
+        const list = Array.isArray(req.body.interests) ? req.body.interests : [];
+        updates.interests = [...new Set(list.map((i) => String(i || '').trim().slice(0, 40)).filter(Boolean))].slice(0, 10);
+      }
+
+      // The school is a display label kept on the academic profile. It is set
+      // at registration and changed here when a learner moves school.
+      let schoolUpdate;
+      if (req.body?.school_name !== undefined) {
+        const school = req.body.school_name === null ? '' : String(req.body.school_name).trim().slice(0, 160);
+        if (school.length < 2) {
+          return res.status(400).json({ success: false, error: "Enter the school's name." });
+        }
+        const profile = user.academic_profile;
+        if (!profile) {
+          return res.status(400).json({ success: false, error: 'Choose your class first, then your school.' });
+        }
+        schoolUpdate = () => profile.update({ metadata: { ...(profile.metadata || {}), school_name: school } });
+      }
+
       // §1.4: reject rather than silently ignore, so a client sending class
       // changes here learns it is the wrong door.
       const PLACEMENT_FIELDS = ['class_level', 'level_group', 'academic_year', 'term', 'pathway_id', 'status', 'auto_progression'];
@@ -352,11 +373,12 @@ module.exports = {
         });
       }
 
-      if (!Object.keys(updates).length) {
+      if (!Object.keys(updates).length && !schoolUpdate) {
         return res.status(400).json({ success: false, error: 'Nothing to update.' });
       }
 
-      await user.update(updates);
+      if (Object.keys(updates).length) await user.update(updates);
+      if (schoolUpdate) await schoolUpdate();
 
       const onboarding = buildOnboardingState(user);
       await persistOnboardingState(user, onboarding);
@@ -662,6 +684,35 @@ module.exports = {
     } catch (error) {
       console.error('POST /me/select-plan error:', error);
       return res.status(500).json({ success: false, error: 'Failed to select plan' });
+    }
+  },
+
+  // PATCH /me/pin { current_pin, new_pin }: a learner from Basic 4 up
+  // changes the 4-number PIN they sign in with.
+  async updatePin(req, res) {
+    try {
+      const access = require('../services/learnerAccess');
+      const user = await User.findByPk(req.user.id);
+      if (!user) return res.status(404).json({ success: false, error: 'User not found' });
+      if (user.sign_in_method !== 'device' || !user.pin_hash) {
+        return res.status(400).json({ success: false, error: 'This account does not use a PIN.', code: 'NO_PIN' });
+      }
+      await access.verifyPin(user, req.body?.current_pin);
+      await access.setPin(user, req.body?.new_pin);
+      return res.json({ success: true });
+    } catch (error) {
+      if (error.status) {
+        // A wrong PIN is not a lost session: 401 here would sign the learner out.
+        return res.status(error.status === 401 ? 400 : error.status).json({
+          success: false,
+          error: error.message,
+          code: error.code || null,
+          attempts_left: error.attempts_left,
+          locked_until: error.locked_until,
+        });
+      }
+      console.error('PATCH /me/pin error:', error);
+      return res.status(500).json({ success: false, error: 'We could not change the PIN.' });
     }
   },
 

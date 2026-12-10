@@ -30,22 +30,33 @@ import { resumeUiAudioContext, playUiSound } from './utils/uiSounds';
 import analyticsService from './services/analyticsService';
 import { FEATURE_FLAGS } from './config/featureFlags';
 import './styles/global.css';
+import './styles/fields.css';
 
-const Home = lazy(() => import('./pages/Home'));
+const pageLoaders = {
+  Home: () => import('./pages/Home'),
+  LearnIndex: () => import('./pages/learn'),
+  PracticeIndex: () => import('./pages/practice'),
+  ResourcesIndex: () => import('./pages/Resources'),
+  SubjectPage: () => import('./pages/learn/SubjectPage'),
+  LessonPlayer: () => import('./pages/learn/player/LessonPlayer'),
+  PracticeDetail: () => import('./pages/practice/PracticeDetail'),
+  PracticeSession: () => import('./pages/practice/PracticeSession'),
+};
+
+const Home = lazy(pageLoaders.Home);
 const BeeAssistant = lazy(() => import('./components/bee/BeeAssistant'));
-const LearnIndex = lazy(() => import('./pages/learn'));
-const MySpace = lazy(() => import('./pages/MySpace'));
+const LearnIndex = lazy(pageLoaders.LearnIndex);
 const Arena = lazy(() => import('./pages/Arena'));
 const ArenaMatch = lazy(() => import('./pages/Arena/ArenaMatch'));
 const ArenaChallenge = lazy(() => import('./pages/Arena/ArenaChallenge'));
 const TournamentList = lazy(() => import('./pages/Arena/TournamentList'));
 const TournamentLive = lazy(() => import('./pages/Arena/TournamentLive'));
-const PracticeIndex = lazy(() => import('./pages/practice'));
-const PracticeDetail = lazy(() => import('./pages/practice/PracticeDetail'));
-const PracticeSession = lazy(() => import('./pages/practice/PracticeSession'));
-const SubjectPage = lazy(() => import('./pages/learn/SubjectPage'));
-const LessonPlayer = lazy(() => import('./pages/learn/player/LessonPlayer'));
-const ResourcesIndex = lazy(() => import('./pages/Resources'));
+const PracticeIndex = lazy(pageLoaders.PracticeIndex);
+const PracticeDetail = lazy(pageLoaders.PracticeDetail);
+const PracticeSession = lazy(pageLoaders.PracticeSession);
+const SubjectPage = lazy(pageLoaders.SubjectPage);
+const LessonPlayer = lazy(pageLoaders.LessonPlayer);
+const ResourcesIndex = lazy(pageLoaders.ResourcesIndex);
 const ResourceCategory = lazy(() => import('./pages/Resources/Category'));
 const BlogIndex = lazy(() => import('./pages/Blog'));
 const PostDetail = lazy(() => import('./pages/Blog/PostDetail'));
@@ -93,6 +104,37 @@ const AdminAnalytics = lazy(() => import('./pages/Admin/Analytics'));
 const Progress = lazy(() => import('./pages/Progress'));
 const NotificationsPage = lazy(() => import('./pages/Notifications'));
 const GoogleOAuthCallback = lazy(() => import('./pages/GoogleOAuthCallback'));
+
+function PagePrefetch() {
+  useEffect(() => {
+    const warm = (event) => {
+      if (navigator.connection?.saveData || navigator.onLine === false) return;
+      const link = event.target.closest?.('a[href]');
+      if (!link) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      const path = url.pathname;
+      const name = path === '/' ? 'Home'
+        : path === '/learn' ? 'LearnIndex'
+        : path.startsWith('/learn/lesson/') ? 'LessonPlayer'
+        : path.startsWith('/learn/') ? 'SubjectPage'
+        : path === '/practice' ? 'PracticeIndex'
+        : path.startsWith('/practice/session/') ? 'PracticeSession'
+        : path.startsWith('/practice/') ? 'PracticeDetail'
+        : ['/resources', '/past-questions', '/files'].some((base) => path === base || path.startsWith(`${base}/`)) ? 'ResourcesIndex' : null;
+      if (name) pageLoaders[name]().catch(() => {});
+    };
+    document.addEventListener('pointerover', warm);
+    document.addEventListener('focusin', warm);
+    document.addEventListener('touchstart', warm, { passive: true });
+    return () => {
+      document.removeEventListener('pointerover', warm);
+      document.removeEventListener('focusin', warm);
+      document.removeEventListener('touchstart', warm);
+    };
+  }, []);
+  return null;
+}
 
 function PageViewTracker() {
   const location = useLocation();
@@ -382,6 +424,7 @@ function App() {
             <PLSProvider>
               <ScrollToTop />
               <PageViewTracker />
+      <PagePrefetch />
               <UpgradeModalHost />
               <ContributionModalHost />
               <GuestProgressHost />
@@ -542,12 +585,8 @@ function RouteTree() {
                       <Route path=":courseSlug" element={<RequireAcademicProfile allowGuests><PracticeDetail /></RequireAcademicProfile>} />
                     </Route>
                     
-                    {/* §9: My Space — the learner's saved work. */}
-                    <Route path="my-space" element={
-                      <ProtectedRoute feature="My Space" message="Sign in to open My Space.">
-                        <MySpace />
-                      </ProtectedRoute>
-                    } />
+                    {/* §9: My Space lives on Home now; old links land on its section. */}
+                    <Route path="my-space" element={<Navigate to="/#my-space" replace />} />
 
                     {/* Arena — timed quiz rounds, in My Space's old nav slot. */}
                     {/* Guests can preview the Arena hub; playing asks for an account. */}
@@ -575,8 +614,16 @@ function RouteTree() {
 
                     {/* Resources Routes */}
                     <Route path="resources">
-                      <Route index element={<RequireAcademicProfile guestFeature="Past papers and resources" guestMessage="Downloads are matched to your class and subjects, so they need a free account."><ResourcesIndex /></RequireAcademicProfile>} />
-                      <Route path=":category" element={<RequireAcademicProfile guestFeature="Past papers and resources" guestMessage="Downloads are matched to your class and subjects, so they need a free account."><ResourceCategory /></RequireAcademicProfile>} />
+                      <Route index element={<ResourceCategory />} />
+                      <Route path=":category" element={<ResourceCategory />} />
+                    </Route>
+                    <Route path="past-questions">
+                      <Route index element={<RequireAcademicProfile allowGuests><ResourcesIndex /></RequireAcademicProfile>} />
+                      <Route path=":category" element={<RequireAcademicProfile allowGuests><ResourcesIndex /></RequireAcademicProfile>} />
+                    </Route>
+                    <Route path="files">
+                      <Route index element={<RequireAcademicProfile allowGuests><ResourcesIndex mode="files" /></RequireAcademicProfile>} />
+                      <Route path=":category" element={<RequireAcademicProfile allowGuests><ResourcesIndex mode="files" /></RequireAcademicProfile>} />
                     </Route>
 
                     {/* Edutainment retired — its content now lives on Home. */}

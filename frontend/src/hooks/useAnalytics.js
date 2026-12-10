@@ -1,5 +1,5 @@
 // useAnalytics.js
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import analyticsService from '../services/analyticsService';
 import { useAuth } from './useAuth';
 

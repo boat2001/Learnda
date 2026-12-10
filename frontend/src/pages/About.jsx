@@ -1,175 +1,154 @@
-import {
-  FiUsers, FiGlobe, FiEdit, FiMapPin, FiRefreshCw,
-  FiHeart, FiDollarSign,
-} from 'react-icons/fi';
+// About Learnda, told for children first.
+//
+// The Bee says hello, a row of fun-fact stickers, then five flip cards: the
+// front says it the way a child would, the back keeps the grown-up reason.
+// It ends with the big dream and the things we care about.
+import { useState } from 'react';
+import { FiRefreshCw } from 'react-icons/fi';
 import PageHeader from '../components/common/PageHeader';
 import RelatedPageLink from '../components/common/RelatedPageLink';
-import SectionHeadingIcon from '../components/common/SectionHeadingIcon';
+import BeeAvatar from '../components/bee/BeeAvatar';
+import '../components/bee/BeeAssistant.css';
 import './SharedPages.css';
 import './About.css';
-import './Team.css';
 
-// Learnda's own story. The previous chapters narrated the founder's experience
-// at a Ghanaian college of education, the "share + together" naming, and the
-// GH₵5 / GH₵10 contribution tiers -- all inherited from the platform Learnda
-// was forked from, and none of it true of Learnda (dev guide §10, §14).
-const CHAPTERS = [
+const FACTS = [
+  { emoji: '🏫', big: '14', small: 'classes, KG 1 to SHS 3', tone: 'blue' },
+  { emoji: '🎧', big: 'Listen', small: 'to your lessons', tone: 'green' },
+  { emoji: '📶', big: 'Offline', small: 'lessons keep working', tone: 'orange' },
+  { emoji: '⭐', big: 'Ghana', small: 'school subjects', tone: 'amber' },
+];
+
+// Front: a child's words. Back: the reason, for parents and teachers.
+const CARDS = [
   {
-    id: 'problem',
-    year: 'The problem',
-    label: 'One class at a time',
-    color: '#fb6334',
-    Icon: FiMapPin,
-    headline: 'Most learning apps let children wander anywhere.',
-    summary: [
-      'A learner opens an app and can tap into any topic at any level. It looks generous. In practice a Basic 3 child meets JHS work they cannot yet read, decides they are bad at the subject, and stops.',
-      'Ghanaian schooling does not work that way. A learner sits in one class for one year, studies what that class teaches, and moves up when the year turns. That structure is not a limitation — it is what makes learning feel possible.',
-    ],
+    id: 'class',
+    emoji: '🪜',
+    title: 'One class at a time',
+    kid: 'You learn what your class learns. No getting lost in work that is too hard!',
+    grownUp: 'In most apps a Basic 3 child can tap into JHS work, struggle, and decide they are bad at the subject. Learnda shows each learner their own class, and every class behind it for revision.',
+    tone: 'orange',
   },
   {
-    id: 'approach',
-    year: 'The approach',
-    label: 'The real school timeline',
-    color: '#3e7fdd',
-    Icon: FiGlobe,
-    headline: 'Learnda mirrors the school year, not a content library.',
-    summary: [
-      'Every lesson, practice set and question in Learnda is tied to exactly one class, from KG 1 to SHS 3. You study your class. You can revise every class behind you, as often as you like. Classes ahead of you stay closed until the school year turns.',
-      'Nobody can skip ahead, and nobody has to. Progression happens the way it happens at school: by the calendar, confirmed by an adult, never by choosing it in a menu.',
-    ],
+    id: 'school',
+    emoji: '📅',
+    title: 'Just like school',
+    kid: 'When the school year ends, you move up a class. Just like at school!',
+    grownUp: 'Classes ahead stay closed until the school year turns. Moving up happens by the calendar and is confirmed by an adult, never picked from a menu.',
+    tone: 'blue',
   },
   {
-    id: 'curriculum',
-    year: 'The curriculum',
-    label: 'Aligned to NaCCA',
-    color: '#73a24b',
-    Icon: FiEdit,
-    headline: 'Ghana’s curriculum, not a generic one.',
-    summary: [
-      'Kindergarten follows Learning Areas — Language and Literacy, Numeracy, Environmental Studies, Creative Arts and the rest — taught through audio and pictures, with no tests at all.',
-      'Basic school covers the NaCCA subjects including Our World Our People, Ghanaian Language and Culture, Computing and French. JHS builds towards BECE. SHS adds learning areas and electives, from Science and General Arts through Business, Applied Technology, Home Economics, Art, Agriculture, Languages and STEM.',
-    ],
+    id: 'ghana',
+    emoji: '⭐',
+    title: 'Made for Ghana',
+    kid: 'Your lessons follow the same subjects you learn at school in Ghana.',
+    grownUp: 'Lessons follow the NaCCA curriculum: KG Learning Areas, Basic subjects such as Our World Our People and Ghanaian Language, JHS towards the BECE, and SHS programmes and electives.',
+    tone: 'green',
   },
   {
     id: 'age',
-    year: 'The learners',
-    label: 'Built for the age in front of it',
-    color: '#fab82c',
-    Icon: FiHeart,
-    headline: 'A five-year-old and a seventeen-year-old need different apps.',
-    summary: [
-      'Kindergarten gets big pictures, tap-to-listen audio and no text walls. There are no quizzes, no exams, no scores and no chat — the app is for looking, listening and playing, and a parent sits alongside.',
-      'Basic school keeps the visuals and adds gentle practice. JHS and SHS get structured lessons, heavier practice and exam preparation, with community and study groups opening up only at that age.',
-    ],
+    emoji: '🧸',
+    title: 'Right for your age',
+    kid: 'Little ones get big pictures and sounds. Big ones get more practice and exams.',
+    grownUp: 'KG has no quizzes, scores or chat; a parent sits alongside. Basic school adds gentle practice. JHS and SHS get fuller lessons and exam preparation.',
+    tone: 'amber',
   },
   {
-    id: 'access',
-    year: 'Access',
-    label: 'Wherever learners are',
-    color: '#1f3049',
-    Icon: FiUsers,
-    headline: 'Ghana is not evenly connected, and learning should not depend on that.',
-    summary: [
-      'Lessons work offline once opened, at every level, so a learner in a town with patchy data is not locked out of their own class.',
-      'Audio matters as much as text. A learner who reads slowly, or not yet at all, should still be able to use the app on their own.',
-    ],
+    id: 'anywhere',
+    emoji: '📶',
+    title: 'Learn anywhere',
+    kid: 'Slow internet? No internet? Lessons you have opened keep working!',
+    grownUp: 'Ghana is not evenly connected. Lessons work offline once opened, and audio sits alongside text so learners who read slowly can still learn on their own.',
+    tone: 'navy',
   },
 ];
 
+const VALUES = [
+  { emoji: '🧒', text: 'Children first' },
+  { emoji: '✨', text: 'Keep it simple' },
+  { emoji: '🤝', text: 'Learn together' },
+  { emoji: '💛', text: 'Always honest' },
+];
+
+function FlipCard({ card }) {
+  const [flipped, setFlipped] = useState(false);
+  return (
+    <li className={`ab-flip ab-tone--${card.tone}${flipped ? ' is-flipped' : ''}`}>
+      <button type="button" className="ab-flip__button" aria-pressed={flipped} onClick={() => setFlipped((value) => !value)}>
+        <span className="ab-flip__inner">
+          <span className="ab-flip__face ab-flip__face--front" aria-hidden={flipped}>
+            <span className="ab-flip__head">
+              <span className="ab-flip__emoji" aria-hidden="true">{card.emoji}</span>
+              <strong className="ab-flip__title">{card.title}</strong>
+            </span>
+            <span className="ab-flip__text">{card.kid}</span>
+            <span className="ab-flip__hint"><FiRefreshCw aria-hidden="true" /> Tap to flip</span>
+          </span>
+          <span className="ab-flip__face ab-flip__face--back" aria-hidden={!flipped}>
+            <span className="ab-flip__label">For grown-ups</span>
+            <strong className="ab-flip__title">{card.title}</strong>
+            <span className="ab-flip__text">{card.grownUp}</span>
+            <span className="ab-flip__hint"><FiRefreshCw aria-hidden="true" /> Flip back</span>
+          </span>
+        </span>
+      </button>
+    </li>
+  );
+}
 
 export default function About() {
   return (
-    <div className="page-shell footer-page">
+    <div className="page-shell footer-page ab-page">
+      <PageHeader bee="Hello, friend!" icon="about" title="About Learnda" description="Your school in your pocket, from KG 1 to SHS 3." />
 
-      <PageHeader icon="about" title="About Learnda" description="Lessons and practice for every class from KG 1 to SHS 3." />
-
-      {/* CEO quote */}
-      <div className="tm-celebrate about-ceo-quote">
-        <span className="tm-celebrate__mark" aria-hidden="true">&ldquo;</span>
-        <blockquote className="tm-celebrate__line">
-          Learnda follows Ghana&rsquo;s real education timeline. <br />
-          Subjects are taught only at the learner&rsquo;s class level. <br />
-          Progression happens by academic year, not by choice.
-        </blockquote>
-      </div>
-
-      {/* Origin Story Timeline */}
-      <section className="page-section">
-        <div className="section-heading section-heading--wide">
-          <h2><SectionHeadingIcon name="journey" /><span className="section-heading__title">Why Learnda works this way</span></h2>
-          <p>Five decisions that shape everything in the app.</p>
-        </div>
-        <div className="about-timeline">
-          {CHAPTERS.map((chapter, index) => {
-            const { Icon } = chapter;
-            const isLast = index === CHAPTERS.length - 1;
-            return (
-              <div
-                key={chapter.id}
-                className="about-chapter"
-                style={{ '--chapter-color': chapter.color }}
-              >
-                <div className="about-chapter__rail">
-                  <div className="about-chapter__dot">
-                    <Icon className="about-chapter__dot-icon" aria-hidden="true" />
-                  </div>
-                  {!isLast && <div className="about-chapter__line" />}
-                </div>
-                <div className="about-chapter__card">
-                  <div className="about-chapter__meta">
-                    <span className="about-chapter__badge">{chapter.label}</span>
-                    <span className="about-chapter__year">{chapter.year}</span>
-                  </div>
-                  <h3 className="about-chapter__headline">{chapter.headline}</h3>
-                  <p className="about-chapter__body">{chapter.summary[0]}</p>
-                  {chapter.summary.length > 1 && (
-                    <details className="about-chapter__more">
-                      <summary>Read more</summary>
-                      {chapter.summary.slice(1).map((para) => (
-                        <p key={para} className="about-chapter__body">{para}</p>
-                      ))}
-                    </details>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+      {/* The Bee says hello */}
+      <section className="ab-hello" aria-label="Hello from Learnda Bee">
+        <div className="ab-hello__bee" aria-hidden="true"><BeeAvatar size={110} mood="speaking" /></div>
+        <div className="ab-hello__bubble">
+          <h2>Hi! I am Learnda Bee <span aria-hidden="true">👋</span></h2>
+          <p>Learnda helps children in Ghana learn their own class, one step at a time. There are lessons to read and listen to, practice to try, and games in the Arena. And I am here to help!</p>
         </div>
       </section>
 
-      {/* Mission and Values */}
-      <section className="page-section split-grid about-mv-grid">
-        <div className="info-card about-mv-card about-mv-card--mission">
-          <h3>Our mission</h3>
-          <p>
-            &ldquo;To make learning simple, fun, and accessible to every student.&rdquo; That&rsquo;s our north star &mdash; guiding every decision, every feature, every update. We believe education should be an interesting journey, not a stressful struggle.
-          </p>
-          <div className="pill-row">
-            <span className="pill">Accessibility</span>
-            <span className="pill">Collaboration</span>
-            <span className="pill">Student-first</span>
-          </div>
+      {/* Fun facts */}
+      <ul className="ab-facts" aria-label="Learnda in a nutshell">
+        {FACTS.map((fact) => (
+          <li key={fact.big} className={`ab-fact ab-tone--${fact.tone}`}>
+            <span className="ab-fact__emoji" aria-hidden="true">{fact.emoji}</span>
+            <strong>{fact.big}</strong>
+            <span>{fact.small}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Why Learnda works this way */}
+      <section className="ab-section" aria-labelledby="ab-why">
+        <div className="ab-section__head">
+          <h2 id="ab-why">How Learnda works</h2>
+          <p>Five little secrets. Tap a card to see what it means for grown-ups.</p>
         </div>
-        <div className="info-card about-mv-card about-mv-card--values">
-          <h3>Our values</h3>
-          <p>
-            Built with integrity. Designed for calmness. Focused on learning experiences that feel
-            human &mdash; not corporate, not algorithmic, just genuinely useful for real students.
-          </p>
-          <div className="pill-row">
-            <span className="pill">Simplicity</span>
-            <span className="pill">Transparency</span>
-            <span className="pill">Community</span>
-          </div>
-        </div>
+        <ol className="ab-flips">
+          {CARDS.map((card) => <FlipCard key={card.id} card={card} />)}
+        </ol>
       </section>
 
-      <section className="related-page-links">
-        <RelatedPageLink to="/team" icon="join" title="Meet the team" description="The people building Learnda." />
-        <RelatedPageLink to="/contribute" icon="support" title="Support the mission" description="Every contribution helps Learnda grow." />
+      {/* The big dream */}
+      <section className="ab-dream" aria-labelledby="ab-dream">
+        <span className="ab-dream__stars" aria-hidden="true">★ ✦ ★</span>
+        <h2 id="ab-dream">Our big dream</h2>
+        <p className="ab-dream__line">Make learning simple, fun and easy to reach for every child.</p>
+        <ul className="ab-values" aria-label="What we care about">
+          {VALUES.map((value) => (
+            <li key={value.text}><span aria-hidden="true">{value.emoji}</span>{value.text}</li>
+          ))}
+        </ul>
       </section>
 
-
+      <section className="related-page-links" aria-label="Explore more">
+        <RelatedPageLink to="/team" icon="join" title="Meet the team" description="The busy bees who build Learnda." />
+        <RelatedPageLink to="/roadmap" icon="roadmap" title="Our adventure map" description="See where Learnda is flying next." />
+        <RelatedPageLink to="/contribute" icon="support" title="Support the mission" description="Every bit of help makes Learnda grow." />
+      </section>
     </div>
   );
 }

@@ -46,6 +46,10 @@ class ApiService {
     this.responseCache = new Map();
     this.pendingRequests = new Map();
     this.cacheVersion = 0;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('learnda-page-cache-v1') || 'null');
+      if (saved?.token === this.token) this.responseCache = new Map(saved.entries);
+    } catch { /* Storage can be unavailable. */ }
   }
 
   setToken(token) {
@@ -86,9 +90,12 @@ class ApiService {
   getCachedResponse(cacheKey, allowStale = false) {
     const cached = this.responseCache.get(cacheKey);
     if (!cached) return null;
+    if (cached.expiresAt + 86400000 <= Date.now()) {
+      this.responseCache.delete(cacheKey);
+      return null;
+    }
     if (cached.expiresAt <= Date.now()) {
       if (!allowStale) {
-        this.responseCache.delete(cacheKey);
         return null;
       }
       // Return stale value (caller responsible for background revalidation)
@@ -103,6 +110,16 @@ class ApiService {
       value: this.cloneCacheValue(value),
       expiresAt: Date.now() + cacheTtlMs,
     });
+    while (this.responseCache.size > 60) this.responseCache.delete(this.responseCache.keys().next().value);
+    this.persistResponseCache();
+  }
+
+  persistResponseCache() {
+    try {
+      sessionStorage.setItem('learnda-page-cache-v1', JSON.stringify({
+        token: this.token, entries: [...this.responseCache],
+      }));
+    } catch { /* Keep memory caching when storage is full. */ }
   }
 
   // Warm the cache for a GET endpoint without blocking the caller.
@@ -118,6 +135,7 @@ class ApiService {
     this.pendingRequests.clear();
     if (!patterns.length) {
       this.responseCache.clear();
+      this.persistResponseCache();
       return;
     }
 
@@ -126,6 +144,7 @@ class ApiService {
         this.responseCache.delete(key);
       }
     }
+    this.persistResponseCache();
   }
 
   async refreshAccessToken() {
@@ -157,7 +176,9 @@ class ApiService {
         return nextToken;
       }
 
-      throw new Error(data.error || data.message || 'Token refresh failed');
+      const error = new Error(data.error || data.message || 'Token refresh failed');
+      error.status = response.status;
+      throw error;
     })();
 
     try {
@@ -174,7 +195,7 @@ class ApiService {
     if (!share) return this.performRequest(endpoint, options);
     const key = this.getCacheKey(endpoint) + ':' + JSON.stringify([
       options.cacheTtlMs, !!options.silent, !!options.allowFailure,
-      !!options.staleWhileRevalidate, !!options._retry,
+      !!options.staleWhileRevalidate, !!options._retry, !!options.bypassCache,
     ]);
     let pending = this.pendingRequests.get(key);
     if (!pending) {
@@ -196,6 +217,7 @@ class ApiService {
       responseType = 'json',
       cacheTtlMs = 0,
       staleWhileRevalidate = false,
+      bypassCache = false,
       ...requestOptions
     } = options;
     const url = `${API_BASE_URL}${endpoint}`;
@@ -213,11 +235,11 @@ class ApiService {
     const cacheKey = canUseCache ? this.getCacheKey(endpoint, requestMethod, responseType) : null;
 
     if (cacheKey) {
-      const hit = this.getCachedResponse(cacheKey, staleWhileRevalidate);
+      const hit = bypassCache ? null : this.getCachedResponse(cacheKey, staleWhileRevalidate || (typeof navigator !== 'undefined' && navigator.onLine === false));
       if (hit !== null) {
         if (!hit.stale) return hit.value;
         // Stale-while-revalidate: return stale data immediately, refresh in background
-        this.request(endpoint, { ...options, staleWhileRevalidate: false, _retry: false })
+        this.request(endpoint, { ...options, staleWhileRevalidate: false, bypassCache: true, _retry: false })
           .catch(() => {});
         return hit.value;
       }
@@ -288,6 +310,7 @@ class ApiService {
               return this.request(endpoint, { ...options, _retry: true });
             }
           } catch (error) {
+            if (!error.status || error.status >= 500 || error.status === 429) throw error;
             console.error('Token refresh error:', error);
           }
         }
@@ -354,6 +377,12 @@ class ApiService {
 
       return data;
     } catch (error) {
+      // Only reuse opted-in reads on temporary failures; permissions and writes stay live.
+      if (cacheKey && requestToken === this.token && requestCacheVersion === this.cacheVersion &&
+          error.name !== 'AbortError' && (!error.status || error.status >= 500)) {
+        const cached = this.getCachedResponse(cacheKey, true);
+        if (cached) return cached.value;
+      }
       if (!silent) {
         console.error('API Request Error:', error);
       }
@@ -719,6 +748,16 @@ class ApiService {
       this.request('/me/profile', {
         method: 'PATCH',
         body: JSON.stringify(payload),
+      }).then((response) => {
+        // The school shows in the Learn, Practice and Arena headers.
+        if (payload && 'school_name' in payload) this.invalidateCache(['/me', '/subjects']);
+        return response;
+      }),
+
+    updatePin: (currentPin, newPin) =>
+      this.request('/me/pin', {
+        method: 'PATCH',
+        body: JSON.stringify({ current_pin: currentPin, new_pin: newPin }),
       }),
 
     setClassPlacement: (payload) =>
@@ -1223,6 +1262,12 @@ class ApiService {
 
   // Resource endpoints
   resources = {
+    downloadCatalogFile: (fileId, classLevel = null) =>
+      this.request(`/resources/catalog/${encodeURIComponent(fileId)}/download${classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : ''}`, { responseType: 'blob' }),
+    getCatalog: (filters = {}) => {
+      const params = new URLSearchParams({ ...filters, v: 'organised-1' }).toString();
+      return this.request(`/resources/catalog?${params}`, { cacheTtlMs: 300000, staleWhileRevalidate: true });
+    },
     getFiles: (filters = {}) => {
 
       const params = new URLSearchParams(filters).toString();
@@ -1237,8 +1282,9 @@ class ApiService {
     getAccessedFileIds: () =>
       this.request('/resources/accessed-ids', { cacheTtlMs: 30000 }),
 
-    downloadFile: (fileId) =>
-      this.request(`/resources/download/${fileId}`, {
+    // A guest passes the class they are exploring; a signed-in learner's own class is used.
+    downloadFile: (fileId, classLevel = null) =>
+      this.request(`/resources/download/${fileId}${classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : ''}`, {
             responseType: 'blob',
           }),
 
@@ -1270,7 +1316,7 @@ class ApiService {
     // Free roam: `classLevel` opens any class; without it, the learner's home class.
     getAll: ({ classLevel } = {}) => {
       const params = classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : '';
-      return this.request(`/subjects${params}`, { cacheTtlMs: 60000 });
+      return this.request(`/subjects${params}`, { cacheTtlMs: 60000, staleWhileRevalidate: true });
     },
 
     getBySlug: (slug, { classLevel } = {}) => this.request(`/subjects/${encodeURIComponent(slug)}${classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : ''}`),
@@ -1281,6 +1327,7 @@ class ApiService {
       const params = classLevel ? `?class_level=${encodeURIComponent(classLevel)}` : '';
       return this.request(`/subjects/${encodeURIComponent(slug)}/lessons${params}`, {
         cacheTtlMs: 60000,
+        staleWhileRevalidate: true,
       });
     },
 
@@ -1449,6 +1496,8 @@ class ApiService {
         method: 'POST',
         body: JSON.stringify(payload),
       }),
+    getSuperheroes: () => this.request('/rewards/superheroes', { cacheTtlMs: 300000, staleWhileRevalidate: true }),
+    getMyHero: () => this.request('/rewards/my-hero', { cacheTtlMs: 60000 }),
   };
 
   // Comment endpoints

@@ -19,7 +19,7 @@ export default function Schools() {
   const filtered = SCHOOL_PROFILES.filter(school => !categories.length || categories.some(key => school.categories.includes(key)));
   return (
     <div className="page-shell footer-page compact-info-page academic-page">
-      <PageHeader icon="partnerships" title="Schools" />
+      <PageHeader bee="Find your school!" icon="partnerships" title="Schools" />
       <p className="academic-note">Public school profiles; inclusion does not imply a Learnda partnership.</p>
       <div className="school-filters" role="group" aria-label="School stage">
         {SCHOOL_CATEGORIES.map(item => <button key={item.key} type="button" aria-pressed={categories.includes(item.key)} onClick={() => toggleCategory(item.key)}>{item.label}</button>)}

@@ -1,27 +1,38 @@
+// What shows while a page's code is loading: a skeleton shaped like that page.
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
-import CoursePageSkeleton from './CoursePageSkeleton';
 import HomePageSkeleton from './HomePageSkeleton';
 import PageSkeleton from './PageSkeleton';
+import { ClassPageSkeleton, InfoPageSkeleton, ListPageSkeleton, ProgressPageSkeleton, SubjectPageSkeleton } from './Skeletons';
+
+// Footer and info pages share the playful page header and card layout.
+const INFO_PAGES = [
+  '/about', '/user-manual', '/download', '/team', '/roadmap', '/curriculums', '/schools',
+  '/education-policies', '/study-tips', '/exam-preparation', '/partnerships', '/contact',
+  '/report', '/feature-requests', '/contribute', '/privacy', '/policies', '/child-safety',
+  '/terms', '/community-guidelines', '/accessibility', '/blog', '/events', '/spotlights',
+  '/success-stories', '/socials', '/join', '/invite', '/investments', '/rewards', '/features',
+];
+const ACCOUNT_PAGES = ['/settings', '/notifications', '/resources', '/past-questions', '/files', '/upgrade'];
+
+const startsWithAny = (pathname, prefixes) => prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
 export default function RouteFallback({ compact = false }) {
   const { pathname } = useLocation();
   const { isAuthenticated } = useAuth();
 
-  if (pathname === '/') {
-    return <HomePageSkeleton isAuthenticated={isAuthenticated} />;
-  }
+  if (pathname === '/') return <HomePageSkeleton isAuthenticated={isAuthenticated} />;
+  if (pathname === '/learn') return <ClassPageSkeleton variant="tiles" label="Opening Learn" />;
+  if (pathname === '/practice') return <ClassPageSkeleton variant="rows" label="Opening Practice" />;
+  if (pathname === '/arena') return <ClassPageSkeleton variant="arena" label="Opening the Arena" />;
+  if (/^\/learn\/[^/]+$/.test(pathname)) return <SubjectPageSkeleton />;
+  if (pathname === '/progress') return <ProgressPageSkeleton />;
+  if (startsWithAny(pathname, INFO_PAGES)) return <InfoPageSkeleton />;
+  if (startsWithAny(pathname, ACCOUNT_PAGES)) return <ListPageSkeleton />;
 
-  if (/^\/learn\/[^/]+$/.test(pathname)) {
-    return <CoursePageSkeleton />;
-  }
-
-  return (
-    <PageSkeleton
-      title="Loading Learnda"
-      subtitle="Preparing the next experience."
-      cardCount={8}
-      compact={compact}
-    />
-  );
+  // Full-screen routes outside the main layout (lesson player, admin) keep the
+  // full-page skeleton; inside the layout a simple list shape fits best.
+  return compact
+    ? <ListPageSkeleton />
+    : <PageSkeleton title="Loading Learnda" subtitle="Preparing the next experience." cardCount={8} />;
 }

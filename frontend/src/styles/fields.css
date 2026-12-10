@@ -1,0 +1,101 @@
+/* Fun form fields: chunky rounded boxes with a raised lip, like Learnda's
+   buttons. Typing lifts the box and lights it blue; a problem turns it orange.
+
+   Two layers:
+   1. Every plain field on any page: thicker rounded border and a blue glow
+      (zero specificity, so a component can still restyle its own fields; the
+      raised lip is left to layer 2, since many search bars hide their border).
+   2. The app's forms (registration, sign-in, settings, pop-up forms, class
+      picker), which had their own flat styles. ":root:root" lifts these above
+      those component rules, including their dark-mode versions.
+   Search bars, PIN/code boxes and hidden helper inputs keep their own look. */
+
+:root {
+  --field-radius: 14px;
+  --field-border: var(--line);
+  --field-lip: var(--line);
+  --field-focus: var(--brand-blue);
+  --field-bad: var(--brand-orange);
+}
+
+/* 1. Plain fields everywhere */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"], [type="submit"], [type="button"], [type="search"]), textarea, select) {
+  border: 2px solid var(--field-border);
+  border-radius: var(--field-radius);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"], [type="submit"], [type="button"], [type="search"]), textarea, select):hover:not(:disabled, :focus) {
+  border-color: var(--line-strong);
+}
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"], [type="submit"], [type="button"], [type="search"]), textarea, select):focus {
+  outline: none;
+  border-color: var(--field-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--field-focus) 18%, transparent);
+}
+:where(input, textarea, select)::placeholder { color: var(--ink-faint); font-weight: 500; }
+:where(input, textarea, select):disabled { box-shadow: none; transform: none; opacity: .7; }
+:where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--brand-blue); }
+
+/* 2. The app's own forms */
+:root:root :is(.auth-form, .auth-email-fallback, .la-field, .la-inline, .placement__name, .fm-body .form-row, .account-block, .preference-group, .settings-form-group)
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"], .otp-input-native), select, textarea) {
+  border: 2px solid var(--field-border);
+  border-radius: var(--field-radius);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  min-height: 48px;
+  box-shadow: 0 3px 0 var(--field-lip);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+:root:root :is(.auth-form, .auth-email-fallback, .la-field, .la-inline, .placement__name, .fm-body .form-row, .account-block, .preference-group, .settings-form-group)
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"], .otp-input-native), select, textarea):hover:not(:disabled, :focus) {
+  border-color: var(--line-strong);
+}
+:root:root :is(.auth-form, .auth-email-fallback, .la-field, .la-inline, .placement__name, .fm-body .form-row, .account-block, .preference-group, .settings-form-group)
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"], .otp-input-native), select, textarea):focus {
+  outline: none;
+  border-color: var(--field-focus);
+  box-shadow: 0 3px 0 var(--field-focus), 0 0 0 4px color-mix(in srgb, var(--field-focus) 18%, transparent);
+  transform: translateY(-1px);
+}
+:root:root :is(.auth-form, .auth-email-fallback, .la-field, .la-inline, .placement__name, .fm-body .form-row, .account-block, .preference-group, .settings-form-group)
+  :is(input, select, textarea):is(.error, [aria-invalid="true"]) {
+  border-color: var(--field-bad);
+  box-shadow: 0 3px 0 var(--field-bad);
+}
+:root:root :is(.auth-form, .auth-email-fallback, .la-field, .la-inline, .placement__name, .fm-body .form-row, .account-block, .preference-group, .settings-form-group)
+  :is(input, select, textarea):is(.error, [aria-invalid="true"]):focus {
+  box-shadow: 0 3px 0 var(--field-bad), 0 0 0 4px color-mix(in srgb, var(--field-bad) 20%, transparent);
+}
+:root:root :is(.auth-form, .auth-email-fallback, .la-field, .la-inline, .placement__name, .fm-body .form-row, .account-block, .preference-group, .settings-form-group)
+  :is(input, select, textarea):disabled {
+  box-shadow: none;
+  transform: none;
+}
+
+/* A browser's saved-login fill keeps the raised lip under its own colour. */
+:root:root :is(input, textarea, select):-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset, 0 3px 0 var(--field-lip) !important;
+  box-shadow: 0 0 0 1000px var(--surface) inset, 0 3px 0 var(--field-lip) !important;
+}
+
+/* Field labels in those forms read a touch bolder. */
+:root:root :is(.auth-form, .la-field, .placement__name, .settings-form-group) label { font-weight: 800; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root :is(input, textarea, select):focus { transform: none !important; }
+}
+
+/* Phones: 16px text so iOS does not zoom into a field, and a slightly
+   shorter box. */
+@media (max-width: 640px) {
+  :root:root :is(.auth-form, .auth-email-fallback, .la-field, .la-inline, .placement__name, .fm-body .form-row, .account-block, .preference-group, .settings-form-group)
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"], .otp-input-native), select, textarea) {
+    min-height: 46px;
+    font-size: max(16px, 1em);
+  }
+}

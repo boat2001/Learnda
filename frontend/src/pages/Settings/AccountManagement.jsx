@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   FiCreditCard,
   FiCheckCircle,
-  FiLock,
   FiEye,
   FiEyeOff,
   FiClock,
@@ -17,20 +16,7 @@ import { APP_STATE_SCOPES, emitStateChanged } from '../../utils/appEvents';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import ContributionAppeal from '../../components/subscription/ContributionAppeal';
 import './Settings.css';
-
-const TELCO_PATTERNS = [
-  { name: 'MTN', prefixes: ['024', '025', '053', '054', '055', '059'] },
-  { name: 'Telecel', prefixes: ['020', '050'] },
-  { name: 'AT', prefixes: ['026', '027', '056', '057'] },
-];
-const detectTelco = (value) => {
-  const digits = String(value || '').replace(/\D/g, '');
-  const normalized = digits.length > 9 ? digits.slice(-9) : digits;
-  if (normalized.length < 3) return '';
-  const prefix = `0${normalized.slice(0, 2)}`;
-  const matched = TELCO_PATTERNS.find((item) => item.prefixes.includes(prefix));
-  return matched ? matched.name : '';
-};
+import './SettingsFun.css';
 
 const EXTENSION_PRESETS = [30, 60, 90];
 
@@ -54,11 +40,6 @@ export default function AccountManagement() {
   const { currentPlan, plans, cancelSubscription, subscriptionDetails } = useSubscription();
   const [status, setStatus] = useState('');
   const [rewardSummary, setRewardSummary] = useState(null);
-  const [payoutContact, setPayoutContact] = useState('');
-  const [payoutTelco, setPayoutTelco] = useState('');
-  const [payoutContactStatus, setPayoutContactStatus] = useState('');
-  const [payoutStatus, setPayoutStatus] = useState('');
-  const [savingPayoutContact, setSavingPayoutContact] = useState(false);
   const [showSignOutConfirm, setShowSignOutConfirm] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [securityForm, setSecurityForm] = useState({
@@ -96,8 +77,6 @@ export default function AccountManagement() {
         const response = await api.rewards.getSummary();
         const summary = response?.summary || null;
         setRewardSummary(summary);
-        setPayoutContact(summary?.payout_contact || '');
-        setPayoutTelco(summary?.payout_telco || '');
       } catch (error) {
         setRewardSummary(null);
       }
@@ -174,60 +153,6 @@ export default function AccountManagement() {
     }
   };
 
-  const handlePayoutContactChange = (value) => {
-    setPayoutContact(value);
-    const detected = detectTelco(value);
-    setPayoutTelco(detected);
-  };
-
-  const handleSavePayoutContact = async () => {
-    setPayoutContactStatus('');
-    if (!payoutContact.trim()) {
-      setPayoutContactStatus('Enter a valid payout contact number.');
-      return;
-    }
-    setSavingPayoutContact(true);
-    try {
-      const response = await api.rewards.setPayoutContact({
-        contact: payoutContact.trim(),
-        telco: payoutTelco || detectTelco(payoutContact),
-      });
-      if (!response?.success) {
-        throw new Error(response?.error || 'Unable to save payout contact');
-      }
-      setPayoutContactStatus('Payout contact saved.');
-      emitStateChanged([APP_STATE_SCOPES.SETTINGS], {
-        source: 'settings.account.payout_contact',
-      });
-      const refreshed = await api.rewards.getSummary();
-      setRewardSummary(refreshed?.summary || null);
-      setPayoutContact(refreshed?.summary?.payout_contact || payoutContact.trim());
-      setPayoutTelco(refreshed?.summary?.payout_telco || payoutTelco);
-    } catch (error) {
-      setPayoutContactStatus(error.message || 'Unable to save payout contact.');
-    } finally {
-      setSavingPayoutContact(false);
-    }
-  };
-
-  const handlePayoutRequest = async () => {
-    setPayoutStatus('');
-    try {
-      const response = await api.rewards.requestPayout({
-        destination: payoutContact?.trim() || null,
-      });
-      if (response?.success) {
-        setPayoutStatus('Payout request submitted.');
-        const refreshed = await api.rewards.getSummary();
-        setRewardSummary(refreshed?.summary || null);
-      } else {
-        setPayoutStatus(response?.error || 'Unable to request payout.');
-      }
-    } catch (error) {
-      setPayoutStatus(error.message || 'Unable to request payout.');
-    }
-  };
-
   const handleSecurityChange = (field, value) => {
     setSecurityForm((prev) => ({
       ...prev,
@@ -291,10 +216,13 @@ export default function AccountManagement() {
 
   return (
     <div className="settings-section account-management">
-      <div className="settings-title-row">
-        <span className="settings-title-icon"><FiCreditCard /></span>
-        <h2>Account</h2>
-      </div>
+      <header className="st-panel__head">
+        <span className="st-panel__emoji" aria-hidden="true">⭐</span>
+        <div>
+          <h2>Plan &amp; account</h2>
+          <p>Your plan, rewards and sign-in. A grown-up can help here.</p>
+        </div>
+      </header>
 
       <div className="account-summary">
         <div className="account-summary-item">
@@ -378,7 +306,7 @@ export default function AccountManagement() {
       )}
 
       <div className="account-block">
-        <h3 className="settings-section-title">Contribution plan</h3>
+        <h3 className="settings-section-title"><span className="settings-section-emoji" aria-hidden="true">💛</span><span>Contribution plan</span></h3>
         <ContributionAppeal />
         <button
           type="button"
@@ -437,14 +365,16 @@ export default function AccountManagement() {
         {status && <p className="settings-note"><FiCheckCircle /> <span>{status}</span></p>}
       </div>
 
+      {/* Learners who sign in with a photo and PIN have no password; their PIN lives in "My PIN". */}
+      {user?.sign_in_method !== 'device' && (
       <div className="account-block">
         <h3 className="settings-section-title">
-          <FiLock />
-          <span>Security</span>
+          <span className="settings-section-emoji" aria-hidden="true">🔒</span>
+          <span>Password</span>
         </h3>
         {user?.password_set === false ? (
           <p className="settings-note settings-note--info">
-            You signed in with Google. Use "Forgot password" from the login screen to create a password for your account.
+            This account has no password yet. Use "Forgot password" on the sign-in screen to make one.
           </p>
         ) : (
           <>
@@ -514,10 +444,12 @@ export default function AccountManagement() {
           </>
         )}
       </div>
+      )}
 
       <div className="account-block account-block--session">
-        <h3 className="settings-section-title">Session</h3>
-        <button className="settings-inline-btn" type="button" onClick={requestSignOut}>
+        <h3 className="settings-section-title"><span className="settings-section-emoji" aria-hidden="true">👋</span><span>Sign out</span></h3>
+        <p className="settings-note settings-note--plain">Leaving this phone or computer? Sign out so nobody else uses your account.</p>
+        <button className="settings-inline-btn settings-inline-btn--signout" type="button" onClick={requestSignOut}>
           <span>Sign out</span>
         </button>
       </div>

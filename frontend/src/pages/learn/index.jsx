@@ -14,13 +14,14 @@ import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
 import { getClassLevel, getPresentation, getUnitNoun } from '../../constants/education';
 import ClassPlacementPrompt from './ClassPlacementPrompt';
-import GuestClassPicker from './GuestClassPicker';
+import GuestClassGate from './GuestClassGate';
 import ClassTermModal from './ClassTermModal';
 import {
   readGuestClass, readGuestSchool, readGuestTerm,
   writeGuestClass, writeGuestSchool, writeGuestTerm,
 } from '../../utils/guestProgress';
 import SubjectTile from '../../components/learning/SubjectTile';
+import { ClassPageSkeleton } from '../../components/common/Skeletons';
 import './Learn.css';
 
 const RULE_GROUP_LABELS = {
@@ -87,13 +88,7 @@ export default function LearnIndex() {
 
   if (state.loading) {
     return (
-      <div className="learn-page" aria-busy="true">
-        <div className="learn-page__skeleton">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="learn-page__skeleton-card" />
-          ))}
-        </div>
-      </div>
+      <ClassPageSkeleton variant="tiles" label="Opening Learn" />
     );
   }
 
@@ -118,7 +113,7 @@ export default function LearnIndex() {
 
   // Guest with no class yet.
   if (data?.needs_class_selection) {
-    return <GuestClassPicker onDone={handleGuestPicked} />;
+    return <GuestClassGate onDone={handleGuestPicked} />;
   }
 
   // The learner's own SHS class without a pathway: ask, so their electives are right (§4.4).
@@ -176,6 +171,7 @@ export default function LearnIndex() {
         classLabel={data?.class_label}
         term={isExploring ? null : term}
         schoolName={isExploring ? null : schoolName}
+        addSchoolTo={isAuthenticated && !isExploring ? '/settings?tab=school' : null}
         onEdit={() => setEditing(true)}
         progress={classProgress}
         backTo={isExploring ? { label: homeLabel, onClick: () => setSearchParams({}, { replace: true }) } : null}

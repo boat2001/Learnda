@@ -57,7 +57,7 @@ export default function EducationPolicies() {
   usePageTitle('GES & MoE guidelines and policies');
   return (
     <div className="page-shell footer-page compact-info-page academic-page">
-      <PageHeader icon="privacy" title="GES & MoE" />
+      <PageHeader bee icon="privacy" title="GES & MoE" />
       <p className="academic-note">These policies inform our approach. Learnda has no formal GES or MoE approval or partnership yet.</p>
       {Object.entries(CONTENT).map(([key, content]) => <section className="academic-section" key={key} aria-labelledby={`${key}-heading`}>
         <h2 id={`${key}-heading`}>{content.title}</h2>

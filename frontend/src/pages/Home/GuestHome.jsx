@@ -127,7 +127,7 @@ export default function GuestHome() {
               Log in to continue learning
             </button>
           </div>
-          <p className="landing-hero__note">Free to join. A parent can set it up in two minutes.</p>
+          <p className="landing-hero__note">Easy to join. A student or parent can set it up in two minutes.</p>
         </div>
         <BeeLesson greeting={greeting} />
       </section>

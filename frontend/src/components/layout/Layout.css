@@ -33,19 +33,29 @@
 /* One gutter for every page. Pages size themselves inside it and never add
    their own horizontal padding at the root. */
 .content-wrapper {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   max-width: var(--container-max);
   margin: 0 auto;
   padding: var(--space-5) var(--space-5) var(--space-6);
-  min-height: 100%;
+  /* At least one screen tall, so the footer starts at the bottom. */
+  min-height: calc(100svh - var(--header-height));
   min-width: 0;
 }
+.app-content.has-bottom-nav .content-wrapper {
+  min-height: calc(100svh - var(--header-height) - var(--bottom-nav-height) - env(safe-area-inset-bottom));
+}
+
+/* The page itself takes all the spare height; the footer follows it. */
+.content-main { flex: 1 0 auto; min-width: 0; }
 
 /* Pages that want the full width of the content area (lesson reader,
    practice session) opt out of the cap. */
-.content-wrapper:has(> .is-full-bleed) { max-width: none; }
+.content-wrapper:has(> .content-main > .is-full-bleed) { max-width: none; }
 
 /* Keep pages with their own width cap balanced inside the shared gutter. */
-.content-wrapper > :not(.is-full-bleed) { margin-inline: auto; }
+.content-main > :not(.is-full-bleed) { margin-inline: auto; }
 
 /* Loading state */
 .app-loading {

@@ -17,7 +17,7 @@ export default function Curriculums() {
   usePageTitle('Curriculums covered');
   return (
     <div className="page-shell footer-page compact-info-page academic-page">
-      <PageHeader icon="manual" title="Curricula" />
+      <PageHeader bee="What will you learn?" icon="manual" title="Curricula" />
       <section className="academic-card" aria-labelledby="nacca-heading">
         <span className="academic-card__badge">Current</span>
         <h2 id="nacca-heading">Ghana's NaCCA curriculum</h2>

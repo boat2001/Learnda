@@ -1,4 +1,4 @@
-const CACHE_NAME = 'learnda-pwa-v10';
+const CACHE_NAME = 'learnda-pwa-v11';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -12,7 +12,17 @@ const STATIC_IMAGE = /\.(jpg|jpeg|png|webp|gif|svg|ico)$/i;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => undefined),
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(APP_SHELL);
+      // The first page loads before this worker controls it. Save its entry
+      // scripts and styles too, so an offline reload can actually start React.
+      const shell = await cache.match('/');
+      const html = await shell.text();
+      const assets = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)]
+        .map((match) => new URL(match[1], self.location.origin))
+        .filter((url) => url.origin === self.location.origin && HASHED_ASSET.test(url.pathname));
+      await Promise.all(assets.map((url) => cache.add(url.href).catch(() => undefined)));
+    }).catch(() => undefined),
   );
   self.skipWaiting();
 });
@@ -22,7 +32,7 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))),
+        Promise.all(keys.filter((key) => key.startsWith('learnda-pwa-') && key !== CACHE_NAME).map((key) => caches.delete(key))),
       )
       .catch(() => undefined),
   );

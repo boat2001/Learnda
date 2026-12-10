@@ -30,9 +30,9 @@ import { getSubjectVisual, subjectColorVars } from '../../constants/subjectVisua
 import { recordLastActivity, ACTIVITY_TYPES } from '../../utils/lastActivity';
 import { speak } from '../../utils/speech';
 import { lessonSchedule } from './lessonSchedule';
-import ClassPlacementPrompt from './ClassPlacementPrompt';
-import GuestClassPicker from './GuestClassPicker';
-import { readGuestClass, readGuestTerm, writeGuestClass, writeGuestTerm, writeGuestSchool } from '../../utils/guestProgress';
+import ClassTermModal from './ClassTermModal';
+import { readGuestClass, readGuestTerm, writeGuestClass, writeGuestTerm } from '../../utils/guestProgress';
+import { LessonPathSkeleton } from '../../components/common/Skeletons';
 import './SubjectPage.css';
 
 const minutesOf = (lesson) => {
@@ -150,6 +150,9 @@ export default function SubjectPage() {
       type: ACTIVITY_TYPES.LEARNING,
       title: lesson.title,
       subtitle: `${subject?.name || ''} · ${getClassLabel(lesson.class_level_code || viewingClass)}`,
+      subject: subject?.name || '',
+      strand: lesson.strand || lesson.metadata?.strand || '',
+      subStrand: lesson.sub_strand || lesson.metadata?.sub_strand || lesson.metadata?.substrand || '',
       path: `/learn/lesson/${lesson.id}`,
     });
     navigate(`/learn/lesson/${lesson.id}`, {
@@ -163,9 +166,6 @@ export default function SubjectPage() {
     });
   };
 
-  if (editing) return user
-    ? <ClassPlacementPrompt mode="edit" classLevel={homeClass || viewingClass} onCancel={() => setEditing(false)} onPlaced={() => { setEditing(false); setSearchParams({}, { replace: true }); loadSubject(); loadLessons(); }} />
-    : <GuestClassPicker initialClass={viewingClass} onDone={({ classLevel, term, schoolName }) => { writeGuestClass(classLevel); writeGuestTerm(term); writeGuestSchool(schoolName); setEditing(false); setSearchParams({ class: classLevel }, { replace: true }); }} />;
 
   if (subjectState.error === 'not_found') {
     return (
@@ -181,6 +181,14 @@ export default function SubjectPage() {
 
   return (
     <div className="subject-page subject-page--playful" style={subjectColorVars(slug)}>
+      <ClassTermModal
+          isOpen={editing}
+          isAuthenticated={Boolean(user)}
+          classLevel={user ? homeClass || viewingClass : viewingClass}
+          onPlaced={() => { setEditing(false); setSearchParams({}, { replace: true }); loadSubject(); loadLessons(); }}
+          onGuestDone={({ classLevel, term }) => { writeGuestClass(classLevel); writeGuestTerm(term); setEditing(false); setSearchParams({ class: classLevel }, { replace: true }); }}
+          onClose={() => setEditing(false)}
+        />
       <Link
         to={viewingClass && !isHomeClass ? `/learn?class=${encodeURIComponent(viewingClass)}` : '/learn'}
         className="subject-back"
@@ -221,9 +229,7 @@ export default function SubjectPage() {
       </header>
 
       {subjectState.loading || lessonState.loading ? (
-        <ol className="lesson-path" aria-busy="true">
-          {Array.from({ length: 4 }).map((_, i) => <li key={i} className="lesson-skeleton" />)}
-        </ol>
+        <div role="status" aria-busy="true"><span className="sk-sr">Loading lessons…</span><LessonPathSkeleton /></div>
       ) : subjectState.error || lessonState.error ? (
         <div className="subject-note is-error">
           <p>{subjectState.error || lessonState.error}</p>

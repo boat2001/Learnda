@@ -1,0 +1,94 @@
+.school-picker {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  width: 100%;
+}
+
+.school-picker > input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* In the page flow rather than floating: the pickers sit inside cards and
+   modals that clip overflow, so a floating list would be cut off. */
+.school-picker__panel {
+  margin-top: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md, 14px);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg, 0 12px 32px rgba(15, 23, 42, 0.16));
+  font-weight: 400;
+}
+
+.school-picker__list {
+  max-height: min(320px, 45vh);
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.school-picker__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 10px);
+  cursor: pointer;
+}
+
+.school-picker__option.is-active {
+  background: var(--tint-blue, rgba(37, 99, 235, 0.08));
+}
+
+.school-picker__icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand-blue, #2563eb);
+  font-size: 1.1rem;
+}
+
+.school-picker__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.school-picker__name {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.school-picker__where {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.school-picker__hint,
+.school-picker__credit {
+  margin: 0;
+  padding: 8px 14px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.school-picker__hint {
+  border-top: 1px solid var(--line);
+  background: var(--surface-sunken, transparent);
+}
+
+.school-picker__credit {
+  padding-top: 0;
+  background: var(--surface-sunken, transparent);
+  color: var(--ink-faint, var(--ink-soft));
+  font-size: 0.7rem;
+}
+
+/* Settings puts the field in a row beside its Save button. */
+.st-inline > .school-picker { flex: 1; }

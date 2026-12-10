@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import api from '../services/api';
 import FormContactIdentity from '../components/common/FormContactIdentity';
 import FormModal from '../components/common/FormModal';
+import BeeSays from '../components/common/BeeSays';
 import PageHeader from '../components/common/PageHeader';
 import PrimaryPageAction from '../components/common/PrimaryPageAction';
 import './SharedPages.css';
@@ -13,6 +14,12 @@ const CATEGORIES = ['Bug', 'Content issue', 'Payment', 'Community', 'Other'];
 const getDisplayName = (user) =>
   user?.full_name || user?.name ||
   [user?.first_name, user?.last_name].filter(Boolean).join(' ') || '';
+
+const BEE_LINES = [
+  { emoji: '🔍', text: 'Something broken or confusing? Tell us what you tapped and what happened.' },
+  { emoji: '🙋', text: 'If something made you feel unsafe, tell a grown-up first. They can help you report it.' },
+  { emoji: '🛠️', text: 'Every report helps us fix Learnda for everyone. Thank you!' },
+];
 
 export default function Report() {
   const [searchParams] = useSearchParams();
@@ -120,7 +127,8 @@ export default function Report() {
         )}
       </FormModal>
 
-      <PageHeader icon="report" title="Report a problem" description="Tell us what needs fixing. We reply within 24‑48 hours." />
+      <PageHeader bee="Uh-oh? Tell us!" icon="report" title="Report a problem" description="Tell us what needs fixing. We reply within 24‑48 hours." />
+      <BeeSays title="Found a problem?" lines={BEE_LINES} />
       <PrimaryPageAction icon="report" label="Report an issue" onClick={() => setShowModal(true)} />
       <details className="action-page-details">
         <summary>What makes a good report</summary>

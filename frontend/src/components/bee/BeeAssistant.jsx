@@ -15,7 +15,7 @@ import './BeeAssistant.css';
 const HIDDEN_ON = [/^\/admin/, /^\/onboarding/, /^\/arena\/match\//, /^\/auth\//];
 const CHAT_KEY = 'learnda.bee.chat';
 const VOICE_KEY = 'learnda.bee.voice';
-const GREETING = "Hi, I'm the Bee! Ask me about your lesson, or ask me to find something on Learnda.";
+const GREETING = "Hi, I'm Learnda Bee! Ask me about your lesson, or ask me to find something on Learnda.";
 
 const loadChat = () => {
   try {
@@ -145,7 +145,7 @@ export default function BeeAssistant() {
           queue?.stop();
           return;
         }
-        throw new Error(body.error || 'The Bee could not answer.');
+        throw new Error(body.error || 'Learnda Bee could not answer.');
       }
 
       const reader = response.body.getReader();
@@ -226,22 +226,22 @@ export default function BeeAssistant() {
   return (
     <div className={`bee-assistant${open ? ' is-open' : ''}`}>
       {open && (
-        <section className="bee-panel" role="dialog" aria-label="The Bee, your learning companion" onKeyDown={(e) => { if (e.key === 'Escape') close(); }}>
+        <section className="bee-panel" role="dialog" aria-label="Learnda Bee, your learning companion" onKeyDown={(e) => { if (e.key === 'Escape') close(); }}>
           <header className="bee-panel__head">
             <BeeAvatar mood={mood} size={40} />
             <div className="bee-panel__title">
-              <strong>The Bee</strong>
+              <strong>Learnda Bee</strong>
               <span>{voice.listening ? 'Listening…' : speaking ? 'Speaking…' : busy ? 'Thinking…' : page?.lessonTitle ? `Helping with ${page.lessonTitle}` : 'Your learning companion'}</span>
             </div>
-            <button type="button" className="bee-icon-btn" onClick={toggleVoice} aria-pressed={voiceOn} title={voiceOn ? 'Mute the Bee' : 'Let the Bee speak'}>
+            <button type="button" className="bee-icon-btn" onClick={toggleVoice} aria-pressed={voiceOn} title={voiceOn ? 'Mute Learnda Bee' : 'Let Learnda Bee speak'}>
               {voiceOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
-              <span className="sr-only">{voiceOn ? 'Mute the Bee' : 'Let the Bee speak'}</span>
+              <span className="sr-only">{voiceOn ? 'Mute Learnda Bee' : 'Let Learnda Bee speak'}</span>
             </button>
             <button type="button" className="bee-icon-btn" onClick={newChat} title="New chat">
               <FiRefreshCw aria-hidden="true" /><span className="sr-only">New chat</span>
             </button>
             <button type="button" className="bee-icon-btn" onClick={close} title="Close">
-              <FiX aria-hidden="true" /><span className="sr-only">Close the Bee</span>
+              <FiX aria-hidden="true" /><span className="sr-only">Close Learnda Bee</span>
             </button>
           </header>
 
@@ -249,7 +249,7 @@ export default function BeeAssistant() {
             {messages.length === 0 && <p className="bee-msg bee-msg--assistant">{GREETING}</p>}
             {messages.map((m, i) => (
               <div key={i} className={`bee-msg bee-msg--${m.role}${m.error ? ' is-error' : ''}`}>
-                {m.pending && !m.content ? <span className="bee-dots" aria-label="The Bee is thinking"><i /><i /><i /></span> : m.content}
+                {m.pending && !m.content ? <span className="bee-dots" aria-label="Learnda Bee is thinking"><i /><i /><i /></span> : m.content}
                 {(m.actions || []).filter((a) => a.type === 'navigate').map((a) => (
                   <Link key={a.path} to={a.path} className="bee-action">{a.label} <FiArrowRight aria-hidden="true" /></Link>
                 ))}
@@ -276,16 +276,16 @@ export default function BeeAssistant() {
               ref={inputRef}
               rows={1}
               value={voice.listening ? voice.interim : input}
-              placeholder={voice.listening ? 'Listening…' : 'Ask the Bee…'}
+              placeholder={voice.listening ? 'Listening…' : 'Ask Learnda Bee…'}
               readOnly={voice.listening}
               maxLength={1000}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input); } }}
-              aria-label="Message the Bee"
+              aria-label="Message Learnda Bee"
             />
             {voice.supported && (
-              <button type="button" className={`bee-mic${voice.listening ? ' is-on' : ''}`} onClick={tapMic} disabled={busy} title={voice.listening ? 'Stop listening' : 'Talk to the Bee'}>
-                <FiMic aria-hidden="true" /><span className="sr-only">{voice.listening ? 'Stop listening' : 'Talk to the Bee'}</span>
+              <button type="button" className={`bee-mic${voice.listening ? ' is-on' : ''}`} onClick={tapMic} disabled={busy} title={voice.listening ? 'Stop listening' : 'Talk to Learnda Bee'}>
+                <FiMic aria-hidden="true" /><span className="sr-only">{voice.listening ? 'Stop listening' : 'Talk to Learnda Bee'}</span>
               </button>
             )}
             {busy || speaking ? (
@@ -306,7 +306,7 @@ export default function BeeAssistant() {
         className={`bee-fab bee-fab--${mood}`}
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
-        aria-label={open ? 'Close the Bee' : 'Ask the Bee for help'}
+        aria-label={open ? 'Close Learnda Bee' : 'Ask Learnda Bee for help'}
       >
         <BeeAvatar mood={mood} size={52} />
       </button>

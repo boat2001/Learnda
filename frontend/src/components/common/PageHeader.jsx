@@ -7,6 +7,8 @@ import {
   FiShare2, FiBriefcase, FiShield, FiAlertCircle, FiStar, FiAward,
   FiFlag, FiFileText, FiBell, FiEdit3, FiBookOpen, FiKey, FiFolder,
 } from 'react-icons/fi';
+import BeeAvatar from '../bee/BeeAvatar';
+import '../bee/BeeAssistant.css';
 import './PageHeader.css';
 
 const icons = {
@@ -32,15 +34,22 @@ const TONES = {
   investments: 'green', feature: 'amber', password: 'blue', resources: 'green', arena: 'orange',
 };
 
-export default function PageHeader({ title, description, icon = 'about', children }) {
+// `bee` puts the Bee in the header (children's pages); a string makes it say hello.
+export default function PageHeader({ title, description, icon = 'about', bee, children }) {
   const Icon = icons[icon] || FiInfo;
   return (
-    <header className={`simple-page-header simple-page-header--${TONES[icon] || 'blue'}`}>
+    <header className={`simple-page-header simple-page-header--${TONES[icon] || 'blue'}${bee ? ' simple-page-header--bee' : ''}`}>
       <div className="simple-page-header__icon" aria-hidden="true"><Icon /></div>
       <div className="simple-page-header__copy">
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
+      {bee && (
+        <div className="simple-page-header__bee" aria-hidden="true">
+          {typeof bee === 'string' && <span className="simple-page-header__bubble">{bee}</span>}
+          <BeeAvatar size={58} mood="speaking" />
+        </div>
+      )}
       {children && <div className="simple-page-header__actions">{children}</div>}
     </header>
   );

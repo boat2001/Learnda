@@ -18,13 +18,6 @@ const SUPPORTER_ACCENTS = ['#38bdf8', '#34d399', '#f97316', '#2b62c4', '#eab308'
 // Ghanaian college of education, carried over from the forked platform.
 const FALLBACK_SUPPORTERS = [];
 
-const getInitials = (name) => {
-  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return '?';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-};
-
 const IMPACT_AREAS = [
   {
     title: 'Domain & Hosting',
@@ -191,7 +184,7 @@ export default function Contribute() {
   };
 
   return (
-    <div className="page-shell page-shell--contribute">
+    <div className="page-shell footer-page page-shell--contribute">
       <FormModal
         isOpen={showModal}
         onClose={closeModal}
@@ -322,7 +315,7 @@ export default function Contribute() {
         )}
       </FormModal>
 
-      <PageHeader icon="support" title="Support Learnda" description="Every contribution keeps a child learning.">
+      <PageHeader bee="Thank you!" icon="support" title="Support Learnda" description="Every contribution keeps a child learning.">
         <button className="btn btn-primary" type="button" onClick={() => setShowModal(true)}>
           <FiDollarSign aria-hidden /> Contribute funds
         </button>

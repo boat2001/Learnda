@@ -5,10 +5,7 @@ import PanelSection from './forum/PanelSection';
 import {
   communityPanelsOpenByLayoutDefault, isCommunityChatMobileOverlay,
   COMMUNITY_DESKTOP_SIDE_PANELS_MQ,
-  messageTimestamp, formatRecordingTime, fileSize, formatMessageTime,
-  messageTimeTitle, communityMessageAuthorId, localDayKey,
-  chatDayDividerLabel, getEmojiOnlyClusterCount, emojiBubbleTierFromCount,
-  renderMessageBody,
+  messageTimestamp, formatRecordingTime, fileSize, communityMessageAuthorId,
 } from './forum/helpers';
 import { useAnalyticsWithContext } from '../hooks/useAnalytics';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -328,7 +325,7 @@ export default function Forum() {
       { id: 'groups', title: 'Study groups', subtitle: 'Course chat spaces', url: '/groups', icon: 'layers' },
       { id: 'learn', title: 'Learn', subtitle: 'Courses & lessons', url: '/learn', icon: 'book' },
       { id: 'practice', title: 'Practice', subtitle: 'Quiz yourself', url: '/practice', icon: 'cpu' },
-      { id: 'resources', title: 'Resources', subtitle: 'Files & materials', url: '/resources', icon: 'layers' },
+      { id: 'resources', title: 'Files & Resources', subtitle: 'Files & materials', url: '/files', icon: 'layers' },
     ],
     [],
   );
