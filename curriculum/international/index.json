@@ -1,0 +1,2740 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-11",
+  "ges_classes": [
+    {
+      "class": "KG1",
+      "age": 4
+    },
+    {
+      "class": "KG2",
+      "age": 5
+    },
+    {
+      "class": "B1",
+      "age": 6
+    },
+    {
+      "class": "B2",
+      "age": 7
+    },
+    {
+      "class": "B3",
+      "age": 8
+    },
+    {
+      "class": "B4",
+      "age": 9
+    },
+    {
+      "class": "B5",
+      "age": 10
+    },
+    {
+      "class": "B6",
+      "age": 11
+    },
+    {
+      "class": "JHS1",
+      "age": 12
+    },
+    {
+      "class": "JHS2",
+      "age": 13
+    },
+    {
+      "class": "JHS3",
+      "age": 14
+    },
+    {
+      "class": "SHS1",
+      "age": 15
+    },
+    {
+      "class": "SHS2",
+      "age": 16
+    },
+    {
+      "class": "SHS3",
+      "age": 17
+    }
+  ],
+  "ladder_note": "Classes are matched to GES by the age a child is at the start of the school year. Matches are approximate: cut-off dates differ, and some schools hold children back or move them up a year.",
+  "status_meanings": {
+    "checked_against_source": "Extracted and checked by hand against the publisher's document.",
+    "machine_extracted_unreviewed": "Extracted by script from the publisher's document; not yet checked by a person.",
+    "public_page_plus_authored_unverified": "Strands from the publisher's public page; sub-strands written by us. Check before use.",
+    "public_page_only": "Only what the publisher's public page shows.",
+    "subject_listed_only": "Subject and code recorded; no content structure yet.",
+    "course_listed_only": "Course recorded; units or topics could not be read automatically.",
+    "authored_from_knowledge_unverified": "Written from knowledge of the guide or programme because the source could not be downloaded. Check before use."
+  },
+  "totals": {
+    "curricula": 9,
+    "files": 364
+  },
+  "stem_tvet_map": "stem_tvet_map.json",
+  "curricula": [
+    {
+      "id": "cambridge",
+      "name": "Cambridge International (Cambridge University Press & Assessment)",
+      "folder": "cambridge",
+      "files": 109,
+      "statuses": {
+        "machine_extracted_unreviewed": 82,
+        "public_page_only": 5,
+        "subject_listed_only": 12,
+        "public_page_plus_authored_unverified": 10
+      },
+      "ladder": [
+        {
+          "class": "Early Years (age 3-4)",
+          "age": 3,
+          "ges": null
+        },
+        {
+          "class": "Early Years (age 4-5)",
+          "age": 4,
+          "ges": "KG1"
+        },
+        {
+          "class": "Primary Stage 1",
+          "age": 5,
+          "ges": "KG2"
+        },
+        {
+          "class": "Primary Stage 2",
+          "age": 6,
+          "ges": "B1"
+        },
+        {
+          "class": "Primary Stage 3",
+          "age": 7,
+          "ges": "B2"
+        },
+        {
+          "class": "Primary Stage 4",
+          "age": 8,
+          "ges": "B3"
+        },
+        {
+          "class": "Primary Stage 5",
+          "age": 9,
+          "ges": "B4"
+        },
+        {
+          "class": "Primary Stage 6",
+          "age": 10,
+          "ges": "B5"
+        },
+        {
+          "class": "Lower Secondary Stage 7",
+          "age": 11,
+          "ges": "B6"
+        },
+        {
+          "class": "Lower Secondary Stage 8",
+          "age": 12,
+          "ges": "JHS1"
+        },
+        {
+          "class": "Lower Secondary Stage 9",
+          "age": 13,
+          "ges": "JHS2"
+        },
+        {
+          "class": "IGCSE year 1",
+          "age": 14,
+          "ges": "JHS3"
+        },
+        {
+          "class": "IGCSE year 2",
+          "age": 15,
+          "ges": "SHS1"
+        },
+        {
+          "class": "AS Level",
+          "age": 16,
+          "ges": "SHS2"
+        },
+        {
+          "class": "A Level",
+          "age": 17,
+          "ges": "SHS3"
+        }
+      ],
+      "example_schools_in_ghana": [
+        "Ghana International School (Accra)",
+        "Roman Ridge School (Accra)"
+      ],
+      "example_schools_note": "Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "a_level": [
+          {
+            "file": "cambridge/a_level/accounting.json",
+            "subject": "Accounting",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/art_design.json",
+            "subject": "Art & Design",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/biblical_studies.json",
+            "subject": "Biblical Studies",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/biology.json",
+            "subject": "Biology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/business.json",
+            "subject": "Business",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/arabic.json",
+            "subject": "Cambridge International A Level Arabic",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/french.json",
+            "subject": "Cambridge International A Level French Language & Literature",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/german.json",
+            "subject": "Cambridge International A Level German Language & Literature",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/spanish.json",
+            "subject": "Cambridge International A Level Spanish - Language & Literature",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/chemistry.json",
+            "subject": "Chemistry",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/computer_science.json",
+            "subject": "Computer Science",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/design_technology.json",
+            "subject": "Design & Technology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/digital_media_design.json",
+            "subject": "Digital Media & Design",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/drama.json",
+            "subject": "Drama",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/economics.json",
+            "subject": "Economics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/english_language_literature.json",
+            "subject": "English - Language and Literature",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/english_literature.json",
+            "subject": "English - Literature",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/general_paper.json",
+            "subject": "English General Paper",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/english_language.json",
+            "subject": "English Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/environmental_management.json",
+            "subject": "Environmental Management -",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/french_language_as.json",
+            "subject": "French Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/geography.json",
+            "subject": "Geography",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/global_perspectives_research.json",
+            "subject": "Global Perspectives & Research",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/history.json",
+            "subject": "History",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/information_technology.json",
+            "subject": "Information Technology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/islamic_studies.json",
+            "subject": "Islamic Studies",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/law.json",
+            "subject": "Law",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/marine_science.json",
+            "subject": "Marine Science",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/mathematics.json",
+            "subject": "Mathematics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/further_mathematics.json",
+            "subject": "Mathematics - Further",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/media_studies.json",
+            "subject": "Media Studies",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/music.json",
+            "subject": "Music",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/physics.json",
+            "subject": "Physics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/psychology.json",
+            "subject": "Psychology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/sociology.json",
+            "subject": "Sociology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/sport_physical_education.json",
+            "subject": "Sport & Physical Education",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/thinking_skills.json",
+            "subject": "Thinking Skills",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/travel_tourism.json",
+            "subject": "Travel and Tourism",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/a_level/government_politics.json",
+            "subject": "US Government & Politics",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "early_years": [
+          {
+            "file": "cambridge/early_years/curriculum.json",
+            "status": "public_page_only"
+          }
+        ],
+        "igcse": [
+          {
+            "file": "cambridge/igcse/accounting.json",
+            "subject": "Accounting",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/agriculture.json",
+            "subject": "Agriculture",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/arabic_first_language.json",
+            "subject": "Arabic - First Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/arabic.json",
+            "subject": "Arabic - Foreign Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/art_design.json",
+            "subject": "Art & Design",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/biology.json",
+            "subject": "Biology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/business_0264.json",
+            "subject": "Business",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/chemistry.json",
+            "subject": "Chemistry",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/commerce.json",
+            "subject": "Commerce",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/computer_science_0265.json",
+            "subject": "Computer Science",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/computer_science_0478.json",
+            "subject": "Computer Science",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/design_technology.json",
+            "subject": "Design & Technology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/drama.json",
+            "subject": "Drama",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/economics.json",
+            "subject": "Economics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/english_first_language.json",
+            "subject": "English - First Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/english_second_language.json",
+            "subject": "English as a Second Language (Speaking endorsement)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/enterprise.json",
+            "subject": "Enterprise",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/environmental_management.json",
+            "subject": "Environmental Management",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/food_nutrition.json",
+            "subject": "Food and Nutrition",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/french_first_language.json",
+            "subject": "French - First Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/french.json",
+            "subject": "French - Foreign Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/geography.json",
+            "subject": "Geography",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/german.json",
+            "subject": "German - Foreign Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/global_perspectives.json",
+            "subject": "Global Perspectives",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/history.json",
+            "subject": "History",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/ict.json",
+            "subject": "Information and Communication Technology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/international_mathematics.json",
+            "subject": "International Mathematics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/islamiyat.json",
+            "subject": "Islamiyat",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/english_literature.json",
+            "subject": "Literature in English",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/mandarin.json",
+            "subject": "Mandarin Chinese - Foreign Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/mathematics.json",
+            "subject": "Mathematics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/additional_mathematics.json",
+            "subject": "Mathematics - Additional",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/music.json",
+            "subject": "Music",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/physical_education.json",
+            "subject": "Physical Education",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/physics.json",
+            "subject": "Physics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/psychology.json",
+            "subject": "Psychology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/religious_studies.json",
+            "subject": "Religious Studies",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/combined_science.json",
+            "subject": "Science - Combined",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/coordinated_sciences.json",
+            "subject": "Sciences - Co-ordinated (Double)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/sociology.json",
+            "subject": "Sociology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/spanish.json",
+            "subject": "Spanish - Foreign Language",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/statistics.json",
+            "subject": "Statistics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "cambridge/igcse/travel_tourism.json",
+            "subject": "Travel and Tourism",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "lower_secondary": [
+          {
+            "file": "cambridge/lower_secondary/art_and_design.json",
+            "subject": "Art & Design",
+            "code": "0073",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/lower_secondary/computing.json",
+            "subject": "Computing",
+            "code": "0860",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/lower_secondary/digital_literacy.json",
+            "subject": "Digital Literacy",
+            "code": "0082",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/lower_secondary/english.json",
+            "subject": "English",
+            "code": "0861",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/lower_secondary/english_as_a_second_language.json",
+            "subject": "English as a Second Language",
+            "code": "0876",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/lower_secondary/global_perspectives.json",
+            "subject": "Global Perspectives",
+            "code": "1129",
+            "status": "public_page_only"
+          },
+          {
+            "file": "cambridge/lower_secondary/humanities.json",
+            "subject": "Humanities",
+            "code": "0839",
+            "status": "public_page_only"
+          },
+          {
+            "file": "cambridge/lower_secondary/mathematics.json",
+            "subject": "Mathematics",
+            "code": "0862",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/lower_secondary/modern_foreign_language.json",
+            "subject": "Modern Foreign Language",
+            "code": "0771",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/lower_secondary/music.json",
+            "subject": "Music",
+            "code": "0078",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/lower_secondary/physical_education.json",
+            "subject": "Physical Education",
+            "code": "0081",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/lower_secondary/science.json",
+            "subject": "Science",
+            "code": "0893",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/lower_secondary/wellbeing.json",
+            "subject": "Wellbeing",
+            "code": "0859",
+            "status": "subject_listed_only"
+          }
+        ],
+        "primary": [
+          {
+            "file": "cambridge/primary/art_and_design.json",
+            "subject": "Art & Design",
+            "code": "0067",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/primary/computing.json",
+            "subject": "Computing",
+            "code": "0059",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/primary/digital_literacy.json",
+            "subject": "Digital Literacy",
+            "code": "0072",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/primary/english.json",
+            "subject": "English",
+            "code": "0058",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/primary/english_as_a_second_language.json",
+            "subject": "English as a Second Language",
+            "code": "0057",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/primary/global_perspectives.json",
+            "subject": "Global Perspectives",
+            "code": "0838",
+            "status": "public_page_only"
+          },
+          {
+            "file": "cambridge/primary/humanities.json",
+            "subject": "Humanities",
+            "code": "0065",
+            "status": "public_page_only"
+          },
+          {
+            "file": "cambridge/primary/mathematics.json",
+            "subject": "Mathematics",
+            "code": "0096",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/primary/modern_foreign_language.json",
+            "subject": "Modern Foreign Language",
+            "code": "0064",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/primary/music.json",
+            "subject": "Music",
+            "code": "0068",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/primary/physical_education.json",
+            "subject": "Physical Education",
+            "code": "0069",
+            "status": "subject_listed_only"
+          },
+          {
+            "file": "cambridge/primary/science.json",
+            "subject": "Science",
+            "code": "0097",
+            "status": "public_page_plus_authored_unverified"
+          },
+          {
+            "file": "cambridge/primary/wellbeing.json",
+            "subject": "Wellbeing",
+            "code": "0034",
+            "status": "subject_listed_only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "england_national_curriculum",
+      "name": "National Curriculum in England",
+      "folder": "england",
+      "files": 24,
+      "statuses": {
+        "checked_against_source": 1,
+        "machine_extracted_unreviewed": 23
+      },
+      "ladder": [
+        {
+          "class": "Nursery (EYFS)",
+          "age": 3,
+          "ges": null
+        },
+        {
+          "class": "Reception (EYFS)",
+          "age": 4,
+          "ges": "KG1"
+        },
+        {
+          "class": "Year 1 (KS1)",
+          "age": 5,
+          "ges": "KG2"
+        },
+        {
+          "class": "Year 2 (KS1)",
+          "age": 6,
+          "ges": "B1"
+        },
+        {
+          "class": "Year 3 (KS2)",
+          "age": 7,
+          "ges": "B2"
+        },
+        {
+          "class": "Year 4 (KS2)",
+          "age": 8,
+          "ges": "B3"
+        },
+        {
+          "class": "Year 5 (KS2)",
+          "age": 9,
+          "ges": "B4"
+        },
+        {
+          "class": "Year 6 (KS2)",
+          "age": 10,
+          "ges": "B5"
+        },
+        {
+          "class": "Year 7 (KS3)",
+          "age": 11,
+          "ges": "B6"
+        },
+        {
+          "class": "Year 8 (KS3)",
+          "age": 12,
+          "ges": "JHS1"
+        },
+        {
+          "class": "Year 9 (KS3)",
+          "age": 13,
+          "ges": "JHS2"
+        },
+        {
+          "class": "Year 10 (KS4)",
+          "age": 14,
+          "ges": "JHS3"
+        },
+        {
+          "class": "Year 11 (KS4)",
+          "age": 15,
+          "ges": "SHS1"
+        },
+        {
+          "class": "Year 12 (sixth form)",
+          "age": 16,
+          "ges": "SHS2"
+        },
+        {
+          "class": "Year 13 (sixth form)",
+          "age": 17,
+          "ges": "SHS3"
+        }
+      ],
+      "example_schools_in_ghana": [],
+      "example_schools_note": "\"British curriculum\" primaries usually follow this to Year 6 or Year 9, then move to Cambridge or Pearson Edexcel IGCSE. Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "eyfs": [
+          {
+            "file": "england/eyfs/framework.json",
+            "status": "checked_against_source"
+          }
+        ],
+        "primary": [
+          {
+            "file": "england/primary/art_design.json",
+            "subject": "Art and design",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/computing.json",
+            "subject": "Computing",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/design_technology.json",
+            "subject": "Design and technology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/english.json",
+            "subject": "English",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/geography.json",
+            "subject": "Geography",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/history.json",
+            "subject": "History",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/languages.json",
+            "subject": "Languages",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/mathematics.json",
+            "subject": "Mathematics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/music.json",
+            "subject": "Music",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/physical_education.json",
+            "subject": "Physical education",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/primary/science.json",
+            "subject": "Science",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "secondary": [
+          {
+            "file": "england/secondary/art_design.json",
+            "subject": "Art and design",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/citizenship.json",
+            "subject": "Citizenship",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/computing.json",
+            "subject": "Computing",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/design_technology.json",
+            "subject": "Design and technology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/english.json",
+            "subject": "English",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/geography.json",
+            "subject": "Geography",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/history.json",
+            "subject": "History",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/languages.json",
+            "subject": "Languages",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/mathematics.json",
+            "subject": "Mathematics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/music.json",
+            "subject": "Music",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/physical_education.json",
+            "subject": "Physical education",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "england/secondary/science.json",
+            "subject": "Science",
+            "status": "machine_extracted_unreviewed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pearson_edexcel",
+      "name": "Pearson Edexcel International GCSE and International A Level",
+      "folder": "pearson",
+      "files": 42,
+      "statuses": {
+        "machine_extracted_unreviewed": 42
+      },
+      "ladder": [
+        {
+          "class": "International GCSE year 1",
+          "age": 14,
+          "ges": "JHS3"
+        },
+        {
+          "class": "International GCSE year 2",
+          "age": 15,
+          "ges": "SHS1"
+        },
+        {
+          "class": "International AS Level",
+          "age": 16,
+          "ges": "SHS2"
+        },
+        {
+          "class": "International A Level",
+          "age": 17,
+          "ges": "SHS3"
+        }
+      ],
+      "example_schools_in_ghana": [],
+      "example_schools_note": "Often offered alongside Cambridge in the same school; confirm with partner schools. Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "ial": [
+          {
+            "file": "pearson/ial/accounting.json",
+            "subject": "International Advanced Levels Accounting (2015)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/arabic.json",
+            "subject": "International Advanced Levels Arabic (2016)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/biology.json",
+            "subject": "International Advanced Levels Biology (2018)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/business.json",
+            "subject": "International Advanced Levels Business (2018)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/chemistry.json",
+            "subject": "International Advanced Levels Chemistry (2018)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/economics.json",
+            "subject": "International Advanced Levels Economics (2018)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/english_language.json",
+            "subject": "International Advanced Levels English Language (2015)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/english_literature.json",
+            "subject": "International Advanced Levels English Literature (2015)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/french.json",
+            "subject": "International Advanced Levels French (2016)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/geography.json",
+            "subject": "International Advanced Levels Geography (2016)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/german.json",
+            "subject": "International Advanced Levels German (2016)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/history.json",
+            "subject": "International Advanced Levels History (2015)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/information_technology.json",
+            "subject": "International Advanced Levels Information Technology (2018)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/mathematics.json",
+            "subject": "International Advanced Levels Mathematics (2018)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/physics.json",
+            "subject": "International Advanced Levels Physics (2018)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/psychology.json",
+            "subject": "International Advanced Levels Psychology (2015)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/ial/spanish.json",
+            "subject": "International Advanced Levels Spanish (2016)",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "igcse": [
+          {
+            "file": "pearson/igcse/accounting.json",
+            "subject": "International GCSEs Accounting (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/biology.json",
+            "subject": "International GCSEs Biology (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/business.json",
+            "subject": "International GCSEs Business (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/chemistry.json",
+            "subject": "International GCSEs Chemistry (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/commerce.json",
+            "subject": "International GCSEs Commerce (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/computer_science.json",
+            "subject": "International GCSEs Computer Science (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/economics.json",
+            "subject": "International GCSEs Economics (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/english_language_a.json",
+            "subject": "International GCSEs English Language A (2016)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/english_language_b.json",
+            "subject": "International GCSEs English Language B (2016)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/english_literature.json",
+            "subject": "International GCSEs English Literature (2016)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/french.json",
+            "subject": "International GCSEs French (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/further_pure_mathematics.json",
+            "subject": "International GCSEs Further Pure Mathematics (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/geography.json",
+            "subject": "International GCSEs Geography (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/global_citizenship.json",
+            "subject": "International GCSEs Global Citizenship (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/history.json",
+            "subject": "International GCSEs History (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/human_biology.json",
+            "subject": "International GCSEs Human Biology (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/ict.json",
+            "subject": "International GCSEs Information and Communication Technology (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/islamic_studies.json",
+            "subject": "International GCSEs Islamic Studies (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/mathematics_b.json",
+            "subject": "International GCSEs Mathematics B (2016)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/physics.json",
+            "subject": "International GCSEs Physics (2017) Physics (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/religious_studies.json",
+            "subject": "International GCSEs Religious Studies (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/science_double_award.json",
+            "subject": "International GCSEs Science (Double Award) (2017) Science (Double Award) (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/science_single_award.json",
+            "subject": "International GCSEs Science (Single Award) (2017) Science (Single Award) (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/spanish.json",
+            "subject": "International GCSEs Spanish (2017)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pearson/igcse/mathematics_a.json",
+            "subject": "Pearson Edexcel International GCSE Mathematics",
+            "status": "machine_extracted_unreviewed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "us",
+      "name": "American (Common Core, NGSS, C3, Advanced Placement)",
+      "folder": "us",
+      "files": 45,
+      "statuses": {
+        "course_listed_only": 16,
+        "machine_extracted_unreviewed": 29
+      },
+      "ladder": [
+        {
+          "class": "Pre-K",
+          "age": 4,
+          "ges": "KG1"
+        },
+        {
+          "class": "Kindergarten",
+          "age": 5,
+          "ges": "KG2"
+        },
+        {
+          "class": "Grade 1",
+          "age": 6,
+          "ges": "B1"
+        },
+        {
+          "class": "Grade 2",
+          "age": 7,
+          "ges": "B2"
+        },
+        {
+          "class": "Grade 3",
+          "age": 8,
+          "ges": "B3"
+        },
+        {
+          "class": "Grade 4",
+          "age": 9,
+          "ges": "B4"
+        },
+        {
+          "class": "Grade 5",
+          "age": 10,
+          "ges": "B5"
+        },
+        {
+          "class": "Grade 6",
+          "age": 11,
+          "ges": "B6"
+        },
+        {
+          "class": "Grade 7",
+          "age": 12,
+          "ges": "JHS1"
+        },
+        {
+          "class": "Grade 8",
+          "age": 13,
+          "ges": "JHS2"
+        },
+        {
+          "class": "Grade 9",
+          "age": 14,
+          "ges": "JHS3"
+        },
+        {
+          "class": "Grade 10",
+          "age": 15,
+          "ges": "SHS1"
+        },
+        {
+          "class": "Grade 11 (AP)",
+          "age": 16,
+          "ges": "SHS2"
+        },
+        {
+          "class": "Grade 12 (AP)",
+          "age": 17,
+          "ges": "SHS3"
+        }
+      ],
+      "example_schools_in_ghana": [
+        "Lincoln Community School (Accra) (American-accredited, IB programmes)"
+      ],
+      "example_schools_note": "Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "advanced_placement": [
+          {
+            "file": "us/ap/2_d_art_and_design.json",
+            "subject": "AP 2-D Art and Design",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/3_d_art_and_design.json",
+            "subject": "AP 3-D Art and Design",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/art_history.json",
+            "subject": "AP Art History",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/biology.json",
+            "subject": "AP Biology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/calculus_ab.json",
+            "subject": "AP Calculus AB Classroom Resources",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/calculus_bc.json",
+            "subject": "AP Calculus BC",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/chemistry.json",
+            "subject": "AP Chemistry",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/chinese_language_and_culture.json",
+            "subject": "AP Chinese Language and Culture",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/comparative_government_and_politics.json",
+            "subject": "AP Comparative Government and Politics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/computer_science_a.json",
+            "subject": "AP Computer Science A",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/computer_science_principles.json",
+            "subject": "AP Computer Science Principles",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/drawing.json",
+            "subject": "AP Drawing",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/english_language_and_composition.json",
+            "subject": "AP English Language and Composition",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/english_literature_and_composition.json",
+            "subject": "AP English Literature and Composition",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/environmental_science.json",
+            "subject": "AP Environmental Science",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/european_history.json",
+            "subject": "AP European History",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/french_language_and_culture.json",
+            "subject": "AP French Language and Culture",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/german_language_and_culture.json",
+            "subject": "AP German Language and Culture",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/human_geography.json",
+            "subject": "AP Human Geography",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/italian_language_and_culture.json",
+            "subject": "AP Italian Language and Culture",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/japanese_language_and_culture.json",
+            "subject": "AP Japanese Language and Culture",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/latin.json",
+            "subject": "AP Latin",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/macroeconomics.json",
+            "subject": "AP Macroeconomics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/microeconomics.json",
+            "subject": "AP Microeconomics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/music_theory.json",
+            "subject": "AP Music Theory",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/physics_1.json",
+            "subject": "AP Physics 1: Algebra-Based",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/physics_2.json",
+            "subject": "AP Physics 2: Algebra-Based",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/physics_c_electricity_and_magnetism.json",
+            "subject": "AP Physics C: Electricity and Magnetism",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/physics_c_mechanics.json",
+            "subject": "AP Physics C: Mechanics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/precalculus.json",
+            "subject": "AP Precalculus",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/psychology.json",
+            "subject": "AP Psychology",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/seminar.json",
+            "subject": "AP Seminar",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/spanish_language_and_culture.json",
+            "subject": "AP Spanish Language and Culture",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/spanish_literature_and_culture.json",
+            "subject": "AP Spanish Literature and Culture",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/statistics.json",
+            "subject": "AP Statistics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/united_states_government_and_politics.json",
+            "subject": "AP United States Government and Politics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/united_states_history.json",
+            "subject": "AP United States History",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/world_history.json",
+            "subject": "AP World History: Modern",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/ap/african_american_studies.json",
+            "subject": "ap-african-american-studies",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/business_personal_finance.json",
+            "subject": "ap-business-personal-finance",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "us/ap/cybersecurity.json",
+            "subject": "ap-cybersecurity",
+            "status": "course_listed_only"
+          }
+        ],
+        "c3_social_studies": [
+          {
+            "file": "us/c3/social_studies.json",
+            "subject": "Social Studies (C3 Framework)",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "common_core": [
+          {
+            "file": "us/common_core/english_language_arts.json",
+            "subject": "English Language Arts & Literacy",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "us/common_core/mathematics.json",
+            "subject": "Mathematics",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "ngss": [
+          {
+            "file": "us/ngss/science.json",
+            "subject": "Science (Next Generation Science Standards)",
+            "status": "machine_extracted_unreviewed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ib",
+      "name": "International Baccalaureate (PYP, MYP, DP, CP)",
+      "folder": "ib",
+      "files": 42,
+      "statuses": {
+        "authored_from_knowledge_unverified": 42
+      },
+      "ladder": [
+        {
+          "class": "PYP (age 3-4)",
+          "age": 3,
+          "ges": null
+        },
+        {
+          "class": "PYP (age 4-5)",
+          "age": 4,
+          "ges": "KG1"
+        },
+        {
+          "class": "PYP (age 5-6)",
+          "age": 5,
+          "ges": "KG2"
+        },
+        {
+          "class": "PYP (age 6-7)",
+          "age": 6,
+          "ges": "B1"
+        },
+        {
+          "class": "PYP (age 7-8)",
+          "age": 7,
+          "ges": "B2"
+        },
+        {
+          "class": "PYP (age 8-9)",
+          "age": 8,
+          "ges": "B3"
+        },
+        {
+          "class": "PYP (age 9-10)",
+          "age": 9,
+          "ges": "B4"
+        },
+        {
+          "class": "PYP (age 10-11)",
+          "age": 10,
+          "ges": "B5"
+        },
+        {
+          "class": "MYP 1",
+          "age": 11,
+          "ges": "B6"
+        },
+        {
+          "class": "MYP 2",
+          "age": 12,
+          "ges": "JHS1"
+        },
+        {
+          "class": "MYP 3",
+          "age": 13,
+          "ges": "JHS2"
+        },
+        {
+          "class": "MYP 4",
+          "age": 14,
+          "ges": "JHS3"
+        },
+        {
+          "class": "MYP 5",
+          "age": 15,
+          "ges": "SHS1"
+        },
+        {
+          "class": "DP 1",
+          "age": 16,
+          "ges": "SHS2"
+        },
+        {
+          "class": "DP 2",
+          "age": 17,
+          "ges": "SHS3"
+        }
+      ],
+      "example_schools_in_ghana": [
+        "Lincoln Community School (Accra) (PYP, MYP, DP)",
+        "SOS-Hermann Gmeiner International College (Tema) (DP)",
+        "Tema International School (MYP, DP)"
+      ],
+      "example_schools_note": "Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "cp": [
+          {
+            "file": "ib/cp/career_related_programme.json",
+            "subject": "Career-related Programme",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          }
+        ],
+        "dp": [
+          {
+            "file": "ib/dp/biology.json",
+            "subject": "Biology",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/business_management.json",
+            "subject": "Business management",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/chemistry.json",
+            "subject": "Chemistry",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/computer_science.json",
+            "subject": "Computer science",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "ib/dp/core_creativity_activity_service.json",
+            "subject": "Creativity, activity, service",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/design_technology.json",
+            "subject": "Design technology",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          },
+          {
+            "file": "ib/dp/economics.json",
+            "subject": "Economics",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/environmental_systems_and_societies.json",
+            "subject": "Environmental systems and societies",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "ib/dp/core_extended_essay.json",
+            "subject": "Extended essay",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/film.json",
+            "subject": "Film",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          },
+          {
+            "file": "ib/dp/geography.json",
+            "subject": "Geography",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "ib/dp/global_politics.json",
+            "subject": "Global politics",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          },
+          {
+            "file": "ib/dp/history.json",
+            "subject": "History",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "ib/dp/language_a_language_and_literature.json",
+            "subject": "Language A: language and literature",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/language_a_literature.json",
+            "subject": "Language A: literature",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/language_ab_initio.json",
+            "subject": "Language ab initio",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/language_b.json",
+            "subject": "Language B",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/mathematics_analysis_and_approaches.json",
+            "subject": "Mathematics: analysis and approaches",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/mathematics_applications_and_interpretation.json",
+            "subject": "Mathematics: applications and interpretation",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/music.json",
+            "subject": "Music",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "ib/dp/philosophy.json",
+            "subject": "Philosophy",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          },
+          {
+            "file": "ib/dp/physics.json",
+            "subject": "Physics",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/psychology.json",
+            "subject": "Psychology",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          },
+          {
+            "file": "ib/dp/sports_exercise_and_health_science.json",
+            "subject": "Sports, exercise and health science",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          },
+          {
+            "file": "ib/dp/theatre.json",
+            "subject": "Theatre",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          },
+          {
+            "file": "ib/dp/core_theory_of_knowledge.json",
+            "subject": "Theory of knowledge",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/dp/visual_arts.json",
+            "subject": "Visual arts",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          }
+        ],
+        "myp": [
+          {
+            "file": "ib/myp/arts.json",
+            "subject": "Arts",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "ib/myp/design.json",
+            "subject": "Design",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/myp/individuals_and_societies.json",
+            "subject": "Individuals and societies",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/myp/language_acquisition.json",
+            "subject": "Language acquisition",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/myp/language_and_literature.json",
+            "subject": "Language and literature",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/myp/mathematics.json",
+            "subject": "Mathematics",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/myp/physical_and_health_education.json",
+            "subject": "Physical and health education",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/myp/sciences.json",
+            "subject": "Sciences",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          }
+        ],
+        "pyp": [
+          {
+            "file": "ib/pyp/arts.json",
+            "subject": "Arts",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "ib/pyp/language.json",
+            "subject": "Language",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/pyp/mathematics.json",
+            "subject": "Mathematics",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/pyp/personal_social_and_physical_education.json",
+            "subject": "Personal, social and physical education",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/pyp/science.json",
+            "subject": "Science",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "ib/pyp/social_studies.json",
+            "subject": "Social studies",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "france_education_nationale",
+      "name": "French national curriculum (AEFE network)",
+      "folder": "france",
+      "files": 37,
+      "statuses": {
+        "authored_from_knowledge_unverified": 37
+      },
+      "ladder": [
+        {
+          "class": "PS (petite section)",
+          "age": 3,
+          "ges": null
+        },
+        {
+          "class": "MS (moyenne section)",
+          "age": 4,
+          "ges": "KG1"
+        },
+        {
+          "class": "GS (grande section)",
+          "age": 5,
+          "ges": "KG2"
+        },
+        {
+          "class": "CP",
+          "age": 6,
+          "ges": "B1"
+        },
+        {
+          "class": "CE1",
+          "age": 7,
+          "ges": "B2"
+        },
+        {
+          "class": "CE2",
+          "age": 8,
+          "ges": "B3"
+        },
+        {
+          "class": "CM1",
+          "age": 9,
+          "ges": "B4"
+        },
+        {
+          "class": "CM2",
+          "age": 10,
+          "ges": "B5"
+        },
+        {
+          "class": "6e",
+          "age": 11,
+          "ges": "B6"
+        },
+        {
+          "class": "5e",
+          "age": 12,
+          "ges": "JHS1"
+        },
+        {
+          "class": "4e",
+          "age": 13,
+          "ges": "JHS2"
+        },
+        {
+          "class": "3e",
+          "age": 14,
+          "ges": "JHS3"
+        },
+        {
+          "class": "2de",
+          "age": 15,
+          "ges": "SHS1"
+        },
+        {
+          "class": "1re",
+          "age": 16,
+          "ges": "SHS2"
+        },
+        {
+          "class": "Tle",
+          "age": 17,
+          "ges": "SHS3"
+        }
+      ],
+      "example_schools_in_ghana": [
+        "Lycée français Jacques Prévert d'Accra"
+      ],
+      "example_schools_note": "Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "cycle_1": [
+          {
+            "file": "france/cycle_1/learning_areas.json",
+            "subject": "Domaines d'apprentissage",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          }
+        ],
+        "cycle_2": [
+          {
+            "file": "france/cycle_2/physical_education.json",
+            "subject": "Éducation physique et sportive",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_2/moral_and_civic_education.json",
+            "subject": "Enseignement moral et civique",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_2/arts.json",
+            "subject": "Enseignements artistiques",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_2/french.json",
+            "subject": "Français",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_2/modern_languages.json",
+            "subject": "Langues vivantes",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_2/mathematics.json",
+            "subject": "Mathématiques",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_2/exploring_the_world.json",
+            "subject": "Questionner le monde",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          }
+        ],
+        "cycle_3": [
+          {
+            "file": "france/cycle_3/physical_education.json",
+            "subject": "Éducation physique et sportive",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_3/moral_and_civic_education.json",
+            "subject": "Enseignement moral et civique",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_3/arts.json",
+            "subject": "Enseignements artistiques",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_3/french.json",
+            "subject": "Français",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_3/history_and_geography.json",
+            "subject": "Histoire et géographie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_3/modern_languages.json",
+            "subject": "Langues vivantes",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_3/mathematics.json",
+            "subject": "Mathématiques",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_3/science_and_technology.json",
+            "subject": "Sciences et technologie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          }
+        ],
+        "cycle_4": [
+          {
+            "file": "france/cycle_4/physical_education.json",
+            "subject": "Éducation physique et sportive",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_4/moral_and_civic_education.json",
+            "subject": "Enseignement moral et civique",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_4/arts.json",
+            "subject": "Enseignements artistiques",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_4/french.json",
+            "subject": "Français",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_4/history_and_geography.json",
+            "subject": "Histoire et géographie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/cycle_4/modern_languages.json",
+            "subject": "Langues vivantes",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_4/mathematics.json",
+            "subject": "Mathématiques",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_4/physics_and_chemistry.json",
+            "subject": "Physique-chimie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_4/life_and_earth_sciences.json",
+            "subject": "Sciences de la vie et de la Terre",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/cycle_4/technology.json",
+            "subject": "Technologie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          }
+        ],
+        "lycee": [
+          {
+            "file": "france/lycee/science.json",
+            "subject": "Enseignement scientifique",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/lycee/french.json",
+            "subject": "Français",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/lycee/history_and_geography.json",
+            "subject": "Histoire-géographie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          },
+          {
+            "file": "france/lycee/mathematics.json",
+            "subject": "Mathématiques (seconde)",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/lycee/computer_science.json",
+            "subject": "Numérique et sciences informatiques",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/lycee/philosophy.json",
+            "subject": "Philosophie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/lycee/physics_and_chemistry.json",
+            "subject": "Physique-chimie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/lycee/life_and_earth_sciences.json",
+            "subject": "Sciences de la vie et de la Terre",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "france/lycee/economic_and_social_sciences.json",
+            "subject": "Sciences économiques et sociales",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/lycee/digital_science_and_technology.json",
+            "subject": "Sciences numériques et technologie",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "france/lycee/mathematics_specialism.json",
+            "subject": "Spécialité mathématiques",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pearson_btec_international",
+      "name": "Pearson BTEC International Level 2 and Level 3 (TVET)",
+      "track": "TVET",
+      "folder": "btec",
+      "files": 28,
+      "statuses": {
+        "machine_extracted_unreviewed": 27,
+        "course_listed_only": 1
+      },
+      "ladder": [
+        {
+          "class": "BTEC International Level 2 (year 1)",
+          "age": 14,
+          "ges": "JHS3"
+        },
+        {
+          "class": "BTEC International Level 2 (year 2)",
+          "age": 15,
+          "ges": "SHS1"
+        },
+        {
+          "class": "BTEC International Level 3 (year 1)",
+          "age": 16,
+          "ges": "SHS2"
+        },
+        {
+          "class": "BTEC International Level 3 (year 2)",
+          "age": 17,
+          "ges": "SHS3"
+        }
+      ],
+      "example_schools_in_ghana": [],
+      "example_schools_note": "Offered by some private SHS-level schools and as the career-related study in the IB Career-related Programme. See stem_tvet_map.json for the matching GES technical electives. Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "level_2": [
+          {
+            "file": "btec/level_2/applied_science.json",
+            "subject": "BTEC International Level 2 Applied Science (2020)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/art_and_design.json",
+            "subject": "BTEC International Level 2 Art and Design (2021)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/business.json",
+            "subject": "BTEC International Level 2 Business (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/construction.json",
+            "subject": "BTEC International Level 2 Construction (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/creative_media.json",
+            "subject": "BTEC International Level 2 Creative Media (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/engineering.json",
+            "subject": "BTEC International Level 2 Engineering (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/health_and_social_care.json",
+            "subject": "BTEC International Level 2 Health and Social Care (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/hospitality.json",
+            "subject": "BTEC International Level 2 Hospitality (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/information_technology.json",
+            "subject": "BTEC International Level 2 Information Technology (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/music.json",
+            "subject": "BTEC International Level 2 Music (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/performing_arts.json",
+            "subject": "BTEC International Level 2 Performing Arts (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/sport.json",
+            "subject": "BTEC International Level 2 Sport (2022)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_2/travel_and_tourism.json",
+            "subject": "BTEC International Level 2 Travel and Tourism (2022)",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "level_3": [
+          {
+            "file": "btec/level_3/production_arts.json",
+            "subject": "BTEC International Level 3",
+            "status": "course_listed_only"
+          },
+          {
+            "file": "btec/level_3/applied_science.json",
+            "subject": "BTEC International Level 3 Applied Science (2020)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/art_and_design.json",
+            "subject": "BTEC International Level 3 Art and Design",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/business.json",
+            "subject": "BTEC International Level 3 Business",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/construction.json",
+            "subject": "BTEC International Level 3 Construction",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/creative_media.json",
+            "subject": "BTEC International Level 3 Creative Media",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/engineering.json",
+            "subject": "BTEC International Level 3 Engineering",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/health_and_social_care.json",
+            "subject": "BTEC International Level 3 Health and Social Care (2020)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/hospitality.json",
+            "subject": "BTEC International Level 3 Hospitality",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/it.json",
+            "subject": "BTEC International Level 3 Information Technology (2020)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/land_based.json",
+            "subject": "BTEC International Level 3 Land-based",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/music.json",
+            "subject": "BTEC International Level 3 Music",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/performing_arts.json",
+            "subject": "BTEC International Level 3 Performing Arts",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/sport.json",
+            "subject": "BTEC International Level 3 Sport (2020)",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "btec/level_3/travel_and_tourism.json",
+            "subject": "BTEC International Level 3 Travel and Tourism",
+            "status": "machine_extracted_unreviewed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pltw",
+      "name": "Project Lead The Way (STEM: Engineering, Biomedical Science, Computer Science)",
+      "track": "STEM",
+      "folder": "pltw",
+      "files": 17,
+      "statuses": {
+        "machine_extracted_unreviewed": 16,
+        "course_listed_only": 1
+      },
+      "ladder": [
+        {
+          "class": "PLTW high school (Grade 9)",
+          "age": 14,
+          "ges": "JHS3"
+        },
+        {
+          "class": "PLTW high school (Grade 10)",
+          "age": 15,
+          "ges": "SHS1"
+        },
+        {
+          "class": "PLTW high school (Grade 11)",
+          "age": 16,
+          "ges": "SHS2"
+        },
+        {
+          "class": "PLTW high school (Grade 12)",
+          "age": 17,
+          "ges": "SHS3"
+        }
+      ],
+      "example_schools_in_ghana": [],
+      "example_schools_note": "A US programme for member schools; included because its pathways match the GES STEM electives (aviation, biomedical science, engineering, manufacturing, robotics). See stem_tvet_map.json. Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "biomedical_science": [
+          {
+            "file": "pltw/biomedical_science/biomedical_innovation.json",
+            "subject": "Biomedical Innovation",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/biomedical_science/human_body_systems.json",
+            "subject": "Human Body Systems",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/biomedical_science/medical_interventions.json",
+            "subject": "Medical Interventions",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/biomedical_science/principles_of_biomedical_science.json",
+            "subject": "Principles of Biomedical Science",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "computer_science": [
+          {
+            "file": "pltw/computer_science/computer_science_a.json",
+            "subject": "Computer Science A",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/computer_science/computer_science_essentials.json",
+            "subject": "Computer Science Essentials",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/computer_science/computer_science_principles.json",
+            "subject": "Computer Science Principles",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/computer_science/cybersecurity.json",
+            "subject": "Cybersecurity",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "engineering": [
+          {
+            "file": "pltw/engineering/aerospace_engineering.json",
+            "subject": "Aerospace Engineering",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/engineering/civil_engineering_and_architecture.json",
+            "subject": "Civil Engineering and Architecture",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/engineering/computer_integrated_manufacturing.json",
+            "subject": "Computer Integrated Manufacturing",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/engineering/digital_electronics.json",
+            "subject": "Digital Electronics",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/engineering/engineering_essentials.json",
+            "subject": "Engineering Essentials",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/engineering/environmental_sustainability.json",
+            "subject": "Environmental Sustainability",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/engineering/introduction_to_engineering_design.json",
+            "subject": "Introduction to Engineering Design",
+            "status": "machine_extracted_unreviewed"
+          },
+          {
+            "file": "pltw/engineering/principles_of_engineering.json",
+            "subject": "Principles of Engineering",
+            "status": "machine_extracted_unreviewed"
+          }
+        ],
+        "shared": [
+          {
+            "file": "pltw/shared/high_school_capstone.json",
+            "subject": "High School Capstone",
+            "status": "course_listed_only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "montessori",
+      "name": "Montessori (AMI and AMS traditions)",
+      "folder": "montessori",
+      "files": 20,
+      "statuses": {
+        "authored_from_knowledge_unverified": 20
+      },
+      "ladder": [
+        {
+          "class": "Infant community (toddler)",
+          "age": 2,
+          "ges": null
+        },
+        {
+          "class": "Children's House year 1",
+          "age": 3,
+          "ges": null
+        },
+        {
+          "class": "Children's House year 2",
+          "age": 4,
+          "ges": "KG1"
+        },
+        {
+          "class": "Children's House year 3 (kindergarten year)",
+          "age": 5,
+          "ges": "KG2"
+        },
+        {
+          "class": "Lower Elementary year 1",
+          "age": 6,
+          "ges": "B1"
+        },
+        {
+          "class": "Lower Elementary year 2",
+          "age": 7,
+          "ges": "B2"
+        },
+        {
+          "class": "Lower Elementary year 3",
+          "age": 8,
+          "ges": "B3"
+        },
+        {
+          "class": "Upper Elementary year 4",
+          "age": 9,
+          "ges": "B4"
+        },
+        {
+          "class": "Upper Elementary year 5",
+          "age": 10,
+          "ges": "B5"
+        },
+        {
+          "class": "Upper Elementary year 6",
+          "age": 11,
+          "ges": "B6"
+        },
+        {
+          "class": "Adolescent year 7",
+          "age": 12,
+          "ges": "JHS1"
+        },
+        {
+          "class": "Adolescent year 8",
+          "age": 13,
+          "ges": "JHS2"
+        },
+        {
+          "class": "Adolescent year 9",
+          "age": 14,
+          "ges": "JHS3"
+        }
+      ],
+      "example_schools_in_ghana": [],
+      "example_schools_note": "Many Ghanaian schools carry \"Montessori\" in their name. Most use Montessori in nursery and KG only, then follow GES (or Cambridge) from B1; few run full Montessori Elementary classes. Ask each partner school which levels are truly Montessori. Examples only: confirm what each school currently offers before naming it anywhere public.",
+      "programmes": {
+        "adolescent": [
+          {
+            "file": "montessori/adolescent/adolescent_programme_erdkinder.json",
+            "subject": "Adolescent programme (Erdkinder)",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "low"
+          }
+        ],
+        "childrens_house": [
+          {
+            "file": "montessori/childrens_house/cultural.json",
+            "subject": "Cultural",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "montessori/childrens_house/language.json",
+            "subject": "Language",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "montessori/childrens_house/mathematics.json",
+            "subject": "Mathematics",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "montessori/childrens_house/practical_life.json",
+            "subject": "Practical life",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "montessori/childrens_house/sensorial.json",
+            "subject": "Sensorial",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          }
+        ],
+        "infant_community": [
+          {
+            "file": "montessori/infant_community/toddler_areas.json",
+            "subject": "Toddler areas",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          }
+        ],
+        "lower_elementary": [
+          {
+            "file": "montessori/lower_elementary/biology.json",
+            "subject": "Biology",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/lower_elementary/cosmic_education_and_the_great_stories.json",
+            "subject": "Cosmic education and the Great Stories",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "high"
+          },
+          {
+            "file": "montessori/lower_elementary/geography.json",
+            "subject": "Geography",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/lower_elementary/geometry.json",
+            "subject": "Geometry",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/lower_elementary/history.json",
+            "subject": "History",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/lower_elementary/language.json",
+            "subject": "Language",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/lower_elementary/mathematics.json",
+            "subject": "Mathematics",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          }
+        ],
+        "upper_elementary": [
+          {
+            "file": "montessori/upper_elementary/biology_and_physical_sciences.json",
+            "subject": "Biology and physical sciences",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/upper_elementary/geography.json",
+            "subject": "Geography",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/upper_elementary/geometry.json",
+            "subject": "Geometry",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/upper_elementary/history.json",
+            "subject": "History",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/upper_elementary/language.json",
+            "subject": "Language",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          },
+          {
+            "file": "montessori/upper_elementary/mathematics.json",
+            "subject": "Mathematics",
+            "status": "authored_from_knowledge_unverified",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}
