@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Choosing and Planning a Writing Topic",
-      "description": "Pick a topic about something around you, brainstorm ideas about it, and organise those ideas into a plan before you start writing.",
+      "description": "Kojo chooses a topic so broad he cannot explain it in one paragraph. Narrowing it gives him room to be precise.",
       "objectives": [
         "Pick a topic from things you see in your home, school or community.",
         "Brainstorm many ideas quickly using a mind map or list.",
@@ -56,9 +56,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo chooses a topic so broad he cannot explain it in one paragraph. Narrowing it gives him room to be precise.</p>"
+          ]
+        },
+        {
           "heading": "Choosing a topic",
           "paragraphs": [
             "<p>Good topics come from your <strong>immediate environment</strong> – things you see and care about:</p><ul><li>Home: <em>helping at home, my pet, our family meal</em></li><li>School: <em>the school garden, our football team, the canteen</em></li><li>Community: <em>rubbish in the gutters, the local market, a festival</em></li></ul><p>Ask: <em>Do I know enough about it? Is it interesting? Can I write about it in one paragraph?</em> Narrow big topics: 'Pollution' → 'Plastic waste in our school compound'.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Instead of everything about school, choose how the class organised its reading shelf. Note a main idea and 2 or 3 relevant details.</p>",
+            "<p>Consider what the reader already knows and what needs explanation. A plan can change as writing reveals a better order.</p>"
           ]
         },
         {
@@ -71,6 +86,13 @@
           "heading": "Organising ideas into a plan",
           "paragraphs": [
             "<p>Choose the best ideas and put them in order:</p><ol><li><strong>Topic sentence</strong>: Plastic waste is a big problem in our school compound.</li><li><strong>Causes</strong>: pupils drop water sachets; there are too few bins.</li><li><strong>Effects</strong>: gutters get blocked and mosquitoes breed.</li><li><strong>Solutions</strong>: more bins and a weekly clean-up rota.</li><li><strong>Closing sentence</strong>: If we all help, our school will be clean and healthy.</li></ol><p>Now you are ready to write a draft!</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can select a manageable topic and organise supporting points. I will avoid filling gaps with invented facts.</p>"
           ]
         }
       ],
@@ -97,11 +119,11 @@
         }
       ],
       "summary_points": [
-        "Choose topics from your home, school or community.",
-        "Narrow big topics into focused ones.",
-        "Brainstorm with a list or mind map.",
-        "Cross out off-topic ideas.",
-        "Order ideas into a plan before drafting."
+        "I will choose topics from my home, school or community.",
+        "I will remember: Narrow big topics into focused ones.",
+        "I will remember: Brainstorm with a list or mind map.",
+        "I will remember: Cross out off-topic ideas.",
+        "I will order ideas into a plan before drafting."
       ],
       "exercises": [
         {
@@ -283,20 +305,17 @@
           "indicator_code": "B4.4.9.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Choose a topic from your community and explain why it is a good choice. (b) Make a brainstorm list of at least six ideas, crossing out one off-topic idea. (c) Organise your best ideas into a five-step writing plan.",
-          "options": [],
-          "answer": "e.g. (a) Topic: 'The noise from the drinking spot near our school' – I see it every day, it affects our learning, and it fits one paragraph. (b) loud music in class time; pupils cannot hear the teacher; headaches; complaint to assemblyman; set quiet hours; move speakers; (my cousin has a radio – crossed out). (c) 1. Topic sentence: Loud music from a nearby drinking spot disturbs our lessons. 2. Cause: speakers play music during school hours. 3. Effects: pupils cannot hear and get headaches. 4. Solution: ask the assemblyman to set quiet hours. 5. Closing: A quiet environment will help us learn better.",
-          "explanation": "A focused topic, a brainstorm with a crossed-out idea and an ordered plan earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "topic",
-            "brainstorm",
-            "crossed out",
-            "plan",
-            "topic sentence",
-            "closing"
+          "type": "multiple_choice",
+          "prompt": "You are writing about the loud music from a drinking spot near your school. Which idea is off-topic?",
+          "options": [
+            "My cousin has a new radio at home.",
+            "Pupils cannot hear the teacher.",
+            "Loud music plays during lessons.",
+            "We could ask for quiet hours."
           ],
+          "answer": "My cousin has a new radio at home.",
+          "explanation": "Every idea should be about the noise near the school. A cousin's radio has nothing to do with it, so cross it out.",
+          "difficulty": "hard",
           "indicator_code": "B4.4.9.1.1"
         }
       ]
@@ -401,5 +420,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

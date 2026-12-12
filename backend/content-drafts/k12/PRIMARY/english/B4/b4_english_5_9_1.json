@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Subjects and Verbs in Simple Sentences",
-      "description": "Find the subject and verb in simple sentences and build correct simple sentences of your own, avoiding fragments.",
+      "description": "Esi sees \"The children plays\" in a draft. Finding the subject helps her correct the verb.",
       "objectives": [
         "Find who or what a sentence is about.",
         "Find the action or 'being' word in a sentence.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi sees \"The children plays\" in a draft. Finding the subject helps her correct the verb.</p>"
+          ]
+        },
+        {
           "heading": "Subject and verb",
           "paragraphs": [
             "<p>Every sentence needs:</p><ul><li>a <strong>subject</strong> – who or what the sentence is about</li><li>a <strong>verb</strong> – what the subject does or is</li></ul><table><tr><th>Sentence</th><th>Subject</th><th>Verb</th></tr><tr><td>The baby cried.</td><td>The baby</td><td>cried</td></tr><tr><td>My grandfather keeps bees.</td><td>My grandfather</td><td>keeps</td></tr><tr><td>The mangoes are ripe.</td><td>The mangoes</td><td>are</td></tr><tr><td>Kofi and Ama won.</td><td>Kofi and Ama</td><td>won</td></tr></table><p>To find the subject, ask <em>Who/what + verb?</em> – <em>Who cried? The baby.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The subject is the children, a plural group, so write \"The children play.\" In \"The child plays\", the singular subject takes plays in the simple present.</p>",
+            "<p>Do not let a nearby noun distract from the real subject. Read the complete sentence and check agreement in the taught tense.</p>"
           ]
         },
         {
@@ -72,6 +87,13 @@
           "heading": "Fixing fragments",
           "paragraphs": [
             "<p>A <strong>fragment</strong> is an incomplete sentence:</p><ul><li>No verb: <em>The tall man with the hat.</em> → <em>The tall man with the hat <strong>smiled</strong>.</em></li><li>No subject: <em>Ran to the market.</em> → <em><strong>Esi</strong> ran to the market.</em></li><li>Not a complete thought: <em>Because it rained.</em> → <em>We stayed inside because it rained.</em></li></ul><p>Checklist: capital letter ✓ subject ✓ verb ✓ complete thought ✓ end punctuation ✓</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can identify the subject and match its verb. I will check meaning and number rather than add s to every action word.</p>"
           ]
         }
       ],
@@ -98,11 +120,11 @@
         }
       ],
       "summary_points": [
-        "Subject = who or what; verb = action or being.",
-        "Ask 'Who/what + verb?' to find the subject.",
-        "Simple sentence = one subject–verb pair.",
-        "Adding describing words keeps it simple.",
-        "Fix fragments by adding the missing part."
+        "I will remember: Subject = who or what. I will remember: verb = action or being.",
+        "I will ask 'Who/what + verb?' to find the subject.",
+        "I know that simple sentence = one subject–verb pair.",
+        "I know that adding describing words keeps it simple.",
+        "I will remember: Fix fragments by adding the missing part."
       ],
       "exercises": [
         {
@@ -284,22 +306,17 @@
           "indicator_code": "B4.5.9.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Underline the subject and circle the verb in: 'The fishermen pulled the net.' 'My cat sleeps on the mat.' 'The children are happy.' (b) Fix these fragments: 'The old woman by the well.' 'Laughed loudly.' (c) Expand 'Dogs bark.' into a longer simple sentence with an adjective, an adverb and a place phrase.",
-          "options": [],
-          "answer": "(a) Subject: The fishermen – verb: pulled; Subject: My cat – verb: sleeps; Subject: The children – verb: are. (b) The old woman by the well sang a song. The pupils laughed loudly. (c) e.g. The hungry dogs bark loudly behind the house.",
-          "explanation": "Correct subjects and verbs, fixed fragments and an expanded simple sentence earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "fishermen",
-            "pulled",
-            "cat",
-            "sleeps",
-            "are",
-            "sang",
-            "laughed",
-            "bark"
+          "type": "multiple_choice",
+          "prompt": "Which is a complete sentence, not a fragment?",
+          "options": [
+            "The old woman by the well sang a song.",
+            "The old woman by the well.",
+            "Laughed loudly at the funny joke.",
+            "By the well near the old tree."
           ],
+          "answer": "The old woman by the well sang a song.",
+          "explanation": "A sentence needs a subject and a verb. 'The old woman' is the subject and 'sang' is the verb.",
+          "difficulty": "hard",
           "indicator_code": "B4.5.9.1.1"
         }
       ]
@@ -404,5 +421,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

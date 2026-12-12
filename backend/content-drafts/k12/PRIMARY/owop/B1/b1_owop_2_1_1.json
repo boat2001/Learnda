@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Things in Our Environment",
-      "description": "Look around you! Name natural and man-made things in your environment and say how people use them.",
+      "description": "A tree grows beside a wall. A bird rests on it. A cup sits indoors. All these are part of Esi’s surroundings, but they are not all alike.",
       "objectives": [
         "Name things found in the environment.",
         "Sort them into natural and man-made.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A tree grows beside a wall. A bird rests on it.</p>",
+            "<p>A cup sits indoors. All these are part of Esi’s surroundings, but they are not all alike.</p>"
+          ]
+        },
+        {
           "heading": "What is around us?",
           "paragraphs": [
             "<p>Our <strong>environment</strong> is everything around us. Some things are <strong>natural</strong> – made by God: trees, rivers, rocks, soil, animals, sun. Some are <strong>man-made</strong> – made by people: houses, roads, buckets, chairs, cars.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Our environment is what surrounds us. Some things, such as trees, occur in nature.</p>",
+            "<p>Others, such as cups and walls, are made by people. Another way to sort is living and non-living.</p>",
+            "<p>A tree is living and natural; a stone is non-living and natural. One grouping does not replace the other.</p>"
           ]
         },
         {
@@ -70,6 +87,13 @@
           "heading": "Using things wisely",
           "paragraphs": [
             "<p>Nana's village uses clay from the riverbank to make pots. They take only what they need and plant trees along the river. When we use things wisely, they last for a long time.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose a safe object and describe it in 2 ways, such as natural and non-living. Tell a helper why it fits each group.</p>"
           ]
         }
       ],
@@ -262,19 +286,17 @@
           "indicator_code": "B1.2.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two natural things and two man-made things in your school, and give one use of each natural thing.",
-          "options": [],
-          "answer": "E.g. Natural: tree (shade), soil (garden). Man-made: desk, classroom block.",
-          "explanation": "Marks for correct sorting and uses.",
-          "difficulty": "hard",
-          "keywords": [
-            "natural",
-            "man-made",
-            "tree",
-            "soil",
-            "use"
+          "type": "multiple_choice",
+          "prompt": "Which one is a natural thing?",
+          "options": [
+            "A desk",
+            "A tree",
+            "A classroom block",
+            "A chair"
           ],
+          "answer": "A tree",
+          "explanation": "Natural things are not made by people. Desks and classrooms are man-made.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.1.1.1"
         }
       ]
@@ -361,5 +383,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

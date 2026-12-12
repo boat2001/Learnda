@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Parler des jours de la semaine: Days of the Week",
-      "description": "Learn the seven days of the week in French, say what you do each day, sing a days song, read a class timetable, write a postcard about your week and fill in a blank timetable.",
+      "description": "Esi sees lundi on a French timetable. The initial is normally lowercase in French even though Monday begins with a capital in English.",
       "objectives": [
         "Understand a recording or text about the days of the week.",
         "Ask and answer questions about days of the week and say what you do each day.",
@@ -64,9 +64,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi sees lundi on a French timetable. The initial is normally lowercase in French even though Monday begins with a capital in English.</p>"
+          ]
+        },
+        {
           "heading": "The seven days",
           "paragraphs": [
             "<p><strong>lundi</strong> (Monday), <strong>mardi</strong> (Tuesday), <strong>mercredi</strong> (Wednesday), <strong>jeudi</strong> (Thursday), <strong>vendredi</strong> (Friday), <strong>samedi</strong> (Saturday), <strong>dimanche</strong> (Sunday).</p><p>In French, days are written with a small letter. <strong>la semaine</strong> = the week; <strong>le week-end</strong> = Saturday and Sunday.</p><p><strong>Quel jour sommes-nous ?</strong> / <strong>Quel jour est-ce aujourd'hui ?</strong> – What day is it? <strong>Aujourd'hui, c'est mardi.</strong> <strong>Demain, c'est mercredi.</strong> <strong>Hier, c'était lundi.</strong></p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use the checked sequence lundi, mardi and the remaining taught days. Aujourd’hui, c’est mardi means today is Tuesday in the example.</p>",
+            "<p>Compare today, yesterday and tomorrow using the teacher’s complete forms. A calendar confirms the order; do not assume every language writes day names with English capital rules.</p>"
           ]
         },
         {
@@ -85,6 +100,13 @@
           "heading": "A postcard",
           "paragraphs": [
             "<p><em>Salut Julie,<br>Le lundi et le mercredi, j'ai le français. Le jeudi, je joue au football. Le samedi, j'aide ma mère au marché de Makola. Le dimanche, je me repose. Et toi ?<br>Bisous, Akua</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can name taught days and use a model timetable sentence. I will follow French spelling conventions in the task.</p>"
           ]
         }
       ],
@@ -119,11 +141,11 @@
         }
       ],
       "summary_points": [
-        "Days: lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.",
-        "Days begin with a small letter in French.",
-        "Aujourd'hui = today, demain = tomorrow, hier = yesterday.",
-        "Le samedi = on Saturdays (every Saturday).",
-        "A timetable shows day, subject and time."
+        "I will remember: Days: lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.",
+        "I will remember: Days begin with a small letter in French.",
+        "I will remember: Aujourd'hui = today, demain = tomorrow, hier = yesterday.",
+        "I will remember: Le samedi = on Saturdays (every Saturday).",
+        "I know that a timetable shows day, subject and time."
       ],
       "exercises": [
         {
@@ -307,18 +329,17 @@
           "indicator_code": "B4.4.3.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write a short postcard to a friend saying what you do on two days of the week.",
-          "options": [],
-          "answer": "E.g. Salut Marc, le lundi j'ai le français. Le dimanche, je vais à la mosquée. À bientôt, Yaw.",
-          "explanation": "Marks for greeting, two days with activities, closing.",
-          "difficulty": "hard",
-          "keywords": [
-            "salut",
-            "lundi",
-            "dimanche",
-            "à bientôt"
+          "type": "multiple_choice",
+          "prompt": "On a postcard, how do you write 'On Sundays, I go to the mosque'?",
+          "options": [
+            "Le lundi, je vais à la mosquée.",
+            "Le dimanche, je vais à l'école.",
+            "Le samedi, je vais au marché.",
+            "Le dimanche, je vais à la mosquée."
           ],
+          "answer": "Le dimanche, je vais à la mosquée.",
+          "explanation": "Le dimanche means 'on Sundays'. Lundi is Monday and samedi is Saturday.",
+          "difficulty": "hard",
           "indicator_code": "B4.4.3.4.2"
         }
       ]
@@ -405,5 +426,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

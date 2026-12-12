@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Compter et faire des calculs simples: Numbers to 100 and Prices",
-      "description": "Count to one hundred in French, do mental sums aloud with plus, moins, fois and divisé par, sing a number song, read prices in cedis and write sums and numbers in words.",
+      "description": "Our pretend French market sells picture cards for 35 and 25 cedis. Esi needs to ask the price, add the costs and explain the payment. Numbers become more memorable when they do a job.",
       "objectives": [
         "Understand numbers in a short recording or text.",
         "Count objects and people aloud and do simple mental calculations.",
@@ -59,9 +59,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Our pretend French market sells picture cards for 35 and 25 cedis. Esi needs to ask the price, add the costs and explain the payment.</p>",
+            "<p>Numbers become more memorable when they do a job.</p>"
+          ]
+        },
+        {
           "heading": "Numbers 20–100",
           "paragraphs": [
             "<table><tr><td>20 vingt</td><td>21 vingt et un</td><td>22 vingt-deux</td><td>30 trente</td></tr><tr><td>40 quarante</td><td>50 cinquante</td><td>60 soixante</td><td>70 soixante-dix</td></tr><tr><td>71 soixante et onze</td><td>80 quatre-vingts</td><td>90 quatre-vingt-dix</td><td>100 cent</td></tr></table><p>Patterns: 21, 31, 41, 51, 61 use <strong>et un</strong>; 70 = 60 + 10 (soixante-dix), 80 = 4 × 20 (quatre-vingts), 90 = 4 × 20 + 10 (quatre-vingt-dix).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>“Ça coûte combien ?” asks “How much does it cost?”</p>",
+            "<p>A model answer is “Ça coûte trente-cinq cedis.” Add 35 and 25: “Trente-cinq plus vingt-cinq font soixante.”</p>",
+            "<p>If the payment is 100, the change is 40: cent moins soixante font quarante. In the standard France French forms taught here, 80 is quatre-vingts on its own, while 81 is quatre-vingt-un without the final s.</p>",
+            "<p>Other French-speaking places may use different number forms; follow the course’s model consistently.</p>"
           ]
         },
         {
@@ -74,6 +92,14 @@
           "heading": "Prices at the market",
           "paragraphs": [
             "<p><strong>C'est combien ?</strong> / <strong>Ça coûte combien ?</strong> – How much is it?<br><em>Le kilo de tomates coûte quinze cedis.</em><br><em>Une boîte de lait coûte huit cedis cinquante.</em> (GH₵ 8.50)<br><em>Trois oranges pour cinq cedis.</em></p><p><em>Song: Au marché de Kaneshie</em><br><em>Dix, vingt, trente cedis, j'achète des ignames,<br>Quarante, cinquante, soixante, pour toute la famille !</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use price cards and pretend money to connect a spoken number with its written value. I will check the calculation as well as the French.</p>",
+            "<p>A fluent-sounding price is still wrong if I give the customer the wrong change.</p>"
           ]
         }
       ],
@@ -108,10 +134,10 @@
         }
       ],
       "summary_points": [
-        "Tens: vingt, trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix, cent.",
-        "21, 31 … 71 use et un / et onze.",
-        "Signs: plus, moins, fois, divisé par, égale.",
-        "Prices: Ça coûte combien ? – Ça coûte … cedis."
+        "I will remember: Tens: vingt, trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix, cent.",
+        "I will remember: 21, 31 … 71 use et un / et onze.",
+        "I will remember: Signs: plus, moins, fois, divisé par, égale.",
+        "I will remember: Prices: Ça coûte combien ? – Ça coûte … cedis."
       ],
       "exercises": [
         {
@@ -297,17 +323,17 @@
           "indicator_code": "B5.4.1.4.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write in French words: 90, 64 and 100.",
-          "options": [],
-          "answer": "quatre-vingt-dix, soixante-quatre, cent",
-          "explanation": "One mark each.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "How do you write 90 in French?",
+          "options": [
+            "neuf-dix",
             "quatre-vingt-dix",
-            "soixante-quatre",
-            "cent"
+            "soixante-dix",
+            "quatre-vingts"
           ],
+          "answer": "quatre-vingt-dix",
+          "explanation": "90 is quatre-vingt-dix ('four twenties and ten'). 70 is soixante-dix and 80 is quatre-vingts.",
+          "difficulty": "hard",
           "indicator_code": "B5.4.1.4.2"
         }
       ]
@@ -394,5 +420,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Day and Night",
-      "description": "Learn that day and night happen again and again, and describe what we see and do during each.",
+      "description": "Esi’s yard looks bright at midday and dark later at night. The place is the same. What has changed about the light reaching it?",
       "objectives": [
         "Describe what day and night are like.",
         "Explain that day and night repeat every day.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi’s yard looks bright at midday and dark later at night. The place is the same.</p>",
+            "<p>What has changed about the light reaching it?</p>"
+          ]
+        },
+        {
           "heading": "Day",
           "paragraphs": [
             "<p>During the <strong>day</strong> the sun shines and the sky is bright. We go to school, play and work.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Earth turns. When our part of Earth faces the Sun, we have day.</p>",
+            "<p>When it turns away, we have night. A helper can shine a torch on a ball: one side is lit while the other is dark.</p>",
+            "<p>Turn the ball slowly to model the change. The ball represents Earth.</p>"
           ]
         },
         {
@@ -74,6 +91,14 @@
           "heading": "Again and again",
           "paragraphs": [
             "<p>Day is followed by night, and night by day. This happens <strong>over and over</strong>. Things that repeat in the same order are called <strong>cycles</strong>.</p><p>Morning → afternoon → evening → night → morning again.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Notice one place in daytime and evening with a grown-up. Tell what changes.</p>",
+            "<p>Never look straight at the Sun to investigate daylight.</p>"
           ]
         }
       ],
@@ -285,17 +310,17 @@
           "indicator_code": "B1.2.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "List two things you do during the day and two things you do at night.",
-          "options": [],
-          "answer": "Day: go to school, play. Night: eat supper, sleep.",
-          "explanation": "Two day and two night activities.",
-          "difficulty": "hard",
-          "keywords": [
-            "day",
-            "night",
-            "sleep"
+          "type": "multiple_choice",
+          "prompt": "Which do you do at night?",
+          "options": [
+            "Go to school",
+            "Play outside in the sun",
+            "Sleep",
+            "Eat lunch at school"
           ],
+          "answer": "Sleep",
+          "explanation": "We go to school in the day and sleep at night.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.1.1.1"
         }
       ]
@@ -391,5 +416,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

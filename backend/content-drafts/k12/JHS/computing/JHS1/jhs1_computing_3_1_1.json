@@ -292,23 +292,17 @@
           "indicator_code": "JHS1.3.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Describe (in words, as if drawing) the bus, star, ring and mesh topologies, giving one advantage and one disadvantage of each. (b) Explain PAN, LAN, MAN and WAN with a Ghanaian example of each. (c) Your school wants to network 20 computers in one lab. Recommend a topology and explain why. (d) Describe three business opportunities in networking.",
-          "options": [],
-          "answer": "(a) Bus: one main cable with devices attached and terminators at the ends – cheap/easy; main cable failure stops all. Star: each device connected to a central switch – easy to add devices and a single cable fault affects one device; switch failure stops all. Ring: devices connected in a closed loop – simple data flow, no collisions; one break can stop the network. Mesh: each device linked to many/all others – very reliable with alternative paths; expensive, many cables. (b) PAN – phone with Bluetooth earbuds; LAN – school computer lab; MAN – a university network linking its campuses within Accra or city-wide Wi-Fi; WAN – the internet or a bank linking branches across Ghana. (c) Star topology: commonly used, easy to install and expand with a switch, and one faulty cable affects only one computer, making troubleshooting easy. (d) Network installation and maintenance for schools and businesses; running internet cafés/hotspots; selling networking equipment; CCTV and smart-home installation; network security consultancy; repair services.",
-          "explanation": "Accurate topologies, network types and recommendation.",
-          "difficulty": "hard",
-          "keywords": [
-            "bus",
-            "star",
-            "ring",
-            "mesh",
-            "advantages",
-            "disadvantages",
-            "PAN LAN MAN WAN",
-            "star recommendation",
-            "business opportunities"
+          "type": "multiple_choice",
+          "prompt": "Which topology connects every device to a central switch?",
+          "options": [
+            "Bus",
+            "Star",
+            "Ring",
+            "Mesh"
           ],
+          "answer": "Star",
+          "explanation": "A star suits a school lab: one faulty cable affects only one computer.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.3.1.1.3"
         }
       ]

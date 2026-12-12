@@ -56,7 +56,7 @@
   "generated": {
     "lesson": {
       "title": "Factors, Multiples and Square Numbers",
-      "description": "Find the factors of numbers up to 50, the highest common factor of two numbers and the lowest common multiple of numbers up to 100. See how factors and multiples are linked, and explore the patterns of square numbers.",
+      "description": "Esi arranges 12 counters in equal rows, then tries a square with 9. These pictures connect factors, multiples and square numbers.",
       "objectives": [
         "List all the factors of a number up to 50.",
         "Find the highest common factor (HCF) of two numbers.",
@@ -66,10 +66,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi arranges 12 counters in equal rows, then tries a square with 9. These pictures connect factors, multiples and square numbers.</p>"
+          ]
+        },
+        {
           "heading": "Factors and the HCF",
           "paragraphs": [
             "<p>A <strong>factor</strong> of a number divides it exactly, with no remainder. Find factors in <em>pairs</em>:</p><p>Factors of 24: $1 \\times 24$, $2 \\times 12$, $3 \\times 8$, $4 \\times 6$ → {1, 2, 3, 4, 6, 8, 12, 24}.</p><p>Factors of 36: {1, 2, 3, 4, 6, 9, 12, 18, 36}.</p>",
             "<p>The <strong>highest common factor (HCF)</strong> is the biggest factor two numbers share.</p><p>Common factors of 24 and 36: {1, 2, 3, 4, 6, 12}. HCF = <strong>12</strong>.</p><p>Example: Ama has 18 mangoes and 24 oranges. She wants equal bags with the same number of each fruit and no fruit left over. Most bags? HCF of 18 and 24 = 6 bags.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Three rows of 4 make 12, so 3 and 4 are factors of 12. The numbers 4, 8 and 12 are multiples of 4.</p>",
+            "<p>A 3-by-3 array makes 9, a square number. A factor divides a number exactly; a multiple comes from multiplying.</p>",
+            "<p>Keep the direction of the relationship clear.</p>"
           ]
         },
         {
@@ -83,6 +99,13 @@
           "heading": "Square numbers",
           "paragraphs": [
             "<p>A <strong>square number</strong> is a number multiplied by itself. It can be drawn as a square of dots.</p><table><tr><th>$1 \\times 1$</th><th>$2 \\times 2$</th><th>$3 \\times 3$</th><th>$4 \\times 4$</th><th>$5 \\times 5$</th><th>$6 \\times 6$</th><th>$7 \\times 7$</th></tr><tr><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td></tr></table><p>Pattern: the gaps between square numbers are the odd numbers 3, 5, 7, 9, 11, 13. So the next square after 49 is $49 + 15 = 64$.</p><p>Square numbers have an <em>odd</em> number of factors because one factor pairs with itself: factors of 16 are 1, 2, 4, 8, 16 ($4 \\times 4$).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use an array to explain factors and a square number. I will check that equal rows use every counter.</p>"
           ]
         }
       ],
@@ -109,11 +132,11 @@
         }
       ],
       "summary_points": [
-        "Find factors in pairs: 4 × 6 = 24, so 4 and 6 are factors of 24.",
-        "The HCF is the largest shared factor; use it for sharing into equal groups.",
-        "The LCM is the smallest shared multiple; use it for things that repeat.",
-        "If a is a factor of b, then b is a multiple of a.",
-        "Square numbers 1, 4, 9, 16, 25… grow by the odd numbers 3, 5, 7, 9…"
+        "I will find factors in pairs: 4 × 6 = 24, so 4 and 6 are factors of 24.",
+        "I know that the HCF is the largest shared factor. I will use it for sharing into equal groups.",
+        "I know that the LCM is the smallest shared multiple. I will use it for things that repeat.",
+        "I will remember: If a is a factor of b, then b is a multiple of a.",
+        "I will remember: Square numbers 1, 4, 9, 16, 25… grow by the odd numbers 3, 5, 7, 9…."
       ],
       "exercises": [
         {
@@ -327,19 +350,17 @@
           "indicator_code": "B4.1.1.3.6"
         },
         {
-          "type": "theory",
-          "prompt": "(a) List the factors of 24 and of 32, and find their HCF. (b) Find the LCM of 4 and 10 and explain one real-life use. (c) Write the first six square numbers, describe the pattern of the gaps, and show 36 using a factor pair.",
-          "options": [],
-          "answer": "(a) 24: 1, 2, 3, 4, 6, 8, 12, 24; 32: 1, 2, 4, 8, 16, 32; HCF = 8. (b) Multiples of 10: 10, 20 – 20 is a multiple of 4, so LCM = 20; e.g. two buses leaving every 4 and 10 minutes leave together again after 20 minutes. (c) 1, 4, 9, 16, 25, 36; the gaps are odd numbers 3, 5, 7, 9, 11; 36 = 6 × 6.",
-          "explanation": "Correct factors, HCF, LCM with a use and the square pattern earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "HCF = 8",
-            "LCM = 20",
-            "1, 4, 9, 16, 25, 36",
-            "odd",
-            "6 × 6"
+          "type": "multiple_choice",
+          "prompt": "What is the highest common factor (HCF) of 24 and 32?",
+          "options": [
+            "8",
+            "4",
+            "16",
+            "96"
           ],
+          "answer": "8",
+          "explanation": "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Factors of 32: 1, 2, 4, 8, 16, 32. The biggest one in both lists is 8.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.1.3.6"
         }
       ]
@@ -444,5 +465,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

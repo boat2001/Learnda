@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Words and Phrases in Context",
-      "description": "Work out what words and phrases mean in a particular sentence, especially words with several meanings and phrases whose meaning is more than their separate words.",
+      "description": "Ama reads that a character has a bright idea. The phrase does not mean a lamp appeared inside the character’s head.",
       "objectives": [
         "Choose the right meaning of a word that has several meanings.",
         "Explain what a phrase means in the sentence where it is used.",
@@ -56,9 +56,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama reads that a character has a bright idea. The phrase does not mean a lamp appeared inside the character’s head.</p>"
+          ]
+        },
+        {
           "heading": "One word, many meanings",
           "paragraphs": [
             "<p>Many words change meaning depending on the sentence:</p><table><tr><th>Word</th><th>Sentence</th><th>Meaning here</th></tr><tr><td>bank</td><td>Dad saved money in the <strong>bank</strong>.</td><td>a place that keeps money</td></tr><tr><td>bank</td><td>We sat on the river <strong>bank</strong>.</td><td>the side of a river</td></tr><tr><td>light</td><td>This bag is very <strong>light</strong>.</td><td>not heavy</td></tr><tr><td>light</td><td>Switch on the <strong>light</strong>.</td><td>a lamp / brightness</td></tr><tr><td>bat</td><td>A <strong>bat</strong> flew out of the cave.</td><td>a flying animal</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A word can have a different sense in a phrase. Bright idea means a clever or useful idea in this context.</p>",
+            "<p>Read the whole phrase and surrounding sentence before choosing a dictionary sense. A literal interpretation may make no sense, which is a reason to check rather than force the first meaning.</p>"
           ]
         },
         {
@@ -71,6 +86,13 @@
           "heading": "How to work it out",
           "paragraphs": [
             "<ol><li>Read the whole sentence, and the one before and after.</li><li>Ask: <em>What is happening? Who is speaking? How do they feel?</em></li><li>Try a <strong>replacement</strong>: put a simpler word in its place. Does the sentence still make sense? <em>'I'll <u>help</u> you'</em> ✓</li><li>Check that the meaning fits the whole passage.</li></ol>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a phrase using its context. I will not assume every familiar word has its usual literal meaning.</p>"
           ]
         }
       ],
@@ -93,11 +115,11 @@
         }
       ],
       "summary_points": [
-        "Many words have more than one meaning.",
-        "The sentence tells you which meaning is meant.",
-        "Phrases like 'give a hand' have a special meaning.",
-        "Read around the word and ask what is happening.",
-        "Test meaning by replacing the word with a simpler one."
+        "I know that many words have more than one meaning.",
+        "I know that the sentence tells me which meaning is meant.",
+        "I will remember: Phrases like 'give a hand' have a special meaning.",
+        "I will read around the word and ask what is happening.",
+        "I will test meaning by replacing the word with a simpler one."
       ],
       "exercises": [
         {
@@ -279,22 +301,17 @@
           "indicator_code": "B4.2.7.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write two sentences showing two different meanings of 'bank' and two of 'light'. (b) Explain the meanings of 'give a hand' and 'in no time' as used in the kite story. (c) Describe the steps you use to work out the meaning of a word in context.",
-          "options": [],
-          "answer": "(a) bank: I keep my savings in the bank (money place). The canoe stopped at the river bank (side of river). light: My school bag is light (not heavy). The light in the room is bright (lamp/brightness). (b) 'Give a hand' means help; 'in no time' means very quickly. (c) Read the whole sentence and those around it; ask what is happening and how people feel; try replacing the word with a simpler one; check that the meaning fits the passage.",
-          "explanation": "Correct sentences, meanings and steps earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "bank",
-            "river",
-            "money",
-            "light",
-            "heavy",
-            "help",
-            "quickly",
-            "replace"
+          "type": "multiple_choice",
+          "prompt": "In the sentence 'My school bag is light', what does 'light' mean?",
+          "options": [
+            "bright, like a lamp",
+            "not heavy",
+            "pale in colour",
+            "to start a fire"
           ],
+          "answer": "not heavy",
+          "explanation": "A bag is carried, so here 'light' means it does not weigh much.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.7.3.1"
         }
       ]
@@ -399,5 +416,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Parts of the Human Body",
-      "description": "Name the outside parts of the human body, such as the head, eyes, ears, nose, mouth, hands, legs and shoulders.",
+      "description": "Ama waves hello, hears a greeting and smiles. Different parts of her body help her join in. Let us name a few and explain their jobs.",
       "objectives": [
         "Point to and name the external body parts.",
         "Say where each body part is found.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama waves hello, hears a greeting and smiles. Different parts of her body help her join in.</p>",
+            "<p>Let us name a few and explain their jobs.</p>"
+          ]
+        },
+        {
           "heading": "The head",
           "paragraphs": [
             "<p>On the <strong>head</strong> we have <strong>hair</strong>, two <strong>eyes</strong>, two <strong>ears</strong>, a <strong>nose</strong> and a <strong>mouth</strong>. The <strong>neck</strong> joins the head to the body.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Eyes help us see. Ears help us hear.</p>",
+            "<p>Hands can hold and feet can support or move us. Point to a part on a drawing and say one job it can do.</p>",
+            "<p>People use their bodies in different ways; choose a movement or a way to respond that works for you.</p>"
           ]
         },
         {
@@ -74,6 +91,13 @@
           "heading": "The legs",
           "paragraphs": [
             "<p>Our <strong>legs</strong> have <strong>knees</strong>, <strong>ankles</strong>, <strong>feet</strong> and <strong>toes</strong>.</p><p>Song: “Head, shoulders, knees and toes, knees and toes…”</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use a picture or your own comfortable movement to show a body part’s job. Nobody needs to show private body parts or accept unwanted touch for this lesson.</p>"
           ]
         }
       ],
@@ -285,17 +309,17 @@
           "indicator_code": "B1.3.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two body parts on the head and two on the legs.",
-          "options": [],
-          "answer": "Head: eyes, nose (or ears, mouth). Legs: knees, toes (or feet, ankles).",
-          "explanation": "Two of each.",
-          "difficulty": "hard",
-          "keywords": [
-            "eyes",
-            "knees",
-            "toes"
+          "type": "multiple_choice",
+          "prompt": "Which body part is on the head?",
+          "options": [
+            "Nose",
+            "Knee",
+            "Toe",
+            "Ankle"
           ],
+          "answer": "Nose",
+          "explanation": "Eyes, nose, ears and mouth are on the head. Knees and toes are on the legs.",
+          "difficulty": "hard",
           "indicator_code": "B1.3.1.1.1"
         }
       ]
@@ -386,5 +410,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "The Digestive System",
-      "description": "Follow food on its journey through the digestive system, name the organs involved – mouth, gullet, stomach, small intestine, large intestine and others – and learn what each does.",
+      "description": "Kojo eats a snack and wonders how food becomes useful to his body. Digestion is a journey through connected organs, not one event in the stomach alone.",
       "objectives": [
         "Name the main organs of the digestive system.",
         "State the function of each organ.",
@@ -60,9 +60,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo eats a snack and wonders how food becomes useful to his body. Digestion is a journey through connected organs, not one event in the stomach alone.</p>"
+          ]
+        },
+        {
           "heading": "What is digestion?",
           "paragraphs": [
             "<p><strong>Digestion</strong> is the breaking down of food into very small, simple substances that the body can absorb into the blood and use for energy, growth and repair.</p><p>The organs that do this make up the <strong>digestive system</strong>. Food travels through a long tube called the <strong>alimentary canal</strong>, from the mouth to the anus.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Teeth and saliva begin breaking food down in the mouth. Food travels through the oesophagus to the stomach, then into the small intestine where digestion continues and many nutrients are absorbed.</p>",
+            "<p>The large intestine absorbs water from remaining material before waste leaves the body. Use a labelled model to keep the order clear.</p>"
           ]
         },
         {
@@ -75,6 +90,13 @@
           "heading": "Keeping the digestive system healthy",
           "paragraphs": [
             "<ul><li>Chew food well before swallowing.</li><li>Eat fibre-rich foods – vegetables, fruits, beans, whole grains – to prevent constipation.</li><li>Drink plenty of clean water.</li><li>Wash hands before eating and after using the toilet to avoid stomach infections.</li><li>Brush teeth twice daily and avoid too many sugary snacks.</li><li>Eat at regular times and avoid overeating.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can follow the main route of food and explain a basic job at each stage. I will ask a carer or health professional about pain or concerns rather than diagnose myself.</p>"
           ]
         }
       ],
@@ -105,11 +127,11 @@
         }
       ],
       "summary_points": [
-        "Path of food: mouth → gullet → stomach → small intestine → large intestine → rectum → anus.",
-        "Teeth and saliva begin digestion in the mouth.",
-        "The stomach churns food with acid.",
-        "The small intestine absorbs digested food; the large intestine absorbs water.",
-        "The liver and pancreas make juices that help digestion."
+        "I will remember: Path of food: mouth → gullet → stomach → small intestine → large intestine → rectum → anus.",
+        "I will remember: Teeth and saliva begin digestion in the mouth.",
+        "I know that the stomach churns food with acid.",
+        "I know that the small intestine absorbs digested food. I know that the large intestine absorbs water.",
+        "I know that the liver and pancreas make juices that help digestion."
       ],
       "exercises": [
         {
@@ -291,21 +313,17 @@
           "indicator_code": "B4.3.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) List the organs food passes through from the mouth to the anus, in order. (b) State the function of the mouth, stomach, small intestine and large intestine. (c) Give three ways to keep your digestive system healthy.",
-          "options": [],
-          "answer": "(a) Mouth → oesophagus (gullet) → stomach → small intestine → large intestine → rectum → anus. (b) Mouth: teeth chew and saliva wets food and starts digesting starch; stomach: churns food with acid and juices; small intestine: finishes digestion and absorbs food into the blood; large intestine: absorbs water and forms faeces. (c) e.g. chew food well; eat fibre-rich foods; drink clean water; wash hands before eating; avoid too much sugar.",
-          "explanation": "The correct order, functions and healthy habits earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "mouth",
-            "oesophagus",
-            "stomach",
-            "small intestine",
-            "large intestine",
-            "absorbs",
-            "fibre"
+          "type": "multiple_choice",
+          "prompt": "Which list shows the path of food through the body in the right order?",
+          "options": [
+            "mouth, stomach, gullet, large intestine, small intestine",
+            "mouth, small intestine, stomach, gullet, large intestine",
+            "mouth, gullet, stomach, small intestine, large intestine",
+            "mouth, gullet, large intestine, stomach, small intestine"
           ],
+          "answer": "mouth, gullet, stomach, small intestine, large intestine",
+          "explanation": "Food goes from the mouth down the gullet (oesophagus) to the stomach, then the small intestine and the large intestine.",
+          "difficulty": "hard",
           "indicator_code": "B4.3.1.1.1"
         }
       ]
@@ -410,5 +428,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

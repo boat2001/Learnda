@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Faces, Angles and Quadrilaterals",
-      "description": "Describe solid shapes by their faces, edges and corners, draw and identify angles, test for right angles with a paper corner, and recognise different quadrilaterals.",
+      "description": "Esi compares a rectangle drawing with a box. The flat shape has sides and angles; the box also has faces we can touch.",
       "objectives": [
         "Describe solid shapes by the shape of their faces and the number of edges and corners.",
         "Draw and identify angles where two lines meet.",
@@ -63,9 +63,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi compares a rectangle drawing with a box. The flat shape has sides and angles; the box also has faces we can touch.</p>"
+          ]
+        },
+        {
           "heading": "Faces, edges and corners",
           "paragraphs": [
             "<table><tr><th>Solid</th><th>Faces</th><th>Edges</th><th>Corners</th></tr><tr><td>Cube</td><td>6 squares</td><td>12</td><td>8</td></tr><tr><td>Cuboid</td><td>6 rectangles</td><td>12</td><td>8</td></tr><tr><td>Square pyramid</td><td>1 square, 4 triangles</td><td>8</td><td>5</td></tr><tr><td>Triangular prism</td><td>2 triangles, 3 rectangles</td><td>9</td><td>6</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A quadrilateral is a flat shape with 4 straight sides. A rectangle has 4 right angles, and a square is a rectangle with all sides equal.</p>",
+            "<p>A cube is solid with 6 square faces. A face is not the whole solid.</p>",
+            "<p>Point to examples so each term connects to a visible feature.</p>"
           ]
         },
         {
@@ -84,6 +100,13 @@
           "heading": "Quadrilaterals",
           "paragraphs": [
             "<p>A <strong>quadrilateral</strong> has 4 straight sides.</p><ul><li><strong>Square</strong>: 4 equal sides, 4 right angles.</li><li><strong>Rectangle</strong>: opposite sides equal, 4 right angles.</li><li><strong>Rhombus</strong>: 4 equal sides, slanted.</li><li><strong>Parallelogram</strong>: opposite sides equal and parallel.</li><li><strong>Trapezium (trapezoid)</strong>: one pair of parallel sides.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can describe a shape using features rather than just its orientation. I will check the sides and angles even when a drawing is turned.</p>"
           ]
         }
       ],
@@ -114,10 +137,10 @@
         }
       ],
       "summary_points": [
-        "Solids are described by faces, edges and corners.",
-        "An angle forms where two lines meet.",
-        "A paper square corner tests for right angles.",
-        "Squares, rectangles, rhombuses, parallelograms and trapeziums are quadrilaterals."
+        "I will remember: Solids are described by faces, edges and corners.",
+        "I know that an angle forms where two lines meet.",
+        "I know that a paper square corner tests for right angles.",
+        "I will remember: Squares, rectangles, rhombuses, parallelograms and trapeziums are quadrilaterals."
       ],
       "exercises": [
         {
@@ -299,17 +322,17 @@
           "indicator_code": "B3.3.1.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Explain how a square and a rectangle are alike and how they are different.",
-          "options": [],
-          "answer": "Both have 4 sides and 4 right angles with opposite sides equal. A square has all 4 sides equal; a rectangle has two long and two short sides.",
-          "explanation": "Similarity and difference.",
-          "difficulty": "hard",
-          "keywords": [
-            "right angles",
-            "sides",
-            "equal"
+          "type": "multiple_choice",
+          "prompt": "How is a square different from a rectangle?",
+          "options": [
+            "A square has 3 sides",
+            "A rectangle has no corners",
+            "A square has no right angles",
+            "A square has all 4 sides equal"
           ],
+          "answer": "A square has all 4 sides equal",
+          "explanation": "Both have 4 sides and 4 right angles. A rectangle has two long and two short sides.",
+          "difficulty": "hard",
           "indicator_code": "B3.3.1.1.4"
         }
       ]
@@ -400,5 +423,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

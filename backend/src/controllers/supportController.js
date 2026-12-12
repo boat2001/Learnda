@@ -5,11 +5,15 @@ const config = require('../config/env');
 const Joi = require('joi');
 
 const SUCCESS_STORY_CATEGORY = 'Success Story';
+// "Spot a mistake" in a lesson or practice: learners (often children) report
+// these without an email address.
+const CONTENT_ERROR_CATEGORY = 'Content error';
 
 const normalizeCategory = (value) => {
   const raw = String(value || '').trim();
   if (/^success\s+story$/i.test(raw)) return SUCCESS_STORY_CATEGORY;
   if (/^feedback$/i.test(raw)) return 'Feedback';
+  if (/^content[\s_-]+error$/i.test(raw)) return CONTENT_ERROR_CATEGORY;
   return raw || 'Support';
 };
 
@@ -60,7 +64,10 @@ class SupportController {
       const college = String(req.body?.college || '').trim();
       const normalizedCategory = normalizeCategory(category);
       const isSuccessStory = normalizedCategory === SUCCESS_STORY_CATEGORY;
-      const reportEmail = email || (isSuccessStory ? 'success-story@guest.learnda.local' : '');
+      const isContentError = normalizedCategory === CONTENT_ERROR_CATEGORY;
+      const reportEmail = email
+        || (isSuccessStory ? 'success-story@guest.learnda.local' : '')
+        || (isContentError ? (req.user?.email || 'content-report@learner.learnda.local') : '');
 
       if (!name || !reportEmail || !subject || !message) {
         return res.status(400).json({ success: false, error: 'Missing required fields' });

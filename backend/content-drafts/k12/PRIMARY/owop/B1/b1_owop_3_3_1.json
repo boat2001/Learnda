@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Basic Human Needs and Rights",
-      "description": "Every child needs food, water, shelter, clothing, love and education. Learn the difference between needs and wants, and the rights that all children have.",
+      "description": "Ama wants a new toy, but she also needs food, water and care. Wants and needs are different, even when both feel important.",
       "objectives": [
         "Name basic human needs.",
         "Tell the difference between needs and wants.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama wants a new toy, but she also needs food, water and care. Wants and needs are different, even when both feel important.</p>"
+          ]
+        },
+        {
           "heading": "Needs and wants",
           "paragraphs": [
             "<p><strong>Needs</strong> are things we must have to live: <strong>food, water, shelter, clothing, health care, love</strong> and <strong>education</strong>.</p><p><strong>Wants</strong> are things that are nice to have but we can live without: toys, sweets, video games, new phones.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A need is something important for living and growing safely, such as food, shelter, care and learning. A toy can be a want.</p>",
+            "<p>Children should have their needs met and be treated with dignity. Care is not something a child must earn by being perfect.</p>",
+            "<p>A trusted adult can help when a need is not being met.</p>"
           ]
         },
         {
@@ -70,6 +86,14 @@
           "heading": "Rights of others",
           "paragraphs": [
             "<p>Other people have rights too. When Kweku shares the swing, lets others speak in class and does not hit anyone, he respects their rights. With rights come <strong>responsibilities</strong>: if you have the right to learn, you should not disturb others who are learning.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Sort pictures of water, shelter and a new toy. Explain which are basic needs.</p>",
+            "<p>If you are worried about your care or safety, tell a trusted adult who can help.</p>"
           ]
         }
       ],
@@ -262,19 +286,17 @@
           "indicator_code": "B1.3.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write three needs, one want and one right of a child.",
-          "options": [],
-          "answer": "E.g. Needs: food, water, shelter. Want: a toy. Right: to go to school.",
-          "explanation": "One mark per correct item.",
-          "difficulty": "hard",
-          "keywords": [
-            "food",
-            "water",
-            "shelter",
-            "school",
-            "right"
+          "type": "multiple_choice",
+          "prompt": "Which one is a need?",
+          "options": [
+            "A toy",
+            "Food",
+            "A bicycle",
+            "Sweets"
           ],
+          "answer": "Food",
+          "explanation": "Needs keep us alive: food, water, shelter. A toy is a want.",
+          "difficulty": "hard",
           "indicator_code": "B1.3.3.1.1"
         }
       ]
@@ -361,5 +383,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

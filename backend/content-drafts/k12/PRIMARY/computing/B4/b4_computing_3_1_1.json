@@ -40,7 +40,7 @@
   "generated": {
     "lesson": {
       "title": "Word Processing: The Home Tab",
-      "description": "Use Microsoft Word's Home tab – Clipboard, Font, Paragraph, Styles and Editing – to type, format and tidy a short document such as a class notice or letter.",
+      "description": "Esi writes a short notice in Word. A clear heading and readable paragraph help more than many unrelated fonts.",
       "objectives": [
         "Name the groups on the Word Home tab.",
         "Cut, copy and paste text with the Clipboard group.",
@@ -50,9 +50,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi writes a short notice in Word. A clear heading and readable paragraph help more than many unrelated fonts.</p>"
+          ]
+        },
+        {
           "heading": "Word and its Home tab",
           "paragraphs": [
-            "<p><strong>Microsoft Word</strong> is a <strong>word processor</strong> – a program for typing, editing and printing documents such as letters, notices and stories. Its <strong>Home</strong> tab has five groups: <strong>Clipboard</strong>, <strong>Font</strong>, <strong>Paragraph</strong>, <strong>Styles</strong> and <strong>Editing</strong>.</p>"
+            "<p><strong>Microsoft Word</strong> is a <strong>word processor</strong> – a program for typing, editing and printing documents such as letters, notices and stories. Its <strong>Home</strong> tab includes these useful groups (the layout can differ between versions): <strong>Clipboard</strong>, <strong>Font</strong>, <strong>Paragraph</strong>, <strong>Styles</strong> and <strong>Editing</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Type the message first, then select the part to format. Home commonly provides clipboard, font, paragraph and style tools.</p>",
+            "<p>A style can apply consistent formatting to a heading. Formatting changes appearance; editing changes the words themselves.</p>",
+            "<p>Exact arrangements vary across versions, so read labels and use an approved practice file.</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "Editing and a worked example",
           "paragraphs": [
             "<p><strong>Editing</strong> group: <strong>Find</strong> (Ctrl+F) searches for a word; <strong>Replace</strong> (Ctrl+H) changes it; <strong>Select</strong> → Select All (Ctrl+A).</p><p><strong>Example – a class notice</strong></p><ol><li>Type: <em>Inter-house sports – Friday 14th March. All pupils should wear house colours.</em></li><li>Apply <strong>Title</strong> style to the first line and centre it.</li><li>Make 'Friday 14th March' bold and red.</li><li>Add bullets for the list of events: 100 m race, sack race, tug of war.</li><li>Use Replace to change 'pupils' to 'learners'.</li></ol>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish editing text from formatting it. I will save safely and ask before printing, sharing or replacing someone else’s document.</p>"
           ]
         }
       ],
@@ -101,10 +124,10 @@
         }
       ],
       "summary_points": [
-        "Word's Home tab has Clipboard, Font, Paragraph, Styles and Editing.",
-        "Font changes the look of letters; Paragraph changes lines and alignment.",
-        "Styles give headings the same look with one click.",
-        "Ctrl+F finds, Ctrl+H replaces, Ctrl+A selects all."
+        "I will remember: Word's Home tab has Clipboard, Font, Paragraph, Styles and Editing.",
+        "I will remember: Font changes the look of letters. I will remember: Paragraph changes lines and alignment.",
+        "I will remember: Styles give headings the same look with one click.",
+        "I will remember: Ctrl+F finds, Ctrl+H replaces, Ctrl+A selects all."
       ],
       "exercises": [
         {
@@ -271,19 +294,17 @@
           "indicator_code": "B4.3.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "You typed an invitation to a PTA meeting. Name three Home tab tools you would use to make it neat and say what each does.",
-          "options": [],
-          "answer": "Title style for the heading; Centre to put it in the middle; Bold for the date and time; Bullets for the agenda; Replace to fix a repeated mistake.",
-          "explanation": "Any three tools with correct uses.",
-          "difficulty": "hard",
-          "keywords": [
-            "style",
-            "centre",
-            "bold",
-            "bullets",
-            "replace"
+          "type": "multiple_choice",
+          "prompt": "You typed an invitation to a PTA meeting. Which Home tab tool makes the date and time stand out?",
+          "options": [
+            "Centre",
+            "Bold",
+            "Bullets",
+            "Replace"
           ],
+          "answer": "Bold",
+          "explanation": "Bold makes words thicker so they stand out. Centre moves text to the middle, Bullets make a list and Replace fixes repeated mistakes.",
+          "difficulty": "hard",
           "indicator_code": "B4.3.1.1.2"
         },
         {
@@ -408,5 +429,15 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [
+      "https://support.microsoft.com/en-gb/powerpoint/where-are-the-menus-and-toolbars",
+      "https://support.microsoft.com/en-us/word/format-your-word-document"
+    ],
+    "question_review": false
   }
 }

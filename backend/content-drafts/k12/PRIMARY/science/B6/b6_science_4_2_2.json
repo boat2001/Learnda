@@ -287,21 +287,17 @@
           "indicator_code": "B6.4.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain what an LED is and how to identify its legs. (b) Describe step by step how to build a circuit with a 3 V battery, a resistor, an LED and wires. (c) Explain why the LED may not light when first connected and how to fix it.",
-          "options": [],
-          "answer": "(a) A light-emitting diode – a semiconductor component that gives light when current flows through it in one direction; the longer leg is the anode (+) and the shorter leg (flat rim side) is the cathode (−). (b) Connect the battery's + terminal to the resistor; the resistor to the LED's long leg; the LED's short leg back to the battery's − terminal; add a switch if needed; the LED glows. (c) It may be in backwards (diodes conduct one way) – turn it round; a clip may be loose – tighten connections; the battery may be flat – replace it; without a resistor it may have burnt out – use a new LED with a resistor.",
-          "explanation": "Correct explanation, steps and troubleshooting earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "light-emitting diode",
-            "long leg",
-            "anode",
-            "resistor",
-            "positive",
-            "backwards",
-            "loose"
+          "type": "multiple_choice",
+          "prompt": "An LED does not light when first connected. What is the most likely fix?",
+          "options": [
+            "Remove the battery from the circuit",
+            "Turn it round so the long leg goes to +",
+            "Add a second switch in the circuit",
+            "Cut the resistor out of the circuit"
           ],
+          "answer": "Turn it round so the long leg goes to +",
+          "explanation": "An LED lets current flow one way only. The longer leg (anode) must connect towards the + terminal.",
+          "difficulty": "hard",
           "indicator_code": "B6.4.2.2.1"
         }
       ]

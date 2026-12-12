@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Growing and Shrinking Number Patterns",
-      "description": "Find, continue and make number patterns that go up or down by the same amount, and describe the rule.",
+      "description": "Kojo builds steps with blocks: 2, then 4, then 6. His pattern grows, but the amount it grows by stays the same.",
       "objectives": [
         "Tell whether a number pattern is going up or going down.",
         "Find the rule of a pattern made by adding or taking away the same number.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo builds steps with blocks: 2, then 4, then 6. His pattern grows, but the amount it grows by stays the same.</p>"
+          ]
+        },
+        {
           "heading": "Up and down patterns",
           "paragraphs": [
             "<p>An <strong>increasing</strong> pattern gets bigger: 3, 6, 9, 12 …</p><p>A <strong>decreasing</strong> pattern gets smaller: 50, 45, 40, 35 …</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>From 2 to 4 we add 2. From 4 to 6 we add 2 again.</p>",
+            "<p>If that rule continues, the next amount is 8. Now try 12, 9, 6: subtract 3 each time, giving 3 next.</p>",
+            "<p>Check the change between every pair before choosing a rule. A rule should fit the whole pattern shown.</p>"
           ]
         },
         {
@@ -71,6 +87,14 @@
           "heading": "Skip counting",
           "paragraphs": [
             "<p>Skip counting is a pattern: count in 2s: 2, 4, 6, 8; in 5s: 5, 10, 15; in 10s from 7: 7, 17, 27, 37.</p><p>To make a pattern, choose a start number and a rule. Start 1, add 3: 1, 4, 7, 10, 13.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw block groups for a growing pattern. Write its rule in words, then use the same rule for the next 2 groups.</p>",
+            "<p>Ask a partner to check each step.</p>"
           ]
         }
       ],
@@ -97,10 +121,10 @@
         }
       ],
       "summary_points": [
-        "Increasing patterns go up; decreasing patterns go down.",
-        "Find the rule by looking at the jump.",
-        "Use the rule to find the next numbers.",
-        "Skip counting is a number pattern."
+        "I will remember: Increasing patterns go up. I will remember: decreasing patterns go down.",
+        "I will find the rule by looking at the jump.",
+        "I will use the rule to find the next numbers.",
+        "I will remember: Skip counting is a number pattern."
       ],
       "exercises": [
         {
@@ -282,17 +306,17 @@
           "indicator_code": "B2.2.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Make your own increasing pattern with 5 numbers. Write the start number and the rule.",
-          "options": [],
-          "answer": "Example: start 2, add 3: 2, 5, 8, 11, 14.",
-          "explanation": "A start number, a rule and 5 correct terms.",
-          "difficulty": "hard",
-          "keywords": [
-            "start",
-            "rule",
-            "add"
+          "type": "multiple_choice",
+          "prompt": "Start at 2 and add 3 each time. Which pattern is right?",
+          "options": [
+            "2, 4, 6, 8, 10",
+            "2, 5, 7, 10, 12",
+            "3, 6, 9, 12, 15",
+            "2, 5, 8, 11, 14"
           ],
+          "answer": "2, 5, 8, 11, 14",
+          "explanation": "2 + 3 = 5, 5 + 3 = 8, and so on.",
+          "difficulty": "hard",
           "indicator_code": "B2.2.1.1.2"
         }
       ]
@@ -383,5 +407,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

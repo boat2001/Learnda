@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Bathing, Brushing and Handwashing",
-      "description": "Learn why we bath, brush our teeth and wash our hands, and the right steps for each.",
+      "description": "Esi finishes playing and is ready for a snack. She pauses at the washing place first. Caring for ourselves happens in small steps each day.",
       "objectives": [
         "Explain why we need to bath and how to do it.",
         "Explain why we brush our teeth and how to do it.",
@@ -57,9 +57,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi finishes playing and is ready for a snack. She pauses at the washing place first.</p>",
+            "<p>Caring for ourselves happens in small steps each day.</p>"
+          ]
+        },
+        {
           "heading": "Bathing",
           "paragraphs": [
             "<p>We bath to remove <strong>dirt, sweat and germs</strong> and to smell fresh.</p><p>Steps: wet your body, rub soap with a sponge, scrub every part, rinse with clean water, dry with a clean towel. Bath at least <strong>twice a day</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>For handwashing, wet your hands with clean running water, add soap and rub all parts for at least 20 seconds. Include the backs, between fingers and under nails.</p>",
+            "<p>Rinse and dry with a clean towel or air. A grown-up can help you.</p>",
+            "<p>Wash before eating and after using the toilet.</p>"
           ]
         },
         {
@@ -72,6 +89,14 @@
           "heading": "Washing hands",
           "paragraphs": [
             "<p>Wash hands <strong>before eating</strong>, <strong>after using the toilet</strong> and after playing.</p><ol><li>Wet hands with clean running water.</li><li>Rub with soap.</li><li>Scrub palms, backs, between fingers and nails.</li><li>Rinse well.</li><li>Dry with a clean cloth.</li></ol>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Practise the washing order with a carer. Ask for help with toothbrushing and bathing routines too.</p>",
+            "<p>Clean hands help reduce the spread of germs; illness is never a reason to tease someone.</p>"
           ]
         }
       ],
@@ -281,17 +306,17 @@
           "indicator_code": "B1.5.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Write the steps for washing your hands properly.",
-          "options": [],
-          "answer": "Wet hands with clean running water, rub with soap, scrub palms, backs, between fingers and nails, rinse, then dry with a clean cloth.",
-          "explanation": "Correct steps in order.",
-          "difficulty": "hard",
-          "keywords": [
-            "soap",
-            "rinse",
-            "dry"
+          "type": "multiple_choice",
+          "prompt": "What should you do after rubbing your hands with soap?",
+          "options": [
+            "Dry them on your shirt",
+            "Rinse with clean running water",
+            "Eat right away",
+            "Put them in your mouth"
           ],
+          "answer": "Rinse with clean running water",
+          "explanation": "Wet, soap, scrub, rinse, then dry with a clean cloth.",
+          "difficulty": "hard",
           "indicator_code": "B1.5.1.1.3"
         }
       ]
@@ -386,6 +411,13 @@
         "round": "problem",
         "time_limit_seconds": 60
       }
+    ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": [
+      "https://www.cdc.gov/clean-hands/faq/"
     ]
   }
 }

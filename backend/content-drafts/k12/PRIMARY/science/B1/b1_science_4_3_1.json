@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Pushes and Pulls",
-      "description": "Learn that a force is a push or a pull, and find pushes and pulls in everyday activities.",
+      "description": "Ama gently moves a toy away from her. Then she brings it back. Her hands have used a push and a pull.",
       "objectives": [
         "Explain that a force is a push or a pull.",
         "Tell whether an action is a push or a pull.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama gently moves a toy away from her. Then she brings it back.</p>",
+            "<p>Her hands have used a push and a pull.</p>"
+          ]
+        },
+        {
           "heading": "What is a force?",
           "paragraphs": [
             "<p>A <strong>force</strong> is a <strong>push</strong> or a <strong>pull</strong>. Forces make things move, stop or change direction.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A push moves something away from where the force is applied. A pull draws it towards the force.</p>",
+            "<p>Push a toy gently across a clear table, then pull it back with your hand. A push or pull can start, stop or change movement.</p>",
+            "<p>The object must be safe and the space clear.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Pulls",
           "paragraphs": [
             "<p>A <strong>pull</strong> brings something towards you: pulling a drawer, drawing water from a well with a rope, pulling a cart, tug of war.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Show a push and a pull with a light toy or an empty box. Tell which action you used.</p>",
+            "<p>Never push people, heavy objects or doors that might trap fingers.</p>"
           ]
         }
       ],
@@ -277,16 +302,17 @@
           "indicator_code": "B1.4.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Give one example of a push and one example of a pull at school.",
-          "options": [],
-          "answer": "Push: pushing the classroom door open. Pull: pulling a chair out from under the desk.",
-          "explanation": "One of each.",
-          "difficulty": "hard",
-          "keywords": [
-            "push",
-            "pull"
+          "type": "multiple_choice",
+          "prompt": "Which is a pull?",
+          "options": [
+            "Pushing the door open",
+            "Pulling a chair out from the desk",
+            "Kicking a ball",
+            "Pushing a wheelbarrow"
           ],
+          "answer": "Pulling a chair out from the desk",
+          "explanation": "A pull brings something towards you. A push moves it away.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.3.1.1"
         }
       ]
@@ -382,5 +408,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

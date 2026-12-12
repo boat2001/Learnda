@@ -297,18 +297,17 @@
           "indicator_code": "JHS2.4.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "A spinner has three equal sections coloured red, green and yellow. It is spun and a coin is tossed. (a) List the sample space. (b) Describe a tree diagram for this experiment. (c) Find $P(\\text{red and head})$ as a fraction and a percentage. (d) Find $P(\\text{not green and tail})$ as a fraction and a decimal.",
-          "options": [],
-          "answer": "(a) RH, RT, GH, GT, YH, YT (6 outcomes). (b) Three first branches (R, G, Y, each $\\frac{1}{3}$), each followed by two branches (H, T, each $\\frac{1}{2}$). (c) $\\frac{1}{3} \\times \\frac{1}{2} = \\frac{1}{6} \\approx 16.7\\%$. (d) $\\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{3} \\approx 0.33$.",
-          "explanation": "List all pairs; multiply along branches.",
-          "difficulty": "hard",
-          "keywords": [
-            "6 outcomes",
-            "branches 1/3 and 1/2",
-            "1/6",
-            "1/3"
+          "type": "multiple_choice",
+          "prompt": "A three-colour spinner is spun and a coin is tossed. What is P(red and head)?",
+          "options": [
+            "$\\frac{1}{3}$",
+            "$\\frac{1}{6}$",
+            "$\\frac{1}{2}$",
+            "$\\frac{5}{6}$"
           ],
+          "answer": "$\\frac{1}{6}$",
+          "explanation": "1/3 × 1/2 = 1/6. There are 6 outcomes in the sample space.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.4.2.1.1"
         }
       ]

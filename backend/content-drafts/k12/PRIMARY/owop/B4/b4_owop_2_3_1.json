@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Mapping the School Environment",
-      "description": "Learn what a map and a sketch map are, how to use symbols, a key and directions, and how to draw a simple map of your school.",
+      "description": "Ama sketches the school from above. The drawing should help another person locate places, not simply show what she likes best.",
       "objectives": [
         "Explain what a map and a sketch map are.",
         "Identify key features of the school environment.",
@@ -60,9 +60,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sketches the school from above. The drawing should help another person locate places, not simply show what she likes best.</p>"
+          ]
+        },
+        {
           "heading": "What is a map?",
           "paragraphs": [
             "<p>A <strong>map</strong> is a drawing of a place as seen from above (a bird's-eye view). A <strong>sketch map</strong> is a rough map drawn by hand, without exact measurements, to show where things are.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Choose a clear boundary, landmarks and simple symbols. Add a key and orientation as taught.</p>",
+            "<p>Check relative locations and accessible paths. A sketch may not be to scale, so do not treat drawn centimetres as real distances without a scale.</p>",
+            "<p>Keep sensitive locations or security details out of shared plans.</p>"
           ]
         },
         {
@@ -81,6 +97,13 @@
           "heading": "Drawing your school map",
           "paragraphs": [
             "<ol><li>Stand at the gate and note where each building is.</li><li>Draw the fence as the outline.</li><li>Add buildings and features with symbols in the right positions.</li><li>Draw a north arrow and a key.</li><li>Write a title.</li></ol>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use a labelled school sketch to explain a route. I will state its limitations and check real movement with an adult.</p>"
           ]
         }
       ],
@@ -111,10 +134,10 @@
         }
       ],
       "summary_points": [
-        "A map shows a place from above; a sketch map is drawn roughly by hand.",
-        "Schools have features such as classrooms, canteen, toilets and field.",
-        "Maps need a title, symbols, a key and a north arrow.",
-        "The four cardinal points are North, South, East and West."
+        "I know that a map shows a place from above. I know that a sketch map is drawn roughly by hand.",
+        "I will remember: Schools have features such as classrooms, canteen, toilets and field.",
+        "I will remember: Maps need a title, symbols, a key and a north arrow.",
+        "I know that the four cardinal points are North, South, East and West."
       ],
       "exercises": [
         {
@@ -276,19 +299,17 @@
           "indicator_code": "B4.2.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "List the steps for drawing a sketch map of your school and name three things it must have.",
-          "options": [],
-          "answer": "Walk round and note features; draw outline; add features with symbols; add north arrow and key; write title. Must have: title, key, symbols, north arrow.",
-          "explanation": "Steps and parts.",
-          "difficulty": "hard",
-          "keywords": [
-            "title",
-            "key",
-            "symbol",
-            "north arrow",
-            "outline"
+          "type": "multiple_choice",
+          "prompt": "Which list shows things a sketch map of your school must have?",
+          "options": [
+            "The pupils' names and their class numbers",
+            "The school fees and the term dates",
+            "The timetable and the teachers' names",
+            "A title, a key, symbols and a north arrow"
           ],
+          "answer": "A title, a key, symbols and a north arrow",
+          "explanation": "A map needs a title, symbols for features, a key to explain them and a north arrow to show direction.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.3.1.1"
         }
       ]
@@ -393,5 +414,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

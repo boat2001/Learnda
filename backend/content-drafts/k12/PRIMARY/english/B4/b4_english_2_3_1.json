@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Word Families, Rhymes and Digraph Sentences",
-      "description": "Read new words by spotting a known rhyming ending (word family) such as -at, -ight or -ake, and build sentences with digraph words.",
+      "description": "Ama notices shared endings in light and night, and a shared start in ship and shop. Different patterns support different reading decisions.",
       "objectives": [
         "Group words that share the same ending into word families.",
         "Read an unfamiliar word by changing the first sound of a known one.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama notices shared endings in light and night, and a shared start in ship and shop. Different patterns support different reading decisions.</p>"
+          ]
+        },
+        {
           "heading": "Word families",
           "paragraphs": [
             "<p>A <strong>word family</strong> is a group of words with the same ending sound and spelling. Change the first letter(s) to make new words.</p><table><tr><th>-at</th><th>-ake</th><th>-ight</th><th>-ell</th><th>-ing</th></tr><tr><td>cat, mat, fat, pat, flat</td><td>cake, lake, make, snake</td><td>light, night, fight, bright</td><td>bell, sell, shell, smell</td><td>king, sing, ring, swing</td></tr></table><p>If you can read <em>night</em>, you can read <em>fright, sight, tight</em>!</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Identify the repeated written part, then read the letters that change. Rhyme concerns spoken sounds, so listen as well as look.</p>",
+            "<p>Use the words in sentences to distinguish meanings. A familiar pattern is helpful only when you still read the whole word carefully.</p>"
           ]
         },
         {
@@ -72,6 +87,13 @@
           "heading": "Sentences with digraph words",
           "paragraphs": [
             "<p>Combine word families with digraphs (sh, ch, th, wh):</p><ul><li><em>The <strong>shell</strong> on the beach has a strange <strong>smell</strong>.</em></li><li><em>The <strong>chick</strong> sat on a <strong>thick</strong> stick.</em></li><li><em><strong>Which</strong> <strong>ship</strong> came in last <strong>night</strong>?</em></li><li><em>The <strong>thing</strong> on the wall is a <strong>white</strong> ring.</em></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a shared pattern and a meaningful difference. I will check pronunciation with a spoken model rather than spelling alone.</p>"
           ]
         }
       ],
@@ -98,11 +120,11 @@
         }
       ],
       "summary_points": [
-        "Word families share the same ending: -at, -ight, -ake.",
-        "Change the first sound to read new words.",
-        "Rhyming words end with the same sound.",
-        "Poems often use rhyming pairs at line ends.",
-        "Mix digraphs and word families in sentences."
+        "I will remember: Word families share the same ending: -at, -ight, -ake.",
+        "I will change the first sound to read new words.",
+        "I will remember: Rhyming words end with the same sound.",
+        "I will remember: Poems often use rhyming pairs at line ends.",
+        "I will mix digraphs and word families in sentences."
       ],
       "exercises": [
         {
@@ -284,20 +306,17 @@
           "indicator_code": "B4.2.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write four words in each of these families: -at, -ight, -ell. (b) Write a two-line rhyme of your own about school. (c) Write two sentences that each contain a digraph word and a word-family word.",
-          "options": [],
-          "answer": "(a) -at: cat, hat, mat, flat; -ight: light, night, fight, bright; -ell: bell, sell, shell, well. (b) e.g. 'The bell will ring, we stand and sing, / We learn and play like a happy king.' (c) e.g. The shell is by the well. Which cat sat on the mat?",
-          "explanation": "Correct families, a rhyme and digraph sentences earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "cat",
-            "light",
-            "bell",
-            "rhyme",
-            "shell",
-            "which"
+          "type": "multiple_choice",
+          "prompt": "Which group of words all belong to the -ight word family?",
+          "options": [
+            "light, night, bright",
+            "light, bite, kite",
+            "night, nine, nice",
+            "bright, bring, brick"
           ],
+          "answer": "light, night, bright",
+          "explanation": "Words in the same family share the same ending: l-ight, n-ight, br-ight.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.3.1.2"
         }
       ]
@@ -402,5 +421,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

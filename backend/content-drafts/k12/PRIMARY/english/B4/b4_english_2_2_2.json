@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Word Recognition Cues: Beginnings, Endings and Pictures",
-      "description": "Read unfamiliar words using cues such as prefixes at the beginning, suffixes and root words, picture clues and the meaning of the sentence.",
+      "description": "Kojo sees a garden picture beside an unfamiliar word. The picture gives context, but cannot substitute for reading the spelling.",
       "objectives": [
         "Break a long word into a prefix, root and suffix.",
         "Use the beginning of a word to guess its meaning.",
@@ -56,9 +56,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees a garden picture beside an unfamiliar word. The picture gives context, but cannot substitute for reading the spelling.</p>"
+          ]
+        },
+        {
           "heading": "Cue 1: Look at the beginning (prefix)",
           "paragraphs": [
             "<p>A <strong>prefix</strong> is a small part added to the <strong>start</strong> of a word that changes its meaning.</p><table><tr><th>Prefix</th><th>Meaning</th><th>Examples</th></tr><tr><td>un-</td><td>not</td><td>unhappy, unkind, unlock</td></tr><tr><td>re-</td><td>again</td><td>redo, rewrite, refill</td></tr><tr><td>dis-</td><td>not / opposite</td><td>dislike, disagree</td></tr><tr><td>pre-</td><td>before</td><td>preschool, preview</td></tr><tr><td>mis-</td><td>wrongly</td><td>misspell, misplace</td></tr></table><p>Cover the prefix, read the <strong>root word</strong>, then add the prefix back: <em>un + tidy → untidy</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use taught letter-sound patterns and useful word parts to decode. Then reread the sentence and use context to check whether the result makes sense.</p>",
+            "<p>A picture may suggest many possible words, so guessing from it alone can hide an error. Ask for an irregular part to be taught when needed.</p>"
           ]
         },
         {
@@ -71,6 +86,13 @@
           "heading": "Cue 3: Use the sentence and pictures",
           "paragraphs": [
             "<p>If you still are not sure, ask: <em>Does it make sense? Does it look right? Does it sound right?</em></p><p><em>Kwesi was so <strong>exhausted</strong> after the long walk from the farm that he fell asleep at once.</em></p><p>Clues: 'long walk', 'fell asleep' → <em>exhausted</em> means very tired.</p><p>A picture of a boy sleeping on a mat would confirm it. Always reread the sentence with the word to check.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can combine decoding with a meaning check. I will not treat a matching picture as proof that I read the exact word.</p>"
           ]
         }
       ],
@@ -97,11 +119,11 @@
         }
       ],
       "summary_points": [
-        "Prefixes at the start change meaning: un-, re-, dis-, pre-, mis-.",
-        "Suffixes at the end: -ful, -less, -ly, -er, -ing, -ed.",
-        "Find the root word in the middle.",
-        "Check: does it make sense, look right, sound right?",
-        "Sentence and picture clues confirm meaning."
+        "I will remember: Prefixes at the start change meaning: un-, re-, dis-, pre-, mis-.",
+        "I will remember: Suffixes at the end: -ful, -less, -ly, -er, -ing, -ed.",
+        "I will find the root word in the middle.",
+        "I will check: does it make sense, look right, sound right?",
+        "I will remember: Sentence and picture clues confirm meaning."
       ],
       "exercises": [
         {
@@ -283,21 +305,17 @@
           "indicator_code": "B4.2.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Name four prefixes and give one word and its meaning for each. (b) Explain, step by step, how you would read and understand the word 'unbreakable'. (c) Explain how context clues helped you understand 'exhausted'.",
-          "options": [],
-          "answer": "(a) un- (unlock = open), re- (redo = do again), dis- (dislike = not like), pre- (preview = see before), mis- (misplace = put in the wrong place). (b) Cover 'un' and 'able' to find the root 'break'; read 'break'; add 'able' = can be broken; add 'un' = not; so unbreakable means cannot be broken. (c) The words 'long walk' and 'fell asleep at once' show he was very tired.",
-          "explanation": "Prefixes, a clear word-breaking strategy and context explanation earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "un",
-            "re",
-            "dis",
-            "root",
-            "break",
-            "context",
-            "tired"
+          "type": "multiple_choice",
+          "prompt": "How can you work out the meaning of the word 'unbreakable'?",
+          "options": [
+            "Read the word backwards and see what new word it makes.",
+            "Count its letters and compare it with shorter words you know.",
+            "Find the root 'break', then add 'able' (can be) and 'un' (not).",
+            "Find 'able' and decide that the word means able to break."
           ],
+          "answer": "Find the root 'break', then add 'able' (can be) and 'un' (not).",
+          "explanation": "Break + able = can be broken; un- means not, so unbreakable means it cannot be broken.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.2.2.1"
         }
       ]
@@ -402,5 +420,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -286,23 +286,17 @@
           "indicator_code": "JHS2.2.4.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "A class mark sheet has names in A2:A31, class scores (out of 100) in B2:B31 and exam scores in C2:C31. (a) Write a formula in D2 for a final score worth 30% class and 70% exam, rounded to one decimal place. (b) Write formulas for: the class average of D2:D31; the highest final score; the number of pupils with a final score of 50 or more; a remark in E2 showing \"Pass\" or \"Fail\". (c) Suppose the 30% weight is stored in G1 and the 70% weight in H1. Rewrite the D2 formula using absolute references so it can be copied down, and explain why the dollar signs are needed. (d) If B2 = 80 and C2 = 60, calculate D2.",
-          "options": [],
-          "answer": "(a) =ROUND(B2*0.3+C2*0.7,1). (b) =AVERAGE(D2:D31); =MAX(D2:D31); =COUNTIF(D2:D31,\">=50\"); =IF(D2>=50,\"Pass\",\"Fail\"). (c) =ROUND(B2*\\$G\\$1+C2*\\$H\\$1,1). When copied down, B2 and C2 change to B3, C3… for each pupil, but the weights in G1 and H1 must stay fixed; the dollar signs lock them. Without them the references would move to G2, H2… (empty), giving wrong results. (d) 80 × 0.3 + 60 × 0.7 = 24 + 42 = 66.",
-          "explanation": "Correct functions, complex formula, references and calculation.",
-          "difficulty": "hard",
-          "keywords": [
-            "ROUND",
-            "weights 0.3/0.7",
-            "AVERAGE",
-            "MAX",
-            "COUNTIF",
-            "IF",
-            "absolute reference",
-            "copy down",
-            "66"
+          "type": "multiple_choice",
+          "prompt": "Which formula counts students with a final score of 50 or more?",
+          "options": [
+            "=SUM(D2:D31)",
+            "=AVERAGE(D2:D31)",
+            "=COUNTIF(D2:D31,\">=50\")",
+            "=MAX(D2:D31)"
           ],
+          "answer": "=COUNTIF(D2:D31,\">=50\")",
+          "explanation": "COUNTIF counts cells that meet a condition.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.2.4.1.3"
         }
       ]

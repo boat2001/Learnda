@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Sorting and Showing Data",
-      "description": "Sort things into up to three groups, show them with pictures or objects, count how many are in each group and find the total.",
+      "description": "Our class has a basket of red and blue crayons. A jumble is hard to count. Let us put the same colours together so the basket can tell us a clear story.",
       "objectives": [
         "Sort a collection into two or three groups.",
         "Show sorted groups using pictures or objects in rows.",
@@ -56,9 +56,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Our class has a basket of red and blue crayons. A jumble is hard to count.</p>",
+            "<p>Let us put the same colours together so the basket can tell us a clear story.</p>"
+          ]
+        },
+        {
           "heading": "Sorting into groups",
           "paragraphs": [
             "<p>Teacher asks, “What is your favourite fruit: mango, banana or orange?” Each pupil places a bottle top in the box for their fruit.</p><p>We have sorted the answers into <strong>3 groups</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Imagine 4 red crayons and 2 blue ones. Make one row of red marks and one row of blue marks.</p>",
+            "<p>Start both rows at the same place and use one mark for each crayon. The red row has 4 marks and the blue row has 2.</p>",
+            "<p>We can see that there are more red crayons.</p>"
           ]
         },
         {
@@ -71,6 +88,14 @@
           "heading": "Counting and finding the total",
           "paragraphs": [
             "<p>Mango 5, banana 3, orange 4.</p><p>Most popular: mango. Least: banana.</p><p>Total pupils: 5 + 3 + 4 = <strong>12</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a small chart for Ama’s crayons. Give each row a colour label so another person knows what it shows.</p>",
+            "<p>Count the marks again to check that every crayon is shown once.</p>"
           ]
         }
       ],
@@ -209,17 +234,17 @@
           "indicator_code": "B1.4.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Sort these animals into two groups and name your groups: goat, fish, hen, crab, sheep.",
-          "options": [],
-          "answer": "Land animals: goat, hen, sheep. Water animals: fish, crab.",
-          "explanation": "Any sensible rule with correct grouping.",
-          "difficulty": "medium",
-          "keywords": [
-            "group",
-            "land",
-            "water"
+          "type": "multiple_choice",
+          "prompt": "Which animals all live in water?",
+          "options": [
+            "goat, hen",
+            "sheep, goat",
+            "hen, fish",
+            "fish, crab"
           ],
+          "answer": "fish, crab",
+          "explanation": "Water animals: fish, crab. Land animals: goat, hen, sheep.",
+          "difficulty": "medium",
           "indicator_code": "B1.4.1.1.1"
         },
         {
@@ -383,5 +408,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

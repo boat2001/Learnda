@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Energy in Everyday Life",
-      "description": "Find out how we use energy every day for cooking, lighting, moving, making sound and keeping warm or cool.",
+      "description": "Ama switches on a battery torch. The light changes the room. Energy helps produce that change, even though we do not see energy as a little object inside the torch.",
       "objectives": [
         "Name everyday activities that use energy.",
         "Match activities to the kind of energy they use.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama switches on a battery torch. The light changes the room.</p>",
+            "<p>Energy helps produce that change, even though we do not see energy as a little object inside the torch.</p>"
+          ]
+        },
+        {
           "heading": "Energy all day long",
           "paragraphs": [
             "<p>From morning to night we use <strong>energy</strong>: to cook breakfast, light the room, ride to school, play music and charge phones.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The battery stores energy that can power the torch’s circuit. The torch produces light and some heat.</p>",
+            "<p>Food provides energy for our bodies, while the Sun provides light and warmth. Name the action first, then identify a suitable source.</p>",
+            "<p>A source for one device is not automatically safe for another.</p>"
           ]
         },
         {
@@ -70,6 +87,13 @@
           "heading": "Saving energy",
           "paragraphs": [
             "<ul><li>Switch off lights and fans when leaving a room.</li><li>Cover pots when cooking so food cooks faster.</li><li>Use daylight instead of bulbs during the day.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Match pictures of a meal, a torch and the Sun to useful actions. Keep loose batteries out of reach and use devices only with adult permission.</p>"
           ]
         }
       ],
@@ -96,10 +120,10 @@
         }
       ],
       "summary_points": [
-        "We use energy every day.",
-        "Cooking uses heat; bulbs give light; radios give sound.",
-        "Moving things use movement energy.",
-        "Switch off appliances to save energy."
+        "I use energy every day.",
+        "I will remember: Cooking uses heat. I will remember: bulbs give light. I will remember: radios give sound.",
+        "I will remember: Moving things use movement energy.",
+        "I will remember: Switch off appliances to save energy."
       ],
       "exercises": [
         {
@@ -281,17 +305,17 @@
           "indicator_code": "B2.4.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "List three activities you did today that used energy and name the energy type.",
-          "options": [],
-          "answer": "Cooking (heat), switching on a bulb (light), listening to the radio (sound).",
-          "explanation": "Three with types.",
-          "difficulty": "hard",
-          "keywords": [
-            "heat",
-            "light",
-            "sound"
+          "type": "multiple_choice",
+          "prompt": "Listening to the radio uses which type of energy?",
+          "options": [
+            "Heat",
+            "Sound",
+            "Light",
+            "Wind"
           ],
+          "answer": "Sound",
+          "explanation": "Cooking uses heat; a bulb gives light; a radio gives sound.",
+          "difficulty": "hard",
           "indicator_code": "B2.4.1.1.1"
         }
       ]
@@ -387,5 +411,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Word Sounds and Picture Dictionaries",
-      "description": "Find the sounds that make up Twi words, make a picture dictionary, and match action words to pictures.",
+      "description": "Esi makes a little picture dictionary. Each drawing needs the right word beside it so another learner can use it.",
       "objectives": [
         "Name the sounds in a Twi word.",
         "Make a picture dictionary in Twi.",
@@ -53,9 +53,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi makes a little picture dictionary. Each drawing needs the right word beside it so another learner can use it.</p>"
+          ]
+        },
+        {
           "heading": "Sounds in words",
           "paragraphs": [
             "<p><em>fie</em> = f + i + e<br><em>nsuo</em> = n + s + u + o<br><em>kyɛ</em> = ky + ɛ (ky is one sound)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Choose a safe familiar object from the taught list. Draw it and copy its checked Twi name.</p>",
+            "<p>Hear the word from a speaker, then read it with support. Arrange entries in the alphabet order your teacher models.</p>",
+            "<p>A picture dictionary links sound, spelling and meaning; it is not just a collection of drawings.</p>"
           ]
         },
         {
@@ -68,6 +84,13 @@
           "heading": "Action pictures",
           "paragraphs": [
             "<p>Picture of a boy running → <em>tu mmirika</em><br>Picture of a girl writing → <em>kyerɛw</em><br>Picture of a baby sleeping → <em>da</em><br>Picture of a man eating → <em>di</em><br>Picture of a woman sweeping → <em>pra</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can add one checked entry to my picture dictionary. I will compare the label with its model before sharing it.</p>"
           ]
         }
       ],
@@ -94,10 +117,10 @@
         }
       ],
       "summary_points": [
-        "Words are made of sounds.",
-        "A digraph counts as one sound.",
-        "A picture dictionary shows pictures with Twi names.",
-        "Action words can be matched to action pictures."
+        "I know that words are made of sounds.",
+        "I know that a digraph counts as one sound.",
+        "I know that a picture dictionary shows pictures with Twi names.",
+        "I will remember: Action words can be matched to action pictures."
       ],
       "exercises": [
         {
@@ -266,17 +289,17 @@
           "indicator_code": "B2.2.5.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Draw (or describe) two action pictures and write the Twi action word for each.",
-          "options": [],
-          "answer": "A man eating – di. A woman sweeping – pra.",
-          "explanation": "Two matches.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "A woman is sweeping. Which is the Twi action word?",
+          "options": [
             "di",
+            "da",
             "pra",
-            "da"
+            "kɔ"
           ],
+          "answer": "pra",
+          "explanation": "pra = sweep; di = eat; da = sleep; kɔ = go.",
+          "difficulty": "hard",
           "indicator_code": "B2.2.5.1.3"
         }
       ]
@@ -372,5 +395,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

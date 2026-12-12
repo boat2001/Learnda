@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Small and Capital Letters in Twi",
-      "description": "Join strokes to make letter shapes, write the small and capital letters of the Twi alphabet, and copy and trace letters and words.",
+      "description": "Ama sees ɛ and Ɛ on 2 cards. One is small and the other is capital. They are related forms used in different places.",
       "objectives": [
         "Join strokes to make letter shapes.",
         "Write small and capital Twi letters.",
@@ -63,9 +63,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sees ɛ and Ɛ on 2 cards. One is small and the other is capital.</p>",
+            "<p>They are related forms used in different places.</p>"
+          ]
+        },
+        {
           "heading": "Strokes make letters",
           "paragraphs": [
             "<p><strong>l</strong> = one straight stroke down. <strong>o</strong> = one round stroke. <strong>b</strong> = a straight stroke + a round stroke. <strong>ɔ</strong> = an open curve facing left. <strong>ɛ</strong> = two small curves facing right.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Match ɛ with Ɛ and ɔ with Ɔ using the teacher’s model. Look at the curves and the way each opening faces.</p>",
+            "<p>A capital is not made simply by changing any small letter’s size; learn each pair carefully. Start a name with its correct capital and use small letters for the rest as appropriate.</p>"
           ]
         },
         {
@@ -78,6 +94,13 @@
           "heading": "Copy and trace",
           "paragraphs": [
             "<p>Copy from cards: <strong>Ama</strong>, <strong>Kofi</strong>, <strong>sukuu</strong>, <strong>ɔpon</strong>.</p><p>Trace on a template: dotted <strong>Ɔ</strong>, dotted <strong>Ɛ</strong>, dotted <strong>kyɛ</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Pair taught small and capital letter cards. Copy one pair from a clear model, then check its direction before writing more.</p>"
           ]
         }
       ],
@@ -274,18 +297,17 @@
           "indicator_code": "B1.3.2.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Write the small and capital forms of ɛ and ɔ.",
-          "options": [],
-          "answer": "ɛ – Ɛ, ɔ – Ɔ.",
-          "explanation": "Both pairs.",
-          "difficulty": "hard",
-          "keywords": [
-            "ɛ",
+          "type": "multiple_choice",
+          "prompt": "What is the capital form of ɔ?",
+          "options": [
+            "O",
+            "Ɔ",
             "Ɛ",
-            "ɔ",
-            "Ɔ"
+            "Q"
           ],
+          "answer": "Ɔ",
+          "explanation": "ɔ becomes Ɔ, and ɛ becomes Ɛ.",
+          "difficulty": "hard",
           "indicator_code": "B1.3.2.1.2"
         }
       ]
@@ -381,5 +403,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

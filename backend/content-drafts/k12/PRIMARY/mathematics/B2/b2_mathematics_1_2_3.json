@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Mental Adding and Subtracting to 19",
-      "description": "Use quick mental strategies such as doubles, making ten and counting on to add facts up to 19 and find related subtraction facts.",
+      "description": "Esi wants to add 8 and 7 in her head. She already knows 8 needs 2 to make 10. That familiar fact gives her a useful route.",
       "objectives": [
         "Use doubles and near doubles to add mentally.",
         "Make ten to add numbers such as 8 + 5.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi wants to add 8 and 7 in her head. She already knows 8 needs 2 to make 10.</p>",
+            "<p>That familiar fact gives her a useful route.</p>"
+          ]
+        },
+        {
           "heading": "Doubles and near doubles",
           "paragraphs": [
             "<p>Doubles: 6 + 6 = 12, 7 + 7 = 14, 8 + 8 = 16, 9 + 9 = 18.</p><p>Near doubles: 7 + 8 = 7 + 7 + 1 = <strong>15</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Break 7 into 2 and 5. Add 8 + 2 first to make 10.</p>",
+            "<p>Add the remaining 5: 10 + 5 = 15. For 15 − 7, take away 5 to reach 10, then 2 more to reach 8.</p>",
+            "<p>The whole 7 was used in both cases. We changed the steps, not the amount.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Think addition to subtract",
           "paragraphs": [
             "<p>14 − 6: think “6 + what = 14?” 6 + 8 = 14, so 14 − 6 = <strong>8</strong>.</p><p>Each fact family has four facts: 9 + 7 = 16, 7 + 9 = 16, 16 − 7 = 9, 16 − 9 = 7.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Show the 8-and-7 story with a ten-box frame. Tell a partner where the 2 and the remaining 5 went.</p>",
+            "<p>A drawing can help check a mental method.</p>"
           ]
         }
       ],
@@ -92,10 +117,10 @@
         }
       ],
       "summary_points": [
-        "Doubles and near doubles are quick to recall.",
-        "Make ten when adding 8 or 9.",
-        "Use adding facts to subtract.",
-        "A fact family links four facts."
+        "I will remember: Doubles and near doubles are quick to recall.",
+        "I will make ten when adding 8 or 9.",
+        "I will use adding facts to subtract.",
+        "I know that a fact family links four facts."
       ],
       "exercises": [
         {
@@ -277,17 +302,17 @@
           "indicator_code": "B2.1.2.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "Show two different ways to work out 8 + 7 in your head.",
-          "options": [],
-          "answer": "Near double: 7 + 7 = 14, plus 1 = 15. Make ten: 8 + 2 = 10, then 10 + 5 = 15.",
-          "explanation": "Two valid strategies giving 15.",
-          "difficulty": "hard",
-          "keywords": [
-            "double",
-            "ten",
-            "15"
+          "type": "multiple_choice",
+          "prompt": "Which is a quick way to work out 8 + 7?",
+          "options": [
+            "8 + 8 = 16, then add 1 = 17",
+            "7 + 7 = 14, then add 1 = 15",
+            "8 + 7 = 87",
+            "7 − 8 = 1"
           ],
+          "answer": "7 + 7 = 14, then add 1 = 15",
+          "explanation": "Use a near double, or make ten: 8 + 2 = 10, 10 + 5 = 15.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.2.3.1"
         }
       ]
@@ -373,5 +398,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Handling a Twi Book",
-      "description": "Learn how to hold a book, turn its pages gently, and read pictures and words from left to right and top to bottom.",
+      "description": "Esi has a Twi book with an interesting cover. Before reading, she checks which way up it goes and how the pages open.",
       "objectives": [
         "Hold a book the right way up.",
         "Turn pages gently one at a time.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi has a Twi book with an interesting cover. Before reading, she checks which way up it goes and how the pages open.</p>"
+          ]
+        },
+        {
           "heading": "Parts of a book",
           "paragraphs": [
             "<p><em>nhoma</em> – book. <em>Nhoma ho</em> – the cover. <em>Krataafa</em> – page. <em>Nhoma din</em> – title of the book.</p><p>Hold the book with the cover facing you and the pictures the right way up.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Nhoma means book in the taught examples. The title names the book; the cover protects it.</p>",
+            "<p>Follow a line of Twi from left to right, then down to the next. Turn one page gently from the corner.</p>",
+            "<p>A picture walk means looking through pictures in order to notice what the story might contain.</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "Which way we read",
           "paragraphs": [
             "<p>Twi is read from <strong>left to right</strong> and <strong>top to bottom</strong>, like English.</p><p>Do a <strong>picture walk</strong>: look at each picture in order and say what you see, moving your finger along the lines.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Show a helper the cover, a page and the reading direction. Turn a page carefully and describe a picture before hearing the text.</p>"
           ]
         }
       ],
@@ -267,17 +290,17 @@
           "indicator_code": "B1.2.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write three rules for taking care of a book.",
-          "options": [],
-          "answer": "Turn pages gently; do not fold or tear pages; keep the book clean and dry.",
-          "explanation": "Three care rules.",
-          "difficulty": "hard",
-          "keywords": [
-            "gently",
-            "clean",
-            "fold"
+          "type": "multiple_choice",
+          "prompt": "Which is a good rule for taking care of a book?",
+          "options": [
+            "Fold the pages",
+            "Tear out pictures",
+            "Leave it in the rain",
+            "Turn the pages gently"
           ],
+          "answer": "Turn the pages gently",
+          "explanation": "Turn pages gently, don't fold or tear them, and keep books clean and dry.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.2.1.1"
         }
       ]
@@ -373,5 +396,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

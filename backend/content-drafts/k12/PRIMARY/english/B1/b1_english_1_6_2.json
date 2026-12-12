@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Joining Conversations",
-      "description": "Take part in a friendly conversation by listening, taking turns and talking about the foods, animals and toys you like and do not like.",
+      "description": "Kojo has exciting news. Ama is still speaking. If they talk at once, neither story is easy to hear. Let us help them take turns.",
       "objectives": [
         "Listen and wait for your turn in a conversation.",
         "Talk about things you like using 'I like…'.",
@@ -57,9 +57,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo has exciting news. Ama is still speaking.</p>",
+            "<p>If they talk at once, neither story is easy to hear. Let us help them take turns.</p>"
+          ]
+        },
+        {
           "heading": "Good talking manners",
           "paragraphs": [
             "<ul><li>Look at the person who is talking.</li><li><strong>Listen</strong> until they finish.</li><li>Wait for your <strong>turn</strong>, then speak.</li><li>Use kind words: <em>please, thank you, sorry</em>.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Ama says, \"I drew a bird.\" Kojo listens, then says, \"What colour is it?\"</p>",
+            "<p>His words connect to her idea. After she answers, he can share his news.</p>",
+            "<p>A conversation is shared talk. Listening and waiting are part of it, just like speaking.</p>"
           ]
         },
         {
@@ -72,6 +89,14 @@
           "heading": "A conversation",
           "paragraphs": [
             "<p><strong>Akosua:</strong> Hello, Yaw. What food do you like?<br><strong>Yaw:</strong> I like jollof rice. What about you?<br><strong>Akosua:</strong> I like banku and okro soup. Do you like cats?<br><strong>Yaw:</strong> No, I do not like cats. I like dogs.<br><strong>Akosua:</strong> Me too! Let's play with my ball.<br><strong>Yaw:</strong> Yes, thank you!</p><p>Notice: each child speaks, then listens. That is <strong>taking turns</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Talk with a partner about a favourite game. Each person says one thing and listens to the other.</p>",
+            "<p>Ask one question that connects to what your partner said.</p>"
           ]
         }
       ],
@@ -255,16 +280,17 @@
           "indicator_code": "B1.1.6.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "Say one food you like and one animal you do not like.",
-          "options": [],
-          "answer": "E.g. I like waakye. I do not like snakes.",
-          "explanation": "Marks for like and dislike sentences.",
-          "difficulty": "hard",
-          "keywords": [
-            "I like",
-            "I do not like"
+          "type": "multiple_choice",
+          "prompt": "Which sentence tells us a food you like?",
+          "options": [
+            "I like waakye.",
+            "I do not like snakes.",
+            "I like my teacher.",
+            "I have a red ball."
           ],
+          "answer": "I like waakye.",
+          "explanation": "Waakye is a food.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.6.2.2"
         }
       ]
@@ -351,5 +377,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

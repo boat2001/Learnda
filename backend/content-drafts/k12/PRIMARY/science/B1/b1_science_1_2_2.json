@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Solids, Liquids and Gases",
-      "description": "Sort materials into solids, liquids and gases by how they behave.",
+      "description": "A grown-up pours water into a different cup. The water changes shape to fit. A wooden block beside it keeps its own shape. Let us compare them.",
       "objectives": [
         "Name examples of solids, liquids and gases.",
         "Explain how solids, liquids and gases are different.",
@@ -59,9 +59,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A grown-up pours water into a different cup. The water changes shape to fit.</p>",
+            "<p>A wooden block beside it keeps its own shape. Let us compare them.</p>"
+          ]
+        },
+        {
           "heading": "Solids",
           "paragraphs": [
             "<p>A <strong>solid</strong> keeps its own shape. You can hold it.</p><p>Examples: stone, wood, chalk, ice, a book.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A block is a solid. It keeps its shape when moved from place to place.</p>",
+            "<p>Water is a liquid. It flows and takes the shape of its container.</p>",
+            "<p>Air is a gas. It spreads into the space available.</p>",
+            "<p>We cannot usually see air, but we can feel it moving from a paper fan.</p>"
           ]
         },
         {
@@ -74,6 +92,14 @@
           "heading": "Gases",
           "paragraphs": [
             "<p>A <strong>gas</strong> spreads out to fill all the space. We usually cannot see it.</p><p>Examples: the air we breathe, the gas in a cooking cylinder, steam from boiling water.</p><p>When you blow up a balloon, you fill it with gas.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Watch a helper pour cool water between safe containers. Describe what changes and what stays.</p>",
+            "<p>Use a paper fan to feel moving air; keep bags away from faces.</p>"
           ]
         }
       ],
@@ -279,17 +305,17 @@
           "indicator_code": "B1.1.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Give one example each of a solid, a liquid and a gas found at home.",
-          "options": [],
-          "answer": "Solid: a cooking pot. Liquid: drinking water. Gas: the air in the room or cooking gas.",
-          "explanation": "One correct example of each.",
-          "difficulty": "hard",
-          "keywords": [
-            "solid",
-            "liquid",
-            "gas"
+          "type": "multiple_choice",
+          "prompt": "Which one is a liquid?",
+          "options": [
+            "A cooking pot",
+            "Air",
+            "Drinking water",
+            "A stone"
           ],
+          "answer": "Drinking water",
+          "explanation": "Water is a liquid. A pot is a solid; air is a gas.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.2.1"
         }
       ]
@@ -385,5 +411,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

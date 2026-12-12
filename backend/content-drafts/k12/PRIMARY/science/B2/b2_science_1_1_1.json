@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Parts of a Plant",
-      "description": "Learn the main parts of a plant — roots, stem, leaves and flowers — and what each part does.",
+      "description": "Kojo sees leaves above the soil and wonders what holds the plant below. A plant has parts that work together, including some we cannot see without a careful model.",
       "objectives": [
         "Name the roots, stem, leaves and flowers of a plant.",
         "Say what each part of a plant does.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees leaves above the soil and wonders what holds the plant below. A plant has parts that work together, including some we cannot see without a careful model.</p>"
+          ]
+        },
+        {
           "heading": "Roots",
           "paragraphs": [
             "<p><strong>Roots</strong> grow under the soil. They hold the plant firmly and take in <strong>water</strong> and <strong>minerals</strong> from the soil. Cassava and carrots store food in their roots.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Roots usually take in water and anchor the plant. The stem supports leaves and carries water through the plant.</p>",
+            "<p>Leaves use light to help make food. Flowers and fruits have other jobs in many plants.</p>",
+            "<p>Point to each part on a drawing and connect its name to a job, rather than just memorising a list.</p>"
           ]
         },
         {
@@ -70,6 +86,14 @@
           "heading": "Leaves and flowers",
           "paragraphs": [
             "<p><strong>Leaves</strong> are usually green and flat. They use sunlight, air and water to make food for the plant.</p><p><strong>Flowers</strong> are often colourful. They make <strong>fruits</strong> and <strong>seeds</strong> so new plants can grow.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw a familiar plant and label parts you can identify. Leave living roots undisturbed; use a teacher’s model if you cannot see them.</p>",
+            "<p>Wash after handling soil.</p>"
           ]
         }
       ],
@@ -96,10 +120,10 @@
         }
       ],
       "summary_points": [
-        "Roots hold the plant and absorb water.",
-        "The stem supports and carries water.",
-        "Leaves make food using sunlight.",
-        "Flowers make fruits and seeds."
+        "I will remember: Roots hold the plant and absorb water.",
+        "I know that the stem supports and carries water.",
+        "I will remember: Leaves make food using sunlight.",
+        "I will remember: Flowers make fruits and seeds."
       ],
       "exercises": [
         {
@@ -281,18 +305,17 @@
           "indicator_code": "B2.1.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Draw or describe a plant and say what two of its parts do.",
-          "options": [],
-          "answer": "Roots hold the plant and take in water; leaves make food using sunlight.",
-          "explanation": "Two parts with functions.",
-          "difficulty": "hard",
-          "keywords": [
-            "roots",
-            "leaves",
-            "water",
-            "food"
+          "type": "multiple_choice",
+          "prompt": "What do the leaves of a plant do?",
+          "options": [
+            "Hold the plant in the soil",
+            "Make seeds",
+            "Make food using sunlight",
+            "Carry the plant around"
           ],
+          "answer": "Make food using sunlight",
+          "explanation": "Roots hold the plant and take in water; leaves make food.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.1.1.1"
         }
       ]
@@ -388,5 +411,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

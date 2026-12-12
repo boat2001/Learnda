@@ -291,18 +291,17 @@
           "indicator_code": "JHS3.1.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "In a survey of 60 people, 35 listen to the radio, 30 watch television, 5 do neither, and $x$ do both. (a) Draw and describe a Venn diagram, labelling each region in terms of $x$. (b) Find $x$. (c) How many listen to the radio only?",
-          "options": [],
-          "answer": "(a) Radio only: $35 - x$; both: $x$; TV only: $30 - x$; outside: 5. (b) $(35 - x) + x + (30 - x) + 5 = 60$, so $70 - x = 60$ and $x = 10$. (c) $35 - 10 = 25$.",
-          "explanation": "Express each region in terms of $x$ and add to the total.",
-          "difficulty": "hard",
-          "keywords": [
-            "35 − x",
-            "30 − x",
-            "x = 10",
-            "25 radio only"
+          "type": "multiple_choice",
+          "prompt": "Of 60 people, 35 listen to radio, 30 watch TV and 5 do neither. How many do both?",
+          "options": [
+            "5",
+            "15",
+            "10",
+            "25"
           ],
+          "answer": "10",
+          "explanation": "(35 − x) + x + (30 − x) + 5 = 60, so 70 − x = 60 and x = 10.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.1.1.2.2"
         }
       ]

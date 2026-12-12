@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Position Words in Twi: mu, so, ase",
-      "description": "Use Twi position words that come after the noun, such as mu (in), so (on) and ase (under), and spot them in sentences.",
+      "description": "Kojo’s toy moves from inside a box to its top. The toy is the same, but its position has changed. Words can tell that change.",
       "objectives": [
         "Use mu, so and ase to say where things are.",
         "Find position words in short Twi sentences.",
@@ -53,9 +53,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo’s toy moves from inside a box to its top. The toy is the same, but its position has changed.</p>",
+            "<p>Words can tell that change.</p>"
+          ]
+        },
+        {
           "heading": "Where is it?",
           "paragraphs": [
             "<p>In Twi the position word comes <strong>after</strong> the thing:</p><ul><li><em>bɔtɔ no <strong>mu</strong></em> – in the bag</li><li><em>ɛpono no <strong>so</strong></em> – on the table</li><li><em>akonnwa no <strong>ase</strong></em> – under the chair</li></ul><p>That is why they are called <strong>postpositions</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The lesson uses mu for in, so for on and ase for under. First watch a teacher place a toy and model the full phrase.</p>",
+            "<p>Then move the toy and hear the new phrase. The position word must match where the toy actually is.</p>",
+            "<p>Learn it in the phrase rather than translating each word in isolation.</p>"
           ]
         },
         {
@@ -68,6 +85,14 @@
           "heading": "More position words",
           "paragraphs": [
             "<ul><li><em>akyi</em> – behind: <em>Kraman no wɔ fie no akyi.</em> (The dog is behind the house.)</li><li><em>anim</em> – in front of: <em>Ama gyina ɔpon no anim.</em> (Ama stands in front of the door.)</li><li><em>nkyɛn</em> – beside: <em>Kofi te me nkyɛn.</em> (Kofi sits beside me.)</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use a toy and container with help. Hear a taught position phrase and point to the matching arrangement.</p>",
+            "<p>Swap roles when you are ready.</p>"
           ]
         }
       ],
@@ -270,16 +295,17 @@
           "indicator_code": "B1.5.5.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Write a Twi sentence with “anim” and give its meaning.",
-          "options": [],
-          "answer": "Ama gyina ɔpon no anim. (Ama stands in front of the door.)",
-          "explanation": "Correct use of anim.",
-          "difficulty": "hard",
-          "keywords": [
-            "anim",
-            "front"
+          "type": "multiple_choice",
+          "prompt": "“Ama gyina ɔpon no anim.” Where is Ama?",
+          "options": [
+            "Behind the door",
+            "On the door",
+            "Under the door",
+            "In front of the door"
           ],
+          "answer": "In front of the door",
+          "explanation": "anim = in front of.",
+          "difficulty": "hard",
           "indicator_code": "B1.5.5.1.3"
         }
       ]
@@ -370,5 +396,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

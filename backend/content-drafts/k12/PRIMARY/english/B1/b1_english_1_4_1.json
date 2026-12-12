@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Retelling Stories",
-      "description": "Listen to a short story about Esi's lost goat and retell it in your own words – what happened first, next and last.",
+      "description": "Ama remembers the end of a story but forgets how it began. Three little words can help her put it back in order: first, next and last.",
       "objectives": [
         "Listen to a short story and remember the main events.",
         "Retell the story using first, next and last.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama remembers the end of a story but forgets how it began. Three little words can help her put it back in order: first, next and last.</p>"
+          ]
+        },
+        {
           "heading": "Story: Esi and the Little Goat",
           "paragraphs": [
             "<p><em>Esi had a little white goat called Snowy. One morning, Snowy was not in the compound. Esi looked under the mango tree. No Snowy! She looked behind the kitchen. No Snowy!</em></p><p><em>Then Esi heard \"Meeeh!\" from the school field. Snowy was eating grass near the football post. Esi laughed, held Snowy's rope and walked her home. From that day, Esi always tied the gate.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Listen: Esi plants a seed. She waters it with her carer.</p>",
+            "<p>Later a shoot appears. Retell it like this: \"First, Esi plants a seed.</p>",
+            "<p>Next, she cares for it. Last, she sees a shoot.\"</p>",
+            "<p>We keep the important events in order. We do not need to copy every word.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Tips for retelling",
           "paragraphs": [
             "<ul><li>Say the names of the characters.</li><li>Keep the events in the right order.</li><li>Use a clear voice and look at your listener.</li><li>You can use pictures to help you remember.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw 3 small pictures from the seed story. Point to them as you retell it.</p>",
+            "<p>If the order gets muddled, move the pictures and try again.</p>"
           ]
         }
       ],
@@ -253,18 +278,17 @@
           "indicator_code": "B1.1.4.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Retell the story of Esi and the little goat in three short sentences using first, next and last.",
-          "options": [],
-          "answer": "First, Esi's goat Snowy was lost. Next, Esi looked for her and heard her on the school field. Last, Esi took Snowy home and tied the gate.",
-          "explanation": "Marks for order and sequence words.",
-          "difficulty": "hard",
-          "keywords": [
-            "first",
-            "next",
-            "last",
-            "Snowy"
+          "type": "multiple_choice",
+          "prompt": "In the story, what happened first?",
+          "options": [
+            "Esi took Snowy home.",
+            "Esi's goat Snowy was lost.",
+            "Esi tied the gate.",
+            "Esi heard Snowy on the field."
           ],
+          "answer": "Esi's goat Snowy was lost.",
+          "explanation": "First the goat was lost, next Esi looked for her, last she took her home.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.4.1.2"
         }
       ]
@@ -351,5 +375,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Reading for Pleasure and Summarising",
-      "description": "Read a variety of age-appropriate books and texts for enjoyment, and summarise what you read in a few sentences – the main characters, events and your opinion.",
+      "description": "Esi finishes a favourite passage and wants to tell Kojo why she enjoyed it. A short summary can help without retelling every line.",
       "objectives": [
         "Choose and read a variety of age-appropriate books and texts.",
         "Identify the main ideas of what you read.",
@@ -51,9 +51,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi finishes a favourite passage and wants to tell Kojo why she enjoyed it. A short summary can help without retelling every line.</p>"
+          ]
+        },
+        {
           "heading": "Choosing what to read",
           "paragraphs": [
             "<p>Try different kinds: <strong>folktales, adventure stories, poems, information books, comics, biographies, children's magazines</strong>. Use the <strong>five-finger test</strong>: open a page and read it; put up a finger for each word you don't know. 0–1: too easy; 2–3: just right; 4–5: too hard for now.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Name the main character or topic and the central events or ideas. Leave out small details that do not change the overall meaning.</p>",
+            "<p>A summary stays faithful to the text; an opinion can follow separately. Enjoying a book may include rereading a favourite part or sharing it in an accessible format.</p>"
           ]
         },
         {
@@ -66,6 +81,13 @@
           "heading": "Example summary",
           "paragraphs": [
             "<p>Book: <em>The Proud Cockerel</em><br><em>A cockerel <strong>wanted</strong> everyone to believe the sun rose because of him, <strong>but</strong> one morning he overslept and the sun rose anyway. <strong>So</strong> the other birds laughed at him. <strong>Then</strong> he learnt to stop boasting.</em></p><p><strong>My opinion:</strong> <em>I enjoyed it because it was funny and taught me to be humble. ⭐⭐⭐⭐</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can summarise a passage and add a separate personal response. I will use my own words while keeping the author’s meaning.</p>"
           ]
         }
       ],
@@ -92,11 +114,11 @@
         }
       ],
       "summary_points": [
-        "Read many kinds of texts for enjoyment.",
-        "Use the five-finger test to choose a book.",
-        "A summary is short and gives only the main parts.",
-        "Use Somebody–Wanted–But–So–Then.",
-        "Add your opinion with a reason."
+        "I will read many kinds of texts for enjoyment.",
+        "I will use the five-finger test to choose a book.",
+        "I know that a summary is short and gives only the main parts.",
+        "I will use Somebody–Wanted–But–So–Then.",
+        "I will add my opinion with a reason."
       ],
       "exercises": [
         {
@@ -250,19 +272,17 @@
           "indicator_code": "B3.6.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Summarise a story you have read using Somebody–Wanted–But–So–Then, then give your opinion.",
-          "options": [],
-          "answer": "E.g. Mensah wanted to paddle home, but his canoe began to leak. So he plugged the hole with his cap and Abla scooped out water. Then they reached the shore safely. I liked it because Mensah was brave.",
-          "explanation": "Marks for each part and opinion.",
-          "difficulty": "hard",
-          "keywords": [
-            "somebody",
-            "wanted",
-            "but",
-            "so",
-            "then"
+          "type": "multiple_choice",
+          "prompt": "In 'Somebody–Wanted–But–So–Then', what is the 'But' in Mensah's story?",
+          "options": [
+            "He wanted to paddle home",
+            "His canoe began to leak",
+            "He plugged the hole with his cap",
+            "They reached the shore"
           ],
+          "answer": "His canoe began to leak",
+          "explanation": "'But' names the problem that got in the way.",
+          "difficulty": "hard",
           "indicator_code": "B3.6.1.1.1"
         }
       ]
@@ -349,5 +369,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

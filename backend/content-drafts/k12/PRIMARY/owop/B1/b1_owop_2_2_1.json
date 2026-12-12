@@ -39,7 +39,7 @@
   "generated": {
     "lesson": {
       "title": "Plants Around Us",
-      "description": "Plants grow all around us – in gardens, farms, forests and along roads. Identify common plants in Ghana and learn their uses.",
+      "description": "Kojo sees a mango tree and a little grass plant. One is much taller, but both are plants. Let us compare them without pulling either up.",
       "objectives": [
         "Name plants found in the community.",
         "Name parts of a plant.",
@@ -47,9 +47,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees a mango tree and a little grass plant. One is much taller, but both are plants.</p>",
+            "<p>Let us compare them without pulling either up.</p>"
+          ]
+        },
+        {
           "heading": "Plants we see",
           "paragraphs": [
             "<p>Common plants in Ghana include <strong>mango, orange, coconut, cocoa, plantain, cassava, maize, pawpaw, neem, baobab, shea tree, grass</strong> and <strong>flowers</strong> like hibiscus and bougainvillea.</p><p>A plant has <strong>roots</strong>, a <strong>stem</strong>, <strong>leaves</strong>, and often <strong>flowers</strong> and <strong>fruits</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Plants come in different sizes and shapes. A stem supports leaves; roots usually take in water from the soil.</p>",
+            "<p>Some plants give us food, shade or materials. Name a familiar plant before saying its use.</p>",
+            "<p>A mango tree gives mango fruit, but not every fruit or leaf is safe to eat.</p>"
           ]
         },
         {
@@ -62,6 +79,14 @@
           "heading": "Looking after plants",
           "paragraphs": [
             "<p>Class 1 planted pawpaw seeds in the school garden. They water them, pull weeds and do not pluck leaves for fun. Soon they will have fruit to eat!</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw one plant you can observe safely. Point out a visible part and say one use if you know it.</p>",
+            "<p>Ask an adult before touching or tasting plants.</p>"
           ]
         }
       ],
@@ -254,18 +279,17 @@
           "indicator_code": "B1.2.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name three plants in your community and give one use for each.",
-          "options": [],
-          "answer": "E.g. Mango – fruit; neem – medicine; maize – food.",
-          "explanation": "One mark per plant with correct use.",
-          "difficulty": "hard",
-          "keywords": [
-            "food",
-            "medicine",
-            "shade",
-            "wood"
+          "type": "multiple_choice",
+          "prompt": "What is neem used for?",
+          "options": [
+            "Building cars",
+            "Making phones",
+            "Writing books",
+            "Medicine"
           ],
+          "answer": "Medicine",
+          "explanation": "Neem leaves are used as medicine. Mango and maize give us food.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.2.1.1"
         }
       ]
@@ -352,5 +376,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

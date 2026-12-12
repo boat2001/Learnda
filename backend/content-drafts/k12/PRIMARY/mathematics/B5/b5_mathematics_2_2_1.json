@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Algebraic Expressions",
-      "description": "Understand algebraic expressions as mathematical phrases made of letters standing for numbers, numbers and operation signs. Write expressions from word phrases and work out their values.",
+      "description": "At our pretend snack stall, one packet costs p cedis. Ama buys 3 packets and pays 2 cedis for a bag. We can describe her cost before we know the packet price.",
       "objectives": [
         "Explain what a variable and an algebraic expression are.",
         "Write expressions from word phrases.",
@@ -56,9 +56,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>At our pretend snack stall, one packet costs p cedis. Ama buys 3 packets and pays 2 cedis for a bag.</p>",
+            "<p>We can describe her cost before we know the packet price.</p>"
+          ]
+        },
+        {
           "heading": "Letters stand for numbers",
           "paragraphs": [
             "<p>A <strong>variable</strong> is a letter that stands for a number we do not know or that can change. An <strong>algebraic expression</strong> is a mathematical phrase with variables, numbers and operation signs – but <em>no equals sign</em>.</p><ul><li>$n + 5$ — 'a number plus 5'</li><li>$3k$ — '3 times k' (we leave out the × sign)</li><li>$\\tfrac{m}{4}$ or $m \\div 4$ — 'm shared by 4'</li><li>$2x - 1$ — 'one less than twice x'</li></ul><p>An expression like $3k$ has a <strong>coefficient</strong> 3 (the number multiplying the letter). In $2x - 1$, the 1 is a <strong>constant</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Three packets cost 3p, meaning 3 × p. Adding the bag gives 3p + 2.</p>",
+            "<p>If p = 4, the value is 3 × 4 + 2 = 14 cedis. If p = 5, it becomes 17 cedis.</p>",
+            "<p>The expression stays the same while its value changes with p. Compare 3p + 2 with 3(p + 2): the second adds 2 to each of the three packet costs, so at p = 4 it equals 18, not 14.</p>",
+            "<p>Brackets tell us which quantities belong together.</p>"
           ]
         },
         {
@@ -71,6 +89,14 @@
           "heading": "Working out the value",
           "paragraphs": [
             "<p><strong>Substitute</strong>: replace the letter with the number, then calculate.</p><ul><li>If $n = 6$: $n + 5 = 11$; $3n = 18$; $2n - 1 = 11$; $\\tfrac{n}{2} = 3$.</li><li>If $x = 4$ and $y = 3$: $x + y = 7$; $2x + y = 11$; $xy = 12$.</li></ul><p>Example: A taxi charges GH₵5 to start plus GH₵3 per km. Expression for $k$ km: $5 + 3k$. For 6 km: $5 + 18 = $ GH₵23.</p><p><strong>Expression or equation?</strong> $3n + 2$ is an expression. $3n + 2 = 14$ is an equation (it has =).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain the letter as a number whose value may vary. I will write an expression from the story, substitute a known value and keep the units clear.</p>",
+            "<p>An expression describes a quantity; an equation states that two quantities are equal.</p>"
           ]
         }
       ],
@@ -97,11 +123,11 @@
         }
       ],
       "summary_points": [
-        "Letters (variables) stand for numbers.",
-        "3k means 3 × k; m/4 means m ÷ 4.",
-        "'Four less than y' is y − 4.",
-        "Substitute the value of the letter, then calculate.",
-        "An expression has no equals sign; an equation does."
+        "I know that letters (variables) stand for numbers.",
+        "I will remember: 3k means 3 × k. I will remember: m/4 means m ÷ 4.",
+        "I will remember: 'Four less than y' is y − 4.",
+        "I will remember: Substitute the value of the letter, then calculate.",
+        "I know that an expression has no equals sign. I know that an equation does."
       ],
       "exercises": [
         {
@@ -285,20 +311,17 @@
           "indicator_code": "B5.2.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain the difference between an expression and an equation with one example each. (b) Write expressions for: 'nine less than w'; 'half of m'; 'five times t, minus 3'. (c) A phone plan costs GH₵15 a month plus GH₵2 for each GB of data. Write an expression for the cost with d GB and find the cost when d = 8.",
-          "options": [],
-          "answer": "(a) An expression has letters, numbers and operations but no equals sign, e.g. 2n + 5; an equation states that two things are equal, e.g. 2n + 5 = 11. (b) w − 9; m/2; 5t − 3. (c) 15 + 2d; when d = 8: 15 + 16 = GH₵31.",
-          "explanation": "Clear definitions, correct expressions and evaluation earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "no equals sign",
-            "w − 9",
-            "m/2",
-            "5t − 3",
-            "15 + 2d",
-            "GH₵31"
+          "type": "multiple_choice",
+          "prompt": "A phone plan costs GH₵15 a month plus GH₵2 for each GB of data. What is the cost for 8 GB?",
+          "options": [
+            "GH₵31",
+            "GH₵25",
+            "GH₵136",
+            "GH₵17"
           ],
+          "answer": "GH₵31",
+          "explanation": "The cost is 15 + 2d. When d = 8: 15 + 16 = GH₵31.",
+          "difficulty": "hard",
           "indicator_code": "B5.2.2.1.1"
         }
       ]
@@ -403,5 +426,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

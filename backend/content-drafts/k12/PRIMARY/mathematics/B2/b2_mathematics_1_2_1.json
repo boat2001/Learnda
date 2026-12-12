@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Adding and Subtracting to 100",
-      "description": "Add and subtract two-digit numbers up to 100 by thinking in tens and ones.",
+      "description": "Kojo has 32 counters and adds 25. Rather than count 57 objects one by one, he can use groups of tens and ones.",
       "objectives": [
         "Add two-digit numbers by joining tens and then ones.",
         "Subtract two-digit numbers by taking away tens and then ones.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo has 32 counters and adds 25. Rather than count 57 objects one by one, he can use groups of tens and ones.</p>"
+          ]
+        },
+        {
           "heading": "Adding tens and ones",
           "paragraphs": [
             "<p>34 + 25: tens 30 + 20 = 50, ones 4 + 5 = 9. Together <strong>59</strong>.</p><p>Use bundles of 10 sticks and loose sticks to show it.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Split 32 into 30 and 2. Split 25 into 20 and 5.</p>",
+            "<p>Join the tens: 30 + 20 = 50. Join the ones: 2 + 5 = 7.</p>",
+            "<p>Then 50 + 7 = 57. For 57 − 25, remove 20 and then 5: 37, then 32.</p>",
+            "<p>Draw the groups to check each move.</p>"
           ]
         },
         {
@@ -74,6 +91,14 @@
           "heading": "Taking away tens and ones",
           "paragraphs": [
             "<p>68 − 23: take 2 tens from 6 tens → 4 tens; take 3 ones from 8 ones → 5 ones. Answer <strong>45</strong>.</p><p>52 − 17: break a ten. 52 = 4 tens and 12 ones. 12 − 7 = 5, 4 tens − 1 ten = 3 tens. Answer <strong>35</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Return to Kojo’s counters. Explain how the tens and ones helped.</p>",
+            "<p>Try a similar story with no exchange first, before using a method that needs regrouping.</p>"
           ]
         }
       ],
@@ -100,10 +125,10 @@
         }
       ],
       "summary_points": [
-        "Add tens to tens and ones to ones.",
-        "If ones make 10 or more, make a new ten.",
-        "To subtract, break a ten when there are not enough ones.",
-        "Check subtraction by adding back."
+        "I will add tens to tens and ones to ones.",
+        "I will remember: If ones make 10 or more, make a new ten.",
+        "I know that to subtract, break a ten when there are not enough ones.",
+        "I will check subtraction by adding back."
       ],
       "exercises": [
         {
@@ -285,17 +310,17 @@
           "indicator_code": "B2.1.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Explain how to work out 53 − 18.",
-          "options": [],
-          "answer": "Break one ten: 53 is 4 tens and 13 ones. 13 − 8 = 5 ones, 4 tens − 1 ten = 3 tens. Answer 35.",
-          "explanation": "Regroup then subtract.",
-          "difficulty": "hard",
-          "keywords": [
-            "ten",
-            "ones",
-            "35"
+          "type": "multiple_choice",
+          "prompt": "What is 53 − 18?",
+          "options": [
+            "45",
+            "25",
+            "35",
+            "71"
           ],
+          "answer": "35",
+          "explanation": "Break a ten: 13 − 8 = 5 ones, 4 tens − 1 ten = 3 tens. 35.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.2.1.1"
         }
       ]
@@ -381,5 +406,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

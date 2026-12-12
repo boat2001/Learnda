@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Anwensɛm, Abasɛm Tiawa ne Agorɔ Kyerɛw (Writing Poems, Prose and Plays)",
-      "description": "Write your own short Twi poems, short prose pieces and simple plays.",
+      "description": "Ama writes about rain as a poem, Esi tells a rainy-day story and Kojo scripts a conversation. The subject is shared, but each form guides the reader differently.",
       "objectives": [
         "Write a short poem with repetition and imagery.",
         "Write a short prose piece with characters, setting and events.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama writes about rain as a poem, Esi tells a rainy-day story and Kojo scripts a conversation. The subject is shared, but each form guides the reader differently.</p>"
+          ]
+        },
+        {
           "heading": "Anwensɛm",
           "paragraphs": [
             "<p>Fa nsensanee tiawa, nsɛmfua a ɛsan ba, ne mfoni nsɛm (imagery) a ɛma kenkanfoɔ hunu, te na ɔte nka.</p><p><em>Osuo, osuo, wo tɔ wɔ dan atifi so,<br>Wo nnyigyeɛ te sɛ ntumpane,<br>Wo ma nkɔkɔsa nom na ɛsɔ,<br>Osuo, osuo, wo yɛ nkwa.</em></p><p class=\"note\"><em>English note:</em> A poem: short lines, repetition, images that appeal to the senses (rain on the roof sounding like drums).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A poem can use short lines, repetition and imagery to focus a feeling or sound. Prose uses connected sentences and paragraphs to develop events or ideas.</p>",
+            "<p>A play labels speakers and gives suitable stage directions so performers know what to say and do. Use the same safe invented event to compare these forms.</p>",
+            "<p>The form should suit the purpose; a speaker label belongs in a script, while a prose narrator may identify a speaker within a sentence.</p>"
           ]
         },
         {
@@ -72,6 +88,14 @@
           "heading": "Agorɔ",
           "paragraphs": [
             "<p><em>[Beaeɛ: Dwam. Anɔpa.]<br>AMA: (ɔbɔ ne nsam) Mmerɛ yɛ den nnɛ!<br>ƆTƆNFOƆ: Ɛnyɛ me na mede ba, ɛyɛ akwantuo ka.<br>AMA: Ɛnneɛ, te so kakra ma me.</em></p><p>Agorɔ wɔ beaeɛ kyerɛ wɔ [ ] mu, kasafoɔ din wɔ nkyerɛwdeɛ kɛseɛ mu, na adeyɛ wɔ ( ) mu.</p><p class=\"note\"><em>English note:</em> A play: setting in square brackets, speaker names in capitals, actions in round brackets.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can choose a form and explain how its layout supports meaning. I will keep the main idea clear while experimenting with structure.</p>",
+            "<p>A change of form involves more than inserting line breaks into an unchanged paragraph.</p>"
           ]
         }
       ],
@@ -102,10 +126,10 @@
         }
       ],
       "summary_points": [
-        "Anwensɛm: nsensanee tiawa, nsɛm a ɛsan ba, mfoni nsɛm.",
-        "Prose: nkyekyɛmu, nnipa, beaeɛ, ɔhaw, awieɛ.",
-        "Agorɔ: [beaeɛ], DIN, ( adeyɛ ), nsɛm.",
-        "Paw adeɛ a wonim kyerɛw ho."
+        "I will remember: Anwensɛm: nsensanee tiawa, nsɛm a ɛsan ba, mfoni nsɛm.",
+        "I will remember: Prose: nkyekyɛmu, nnipa, beaeɛ, ɔhaw, awieɛ.",
+        "I will remember: Agorɔ: [beaeɛ], DIN, ( adeyɛ ), nsɛm.",
+        "I will remember: Paw adeɛ a wonim kyerɛw ho."
       ],
       "exercises": [
         {
@@ -272,16 +296,17 @@
           "indicator_code": "B5.4.7.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Kyerɛw agorɔ tiawa (nsensanee 4) a ɛwɔ beaeɛ kyerɛ, kasafoɔ mmienu ne adeyɛ baako.",
-          "options": [],
-          "answer": "[Beaeɛ: Adesuadan. Anɔpa.] KOFI: Mema wo akye, Esi. ESI: (ɔsɔre) Yaa, Kofi. KOFI: Woayɛ fiefie adesua no?",
-          "explanation": "Setting, speakers, action.",
-          "difficulty": "hard",
-          "keywords": [
-            "KOFI",
-            "ESI"
+          "type": "multiple_choice",
+          "prompt": "Wɔ agorɔ ntwerɛeɛ mu, deɛn na ɛkyerɛ adeyɛ (stage direction)?",
+          "options": [
+            "(ɔsɔre)",
+            "KOFI:",
+            "Mema wo akye, Esi.",
+            "[Beaeɛ: Adesuadan.]"
           ],
+          "answer": "(ɔsɔre)",
+          "explanation": "Adeyɛ kyerɛ deɛ ɔkasafoɔ yɛ, na wɔkyerɛw no wɔ ( ) mu. [Beaeɛ] kyerɛ baabi a agorɔ no si.",
+          "difficulty": "hard",
           "indicator_code": "B5.4.7.1.3"
         }
       ]
@@ -377,5 +402,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

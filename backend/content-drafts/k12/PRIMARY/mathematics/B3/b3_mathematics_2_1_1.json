@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Extending Number Patterns",
-      "description": "Extend increasing and decreasing number patterns by the next two or three terms, find the rule, and spot errors or missing terms.",
+      "description": "Kojo sees 5, 10, 15 and 20 in a pattern. He needs a rule that explains every step, not just the first pair.",
       "objectives": [
         "Find the rule of an increasing or decreasing pattern.",
         "Extend a pattern by two or three more terms.",
@@ -59,9 +59,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees 5, 10, 15 and 20 in a pattern. He needs a rule that explains every step, not just the first pair.</p>"
+          ]
+        },
+        {
           "heading": "Finding the rule",
           "paragraphs": [
             "<p>Look at the change from one number to the next.</p><p>105, 115, 125, 135: <strong>add 10</strong>.</p><p>500, 450, 400, 350: <strong>subtract 50</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The change is +5 each time, so the next two terms are 25 and 30. For 30, 25, 20, the rule is −5.</p>",
+            "<p>State both the starting number and change. Check missing terms by looking on either side.</p>",
+            "<p>Some patterns use other rules, so do not assume every row adds the same amount.</p>"
           ]
         },
         {
@@ -74,6 +90,13 @@
           "heading": "Missing and wrong terms",
           "paragraphs": [
             "<p>Missing: 25, 50, __, 100 → add 25 → <strong>75</strong>.</p><p>Wrong: 3, 6, 9, 13, 15 → rule add 3, so 13 should be <strong>12</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a pattern’s rule using the shown terms. I will check my next term against more than one part of the pattern.</p>"
           ]
         }
       ],
@@ -100,10 +123,10 @@
         }
       ],
       "summary_points": [
-        "Find the rule from the change between terms.",
-        "Use the rule to extend the pattern.",
-        "Check every term to find missing or wrong numbers.",
-        "Rules can add or subtract any amount."
+        "I will find the rule from the change between terms.",
+        "I will use the rule to extend the pattern.",
+        "I will check every term to find missing or wrong numbers.",
+        "I will remember: Rules can add or subtract any amount."
       ],
       "exercises": [
         {
@@ -285,17 +308,17 @@
           "indicator_code": "B3.2.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write the next three terms of 9, 18, 27, 36 and explain the rule.",
-          "options": [],
-          "answer": "45, 54, 63. The rule is add 9 each time.",
-          "explanation": "Correct terms and rule.",
-          "difficulty": "hard",
-          "keywords": [
-            "add 9",
-            "45",
-            "63"
+          "type": "multiple_choice",
+          "prompt": "9, 18, 27, 36 … What are the next three terms?",
+          "options": [
+            "45, 55, 65",
+            "44, 52, 60",
+            "45, 54, 63",
+            "40, 49, 58"
           ],
+          "answer": "45, 54, 63",
+          "explanation": "The rule is add 9 each time.",
+          "difficulty": "hard",
           "indicator_code": "B3.2.1.1.1"
         }
       ]
@@ -386,5 +409,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -291,22 +291,17 @@
           "indicator_code": "JHS2.4.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write a Python program (sequence) that asks for a rectangle's length and width and prints its area and perimeter. (b) Write a program using if/elif/else that reads a temperature and prints \"Hot\" (above 30), \"Warm\" (20 to 30) or \"Cool\" (below 20). (c) Write a for loop that prints the 5 times table from 5 × 1 to 5 × 10. (d) Trace this program and give the output: total = 0; count = 0; while total < 20: total = total + 6; count = count + 1; print(total, count).",
-          "options": [],
-          "answer": "Sample: (a) length = float(input(\"Length: \")); width = float(input(\"Width: \")); area = length * width; perimeter = 2 * (length + width); print(\"Area:\", area); print(\"Perimeter:\", perimeter). (b) t = float(input(\"Temperature: \")); if t > 30: print(\"Hot\") elif t >= 20: print(\"Warm\") else: print(\"Cool\"). (c) for i in range(1, 11): print(5, \"x\", i, \"=\", 5 * i). (d) total 6 count 1; total 12 count 2; total 18 count 3; total 24 count 4; loop stops because 24 is not < 20. Output: 24 4.",
-          "explanation": "Correct sequence, selection, iteration and trace.",
-          "difficulty": "hard",
-          "keywords": [
-            "input",
-            "float",
-            "area",
-            "perimeter",
-            "if/elif/else",
-            "range(1, 11)",
-            "trace",
-            "24 4"
+          "type": "multiple_choice",
+          "prompt": "Which Python keyword checks a second condition after if?",
+          "options": [
+            "else",
+            "elif",
+            "for",
+            "while"
           ],
+          "answer": "elif",
+          "explanation": "if … elif … else chooses between several options.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.4.2.1.2"
         }
       ]

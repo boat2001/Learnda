@@ -56,7 +56,7 @@
   "generated": {
     "lesson": {
       "title": "Parler de sa maison: Rooms, Objects and Pets",
-      "description": "Talk about your house in French: the rooms, the objects in them, the domestic animals and fruit trees around the compound; sing a song, read a short text and describe your home in writing.",
+      "description": "Kojo gives a tour of a model house made from a drawing. His partner cannot see the rooms yet, so each sentence needs a place and an object. Let us open the tour with il y a.",
       "objectives": [
         "Understand a text or video about rooms, objects and domestic animals.",
         "Ask and answer questions about objects and animals at home.",
@@ -66,9 +66,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo gives a tour of a model house made from a drawing. His partner cannot see the rooms yet, so each sentence needs a place and an object.</p>",
+            "<p>Let us open the tour with il y a.</p>"
+          ]
+        },
+        {
           "heading": "Rooms and objects",
           "paragraphs": [
             "<p><strong>Rooms:</strong> le salon, la salle à manger (dining room), la cuisine, la chambre, la salle de bains, les toilettes, la véranda, la cour.</p><p><strong>Objects:</strong> le canapé (sofa), le fauteuil (armchair), la télévision, le réfrigérateur, la cuisinière (cooker), l'armoire (wardrobe), le miroir, la lampe, le seau (bucket), le mortier et le pilon (mortar and pestle).</p><p><em>Dans le salon, il y a un canapé, deux fauteuils et une télévision.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>“Dans le salon, il y a une table et deux chaises” means “In the living room, there is a table and two chairs.” Add “Le chat est sous la table” to place the cat under the table.</p>",
+            "<p>For a courtyard, “Dans la cour, il y a un manguier” names a mango tree. Le manguier is the tree; la mangue is the fruit.</p>",
+            "<p>Combine familiar room words with a small number of objects, then check the drawing rather than memorise a long list at once.</p>"
           ]
         },
         {
@@ -87,6 +104,14 @@
           "heading": "Reading: Saturday at home",
           "paragraphs": [
             "<p><em>C'est samedi. Papa répare la lampe du salon. Maman prépare le fufu dans la cuisine ; ma sœur pile avec le pilon. Mon frère donne du maïs aux poules dans la cour. Le chien dort sous le manguier. Moi, je range ma chambre.</em></p><p><strong>My house:</strong> <em>Ma maison a cinq pièces : un salon, une cuisine, deux chambres et une salle de bains. Dans ma chambre, il y a un lit, une armoire et une petite table.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can describe a model home using “Dans… il y a…” and one position word. I do not need a real pet or a particular kind of home to take part.</p>",
+            "<p>I will use a chosen picture and avoid sharing the layout or address of my actual home publicly.</p>"
           ]
         }
       ],
@@ -117,11 +142,11 @@
         }
       ],
       "summary_points": [
-        "Rooms: salon, salle à manger, cuisine, chambre, salle de bains.",
-        "Objects: canapé, armoire, cuisinière, réfrigérateur, mortier, pilon.",
-        "Domestic animals: chien, chat, poule, coq, chèvre.",
-        "Fruit trees end in -ier: manguier, oranger, bananier.",
-        "Describe: Ma maison a … pièces. Dans … il y a…"
+        "I will remember: Rooms: salon, salle à manger, cuisine, chambre, salle de bains.",
+        "I will remember: Objects: canapé, armoire, cuisinière, réfrigérateur, mortier, pilon.",
+        "I will remember: Domestic animals: chien, chat, poule, coq, chèvre.",
+        "I will remember: Fruit trees end in -ier: manguier, oranger, bananier.",
+        "I will describe: Ma maison a … pièces. I will remember: Dans … il y a…."
       ],
       "exercises": [
         {
@@ -292,18 +317,17 @@
           "indicator_code": "B5.2.1.4.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write two or three sentences describing your bedroom and the objects in it.",
-          "options": [],
-          "answer": "E.g. Ma chambre est petite. Dans ma chambre, il y a un lit, une armoire et un ventilateur.",
-          "explanation": "Marks for room and objects with il y a.",
-          "difficulty": "hard",
-          "keywords": [
-            "chambre",
-            "il y a",
-            "lit",
-            "armoire"
+          "type": "multiple_choice",
+          "prompt": "Which sentence means 'In my bedroom there is a bed and a fan'?",
+          "options": [
+            "Dans ma cuisine, il y a un lit et un ventilateur.",
+            "Dans ma chambre, il y a un lit et un ventilateur.",
+            "Dans ma chambre, il y a une table et une chaise.",
+            "Ma chambre est un lit et un ventilateur."
           ],
+          "answer": "Dans ma chambre, il y a un lit et un ventilateur.",
+          "explanation": "Il y a means there is. Chambre is bedroom, lit is bed and ventilateur is fan.",
+          "difficulty": "hard",
           "indicator_code": "B5.2.1.4.2"
         }
       ]
@@ -390,5 +414,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

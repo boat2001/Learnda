@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Ringworm and Water-Borne Diseases",
-      "description": "Learn the causes and prevention of ringworm, and name water-borne diseases such as cholera, typhoid and diarrhoea and how to prevent them.",
+      "description": "Ama notices an itchy patch and tells her carer. Later, a lesson about safe water teaches a different route by which some infections spread. Not all illnesses have the same cause.",
       "objectives": [
         "State the cause and signs of ringworm.",
         "Describe how to prevent ringworm.",
@@ -56,21 +56,47 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama notices an itchy patch and tells her carer. Later, a lesson about safe water teaches a different route by which some infections spread.</p>",
+            "<p>Not all illnesses have the same cause.</p>"
+          ]
+        },
+        {
           "heading": "Ringworm",
           "paragraphs": [
-            "<p><strong>Ringworm</strong> is a skin disease caused by a <strong>fungus</strong>, not a worm. It forms round, itchy patches on the skin, scalp or feet.</p><p>It spreads by sharing combs, towels, caps and clothes, or touching infected people or animals.</p>"
+            "<p><strong>Ringworm</strong> is caused by a fungus, not a worm. It can cause an itchy, scaly patch on the skin or scalp. Not every patch is ringworm; a health professional can check the cause.</p>",
+            "<p>Ringworm can spread through contact with an affected person or animal, or some shared items. Use your own comb and towel. Treat anyone with a skin problem kindly.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Ringworm is caused by a fungus and may cause an itchy, scaly patch. Some infections, including cholera and typhoid, can spread through contaminated food or water.</p>",
+            "<p>Diarrhoea means frequent loose stools; it can have different causes. A grown-up gets health advice rather than guessing an illness from one sign.</p>"
           ]
         },
         {
           "heading": "Preventing ringworm",
           "paragraphs": [
-            "<ul><li>Bath daily with soap and dry well.</li><li>Do not share combs, towels or caps.</li><li>Wear clean, dry clothes and socks.</li><li>See a nurse for treatment if you get it.</li></ul>"
+            "<p>Keep skin clean and dry, and use your own personal items. If a patch appears, tell a trusted adult and seek appropriate health advice. Washing alone does not treat every skin condition. Do not share medicines or try unknown substances.</p>"
           ]
         },
         {
           "heading": "Water-borne diseases",
           "paragraphs": [
-            "<p>Germs in dirty water cause <strong>cholera</strong>, <strong>typhoid</strong>, <strong>diarrhoea</strong> and <strong>guinea worm</strong>.</p><p>Prevent them: drink boiled or treated water, wash hands with soap, cover food, use toilets properly and keep water sources clean.</p>"
+            "<p>Contaminated food or water can spread infections such as <strong>cholera</strong> and <strong>typhoid</strong>. <strong>Diarrhoea</strong> means frequent loose stools. It can have different causes, so it is a sign to tell a carer, not a diagnosis to guess.</p>",
+            "<p>Use safe drinking water, clean hands, suitable sanitation and safe food handling. A grown-up handles treatment of drinking water, such as boiling when appropriate, then safe cooling and storage. Clear-looking water is not proof of safety. Tell a carer promptly if you have diarrhoea or feel unwell.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use your own comb and towel, wash hands and drink water a trusted grown-up knows is safe. Adults handle water treatment.</p>",
+            "<p>Tell a carer promptly about diarrhoea or a skin concern; never blame or tease someone who is unwell.</p>"
           ]
         }
       ],
@@ -85,7 +111,7 @@
         },
         {
           "term": "water-borne disease",
-          "meaning": "a disease spread through dirty water"
+          "meaning": "an infection that can spread through contaminated water"
         },
         {
           "term": "cholera",
@@ -97,10 +123,10 @@
         }
       ],
       "summary_points": [
-        "Ringworm is caused by a fungus.",
-        "Do not share combs, towels or caps.",
-        "Cholera, typhoid and diarrhoea come from dirty water.",
-        "Drink boiled or treated water and wash hands."
+        "I will remember: Ringworm is caused by a fungus, not a worm.",
+        "I will use my own comb and towel and ask a carer about a skin concern.",
+        "I know that some infections can spread through contaminated food or water. I will remember: diarrhoea can have different causes.",
+        "I will remember: Adults handle drinking-water treatment and help children seek care."
       ],
       "exercises": [
         {
@@ -139,10 +165,10 @@
         },
         {
           "type": "short_answer",
-          "prompt": "How can we make water safe to drink?",
+          "prompt": "Name one method a grown-up can use to kill germs in drinking water.",
           "options": [],
           "answer": "boil it",
-          "explanation": "Boiling."
+          "explanation": "Boiling can kill disease-causing germs. An adult handles the hot water, safe cooling and storage; boiling does not remove every kind of contamination."
         }
       ]
     },
@@ -282,18 +308,17 @@
           "indicator_code": "B2.5.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Name two water-borne diseases and two ways to prevent them.",
-          "options": [],
-          "answer": "Cholera and typhoid. Drink boiled or treated water; wash hands with soap after using the toilet.",
-          "explanation": "Two diseases and two preventions.",
-          "difficulty": "hard",
-          "keywords": [
-            "cholera",
-            "typhoid",
-            "boil",
-            "wash"
+          "type": "multiple_choice",
+          "prompt": "How can you prevent cholera?",
+          "options": [
+            "Drink water from gutters",
+            "Never wash your hands",
+            "Drink boiled or treated water",
+            "Eat uncovered food"
           ],
+          "answer": "Drink boiled or treated water",
+          "explanation": "Cholera and typhoid are water-borne. Wash hands with soap after the toilet.",
+          "difficulty": "hard",
           "indicator_code": "B2.5.2.1.2"
         }
       ]
@@ -389,5 +414,15 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [
+      "https://www.nhs.uk/conditions/ringworm/",
+      "https://www.who.int/news-room/fact-sheets/detail/Diarrhoeal-disease"
+    ],
+    "question_review": false
   }
 }

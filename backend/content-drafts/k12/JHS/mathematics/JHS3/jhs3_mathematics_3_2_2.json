@@ -298,18 +298,17 @@
           "indicator_code": "JHS3.3.2.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "A canoe is paddled due east at 8 km/h across a river that flows due south at 6 km/h. (a) Write the canoe's and the current's velocities as column vectors (east and north positive). (b) Find the resultant velocity vector and the actual speed. (c) Given $\\tan 36.9° \\approx 0.75$, find the bearing of the canoe's actual path.",
-          "options": [],
-          "answer": "(a) $\\begin{pmatrix} 8 \\\\ 0 \\end{pmatrix}$ and $\\begin{pmatrix} 0 \\\\ -6 \\end{pmatrix}$. (b) $\\begin{pmatrix} 8 \\\\ -6 \\end{pmatrix}$; speed $\\sqrt{64 + 36} = 10$ km/h. (c) The path is $\\theta$ south of east with $\\tan \\theta = \\frac{6}{8} = 0.75$, so $\\theta \\approx 36.9°$; bearing $= 90° + 36.9° \\approx 127°$.",
-          "explanation": "Add the vectors, use Pythagoras for speed, and measure the bearing clockwise from north.",
-          "difficulty": "hard",
-          "keywords": [
-            "(8, 0) and (0, −6)",
-            "(8, −6)",
-            "10 km/h",
-            "127°"
+          "type": "multiple_choice",
+          "prompt": "A canoe goes east at 8 km/h across a river flowing south at 6 km/h. What is its actual speed?",
+          "options": [
+            "14 km/h",
+            "2 km/h",
+            "48 km/h",
+            "10 km/h"
           ],
+          "answer": "10 km/h",
+          "explanation": "Resultant (8, −6); speed = √(64 + 36) = 10.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.3.2.2.2"
         }
       ]

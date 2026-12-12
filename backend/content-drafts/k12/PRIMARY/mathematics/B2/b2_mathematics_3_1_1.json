@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Features of Flat and Solid Shapes",
-      "description": "Describe solid shapes by their faces, edges and corners, describe flat shapes by their sides and corners, and draw flat shapes from a description.",
+      "description": "Esi looks at a box and a ball. Both are solid objects, but a ball has no corners. Their features help us describe them more clearly.",
       "objectives": [
         "Describe solid shapes such as cubes, cones and cylinders by their faces and corners.",
         "Describe flat shapes such as triangles, rectangles and pentagons by their sides and corners.",
@@ -53,9 +53,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi looks at a box and a ball. Both are solid objects, but a ball has no corners.</p>",
+            "<p>Their features help us describe them more clearly.</p>"
+          ]
+        },
+        {
           "heading": "Solid shapes",
           "paragraphs": [
             "<p>Solid shapes have <strong>faces</strong> (flat or curved surfaces), <strong>edges</strong> (where faces meet) and <strong>corners</strong> (vertices).</p><ul><li><strong>Cube</strong>: 6 square faces, 12 edges, 8 corners.</li><li><strong>Cylinder</strong>: 2 flat circle faces and 1 curved face.</li><li><strong>Cone</strong>: 1 circle face, 1 curved face, 1 point.</li><li><strong>Sphere</strong>: 1 curved face, no edges.</li><li><strong>Pyramid</strong>: a flat base and triangle faces meeting at a point.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A cube has 6 square faces, 12 edges and 8 vertices, or corners. Point to one face, then an edge where faces meet.</p>",
+            "<p>A sphere has a curved surface and no edges or vertices. A square drawing is flat; the cube is solid.</p>",
+            "<p>Use a model so the new words connect to something you can see.</p>"
           ]
         },
         {
@@ -68,6 +85,14 @@
           "heading": "Drawing shapes from clues",
           "paragraphs": [
             "<p>“Draw a shape with 5 straight sides and 5 corners.” That is a <strong>pentagon</strong>.</p><p>A flat shape always has the <strong>same number of sides as corners</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Compare a closed box and a ball with help. Describe one feature each, then match a flat drawing to a face of the box.</p>",
+            "<p>Do not confuse a face with the whole solid.</p>"
           ]
         }
       ],
@@ -98,10 +123,10 @@
         }
       ],
       "summary_points": [
-        "Solids have faces, edges and corners.",
-        "A cube has 6 faces, 12 edges, 8 corners.",
-        "Flat shapes are named by their number of sides.",
-        "A flat shape has as many corners as sides."
+        "I will remember: Solids have faces, edges and corners.",
+        "I know that a cube has 6 faces, 12 edges, 8 corners.",
+        "I will remember: Flat shapes are named by their number of sides.",
+        "I know that a flat shape has as many corners as sides."
       ],
       "exercises": [
         {
@@ -283,18 +308,17 @@
           "indicator_code": "B2.3.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Draw a triangle and a rectangle. Write how many sides and corners each has.",
-          "options": [],
-          "answer": "Triangle: 3 sides, 3 corners. Rectangle: 4 sides, 4 corners.",
-          "explanation": "Correct counts.",
-          "difficulty": "hard",
-          "keywords": [
-            "sides",
-            "corners",
-            "3",
-            "4"
+          "type": "multiple_choice",
+          "prompt": "How many sides and corners does a triangle have?",
+          "options": [
+            "3 sides, 3 corners",
+            "4 sides, 4 corners",
+            "3 sides, 4 corners",
+            "2 sides, 3 corners"
           ],
+          "answer": "3 sides, 3 corners",
+          "explanation": "A rectangle has 4 sides and 4 corners.",
+          "difficulty": "hard",
           "indicator_code": "B2.3.1.1.3"
         }
       ]
@@ -385,5 +409,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

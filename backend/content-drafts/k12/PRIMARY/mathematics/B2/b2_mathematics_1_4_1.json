@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Ghanaian Coins and Notes",
-      "description": "Recognise Ghanaian coins and the 1, 2, 5, 10, 20 and 50 cedi notes, and find the total of a small amount of money.",
+      "description": "At our paper-money shop, Ama has a 20-cedi note, a 5-cedi note and two 1-cedi coins. How can we keep track without counting pieces as if they all had the same value?",
       "objectives": [
         "Name Ghanaian coins and cedi notes by their value.",
         "Order notes from smallest to largest value.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>At our paper-money shop, Ama has a 20-cedi note, a 5-cedi note and two 1-cedi coins. How can we keep track without counting pieces as if they all had the same value?</p>"
+          ]
+        },
+        {
           "heading": "Coins and notes",
           "paragraphs": [
             "<p>Coins: 1p, 5p, 10p, 20p, 50p, GH₵1 and GH₵2.</p><p>Notes (paper money): <strong>GH₵1, GH₵2, GH₵5, GH₵10, GH₵20, GH₵50</strong> (and bigger notes like GH₵100 and GH₵200).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Read each value first. Start at 20, add 5 to reach 25, then add 1 and 1 to reach 27.</p>",
+            "<p>Ama has 27 cedis, though she has only 4 pieces of money. For pesewas, remember 100 pesewas equals 1 cedi.</p>",
+            "<p>Keep the units clear when combining amounts.</p>"
           ]
         },
         {
@@ -70,6 +86,14 @@
           "heading": "Finding totals",
           "paragraphs": [
             "<p>Efua has a GH₵20 note, a GH₵5 note and two GH₵1 coins. Total: 20 + 5 + 1 + 1 = <strong>GH₵27</strong>.</p><p>Start with the biggest value and count on.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make paper notes and coins for Ama’s purchase. Count their values aloud and check with a written total.</p>",
+            "<p>Use pretend money; prices in the game need not be real shop prices.</p>"
           ]
         }
       ],
@@ -96,10 +120,10 @@
         }
       ],
       "summary_points": [
-        "Ghana has coins and notes.",
-        "Notes include GH₵1, 2, 5, 10, 20 and 50.",
-        "Smaller notes can make a bigger note.",
-        "Count from the biggest value to find a total."
+        "I know that Ghana has coins and notes.",
+        "I will remember: Notes include GH₵1, 2, 5, 10, 20 and 50.",
+        "I will remember: Smaller notes can make a bigger note.",
+        "I will count from the biggest value to find a total."
       ],
       "exercises": [
         {
@@ -281,17 +305,17 @@
           "indicator_code": "B2.1.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Show two different ways to make GH₵20 using notes and coins.",
-          "options": [],
-          "answer": "Example: two GH₵10 notes; or one GH₵10, one GH₵5, two GH₵2 coins and one GH₵1 coin.",
-          "explanation": "Any two correct combinations.",
-          "difficulty": "hard",
-          "keywords": [
-            "GH₵10",
-            "GH₵5",
-            "20"
+          "type": "multiple_choice",
+          "prompt": "Which makes GH₵20?",
+          "options": [
+            "Two GH₵5 notes",
+            "One GH₵10 note and one GH₵5 note",
+            "Four GH₵2 coins",
+            "Two GH₵10 notes"
           ],
+          "answer": "Two GH₵10 notes",
+          "explanation": "10 + 10 = 20. The others make 10, 15 and 8.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.4.1.1"
         }
       ]
@@ -382,5 +406,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

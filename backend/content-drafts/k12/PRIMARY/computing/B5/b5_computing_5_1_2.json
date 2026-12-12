@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Electronic Spreadsheets",
-      "description": "Find out what an electronic spreadsheet is, why people use one, and the parts of the Microsoft Excel window – rows, columns, cells, the formula bar and sheet tabs.",
+      "description": "The reading club wants to total books on three shelves. Kojo writes a number in each spreadsheet cell and lets a formula calculate the total. Now a corrected shelf count can update the answer without starting again.",
       "objectives": [
         "Explain what an electronic spreadsheet is and name examples.",
         "Give uses of spreadsheets at school, at home and in business.",
@@ -54,9 +54,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>The reading club wants to total books on three shelves. Kojo writes a number in each spreadsheet cell and lets a formula calculate the total.</p>",
+            "<p>Now a corrected shelf count can update the answer without starting again.</p>"
+          ]
+        },
+        {
           "heading": "What is an electronic spreadsheet?",
           "paragraphs": [
             "<p>An <strong>electronic spreadsheet</strong> is a program that arranges numbers and text in a grid of <strong>rows</strong> and <strong>columns</strong> and can calculate with them automatically. Examples: <strong>Microsoft Excel</strong>, <strong>Google Sheets</strong>, <strong>LibreOffice Calc</strong>, <strong>Apple Numbers</strong>.</p><p>A file in Excel is called a <strong>workbook</strong>; each page inside is a <strong>worksheet</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>In a blank practice sheet, put shelf counts 12, 9 and 14 in B2, B3 and B4. A cell address combines a column letter and row number.</p>",
+            "<p>In B5, type =SUM(B2:B4) to add that range: the result is 35. If B3 changes from 9 to 10, the formula gives 36.</p>",
+            "<p>Typing 35 as an ordinary value would not create that link. Label column A with shelf names so the numbers keep their meaning, and check that the total cell is not included in its own range.</p>"
           ]
         },
         {
@@ -69,6 +86,14 @@
           "heading": "The Excel interface",
           "paragraphs": [
             "<ul><li><strong>Title bar</strong> – shows the workbook name, e.g. <em>Book1</em>.</li><li><strong>Ribbon</strong> – tabs such as File, Home, Insert, Formulas, Data.</li><li><strong>Name box</strong> – shows the address of the selected cell, e.g. <strong>B3</strong>.</li><li><strong>Formula bar</strong> – shows and edits what is in the cell.</li><li><strong>Columns</strong> are labelled with letters (A, B, C…); <strong>rows</strong> with numbers (1, 2, 3…).</li><li>A <strong>cell</strong> is where a column and row meet; its <strong>cell address</strong> is the column letter then row number, e.g. <strong>C5</strong>.</li><li>The <strong>active cell</strong> has a thick green border.</li><li><strong>Sheet tabs</strong> at the bottom – Sheet1, Sheet2; click <strong>+</strong> to add one.</li><li><strong>Status bar</strong> and <strong>zoom slider</strong> at the bottom right.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish a label, an entered number and a formula. I will estimate the total and inspect the referenced cells instead of trusting a result only because a computer calculated it.</p>",
+            "<p>A formula can work perfectly on the wrong data.</p>"
           ]
         }
       ],
@@ -103,11 +128,11 @@
         }
       ],
       "summary_points": [
-        "Spreadsheets such as Excel organise data in rows and columns.",
-        "They are used for mark sheets, budgets, sales and charts.",
-        "They calculate quickly and update totals automatically.",
-        "Columns have letters, rows have numbers; a cell address is like B3.",
-        "The name box, formula bar and sheet tabs are key parts of Excel."
+        "I will remember: Spreadsheets such as Excel organise data in rows and columns.",
+        "I will remember: They are used for mark sheets, budgets, sales and charts.",
+        "I will remember: They calculate quickly and update totals automatically.",
+        "I will remember: Columns have letters, rows have numbers. I know that a cell address is like B3.",
+        "I know that the name box, formula bar and sheet tabs are key parts of Excel."
       ],
       "exercises": [
         {
@@ -188,19 +213,17 @@
           "indicator_code": "B5.5.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Give two uses of an electronic spreadsheet in a provisions shop.",
-          "options": [],
-          "answer": "Recording stock of goods; recording daily sales and totals; calculating profit; drawing charts of sales.",
-          "explanation": "Any two uses.",
-          "difficulty": "medium",
-          "keywords": [
-            "stock",
-            "sales",
-            "total",
-            "profit",
-            "chart"
+          "type": "multiple_choice",
+          "prompt": "How can a provisions shop use an electronic spreadsheet?",
+          "options": [
+            "To cook food for customers more quickly",
+            "To clean the shelves and the floor",
+            "To record daily sales and work out totals",
+            "To drive goods to customers' houses"
           ],
+          "answer": "To record daily sales and work out totals",
+          "explanation": "Spreadsheets record stock and sales, calculate totals and profit, and draw charts.",
+          "difficulty": "medium",
           "indicator_code": "B5.5.1.2.1"
         },
         {
@@ -232,19 +255,17 @@
           "indicator_code": "B5.5.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "Explain two reasons why a family might keep its monthly budget in a spreadsheet.",
-          "options": [],
-          "answer": "It adds up spending automatically and accurately; it is easy to change and correct; it can make a chart to show where money goes; it can be saved and compared month to month.",
-          "explanation": "Two reasons.",
-          "difficulty": "hard",
-          "keywords": [
-            "automatic",
-            "accurate",
-            "chart",
-            "save",
-            "change"
+          "type": "multiple_choice",
+          "prompt": "Why might a family keep its monthly budget in a spreadsheet?",
+          "options": [
+            "It gives the family extra money each month.",
+            "It adds up spending automatically and accurately.",
+            "It stops the family from buying anything.",
+            "It sends the money to the bank by itself."
           ],
+          "answer": "It adds up spending automatically and accurately.",
+          "explanation": "A spreadsheet calculates totals, is easy to correct, makes charts and lets you compare months.",
+          "difficulty": "hard",
           "indicator_code": "B5.5.1.2.2"
         },
         {
@@ -412,5 +433,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

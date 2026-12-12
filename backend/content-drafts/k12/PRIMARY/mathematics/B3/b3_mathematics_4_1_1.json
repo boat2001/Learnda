@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Tallies, Charts and Line Plots",
-      "description": "Gather data with a survey, record it with tallies and tables, and show it on a line plot.",
+      "description": "Kojo records how many books classmates read. Clear marks will help him turn separate responses into a chart others can understand.",
       "objectives": [
         "Plan a simple survey and collect answers.",
         "Record data with tally marks and a frequency table.",
@@ -55,9 +55,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo records how many books classmates read. Clear marks will help him turn separate responses into a chart others can understand.</p>"
+          ]
+        },
+        {
           "heading": "Gathering data",
           "paragraphs": [
             "<p>Ask one clear question: “How many siblings do you have?” Ask every pupil once and record each answer.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A tally records one mark per item, commonly grouped in fives for easier counting. A line plot places a mark above each value on a labelled number line.</p>",
+            "<p>If 3 learners report 2 books, put 3 marks above 2. The height shows how many learners gave that value, not how many books each read.</p>"
           ]
         },
         {
@@ -70,6 +85,13 @@
           "heading": "Line plots",
           "paragraphs": [
             "<p>A <strong>line plot</strong> puts an ✕ above a number line for each answer.</p><p>From the table: 2 ✕ above 0, 6 above 1, 10 above 2, 4 above 3. The tallest column shows the most common answer: <strong>2 siblings</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain what a mark represents. I will check totals and labels before drawing a conclusion from a chart.</p>"
           ]
         }
       ],
@@ -96,10 +118,10 @@
         }
       ],
       "summary_points": [
-        "Ask one clear question to gather data.",
-        "Tally in fives and write frequencies.",
-        "A line plot shows each answer with an ✕.",
-        "The tallest column is the most common answer."
+        "I will ask one clear question to gather data.",
+        "I will remember: Tally in fives and write frequencies.",
+        "I know that a line plot shows each answer with an ✕.",
+        "I know that the tallest column is the most common answer."
       ],
       "exercises": [
         {
@@ -281,17 +303,17 @@
           "indicator_code": "B3.4.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Ten pupils give their ages: 8, 9, 8, 8, 9, 10, 8, 9, 8, 10. Make a tally table and say which age is most common.",
-          "options": [],
-          "answer": "Age 8: 卌 (5); age 9: ||| (3); age 10: || (2). Most common age is 8.",
-          "explanation": "Correct tallies and most common.",
-          "difficulty": "hard",
-          "keywords": [
-            "8",
-            "tally",
-            "most common"
+          "type": "multiple_choice",
+          "prompt": "Ages: 8, 9, 8, 8, 9, 10, 8, 9, 8, 10. Which age is most common?",
+          "options": [
+            "9",
+            "10",
+            "7",
+            "8"
           ],
+          "answer": "8",
+          "explanation": "Age 8 appears 5 times, age 9 three times, age 10 twice.",
+          "difficulty": "hard",
           "indicator_code": "B3.4.1.1.1"
         }
       ]
@@ -382,5 +404,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

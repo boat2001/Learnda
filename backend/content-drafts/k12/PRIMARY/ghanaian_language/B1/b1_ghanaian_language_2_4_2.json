@@ -55,7 +55,7 @@
   "generated": {
     "lesson": {
       "title": "Twi Sounds, Digraphs and Consonants",
-      "description": "Find words with the same sound, hear rhymes in a short poem, say Twi digraphs, read two-syllable words and name the Twi consonants.",
+      "description": "Ama notices 2 letters working together in a word. One spoken sound does not always use just one written letter.",
       "objectives": [
         "Pick out words that share a sound.",
         "Hear rhyming words in a short poem.",
@@ -65,9 +65,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama notices 2 letters working together in a word. One spoken sound does not always use just one written letter.</p>"
+          ]
+        },
+        {
           "heading": "Same sounds",
           "paragraphs": [
             "<p>These words all have the sound <strong>k</strong>: <em>kɔ</em> (go), <em>sika</em> (money), <em>akokɔ</em> (hen), <em>kuruwa</em> (cup).</p><p>These have <strong>ɛ</strong>: <em>kyɛ</em> (hat), <em>sɛ</em> (like), <em>ɛpono</em> (table).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A digraph is a pair of letters used for one sound. The lesson shows hw in hwɛ and ky in kyɛ.</p>",
+            "<p>Hear your teacher say each example, then point to the pair. Keep the letters together when you practise the sound.</p>",
+            "<p>A written letter count and a spoken sound count can differ.</p>"
           ]
         },
         {
@@ -86,6 +102,14 @@
           "heading": "Consonants and two-syllable words",
           "paragraphs": [
             "<p>The Twi alphabet has 22 letters: 7 vowels (a e ɛ i o ɔ u) and 15 consonants: <strong>b d f g h k l m n p r s t w y</strong>.</p><p>Two-syllable words: <em>pa-pa</em>, <em>si-ka</em>, <em>gya-ta</em>, <em>ɛ-sɛn</em> (pot), <em>fi-e</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Find one taught letter pair in a word card. Trace the pair with a finger and listen to the teacher’s pronunciation.</p>",
+            "<p>Avoid replacing it with an English sound by guesswork.</p>"
           ]
         }
       ],
@@ -316,17 +340,17 @@
           "indicator_code": "B1.2.4.2.5"
         },
         {
-          "type": "theory",
-          "prompt": "Write three Twi consonants and one word that begins with each.",
-          "options": [],
-          "answer": "p – papa; s – sika; d – dua.",
-          "explanation": "Consonants with words.",
-          "difficulty": "hard",
-          "keywords": [
-            "papa",
+          "type": "multiple_choice",
+          "prompt": "Which word begins with the consonant “s”?",
+          "options": [
             "sika",
-            "dua"
+            "papa",
+            "dua",
+            "fie"
           ],
+          "answer": "sika",
+          "explanation": "sika begins with s; papa with p; dua with d; fie with f.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.4.2.5"
         }
       ]
@@ -422,5 +446,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

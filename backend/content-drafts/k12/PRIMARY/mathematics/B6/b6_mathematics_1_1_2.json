@@ -245,13 +245,17 @@
           "indicator_code": "B6.1.1.2.2"
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "What number is XCIV?",
-          "options": [],
+          "options": [
+            "94",
+            "96",
+            "114",
+            "104"
+          ],
           "answer": "94",
-          "explanation": "90 + 4.",
+          "explanation": "XC = 90 and IV = 4, so XCIV = 94.",
           "difficulty": "medium",
-          "keywords": [],
           "indicator_code": "B6.1.1.2.2"
         },
         {
@@ -285,21 +289,17 @@
           "indicator_code": "B6.1.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write the four subtractive pairs used up to 100 and their values. (b) Convert 74, 83 and 99 to Roman numerals. (c) Give two places in everyday life where Roman numerals are used, with an example of each.",
-          "options": [],
-          "answer": "(a) IV = 4, IX = 9, XL = 40, XC = 90. (b) 74 = LXXIV; 83 = LXXXIII; 99 = XCIX. (c) e.g. clock faces (XII for 12); book chapters (Chapter IX); names of kings or popes (Henry VIII); numbered events (XXXIII Olympiad).",
-          "explanation": "All pairs, three conversions and two real uses earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "IV",
-            "IX",
-            "XL",
-            "XC",
-            "LXXIV",
+          "type": "multiple_choice",
+          "prompt": "What is 99 in Roman numerals?",
+          "options": [
+            "IC",
             "XCIX",
-            "clock"
+            "LXXXXIX",
+            "XCVIIII"
           ],
+          "answer": "XCIX",
+          "explanation": "99 = 90 + 9 = XC + IX = XCIX. Only the pairs IV, IX, XL and XC are used for subtraction up to 100.",
+          "difficulty": "hard",
           "indicator_code": "B6.1.1.2.1"
         }
       ]

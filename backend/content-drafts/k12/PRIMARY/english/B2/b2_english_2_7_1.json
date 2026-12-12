@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Understanding What We Read: Predicting and Answering",
-      "description": "Use pictures, the title and clues to predict during reading, answer fact and thinking questions about a text, and retell it in your own words.",
+      "description": "A story shows dark clouds and a child carrying clothes outside. Ama thinks rain may matter next, but a prediction is not the same as knowing the ending.",
       "objectives": [
         "Make and check predictions while reading.",
         "Answer factual and inferential questions about a text.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A story shows dark clouds and a child carrying clothes outside. Ama thinks rain may matter next, but a prediction is not the same as knowing the ending.</p>"
+          ]
+        },
+        {
           "heading": "Text: Selorm's Seed",
           "paragraphs": [
             "<p><em>Selorm found a small brown seed in his orange. \"What will happen if I plant it?\" he wondered. He dug a hole near the kitchen, put the seed in and covered it with soil.</em></p><p><em>Every morning before school, Selorm watered the spot. After two weeks, a tiny green shoot came up! Selorm jumped and shouted, \"Mama, come and see!\"</em></p><p><em>Months passed. The little plant grew taller than Selorm. One day, Mama said, \"Look! Little white flowers.\" Selorm smiled. He knew what would come next.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A prediction is an idea about what might happen, supported by clues. Clouds may suggest rain.</p>",
+            "<p>Say, \"I think the child may bring the clothes in because clouds are gathering.\" Read on to check.</p>",
+            "<p>If something different happens, change your prediction. The text, rather than our first guess, tells the final events.</p>"
           ]
         },
         {
@@ -72,6 +88,14 @@
           "heading": "Two kinds of questions",
           "paragraphs": [
             "<ul><li><strong>Fact (right there):</strong> <em>Where did Selorm plant the seed?</em> – Near the kitchen.</li><li><strong>Inference (think and search):</strong> <em>How did Selorm feel when the shoot came up?</em> – Excited; he jumped and shouted.</li><li><em>Why did Selorm smile at the end?</em> – Because he knew oranges would grow.</li></ul><p><strong>Retell:</strong> <em>Selorm planted an orange seed and watered it every day. It grew into a tall plant with flowers, and he knew oranges would come.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Pause at a safe stopping point in a story. Give one prediction and its clue, then read on to compare.</p>",
+            "<p>It is fine for a sensible prediction to turn out differently.</p>"
           ]
         }
       ],
@@ -98,10 +122,10 @@
         }
       ],
       "summary_points": [
-        "Predict while you read, then check.",
-        "Fact answers are right there in the text.",
-        "Inference answers come from clues.",
-        "Retell the main events in your own words."
+        "I will predict while I read, then check.",
+        "I will remember: Fact answers are right there in the text.",
+        "I will remember: Inference answers come from clues.",
+        "I will retell the main events in my own words."
       ],
       "exercises": [
         {
@@ -255,18 +279,17 @@
           "indicator_code": "B2.2.7.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Retell 'Selorm's Seed' in three sentences in your own words.",
-          "options": [],
-          "answer": "E.g. Selorm found a seed in his orange and planted it. He watered it every morning and it grew. Later it had white flowers and he knew oranges would come.",
-          "explanation": "Marks for main events in order.",
-          "difficulty": "hard",
-          "keywords": [
-            "seed",
-            "planted",
-            "watered",
-            "flowers"
+          "type": "multiple_choice",
+          "prompt": "What did Selorm do with the seed from his orange?",
+          "options": [
+            "He threw it away",
+            "He planted and watered it",
+            "He ate it",
+            "He gave it to a bird"
           ],
+          "answer": "He planted and watered it",
+          "explanation": "He planted the seed, watered it every morning and it grew.",
+          "difficulty": "hard",
           "indicator_code": "B2.2.7.1.3"
         }
       ]
@@ -353,5 +376,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

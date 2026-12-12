@@ -56,7 +56,7 @@
   "generated": {
     "lesson": {
       "title": "Décrire la famille et les liens familiaux: My Family",
-      "description": "Name family members in French, describe a nuclear and extended family, ask and answer questions about family links, present family members and their jobs, read about a public figure's family and draw a family tree.",
+      "description": "Esi draws a fictional family tree for a story. One character can be someone’s sister and someone else’s aunt. Family words describe a relationship from a particular person’s viewpoint.",
       "objectives": [
         "Understand a description of an extended family.",
         "Ask and answer questions about family relationships in a nuclear family.",
@@ -66,9 +66,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi draws a fictional family tree for a story. One character can be someone’s sister and someone else’s aunt.</p>",
+            "<p>Family words describe a relationship from a particular person’s viewpoint.</p>"
+          ]
+        },
+        {
           "heading": "Family words",
           "paragraphs": [
             "<table><tr><th>French</th><th>English</th></tr><tr><td>le père / la mère</td><td>father / mother</td></tr><tr><td>les parents</td><td>parents</td></tr><tr><td>le frère / la sœur</td><td>brother / sister</td></tr><tr><td>le fils / la fille</td><td>son / daughter</td></tr><tr><td>le grand-père / la grand-mère</td><td>grandfather / grandmother</td></tr><tr><td>l'oncle / la tante</td><td>uncle / aunt</td></tr><tr><td>le cousin / la cousine</td><td>cousin</td></tr><tr><td>le neveu / la nièce</td><td>nephew / niece</td></tr></table><p><strong>La famille nucléaire</strong> = parents and children. <strong>La famille élargie</strong> = the extended family (grandparents, uncles, aunts, cousins) – very important in Ghana.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Start with “Voici ma mère” and “Voici mon père”. For more than one sibling, use “mes frères” or “mes sœurs”.</p>",
+            "<p>Mon, ma and mes fit the noun that follows: mon frère, ma sœur, mes cousins. To explain a link, say “C’est ma tante, la sœur de ma mère.”</p>",
+            "<p>That means “She is my aunt, my mother’s sister.” Draw an arrow or line so the relationship can be checked.</p>",
+            "<p>A family description need not assume that every household has the same members or lives together.</p>"
           ]
         },
         {
@@ -87,6 +105,14 @@
           "heading": "A public figure's family and a family tree",
           "paragraphs": [
             "<p><em>Kofi Annan, ancien Secrétaire général des Nations Unies, est né à Kumasi en 1938. Il avait une sœur jumelle, Efua. Sa femme s'appelait Nane. Il avait trois enfants.</em> (<strong>jumelle</strong> = twin)</p><p><strong>L'arbre généalogique</strong> (family tree): grandparents at the top, then parents, uncles and aunts, then you, your brothers, sisters and cousins. Label each box: <em>mon grand-père – agriculteur</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can describe a fictional or chosen family arrangement without sharing private details. I will be respectful of different families and use the noun to help choose mon, ma or mes.</p>",
+            "<p>A clear relationship sentence gives more information than a name alone.</p>"
           ]
         }
       ],
@@ -117,11 +143,11 @@
         }
       ],
       "summary_points": [
-        "Nuclear family: parents and children; extended family adds grandparents, uncles, aunts, cousins.",
-        "Comment est ta famille ? – Nous sommes…",
-        "mon (masc.), ma (fem.), mes (plural).",
-        "Give jobs: Mon père est électricien.",
-        "A family tree shows links between generations."
+        "I will remember: Nuclear family: parents and children. I will remember: extended family adds grandparents, uncles, aunts, cousins.",
+        "I will remember: Comment est ta famille ? – Nous sommes….",
+        "I will remember: mon (masc.), ma (fem.), mes (plural).",
+        "I will give jobs: Mon père est électricien.",
+        "I know that a family tree shows links between generations."
       ],
       "exercises": [
         {
@@ -290,18 +316,17 @@
           "indicator_code": "B5.1.5.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Describe your nuclear family in French: how many you are, and the jobs of your parents.",
-          "options": [],
-          "answer": "E.g. Nous sommes quatre : mon père, ma mère, ma sœur et moi. Mon père est chauffeur. Ma mère est couturière.",
-          "explanation": "Marks for number, members and jobs.",
-          "difficulty": "hard",
-          "keywords": [
-            "nous sommes",
-            "mon père",
-            "ma mère",
-            "est"
+          "type": "multiple_choice",
+          "prompt": "Which sentence means 'My mother is a seamstress'?",
+          "options": [
+            "Ma mère est chauffeur.",
+            "Mon père est couturier.",
+            "Ma mère est couturière.",
+            "Ma mère est infirmière."
           ],
+          "answer": "Ma mère est couturière.",
+          "explanation": "Couturière is a seamstress. Chauffeur is a driver and infirmière is a nurse.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.5.4.2"
         }
       ]
@@ -388,5 +413,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Sources of Information: Collecting Data",
-      "description": "Data is information we collect, like numbers, words and pictures. Learn the types of data and collect simple data about your class.",
+      "description": "Our class wants to know which book to read together. Asking each learner gives better information than one person guessing everyone’s choice.",
       "objectives": [
         "Explain what data is.",
         "Name types of data: numbers, words, pictures and sounds.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Our class wants to know which book to read together. Asking each learner gives better information than one person guessing everyone’s choice.</p>"
+          ]
+        },
+        {
           "heading": "What is data?",
           "paragraphs": [
             "<p><strong>Data</strong> is facts and information that we collect. When the teacher counts how many pupils are present, she is collecting data.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Information helps us find something out. Data are the pieces we collect, such as each book choice.</p>",
+            "<p>Ask the same clear question and record one response per person. If 3 choose a story and 2 choose a poem, write those counts beside the choices.</p>",
+            "<p>We do not need names to show the totals.</p>"
           ]
         },
         {
@@ -70,6 +86,14 @@
           "heading": "Collecting data in class",
           "paragraphs": [
             "<p>Basic 1 asked, 'What is your favourite fruit?' They made a <strong>tally</strong>:</p><table><tr><th>Fruit</th><th>Tally</th><th>Number</th></tr><tr><td>mango</td><td>|||| ||</td><td>7</td></tr><tr><td>orange</td><td>||||</td><td>5</td></tr><tr><td>banana</td><td>|||</td><td>3</td></tr><tr><td>pineapple</td><td>||||</td><td>4</td></tr></table><p>Mango is the most liked fruit. We collect data by <strong>asking</strong>, <strong>counting</strong>, <strong>observing</strong> and <strong>measuring</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a tiny pretend survey using drawings. Count each choice once and explain what the result tells you.</p>",
+            "<p>Never collect private contact details for a class activity.</p>"
           ]
         }
       ],
@@ -264,18 +288,17 @@
           "indicator_code": "B1.5.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name the four types of data and give one example of each.",
-          "options": [],
-          "answer": "Numbers – 30 pupils; words – names; pictures – a photo; sounds – a recorded song.",
-          "explanation": "One mark per type with example.",
-          "difficulty": "hard",
-          "keywords": [
-            "numbers",
-            "words",
-            "pictures",
-            "sounds"
+          "type": "multiple_choice",
+          "prompt": "A recorded song is which type of data?",
+          "options": [
+            "Number",
+            "Sound",
+            "Word",
+            "Picture"
           ],
+          "answer": "Sound",
+          "explanation": "Data can be numbers, words, pictures or sounds.",
+          "difficulty": "hard",
           "indicator_code": "B1.5.3.1.1"
         }
       ]
@@ -362,5 +385,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

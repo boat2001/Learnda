@@ -44,7 +44,7 @@
   "generated": {
     "lesson": {
       "title": "Reading Smoothly in Twi",
-      "description": "Blend syllables quickly into words and read short Twi sentences aloud with clear pronunciation.",
+      "description": "Esi reads a word slowly, then tries the whole sentence again. Her second reading can sound smoother because she has already worked out the hard part.",
       "objectives": [
         "Blend syllables into words quickly.",
         "Say Twi words with clear sounds.",
@@ -52,21 +52,44 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi reads a word slowly, then tries the whole sentence again. Her second reading can sound smoother because she has already worked out the hard part.</p>"
+          ]
+        },
+        {
           "heading": "Quick blending",
           "paragraphs": [
             "<p>Read fast: <em>a-ko-kɔ</em> → <strong>akokɔ</strong> (hen); <em>kra-man</em> → <strong>kraman</strong> (dog); <em>a-bo-fra</em> → <strong>abofra</strong> (child);</p>"
           ]
         },
         {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Listen to a teacher read a short taught sentence. Echo it, keeping the words together in meaningful groups.</p>",
+            "<p>Pause at the end. If you meet an unfamiliar word, stop and work on it with help, then reread the sentence.</p>",
+            "<p>Fluency is accurate, meaningful reading; it does not mean racing.</p>"
+          ]
+        },
+        {
           "heading": "Say it clearly",
           "paragraphs": [
-            "<ul><li>Say <strong>ɛ</strong> with the mouth open wider than for e: <em>ɛpono</em>.</li><li>Say <strong>ɔ</strong> with round lips, wider than o: <em>ɔpon</em>.</li><li>Say <strong>ky</strong> softly like “ch”: <em>kyɛ</em>.</li></ul>"
+            "<p>Listen to a fluent speaker model the taught words. Echo each word slowly and clearly, paying attention to sounds shown by ɛ, ɔ and letter pairs such as ky. Twi sounds do not always match English sounds exactly, so use the spoken model rather than an English spelling guess.</p>"
           ]
         },
         {
           "heading": "Read aloud",
           "paragraphs": [
             "<p><em>Abofra no di aduane.</em> (The child eats food.)<br><em>Kraman no te ase.</em> (The dog sits down.)<br><em>Yɛkɔ sukuu ɛnnɛ.</em> (We go to school today.)</p><p>Read each sentence twice: once slowly, once smoothly.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Read the same short line twice with support. Notice whether you can keep its meaning while joining the words more smoothly.</p>"
           ]
         }
       ],
@@ -248,16 +271,17 @@
           "indicator_code": "B1.2.8.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Read aloud “Abofra no di aduane” and give its meaning.",
-          "options": [],
-          "answer": "The child eats food.",
-          "explanation": "Meaning.",
-          "difficulty": "hard",
-          "keywords": [
-            "child",
-            "food"
+          "type": "multiple_choice",
+          "prompt": "“Abofra no di aduane.” What does it mean?",
+          "options": [
+            "The child drinks water.",
+            "The child eats food.",
+            "The hen eats corn.",
+            "The child goes home."
           ],
+          "answer": "The child eats food.",
+          "explanation": "abofra = child; aduane = food.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.8.1.2"
         }
       ]
@@ -353,5 +377,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

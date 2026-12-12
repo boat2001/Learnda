@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Variables and Equations",
-      "description": "Write problems as equations with a letter for the unknown, solve them using objects, pictures or symbols, and make up problems for given equations.",
+      "description": "Kojo hides some counters in a cup and puts 7 outside it. Together they make 19. “You can find my secret without peeking,” he says. Let us turn the game into an equation.",
       "objectives": [
         "Express a problem as an equation using a letter for the unknown.",
         "Identify the unknown and solve the equation.",
@@ -58,9 +58,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo hides some counters in a cup and puts 7 outside it. Together they make 19.</p>",
+            "<p>“You can find my secret without peeking,” he says. Let us turn the game into an equation.</p>"
+          ]
+        },
+        {
           "heading": "Writing equations",
           "paragraphs": [
             "<p>Steps: (1) find what is unknown and give it a letter; (2) write what happens to it; (3) set it equal to the known result.</p><table><tr><th>Problem</th><th>Equation</th></tr><tr><td>Esi had some sweets and ate 7. She has 18 left.</td><td>$s - 7 = 18$</td></tr><tr><td>5 bags hold the same number of oranges, 85 in all.</td><td>$5b = 85$</td></tr><tr><td>A number doubled and increased by 3 is 21.</td><td>$2n + 3 = 21$</td></tr><tr><td>A rope cut into 4 equal pieces gives pieces of 12 m.</td><td>$\\tfrac{r}{4} = 12$</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Let n be the counters in the cup. Then n + 7 = 19.</p>",
+            "<p>Remove 7 from each side to keep the equality balanced: n = 12. Substitute to check: 12 + 7 = 19.</p>",
+            "<p>For 3n = 24, split both sides into 3 equal groups to get n = 8. The operation must act on both sides of the equation, just as a balanced model needs matching changes.</p>",
+            "<p>We are finding a value that makes the statement true.</p>"
           ]
         },
         {
@@ -73,6 +91,14 @@
           "heading": "Creating problems",
           "paragraphs": [
             "<p>For an equation, think of a real situation that fits each operation.</p><ul><li>$p + 15 = 40$: <em>Kojo had some money and his uncle gave him GH₵15. Now he has GH₵40. How much did he have?</em> ($p = 25$)</li><li>$6c = 42$: <em>6 children share crayons equally; there are 42 crayons. How many each?</em> ($c = 7$)</li><li>$3m - 5 = 25$: <em>A trader buys 3 equal bags of maize, then sells 5 kg; 25 kg remain. How heavy is each bag?</em> ($m = 10$)</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can create a cup-and-counters story for an equation and explain the unknown before solving. I will check the answer in the original equation.</p>",
+            "<p>If my check fails, I can retrace the operation instead of changing the answer to look tidy.</p>"
           ]
         }
       ],
@@ -99,11 +125,11 @@
         }
       ],
       "summary_points": [
-        "Choose a letter for the unknown and write what happens to it.",
-        "Do the same thing to both sides to keep the balance.",
-        "For two-step equations, undo + or − first, then × or ÷.",
-        "Check by substituting the answer back.",
-        "Make up problems by matching each operation to a real action."
+        "I will choose a letter for the unknown and write what happens to it.",
+        "I will do the same thing to both sides to keep the balance.",
+        "I will remember: For two-step equations, undo + or − first, then × or ÷.",
+        "I will check by substituting the answer back.",
+        "I will make up problems by matching each operation to a real action."
       ],
       "exercises": [
         {
@@ -285,20 +311,17 @@
           "indicator_code": "B5.2.3.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write an equation for: 'Yaw thinks of a number, multiplies it by 5 and adds 8. The result is 53.' (b) Solve it step by step and check. (c) Create your own story problem for the equation $4p - 6 = 30$ and solve it.",
-          "options": [],
-          "answer": "(a) 5n + 8 = 53. (b) 5n = 53 − 8 = 45; n = 45 ÷ 5 = 9; check 5 × 9 + 8 = 53 ✓. (c) e.g. 'A trader buys 4 equal crates of tomatoes, then 6 tomatoes go bad, leaving 30. How many tomatoes were in each crate?' 4p = 36, p = 9.",
-          "explanation": "A correct equation, solution with check and a matching story earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "5n + 8 = 53",
+          "type": "multiple_choice",
+          "prompt": "Yaw thinks of a number, multiplies it by 5 and adds 8. The result is 53. What was his number?",
+          "options": [
+            "12",
             "45",
             "9",
-            "check",
-            "4p = 36",
-            "story"
+            "61"
           ],
+          "answer": "9",
+          "explanation": "5n + 8 = 53, so 5n = 45 and n = 9. Check: 5 × 9 + 8 = 53.",
+          "difficulty": "hard",
           "indicator_code": "B5.2.3.1.3"
         }
       ]
@@ -403,5 +426,12 @@
         "time_limit_seconds": 45
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

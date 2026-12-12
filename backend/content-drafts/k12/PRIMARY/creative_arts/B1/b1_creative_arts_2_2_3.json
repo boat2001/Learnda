@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Performing Arts: Creating Our Own Performances",
-      "description": "Create your own songs, dances and short plays about your community's culture, its surroundings and the issues that matter today.",
+      "description": "Kojo’s group wants to show a rainy morning in a short play. They can build it from a simple beginning, a change and an ending.",
       "objectives": [
         "Create a performance based on the community's history and culture.",
         "Create a performance about natural or man-made surroundings.",
@@ -61,9 +61,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo’s group wants to show a rainy morning in a short play. They can build it from a simple beginning, a change and an ending.</p>"
+          ]
+        },
+        {
           "heading": "Creating a song",
           "paragraphs": [
             "<p>Choose a <strong>topic</strong>, write a few short lines that <strong>rhyme</strong> or repeat, and fit them to a simple <strong>tune</strong> and <strong>rhythm</strong>. Example about our culture:</p><p><em>'Our chief sits on the stool so high,<br>The drums go boom, the people cry \"Ayeeee!\"<br>We dance adowa, we wave our hands,<br>Proud are we of our homeland.'</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>First, one child says, \"We are ready to go.\" Next, another makes a soft rain sound by tapping fingers.</p>",
+            "<p>Last, the group pretends to wait indoors safely. Words, sounds and actions work together to tell the story.</p>",
+            "<p>Use pretend props; nobody needs real water or a slippery floor.</p>"
           ]
         },
         {
@@ -76,6 +92,14 @@
           "heading": "Rehearsing",
           "paragraphs": [
             "<ul><li><strong>Practise</strong> many times.</li><li>Speak and sing <strong>loudly and clearly</strong>.</li><li>Start and end <strong>together</strong>.</li><li>Use <strong>facial expressions</strong> to show feelings.</li><li>Help each other and take turns leading.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a short scene about a familiar event. Give each person a comfortable role.</p>",
+            "<p>Practise the order so the audience can follow what happens.</p>"
           ]
         }
       ],
@@ -268,18 +292,17 @@
           "indicator_code": "B1.2.2.3.3"
         },
         {
-          "type": "theory",
-          "prompt": "Describe a short drama (two or three scenes) about a problem in your community.",
-          "options": [],
-          "answer": "E.g. Scene 1: Children play near the road. Scene 2: A car nearly hits one of them. Scene 3: A teacher shows them how to cross safely at the zebra crossing.",
-          "explanation": "Marks for scenes and a clear message.",
-          "difficulty": "hard",
-          "keywords": [
-            "scene",
-            "problem",
-            "message",
-            "drama"
+          "type": "multiple_choice",
+          "prompt": "A drama about road safety ends with a lesson. Which is the best last scene?",
+          "options": [
+            "The children keep playing on the road",
+            "A teacher shows the children how to cross safely",
+            "Everyone goes to sleep",
+            "A car drives away fast"
           ],
+          "answer": "A teacher shows the children how to cross safely",
+          "explanation": "The last scene solves the problem and teaches the lesson.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.2.3.3"
         }
       ]
@@ -366,5 +389,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

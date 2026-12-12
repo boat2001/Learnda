@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "What Is Energy?",
-      "description": "Learn that energy is what makes things work, move, grow or give light and heat, and name ways we use energy every day.",
+      "description": "Esi eats breakfast and later plays a gentle game. A lamp needs electricity to shine. People and devices need energy in different ways.",
       "objectives": [
         "Say in simple words what energy is.",
         "Name sources of energy such as food, the sun, firewood and electricity.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi eats breakfast and later plays a gentle game. A lamp needs electricity to shine.</p>",
+            "<p>People and devices need energy in different ways.</p>"
+          ]
+        },
+        {
           "heading": "Energy makes things happen",
           "paragraphs": [
             "<p><strong>Energy</strong> is what we need to do work. It makes things move, grow, light up, get hot or make sound.</p><p>When you run, play ampe or carry water, you use energy.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Energy makes changes and actions possible. Food gives our bodies energy.</p>",
+            "<p>A battery can provide electrical energy to a suitable torch. When switched on, the torch gives light.</p>",
+            "<p>We can notice what an object does before asking where its energy comes from.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Using energy every day",
           "paragraphs": [
             "<p>Cooking banku uses heat energy from a fire. A torch uses energy from batteries to give light. A radio uses electricity to make sound.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose a familiar action or device. Tell what it does, then discuss its energy source with a helper.</p>",
+            "<p>Look at batteries only with adult help; never put them in your mouth.</p>"
           ]
         }
       ],
@@ -277,17 +302,17 @@
           "indicator_code": "B1.4.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two sources of energy and say what each is used for.",
-          "options": [],
-          "answer": "Charcoal is used to cook food; electricity is used to power fans and bulbs.",
-          "explanation": "Two sources with uses.",
-          "difficulty": "hard",
-          "keywords": [
-            "energy",
-            "cook",
-            "electricity"
+          "type": "multiple_choice",
+          "prompt": "What is charcoal used for?",
+          "options": [
+            "Powering a fan",
+            "Cooking food",
+            "Lighting a bulb",
+            "Charging a phone"
           ],
+          "answer": "Cooking food",
+          "explanation": "Charcoal is used to cook. Electricity powers fans and bulbs.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.1.1.1"
         }
       ]
@@ -383,5 +408,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

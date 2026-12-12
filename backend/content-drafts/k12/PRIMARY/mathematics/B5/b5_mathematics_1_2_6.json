@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Adding and Subtracting Integers",
-      "description": "Use a number line and real situations such as temperature, money and goal difference to add and subtract positive and negative whole numbers (integers).",
+      "description": "The class invents a number-line game. Ama starts on −3 and wins 5 points. The minus sign does not mean she must stay below zero forever. Let us follow the moves.",
       "objectives": [
         "Explain what integers are and order them.",
         "Add integers using a number line.",
@@ -56,9 +56,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>The class invents a number-line game. Ama starts on −3 and wins 5 points.</p>",
+            "<p>The minus sign does not mean she must stay below zero forever. Let us follow the moves.</p>"
+          ]
+        },
+        {
           "heading": "What are integers?",
           "paragraphs": [
             "<p><strong>Integers</strong> are whole numbers and their negatives: … −3, −2, −1, 0, 1, 2, 3 …</p><p>On a number line, numbers increase to the right. So $-6 < -2 < 0 < 4$.</p><p>Uses: temperature (−4 °C), money (a debt of GH₵20 = −20), height above or below sea level, floors below ground, football goal difference.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Start at −3 and move 5 steps right: −2, −1, 0, 1, 2. So −3 + 5 = 2.</p>",
+            "<p>From 4, adding −6 means moving 6 left, giving −2. Subtracting a positive reverses a rightward move; subtracting a negative reverses a leftward move.</p>",
+            "<p>Thus 4 − (−3) = 7. On a thermometer diagram, the distance from −3°C to 4°C is 7 degrees.</p>",
+            "<p>Mark equally spaced positions so each step represents the same amount.</p>"
           ]
         },
         {
@@ -71,6 +89,14 @@
           "heading": "Subtracting integers",
           "paragraphs": [
             "<p>To subtract a <strong>positive</strong> number, move <strong>left</strong>.</p><ul><li>$3 - 5$: start at 3, move 5 left → <strong>−2</strong>.</li><li>$-1 - 4$: start at −1, move 4 left → <strong>−5</strong>.</li></ul><p>To find the <strong>difference</strong> between two integers, count the steps between them: from −3 to 4 is 7 steps, so $4 - (-3) = 7$. (Subtracting a negative is the same as adding a positive.)</p><p>Example: A cold store is at −5 °C and the room outside is 25 °C. The difference is $25 - (-5) = 30$ degrees.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I will draw the starting point, operation and direction rather than combine signs without thinking. I know that −6 is less than −2 because it lies further left.</p>",
+            "<p>Zero is an integer too, sitting between the negative and positive integers.</p>"
           ]
         }
       ],
@@ -97,11 +123,11 @@
         }
       ],
       "summary_points": [
-        "Integers: …, −2, −1, 0, 1, 2, …",
-        "Adding a positive → move right; adding a negative → move left.",
-        "Subtracting a positive → move left.",
-        "Subtracting a negative is the same as adding a positive.",
-        "The difference is the number of steps between two integers."
+        "I will remember: Integers: …, −2, −1, 0, 1, 2, ….",
+        "I know that adding a positive → move right. I know that adding a negative → move left.",
+        "I know that subtracting a positive → move left.",
+        "I know that subtracting a negative is the same as adding a positive.",
+        "I know that the difference is the number of steps between two integers."
       ],
       "exercises": [
         {
@@ -285,20 +311,17 @@
           "indicator_code": "B5.1.2.6.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Use a number line to work out $-6 + 4$ and $3 - 8$, describing the moves. (b) A lift is at floor −2. It goes up 7 floors, then down 9 floors. Which floor is it on? (c) Explain why $5 - (-2) = 7$ using the idea of difference.",
-          "options": [],
-          "answer": "(a) −6 + 4: start at −6, move 4 right → −2. 3 − 8: start at 3, move 8 left → −5. (b) −2 + 7 = 5; 5 − 9 = −4, so floor −4. (c) The difference between 5 and −2 on a number line is 7 steps, so 5 − (−2) = 7; subtracting a negative is the same as adding 2.",
-          "explanation": "Correct moves, the lift answer and the explanation earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "−2",
-            "−5",
-            "right",
-            "left",
+          "type": "multiple_choice",
+          "prompt": "A lift is at floor −2. It goes up 7 floors, then down 9 floors. Which floor is it on now?",
+          "options": [
             "−4",
-            "7 steps"
+            "4",
+            "−2",
+            "0"
           ],
+          "answer": "−4",
+          "explanation": "−2 + 7 = 5, then 5 − 9 = −4.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.2.6.1"
         }
       ]
@@ -403,5 +426,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

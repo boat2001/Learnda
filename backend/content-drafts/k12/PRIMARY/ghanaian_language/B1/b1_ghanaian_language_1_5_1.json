@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Playing a Character",
-      "description": "Choose a character from a Twi story, say their words in Twi and act like them.",
+      "description": "A storyteller can tell us that a character is happy. An actor can also show that feeling with words, face or movement. Let us try a safe pretend role.",
       "objectives": [
         "Choose a character from a familiar story.",
         "Say the character’s words in Twi.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A storyteller can tell us that a character is happy. An actor can also show that feeling with words, face or movement.</p>",
+            "<p>Let us try a safe pretend role.</p>"
+          ]
+        },
+        {
           "heading": "Characters we know",
           "paragraphs": [
             "<p>In <em>Ananse ne Nkwan</em> (Ananse and the Soup) we met <strong>Kwaku Ananse</strong> and <strong>Adanko</strong>.</p><p>In role play, you become one character and act like them.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Choose Adanko from the story. Practise Akwaaba, me adamfo: welcome, my friend.</p>",
+            "<p>Say it warmly, then offer an imaginary seat. Choose Ananse next and use the thank-you line already taught.</p>",
+            "<p>You are pretending to be a character, not changing who you are. Keep movements gentle.</p>"
           ]
         },
         {
@@ -69,7 +86,15 @@
         {
           "heading": "Showing feelings",
           "paragraphs": [
-            "<ul><li>Happy: smile, clap – <em>M’ani agye!</em> (I am happy!)</li><li>Sad: drop your head – <em>Me werɛ ahow.</em> (I am sad.)</li><li>Hurt: hold your head and jump.</li></ul><p>Speak clearly and loudly so everyone hears.</p>"
+            "<ul><li>Happy: smile, clap – <em>M’ani agye!</em> (I am happy!)</li><li>Sad: drop your head – <em>Me werɛ ahow.</em> (I am sad.)</li><li>Hurt: use a safe pretend expression without touching or jumping.</li></ul><p>Speak clearly and loudly so everyone hears.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Swap roles with a partner. Use an empty prop and a comfortable action.</p>",
+            "<p>Show a feeling without mocking someone’s voice or touching them without permission.</p>"
           ]
         }
       ],
@@ -266,17 +291,17 @@
           "indicator_code": "B1.1.5.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Choose Ananse or Adanko. Write two Twi sentences your character says and what they mean.",
-          "options": [],
-          "answer": "Adanko: “Akwaaba, me adamfo!” (Welcome, my friend!) “Bra bɛdidi.” (Come and eat.)",
-          "explanation": "Two correct lines with meanings.",
-          "difficulty": "hard",
-          "keywords": [
-            "Akwaaba",
-            "Medaase",
-            "Bra"
+          "type": "multiple_choice",
+          "prompt": "Adanko says “Akwaaba, me adamfo!” What does it mean?",
+          "options": [
+            "Goodbye, my friend!",
+            "Welcome, my friend!",
+            "Come and eat!",
+            "Thank you, my friend!"
           ],
+          "answer": "Welcome, my friend!",
+          "explanation": "Akwaaba = welcome; me adamfo = my friend. “Bra bɛdidi” = come and eat.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.5.1.1"
         }
       ]
@@ -367,5 +392,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

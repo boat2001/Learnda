@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Times of Day, Days of the Week and Telling the Hour",
-      "description": "Say the times of the day and the days of the week in Twi, and tell the time by the hour.",
+      "description": "Ama packs her bag in the morning and gets ready for bed at night. Time words help put those parts of her day in order.",
       "objectives": [
         "Name the times of the day in Twi.",
         "Say the seven days of the week in Twi in order.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama packs her bag in the morning and gets ready for bed at night. Time words help put those parts of her day in order.</p>"
+          ]
+        },
+        {
           "heading": "Times of the day",
           "paragraphs": [
             "<ul><li><em>anɔpa</em> – morning</li><li><em>awia</em> – afternoon</li><li><em>anwummerɛ</em> – evening</li><li><em>anadwo</em> – night</li></ul><p><em>Yɛkɔ sukuu anɔpa.</em> (We go to school in the morning.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Anɔpa means morning and anadwo means night in the examples here. Link each word to a familiar action.</p>",
+            "<p>A day name tells which day; an hour tells a time within the day. On a simple teaching clock, show 6 o’clock, then hear Ɛyɛ dɔn nsia.</p>",
+            "<p>Keep the day word and clock time separate.</p>"
           ]
         },
         {
@@ -72,6 +88,14 @@
           "heading": "Telling the hour",
           "paragraphs": [
             "<p>Numbers: <em>baako</em> 1, <em>mmienu</em> 2, <em>mmiɛnsa</em> 3, <em>ɛnan</em> 4, <em>enum</em> 5, <em>nsia</em> 6, <em>nson</em> 7, <em>nwɔtwe</em> 8, <em>nkron</em> 9, <em>du</em> 10.</p><p><em>Ɛyɛ dɔn nsia.</em> (It is six o’clock.) <em>Ɛyɛ dɔn nwɔtwe.</em> (It is eight o’clock.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw a morning action and a night action. Practise the matching words with your teacher.</p>",
+            "<p>Use a clock model for hours rather than guessing from the sky.</p>"
           ]
         }
       ],
@@ -287,17 +311,17 @@
           "indicator_code": "B1.1.11.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Say the time school starts and the time you sleep, in Twi.",
-          "options": [],
-          "answer": "Sukuu firi aseɛ dɔn nwɔtwe. Meda dɔn nkron. (School starts at 8. I sleep at 9.)",
-          "explanation": "Two times in Twi.",
-          "difficulty": "hard",
-          "keywords": [
-            "dɔn",
-            "nwɔtwe",
-            "nkron"
+          "type": "multiple_choice",
+          "prompt": "“Sukuu firi aseɛ dɔn nwɔtwe.” What time does school start?",
+          "options": [
+            "9 o'clock",
+            "8 o'clock",
+            "7 o'clock",
+            "6 o'clock"
           ],
+          "answer": "8 o'clock",
+          "explanation": "dɔn nwɔtwe = 8 o'clock; dɔn nkron = 9 o'clock.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.11.1.3"
         }
       ]
@@ -393,5 +417,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

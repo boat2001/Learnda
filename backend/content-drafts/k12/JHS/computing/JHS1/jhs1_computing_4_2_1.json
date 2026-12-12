@@ -285,22 +285,17 @@
           "indicator_code": "JHS1.4.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Define algorithm, decomposition and abstraction, with an everyday example of each. (b) Explain sequence, selection and iteration, and write a short pseudocode example of each. (c) Write pseudocode for a linear search that looks for a pupil's name in a class list. (d) Perform a linear search for 19 in [6, 11, 19, 2, 15], showing each comparison.",
-          "options": [],
-          "answer": "(a) Algorithm – a finite set of clear steps to solve a problem, e.g. steps to make tea. Decomposition – breaking a problem into parts, e.g. planning a party: food, music, invitations. Abstraction – keeping only key details, e.g. a trotro route map showing stops only. (b) Sequence – steps in order: INPUT a; INPUT b; sum = a + b; OUTPUT sum. Selection – choosing: IF age >= 18 THEN OUTPUT \"Can vote\" ELSE OUTPUT \"Too young\" ENDIF. Iteration – repeating: FOR i = 1 TO 10 OUTPUT i NEXT i. (c) INPUT target; found = False; FOR each name IN classList: IF name = target THEN OUTPUT \"Found\"; found = True; STOP; ENDIF; NEXT; IF found = False THEN OUTPUT \"Not found\". (d) Compare 6 – no; 11 – no; 19 – yes. Found at position 3 after 3 comparisons.",
-          "explanation": "Clear concepts, valid pseudocode and correct search trace.",
-          "difficulty": "hard",
-          "keywords": [
-            "algorithm",
-            "decomposition",
-            "abstraction",
-            "sequence",
-            "IF THEN ELSE",
-            "FOR loop",
-            "linear search pseudocode",
-            "3 comparisons"
+          "type": "multiple_choice",
+          "prompt": "Which programming idea repeats steps?",
+          "options": [
+            "Sequence",
+            "Iteration",
+            "Selection",
+            "Abstraction"
           ],
+          "answer": "Iteration",
+          "explanation": "Sequence runs steps in order; selection chooses with IF; iteration loops.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.4.2.1.2"
         }
       ]

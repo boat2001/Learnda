@@ -50,7 +50,7 @@
   "generated": {
     "lesson": {
       "title": "Asking and Answering in Conversation",
-      "description": "Take turns on different topics, ask for clarification, use more accurate language, and express meanings such as apologising, agreeing and disagreeing politely.",
+      "description": "Ama asks a question, then listens for the answer before deciding what to ask next. Conversation works through connected turns.",
       "objectives": [
         "Take turns in conversations on different topics.",
         "Ask and answer questions to clarify what others say.",
@@ -59,9 +59,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama asks a question, then listens for the answer before deciding what to ask next. Conversation works through connected turns.</p>"
+          ]
+        },
+        {
           "heading": "Taking turns on a topic",
           "paragraphs": [
             "<p>Topics to talk about: <em>our favourite food, a festival, how to keep our school clean, the best game</em>. Each person speaks, then invites another: <em>What do you think, Kafui?</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A useful follow-up grows from what the speaker said. If Esi says, \"I planted beans\", ask, \"What changed after a week?\"</p>",
+            "<p>rather than jump to an unrelated subject. Give enough information in your reply for a listener to follow.</p>",
+            "<p>Ask for clarification if a word or detail is unclear.</p>"
           ]
         },
         {
@@ -80,6 +96,13 @@
           "heading": "A sample conversation",
           "paragraphs": [
             "<p><strong>Kafui:</strong> I think football is the best game.<br><strong>Nana:</strong> I see your point, but I think ampe is better because everyone can play.<br><strong>Kafui:</strong> Do you mean boys can play ampe too?<br><strong>Nana:</strong> Yes, that's what I mean.<br><strong>Edem:</strong> (bumps into Nana) Oh, I'm sorry!<br><strong>Nana:</strong> That's all right.<br><strong>Edem:</strong> Let's play both games. – <strong>Kafui:</strong> That's a good idea!</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can ask a connected follow-up and give a relevant answer. I will leave time for my partner to speak.</p>"
           ]
         }
       ],
@@ -106,10 +129,10 @@
         }
       ],
       "summary_points": [
-        "Take turns and invite others to speak.",
-        "Clarify: Do you mean…? Could you explain?",
-        "Apologise: I'm sorry. Reply: That's all right.",
-        "Agree: You're right. Disagree politely: I see your point, but…"
+        "I will take turns and invite others to speak.",
+        "I will remember: Clarify: Do me mean…? I will remember: Could me explain?",
+        "I will remember: Apologise: I'm sorry. I will remember: Reply: That's all right.",
+        "I will remember: Agree: me're right. I will remember: Disagree politely: I see my point, but…."
       ],
       "exercises": [
         {
@@ -278,18 +301,17 @@
           "indicator_code": "B3.1.6.2.4"
         },
         {
-          "type": "theory",
-          "prompt": "Write a short exchange where one person apologises and the other accepts, then both agree on an idea.",
-          "options": [],
-          "answer": "E.g. A: I'm sorry I broke your pencil. B: That's all right. A: Let's share mine. B: That's a good idea!",
-          "explanation": "Marks for apology, acceptance and agreement.",
-          "difficulty": "hard",
-          "keywords": [
-            "sorry",
-            "all right",
-            "good idea",
-            "agree"
+          "type": "multiple_choice",
+          "prompt": "A friend says, 'I'm sorry I broke your pencil.' What is the best reply?",
+          "options": [
+            "Go away! I'll break your pencil too.",
+            "That's all right. Let's share mine.",
+            "I'm telling the teacher right now!",
+            "You always break everything I have."
           ],
+          "answer": "That's all right. Let's share mine.",
+          "explanation": "Accept the apology politely and agree on a solution.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.6.2.4"
         }
       ]
@@ -376,5 +398,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

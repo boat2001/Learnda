@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Nnyigyeɛ, Nkyerɛwdeɛ Mmienu ne Nnyigyeɛ Mmom (Sounds, Digraphs and Blending)",
-      "description": "Read Twi words with familiar sounds, spot digraphs such as ky, gy, hw, tw, dw and ny in paragraphs, and blend syllables into words.",
+      "description": "Kojo compares kɔ and ko on the board. Changing a small letter can change the word, so careful reading is more useful than guessing from the overall shape.",
       "objectives": [
         "Read Twi words that contain familiar sounds.",
         "Find digraphs inside words in a short paragraph.",
@@ -61,9 +61,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo compares kɔ and ko on the board. Changing a small letter can change the word, so careful reading is more useful than guessing from the overall shape.</p>"
+          ]
+        },
+        {
           "heading": "Nnyigyeɛ a yɛnim",
           "paragraphs": [
             "<p>Twi nnyigyeɛ nson a yɛhwɛ yie: <strong>a, e, ɛ, i, o, ɔ, u</strong>. ɛ ne e, ɔ ne o sesa asɛmfua ase: <em>bɔ</em> (hit) ne <em>bo</em> (stone/chest), <em>kɔ</em> (go) ne <em>ko</em> (fight).</p><p class=\"note\"><em>English note:</em> Seven Twi vowels: a e ɛ i o ɔ u. ɛ/e and ɔ/o change meaning: bɔ vs bo, kɔ vs ko.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Notice the taught vowel letters a, e, ɛ, i, o, ɔ and u. The distinction between e and ɛ or o and ɔ matters in spelling and meaning.</p>",
+            "<p>Use the teacher’s spoken examples to hear the difference. Some Twi spellings use two letters together for a sound pattern, such as ky in a taught word.</p>",
+            "<p>Written letters, speech sounds and syllables are different units; their counts need not match. Blend a familiar model such as sukuu using the teacher’s pronunciation and then read it in context.</p>"
           ]
         },
         {
@@ -76,6 +92,14 @@
           "heading": "Nnyigyeɛ mmom",
           "paragraphs": [
             "<p>Ka nnyigyeɛ nketewa no bom: <em>a + ko + kɔ</em> → <strong>akokɔ</strong> (hen). <em>su + kuu</em> → <strong>sukuu</strong>. <em>a + dwu + ma</em> → <strong>adwuma</strong>. <em>a + ya + re + sa + bea</em> → <strong>ayaresabea</strong>.</p><p class=\"note\"><em>English note:</em> Blend syllables in order and check the vowels: a-ko-kɔ = akokɔ (hen); a-dwu-ma = adwuma (work).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can look closely at each vowel and combine spoken parts into a complete word. I will not count written letters as if they were always separate sounds.</p>",
+            "<p>A model and a meaningful sentence can help me check a difficult spelling.</p>"
           ]
         }
       ],
@@ -106,10 +130,10 @@
         }
       ],
       "summary_points": [
-        "Twi wɔ nnyigyeɛ nson: a e ɛ i o ɔ u.",
-        "ɛ/e ne ɔ/o sesa ase.",
-        "ky, gy, hw, kw, tw, dw, ny yɛ digraphs.",
-        "Bom nnyigyeɛ nketewa ɛtoatoa so na kenkan asɛmfua."
+        "I know that Twi wɔ nnyigyeɛ nson: a e ɛ i o ɔ u.",
+        "I will remember: ɛ/e ne ɔ/o sesa ase.",
+        "I will remember: ky, gy, hw, kw, tw, dw, ny yɛ digraphs.",
+        "I will remember: Bom nnyigyeɛ nketewa ɛtoatoa so na kenkan asɛmfua."
       ],
       "exercises": [
         {
@@ -276,13 +300,17 @@
           "indicator_code": "B5.2.4.1.3"
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Blend: dwe + ne",
-          "options": [],
+          "options": [
+            "dwene",
+            "dweni",
+            "dwane",
+            "dwenee"
+          ],
           "answer": "dwene",
-          "explanation": "Dwene (think).",
+          "explanation": "dwe + ne = dwene (think).",
           "difficulty": "hard",
-          "keywords": [],
           "indicator_code": "B5.2.4.1.3"
         }
       ]
@@ -378,5 +406,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

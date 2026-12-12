@@ -46,7 +46,7 @@
   "generated": {
     "lesson": {
       "title": "Word Cards and Labels",
-      "description": "Match Twi words to pictures and objects, read labels, read word cards and group cards with the same word.",
+      "description": "Kojo sees a word card beside a picture of a cup. The picture gives meaning, but the letters give the written word. We can connect both.",
       "objectives": [
         "Match a Twi word card to its picture or object.",
         "Read labels on objects in the classroom.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees a word card beside a picture of a cup. The picture gives meaning, but the letters give the written word.</p>",
+            "<p>We can connect both.</p>"
+          ]
+        },
+        {
           "heading": "Match the word",
           "paragraphs": [
             "<p>Picture of a hen → <em>akokɔ</em><br>Picture of a tree → <em>dua</em><br>Picture of a cup → <em>kuruwa</em><br>Picture of a house → <em>fie</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The taught card kuruwa names a cup. Hear it, say it and look at the card.</p>",
+            "<p>Compare it with another card rather than guessing every card from the picture nearby. Matching identical words means checking all their letters.</p>",
+            "<p>Once the link is familiar, try finding the card without the picture.</p>"
           ]
         },
         {
@@ -70,6 +87,13 @@
           "heading": "Word card games",
           "paragraphs": [
             "<p>Hold up a card: <strong>maame</strong>, <strong>papa</strong>, <strong>sukuu</strong>, <strong>nsuo</strong> (water). Read it aloud.</p><p><strong>Snap!</strong> Put all cards that say <em>nsuo</em> together, all that say <em>fie</em> together.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use 2 or 3 words already taught. Match each card to a safe object, then let a helper move the cards and try again.</p>"
           ]
         }
       ],
@@ -266,17 +290,17 @@
           "indicator_code": "B1.2.5.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "You have cards: fie, dua, fie, nsuo, dua. Make the groups.",
-          "options": [],
-          "answer": "Group 1: fie, fie. Group 2: dua, dua. Group 3: nsuo.",
-          "explanation": "Correct groups.",
-          "difficulty": "hard",
-          "keywords": [
-            "fie",
-            "dua",
-            "nsuo"
+          "type": "multiple_choice",
+          "prompt": "Cards: fie, dua, fie, nsuo, dua. Which cards go together?",
+          "options": [
+            "fie and dua",
+            "dua and nsuo",
+            "fie and fie",
+            "nsuo and fie"
           ],
+          "answer": "fie and fie",
+          "explanation": "Group the same words: fie, fie; dua, dua; nsuo.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.5.1.4"
         }
       ]
@@ -372,5 +396,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

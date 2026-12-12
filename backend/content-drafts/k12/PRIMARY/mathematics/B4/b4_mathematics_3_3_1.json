@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Perimeter",
-      "description": "Walk the boundary of a shape using north, south, east and west, measure and record the perimeter of regular and irregular shapes in cm and m, use formulas for squares and rectangles, and make different rectangles with the same perimeter.",
+      "description": "Ama needs ribbon around a rectangular picture. The outside boundary, not the surface inside, decides the length required.",
       "objectives": [
         "Describe a walk around a boundary using cardinal points.",
         "Measure and record the perimeter of shapes in cm and m.",
@@ -63,9 +63,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama needs ribbon around a rectangular picture. The outside boundary, not the surface inside, decides the length required.</p>"
+          ]
+        },
+        {
           "heading": "What is perimeter?",
           "paragraphs": [
             "<p>The <strong>perimeter</strong> is the total distance around the outside of a shape. Add the lengths of all the sides.</p><p>Walk around a school garden: <em>8 m north, 5 m east, 8 m south, 5 m west</em>. You return to the start. Perimeter = $8 + 5 + 8 + 5 = 26$ m.</p><p>Irregular shape with sides 4 cm, 6 cm, 3 cm, 5 cm and 2 cm: perimeter = $4 + 6 + 3 + 5 + 2 = 20$ cm.</p><p>Measure small shapes with a ruler in <strong>cm</strong>; measure a classroom or field with a tape measure in <strong>m</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>For sides 6 centimetres and 4 centimetres, add all 4 sides: 6 + 4 + 6 + 4 = 20 centimetres. This is the perimeter.</p>",
+            "<p>A shortcut is 2 × (6 + 4). Keep length units in the answer.</p>",
+            "<p>Measuring the area would answer how much surface is covered, a different question.</p>"
           ]
         },
         {
@@ -78,6 +94,13 @@
           "heading": "Same perimeter, different rectangles",
           "paragraphs": [
             "<p>Many rectangles can have the same perimeter. For a perimeter of 20 cm, length + width must be 10 cm:</p><table><tr><th>Length</th><th>Width</th><th>Perimeter</th></tr><tr><td>9 cm</td><td>1 cm</td><td>20 cm</td></tr><tr><td>8 cm</td><td>2 cm</td><td>20 cm</td></tr><tr><td>7 cm</td><td>3 cm</td><td>20 cm</td></tr><tr><td>6 cm</td><td>4 cm</td><td>20 cm</td></tr><tr><td>5 cm</td><td>5 cm</td><td>20 cm (a square)</td></tr></table><p>Try it with a 20 cm loop of string pinned on squared paper.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can trace a boundary and calculate its perimeter. I will distinguish a length around a shape from the area inside it.</p>"
           ]
         }
       ],
@@ -108,11 +131,11 @@
         }
       ],
       "summary_points": [
-        "Perimeter = sum of all the side lengths.",
-        "A walk N, E, S, W that returns to the start traces the boundary.",
-        "Square: P = 4 × side. Rectangle: P = 2 × (length + width).",
-        "Use cm for small shapes and m for rooms and fields.",
-        "Different rectangles can share the same perimeter."
+        "I will remember: Perimeter = sum of all the side lengths.",
+        "I know that a walk N, E, S, W that returns to the start traces the boundary.",
+        "I will remember: Square: P = 4 × side. I will remember: Rectangle: P = 2 × (length + width).",
+        "I will use cm for small shapes and m for rooms and fields.",
+        "I will remember: Different rectangles can share the same perimeter."
       ],
       "exercises": [
         {
@@ -296,21 +319,17 @@
           "indicator_code": "B4.3.3.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Find the perimeter of a rectangle 15 m by 9 m and a square with side 11 cm, showing the formula. (b) List three different rectangles with whole-number sides that each have a perimeter of 16 cm. (c) Describe a walk around the boundary of a 4 m by 3 m rectangle using N, E, S, W.",
-          "options": [],
-          "answer": "(a) Rectangle: P = 2 × (15 + 9) = 48 m; square: P = 4 × 11 = 44 cm. (b) Length + width = 8: 7 × 1, 6 × 2, 5 × 3 (or 4 × 4 square). (c) e.g. 4 m north, 3 m east, 4 m south, 3 m west – back to the start; perimeter 14 m.",
-          "explanation": "Correct formulas and answers, three rectangles and a closed walk earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "What is the perimeter of a rectangle 15 m long and 9 m wide?",
+          "options": [
+            "24 m",
             "48 m",
-            "44 cm",
-            "7 × 1",
-            "6 × 2",
-            "5 × 3",
-            "north",
-            "14 m"
+            "135 m",
+            "39 m"
           ],
+          "answer": "48 m",
+          "explanation": "Perimeter = 2 × (length + width) = 2 × (15 + 9) = 2 × 24 = 48 m.",
+          "difficulty": "hard",
           "indicator_code": "B4.3.3.1.4"
         }
       ]
@@ -415,5 +434,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

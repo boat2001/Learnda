@@ -285,20 +285,17 @@
           "indicator_code": "JHS1.1.6.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write a short text (6 sentences) in French presenting your family: how many you are, your parents' names and jobs, your brothers and sisters, and one extended family member.",
-          "options": [],
-          "answer": "Example: Dans ma famille, nous sommes cinq. Mon père s'appelle M. Osei ; il est fermier. Ma mère s'appelle Mme Osei ; elle est couturière. J'ai un frère et une sœur. Je suis l'aîné. Ma grand-mère habite à Techiman.",
-          "explanation": "Use family vocabulary and correct possessives (mon/ma/mes).",
-          "difficulty": "hard",
-          "keywords": [
-            "ma famille",
-            "mon père",
-            "ma mère",
-            "frère",
-            "sœur",
-            "grand-mère"
+          "type": "multiple_choice",
+          "prompt": "Which sentence gives a parent's job?",
+          "options": [
+            "Mon père s'appelle M. Osei.",
+            "Mon père est fermier.",
+            "Nous sommes cinq.",
+            "J'ai un frère."
           ],
+          "answer": "Mon père est fermier.",
+          "explanation": "No article before a job after 'est': il est fermier.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.1.6.1.4"
         }
       ]

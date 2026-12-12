@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Perimeter and Area in cm and m",
-      "description": "Estimate perimeters with referents for centimetres and metres and compare them with measured values, calculate the perimeter of different shapes, and calculate the surface area of rectangles, squares and composite shapes.",
+      "description": "Our pretend school garden is 8 m long and 5 m wide. One team needs fencing; another needs grass to cover the ground. They are looking at the same rectangle, but they need different measurements.",
       "objectives": [
         "Estimate perimeter using referents for cm and m.",
         "Calculate actual perimeter and compare it with the estimate.",
@@ -62,9 +62,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Our pretend school garden is 8 m long and 5 m wide. One team needs fencing; another needs grass to cover the ground.</p>",
+            "<p>They are looking at the same rectangle, but they need different measurements.</p>"
+          ]
+        },
+        {
           "heading": "Estimating with referents",
           "paragraphs": [
             "<p><strong>Referents</strong> are familiar lengths: the width of your little finger ≈ 1 cm; a long stride ≈ 1 m; the height of a door ≈ 2 m.</p><p>Estimate the perimeter of a classroom door: height about 2 m, width about 1 m → perimeter ≈ $2 + 1 + 2 + 1 = 6$ m. Measured: 2.1 m and 0.9 m → $2 \\times (2.1 + 0.9) = 6$ m. The estimate was close.</p><p>Difference = actual − estimate. A good estimate is within a small amount of the real value.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Fencing follows the boundary: 8 + 5 + 8 + 5 = 26 m of perimeter. Grass covers the surface: 8 × 5 = 40 m² of area.</p>",
+            "<p>Now remove a 2 m by 3 m corner from the garden plan. The remaining area is 40 − 6 = 34 m².</p>",
+            "<p>To find its perimeter, trace every outside edge of the new shape; do not subtract an area from a length. Label a sketch and use matching units before calculating.</p>"
           ]
         },
         {
@@ -77,6 +94,14 @@
           "heading": "Calculating area",
           "paragraphs": [
             "<p><strong>Rectangle</strong>: $A = l \\times w$. <strong>Square</strong>: $A = s \\times s$.</p><p><strong>Composite shapes</strong>: split into rectangles, find each area, then add (or find the big rectangle and subtract the missing part).</p><p>The L-shape above: whole rectangle $10 \\times 8 = 80$ m², minus the corner $4 \\times 3 = 12$ m² → <strong>68 m²</strong>.</p><p>Example: A classroom floor is 9 m by 7 m. Area = 63 m². If each floor tile covers 1 m² and costs GH₵25, tiling costs GH₵1,575.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I will ask whether the problem concerns a boundary or a surface. My perimeter answer needs length units; my area answer needs square units.</p>",
+            "<p>I can estimate with a familiar measured length, then compare the estimate with a ruler or tape measurement.</p>"
           ]
         }
       ],
@@ -103,11 +128,11 @@
         }
       ],
       "summary_points": [
-        "Finger width ≈ 1 cm; stride ≈ 1 m.",
-        "Compare an estimate with the measured value to improve estimating.",
-        "P (square) = 4s; P (rectangle) = 2(l + w).",
-        "A (rectangle) = l × w; split composite shapes into rectangles.",
-        "Use the same unit for every side before calculating."
+        "I will remember: Finger width ≈ 1 cm. I will remember: stride ≈ 1 m.",
+        "I will compare an estimate with the measured value to improve estimating.",
+        "I will remember: P (square) = 4s. I will remember: P (rectangle) = 2(l + w).",
+        "I know that a (rectangle) = l × w. I will remember: split composite shapes into rectangles.",
+        "I will use the same unit for every side before calculating."
       ],
       "exercises": [
         {
@@ -289,20 +314,17 @@
           "indicator_code": "B5.3.2.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "A school garden is shaped like a rectangle 15 m by 10 m with a 5 m by 4 m square-cornered shed area removed from one corner. (a) Estimate how many strides it would take to walk round it. (b) Calculate the actual perimeter. (c) Calculate the area of the garden and the cost of grass at GH₵4 per m².",
-          "options": [],
-          "answer": "(a) About 50 strides (1 stride ≈ 1 m). (b) Removing a corner does not change the outside total: 2 × (15 + 10) = 50 m. (c) 15 × 10 = 150 m²; minus 5 × 4 = 20 m² → 130 m²; cost 130 × 4 = GH₵520.",
-          "explanation": "A sensible estimate, the correct perimeter, area and cost earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "50 strides",
-            "50 m",
-            "150",
-            "20",
+          "type": "multiple_choice",
+          "prompt": "A garden is a 15 m by 10 m rectangle with a 5 m by 4 m shed area taken from one corner. What is the area of the garden?",
+          "options": [
+            "150 m²",
+            "170 m²",
             "130 m²",
-            "GH₵520"
+            "50 m²"
           ],
+          "answer": "130 m²",
+          "explanation": "15 × 10 = 150 m². Take away the shed area 5 × 4 = 20 m²: 150 − 20 = 130 m².",
+          "difficulty": "hard",
           "indicator_code": "B5.3.2.1.3"
         }
       ]
@@ -407,5 +429,12 @@
         "time_limit_seconds": 45
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

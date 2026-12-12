@@ -291,21 +291,17 @@
           "indicator_code": "JHS3.4.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Using a battery, a switch, a resistor and an LED, describe circuits that show forward bias and reverse bias, stating what you would observe in each. (b) Explain why the resistor is necessary and calculate a suitable value for a 6 V battery and an LED needing 2 V at 0.02 A. (c) State one use each of a diode and a capacitor.",
-          "options": [],
-          "answer": "(a) Forward bias: connect the battery, switch, resistor and LED in series with the LED's anode (longer leg) towards the positive terminal; when the switch is closed the LED lights. Reverse bias: turn the LED round so the anode is towards the negative terminal; the LED does not light because almost no current flows. (b) The resistor limits the current; without it the LED would draw too much current and burn out. $R = (6 - 2) \\div 0.02 = 200$ Ω. (c) Diode: rectifying AC to DC in a charger (or reverse-polarity protection). Capacitor: smoothing DC, camera flash or a timing circuit.",
-          "explanation": "Correct circuits, observations, calculation and uses.",
-          "difficulty": "hard",
-          "keywords": [
-            "anode to positive",
-            "lights",
-            "reversed does not light",
-            "limit current",
-            "200 Ω",
-            "rectifier",
-            "smoothing"
+          "type": "multiple_choice",
+          "prompt": "When does an LED light up?",
+          "options": [
+            "When it is reverse biased",
+            "When it is forward biased",
+            "When it has no battery",
+            "Only when the switch is open"
           ],
+          "answer": "When it is forward biased",
+          "explanation": "The anode (longer leg) must face the positive terminal. A resistor limits current.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.4.2.2.1"
         }
       ]

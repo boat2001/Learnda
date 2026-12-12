@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Health and Safety in Using ICT Tools",
-      "description": "Recognise health hazards linked to computers and phones – eye strain, back pain, wrist injury, electric shock – and learn the correct sitting posture at a computer.",
+      "description": "After working on a story, Kojo notices a stiff neck. Ama’s feet do not reach the floor at the same desk. Comfortable ICT use needs adjustments for the learner, not one fixed pose for everyone.",
       "objectives": [
         "Name major health hazards linked to using ICT tools.",
         "Explain the causes of each hazard.",
@@ -57,9 +57,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>After working on a story, Kojo notices a stiff neck. Ama’s feet do not reach the floor at the same desk.</p>",
+            "<p>Comfortable ICT use needs adjustments for the learner, not one fixed pose for everyone.</p>"
+          ]
+        },
+        {
           "heading": "Health hazards from ICT tools",
           "paragraphs": [
             "<ul><li><strong>Eye strain</strong> – tired, dry, painful eyes from staring at a screen for long, poor lighting or glare.</li><li><strong>Headache</strong> – from screen glare and long hours.</li><li><strong>Back and neck pain</strong> – from slouching or a screen that is too low or too high.</li><li><strong>Repetitive Strain Injury (RSI)</strong> – pain in fingers, wrists and arms from typing or clicking for a long time without rest.</li><li><strong>Electric shock and fire</strong> – from damaged cables, overloaded sockets, liquids near computers.</li><li><strong>Hearing damage</strong> – loud earphones.</li><li><strong>Tripping</strong> over trailing cables; <strong>lack of exercise</strong> and poor sleep from too much screen time.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Arrange the screen, chair and keyboard with adult help so the body is supported and the screen is comfortable to view. Keep wrists in a relaxed, suitable position, reduce glare and take regular breaks that include looking away and moving.</p>",
+            "<p>Keep sound at a comfortable level and avoid prolonged loud headphone use. Tell an adult about persistent pain or discomfort.</p>",
+            "<p>Electrical damage, loose cables and liquids near devices are hazards; moving a wire or opening a device is not a learner’s repair task.</p>"
           ]
         },
         {
@@ -72,6 +89,14 @@
           "heading": "Healthy habits",
           "paragraphs": [
             "<ul><li>Follow the <strong>20-20-20 rule</strong>: every 20 minutes look at something 20 feet (about 6 metres) away for 20 seconds.</li><li>Take a short break every hour – stand, stretch, walk.</li><li>Reduce glare: use curtains or blinds and adjust brightness.</li><li>Keep drinks and food away from computers.</li><li>Report damaged cables; never overload sockets.</li><li>Keep earphone volume low.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I will pause and ask for an adjustment when equipment does not fit me. I can keep my work area clear and report damaged cables without touching them.</p>",
+            "<p>Finishing a task includes saving my work and giving my eyes and body a suitable break.</p>"
           ]
         }
       ],
@@ -102,10 +127,10 @@
         }
       ],
       "summary_points": [
-        "ICT hazards include eye strain, back pain, RSI, electric shock and hearing damage.",
-        "Sit upright with feet flat, elbows and knees at about 90°, wrists straight.",
-        "Keep the screen at eye level about an arm's length away.",
-        "Take breaks, follow the 20-20-20 rule and keep liquids away."
+        "I will remember: ICT hazards include eye strain, back pain, RSI, electric shock and hearing damage.",
+        "I will sit upright with feet flat, elbows and knees at about 90°, wrists straight.",
+        "I will keep the screen at eye level about an arm's length away.",
+        "I will take breaks, follow the 20-20-20 rule and keep liquids away."
       ],
       "exercises": [
         {
@@ -199,19 +224,17 @@
           "indicator_code": "B5.7.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name three health hazards associated with using ICT tools.",
-          "options": [],
-          "answer": "Eye strain, back and neck pain, repetitive strain injury, headache, electric shock, hearing damage, tripping over cables.",
-          "explanation": "Any three.",
-          "difficulty": "medium",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "Which is a health hazard of using ICT tools for too long?",
+          "options": [
+            "stronger eyesight",
+            "longer fingers",
             "eye strain",
-            "back pain",
-            "rsi",
-            "electric shock",
-            "headache"
+            "better posture"
           ],
+          "answer": "eye strain",
+          "explanation": "Long screen use can cause eye strain, back and neck pain and headaches. Take breaks and sit well.",
+          "difficulty": "medium",
           "indicator_code": "B5.7.1.1.1"
         },
         {
@@ -273,19 +296,17 @@
           "indicator_code": "B5.7.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Describe the proper sitting posture for using a computer. Mention at least four points.",
-          "options": [],
-          "answer": "Sit upright with your back against the chair; feet flat on the floor; knees and elbows at about 90 degrees; wrists straight; screen at or slightly below eye level about an arm's length away.",
-          "explanation": "Any four points.",
-          "difficulty": "hard",
-          "keywords": [
-            "upright",
-            "feet flat",
-            "90",
-            "wrists straight",
-            "eye level"
+          "type": "multiple_choice",
+          "prompt": "Which is the proper sitting posture for using a computer?",
+          "options": [
+            "Lying on the bed with the laptop resting on your stomach",
+            "Leaning close to the screen with your feet on the chair",
+            "Back upright, feet flat on the floor and the screen at eye level",
+            "Sitting sideways with the screen high above your head"
           ],
+          "answer": "Back upright, feet flat on the floor and the screen at eye level",
+          "explanation": "Sit upright, feet flat, knees and elbows near 90°, wrists straight and the screen about an arm's length away.",
+          "difficulty": "hard",
           "indicator_code": "B5.7.1.1.2"
         }
       ]
@@ -395,5 +416,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -293,24 +293,17 @@
           "indicator_code": "JHS1.2.3.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "You are creating a class fees record in Excel with columns: Name, Phone, Fees Paid, Date Paid. (a) Give three reasons for using a spreadsheet. (b) Explain cell reference, range and formula bar using examples from your sheet. (c) State the best data format for each column and explain why. (d) Describe how to add a merged, centred, shaded title and borders around the table.",
-          "options": [],
-          "answer": "(a) Fast and accurate calculations (e.g. total fees); automatic recalculation when payments change; easy sorting/filtering of names; charts; electronic storage and sharing. (b) Cell reference – address such as C3 (Fees Paid of the second pupil); range – group of cells such as C2:C31 (all fees); formula bar – shows the content or formula of the active cell, e.g. =SUM(C2:C31). (c) Name – General/Text; Phone – Text, so leading zeros (e.g. 024…) are kept; Fees Paid – Currency with GH₵, to show money clearly; Date Paid – Date, so dates display and sort correctly. (d) Insert a row at the top, type the title in A1, select A1:D1 → Home → Merge & Center; Fill Color for shading; bold/large font. Select the table range (e.g. A2:D31) → Home → Borders → All Borders (and Thick Outside Border).",
-          "explanation": "Accurate interface terms, formats and steps.",
-          "difficulty": "hard",
-          "keywords": [
-            "importance",
-            "cell reference",
-            "range",
-            "formula bar",
-            "Text for phone",
-            "Currency",
-            "Date",
-            "Merge & Center",
-            "Borders",
-            "Fill"
+          "type": "multiple_choice",
+          "prompt": "In Excel, what is B4?",
+          "options": [
+            "A formula",
+            "A range",
+            "A chart",
+            "A cell reference"
           ],
+          "answer": "A cell reference",
+          "explanation": "B4 names one cell (column B, row 4). B2:B10 is a range.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.2.3.1.4"
         }
       ]

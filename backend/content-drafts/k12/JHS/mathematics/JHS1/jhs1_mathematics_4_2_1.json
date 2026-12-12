@@ -302,19 +302,17 @@
           "indicator_code": "JHS1.4.2.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "A box holds 20 pens: 8 black, 7 blue and 5 red. One pen is picked at random. (a) Find the probability of a blue pen as a fraction, a decimal and a percentage. (b) Find the probability of a pen that is not red. (c) Describe the event \"picking a green pen\" and give its probability.",
-          "options": [],
-          "answer": "(a) $\\frac{7}{20} = 0.35 = 35\\%$. (b) $\\frac{15}{20} = \\frac{3}{4}$. (c) Impossible, because there are no green pens; its probability is 0.",
-          "explanation": "Count favourable outcomes and divide by 20; an event with no favourable outcomes has probability 0.",
-          "difficulty": "hard",
-          "keywords": [
-            "7/20",
-            "0.35",
-            "35%",
-            "3/4",
-            "impossible, 0"
+          "type": "multiple_choice",
+          "prompt": "A box has 8 black, 7 blue and 5 red pens. What is P(not red)?",
+          "options": [
+            "$\\frac{1}{4}$",
+            "$\\frac{7}{20}$",
+            "$\\frac{2}{5}$",
+            "$\\frac{3}{4}$"
           ],
+          "answer": "$\\frac{3}{4}$",
+          "explanation": "15 of the 20 pens are not red: 15/20 = 3/4. P(blue) = 7/20 = 35%.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.4.2.1.3"
         }
       ]

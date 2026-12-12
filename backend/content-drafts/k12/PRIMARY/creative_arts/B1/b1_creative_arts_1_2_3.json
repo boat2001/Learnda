@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Visual Arts: Creating Artworks",
-      "description": "Use your imagination and the tools and materials around you to create artworks about your community's culture, its surroundings, and issues that matter today.",
+      "description": "Kojo’s sketch is ready. Now he can turn the idea into an artwork, one step at a time. His picture need not look exactly like anyone else’s.",
       "objectives": [
         "Create an artwork from imagination about your community's culture.",
         "Create an artwork that shows natural or man-made surroundings.",
@@ -57,9 +57,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo’s sketch is ready. Now he can turn the idea into an artwork, one step at a time.</p>",
+            "<p>His picture need not look exactly like anyone else’s.</p>"
+          ]
+        },
+        {
           "heading": "Ways of making art",
           "paragraphs": [
             "<ul><li><strong>Drawing</strong> – with pencil, crayon or charcoal.</li><li><strong>Painting</strong> – with brushes, fingers or sponges.</li><li><strong>Modelling</strong> – shaping clay or paper into objects.</li><li><strong>Printing</strong> – pressing leaves, cut yam or cassava stamps dipped in paint.</li><li><strong>Collage</strong> – sticking paper, seeds, cloth on a surface.</li><li><strong>Weaving</strong> – crossing paper strips or straws.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Start with the main shapes. Add smaller details after them.</p>",
+            "<p>If making a collage, place paper pieces before sticking them down so you can change the plan. Look back at your idea and choose what helps tell it.</p>",
+            "<p>Ask a grown-up for help with cutting and use child-safe materials.</p>"
           ]
         },
         {
@@ -72,6 +89,14 @@
           "heading": "Working well",
           "paragraphs": [
             "<p>Follow your plan, work <strong>neatly</strong>, use tools <strong>safely</strong> (carry scissors pointing down), share materials, and clean up afterwards. Give your artwork a <strong>title</strong> and sign your name.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a picture of a familiar place. Pause to notice one choice you made, such as a colour or shape.</p>",
+            "<p>Share what your work shows instead of judging it only as pretty.</p>"
           ]
         }
       ],
@@ -263,19 +288,17 @@
           "indicator_code": "B1.1.2.3.2"
         },
         {
-          "type": "theory",
-          "prompt": "Describe an artwork you could make about a problem in your community. Say what method and materials you would use.",
-          "options": [],
-          "answer": "E.g. I would draw and paint a poster showing children putting rubbish in a bin, with the words 'Keep our town clean'. I would use paper, crayons and paint.",
-          "explanation": "Marks for the issue, method and materials.",
-          "difficulty": "hard",
-          "keywords": [
-            "poster",
-            "drawing",
-            "paint",
-            "message",
-            "clean"
+          "type": "multiple_choice",
+          "prompt": "Which artwork helps solve a problem in your town?",
+          "options": [
+            "A drawing of your favourite toy",
+            "A picture of a big red ball",
+            "A painting of the moon",
+            "A poster saying 'Keep our town clean'"
           ],
+          "answer": "A poster saying 'Keep our town clean'",
+          "explanation": "A poster can tell people to stop littering.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.3.3"
         }
       ]
@@ -362,5 +385,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

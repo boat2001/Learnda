@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Using Electricity",
-      "description": "Learn why electricity is important and name household appliances that need electricity to work.",
+      "description": "At night, Kojo’s carer switches on a lamp. Light fills the room. Electricity is useful, but it is not something to explore with our fingers.",
       "objectives": [
         "Explain why electricity is useful.",
         "Name household appliances that use electricity.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>At night, Kojo’s carer switches on a lamp. Light fills the room.</p>",
+            "<p>Electricity is useful, but it is not something to explore with our fingers.</p>"
+          ]
+        },
+        {
           "heading": "Why electricity matters",
           "paragraphs": [
             "<p><strong>Electricity</strong> gives us light at night, helps us cook, keeps food cold, and lets us watch TV and charge phones.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Electricity can make a lamp shine or a fan turn. A wall socket supplies electricity to suitable devices.</p>",
+            "<p>We use switches and plugs only as a trusted adult directs. Keep fingers, metal objects and water away from sockets.</p>",
+            "<p>A damaged wire is a reason to stop and tell an adult, not to touch it.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "When the light goes off",
           "paragraphs": [
             "<p>During a power cut (“dumsor”), appliances stop working. We may use torches, lanterns or candles instead.</p><p>Remember to switch off appliances you are not using to save electricity.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Find a picture of an electrical device. Tell what it does.</p>",
+            "<p>Point out a safe rule using the picture; do not open plugs, sockets or devices.</p>"
           ]
         }
       ],
@@ -281,17 +306,17 @@
           "indicator_code": "B1.4.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name three appliances in your home or school that use electricity and say what each does.",
-          "options": [],
-          "answer": "Bulb gives light; fan cools the room; fridge keeps food cold.",
-          "explanation": "Three appliances with uses.",
-          "difficulty": "hard",
-          "keywords": [
-            "bulb",
-            "fan",
-            "fridge"
+          "type": "multiple_choice",
+          "prompt": "What does a fridge do?",
+          "options": [
+            "Gives light",
+            "Cools the room",
+            "Keeps food cold",
+            "Cooks food"
           ],
+          "answer": "Keeps food cold",
+          "explanation": "A bulb gives light, a fan cools the room, a fridge keeps food cold.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.2.1.1"
         }
       ]
@@ -387,5 +412,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Living and Non-Living Things",
-      "description": "Name plants and animals in your area, learn that living things need food, water and air, and tell living things from non-living things.",
+      "description": "Kojo sees a plant beside his toy car. The car moves when he pushes it, but the plant stays in its pot. Does moving always mean something is living?",
       "objectives": [
         "Name common plants and animals in your community.",
         "State the three basic needs of living things.",
@@ -57,9 +57,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees a plant beside his toy car. The car moves when he pushes it, but the plant stays in its pot.</p>",
+            "<p>Does moving always mean something is living?</p>"
+          ]
+        },
+        {
           "heading": "Plants and animals near us",
           "paragraphs": [
             "<p><strong>Plants</strong>: mango tree, cassava, plantain, grass, cocoa, palm tree.</p><p><strong>Animals</strong>: goat, hen, dog, cat, lizard, bird, fish.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The plant grows and needs water and air. It is living.</p>",
+            "<p>The toy car does not grow or need food. It is non-living, even when it moves.</p>",
+            "<p>Use several clues together: living things grow and have needs. A plant does not need to walk to be living.</p>"
           ]
         },
         {
@@ -72,6 +89,14 @@
           "heading": "Living or non-living?",
           "paragraphs": [
             "<p>Living things <strong>grow</strong>, <strong>move</strong>, <strong>feed</strong>, <strong>breathe</strong> and <strong>produce young ones</strong>.</p><p>Non-living things, like a stone, a cup or a chair, do not do these things.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Go back to the toy car and plant. Explain why movement alone is not enough to sort them.</p>",
+            "<p>Find another living thing with a grown-up without touching an unknown animal.</p>"
           ]
         }
       ],
@@ -281,17 +306,17 @@
           "indicator_code": "B1.1.1.2.3"
         },
         {
-          "type": "theory",
-          "prompt": "Give two differences between a goat and a stone.",
-          "options": [],
-          "answer": "A goat grows and a stone does not. A goat eats and breathes; a stone does not.",
-          "explanation": "Two life processes.",
-          "difficulty": "hard",
-          "keywords": [
-            "grows",
-            "eats",
-            "breathes"
+          "type": "multiple_choice",
+          "prompt": "How is a goat different from a stone?",
+          "options": [
+            "A stone eats grass",
+            "A goat grows; a stone does not",
+            "A stone breathes air",
+            "A goat never moves"
           ],
+          "answer": "A goat grows; a stone does not",
+          "explanation": "Living things grow, eat and breathe. Stones do not.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.1.2.3"
         }
       ]
@@ -387,5 +412,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

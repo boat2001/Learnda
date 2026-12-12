@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Listening to a Story: The Clever Hen",
-      "description": "Listen to a short Twi story, say what it is about, answer questions and explain some key words.",
+      "description": "The hen calls her chicks under her wings when a hawk arrives. Listening for the problem and response helps Kojo follow the tale.",
       "objectives": [
         "Say what the story is about.",
         "Answer questions about the story.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>The hen calls her chicks under her wings when a hawk arrives. Listening for the problem and response helps Kojo follow the tale.</p>"
+          ]
+        },
+        {
           "heading": "The story: Akokɔ Nyansafoɔ",
           "paragraphs": [
             "<p><em>Akokɔbedeɛ bi ne ne mma tenaa afuo bi ho.</em> (A hen and her chicks lived near a farm.)<br><em>Da bi, akroma bi baeɛ sɛ ɔrebɛfa ne mma no baako.</em> (One day, a hawk came to take one of her chicks.)<br><em>Akokɔbedeɛ no teaam sɛ: “Mma, mo nyinaa mmra me ntaban ase!”</em> (The hen shouted: “Children, all of you come under my wings!”)<br><em>Mma no tuu mmirika kɔhyɛɛ ne ntaban ase.</em> (The chicks ran under her wings.)<br><em>Akroma no anhunu ɔbaako mpo, enti ɔtuu kɔeɛ.</em> (The hawk did not see even one, so it flew away.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>First hear the story in full. Then identify the danger, the hen’s action and the outcome.</p>",
+            "<p>Match names such as hen and hawk to the teacher’s pictures and spoken words. Answer from the text rather than add a new ending.</p>",
+            "<p>Use animal pictures rather than trying to recreate danger with real animals.</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "Key words",
           "paragraphs": [
             "<ul><li><em>akokɔbedeɛ</em> – mother hen</li><li><em>akroma</em> – hawk</li><li><em>ntaban</em> – wings</li><li><em>teaam</em> – shouted</li><li><em>tuu kɔeɛ</em> – flew away</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain how the hen responds in the taught story. I can point to the line or event that supports my answer.</p>"
           ]
         }
       ],
@@ -97,10 +120,10 @@
         }
       ],
       "summary_points": [
-        "The story is about a hen protecting her chicks.",
-        "A hawk (akroma) came to take a chick.",
-        "The chicks hid under her wings (ntaban).",
-        "The hawk flew away with nothing."
+        "I know that the story is about a hen protecting her chicks.",
+        "I know that a hawk (akroma) came to take a chick.",
+        "I know that the chicks hid under her wings (ntaban).",
+        "I know that the hawk flew away with nothing."
       ],
       "exercises": [
         {
@@ -269,16 +292,17 @@
           "indicator_code": "B2.1.8.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Explain the words “akroma” and “ntaban” and use one in a sentence.",
-          "options": [],
-          "answer": "Akroma means hawk; ntaban means wings. Akokɔ no de ne ntaban kataa ne mma so. (The hen covered her chicks with her wings.)",
-          "explanation": "Meanings and a sentence.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "What does “ntaban” mean?",
+          "options": [
             "hawk",
-            "wings"
+            "chicks",
+            "wings",
+            "feathers"
           ],
+          "answer": "wings",
+          "explanation": "ntaban = wings; akroma = hawk.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.8.1.2"
         }
       ]
@@ -374,5 +398,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -299,18 +299,17 @@
           "indicator_code": "JHS2.2.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "A water vendor's tank holds 500 litres. She sells 40 litres every hour, so the volume left is $V = 500 - 40t$ after $t$ hours. (a) Make a table of $V$ for $t = 0, 1, 2, 3, 4$. (b) What do the gradient and intercept mean? (c) After how many hours is the tank empty?",
-          "options": [],
-          "answer": "(a) 500, 460, 420, 380, 340. (b) The gradient −40 means the volume falls by 40 litres each hour; the intercept 500 is the starting volume. (c) $500 - 40t = 0$ gives $t = 12.5$ hours.",
-          "explanation": "Substitute values; interpret $m$ and $c$; solve $V = 0$.",
-          "difficulty": "hard",
-          "keywords": [
-            "500, 460, 420, 380, 340",
-            "−40 per hour",
-            "500 litres at start",
-            "12.5 hours"
+          "type": "multiple_choice",
+          "prompt": "A tank's volume is $V = 500 - 40t$. After how many hours is it empty?",
+          "options": [
+            "12.5",
+            "10",
+            "460",
+            "540"
           ],
+          "answer": "12.5",
+          "explanation": "500 − 40t = 0 gives t = 12.5. The gradient −40 is litres sold per hour.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.2.1.1.3"
         }
       ]

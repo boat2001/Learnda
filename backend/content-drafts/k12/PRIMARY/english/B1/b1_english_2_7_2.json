@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Characters and Events in Stories",
-      "description": "Learn what a story is and its parts – beginning, middle and end – describe characters and what they do, link the story to your own life, and use the cover to predict before you read.",
+      "description": "Ama and a goat appear in a tiny story. The people or animals in it are the characters. What they do makes the events.",
       "objectives": [
         "Say what a story is for and what it has (characters, place, events).",
         "Describe characters and their actions.",
@@ -63,9 +63,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama and a goat appear in a tiny story. The people or animals in it are the characters.</p>",
+            "<p>What they do makes the events.</p>"
+          ]
+        },
+        {
           "heading": "What is a story?",
           "paragraphs": [
             "<p>A <strong>story</strong> (narrative) tells what happened to <strong>characters</strong> in a <strong>place</strong> (setting). Stories entertain us and often teach a lesson. A story has a <strong>beginning</strong>, a <strong>middle</strong> and an <strong>end</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Listen: \"Ama sees a goat by an open gate. She tells her carer.</p>",
+            "<p>The carer shuts the gate.\" Ama, the goat and the carer are characters.</p>",
+            "<p>Seeing, telling and shutting are events. A character is who takes part; an event is something that happens.</p>"
           ]
         },
         {
@@ -84,6 +101,14 @@
           "heading": "Characters and my life",
           "paragraphs": [
             "<ul><li><strong>Ananse</strong> – greedy and tricky; he hid soup in his hat.</li><li><strong>Grandma Tortoise</strong> – kind and forgiving; she cooked and shared.</li></ul><p><em>Connection: Once I took my brother's biscuit without asking. I felt bad and said sorry, just like Ananse.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw one character from the gate story. Then say one thing that happens.</p>",
+            "<p>Keep the story’s details separate from anything you imagine adding.</p>"
           ]
         }
       ],
@@ -283,17 +308,17 @@
           "indicator_code": "B1.2.7.2.6"
         },
         {
-          "type": "theory",
-          "prompt": "Say one thing that happens in the beginning, the middle and the end of the story.",
-          "options": [],
-          "answer": "Beginning: Grandma Tortoise cooked soup. Middle: Ananse hid soup in his hat and got burned. End: Ananse said sorry and everyone shared the soup.",
-          "explanation": "One mark per part.",
-          "difficulty": "hard",
-          "keywords": [
-            "beginning",
-            "middle",
-            "end"
+          "type": "multiple_choice",
+          "prompt": "How does the Ananse soup story end?",
+          "options": [
+            "Grandma Tortoise cooked a big pot of soup.",
+            "Ananse quickly hid some soup in his hat.",
+            "Ananse said sorry and everyone shared the soup.",
+            "The hot soup burned Ananse on his head."
           ],
+          "answer": "Ananse said sorry and everyone shared the soup.",
+          "explanation": "Beginning: soup cooked. Middle: Ananse hid soup and got burned. End: he said sorry.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.7.2.6"
         }
       ]
@@ -380,5 +405,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

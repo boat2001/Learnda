@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Me, My Family and My Classmates",
-      "description": "Say your name, age and home town in Twi, talk about the members of your family, and describe your classmates.",
+      "description": "A new classmate wants to know Ama’s name. One short sentence can open a friendship without sharing every private detail.",
       "objectives": [
         "Introduce yourself in Twi.",
         "Name family members in Twi.",
@@ -61,9 +61,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A new classmate wants to know Ama’s name. One short sentence can open a friendship without sharing every private detail.</p>"
+          ]
+        },
+        {
           "heading": "Talking about myself",
           "paragraphs": [
             "<p><em>Me din de Ama.</em> (My name is Ama.)<br><em>Midi mfeɛ nsia.</em> (I am six years old.)<br><em>Mete Kumasi.</em> (I live in Kumasi.)<br><em>Meyɛ ɔbaa.</em> (I am a girl/female.) – a boy says <em>Meyɛ ɔbarima.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Me din de Ama means my name is Ama. Hear the model, then replace Ama with your first name with a teacher’s help.</p>",
+            "<p>Start with one complete sentence. Next, use a family word already taught, such as nana for grandparent.</p>",
+            "<p>Families differ; choose a real example that fits your life.</p>"
           ]
         },
         {
@@ -76,6 +92,14 @@
           "heading": "My classmates",
           "paragraphs": [
             "<p><em>Kwame yɛ me yɔnko.</em> (Kwame is my friend.)<br><em>Ɔyɛ tenten.</em> (He is tall.)<br><em>Esi yɛ ketewa.</em> (Esi is small.)<br><em>Ɔpɛ bɔɔl.</em> (He/She likes football.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Introduce yourself to a familiar partner. Share a first name or interest you are comfortable sharing.</p>",
+            "<p>Do not give an address or private contact details.</p>"
           ]
         }
       ],
@@ -248,17 +272,17 @@
           "indicator_code": "B1.1.7.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write two Twi sentences about your family.",
-          "options": [],
-          "answer": "Me maame din de Akosua. Me nuabarima din de Kofi.",
-          "explanation": "Two correct family sentences.",
-          "difficulty": "medium",
-          "keywords": [
-            "maame",
-            "papa",
-            "din de"
+          "type": "multiple_choice",
+          "prompt": "“Me maame din de Akosua.” What does it mean?",
+          "options": [
+            "My father's name is Akosua.",
+            "My sister is called Akosua.",
+            "My mother's name is Akosua.",
+            "My teacher is Akosua."
           ],
+          "answer": "My mother's name is Akosua.",
+          "explanation": "maame = mother; din = name.",
+          "difficulty": "medium",
           "indicator_code": "B1.1.7.1.2"
         },
         {
@@ -397,5 +421,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

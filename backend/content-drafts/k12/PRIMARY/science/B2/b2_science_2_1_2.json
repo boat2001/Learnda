@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Sources of Light",
-      "description": "Name natural and man-made sources of light, such as the sun, stars, fire, lamps, torches and bulbs.",
+      "description": "A torch shines in a dim room. A mirror looks bright when the torch points at it. One gives light; the other sends some light back.",
       "objectives": [
         "Name natural sources of light.",
         "Name man-made sources of light.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A torch shines in a dim room. A mirror looks bright when the torch points at it.</p>",
+            "<p>One gives light; the other sends some light back.</p>"
+          ]
+        },
+        {
           "heading": "Natural sources",
           "paragraphs": [
             "<p>Natural light sources are not made by people: the <strong>sun</strong>, <strong>stars</strong>, <strong>lightning</strong>, <strong>fire</strong> from a bush and <strong>fireflies</strong>.</p><p>The sun is the most important natural light source.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A source gives out light, like the Sun or a switched-on torch. A mirror reflects light from a source.</p>",
+            "<p>The Moon also reflects sunlight rather than making its own light like the Sun. Ask where the light first comes from when sorting pictures.</p>",
+            "<p>Something bright is not always a source.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "The moon",
           "paragraphs": [
             "<p>The moon looks bright at night but it does <strong>not</strong> make its own light. It reflects light from the sun, like a mirror.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Sort pictures of the Sun, a torch and a mirror. Explain your choices.</p>",
+            "<p>Never look straight at the Sun or shine a bright torch into anyone’s eyes.</p>"
           ]
         }
       ],
@@ -96,10 +121,10 @@
         }
       ],
       "summary_points": [
-        "Light sources give out light.",
-        "The sun, stars and lightning are natural sources.",
-        "Bulbs, torches and candles are man-made.",
-        "The moon reflects sunlight."
+        "I know that light sources give out light.",
+        "I know that the sun, stars and lightning are natural sources.",
+        "I will remember: Bulbs, torches and candles are man-made.",
+        "I know that the moon reflects sunlight."
       ],
       "exercises": [
         {
@@ -281,18 +306,17 @@
           "indicator_code": "B2.2.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two natural and two man-made sources of light.",
-          "options": [],
-          "answer": "Natural: sun, stars. Man-made: bulb, torch.",
-          "explanation": "Two of each.",
-          "difficulty": "hard",
-          "keywords": [
-            "sun",
-            "stars",
-            "bulb",
-            "torch"
+          "type": "multiple_choice",
+          "prompt": "Which is a natural source of light?",
+          "options": [
+            "A torch",
+            "The sun",
+            "A bulb",
+            "A candle"
           ],
+          "answer": "The sun",
+          "explanation": "The sun and stars are natural. Bulbs and torches are man-made.",
+          "difficulty": "hard",
           "indicator_code": "B2.2.1.2.1"
         }
       ]
@@ -388,5 +412,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

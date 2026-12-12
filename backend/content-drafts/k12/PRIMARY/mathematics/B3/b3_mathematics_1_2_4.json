@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Estimating Sums and Differences",
-      "description": "Use personal and standard strategies to add and subtract within 1000, estimate answers by rounding, and see that the order of adding does not change the total.",
+      "description": "Esi sees 198 + 304 and wants a rough idea before calculating exactly. An estimate gives her a useful check.",
       "objectives": [
         "Add within 1000 using your own strategies, such as adding hundreds first.",
         "Choose a personal or standard strategy to solve addition and subtraction problems.",
@@ -63,9 +63,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi sees 198 + 304 and wants a rough idea before calculating exactly. An estimate gives her a useful check.</p>"
+          ]
+        },
+        {
           "heading": "Personal strategies",
           "paragraphs": [
             "<p>345 + 238: hundreds 300 + 200 = 500, tens 40 + 30 = 70, ones 5 + 8 = 13. Total 500 + 70 + 13 = <strong>583</strong>.</p><p>Or jump on a number line: 345 + 200 = 545, + 30 = 575, + 8 = 583.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Round 198 to 200 and 304 to 300. Then 200 + 300 = 500, so the exact total should be near 500.</p>",
+            "<p>It is 502. The estimate is not an exact answer, but it would warn us that 52 or 5,020 is unlikely.</p>",
+            "<p>Use the rounding rule taught for the task.</p>"
           ]
         },
         {
@@ -84,6 +100,13 @@
           "heading": "Order does not matter in adding",
           "paragraphs": [
             "<p><strong>Commutative property</strong>: 250 + 175 = 175 + 250. Both are 425.</p><p>This does not work for subtraction: 9 − 4 ≠ 4 − 9.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can label an estimate as approximate. I will use it to check the size of an exact answer rather than pretend the two are identical.</p>"
           ]
         }
       ],
@@ -110,10 +133,10 @@
         }
       ],
       "summary_points": [
-        "Add hundreds, tens and ones separately or jump on a number line.",
-        "Choose a method that fits the numbers.",
-        "Round to estimate and check answers.",
-        "a + b = b + a, but subtraction order matters."
+        "I will add hundreds, tens and ones separately or jump on a number line.",
+        "I will choose a method that fits the numbers.",
+        "I will remember: Round to estimate and check answers.",
+        "I know that a + b = b + a, but subtraction order matters."
       ],
       "exercises": [
         {
@@ -297,17 +320,17 @@
           "indicator_code": "B3.1.2.4.4"
         },
         {
-          "type": "theory",
-          "prompt": "Show that 160 + 75 and 75 + 160 give the same answer. Does this work for 160 − 75 and 75 − 160?",
-          "options": [],
-          "answer": "Both additions give 235. For subtraction, 160 − 75 = 85 but 75 − 160 is not 85, so order matters for subtraction.",
-          "explanation": "Addition is commutative; subtraction is not.",
-          "difficulty": "hard",
-          "keywords": [
-            "235",
-            "order",
-            "subtraction"
+          "type": "multiple_choice",
+          "prompt": "160 + 75 = 75 + 160. Does order work the same way for subtraction?",
+          "options": [
+            "Yes, 160 − 75 = 75 − 160",
+            "Yes, both give 85",
+            "No, order matters for subtraction",
+            "Only for even numbers"
           ],
+          "answer": "No, order matters for subtraction",
+          "explanation": "Both additions give 235, but 160 − 75 = 85 and 75 − 160 is not 85.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.2.4.4"
         }
       ]
@@ -398,5 +421,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Being a Responsible Citizen",
-      "description": "A citizen belongs to a country. Learn the qualities of a responsible citizen – honesty, obedience, hard work, respect and care for the community.",
+      "description": "A book is left on the floor where someone might trip. Ama puts it on the shelf with permission. A small action can care for a shared place.",
       "objectives": [
         "Explain who a citizen is.",
         "Mention the characteristics of a responsible citizen.",
@@ -51,9 +51,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A book is left on the floor where someone might trip. Ama puts it on the shelf with permission.</p>",
+            "<p>A small action can care for a shared place.</p>"
+          ]
+        },
+        {
           "heading": "Who is a citizen?",
           "paragraphs": [
             "<p>A <strong>citizen</strong> is a person who belongs to a country. If you were born in Ghana to Ghanaian parents, you are a <strong>citizen of Ghana</strong>. Citizens love their country and help it to grow.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A responsible action considers other people and shared things. At school, taking turns and putting materials away can help everyone.</p>",
+            "<p>At home, choose safe tasks suited to your age. Responsibility does not mean handling dangerous tools or keeping an unsafe secret.</p>",
+            "<p>Adults remain responsible for protecting children.</p>"
           ]
         },
         {
@@ -66,6 +83,14 @@
           "heading": "Adwoa the good citizen",
           "paragraphs": [
             "<p>Adwoa comes to school on time. She puts litter in the bin, closes the tap after drinking, and helps a younger pupil who has fallen. She returns a pen she found to its owner. Adwoa is a <strong>responsible citizen</strong>!</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose one safe helpful action. Explain who it helps and how.</p>",
+            "<p>Ask for support if you cannot do it alone.</p>"
           ]
         }
       ],
@@ -257,19 +282,17 @@
           "indicator_code": "B1.4.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write three things you can do to be a responsible citizen in school.",
-          "options": [],
-          "answer": "E.g. Come to school on time, put litter in the bin, and respect my teachers.",
-          "explanation": "One mark per responsible action.",
-          "difficulty": "hard",
-          "keywords": [
-            "honest",
-            "punctual",
-            "clean",
-            "respect",
-            "obey"
+          "type": "multiple_choice",
+          "prompt": "Which shows a responsible citizen in school?",
+          "options": [
+            "Coming to school late",
+            "Writing on the walls",
+            "Breaking chairs",
+            "Putting litter in the bin"
           ],
+          "answer": "Putting litter in the bin",
+          "explanation": "Being on time, keeping the school clean and respecting teachers are responsible acts.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.1.1.1"
         }
       ]
@@ -356,5 +379,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

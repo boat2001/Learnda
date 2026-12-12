@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Equal and Not Equal",
-      "description": "Use = and ≠ to check whether two sides of a number sentence have the same value, and find missing numbers in sums up to 100.",
+      "description": "Ama puts 4 shells in one row and 4 in another. One row is spread out farther. The rows look different, but their amounts can still be equal.",
       "objectives": [
         "Explain the meaning of = and ≠.",
         "Decide whether two number expressions are equal.",
@@ -51,9 +51,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama puts 4 shells in one row and 4 in another. One row is spread out farther.</p>",
+            "<p>The rows look different, but their amounts can still be equal.</p>"
+          ]
+        },
+        {
           "heading": "Two signs",
           "paragraphs": [
             "<p><strong>=</strong> means “is equal to”: both sides have the same value.</p><p><strong>≠</strong> means “is not equal to”: the sides have different values.</p><p>20 + 30 = 50. 20 + 30 ≠ 60.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Pair the shells: each has one partner and none is left over. We write 4 = 4.</p>",
+            "<p>Add one shell to the second row. Now 4 and 5 are not equal: 4 ≠ 5.</p>",
+            "<p>The sign compares the amounts on both sides. In 3 + 2 = 5, both sides have a value of 5.</p>"
           ]
         },
         {
@@ -66,6 +83,13 @@
           "heading": "Missing numbers",
           "paragraphs": [
             "<p>30 + __ = 70: the missing number is 40.</p><p>45 + 15 = 50 + __: the left side is 60, so the missing number is <strong>10</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use drawings to make an equal pair of groups, then change one group. Choose = or ≠ and explain your choice by counting, not by judging the space the drawings fill.</p>"
           ]
         }
       ],
@@ -88,10 +112,10 @@
         }
       ],
       "summary_points": [
-        "= means both sides have the same value.",
-        "≠ means the values are different.",
-        "Work out each side before deciding.",
-        "Find a missing number by making both sides balance."
+        "I will remember: = means both sides have the same value.",
+        "I will remember: ≠ means the values are different.",
+        "I will work out each side before deciding.",
+        "I will find a missing number by making both sides balance."
       ],
       "exercises": [
         {
@@ -271,17 +295,17 @@
           "indicator_code": "B2.1.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Kojo says 47 + 3 = 60 − 10. Is he right? Explain.",
-          "options": [],
-          "answer": "Yes. 47 + 3 = 50 and 60 − 10 = 50, so both sides are equal.",
-          "explanation": "Work out both sides.",
-          "difficulty": "hard",
-          "keywords": [
-            "50",
-            "equal",
-            "both"
+          "type": "multiple_choice",
+          "prompt": "Kojo says 47 + 3 = 60 − 10. Is he right?",
+          "options": [
+            "Yes, both sides are 50",
+            "No, 47 + 3 is 51",
+            "No, 60 − 10 is 40",
+            "No, the sides are different"
           ],
+          "answer": "Yes, both sides are 50",
+          "explanation": "47 + 3 = 50 and 60 − 10 = 50.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.2.2.1"
         }
       ]
@@ -372,5 +396,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

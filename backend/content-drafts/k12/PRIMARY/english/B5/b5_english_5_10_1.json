@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Spelling with Phonics Knowledge",
-      "description": "Use phonics knowledge – sound–letter patterns, syllables, digraphs, vowel teams, soft c and g, silent letters and suffix rules – to spell words correctly.",
+      "description": "Kojo can say hopping but writes hoping. One letter changes the vowel pattern and the word. Spelling checks should connect sound, word parts and meaning.",
       "objectives": [
         "Break words into syllables and spell each part.",
         "Choose the right spelling for vowel sounds and digraphs.",
@@ -56,9 +56,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo can say hopping but writes hoping. One letter changes the vowel pattern and the word.</p>",
+            "<p>Spelling checks should connect sound, word parts and meaning.</p>"
+          ]
+        },
+        {
           "heading": "Syllables and sound patterns",
           "paragraphs": [
             "<p>Long words are easier to spell in <strong>syllables</strong>: <em>tem-per-a-ture, in-for-ma-tion, re-mem-ber</em>.</p><p>Spell each sound with a pattern you know:</p><ul><li>/eɪ/: <em>a-e (game), ai (rain), ay (day)</em></li><li>/iː/: <em>ee (tree), ea (beach), e-e (theme)</em></li><li>/aɪ/: <em>i-e (time), igh (night), y (cry)</em></li><li>/əʊ/: <em>o-e (home), oa (boat), ow (snow)</em></li><li>/ʃ/ at the end of long words: <em>-tion (station), -sion (television), -cian (musician)</em></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Compare hop → hopping with hope → hoping. In these examples, hop doubles its final consonant before -ing, while hope drops the final silent e.</p>",
+            "<p>For a longer unfamiliar word, segment the sounds, identify known spelling patterns and consider its base and ending. English has exceptions, so confirm uncertain forms in a suitable dictionary.</p>",
+            "<p>Silent letters, as in knee, show why simply counting sounds does not tell the number of written letters. Read the completed sentence to check that the chosen word means what you intend.</p>"
           ]
         },
         {
@@ -71,6 +88,14 @@
           "heading": "Adding suffixes",
           "paragraphs": [
             "<table><tr><th>Rule</th><th>Examples</th></tr><tr><td>Drop final e before a vowel suffix</td><td>make → making, hope → hoped, use → usable</td></tr><tr><td>Keep e before a consonant suffix</td><td>hope → hopeful, care → careless</td></tr><tr><td>Consonant + y → i (except before -ing)</td><td>carry → carried, happy → happiness; carry → carrying</td></tr><tr><td>Double the final consonant (short vowel, one-syllable)</td><td>run → running, stop → stopped, big → bigger</td></tr><tr><td>Just add</td><td>help → helped, play → played</td></tr></table><p><em>Strategy: Say it, break it, spell it, check it.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a taught spelling pattern and practise useful exceptions. I will check a word in context rather than trust that a familiar-looking spelling is correct.</p>",
+            "<p>My own corrected examples can form a helpful personal spelling list.</p>"
           ]
         }
       ],
@@ -97,11 +122,11 @@
         }
       ],
       "summary_points": [
-        "Spell long words syllable by syllable.",
-        "Choose vowel patterns: ai/ay, ee/ea, igh, oa/ow.",
-        "Learn soft c/g, -dge, -tch and silent letters.",
-        "Drop e, change y to i, or double consonants when adding suffixes.",
-        "Say it, break it, spell it, check it."
+        "I will spell long words syllable by syllable.",
+        "I will choose vowel patterns: ai/ay, ee/ea, igh, oa/ow.",
+        "I will learn soft c/g, -dge, -tch and silent letters.",
+        "I will remember: Drop e, change y to i, or double consonants when adding suffixes.",
+        "I will say it, break it, spell it, check it."
       ],
       "exercises": [
         {
@@ -285,21 +310,17 @@
           "indicator_code": "B5.5.10.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain three suffix spelling rules with two examples each. (b) Write four words with silent letters and underline the silent letter. (c) Break these into syllables and spell them: information, remember, beautiful. (d) Explain when to use -dge and -ge, with examples.",
-          "options": [],
-          "answer": "(a) Drop final e before a vowel suffix (make → making, use → using); change consonant + y to i except before -ing (happy → happiness, cry → cried); double the final consonant after a short vowel in one-syllable words (big → bigger, hop → hopping). (b) e.g. knee (k), write (w), lamb (b), castle (t). (c) in-for-ma-tion; re-mem-ber; beau-ti-ful. (d) -dge comes right after a short vowel (badge, bridge, hedge); -ge comes after a long vowel or a consonant (cage, huge, large).",
-          "explanation": "Rules with examples, silent letters, syllable breakdowns and the -dge rule earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "drop e",
-            "y to i",
-            "double",
-            "silent",
-            "in-for-ma-tion",
-            "short vowel",
-            "-dge"
+          "type": "multiple_choice",
+          "prompt": "Which word has a silent letter?",
+          "options": [
+            "nest",
+            "neat",
+            "name",
+            "knee"
           ],
+          "answer": "knee",
+          "explanation": "The k in 'knee' is silent. Write (w), lamb (b) and castle (t) also have silent letters.",
+          "difficulty": "hard",
           "indicator_code": "B5.5.10.1.1"
         }
       ]
@@ -404,5 +425,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Parts of the Computer and How They Work",
-      "description": "Identify the parts of a computer – input, processing, storage and output – and explain how they work together to turn what we type into what we see.",
+      "description": "Kojo types a word and sees it on screen. Several computer parts cooperate, with different jobs along the way.",
       "objectives": [
         "Identify the main parts of a computer.",
         "Explain the work of each part.",
@@ -51,9 +51,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo types a word and sees it on screen. Several computer parts cooperate, with different jobs along the way.</p>"
+          ]
+        },
+        {
           "heading": "Main parts",
           "paragraphs": [
             "<ul><li><strong>Input devices</strong> – keyboard, mouse, microphone, scanner, webcam: put data in.</li><li><strong>System unit</strong> – holds the <strong>CPU</strong> (Central Processing Unit), the 'brain' that processes data, and the <strong>memory</strong>.</li><li><strong>Storage</strong> – hard disk or SSD inside; pen drive (flash drive) outside: keeps files.</li><li><strong>Output devices</strong> – monitor, printer, speakers: give results out.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A keyboard provides input. Processing handles instructions, and a monitor presents output.</p>",
+            "<p>Storage keeps information for later use. A mouse or touch screen is another input method.</p>",
+            "<p>These functions are not the same as saying every computer has identical separate boxes. Compare familiar devices without opening them.</p>"
           ]
         },
         {
@@ -66,6 +82,13 @@
           "heading": "In the lab",
           "paragraphs": [
             "<p>Ewurabena typed a poem (input), the CPU processed it, she saw it on the screen (output), saved it on a pen drive (storage) and printed a copy (output). Each part did its job, like members of a team.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can connect an input action to a visible output. I will use devices with permission and leave cables or repairs to adults.</p>"
           ]
         }
       ],
@@ -88,10 +111,10 @@
         }
       ],
       "summary_points": [
-        "Input devices put data in; output devices give results out.",
-        "The CPU in the system unit processes data.",
-        "Storage devices keep files.",
-        "Input → Process → Output → Storage."
+        "I will remember: Input devices put data in. I will remember: output devices give results out.",
+        "I know that the CPU in the system unit processes data.",
+        "I will remember: Storage devices keep files.",
+        "I will remember: Input → Process → Output → Storage."
       ],
       "exercises": [
         {
@@ -258,20 +281,17 @@
           "indicator_code": "B3.5.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Identify one input device, the processing part, one output device and one storage device, and explain how they work together.",
-          "options": [],
-          "answer": "Keyboard (input), CPU (processing), monitor (output), pen drive (storage). I type on the keyboard, the CPU processes it, the monitor shows it and I save it on the pen drive.",
-          "explanation": "Marks for each part and the explanation.",
-          "difficulty": "hard",
-          "keywords": [
-            "keyboard",
-            "CPU",
-            "monitor",
-            "pen drive",
-            "input",
-            "output"
+          "type": "multiple_choice",
+          "prompt": "Which is an output device?",
+          "options": [
+            "Keyboard",
+            "Pen drive",
+            "Monitor",
+            "CPU"
           ],
+          "answer": "Monitor",
+          "explanation": "Keyboard – input; CPU – processing; monitor – output; pen drive – storage.",
+          "difficulty": "hard",
           "indicator_code": "B3.5.2.1.1"
         }
       ]
@@ -358,5 +378,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

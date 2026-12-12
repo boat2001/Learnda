@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Word Problems as Number Sentences",
-      "description": "Turn multi-step word problems into number sentences with brackets, follow the order of operations, and solve problems that use all four operations.",
+      "description": "Esi buys four pretend notebooks at 12 cedis each and a pen at 5 cedis. She pays 60 cedis. “I need the change, not just the cost,” she reminds herself. Let us make the number sentence tell that story.",
       "objectives": [
         "Write a multi-step word problem as a single number sentence.",
         "Use brackets to show which step comes first.",
@@ -60,9 +60,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi buys four pretend notebooks at 12 cedis each and a pen at 5 cedis. She pays 60 cedis.</p>",
+            "<p>“I need the change, not just the cost,” she reminds herself. Let us make the number sentence tell that story.</p>"
+          ]
+        },
+        {
           "heading": "Order of operations",
           "paragraphs": [
             "<p>When a number sentence has more than one operation, work in this order:</p><ol><li><strong>B</strong>rackets first</li><li>then <strong>D</strong>ivision and <strong>M</strong>ultiplication (left to right)</li><li>then <strong>A</strong>ddition and <strong>S</strong>ubtraction (left to right)</li></ol><p>Remember <strong>BODMAS</strong>.</p><ul><li>$20 + 5 \\times 4 = 20 + 20 = 40$ (not 100)</li><li>$(20 + 5) \\times 4 = 25 \\times 4 = 100$</li><li>$36 \\div 4 - 2 = 9 - 2 = 7$</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The books cost 4 × 12 = 48 cedis. Add the pen to get 53 cedis, then subtract from 60: 60 − (4 × 12 + 5) = 7.</p>",
+            "<p>The brackets group the complete cost. Compare 20 + 5 × 4 with (20 + 5) × 4: the first is 40, but the second is 100.</p>",
+            "<p>Multiplication and division have equal priority and are worked left to right; addition and subtraction also share a priority. Brackets can change what must happen first.</p>"
           ]
         },
         {
@@ -75,6 +92,14 @@
           "heading": "Checking",
           "paragraphs": [
             "<p>Check by working backwards or estimating.</p><p>Kofi: books + pen + change should equal 60: $48 + 5 + 7 = 60$ ✓.</p><p>Common mistakes:</p><ul><li>Working left to right without BODMAS: $60 - 4 \\times 12$ is not $56 \\times 12$.</li><li>Forgetting brackets around the total cost.</li><li>Not answering the actual question (e.g. giving the total cost instead of the change).</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can say what every step means before I calculate. My check is 48 + 5 + 7 = 60, so cost plus change equals the payment.</p>",
+            "<p>I will include the unit and answer the actual question: 7 cedis change.</p>"
           ]
         }
       ],
@@ -101,11 +126,11 @@
         }
       ],
       "summary_points": [
-        "Do brackets first, then × and ÷, then + and −.",
-        "Use brackets to group a total before subtracting it.",
-        "Write the whole problem as one number sentence.",
-        "Decide what to do with any remainder.",
-        "Check by working backwards."
+        "I will do brackets first, then × and ÷, then + and −.",
+        "I will use brackets to group a total before subtracting it.",
+        "I will write the whole problem as one number sentence.",
+        "I will remember: Decide what to do with any remainder.",
+        "I will check by working backwards."
       ],
       "exercises": [
         {
@@ -287,20 +312,17 @@
           "indicator_code": "B5.1.2.5.1"
         },
         {
-          "type": "theory",
-          "prompt": "Mr Owusu buys 6 bags of cement at GH₵95 each and 4 bundles of rods at GH₵140 each. He pays GH₵1,000 now and the rest later. (a) Write one number sentence for the amount still owed. (b) Work it out using the order of operations. (c) Check your answer.",
-          "options": [],
-          "answer": "(a) (6 × 95 + 4 × 140) − 1,000. (b) 6 × 95 = 570; 4 × 140 = 560; 570 + 560 = 1,130; 1,130 − 1,000 = 130, so he still owes GH₵130. (c) 1,000 + 130 = 1,130 = 570 + 560 ✓.",
-          "explanation": "A correct sentence, correct BODMAS working and a check earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "6 × 95",
-            "4 × 140",
-            "570",
-            "560",
-            "1,130",
-            "GH₵130"
+          "type": "multiple_choice",
+          "prompt": "Mr Owusu buys 6 bags of cement at GH₵95 each and 4 bundles of rods at GH₵140 each. He pays GH₵1,000 now. How much does he still owe?",
+          "options": [
+            "GH₵1,130",
+            "GH₵70",
+            "GH₵130",
+            "GH₵230"
           ],
+          "answer": "GH₵130",
+          "explanation": "6 × 95 = 570 and 4 × 140 = 560. 570 + 560 = 1,130. 1,130 − 1,000 = GH₵130.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.2.5.1"
         }
       ]
@@ -405,5 +427,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

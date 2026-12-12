@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Taking Turns in Conversation",
-      "description": "Take turns politely in a conversation and ask questions to check or clear up what someone has said.",
+      "description": "Kojo has a story to tell, but Esi is still finishing hers. Waiting allows him to hear a clue he might otherwise miss.",
       "objectives": [
         "Wait for your turn and let others speak.",
         "Use polite ways to join a conversation.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo has a story to tell, but Esi is still finishing hers. Waiting allows him to hear a clue he might otherwise miss.</p>"
+          ]
+        },
+        {
           "heading": "Turn-taking rules",
           "paragraphs": [
             "<ul><li>Listen while others talk; don't interrupt.</li><li>Wait for a pause, then speak.</li><li>Keep your turn short so others can talk too.</li><li>Use polite words to join: <em>Excuse me, can I add something?</em> / <em>May I say something?</em></li><li>Pass the turn: <em>What do you think, Kweku?</em></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Esi says, \"Our seed has a new leaf.\" Kojo listens, then asks, \"When did you notice it?\"</p>",
+            "<p>His turn connects to her idea. He can then add, \"My seed has not grown yet.\"</p>",
+            "<p>A conversation moves through connected turns. Listening, pausing and asking are part of speaking well.</p>"
           ]
         },
         {
@@ -71,6 +87,14 @@
           "heading": "A conversation",
           "paragraphs": [
             "<p><strong>Adwoa:</strong> We are going to the zoo on Thursday.<br><strong>Kweku:</strong> Sorry, did you say Tuesday or Thursday?<br><strong>Adwoa:</strong> Thursday.<br><strong>Selase:</strong> Excuse me, can I add something? We must bring our lunch.<br><strong>Kweku:</strong> What do you mean by 'lunch box'?<br><strong>Selase:</strong> A small box to carry your food.<br><strong>Adwoa:</strong> What do you think we will see, Kweku?<br><strong>Kweku:</strong> Lions and monkeys!</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Talk about a familiar activity with a partner. Each person shares one detail and asks one connected question.</p>",
+            "<p>Give extra time if someone needs it.</p>"
           ]
         }
       ],
@@ -93,10 +117,10 @@
         }
       ],
       "summary_points": [
-        "Listen and wait for a pause before speaking.",
-        "Join politely: Excuse me, may I say something?",
-        "Pass the turn: What do you think?",
-        "Ask to clarify: Did you say…? What do you mean by…?"
+        "I will listen and wait for a pause before speaking.",
+        "I will remember: Join politely: Excuse me, may I say something?",
+        "I will remember: Pass the turn: What do I think?",
+        "I will ask to clarify: Did me say…? I will remember: What do me mean by…?"
       ],
       "exercises": [
         {
@@ -250,16 +274,17 @@
           "indicator_code": "B2.1.6.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "Your friend says, 'Meet me by the tree after school.' There are two trees. Write a question to clarify.",
-          "options": [],
-          "answer": "E.g. Do you mean the mango tree or the neem tree?",
-          "explanation": "Marks for a polite clarifying question.",
-          "difficulty": "hard",
-          "keywords": [
-            "do you mean",
-            "or"
+          "type": "multiple_choice",
+          "prompt": "Your friend says, 'Meet me by the tree.' There are two trees. What should you ask?",
+          "options": [
+            "Why do you like big trees so much, my friend?",
+            "Can you climb all the way up a tall tree?",
+            "Is the tree green, or is it brown and dry?",
+            "Do you mean the mango tree or the neem tree?"
           ],
+          "answer": "Do you mean the mango tree or the neem tree?",
+          "explanation": "A clarifying question helps you understand exactly what someone means.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.6.2.2"
         }
       ]
@@ -346,5 +371,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

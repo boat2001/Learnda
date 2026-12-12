@@ -55,7 +55,7 @@
   "generated": {
     "lesson": {
       "title": "Parler des jours de la semaine: Weekly Activities",
-      "description": "Talk in French about what happens on each day of the week – at school, at home and on TV – using a diary, a TV programme and a school timetable; read about someone's week and write your own.",
+      "description": "Esi plans a fictional week with reading on Monday and games on Friday. The same day word can describe one day or a repeated routine, so let us listen for the small words around it.",
       "objectives": [
         "Understand a text about activities on the days of the week.",
         "Ask and answer questions about weekly activities using a diary, TV guide or timetable.",
@@ -64,9 +64,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi plans a fictional week with reading on Monday and games on Friday. The same day word can describe one day or a repeated routine, so let us listen for the small words around it.</p>"
+          ]
+        },
+        {
           "heading": "School days and the weekend",
           "paragraphs": [
             "<p><em>De lundi à vendredi, nous allons à l'école. Samedi et dimanche, nous n'allons pas à l'école.</em></p><p><strong>Qu'est-ce que tu fais le mardi ?</strong> – <strong>Le mardi, nous avons l'informatique.</strong><br><strong>Quel jour as-tu le français ?</strong> – <strong>J'ai le français le lundi et le jeudi.</strong><br><strong>Tous les jours</strong> = every day. <strong>Chaque vendredi</strong> = every Friday.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The week runs lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche. “Lundi, je vais à la bibliothèque” can refer to Monday in the given context.</p>",
+            "<p>“Le lundi, je lis” commonly describes a regular Monday routine. “De lundi à vendredi” means from Monday to Friday.</p>",
+            "<p>French day names normally begin with lower-case letters unless they start a sentence. Link events with d’abord, ensuite and enfin when describing their order, and check them against a simple timetable.</p>"
           ]
         },
         {
@@ -85,6 +101,14 @@
           "heading": "Writing about your week",
           "paragraphs": [
             "<p>Use <strong>le + day</strong> for things you do every week: <em>Le lundi, j'ai sport. Le samedi, je vais au marché.</em> Use <strong>d'abord</strong> (first), <strong>ensuite</strong> (then) and <strong>enfin</strong> (finally) to order activities.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can read a weekly plan and describe a chosen routine in short sentences. I will distinguish a recurring activity from a single dated event where the context requires it.</p>",
+            "<p>Our partner can follow the timetable to check what comes next.</p>"
           ]
         }
       ],
@@ -115,10 +139,10 @@
         }
       ],
       "summary_points": [
-        "De lundi à vendredi = Monday to Friday.",
-        "Le + day = every week on that day.",
-        "Read diaries, TV guides and timetables to find days and times.",
-        "Order activities with d'abord, ensuite, enfin."
+        "I will remember: De lundi à vendredi = Monday to Friday.",
+        "I will remember: Le + day = every week on that day.",
+        "I will read diaries, TV guides and timetables to find days and times.",
+        "I will order activities with d'abord, ensuite, enfin."
       ],
       "exercises": [
         {
@@ -287,17 +311,17 @@
           "indicator_code": "B5.4.3.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write what you do on three days of the week.",
-          "options": [],
-          "answer": "E.g. Le lundi, j'ai le français. Le jeudi, je joue au football. Le dimanche, je vais à l'église.",
-          "explanation": "One mark per correct day + activity.",
-          "difficulty": "hard",
-          "keywords": [
-            "le lundi",
-            "le jeudi",
-            "le dimanche"
+          "type": "multiple_choice",
+          "prompt": "Which sentence means 'On Thursdays, I play football'?",
+          "options": [
+            "Le mardi, je joue au football.",
+            "Le jeudi, je vais à l'église.",
+            "Le jeudi, je joue au football.",
+            "Le samedi, je joue au football."
           ],
+          "answer": "Le jeudi, je joue au football.",
+          "explanation": "Jeudi is Thursday. Mardi is Tuesday and samedi is Saturday.",
+          "difficulty": "hard",
           "indicator_code": "B5.4.3.4.1"
         }
       ]
@@ -384,5 +408,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

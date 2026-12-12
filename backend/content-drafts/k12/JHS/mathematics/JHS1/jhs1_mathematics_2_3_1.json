@@ -52,7 +52,14 @@
             "<p>An <strong>equation</strong> says that two expressions are equal. A <strong>linear equation</strong> in one variable has the variable to the power 1 only, such as $3x - 4 = 11$.</p>",
             "<p>Translate phrase by phrase: \"a number plus 7 is 15\" becomes $x + 7 = 15$. \"Three times a number, minus 4, is 11\" becomes $3x - 4 = 11$. The word <em>is</em> becomes $=$.</p>",
             "<p>We can also go the other way. $2x + 5 = 25$ could describe: <em>Ama bought 2 books at the same price and a pen for GH₵5, and spent GH₵25 in all.</em></p>"
-          ]
+          ],
+          "illustration": {
+            "image_url": "/lesson-images/k12/jhs1-mathematics/words-to-equation.svg",
+            "alt": "The phrase \"three times a number, minus 4, is 11\" split into parts, each part turning into its symbol: 3x, minus 4, equals, 11.",
+            "caption": "Translate phrase by phrase: each part of the sentence becomes one piece of the equation.",
+            "credit": "Learnda Educational Diagram",
+            "type": "diagram"
+          }
         },
         {
           "heading": "Balancing with counters",
@@ -60,7 +67,35 @@
             "<p>Picture a balance. On the left are 2 closed bags, each holding the same unknown number of counters ($x$), and 3 loose counters. On the right are 11 counters. The balance is level, so $2x + 3 = 11$.</p>",
             "<p>Whatever we do to one side we must do to the other to keep it level. Remove 3 counters from each side: $2x = 8$. Share the 8 counters equally between the 2 bags: $x = 4$.</p>",
             "<p>Check by putting 4 back: $2 \\times 4 + 3 = 11$. ✔ The balance shows why we use <strong>inverse operations</strong>: subtraction undoes addition, and division undoes multiplication.</p>"
-          ]
+          ],
+          "interactive": {
+            "type": "balance",
+            "title": "Solve it on the scale",
+            "intro": "Each box holds the same number of stones. Take stones off, keep the scale level, and the box will show you x.",
+            "puzzles": [
+              {
+                "left": "x + 3",
+                "right": "7"
+              },
+              {
+                "left": "2x + 3",
+                "right": "11",
+                "guess": true
+              },
+              {
+                "left": "3x + 1",
+                "right": "x + 11",
+                "guess": true
+              }
+            ]
+          },
+          "illustration": {
+            "image_url": "/lesson-images/k12/jhs1-mathematics/balance-2x-plus-3.svg",
+            "alt": "A level balance scale. The left pan holds two bags marked x and 3 counters; the right pan holds 11 counters.",
+            "caption": "The scale is level, so 2x + 3 = 11. Take 3 counters off each side to keep it level.",
+            "credit": "Learnda Educational Diagram",
+            "type": "diagram"
+          }
         },
         {
           "heading": "Algebra tiles and zero pairs",
@@ -68,7 +103,14 @@
             "<p>Algebra tiles use a long tile for $x$, a small square for $+1$ and a different-coloured small square for $-1$. A $+1$ tile and a $-1$ tile together make a <strong>zero pair</strong>, worth 0.</p>",
             "<p>To solve $x - 2 = 5$: the left side is one $x$ tile and two $-1$ tiles. Add two $+1$ tiles to <em>both</em> sides. On the left they form zero pairs and disappear, leaving $x$. The right becomes 7. So $x = 7$.</p>",
             "<p>In symbols each step is written: $x - 2 + 2 = 5 + 2$, so $x = 7$. Describing the tiles in words and in symbols shows the same reasoning two ways.</p>"
-          ]
+          ],
+          "illustration": {
+            "image_url": "/lesson-images/k12/jhs1-mathematics/algebra-tiles-zero-pairs.svg",
+            "alt": "Algebra tiles for x minus 2 equals 5. Two +1 tiles are added to both sides; each pairs with a -1 tile to make zero, leaving x on the left and seven +1 tiles on the right.",
+            "caption": "A +1 and a −1 make a zero pair. Add two +1s to both sides and the left is just x, so x = 7.",
+            "credit": "Learnda Educational Diagram",
+            "type": "diagram"
+          }
         },
         {
           "heading": "Solving equations step by step",
@@ -302,18 +344,17 @@
           "indicator_code": "JHS1.2.3.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "The sum of three consecutive whole numbers is 72. (a) Write an equation using $n$ for the smallest number. (b) Solve it and find the three numbers. (c) Check your answer.",
-          "options": [],
-          "answer": "(a) $n + (n + 1) + (n + 2) = 72$, i.e. $3n + 3 = 72$. (b) $3n = 69$, $n = 23$; the numbers are 23, 24 and 25. (c) $23 + 24 + 25 = 72$. ✔",
-          "explanation": "Consecutive numbers differ by 1; collecting terms gives a linear equation.",
-          "difficulty": "hard",
-          "keywords": [
-            "3n + 3 = 72",
-            "n = 23",
-            "23, 24, 25",
-            "check"
+          "type": "multiple_choice",
+          "prompt": "Three consecutive whole numbers add up to 72. What is the smallest?",
+          "options": [
+            "24",
+            "22",
+            "25",
+            "23"
           ],
+          "answer": "23",
+          "explanation": "n + (n + 1) + (n + 2) = 72, so 3n + 3 = 72 and n = 23. The numbers are 23, 24 and 25.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.2.3.1.1"
         }
       ]

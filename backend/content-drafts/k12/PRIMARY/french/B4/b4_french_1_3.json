@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Présenter quelqu'un: Introducing Someone",
-      "description": "Learn to introduce a friend or family member in French by giving his or her first name, surname and nationality, and to read and write a short note introducing someone.",
+      "description": "Kojo introduces a familiar classmate in a pretend dialogue. He needs to distinguish talking about himself from presenting someone else.",
       "objectives": [
         "Understand a short text in which someone is introduced.",
         "Introduce a person by giving name, surname and nationality.",
@@ -63,9 +63,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo introduces a familiar classmate in a pretend dialogue. He needs to distinguish talking about himself from presenting someone else.</p>"
+          ]
+        },
+        {
           "heading": "This is… (Voici…)",
           "paragraphs": [
             "<p>To introduce someone, point and say <strong>Voici</strong> (Here is / This is) or <strong>C'est</strong> (It is / This is):</p><p><strong>Voici mon ami Kojo.</strong> – This is my friend Kojo.<br><strong>C'est ma sœur Adjoa.</strong> – This is my sister Adjoa.</p><p><strong>mon ami</strong> = my (boy) friend, <strong>mon amie</strong> = my (girl) friend.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Voici mon ami Kojo introduces Kojo as a friend in the taught model. Il s’appelle Kojo means he is called Kojo.</p>",
+            "<p>Compare with Je m’appelle for my own name. Study the complete phrase, including agreement and articles, rather than translate every English word separately.</p>"
           ]
         },
         {
@@ -78,6 +93,13 @@
           "heading": "Reading and writing",
           "paragraphs": [
             "<p><em>Voici mon amie. Elle s'appelle Nadia Traoré. Elle est burkinabè. Elle habite à Tamale.</em></p><p>A note:</p><p><em>Chère Madame Ofori,<br>Je vous présente mon cousin. Il s'appelle Yaw Badu. Il est ghanéen. Il est dans ma classe.<br>Merci,<br>Esi</em></p><p><strong>Je te présente…</strong> (to a friend) / <strong>Je vous présente…</strong> (to an adult) = Let me introduce…</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can introduce someone with permission or use a fictional character. I will follow a clear spoken model and respect the details a person wants shared.</p>"
           ]
         }
       ],
@@ -108,11 +130,11 @@
         }
       ],
       "summary_points": [
-        "Use Voici or C'est to introduce someone.",
-        "Il s'appelle for a boy; Elle s'appelle for a girl.",
-        "Son nom est… gives the surname; son prénom est… gives the first name.",
-        "Il est ghanéen / Elle est ghanéenne.",
-        "Je te présente / Je vous présente = let me introduce."
+        "I will use Voici or C'est to introduce someone.",
+        "I will remember: Il s'appelle for a boy. I will remember: Elle s'appelle for a girl.",
+        "I will remember: Son nom est… gives the surname. I will remember: son prénom est… gives the first name.",
+        "I will remember: Il est ghanéen / Elle est ghanéenne.",
+        "I will remember: Je te présente / Je vous présente = let me introduce."
       ],
       "exercises": [
         {
@@ -281,18 +303,17 @@
           "indicator_code": "B4.1.3.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write a short note introducing a classmate: give his or her first name, surname and nationality.",
-          "options": [],
-          "answer": "E.g. Je te présente mon amie. Elle s'appelle Abena. Son nom est Kyei. Elle est ghanéenne.",
-          "explanation": "Marks for name, surname, nationality with correct il/elle.",
-          "difficulty": "hard",
-          "keywords": [
-            "voici",
-            "s'appelle",
-            "nom",
-            "ghanéen"
+          "type": "multiple_choice",
+          "prompt": "You are introducing your friend Abena, a girl from Ghana. Which sentence is correct?",
+          "options": [
+            "Il est ghanéen.",
+            "Elle est ghanéen.",
+            "Je suis ghanéenne.",
+            "Elle est ghanéenne."
           ],
+          "answer": "Elle est ghanéenne.",
+          "explanation": "For a girl we use elle and the feminine form ghanéenne. Il est ghanéen is for a boy.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.3.4.1"
         }
       ]
@@ -379,5 +400,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

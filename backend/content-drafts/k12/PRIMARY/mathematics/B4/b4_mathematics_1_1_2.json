@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Roman Numerals to XXX",
-      "description": "Discover how the Romans wrote numbers with the letters I, V and X, and convert between our numerals and Roman numerals up to 30.",
+      "description": "Kojo sees XXIV on a clock illustration. Roman numerals use a different system from the place-value digits he normally writes.",
       "objectives": [
         "Know the values of the Roman numerals I, V and X.",
         "Explain the adding and subtracting rules of Roman numerals.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees XXIV on a clock illustration. Roman numerals use a different system from the place-value digits he normally writes.</p>"
+          ]
+        },
+        {
           "heading": "The Roman number system",
           "paragraphs": [
             "<p>Long ago, the Romans did not use the digits 0–9. They used letters. Up to 30 we need only three:</p><table><tr><th>Roman numeral</th><th>Value</th></tr><tr><td>I</td><td>1</td></tr><tr><td>V</td><td>5</td></tr><tr><td>X</td><td>10</td></tr></table><p>The numbers we use every day (0–9) are called <strong>Hindu-Arabic numerals</strong>. We still see Roman numerals on clocks, in book chapters and in names like <em>Elizabeth II</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>X represents 10 and V represents 5. In XXIV, XX gives 20 and IV gives 4, so the value is 24.</p>",
+            "<p>In the taught subtractive pair IV, I before V means one less than five. Do not invent a subtraction rule for every possible pair; use the valid forms taught through XXX.</p>"
           ]
         },
         {
@@ -73,6 +88,13 @@
           "paragraphs": [
             "<table><tr><th>1–10</th><th>11–20</th><th>21–30</th></tr><tr><td>I, II, III, IV, V</td><td>XI, XII, XIII, XIV, XV</td><td>XXI, XXII, XXIII, XXIV, XXV</td></tr><tr><td>VI, VII, VIII, IX, X</td><td>XVI, XVII, XVIII, XIX, XX</td><td>XXVI, XXVII, XXVIII, XXIX, XXX</td></tr></table>",
             "<p><strong>Ordinary number → Roman</strong>: split into tens and ones. $27 = 20 + 7 = \\text{XX} + \\text{VII} = \\text{XXVII}$. $19 = 10 + 9 = \\text{X} + \\text{IX} = \\text{XIX}$.</p><p><strong>Roman → ordinary number</strong>: read from left to right. XXIV = 10 + 10 + 4 = 24. XVIII = 10 + 5 + 3 = 18.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can build a taught Roman numeral from its parts. I will distinguish its symbol rules from our usual place-value system.</p>"
           ]
         }
       ],
@@ -100,10 +122,10 @@
       ],
       "summary_points": [
         "I = 1, V = 5, X = 10.",
-        "A smaller numeral after a bigger one is added: XI = 11.",
+        "I know that a smaller numeral after a bigger one is added: XI = 11.",
         "I before V or X is subtracted: IV = 4, IX = 9.",
-        "Never write the same numeral more than three times in a row.",
-        "Split a number into tens and ones to convert it: 28 = XX + VIII = XXVIII."
+        "I will never write the same numeral more than three times in a row.",
+        "I will remember: Split a number into tens and ones to convert it: 28 = XX + VIII = XXVIII."
       ],
       "exercises": [
         {
@@ -242,13 +264,17 @@
           "indicator_code": "B4.1.1.2.2"
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "What number is XVIII?",
-          "options": [],
+          "options": [
+            "18",
+            "13",
+            "17",
+            "23"
+          ],
           "answer": "18",
-          "explanation": "10 + 5 + 3.",
+          "explanation": "X = 10, V = 5 and III = 3, so XVIII = 10 + 5 + 3 = 18.",
           "difficulty": "medium",
-          "keywords": [],
           "indicator_code": "B4.1.1.2.2"
         },
         {
@@ -282,21 +308,17 @@
           "indicator_code": "B4.1.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) State the value of I, V and X. (b) Explain the adding and subtracting rules with one example each. (c) Convert 17 and 25 to Roman numerals, and XIX and XXVIII to ordinary numbers.",
-          "options": [],
-          "answer": "(a) I = 1, V = 5, X = 10. (b) Adding: a smaller numeral after a bigger one is added, e.g. VI = 6. Subtracting: I before V or X is subtracted, e.g. IX = 9. (c) 17 = XVII; 25 = XXV; XIX = 19; XXVIII = 28.",
-          "explanation": "Correct values, rules with examples and four conversions earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "I = 1",
-            "V = 5",
-            "X = 10",
-            "XVII",
-            "XXV",
-            "19",
-            "28"
+          "type": "multiple_choice",
+          "prompt": "How is 19 written in Roman numerals?",
+          "options": [
+            "XIX",
+            "XVIIII",
+            "IXX",
+            "XXI"
           ],
+          "answer": "XIX",
+          "explanation": "19 = 10 + 9. Ten is X and nine is IX (one before ten), so 19 is XIX.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.1.2.2"
         }
       ]
@@ -401,5 +423,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

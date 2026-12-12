@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Properties of Solids, Liquids and Gases",
-      "description": "Describe how solids, liquids and gases behave: shape, flow and how they fill space.",
+      "description": "Kojo pours cool water from a wide cup into a tall one. The water looks taller, but the pour did not create more water.",
       "objectives": [
         "Describe the shape and volume of solids.",
         "Describe how liquids flow and take the shape of their containers.",
@@ -59,9 +59,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo pours cool water from a wide cup into a tall one. The water looks taller, but the pour did not create more water.</p>"
+          ]
+        },
+        {
           "heading": "Solids",
           "paragraphs": [
             "<p>Solids have a <strong>fixed shape</strong> and a <strong>fixed size</strong>. They do not flow. A stone in a cup or on a table keeps the same shape.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A solid keeps its own shape. A liquid flows and takes the shape of its container.</p>",
+            "<p>A gas spreads into the available space. When the same water moves between containers, its shape changes.</p>",
+            "<p>Height alone is not a reliable way to compare amounts in differently shaped containers.</p>"
           ]
         },
         {
@@ -74,6 +90,13 @@
           "heading": "Gases",
           "paragraphs": [
             "<p>Gases have <strong>no fixed shape and no fixed size</strong>. They spread out to fill any container. Most gases cannot be seen. When someone fries fish, the smell spreads through the house because gas spreads.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Watch a helper transfer water between safe cups, then pour it back to check. Say what changed about its shape and what stayed the same about the amount.</p>"
           ]
         }
       ],
@@ -96,10 +119,10 @@
         }
       ],
       "summary_points": [
-        "Solids keep their shape and size.",
-        "Liquids flow and take the shape of the container.",
-        "Gases spread out to fill all space.",
-        "Smells travel through air as gases."
+        "I will remember: Solids keep their shape and size.",
+        "I will remember: Liquids flow and take the shape of the container.",
+        "I will remember: Gases spread out to fill all space.",
+        "I will remember: Smells travel through air as gases."
       ],
       "exercises": [
         {
@@ -279,17 +302,17 @@
           "indicator_code": "B2.1.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Compare a solid and a liquid by their shape.",
-          "options": [],
-          "answer": "A solid keeps its own shape, but a liquid takes the shape of its container.",
-          "explanation": "Fixed vs container shape.",
-          "difficulty": "hard",
-          "keywords": [
-            "shape",
-            "container",
-            "fixed"
+          "type": "multiple_choice",
+          "prompt": "How is a liquid different from a solid?",
+          "options": [
+            "A liquid always keeps its own shape",
+            "A liquid is always hard like a stone",
+            "A liquid takes the shape of its container",
+            "A liquid can never be poured out"
           ],
+          "answer": "A liquid takes the shape of its container",
+          "explanation": "A solid keeps its own shape.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.2.2.1"
         }
       ]
@@ -385,5 +408,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

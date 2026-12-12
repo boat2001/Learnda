@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Dividing 3-Digit Numbers",
-      "description": "Divide 2- and 3-digit numbers by 1-digit numbers using short division and by 2-digit numbers using chunking, interpret remainders, and check answers by multiplying.",
+      "description": "A school trip needs seats for 250 learners, with 45 seats in each pretend bus. Kojo says, “The division leaves a remainder. Are we finished?” The story decides what that remainder means.",
       "objectives": [
         "Divide a 3-digit number by a 1-digit number using short division.",
         "Divide 2- or 3-digit numbers by a 2-digit number using chunking.",
@@ -60,9 +60,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A school trip needs seats for 250 learners, with 45 seats in each pretend bus. Kojo says, “The division leaves a remainder.</p>",
+            "<p>Are we finished?” The story decides what that remainder means.</p>"
+          ]
+        },
+        {
           "heading": "Short division by a 1-digit number",
           "paragraphs": [
             "<p>$756 \\div 6$:</p><ol><li>Hundreds: $7 \\div 6 = 1$ r 1. Write 1; carry 1 to the tens → 15.</li><li>Tens: $15 \\div 6 = 2$ r 3. Write 2; carry 3 to the ones → 36.</li><li>Ones: $36 \\div 6 = 6$. Write 6.</li></ol><p>Answer: <strong>126</strong>. Check: $126 \\times 6 = 756$ ✓.</p><p>When the first digit is smaller than the divisor, start with the first two digits: $245 \\div 7$ → $24 \\div 7 = 3$ r 3 → $35 \\div 7 = 5$. Answer <strong>35</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Five buses provide 5 × 45 = 225 seats, leaving 25 learners. A sixth bus is needed, even though it will not be full.</p>",
+            "<p>Now compare buying books at 15 cedis each with 100 cedis: 6 books cost 90 cedis and 10 cedis remain, so we cannot buy a seventh. For a calculation without a story, 756 ÷ 6 = 126: split 756 into 600 + 120 + 36, then divide each part to get 100 + 20 + 6.</p>"
           ]
         },
         {
@@ -75,6 +91,14 @@
           "heading": "Remainders in context",
           "paragraphs": [
             "<p>What you do with a remainder depends on the question.</p><ul><li><strong>Round up</strong>: 250 learners travel in buses of 45. $250 \\div 45 = 5$ r 25 → <strong>6 buses</strong> needed.</li><li><strong>Ignore the remainder</strong>: GH₵100 buys how many GH₵15 books? $100 \\div 15 = 6$ r 10 → <strong>6 books</strong>.</li><li><strong>Give the remainder</strong>: 365 days ÷ 7 = 52 weeks and 1 day left over.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I will check a division with divisor × quotient + remainder = dividend. The remainder must be smaller than the divisor.</p>",
+            "<p>Then I will return to the story: do I need another container, only complete items, or an exact report of what is left?</p>"
           ]
         }
       ],
@@ -101,11 +125,11 @@
         }
       ],
       "summary_points": [
-        "Short division: divide each digit and carry the remainder to the next.",
-        "If the first digit is too small, use the first two digits.",
-        "Chunking: take away tens of the divisor first, then smaller chunks.",
-        "Decide whether to round up, ignore or report the remainder.",
-        "Always check with multiplication."
+        "I know that short division: divide each digit and carry the remainder to the next.",
+        "I will remember: If the first digit is too small, use the first two digits.",
+        "I will remember: Chunking: take away tens of the divisor first, then smaller chunks.",
+        "I will remember: Decide whether to round up, ignore or report the remainder.",
+        "I will always check with multiplication."
       ],
       "exercises": [
         {
@@ -289,20 +313,17 @@
           "indicator_code": "B5.1.2.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Work out $852 \\div 4$ by short division, explaining each step. (b) Work out $546 \\div 21$ by chunking. (c) A farmer has 500 yams to pack into baskets of 32. How many full baskets are there, and how many yams are left over? Check your answer.",
-          "options": [],
-          "answer": "(a) 8 ÷ 4 = 2; 5 ÷ 4 = 1 r 1, carry 1 → 12 ÷ 4 = 3; answer 213. (b) 21 × 20 = 420, 546 − 420 = 126; 21 × 6 = 126; quotient 26. (c) 32 × 15 = 480, 500 − 480 = 20 → 15 full baskets, 20 yams left; check 15 × 32 + 20 = 500.",
-          "explanation": "Correct quotients with working and a checked remainder earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "213",
-            "carry",
-            "26",
-            "420",
-            "15 full baskets",
-            "20"
+          "type": "multiple_choice",
+          "prompt": "A farmer packs 500 yams into baskets of 32. How many full baskets are there, and how many yams are left over?",
+          "options": [
+            "15 baskets, 20 left over",
+            "16 baskets, 12 left over",
+            "15 baskets, 12 left over",
+            "14 baskets, 52 left over"
           ],
+          "answer": "15 baskets, 20 left over",
+          "explanation": "32 × 15 = 480 and 500 − 480 = 20. Check: 15 × 32 + 20 = 500.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.2.4.1"
         }
       ]
@@ -407,5 +428,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

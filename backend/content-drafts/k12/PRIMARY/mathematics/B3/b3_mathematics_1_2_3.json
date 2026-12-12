@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Mental Adding and Subtracting to 100",
-      "description": "Use mental strategies such as splitting into tens and ones, bridging through ten, compensating and counting up to add and subtract within 100.",
+      "description": "Kojo has 48 and needs to add 27. Reaching a round ten first can make the rest easier to hold in mind.",
       "objectives": [
         "Split numbers into tens and ones to add mentally.",
         "Round and adjust (compensate) when adding or subtracting 9, 19 or 29.",
@@ -59,9 +59,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo has 48 and needs to add 27. Reaching a round ten first can make the rest easier to hold in mind.</p>"
+          ]
+        },
+        {
           "heading": "Split into tens and ones",
           "paragraphs": [
             "<p>46 + 37 → 40 + 30 = 70, 6 + 7 = 13, 70 + 13 = <strong>83</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Split 27 into 2 and 25. Then 48 + 2 = 50, and 50 + 25 = 75.</p>",
+            "<p>Check that the parts still make 27. Another route is 48 + 20 + 7.</p>",
+            "<p>Both reach 75. A mental strategy is a clear route we can explain, not a guess made quickly.</p>"
           ]
         },
         {
@@ -74,6 +90,13 @@
           "heading": "Count up to subtract",
           "paragraphs": [
             "<p>81 − 46: from 46 to 50 is 4, from 50 to 81 is 31, total <strong>35</strong>.</p><p>This is the “shopkeeper’s method” for giving change.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can choose a useful mental route and explain each part. I will check that I have used the whole amount once.</p>"
           ]
         }
       ],
@@ -96,10 +119,10 @@
         }
       ],
       "summary_points": [
-        "Split numbers into tens and ones.",
-        "Round 9s and 19s to the next ten, then adjust.",
-        "Count up from the smaller number to subtract.",
-        "Choose the strategy that is easiest for the numbers."
+        "I will remember: Split numbers into tens and ones.",
+        "I will remember: Round 9s and 19s to the next ten, then adjust.",
+        "I will count up from the smaller number to subtract.",
+        "I will choose the strategy that is easiest for the numbers."
       ],
       "exercises": [
         {
@@ -281,17 +304,17 @@
           "indicator_code": "B3.1.2.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "Explain how to work out 76 − 38 in your head.",
-          "options": [],
-          "answer": "Count up: 38 to 40 is 2, 40 to 76 is 36, total 38. Or 76 − 40 = 36, then add 2 back = 38.",
-          "explanation": "A valid mental strategy giving 38.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "What is 76 − 38?",
+          "options": [
             "38",
-            "count up",
-            "round"
+            "48",
+            "42",
+            "114"
           ],
+          "answer": "38",
+          "explanation": "76 − 40 = 36, then add 2 back = 38.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.2.3.1"
         }
       ]
@@ -377,5 +400,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

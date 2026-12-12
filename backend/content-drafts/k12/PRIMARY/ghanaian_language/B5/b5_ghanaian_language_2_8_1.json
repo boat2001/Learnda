@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Kenkan a Ɛtene: Nsɛm Tenten (Fluent Reading of Longer Texts)",
-      "description": "Read longer Twi texts smoothly and naturally, with few mistakes, as if you were talking.",
+      "description": "Ama reads a longer paragraph and loses the link between its opening and ending. A fluent reading needs a sense of the whole passage, not just an unbroken stream of words.",
       "objectives": [
         "Read a longer Twi text with very few mistakes.",
         "Read naturally, with the pace and rhythm of speech.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama reads a longer paragraph and loses the link between its opening and ending. A fluent reading needs a sense of the whole passage, not just an unbroken stream of words.</p>"
+          ]
+        },
+        {
           "heading": "Mfomsoɔ kakraa bi",
           "paragraphs": [
             "<ul><li>Hwɛ asɛm no mu ansa na woakenkan dennen.</li><li>Hwehwɛ nsɛmfua a ɛyɛ den na sua.</li><li>Mmfa nsɛmfua mmmom; mmfa bi nnyi mfi mu.</li></ul><p class=\"note\"><em>English note:</em> Few mistakes: preview the text, practise hard words, and do not add or skip words.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Preview the topic and divide the paragraph into meaning groups. Practise unfamiliar spellings with a teacher model, then re-read the passage smoothly.</p>",
+            "<p>Notice where a pronoun points back to a character or where a linking word introduces a result. A reading-rate record can show one aspect of practice, but accuracy, expression and comprehension matter too.</p>",
+            "<p>Targets should fit the text and learner; speed alone does not measure understanding. Stop to correct an error that changes the meaning.</p>"
           ]
         },
         {
@@ -71,6 +87,14 @@
           "heading": "Hwɛ wo ho",
           "paragraphs": [
             "<ul><li>Kyere wo nne na tie.</li><li>Ma wo damfo nkan wo mfomsoɔ.</li><li>Kenkan asɛm koro no mpɛn pii kɔsi sɛ ɛbɛtene.</li></ul><p class=\"note\"><em>English note:</em> Self-check: record yourself, let a partner count your mistakes, and re-read until it flows.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can read a longer section, summarise it and identify a place where I corrected myself. I will compare my own progress under suitable conditions rather than race a classmate.</p>",
+            "<p>Re-reading can build confidence and clearer phrasing.</p>"
           ]
         }
       ],
@@ -101,10 +125,10 @@
         }
       ],
       "summary_points": [
-        "Hwɛ asɛm no mu kane na sua nsɛmfua a ɛyɛ den.",
-        "Mmfa nsɛmfua nka ho; nnyi bi mfi mu.",
-        "Kenkan nsɛmfua kuo kuo sɛ nkɔmmɔ.",
-        "Kyere wo nne na tie; kenkan mpɛn pii."
+        "I will remember: Hwɛ asɛm no mu kane na sua nsɛmfua a ɛyɛ den.",
+        "I will remember: Mmfa nsɛmfua nka ho. I will remember: nnyi bi mfi mu.",
+        "I will remember: Kenkan nsɛmfua kuo kuo sɛ nkɔmmɔ.",
+        "I will remember: Kyere wo nne na tie. I will remember: kenkan mpɛn pii."
       ],
       "exercises": [
         {
@@ -256,26 +280,31 @@
           "indicator_code": "B5.2.8.1.2"
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Twi for “mistakes”?",
-          "options": [],
+          "options": [
+            "nkonimdie",
+            "nsɛmmisa",
+            "mmuaeɛ",
+            "mfomsoɔ"
+          ],
           "answer": "mfomsoɔ",
-          "explanation": "Mfomsoɔ.",
+          "explanation": "Mfomsoɔ = mistakes. Nsɛmmisa = questions, mmuaeɛ = answers.",
           "difficulty": "hard",
-          "keywords": [],
           "indicator_code": "B5.2.8.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Kyerɛ akwan mmiɛnsa a wobɛfa so ama wo kenkan ayɛ sɛ nkɔmmɔbɔ.",
-          "options": [],
-          "answer": "Mɛkenkan nsɛmfua kuo kuo, mɛgye ahome wɔ nsɛnkyerɛnne ho, na mɛkenkan asɛm no mpɛn pii.",
-          "explanation": "Three strategies.",
-          "difficulty": "hard",
-          "keywords": [
-            "kuo",
-            "mpɛn"
+          "type": "multiple_choice",
+          "prompt": "Ɛkwan bɛn so na wobɛfa ama wo kenkan ayɛ sɛ nkɔmmɔbɔ?",
+          "options": [
+            "Kenkan asɛmfua biara mmaako mmaako a wonnye ahome da.",
+            "Kenkan ntɛm ntɛm a wonhwɛ nsɛnkyerɛnne biara so.",
+            "Kenkan no wɔ w'adwene mu nko ara a w'ano mmue.",
+            "Kenkan nsɛmfua kuo kuo na gye ahome wɔ nsɛnkyerɛnne ho."
           ],
+          "answer": "Kenkan nsɛmfua kuo kuo na gye ahome wɔ nsɛnkyerɛnne ho.",
+          "explanation": "Kenkan nsɛmfua kuo kuo, gye ahome wɔ nsɛnkyerɛnne ho, na kenkan asɛm no mpɛn pii.",
+          "difficulty": "hard",
           "indicator_code": "B5.2.8.1.2"
         }
       ]
@@ -371,5 +400,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

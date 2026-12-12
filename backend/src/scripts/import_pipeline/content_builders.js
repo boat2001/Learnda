@@ -93,10 +93,14 @@ function normalizeLessonExercises(exercises = []) {
 // Normalise a chunk illustration so the lesson viewer can render it.
 // Accepts the flexible draft shape (image_url | src, alt, caption, credit,
 // desktop_align | align, mobile_position | placement). Returns null when no
-// image is provided so chunks without art stay clean.
+// image is provided so chunks without art stay clean. { figure: 'water-cycle' }
+// names a drawn figure instead of an image.
 function normalizeIllustration(value) {
   if (!value || typeof value !== 'object') return null;
   const imageUrl = safeText(value.image_url || value.imageUrl || value.src || value.url);
+  // A drawn figure from the lesson player's catalogue (frontend/src/components/figures/concepts.js).
+  const figure = safeText(value.figure).toLowerCase();
+  if (!imageUrl && /^[a-z0-9-]+$/.test(figure)) return { figure, caption: safeText(value.caption) };
   if (!imageUrl) return null;
   const desktopAlign = safeText(value.desktop_align || value.desktopAlign || value.align).toLowerCase() === 'left'
     ? 'left'
@@ -112,6 +116,25 @@ function normalizeIllustration(value) {
   };
 }
 
+// A hands-on widget for a chunk, shown as a "try it yourself" step after the
+// page. Only the balance scale exists so far:
+// { type: 'balance', title?, intro?, puzzles: [{ left: '2x + 3', right: '11', guess?: true | [numbers] }] }
+// The lesson player checks each puzzle can be solved and skips any that can't.
+function normalizeInteractive(value) {
+  if (!value || typeof value !== 'object' || value.type !== 'balance') return null;
+  const list = Array.isArray(value.puzzles) ? value.puzzles : [value];
+  const puzzles = list
+    .map((puzzle) => {
+      const out = { left: safeText(puzzle?.left), right: safeText(puzzle?.right) };
+      if (puzzle?.guess === true) out.guess = true;
+      else if (Array.isArray(puzzle?.guess)) out.guess = puzzle.guess.map(Number).filter(Number.isFinite);
+      return out;
+    })
+    .filter((puzzle) => puzzle.left && puzzle.right);
+  if (!puzzles.length) return null;
+  return { type: 'balance', title: safeText(value.title), intro: safeText(value.intro), puzzles };
+}
+
 function buildLessonDocument(generated, lessonNumber) {
   return {
     schema_version: 'lesson_document.v2',
@@ -124,11 +147,13 @@ function buildLessonDocument(generated, lessonNumber) {
         id: `par_${paragraphIndex}`,
         body_html: String(html || '').trim(),
       }));
+      const interactive = normalizeInteractive(chunk.interactive);
       return {
         id: `chunk_${chunkIndex}`,
         heading: safeText(chunk.heading),
         chunk_head: safeText(chunk.heading),
         illustration: normalizeIllustration(chunk.illustration),
+        ...(interactive ? { interactive } : {}),
         paragraphs,
         chunk_content: Object.fromEntries(paragraphs.map((paragraph) => [paragraph.id, paragraph])),
       };
@@ -248,8 +273,10 @@ module.exports = {
   validateLessonOutput,
   normalizeLessonExercises,
   buildLessonDocument,
+  normalizeIllustration,
   countLessonWords,
   firstLessonExcerpt,
   validatePracticeOutput,
   normalizePracticeOutput,
+  normalizePracticeQuestion,
 };

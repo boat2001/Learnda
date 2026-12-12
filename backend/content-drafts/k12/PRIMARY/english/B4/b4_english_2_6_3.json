@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Working Out Word Meanings from Context",
-      "description": "Work out what words mean from the sentence around them, tell near synonyms apart (cool, cold, freezing), handle homophones such as flour/flower, and use synonyms and antonyms as clues.",
+      "description": "Kojo reads that a path was slippery after rain. Nearby details give a clue about slippery, but he should check the interpretation.",
       "objectives": [
         "Use surrounding words to guess what a new word means.",
         "Rank near synonyms from weakest to strongest.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo reads that a path was slippery after rain. Nearby details give a clue about slippery, but he should check the interpretation.</p>"
+          ]
+        },
+        {
           "heading": "Context clues",
           "paragraphs": [
             "<p>The <strong>context</strong> is the words and sentences around a word. Look for:</p><ul><li><strong>Definition clues</strong>: <em>The <strong>harmattan</strong>, a dry, dusty wind from the Sahara, blew all week.</em></li><li><strong>Example clues</strong>: <em><strong>Reptiles</strong> such as lizards, snakes and crocodiles…</em></li><li><strong>Explanation clues</strong>: <em>The water was <strong>murky</strong>; we could not see the bottom.</em></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Read before and after the word. A wet path and a character moving carefully suggest a surface on which feet may slide.</p>",
+            "<p>State the clue and tentative meaning, then check with a reliable explanation. Sometimes the text gives too little help; guessing confidently is not the same as knowing.</p>"
           ]
         },
         {
@@ -72,6 +87,13 @@
           "heading": "Synonym and antonym clues",
           "paragraphs": [
             "<p>Writers often give a word with the same or opposite meaning nearby.</p><ul><li><strong>Synonym clue</strong> (or, also, like): <em>Kofi was <strong>timid</strong>, or shy, on his first day.</em> → timid = shy</li><li><strong>Antonym clue</strong> (but, unlike, however): <em>Ama is <strong>generous</strong>, but her brother is selfish.</em> → generous = the opposite of selfish, i.e. willing to share.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a context clue and check my proposed meaning. I will ask or use a dictionary when the clue is insufficient.</p>"
           ]
         }
       ],
@@ -98,11 +120,11 @@
         }
       ],
       "summary_points": [
-        "Context clues: definitions, examples, explanations.",
-        "Near synonyms differ in strength: cool, cold, freezing.",
-        "Homophones sound alike; context shows which to use.",
-        "'or', 'also' signal synonym clues.",
-        "'but', 'unlike' signal antonym clues."
+        "I will remember: Context clues: definitions, examples, explanations.",
+        "I will remember: Near synonyms differ in strength: cool, cold, freezing.",
+        "I will remember: Homophones sound alike. I will remember: context shows which to use.",
+        "I will remember: 'or', 'also' signal synonym clues.",
+        "I will remember: 'but', 'unlike' signal antonym clues."
       ],
       "exercises": [
         {
@@ -286,23 +308,17 @@
           "indicator_code": "B4.2.6.3.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain three types of context clues with an example of each. (b) Use each homophone correctly in a sentence: sea/see, meat/meet. (c) Write one sentence with a synonym clue and one with an antonym clue for words of your choice.",
-          "options": [],
-          "answer": "(a) Definition clue: 'The harmattan, a dry dusty wind, blew all week.' Example clue: 'Reptiles such as lizards and snakes…' Explanation clue: 'The water was murky; we could not see the bottom.' (b) We swam in the sea. I can see the bus. Mum bought meat. Let's meet at the gate. (c) Synonym: 'The baby was drowsy, or sleepy, after lunch.' Antonym: 'Esi is punctual, but Yaw is always late.'",
-          "explanation": "Clue types, homophones and clue sentences earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "definition",
-            "example",
-            "explanation",
-            "sea",
-            "see",
-            "meat",
-            "meet",
-            "or",
-            "but"
+          "type": "multiple_choice",
+          "prompt": "Which sentence uses the homophone correctly?",
+          "options": [
+            "Let's meat at the school gate.",
+            "We swam all day in the see.",
+            "I can sea the bus coming now.",
+            "Let's meet at the school gate."
           ],
+          "answer": "Let's meet at the school gate.",
+          "explanation": "'Meet' means come together; 'meat' is food. 'See' is what eyes do; 'sea' is the ocean.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.6.3.1"
         }
       ]
@@ -407,5 +423,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

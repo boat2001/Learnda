@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Listening and Summarising: Kwasi Helps a Stranger",
-      "description": "Listen to a short Twi story, say what it is about, answer questions, explain key words and give a short summary.",
+      "description": "Ama hears a story about Kwasi helping an older woman. She can understand the text while also thinking about safer choices in real life.",
       "objectives": [
         "Say what a story is about.",
         "Answer questions on the story.",
@@ -56,9 +56,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama hears a story about Kwasi helping an older woman. She can understand the text while also thinking about safer choices in real life.</p>"
+          ]
+        },
+        {
           "heading": "The story",
           "paragraphs": [
             "<p><em>Kwasi rekɔ sukuu no, ɔhunuu aberewa bi a ɔsoa nnuaba kɛntɛn duruduru.</em> (As Kwasi was going to school, he saw an old woman carrying a heavy basket of fruit.)<br><em>Kwasi kyiaa no na ɔbisaa sɛ: “Nana, memmoa wo?”</em> (Kwasi greeted her and asked: “Grandma, may I help you?”)<br><em>Ɔsoaa kɛntɛn no de no kɔɔ lɔre gyinabea.</em> (He carried the basket to the lorry station.)<br><em>Aberewa no hyiraa no na ɔmaa no ankaa mmienu.</em> (The old woman blessed him and gave him two oranges.)<br><em>Kwasi duruu sukuu berɛ pa mu.</em> (Kwasi reached school on time.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Identify the meeting, offer of help and outcome from the taught passage. A summary keeps those main events without every detail.</p>",
+            "<p>Real children should check with a trusted adult before going with an unfamiliar person, carrying a heavy load or accepting gifts. A story’s kind intention does not remove practical safety needs.</p>"
           ]
         },
         {
@@ -71,6 +86,20 @@
           "heading": "Summary",
           "paragraphs": [
             "<p>A summary tells the main points in a few words: <em>Kwasi helped an old woman carry her heavy basket to the lorry station. She blessed him, and he still got to school on time.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_safety_context",
+          "heading": "A story and a safe real-life choice",
+          "paragraphs": [
+            "<p>The passage describes what Kwasi does. In real life, check with a trusted adult before going with someone unfamiliar, carrying a heavy load or accepting a gift. Kindness can mean calling a trusted helper rather than taking a risk yourself.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can summarise what the text says and separate it from real-life guidance. I will seek adult support before helping in an unfamiliar situation.</p>"
           ]
         }
       ],
@@ -101,10 +130,10 @@
         }
       ],
       "summary_points": [
-        "The story is about Kwasi helping an old woman.",
-        "He carried her heavy basket to the lorry station.",
-        "She blessed him and gave him oranges.",
-        "A summary keeps only the main points."
+        "I know that the story is about Kwasi helping an old woman.",
+        "I will remember: He carried her heavy basket to the lorry station.",
+        "I will remember: She blessed him and gave him oranges.",
+        "I know that a summary keeps only the main points."
       ],
       "exercises": [
         {
@@ -271,17 +300,17 @@
           "indicator_code": "B3.1.8.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Explain “aberewa” and “soa”, then summarise the story in one sentence.",
-          "options": [],
-          "answer": "Aberewa – old woman; soa – carry on the head. Kwasi helped an old woman carry her heavy basket and she blessed him.",
-          "explanation": "Meanings and summary.",
-          "difficulty": "hard",
-          "keywords": [
-            "old woman",
-            "carry",
-            "helped"
+          "type": "multiple_choice",
+          "prompt": "What does “aberewa” mean?",
+          "options": [
+            "young girl",
+            "old man",
+            "small child",
+            "old woman"
           ],
+          "answer": "old woman",
+          "explanation": "Kwasi helped an aberewa carry (soa) her heavy basket, and she blessed him.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.8.1.2"
         }
       ]
@@ -377,5 +406,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

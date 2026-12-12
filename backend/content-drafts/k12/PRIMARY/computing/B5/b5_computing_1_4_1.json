@@ -46,7 +46,7 @@
   "generated": {
     "lesson": {
       "title": "Technology in the Community",
-      "description": "Explore the good and bad effects of technology on our community, the three building blocks of digital systems – hardware, software and networks – and how technology helps save lives.",
+      "description": "A trader in our story uses a phone to check a delivery message. The phone alone is not the whole system: its program and connection also matter. Let us unpack a familiar piece of technology.",
       "objectives": [
         "List positive and negative effects of technology on the community.",
         "Explain hardware, software and networks as parts of a digital system.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A trader in our story uses a phone to check a delivery message. The phone alone is not the whole system: its program and connection also matter.</p>",
+            "<p>Let us unpack a familiar piece of technology.</p>"
+          ]
+        },
+        {
           "heading": "Hardware, software and networks",
           "paragraphs": [
-            "<p>Every digital system has three building blocks:</p><ul><li><strong>Hardware</strong> – physical parts: processor, memory, screen, keyboard, phone body.</li><li><strong>Software</strong> – programs: the operating system (e.g. Windows, Android) and applications (e.g. a calculator app, a web browser).</li><li><strong>Network</strong> – connections that let devices share information: mobile networks, Wi-Fi, cables, the internet.</li></ul><p>A mobile money transfer uses all three: the phone (hardware), the mobile money menu (software) and the telecom network.</p>"
+            "<p>These are three useful parts of a connected digital system. Some digital devices work without a network:</p><ul><li><strong>Hardware</strong> – physical parts: processor, memory, screen, keyboard, phone body.</li><li><strong>Software</strong> – programs: the operating system (e.g. Windows, Android) and applications (e.g. a calculator app, a web browser).</li><li><strong>Network</strong> – connections that let devices share information: mobile networks, Wi-Fi, cables, the internet.</li></ul><p>A mobile money transfer uses all three: the phone (hardware), the mobile money menu (software) and the telecom network.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The physical phone is hardware; the messaging app and operating system are software; the mobile network carries the message. A calculator can work without an internet connection, so not every digital task needs a network.</p>",
+            "<p>Technology can support learning, communication and health services, but it can also spread false information or expose people to scams. If a message claims money was sent by mistake, an adult should verify it through an independently trusted service rather than follow the message’s link or share a PIN.</p>"
           ]
         },
         {
@@ -76,6 +92,14 @@
           "heading": "Technology that saves lives",
           "paragraphs": [
             "<ul><li><strong>Emergency numbers</strong> – call 112 for police, fire or ambulance help.</li><li><strong>Ambulances with radios and GPS</strong> find patients quickly.</li><li><strong>Drones</strong> deliver blood and vaccines to distant clinics.</li><li><strong>Hospital machines</strong> – X-ray, scanners, incubators for premature babies, oxygen machines.</li><li><strong>Early warning</strong> – weather and flood alerts by radio and SMS.</li><li><strong>Fire alarms and smoke detectors</strong> in buildings and markets.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a benefit, a limit and a responsible habit for a community technology. I will tell a trusted adult about suspicious messages, protect private details and use approved channels for help.</p>",
+            "<p>A confident-looking screen is not proof that a claim is true.</p>"
           ]
         }
       ],
@@ -106,10 +130,10 @@
         }
       ],
       "summary_points": [
-        "Digital systems are made of hardware, software and networks.",
-        "Technology speeds communication, business, learning and farming.",
-        "Scams, addiction, health problems and e-waste are negative effects.",
-        "112, drones, hospital machines and alerts help save lives."
+        "I will remember: Digital systems are made of hardware, software and networks.",
+        "I will remember: Technology speeds communication, business, learning and farming.",
+        "I will remember: Scams, addiction, health problems and e-waste are negative effects.",
+        "I will remember: 112, drones, hospital machines and alerts help save lives."
       ],
       "exercises": [
         {
@@ -175,18 +199,17 @@
           "indicator_code": "B5.1.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "List two effects (good or bad) of mobile phones on your community.",
-          "options": [],
-          "answer": "Good: quick calls to relatives, mobile money, learning apps. Bad: scams, addiction, distraction while driving or walking.",
-          "explanation": "Any two effects.",
-          "difficulty": "easy",
-          "keywords": [
-            "communication",
-            "mobile money",
-            "scam",
-            "addiction"
+          "type": "multiple_choice",
+          "prompt": "Which is a good effect of mobile phones on a community?",
+          "options": [
+            "People are tricked by scam calls and messages.",
+            "People can send money quickly with mobile money.",
+            "People walk into traffic while looking at phones.",
+            "People stay up late playing games every night."
           ],
+          "answer": "People can send money quickly with mobile money.",
+          "explanation": "Mobile money and quick calls help people. Scams, distraction and addiction are bad effects.",
+          "difficulty": "easy",
           "indicator_code": "B5.1.4.1.1"
         },
         {
@@ -291,18 +314,17 @@
           "indicator_code": "B5.1.4.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Discuss one negative effect of technology on young people and suggest a way to reduce it.",
-          "options": [],
-          "answer": "Addiction to games and social media reduces study and sleep time; reduce it by setting daily time limits and keeping phones out of bedrooms at night.",
-          "explanation": "Effect plus a reasonable solution.",
-          "difficulty": "hard",
-          "keywords": [
-            "addiction",
-            "time limit",
-            "study",
-            "sleep"
+          "type": "multiple_choice",
+          "prompt": "Some young people spend too long on games and social media. What is a good way to reduce this?",
+          "options": [
+            "Set daily time limits and keep phones out of bedrooms at night.",
+            "Buy a bigger phone so that games are easier to play.",
+            "Play games at school so there is more time at home.",
+            "Turn off the phone's sound but keep playing all night."
           ],
+          "answer": "Set daily time limits and keep phones out of bedrooms at night.",
+          "explanation": "Time limits and phone-free bedrooms protect study and sleep time.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.4.1.4"
         }
       ]
@@ -371,7 +393,7 @@
       },
       {
         "type": "multiple_choice",
-        "prompt": "Three building blocks of a digital system: hardware, software and…",
+        "prompt": "In a connected digital system, what carries data between devices?",
         "options": [
           "network",
           "paper",
@@ -379,7 +401,7 @@
           "chalk"
         ],
         "answer": "network",
-        "explanation": "Networks.",
+        "explanation": "A network connects devices; not every digital task needs a network.",
         "round": "general",
         "time_limit_seconds": 15
       },
@@ -412,5 +434,12 @@
         "time_limit_seconds": 15
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": true
   }
 }

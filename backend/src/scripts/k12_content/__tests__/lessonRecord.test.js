@@ -26,14 +26,39 @@ const kgDraft = {
 };
 
 describe('lessonRecord', () => {
+  it('preserves KG story teaching and the home connection through import', () => {
+    const draft = { ...kgDraft, generated: { lesson: { ...kgDraft.generated.lesson,
+      story_opening: 'Ama sees a seed.', teaching: ['A seed can grow.'], home_connection: 'Watch a plant grow.',
+    } } };
+    const record = lessonRecord(draft, { lessonNumber: 1 });
+    expect(record.metadata.kg.story_opening).toBe('Ama sees a seed.');
+    expect(record.metadata.kg.teaching).toEqual(['A seed can grow.']);
+    expect(record.metadata.kg.home_connection).toBe('Watch a plant grow.');
+    expect(record.lesson_document.chunks.some((c) => c.heading === 'Our story')).toBe(true);
+    expect(record.exercises).toEqual([]);
+  });
   it('keeps KG activities structured for the lesson player', () => {
     const record = lessonRecord(kgDraft, { learningUnitId: 'u', lessonNumber: 1, creatorId: 'c', file: 'f' });
     expect(record.exercises).toEqual([]);
     expect(record.metadata.kg.note_for_adult).toBe('Praise every answer.');
     expect(record.metadata.kg.activities[0]).toEqual({
-      heading: 'Song', learning_area: 'language_literacy', materials: [], steps: ['Sing', 'Clap'], song_lines: ['Line one,', 'Line two'],
+      heading: 'Song', learning_area: 'language_literacy', materials: [], steps: ['Sing', 'Clap'], song_lines: ['Line one,', 'Line two'], illustration: null,
     });
     expect(record.metadata.kg.activities[1].song_lines).toEqual([]);
+    expect(record.metadata.kg.story_illustration).toBeNull();
+  });
+
+  it('carries KG story and activity pictures to the lesson player', () => {
+    const lesson = kgDraft.generated.lesson;
+    const draft = { ...kgDraft, generated: { lesson: {
+      ...lesson,
+      story_illustration: { image_url: '/lesson-images/story.svg', alt: 'A plant' },
+      activities: [{ ...lesson.activities[0], illustration: { image_url: '/lesson-images/song.svg', alt: 'Parts', caption: 'Point and sing' } }, lesson.activities[1]],
+    } } };
+    const { kg } = lessonRecord(draft, { lessonNumber: 1 }).metadata;
+    expect(kg.story_illustration).toMatchObject({ image_url: '/lesson-images/story.svg', alt: 'A plant' });
+    expect(kg.activities[0].illustration).toMatchObject({ image_url: '/lesson-images/song.svg', caption: 'Point and sing' });
+    expect(kg.activities[1].illustration).toBeNull();
   });
 
   it('stores summary points for school lessons and no KG block', () => {

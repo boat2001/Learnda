@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Measuring and Classifying Angles",
-      "description": "Find angles in the environment that are equal to, smaller than or bigger than a right angle, measure angles with a protractor, and classify them as acute, right, obtuse or reflex.",
+      "description": "Ama opens a paper fan and points to the turn at its centre. Kojo reads 140° on the protractor, but the opening looks smaller than a right angle. That estimate is a useful warning.",
       "objectives": [
         "Identify angles in the environment and compare them with a right angle.",
         "Measure angles accurately with a protractor.",
@@ -61,9 +61,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama opens a paper fan and points to the turn at its centre. Kojo reads 140° on the protractor, but the opening looks smaller than a right angle.</p>",
+            "<p>That estimate is a useful warning.</p>"
+          ]
+        },
+        {
           "heading": "Angles around us",
           "paragraphs": [
             "<p>An <strong>angle</strong> is the amount of turn between two lines that meet at a point (the <em>vertex</em>). We measure angles in <strong>degrees (°)</strong>.</p><p>A <strong>right angle</strong> is a quarter turn: 90°. Check with the corner of a book or a folded paper 'right-angle tester'.</p><table><tr><th>Compared with a right angle</th><th>Examples in the environment</th></tr><tr><td>Equal to (90°)</td><td>corner of a door, window, exercise book, floor tile</td></tr><tr><td>Less than (acute)</td><td>tip of a slice of pizza, the roof peak of many houses, scissors slightly open</td></tr><tr><td>More than (obtuse)</td><td>an open laptop leaned back, a reclining chair, clock hands at 4 o'clock</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Place the protractor’s centre on the vertex and line its zero baseline up with one arm. Read the scale that starts at zero on that arm.</p>",
+            "<p>If the other arm reaches 40° on that scale, the angle is acute, not 140° obtuse. Acute angles lie between 0° and 90°; obtuse angles lie between 90° and 180°.</p>",
+            "<p>A right angle is exactly 90°. For a reflex angle around the other side of a 70° opening, calculate 360° − 70° = 290°.</p>"
           ]
         },
         {
@@ -76,6 +93,14 @@
           "heading": "Classifying angles",
           "paragraphs": [
             "<table><tr><th>Type</th><th>Size</th><th>Example</th></tr><tr><td>Acute</td><td>more than 0°, less than 90°</td><td>35°, 80°</td></tr><tr><td>Right</td><td>exactly 90°</td><td>90°</td></tr><tr><td>Obtuse</td><td>more than 90°, less than 180°</td><td>120°, 165°</td></tr><tr><td>Straight</td><td>exactly 180°</td><td>a straight line</td></tr><tr><td>Reflex</td><td>more than 180°, less than 360°</td><td>210°, 300°</td></tr></table><p>A full turn is 360°.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can estimate, measure and then name an angle. Longer arms do not make the angle larger; the amount of turn matters.</p>",
+            "<p>I will mark which opening I am measuring so a partner knows whether I mean the smaller angle or the reflex angle.</p>"
           ]
         }
       ],
@@ -106,11 +131,11 @@
         }
       ],
       "summary_points": [
-        "A right angle is 90° – a quarter turn.",
-        "Acute < 90° < obtuse < 180° < reflex < 360°.",
-        "Put the protractor's centre on the vertex and the baseline on one arm.",
-        "Estimate first so you read the correct scale.",
-        "Reflex angle = 360° − the smaller angle."
+        "I know that a right angle is 90° – a quarter turn.",
+        "I will remember: Acute < 90° < obtuse < 180° < reflex < 360°.",
+        "I will put the protractor's centre on the vertex and the baseline on one arm.",
+        "I will estimate first so I read the correct scale.",
+        "I will remember: Reflex angle = 360° − the smaller angle."
       ],
       "exercises": [
         {
@@ -292,20 +317,17 @@
           "indicator_code": "B5.3.3.3.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Name one object in your school with an angle equal to, one less than and one greater than a right angle. (b) Explain step by step how to measure an angle of about 70° with a protractor and how to avoid reading the wrong scale. (c) Classify these angles: 15°, 90°, 145°, 180°, 250°.",
-          "options": [],
-          "answer": "(a) e.g. equal: corner of the chalkboard; less: tip of a set square's 45° corner or a roof peak; greater: an open door or a reclining chair. (b) Put the centre of the protractor on the vertex, line the baseline up with one arm, read where the other arm crosses using the scale that starts at 0 on that arm; since the angle looks acute, choose the reading under 90° (70°, not 110°). (c) 15° acute; 90° right; 145° obtuse; 180° straight; 250° reflex.",
-          "explanation": "Valid examples, correct steps and five classifications earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "chalkboard",
-            "vertex",
-            "baseline",
+          "type": "multiple_choice",
+          "prompt": "What kind of angle is 145°?",
+          "options": [
             "acute",
-            "obtuse",
-            "reflex"
+            "right",
+            "reflex",
+            "obtuse"
           ],
+          "answer": "obtuse",
+          "explanation": "Acute is less than 90°, a right angle is 90°, obtuse is between 90° and 180°, and reflex is more than 180°.",
+          "difficulty": "hard",
           "indicator_code": "B5.3.3.3.1"
         }
       ]
@@ -410,5 +432,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

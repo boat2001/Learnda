@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Energy in Our Lives",
-      "description": "Energy makes things work – it cooks our food, lights our homes and moves our cars. Learn the sources of energy and why energy is important at home, in school and in the community.",
+      "description": "Ama’s torch shines and her body moves when she plays. These changes need energy, though the energy comes from different sources.",
       "objectives": [
         "Name sources of energy.",
         "Explain how energy is used at home, school and in the community.",
@@ -51,9 +51,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama’s torch shines and her body moves when she plays. These changes need energy, though the energy comes from different sources.</p>"
+          ]
+        },
+        {
           "heading": "What is energy?",
           "paragraphs": [
             "<p><strong>Energy</strong> is what makes things work, move, light up or get hot. Our bodies get energy from <strong>food</strong>!</p><p>Sources of energy: <strong>the sun</strong>, <strong>electricity</strong>, <strong>firewood</strong>, <strong>charcoal</strong>, <strong>gas (LPG)</strong>, <strong>petrol and diesel</strong>, <strong>wind</strong> and <strong>batteries</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Food gives our bodies energy. A suitable battery can give a torch electrical energy to make light.</p>",
+            "<p>The Sun gives light and warmth. Match the source to the activity: a torch does not eat food, and a child does not plug into a socket.</p>",
+            "<p>We use each source safely.</p>"
           ]
         },
         {
@@ -66,6 +82,13 @@
           "heading": "Why energy matters",
           "paragraphs": [
             "<p>Without energy, we could not cook, see at night, run hospitals or travel far. When there is <strong>'dumsor'</strong> (power cut), Ama's family uses a rechargeable lamp and her mother cannot use the blender. This shows how important energy is. The <strong>Akosombo Dam</strong> uses water from the Volta to make much of Ghana's electricity.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Name one activity and discuss its energy source with a helper. Do not handle sockets, loose batteries, fire or fuel to test the idea.</p>"
           ]
         }
       ],
@@ -258,20 +281,17 @@
           "indicator_code": "B1.4.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two sources of energy and say how each is used at home.",
-          "options": [],
-          "answer": "E.g. Electricity – for lights and the fridge. Gas – for cooking.",
-          "explanation": "One mark per source with correct use.",
-          "difficulty": "hard",
-          "keywords": [
-            "electricity",
-            "gas",
-            "charcoal",
-            "sun",
-            "cooking",
-            "light"
+          "type": "multiple_choice",
+          "prompt": "What is gas used for at home?",
+          "options": [
+            "Cooking",
+            "Washing clothes",
+            "Lighting the TV",
+            "Sweeping"
           ],
+          "answer": "Cooking",
+          "explanation": "Gas is used for cooking. Electricity powers lights and the fridge.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.3.1.1"
         }
       ]
@@ -358,5 +378,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

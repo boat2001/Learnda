@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Twi Songs: Home and School",
-      "description": "Sing a short Asante Twi song, pick out the place names in it, and learn the Twi names of things at home and in school and what we use them for.",
+      "description": "A song about going to school begins with a greeting at home. We can follow its small journey, line by line, instead of trying to learn everything at once.",
       "objectives": [
         "Sing a short Twi song and say the place names in it.",
         "Name things at home and in school in Twi.",
@@ -61,9 +61,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A song about going to school begins with a greeting at home. We can follow its small journey, line by line, instead of trying to learn everything at once.</p>"
+          ]
+        },
+        {
           "heading": "Our song: Yɛrekɔ Sukuu",
           "paragraphs": [
             "<p>Sing this song with your class. The English meaning is in brackets.</p><p><em>Mema wo akye, Maame</em> (Good morning, Mother)<br><em>Mema wo akye, Papa</em> (Good morning, Father)<br><em>Yɛrekɔ sukuu</em> (We are going to school)<br><em>Yɛrekɔ sukuu ɛnnɛ</em> (We are going to school today)<br><em>Kumasi ne Kasoa</em> (Kumasi and Kasoa)<br><em>Mmofra nyinaa rekɔ sukuu</em> (All the children are going to school)<br><em>Yɛbɛsua adeɛ pa</em> (We will learn good things)</p><p>The place names in the song are <strong>Kumasi</strong> and <strong>Kasoa</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Listen to the first taught line, then echo it. Yɛrekɔ sukuu means we are going to school.</p>",
+            "<p>Link the words to a gentle walking-on-the-spot action. Next, use an object from the song’s lesson: nhoma means book.</p>",
+            "<p>Seeing the object helps connect sound, word and meaning.</p>"
           ]
         },
         {
@@ -76,6 +92,14 @@
           "heading": "Things in the school",
           "paragraphs": [
             "<ul><li><em>nhoma</em> – book (we read it)</li><li><em>kyerɛwdua</em> – pencil (we write with it)</li><li><em>krataa</em> – paper</li><li><em>bɔtɔ</em> – bag (we carry books in it)</li><li><em>bɔɔl</em> – ball (we play with it)</li></ul><p>Say: <em>Yɛde kyerɛwdua kyerɛw adeɛ</em> (We use a pencil to write).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Sing or speak one short section with a helper. Point to a named school object when you hear its word.</p>",
+            "<p>Repeat at a comfortable pace.</p>"
           ]
         }
       ],
@@ -291,17 +315,17 @@
           "indicator_code": "B1.1.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Name two things in your school in Twi and say what each is used for.",
-          "options": [],
-          "answer": "Nhoma (book) – we read it. Kyerɛwdua (pencil) – we write with it.",
-          "explanation": "Two school items with their uses.",
-          "difficulty": "hard",
-          "keywords": [
-            "nhoma",
-            "kyerɛwdua",
-            "bɔtɔ"
+          "type": "multiple_choice",
+          "prompt": "What do we do with a kyerɛwdua (pencil)?",
+          "options": [
+            "We eat it",
+            "We sit on it",
+            "We write with it",
+            "We drink from it"
           ],
+          "answer": "We write with it",
+          "explanation": "Kyerɛwdua is a pencil. Nhoma is a book, which we read.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.1.1.3"
         }
       ]
@@ -397,5 +421,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

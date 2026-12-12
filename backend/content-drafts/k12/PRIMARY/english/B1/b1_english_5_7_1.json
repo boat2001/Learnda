@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Using Simple Prepositions",
-      "description": "Use position words like in, on, under, behind, in front of and next to when you speak and write, to tell where things are.",
+      "description": "The toy is missing! A message saying \"near the box\" is useful, but \"in the box\" is clearer. Let us follow the position words.",
       "objectives": [
         "Identify position words in sentences.",
         "Use position words when speaking.",
@@ -51,9 +51,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>The toy is missing! A message saying \"near the box\" is useful, but \"in the box\" is clearer.</p>",
+            "<p>Let us follow the position words.</p>"
+          ]
+        },
+        {
           "heading": "Position words",
           "paragraphs": [
             "<p>A <strong>preposition</strong> tells <strong>where</strong> something is.</p><ul><li><strong>in</strong> – <em>The pen is in the bag.</em></li><li><strong>on</strong> – <em>The book is on the desk.</em></li><li><strong>under</strong> – <em>The cat is under the chair.</em></li><li><strong>behind</strong> – <em>The ball is behind the door.</em></li><li><strong>in front of</strong> – <em>Kofi is in front of Ama.</em></li><li><strong>next to</strong> – <em>The cup is next to the plate.</em></li><li><strong>between</strong> – <em>Esi sits between Yaw and Efua.</em></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Put a toy inside a box and say, \"The toy is in the box.\" Move it to rest on the lid: \"The toy is on the box.\"</p>",
+            "<p>Put it below the table: \"The toy is under the table.\" The toy stays the same.</p>",
+            "<p>The little position word changes where we picture it.</p>"
           ]
         },
         {
@@ -66,6 +83,14 @@
           "heading": "Writing with position words",
           "paragraphs": [
             "<p>Look at a picture of a kitchen and write: <em>The pot is on the fire. The spoon is in the pot. The cat is under the table. The broom is behind the door.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use a toy and a safe container. Tell a partner one sentence with in, on or under.</p>",
+            "<p>Check whether their picture or action matches your words.</p>"
           ]
         }
       ],
@@ -249,19 +274,17 @@
           "indicator_code": "B1.5.7.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Look around your classroom. Write two sentences using two different position words.",
-          "options": [],
-          "answer": "E.g. My bag is under my desk. The chalk is on the table.",
-          "explanation": "Marks for correct prepositions.",
-          "difficulty": "hard",
-          "keywords": [
-            "in",
-            "on",
-            "under",
-            "behind",
-            "next to"
+          "type": "multiple_choice",
+          "prompt": "Which sentence uses a position word?",
+          "options": [
+            "My bag is blue.",
+            "I have a bag.",
+            "My bag is under my desk.",
+            "My bag is new."
           ],
+          "answer": "My bag is under my desk.",
+          "explanation": "'Under' tells us where the bag is.",
+          "difficulty": "hard",
           "indicator_code": "B1.5.7.1.1"
         }
       ]
@@ -348,5 +371,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

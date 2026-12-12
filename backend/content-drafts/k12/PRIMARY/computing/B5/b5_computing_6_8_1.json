@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Internet of Things (IoT)",
-      "description": "Discover the Internet of Things – everyday objects connected to the internet – its purpose, consumer and industrial examples, its components and the job of smart sensors.",
+      "description": "A model garden sends a message when its soil becomes dry. Esi asks whether the sensor is also the pump. They have different jobs in the system, even though they work together.",
       "objectives": [
         "Explain what the Internet of Things is and why it is useful.",
         "Give consumer and industrial/business examples of IoT.",
@@ -63,9 +63,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A model garden sends a message when its soil becomes dry. Esi asks whether the sensor is also the pump.</p>",
+            "<p>They have different jobs in the system, even though they work together.</p>"
+          ]
+        },
+        {
           "heading": "What is IoT and why use it?",
           "paragraphs": [
             "<p>The <strong>Internet of Things (IoT)</strong> is a network of everyday objects – lights, watches, fridges, water meters, farm sensors – that have sensors and software and are connected to the internet so they can collect and share data and be controlled from far away.</p><p><strong>Purpose</strong>: to <em>monitor</em> things (check temperature, water level), to <em>automate</em> jobs (switch on a pump when the soil is dry), to <em>save</em> time, energy and money, and to <em>warn</em> people early about problems.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A soil-moisture sensor measures a condition and produces data. A controller uses a rule to decide what to do; a network can send information to another device; an actuator such as a pump performs an action.</p>",
+            "<p>This is a simple Internet of Things example when connected objects exchange data through the internet. Not every sensor system needs an internet connection, and not every device can safely be controlled from anywhere.</p>",
+            "<p>Power loss, faulty readings or poor settings can affect the result.</p>"
           ]
         },
         {
@@ -84,6 +101,14 @@
           "heading": "Smart sensors",
           "paragraphs": [
             "<p>A <strong>smart sensor</strong> detects a change in its surroundings, turns it into data and sends it over the network – often doing some processing itself. Examples: temperature, motion, light, smoke, soil-moisture, water-level and GPS sensors.</p><p>Example: a poultry farmer in Dormaa fixes a temperature sensor in the pen. When it gets too hot, the sensor sends data, the system switches on fans (actuator) and the farmer gets an alert on her phone.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can draw sensor → data → decision → action and explain each arrow. Our classroom version can use paper cards instead of real water and electricity.</p>",
+            "<p>I will include privacy and a responsible adult’s control in a smart-device plan, not just the convenient feature.</p>"
           ]
         }
       ],
@@ -114,10 +139,10 @@
         }
       ],
       "summary_points": [
-        "IoT connects everyday objects so they can share data and be controlled remotely.",
-        "Smart watches and bulbs are consumer IoT; smart meters and farm sensors are industrial.",
-        "IoT parts: sensors/devices, connectivity, cloud, user interface and actuators.",
-        "Smart sensors detect changes and send data for action."
+        "I will remember: IoT connects everyday objects so they can share data and be controlled remotely.",
+        "I will remember: Smart watches and bulbs are consumer IoT. I will remember: smart meters and farm sensors are industrial.",
+        "I will remember: IoT parts: sensors/devices, connectivity, cloud, user interface and actuators.",
+        "I will remember: Smart sensors detect changes and send data for action."
       ],
       "exercises": [
         {
@@ -183,18 +208,17 @@
           "indicator_code": "B5.6.8.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Give two benefits of using IoT devices.",
-          "options": [],
-          "answer": "They save time and energy by automating jobs; they monitor things from far away; they warn early of problems such as fire or high temperature; they save money.",
-          "explanation": "Any two benefits.",
-          "difficulty": "medium",
-          "keywords": [
-            "automate",
-            "monitor",
-            "save",
-            "warn"
+          "type": "multiple_choice",
+          "prompt": "Which is a benefit of using IoT (Internet of Things) devices?",
+          "options": [
+            "They stop people from ever using the internet.",
+            "They make all electricity completely free.",
+            "They replace the need for any sensors.",
+            "They can warn early of problems such as fire."
           ],
+          "answer": "They can warn early of problems such as fire.",
+          "explanation": "IoT devices automate jobs, monitor things from far away and give early warnings.",
+          "difficulty": "medium",
           "indicator_code": "B5.6.8.1.1"
         },
         {
@@ -271,19 +295,17 @@
           "indicator_code": "B5.6.8.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Name three components of an IoT system.",
-          "options": [],
-          "answer": "Sensors/devices, connectivity (Wi-Fi or mobile data), cloud/data processing, user interface (app), actuators.",
-          "explanation": "Any three.",
-          "difficulty": "hard",
-          "keywords": [
-            "sensor",
-            "connectivity",
-            "cloud",
-            "interface",
-            "actuator"
+          "type": "multiple_choice",
+          "prompt": "Which is a component of an IoT system?",
+          "options": [
+            "sensors",
+            "chalkboards",
+            "exercise books",
+            "wooden desks"
           ],
+          "answer": "sensors",
+          "explanation": "An IoT system has sensors, a connection (like Wi-Fi), data processing in the cloud and an app.",
+          "difficulty": "hard",
           "indicator_code": "B5.6.8.1.3"
         },
         {
@@ -423,5 +445,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

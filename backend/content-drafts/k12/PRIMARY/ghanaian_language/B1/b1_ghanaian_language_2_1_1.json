@@ -39,7 +39,7 @@
   "generated": {
     "lesson": {
       "title": "Naming Things at Home and School",
-      "description": "Get ready to read by saying the Twi names of things you see at home and in school.",
+      "description": "Ama knows what a chair is for. Now she can connect that familiar object to its Twi name. A real object makes a new word easier to remember.",
       "objectives": [
         "Say the Twi names of common home items.",
         "Say the Twi names of common school items.",
@@ -47,9 +47,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama knows what a chair is for. Now she can connect that familiar object to its Twi name.</p>",
+            "<p>A real object makes a new word easier to remember.</p>"
+          ]
+        },
+        {
           "heading": "At home",
           "paragraphs": [
             "<p><em>ɔpon</em> (door), <em>mfɛnsere</em> (window), <em>ɛsɛn</em> (pot), <em>sekan</em> (knife), <em>atere</em> (spoon), <em>bokiti</em> (bucket), <em>kɛtɛ</em> (sleeping mat), <em>waduro ne woma</em> (mortar and pestle).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The lesson uses akonnwa for chair and nhoma for book. A teacher points, says the word and lets you look.</p>",
+            "<p>Echo the word, then point together. Try recognising it before seeing a label.</p>",
+            "<p>We learn sound, meaning and written form in small steps rather than memorising a long list at once.</p>"
           ]
         },
         {
@@ -62,6 +79,14 @@
           "heading": "Point and say",
           "paragraphs": [
             "<p>Play <strong>Kyerɛ me</strong> (Show me): the teacher says a Twi word and you point to the item. Then you say a word and your friend points.</p><p><em>Kyerɛ me ɔpon no.</em> (Show me the door.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose 2 safe objects from the taught list. Say and point with a helper, then swap turns.</p>",
+            "<p>Use pictures for sharp or heavy objects.</p>"
           ]
         }
       ],
@@ -262,17 +287,17 @@
           "indicator_code": "B1.2.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name three things in your kitchen in Twi.",
-          "options": [],
-          "answer": "Ɛsɛn (pot), sekan (knife), atere (spoon).",
-          "explanation": "Three kitchen items.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "Which is the Twi word for “knife”?",
+          "options": [
             "ɛsɛn",
             "sekan",
-            "atere"
+            "atere",
+            "kuruwa"
           ],
+          "answer": "sekan",
+          "explanation": "sekan = knife; ɛsɛn = pot; atere = spoon; kuruwa = cup.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.1.1.1"
         }
       ]
@@ -368,5 +393,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

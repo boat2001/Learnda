@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Sketching a Map of the Neighbourhood",
-      "description": "Sketch a simple map of your neighbourhood showing your home, the main routes and important places such as school, market, clinic and places of worship.",
+      "description": "Esi makes a sketch of a pretend neighbourhood. A clear route and key can help someone use it without needing every building drawn in detail.",
       "objectives": [
         "Identify important places in the neighbourhood.",
         "Sketch a map showing homes, routes and important locations.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi makes a sketch of a pretend neighbourhood. A clear route and key can help someone use it without needing every building drawn in detail.</p>"
+          ]
+        },
+        {
           "heading": "My neighbourhood",
           "paragraphs": [
             "<p>A <strong>neighbourhood</strong> is the area around your home. Important places may include your <strong>house</strong>, the <strong>school</strong>, <strong>market</strong>, <strong>clinic</strong>, <strong>church</strong>, <strong>mosque</strong>, <strong>chief's palace</strong>, <strong>police station</strong>, <strong>lorry station</strong>, <strong>borehole</strong> and <strong>playing field</strong>. The <strong>routes</strong> are the roads and footpaths that connect them.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Draw the main paths and a few landmarks, then add symbols and a key. Mark orientation where taught.</p>",
+            "<p>Check the relative positions: a library north of the park should not be placed south by mistake. A sketch simplifies a place and may not be to scale.</p>",
+            "<p>Real journeys need adult safety checks.</p>"
           ]
         },
         {
@@ -70,6 +86,13 @@
           "heading": "Reading the map",
           "paragraphs": [
             "<p>Mansa's map of Nkawie: 'My house is on Palace Road, north of the market. The clinic is east of my house. To get to school, I walk south along the main road past the lorry station.' Maps help visitors and emergency services find places quickly.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a route using a labelled sketch. I will keep real home addresses and private travel plans out of public work.</p>"
           ]
         }
       ],
@@ -92,10 +115,10 @@
         }
       ],
       "summary_points": [
-        "A neighbourhood map shows homes, routes and important places.",
-        "Draw the North arrow and main road first.",
-        "Use symbols and a key.",
-        "Maps help people find places."
+        "I know that a neighbourhood map shows homes, routes and important places.",
+        "I will draw the North arrow and main road first.",
+        "I will use symbols and a key.",
+        "I will remember: Maps help people find places."
       ],
       "exercises": [
         {
@@ -262,19 +285,17 @@
           "indicator_code": "B3.1.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "List the steps you would follow to sketch a map of your neighbourhood.",
-          "options": [],
-          "answer": "Draw a North arrow; draw the main road; add streets and paths; use symbols for important places; mark my home; make a key; add a title.",
-          "explanation": "Marks for logical steps including North arrow, routes, symbols and key.",
-          "difficulty": "hard",
-          "keywords": [
-            "North arrow",
-            "road",
-            "symbols",
-            "key",
-            "title"
+          "type": "multiple_choice",
+          "prompt": "What do you draw first when sketching a map of your neighbourhood?",
+          "options": [
+            "A North arrow",
+            "The key",
+            "The title",
+            "Your home"
           ],
+          "answer": "A North arrow",
+          "explanation": "Then the main road, streets, symbols, your home, a key and a title.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.4.1.1"
         }
       ]
@@ -361,5 +382,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

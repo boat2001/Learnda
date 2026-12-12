@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Compter et faire des calculs simples: Numbers 0–20",
-      "description": "Count from zero to twenty in French, count objects and people around you, recite a number rhyme, read numbers aloud and write simple sums in words.",
+      "description": "Kojo counts 17 paper stars and sees how dix-sept connects to ten and seven. Number words can carry a pattern.",
       "objectives": [
         "Understand French numbers 0–20 in a song or recording.",
         "Count objects and people aloud in French.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo counts 17 paper stars and sees how dix-sept connects to ten and seven. Number words can carry a pattern.</p>"
+          ]
+        },
+        {
           "heading": "Numbers 0–20",
           "paragraphs": [
             "<table><tr><td>0 zéro</td><td>1 un</td><td>2 deux</td><td>3 trois</td><td>4 quatre</td><td>5 cinq</td><td>6 six</td></tr><tr><td>7 sept</td><td>8 huit</td><td>9 neuf</td><td>10 dix</td><td>11 onze</td><td>12 douze</td><td>13 treize</td></tr><tr><td>14 quatorze</td><td>15 quinze</td><td>16 seize</td><td>17 dix-sept</td><td>18 dix-huit</td><td>19 dix-neuf</td><td>20 vingt</td></tr></table><p>From 17 to 19 we join <strong>dix</strong> + the number with a hyphen: dix-sept (10 + 7).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Practise the checked number list from zero to vingt. For a simple sum, trois plus deux font cinq expresses 3 + 2 = 5 in a taught model.</p>",
+            "<p>Count the objects once, then connect the total to its spoken and written number. Listen carefully because spelling alone may not establish pronunciation.</p>"
           ]
         },
         {
@@ -78,6 +93,13 @@
           "heading": "Sums in words",
           "paragraphs": [
             "<p><strong>plus</strong> (+), <strong>moins</strong> (−), <strong>égale / font</strong> (=)</p><p><em>trois plus quatre égale sept</em> (3 + 4 = 7)<br><em>quinze moins cinq égale dix</em> (15 − 5 = 10)<br><em>huit plus huit égale seize</em> (8 + 8 = 16)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can count a small group and match a taught French number. I will check the mathematical result as well as the language.</p>"
           ]
         }
       ],
@@ -108,10 +130,10 @@
         }
       ],
       "summary_points": [
-        "Learn 0–20: zéro, un, deux … dix … vingt.",
-        "17, 18, 19 = dix-sept, dix-huit, dix-neuf.",
-        "Combien de… ? asks how many; Il y a… answers.",
-        "Sums: plus, moins, égale."
+        "I will learn 0–20: zéro, un, deux … dix … vingt.",
+        "I will remember: 17, 18, 19 = dix-sept, dix-huit, dix-neuf.",
+        "I will remember: Combien de… ? asks how many. I will remember: Il y a… answers.",
+        "I will remember: Sums: plus, moins, égale."
       ],
       "exercises": [
         {
@@ -295,19 +317,17 @@
           "indicator_code": "B4.4.1.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write in French words: 4 + 11 = 15 and 17 − 3 = 14.",
-          "options": [],
-          "answer": "quatre plus onze égale quinze; dix-sept moins trois égale quatorze.",
-          "explanation": "One mark per correct sum in words.",
-          "difficulty": "hard",
-          "keywords": [
-            "quatre",
-            "onze",
-            "quinze",
-            "dix-sept",
-            "quatorze"
+          "type": "multiple_choice",
+          "prompt": "How do you say 17 − 3 = 14 in French?",
+          "options": [
+            "dix-sept plus trois égale quatorze",
+            "dix-sept moins trois égale quatorze",
+            "seize moins trois égale treize",
+            "dix-sept moins trois égale quinze"
           ],
+          "answer": "dix-sept moins trois égale quatorze",
+          "explanation": "Dix-sept is 17, moins means minus, trois is 3, égale means equals and quatorze is 14.",
+          "difficulty": "hard",
           "indicator_code": "B4.4.1.4.1"
         }
       ]
@@ -394,5 +414,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

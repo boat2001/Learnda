@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "How Day and Night Happen",
-      "description": "Explain how the rotation of the Earth on its axis causes day and night, why the sun appears to move across the sky, and model it with a torch and a ball.",
+      "description": "Esi marks Ghana on a ball and places a torch beside it. “Can we make night without switching the torch off?” Yes: the light source can stay on while our model Earth turns.",
       "objectives": [
         "Explain that the Earth rotates on its axis.",
         "Describe how rotation causes day and night.",
@@ -56,9 +56,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi marks Ghana on a ball and places a torch beside it. “Can we make night without switching the torch off?”</p>",
+            "<p>Yes: the light source can stay on while our model Earth turns.</p>"
+          ]
+        },
+        {
           "heading": "Earth's rotation",
           "paragraphs": [
             "<p>The Earth spins like a top around an imaginary line called its <strong>axis</strong>, running from the North Pole to the South Pole. One full spin (<strong>rotation</strong>) takes about <strong>24 hours</strong> – one day.</p><p>The sun shines on the Earth all the time, but only on the half facing it.</p><ul><li>The half facing the sun has <strong>day</strong>.</li><li>The half facing away from the sun is in shadow and has <strong>night</strong>.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Keep the torch still and slowly rotate the ball. The marked place has day when it faces the light and night when it faces away.</p>",
+            "<p>One rotation of Earth takes about 24 hours. The torch-and-ball model helps explain why the Sun appears to cross our sky as Earth rotates.</p>",
+            "<p>Revolution is different: Earth travels around the Sun over about a year. Turning the ball and carrying it around the torch show two different motions.</p>",
+            "<p>The real Sun, Earth and distances are far larger than this model.</p>"
           ]
         },
         {
@@ -71,6 +89,14 @@
           "heading": "Modelling day and night",
           "paragraphs": [
             "<ol><li>In a dark room, shine a torch (the sun) at a ball or globe (the Earth).</li><li>Stick a small paper mark on the ball for Ghana.</li><li>Slowly turn the ball from west to east (anticlockwise looking down on the North Pole).</li><li>Watch the mark move from the lit side (day) into the dark side (night) and back.</li></ol><p>Note: the Earth also goes round the sun once a year (<em>revolution</em>) – that gives us years, not day and night.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can tell the day-and-night story from the viewpoint of the marked place. I will explain which part of the model stands for each object and what the model leaves out.</p>",
+            "<p>I will never look at the real Sun to test the idea.</p>"
           ]
         }
       ],
@@ -97,11 +123,11 @@
         }
       ],
       "summary_points": [
-        "The Earth rotates on its axis once every 24 hours.",
-        "The side facing the sun has day; the other side has night.",
-        "The Earth spins west to east, so the sun rises in the east.",
-        "The sun only appears to move.",
-        "A torch and ball model shows day and night."
+        "I know that the Earth rotates on its axis once every 24 hours.",
+        "I know that the side facing the sun has day. I know that the other side has night.",
+        "I know that the Earth spins west to east, so the sun rises in the east.",
+        "I know that the sun only appears to move.",
+        "I know that a torch and ball model shows day and night."
       ],
       "exercises": [
         {
@@ -283,21 +309,17 @@
           "indicator_code": "B5.2.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain how day and night are formed. (b) Explain why the sun appears to rise in the east and set in the west. (c) Describe a model using a torch and a ball to show day and night.",
-          "options": [],
-          "answer": "(a) The Earth rotates on its axis once every 24 hours; the half facing the sun is lit (day) and the half facing away is dark (night). (b) The Earth spins from west to east, so places turn towards the sun from the east (sunrise) and away towards the west (sunset); the sun itself is not moving across the sky. (c) In a dark room shine a torch (sun) on a ball (Earth) with a mark for Ghana; turn the ball slowly from west to east; the mark moves from light (day) to dark (night).",
-          "explanation": "Correct explanations and a working model earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "rotates",
-            "axis",
-            "24 hours",
-            "facing the sun",
-            "west to east",
-            "torch",
-            "ball"
+          "type": "multiple_choice",
+          "prompt": "Why does the sun appear to rise in the east?",
+          "options": [
+            "The sun travels across the sky from east to west every day.",
+            "The Earth spins from west to east, turning us towards the sun.",
+            "The moon pushes the sun up from the east each morning.",
+            "The wind blows the sun from the east to the west."
           ],
+          "answer": "The Earth spins from west to east, turning us towards the sun.",
+          "explanation": "The sun does not move across the sky. The Earth's spin turns places towards the sun in the east and away in the west.",
+          "difficulty": "hard",
           "indicator_code": "B5.2.1.1.1"
         }
       ]
@@ -402,5 +424,12 @@
         "time_limit_seconds": 35
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

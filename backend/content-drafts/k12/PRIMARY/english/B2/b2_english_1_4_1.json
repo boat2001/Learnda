@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Retelling Stories in Order",
-      "description": "Identify characters and link them to real life, retell stories in order – beginning, middle and end – and tell stories from your own culture.",
+      "description": "Esi remembers a story’s ending first. To help a new listener, she needs to put the events back in the order they happened.",
       "objectives": [
         "Identify characters and relate them to real-life people.",
         "Retell a story in order: beginning, middle and end.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi remembers a story’s ending first. To help a new listener, she needs to put the events back in the order they happened.</p>"
+          ]
+        },
+        {
           "heading": "Story: Why the Hen Scratches the Ground",
           "paragraphs": [
             "<p><strong>Beginning:</strong> <em>Long ago, Hen borrowed a shiny needle from Hawk to sew her children's clothes.</em></p><p><strong>Middle:</strong> <em>While she was sewing in the compound, the needle fell into the sand. Hen searched and searched but could not find it. Hawk came for his needle. \"I am sorry, I lost it,\" said Hen. Hawk was angry. \"Then I will take one of your chicks each time I come!\"</em></p><p><strong>End:</strong> <em>That is why hens always scratch the ground – they are still looking for Hawk's needle – and why hawks swoop down to catch chicks.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Listen: a child finds a lost book, gives it to a teacher, and the teacher returns it to its owner. Retell: \"First, the child finds the book.</p>",
+            "<p>Next, the teacher helps. Finally, the owner gets it back.\"</p>",
+            "<p>Keep important events and their order. Retelling does not require the exact original wording.</p>"
           ]
         },
         {
@@ -72,6 +88,14 @@
           "heading": "Stories from our culture",
           "paragraphs": [
             "<p>Many Ghanaian stories explain <strong>why</strong> things are the way they are – why the tortoise has a cracked shell, why the spider has thin legs. Elders tell <strong>Ananse stories</strong> in the evening, often starting with a special opening. Ask your grandparents for a story and retell it to the class, using <em>first, then, after that, finally</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw 3 event cards and arrange them. Retell while pointing.</p>",
+            "<p>If one event explains another, show that link instead of treating the cards as unrelated pictures.</p>"
           ]
         }
       ],
@@ -98,10 +122,10 @@
         }
       ],
       "summary_points": [
-        "Name characters and link them to people in real life.",
-        "Retell in order: beginning, middle, end.",
-        "Use sequence words: first, then, after that, finally.",
-        "Many Ghanaian folktales explain why things happen."
+        "I will name characters and link them to people in real life.",
+        "I will retell in order: beginning, middle, end.",
+        "I will use sequence words: first, then, after that, finally.",
+        "I know that many Ghanaian folktales explain why things happen."
       ],
       "exercises": [
         {
@@ -255,17 +279,17 @@
           "indicator_code": "B2.1.4.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Retell a story from your culture in three sentences: beginning, middle and end.",
-          "options": [],
-          "answer": "E.g. First, Hen borrowed Hawk's needle. Then she lost it in the sand and Hawk was angry. Finally, Hawk takes chicks and hens scratch the ground.",
-          "explanation": "Marks for three parts in order.",
-          "difficulty": "hard",
-          "keywords": [
-            "first",
-            "then",
-            "finally"
+          "type": "multiple_choice",
+          "prompt": "In the story of Hen and Hawk, what happened first?",
+          "options": [
+            "Hen lost the needle",
+            "Hawk became angry",
+            "Hen borrowed Hawk's needle",
+            "Hawk took the chicks"
           ],
+          "answer": "Hen borrowed Hawk's needle",
+          "explanation": "First Hen borrowed the needle, then she lost it, and finally Hawk takes chicks.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.4.1.3"
         }
       ]
@@ -352,5 +376,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

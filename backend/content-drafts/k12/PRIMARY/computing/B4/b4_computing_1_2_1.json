@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "The Windows Desktop",
-      "description": "Get to know the Windows desktop: its background picture, icons and Taskbar. Learn to change the background, use the Start button and pinned apps, add, arrange and hide icons, and make and rename folders.",
+      "description": "Ama sees icons on a Windows desktop and several open tasks. A tidy starting screen helps her find work, but different devices may arrange it differently.",
       "objectives": [
         "Name the main parts of the desktop: background, icons and Taskbar.",
         "Change the desktop background picture using Settings.",
@@ -62,9 +62,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sees icons on a Windows desktop and several open tasks. A tidy starting screen helps her find work, but different devices may arrange it differently.</p>"
+          ]
+        },
+        {
           "heading": "What you see on the desktop",
           "paragraphs": [
             "<p>When the computer finishes starting up, the first screen you see is the <strong>desktop</strong>. Think of it like the top of your table in class – you place the things you use most on it.</p><ul><li><strong>Background (wallpaper)</strong> – the picture or colour that fills the screen, for example a photo of Kakum canopy walkway.</li><li><strong>Icons</strong> – small pictures that stand for programs, files or folders, e.g. <em>Recycle Bin</em>, <em>This PC</em>.</li><li><strong>Taskbar</strong> – the long bar, usually at the bottom of the screen.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A desktop is a workspace shown by the operating system, not necessarily the very first screen after power-on. An icon may represent a file, folder or shortcut.</p>",
+            "<p>The taskbar helps manage applications and controls. Follow the teacher’s version and read labels before acting.</p>",
+            "<p>A shortcut icon is not the entire application stored inside a picture.</p>"
           ]
         },
         {
@@ -83,6 +99,13 @@
           "heading": "Working with icons and folders",
           "paragraphs": [
             "<ul><li><strong>Add an icon</strong>: Settings → Personalisation → Themes → <em>Desktop icon settings</em>, tick the icon (e.g. Recycle Bin) and click OK.</li><li><strong>Remove an icon</strong>: right-click it → Delete (or untick it in Desktop icon settings).</li><li><strong>Select many icons</strong>: drag a box around them with the mouse, or hold <strong>Ctrl</strong> and click each one.</li><li><strong>Move icons</strong>: drag the selected icons to a new place.</li><li><strong>Hide all icons</strong>: right-click the desktop → View → untick <em>Show desktop icons</em>.</li></ul><p><strong>New folder</strong>: right-click the desktop → New → Folder. Type a name, e.g. <em>My Stories</em>, and press Enter. To <strong>rename</strong>, right-click the folder → Rename (or press F2), type the new name and press Enter.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can identify a desktop item by its role. I will ask before deleting files, changing settings or opening unfamiliar links.</p>"
           ]
         }
       ],
@@ -117,11 +140,11 @@
         }
       ],
       "summary_points": [
-        "The desktop has a background, icons and a Taskbar.",
-        "Right-click the desktop and choose Personalise to change the background.",
-        "The Taskbar holds the Start button, search, pinned apps and the notification area.",
-        "Drag a box or use Ctrl+click to select many icons; untick Show desktop icons to hide them.",
-        "Right-click → New → Folder makes a folder; F2 or Rename changes its name."
+        "I know that the desktop has a background, icons and a Taskbar.",
+        "I will remember: Right-click the desktop and choose Personalise to change the background.",
+        "I know that the Taskbar holds the Start button, search, pinned apps and the notification area.",
+        "I will remember: Drag a box or use Ctrl+click to select many icons. I will remember: untick Show desktop icons to hide them.",
+        "I will remember: Right-click → New → Folder makes a folder. I will remember: F2 or Rename changes its name."
       ],
       "exercises": [
         {
@@ -303,19 +326,17 @@
           "indicator_code": "B4.1.2.1.5"
         },
         {
-          "type": "theory",
-          "prompt": "List the steps to create a folder on the desktop named 'Science Work' and later rename it 'Science B4'.",
-          "options": [],
-          "answer": "Right-click an empty part of the desktop, choose New then Folder, type Science Work and press Enter. To rename, right-click the folder, choose Rename (or press F2), type Science B4 and press Enter.",
-          "explanation": "New → Folder creates; Rename or F2 changes the name.",
-          "difficulty": "hard",
-          "keywords": [
-            "right-click",
-            "new",
-            "folder",
-            "rename",
-            "enter"
+          "type": "multiple_choice",
+          "prompt": "You want to make a new folder on the desktop. What do you do first?",
+          "options": [
+            "Double-click the Recycle Bin and choose New Folder from the list.",
+            "Press F2 on the keyboard and type the new folder's name.",
+            "Right-click an empty part of the desktop and choose New, then Folder.",
+            "Turn the computer off and on again so a new folder appears."
           ],
+          "answer": "Right-click an empty part of the desktop and choose New, then Folder.",
+          "explanation": "Right-click the desktop, choose New and then Folder, type the name and press Enter. F2 renames a folder that already exists.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.2.1.6"
         }
       ]
@@ -425,5 +446,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

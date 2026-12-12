@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Solving Problems with Patterns",
-      "description": "Turn the facts in a word problem into a table or chart, find the pattern, and extend it to solve the problem.",
+      "description": "Kojo wants enough tiles for figure 8 of a pattern. A checked rule can save drawing every earlier figure.",
       "objectives": [
         "Put the information from a word problem into a table or chart.",
         "Find the rule of the pattern in the table.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo wants enough tiles for figure 8 of a pattern. A checked rule can save drawing every earlier figure.</p>"
+          ]
+        },
+        {
           "heading": "Step 1: make a table",
           "paragraphs": [
             "<p><strong>Problem</strong>: Yaw saves GH₵5 in the first week. Each week he saves GH₵3 more than the week before. How much does he save in week 6?</p><table><tr><th>Week</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>Saved (GH₵)</th><td>5</td><td>8</td><td>11</td><td>14</td><td>17</td><td>20</td></tr></table><p>Rule: add 3 each week. Answer: GH₵20 in week 6.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>If the taught pattern uses 3 tiles per figure number, figure 8 needs 3 × 8 = 24. Verify the rule on earlier shown figures first.</p>",
+            "<p>A pattern rule is supported by the specified design; a few numbers alone can fit more than one invented rule.</p>"
           ]
         },
         {
@@ -72,6 +87,13 @@
           "heading": "More problem types",
           "paragraphs": [
             "<p><strong>Problem</strong>: A plant is 4 cm tall and grows 2 cm each week. When will it be 16 cm?</p><table><tr><th>Week</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>Height (cm)</th><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td></tr></table><p>Answer: after 6 weeks.</p><p><strong>Problem</strong>: Tables join end to end. 1 table seats 4, 2 tables seat 6, 3 tables seat 8. How many tables for 20 people? Rule: seats = 2 × tables + 2. $2 \\times 9 + 2 = 20$ → <strong>9 tables</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use a stated pattern rule to solve a problem. I will explain the assumption and check it against the design.</p>"
           ]
         }
       ],
@@ -98,11 +120,11 @@
         }
       ],
       "summary_points": [
-        "Put the problem's numbers into a table.",
-        "Find what changes each step: the rule.",
-        "Extend the table, or use the rule to jump to a far step.",
-        "Read the question again: is it asking for a value or a step number?",
-        "Check by testing the rule on your answer."
+        "I will put the problem's numbers into a table.",
+        "I will find what changes each step: the rule.",
+        "I will remember: Extend the table, or use the rule to jump to a far step.",
+        "I will read the question again: is it asking for a value or a step number?",
+        "I will check by testing the rule on my answer."
       ],
       "exercises": [
         {
@@ -284,20 +306,17 @@
           "indicator_code": "B4.2.1.3.2"
         },
         {
-          "type": "theory",
-          "prompt": "A borehole tank holds 500 litres. The school uses 60 litres every day and nobody refills it. (a) Make a table for days 0 to 5. (b) Describe the rule. (c) On which day will the tank first have less than 100 litres left?",
-          "options": [],
-          "answer": "(a) Day 0, 1, 2, 3, 4, 5 → 500, 440, 380, 320, 260, 200 litres. (b) Take away 60 litres each day. (c) Continue: day 6 → 140, day 7 → 80; so on day 7 it first has less than 100 litres.",
-          "explanation": "A correct table, rule and extended answer earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "500",
-            "440",
-            "200",
-            "60",
-            "day 7",
-            "80"
+          "type": "multiple_choice",
+          "prompt": "A borehole tank holds 500 litres. The school uses 60 litres every day and nobody refills it. On which day does the tank first have less than 100 litres left?",
+          "options": [
+            "Day 6",
+            "Day 7",
+            "Day 8",
+            "Day 5"
           ],
+          "answer": "Day 7",
+          "explanation": "500, 440, 380, 320, 260, 200, 140 (day 6), 80 (day 7). Day 7 is the first below 100 litres.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.1.3.1"
         }
       ]
@@ -402,5 +421,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

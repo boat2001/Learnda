@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Volume of Boxes",
-      "description": "Understand volume as the amount of space an object takes up, measured in cubic units such as cm³ and m³, link 1 m³ to 1,000 litres, and find different boxes that have the same volume.",
+      "description": "Esi packs small cubes into a model box. The bottom has 4 rows of 3 cubes, and the box has room for 2 complete layers. We can count the space without removing and counting every cube.",
       "objectives": [
         "Explain volume as the space a solid occupies.",
         "Use cubic units (cm³ and m³) and relate 1 m³ to 1,000 litres.",
@@ -57,9 +57,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi packs small cubes into a model box. The bottom has 4 rows of 3 cubes, and the box has room for 2 complete layers.</p>",
+            "<p>We can count the space without removing and counting every cube.</p>"
+          ]
+        },
+        {
           "heading": "What is volume?",
           "paragraphs": [
             "<p><strong>Volume</strong> is the amount of space a solid object takes up. We measure it in <strong>cubic units</strong>.</p><ul><li>1 cm³ is a cube 1 cm × 1 cm × 1 cm – about the size of a dice from a board game.</li><li>1 m³ is a cube 1 m × 1 m × 1 m – about the size of a large water tank.</li></ul><p>Link to capacity: a 1 m³ tank holds <strong>1,000 litres</strong> of water. A Polytank of 2,000 litres has an inside space of about 2 m³.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>One layer contains 4 × 3 = 12 cubes. Two layers contain 12 × 2 = 24 cubes.</p>",
+            "<p>If each cube is 1 cm³, the volume is 24 cm³. This explains length × width × height for a cuboid.</p>",
+            "<p>A second model, 6 cm by 2 cm by 2 cm, also has volume 24 cm³ even though its shape differs. All three lengths must use the same unit.</p>",
+            "<p>The little 3 in cm³ reminds us that the unit has length, width and height.</p>"
           ]
         },
         {
@@ -72,6 +90,13 @@
           "heading": "Same volume, different boxes",
           "paragraphs": [
             "<p>Many cuboids can have the same volume. For 24 cm³, find three numbers that multiply to 24:</p><table><tr><th>Length</th><th>Width</th><th>Height</th><th>Volume</th></tr><tr><td>24</td><td>1</td><td>1</td><td>24 cm³</td></tr><tr><td>12</td><td>2</td><td>1</td><td>24 cm³</td></tr><tr><td>6</td><td>4</td><td>1</td><td>24 cm³</td></tr><tr><td>4</td><td>3</td><td>2</td><td>24 cm³</td></tr><tr><td>6</td><td>2</td><td>2</td><td>24 cm³</td></tr><tr><td>8</td><td>3</td><td>1</td><td>24 cm³</td></tr></table><p>Try it with 24 cubes – each arrangement uses all 24.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can build two different cuboids from the same 24 cubes and describe what changes and what stays equal. For a container’s holding space, I will use its inside measurements rather than assume the outside measurements give its capacity.</p>"
           ]
         }
       ],
@@ -98,11 +123,11 @@
         }
       ],
       "summary_points": [
-        "Volume is measured in cubic units: cm³ or m³.",
-        "1 m³ holds 1,000 litres.",
-        "V = length × width × height.",
-        "Count one layer of cubes, then multiply by the number of layers.",
-        "Different boxes can have the same volume."
+        "I will remember: Volume is measured in cubic units: cm³ or m³.",
+        "I will remember: 1 m³ holds 1,000 litres.",
+        "I will remember: V = length × width × height.",
+        "I will count one layer of cubes, then multiply by the number of layers.",
+        "I will remember: Different boxes can have the same volume."
       ],
       "exercises": [
         {
@@ -284,19 +309,17 @@
           "indicator_code": "B5.3.2.2.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain the meaning of 1 m³ and how it links to litres. (b) Find the volume of a cuboid 8 cm by 5 cm by 3 cm. (c) List three other cuboids with whole-number sides that have the same volume as your answer to (b).",
-          "options": [],
-          "answer": "(a) 1 m³ is the space inside a cube with 1 m edges; it holds 1,000 litres of water. (b) 8 × 5 × 3 = 120 cm³. (c) e.g. 10 × 4 × 3; 6 × 5 × 4; 12 × 10 × 1; 2 × 6 × 10; 15 × 8 × 1.",
-          "explanation": "A clear explanation, the correct volume and three valid boxes earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "1,000 litres",
-            "1 m edges",
-            "120 cm³",
-            "10 × 4 × 3",
-            "6 × 5 × 4"
+          "type": "multiple_choice",
+          "prompt": "What is the volume of a cuboid 8 cm long, 5 cm wide and 3 cm high?",
+          "options": [
+            "16 cm³",
+            "40 cm³",
+            "158 cm³",
+            "120 cm³"
           ],
+          "answer": "120 cm³",
+          "explanation": "Volume = length × width × height = 8 × 5 × 3 = 120 cm³.",
+          "difficulty": "hard",
           "indicator_code": "B5.3.2.2.1"
         }
       ]
@@ -401,5 +424,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

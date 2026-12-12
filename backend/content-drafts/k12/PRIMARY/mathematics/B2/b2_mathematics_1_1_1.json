@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Counting and Place Value to 1000",
-      "description": "Count and estimate groups of objects, find numbers on a number chart, use tens and ones to measure, understand place value to 100, show numbers to 1000 in different ways, and compare numbers using >, < and =.",
+      "description": "Esi sorts counting sticks into bundles. Ten loose sticks make one bundle. Ten of those bundles make a hundred. Grouping helps her count a large collection without starting again each time.",
       "objectives": [
         "Count objects in ones, twos, fives and tens to find how many.",
         "Find the numbers that come before, after, above and below a number on a chart.",
@@ -63,9 +63,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi sorts counting sticks into bundles. Ten loose sticks make one bundle.</p>",
+            "<p>Ten of those bundles make a hundred. Grouping helps her count a large collection without starting again each time.</p>"
+          ]
+        },
+        {
           "heading": "Counting to find how many",
           "paragraphs": [
             "<p>Counting in ones is slow for big groups. Count groups instead:</p><ul><li>in twos: 2, 4, 6, 8 …</li><li>in fives: 5, 10, 15, 20 …</li><li>in tens: 10, 20, 30, 40 …</li></ul><p>Kofi has 6 bundles of 10 sticks and 4 loose sticks: 10, 20, 30, 40, 50, 60, then 61, 62, 63, 64. He has <strong>64 sticks</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Look at 243. It has 2 hundreds, 4 tens and 3 ones.</p>",
+            "<p>That means 200 + 40 + 3. The digit 4 is worth 40 because of its place.</p>",
+            "<p>In 204, the zero holds the empty tens place; 4 is now worth 4. Build both with drawings to see why the position matters.</p>"
           ]
         },
         {
@@ -90,6 +107,14 @@
           "heading": "Comparing numbers",
           "paragraphs": [
             "<p>Compare tens first, then ones.</p><p>72 and 68: 7 tens is more than 6 tens, so <strong>72 &gt; 68</strong>.</p><p>45 and 49: tens are the same; 5 ones is less than 9, so <strong>45 &lt; 49</strong>.</p><p>The open mouth of &gt; or &lt; always faces the bigger number.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw bundles for a number such as 132. Say its hundreds, tens and ones.</p>",
+            "<p>Ask a partner to write the number from your drawing, then check each place together.</p>"
           ]
         }
       ],
@@ -120,11 +145,11 @@
         }
       ],
       "summary_points": [
-        "Count in 2s, 5s or 10s to count big groups quickly.",
-        "On a 100 chart, above is 10 less and below is 10 more.",
-        "A digit’s place tells its value: in 58 the 5 is 50.",
-        "Numbers can be split many ways: 345 = 300 + 40 + 5.",
-        "Compare hundreds, then tens, then ones."
+        "I will count in 2s, 5s or 10s to count big groups quickly.",
+        "I will remember: On a 100 chart, above is 10 less and below is 10 more.",
+        "I know that a digit’s place tells its value: in 58 the 5 is 50.",
+        "I know that numbers can be split many ways: 345 = 300 + 40 + 5.",
+        "I will compare hundreds, then tens, then ones."
       ],
       "exercises": [
         {
@@ -321,17 +346,17 @@
           "indicator_code": "B2.1.1.1.6"
         },
         {
-          "type": "theory",
-          "prompt": "Put these numbers in order from smallest to largest and explain how you decided: 38, 83, 33, 80.",
-          "options": [],
-          "answer": "33, 38, 80, 83. Look at tens first: 3 tens are smaller than 8 tens; then compare the ones.",
-          "explanation": "Compare tens, then ones.",
-          "difficulty": "hard",
-          "keywords": [
-            "tens",
-            "ones",
-            "order"
+          "type": "multiple_choice",
+          "prompt": "Which shows 38, 83, 33, 80 from smallest to largest?",
+          "options": [
+            "33, 38, 80, 83",
+            "38, 33, 83, 80",
+            "83, 80, 38, 33",
+            "33, 80, 38, 83"
           ],
+          "answer": "33, 38, 80, 83",
+          "explanation": "Compare tens first, then ones.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.1.1.6"
         }
       ]
@@ -422,5 +447,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

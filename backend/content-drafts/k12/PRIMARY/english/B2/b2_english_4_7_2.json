@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Ordering Jumbled Sentences",
-      "description": "Put mixed-up words into sentences that make sense, and arrange mixed-up sentences into the right order to tell a story or explain how to do something.",
+      "description": "The cards say \"bag / has / Esi / a\". All the pieces are there, but their order hides the message.",
       "objectives": [
         "Re-arrange jumbled words to make a correct sentence.",
         "Re-arrange jumbled sentences in a logical order.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>The cards say \"bag / has / Esi / a\". All the pieces are there, but their order hides the message.</p>"
+          ]
+        },
+        {
           "heading": "Jumbled words",
           "paragraphs": [
             "<p>Find the word with a capital letter – it usually starts the sentence. Find the word with a full stop – it usually ends it. Then fit the rest in.</p><ul><li><em>school. to Kofi walks</em> → <strong>Kofi walks to school.</strong></li><li><em>red is ball The</em> → <strong>The ball is red.</strong></li><li><em>eat like I mangoes to</em> → <strong>I like to eat mangoes.</strong></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Start with who: Esi. Add the action or state: has.</p>",
+            "<p>Finish with what: a bag. We get \"Esi has a bag.\"</p>",
+            "<p>Read it back and add the full stop. Check that you used each card once.</p>",
+            "<p>In a different sentence, the best order may differ, so meaning must guide the arrangement.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Clues for order",
           "paragraphs": [
             "<ul><li>Time words: <strong>first, next, then, after that, later, finally, in the end</strong>.</li><li>Time of day: <em>morning → afternoon → evening → night</em>.</li><li>Cause and result: <em>It rained, so the ground was wet.</em> – the rain comes first.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Arrange a short jumbled sentence with a partner. Say why your order makes sense.</p>",
+            "<p>Compare with the model and discuss any other sensible version.</p>"
           ]
         }
       ],
@@ -92,10 +117,10 @@
         }
       ],
       "summary_points": [
-        "A capital letter often starts the sentence; the full stop ends it.",
-        "Arrange words so the sentence makes sense.",
-        "Use time words to order sentences.",
-        "Check that the events happen in a sensible order."
+        "I know that a capital letter often starts the sentence. I know that the full stop ends it.",
+        "I will arrange words so the sentence makes sense.",
+        "I will use time words to order sentences.",
+        "I will check that the events happen in a sensible order."
       ],
       "exercises": [
         {
@@ -249,17 +274,17 @@
           "indicator_code": "B2.4.7.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Put these in order and write them as a short paragraph: 'She dried it.' 'Esi washed her uniform.' 'Then she ironed it.'",
-          "options": [],
-          "answer": "Esi washed her uniform. She dried it. Then she ironed it.",
-          "explanation": "Marks for logical order.",
-          "difficulty": "hard",
-          "keywords": [
-            "washed",
-            "dried",
-            "ironed"
+          "type": "multiple_choice",
+          "prompt": "What did Esi do first?",
+          "options": [
+            "She washed her uniform.",
+            "She dried it.",
+            "She ironed it.",
+            "She wore it."
           ],
+          "answer": "She washed her uniform.",
+          "explanation": "Esi washed her uniform. She dried it. Then she ironed it.",
+          "difficulty": "hard",
           "indicator_code": "B2.4.7.2.1"
         }
       ]
@@ -346,5 +371,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

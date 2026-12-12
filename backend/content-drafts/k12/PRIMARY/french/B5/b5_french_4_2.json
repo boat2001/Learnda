@@ -56,7 +56,7 @@
   "generated": {
     "lesson": {
       "title": "Demander et donner l'heure: Times and My Diary",
-      "description": "Ask politely for the time in French, use the 24-hour clock for timetables, say what you do at certain times of day, read someone's diary and plan your own.",
+      "description": "Kojo’s fictional diary says a club starts at 15 h 30. Ama says trois heures et demie. Both can name the same afternoon time, but the context needs to be clear.",
       "objectives": [
         "Understand simple schedules in a recording or text.",
         "Ask politely about the time.",
@@ -65,9 +65,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo’s fictional diary says a club starts at 15 h 30. Ama says trois heures et demie.</p>",
+            "<p>Both can name the same afternoon time, but the context needs to be clear.</p>"
+          ]
+        },
+        {
           "heading": "Asking politely",
           "paragraphs": [
             "<p><strong>Excusez-moi, Monsieur, vous avez l'heure, s'il vous plaît ?</strong> – Excuse me, do you have the time, please?<br><strong>Pardon, quelle heure est-il ?</strong><br><strong>Il est huit heures vingt.</strong> – <strong>Merci beaucoup !</strong></p><p>Revision: <em>et quart</em> (:15), <em>et demie</em> (:30), <em>moins le quart</em> (:45), <em>moins dix</em> (ten to).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Ask “Quelle heure est-il ?” For 3:30, answer “Il est trois heures et demie”; in 24-hour form, 15:30 is “Il est quinze heures trente”.</p>",
+            "<p>At 3:15, say “trois heures et quart”; at 3:45, “quatre heures moins le quart” describes a quarter to four. To give an event time, use à: “Le club commence à quinze heures trente.”</p>",
+            "<p>Distinguish the current-time sentence il est from the event-time phrase à. Use a paper clock to check the hour and minute hands together.</p>"
           ]
         },
         {
@@ -86,6 +103,14 @@
           "heading": "A diary (un agenda)",
           "paragraphs": [
             "<table><tr><th>Mercredi 12 mars – agenda de Selasi</th></tr><tr><td>6 h 30 – balayer la cour</td></tr><tr><td>14 h – club de français</td></tr><tr><td>16 h 15 – football avec Kojo</td></tr><tr><td>19 h – regarder les informations</td></tr></table><p>To plan your own agenda, write the time first, then the activity in the infinitive.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can match a clock, a timetable entry and a spoken sentence. I will include morning or afternoon context when a 12-hour time could be unclear.</p>",
+            "<p>For a practice diary, I can invent events rather than reveal my real movements.</p>"
           ]
         }
       ],
@@ -116,10 +141,10 @@
         }
       ],
       "summary_points": [
-        "Ask politely: Excusez-moi, vous avez l'heure, s'il vous plaît ?",
-        "The 24-hour clock: 13 h = 1 p.m., 20 h = 8 p.m.",
-        "À … heures, je… tells what you do at a time.",
-        "An agenda lists times and activities."
+        "I will ask politely: Excusez-moi, vous avez l'heure, s'il vous plaît ?",
+        "I know that the 24-hour clock: 13 h = 1 p.m., 20 h = 8 p.m.",
+        "I will remember: À … heures, je… tells what I do at a time.",
+        "I know that an agenda lists times and activities."
       ],
       "exercises": [
         {
@@ -288,17 +313,17 @@
           "indicator_code": "B5.4.2.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write an agenda for Saturday with three activities and their times.",
-          "options": [],
-          "answer": "E.g. 7 h – aider maman au marché; 13 h – déjeuner; 16 h – jouer au football.",
-          "explanation": "Marks for times and activities.",
-          "difficulty": "hard",
-          "keywords": [
-            "h",
-            "agenda",
-            "infinitive"
+          "type": "multiple_choice",
+          "prompt": "On a Saturday agenda, what does '13 h – déjeuner' mean?",
+          "options": [
+            "3 p.m. – lunch",
+            "1 p.m. – football",
+            "3 a.m. – breakfast",
+            "1 p.m. – lunch"
           ],
+          "answer": "1 p.m. – lunch",
+          "explanation": "13 h is 1 p.m. in the 24-hour clock, and déjeuner means lunch.",
+          "difficulty": "hard",
           "indicator_code": "B5.4.2.4.2"
         }
       ]
@@ -385,5 +410,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

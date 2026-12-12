@@ -39,7 +39,7 @@
   "generated": {
     "lesson": {
       "title": "The Cardinal Points",
-      "description": "North, South, East and West are the four cardinal points. Use the rising and setting sun to find them, and use them to say where things are.",
+      "description": "Esi makes a pretend map of the playground. \"Over there\" is not clear enough for someone who cannot see her pointing. Direction names can help.",
       "objectives": [
         "Name the four cardinal points.",
         "Use the sun to find East and West.",
@@ -47,9 +47,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi makes a pretend map of the playground. \"Over there\" is not clear enough for someone who cannot see her pointing.</p>",
+            "<p>Direction names can help.</p>"
+          ]
+        },
+        {
           "heading": "Four main directions",
           "paragraphs": [
             "<p>The four <strong>cardinal points</strong> are <strong>North (N)</strong>, <strong>South (S)</strong>, <strong>East (E)</strong> and <strong>West (W)</strong>. On a map, North is usually at the top.</p><p>A rhyme to remember the order going round: <em>'Never Eat Soggy Waakye'</em> – North, East, South, West.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The 4 main compass directions are north, south, east and west. On a simple map with north at the top, south is below, east is to the right and west is to the left.</p>",
+            "<p>A north arrow tells us how the map is set. Your left hand is not always west when you turn around.</p>"
           ]
         },
         {
@@ -62,6 +78,14 @@
           "heading": "Where is it?",
           "paragraphs": [
             "<p>In Class 1's compound: the classroom block is to the <strong>North</strong>, the toilet is to the <strong>South</strong>, the football field is to the <strong>East</strong> and the canteen is to the <strong>West</strong>. A <strong>compass</strong> is a tool whose needle always points North.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw a map with a north arrow. Place a pretend tree east of a pretend school.</p>",
+            "<p>Use the arrow to explain your drawing. Never look at the Sun to find a direction.</p>"
           ]
         }
       ],
@@ -254,19 +278,17 @@
           "indicator_code": "B1.2.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name the four cardinal points and explain how the sun helps you find East and West.",
-          "options": [],
-          "answer": "North, South, East and West. The sun rises in the East in the morning and sets in the West in the evening.",
-          "explanation": "Marks for four points and the sun rule.",
-          "difficulty": "hard",
-          "keywords": [
-            "North",
-            "South",
-            "East",
+          "type": "multiple_choice",
+          "prompt": "Where does the sun rise in the morning?",
+          "options": [
             "West",
-            "sun"
+            "East",
+            "North",
+            "South"
           ],
+          "answer": "East",
+          "explanation": "The sun rises in the East and sets in the West.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.3.1.1"
         }
       ]
@@ -353,5 +375,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

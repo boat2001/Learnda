@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Consonant Digraphs: sh, ch, th, ph, wh, ck",
-      "description": "Link sounds to the letters that make them, read one-syllable words containing the digraphs sh, ch, th, ph, wh and ck, and use such words in sentences of your own.",
+      "description": "Esi sees sh in ship and ph in phone. Written letter pairs can represent sounds, but each pair must be read in its word.",
       "objectives": [
         "Say the sound that each common digraph makes.",
         "Match beginning and ending sounds to their letters.",
@@ -58,9 +58,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi sees sh in ship and ph in phone. Written letter pairs can represent sounds, but each pair must be read in its word.</p>"
+          ]
+        },
+        {
           "heading": "What is a digraph?",
           "paragraphs": [
             "<p>A <strong>digraph</strong> is two letters that make <strong>one sound</strong>.</p><table><tr><th>Digraph</th><th>Sound</th><th>Start</th><th>End</th></tr><tr><td>sh</td><td>/ʃ/</td><td>ship, shop</td><td>fish, wash</td></tr><tr><td>ch</td><td>/tʃ/</td><td>chair, chop</td><td>rich, lunch</td></tr><tr><td>th</td><td>/θ/ or /ð/</td><td>thin, this</td><td>bath, with</td></tr><tr><td>wh</td><td>/w/</td><td>when, whip</td><td>—</td></tr><tr><td>ph</td><td>/f/</td><td>phone</td><td>graph</td></tr><tr><td>ck</td><td>/k/</td><td>—</td><td>lock, duck</td></tr></table><p>Remember: <em>ck</em> comes at the <strong>end</strong> of a word after a short vowel (<em>back, neck, sock</em>).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A consonant digraph uses 2 letters for one sound in a taught example. Listen to models such as sh in ship and ph in phone.</p>",
+            "<p>Some pairs have different pronunciations in different words or accents, including th and wh. Look through the entire word and learn the model rather than assume one spelling always has one sound.</p>"
           ]
         },
         {
@@ -73,6 +88,13 @@
           "heading": "Making sentences",
           "paragraphs": [
             "<p>Use digraph words in your own sentences:</p><ul><li><em>The <strong>ship</strong> sailed past the <strong>shore</strong>.</em></li><li><em>My <strong>chair</strong> is near the <strong>chalkboard</strong>.</em></li><li><em><strong>When</strong> will the <strong>duck</strong> come back?</em></li><li><em>Mum's <strong>phone</strong> rang during <strong>lunch</strong>.</em></li></ul><p>Tip: say the word slowly, listen for the digraph sound, then write both letters together.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can identify a taught digraph and read it in context. I will ask for a model when a word does not fit the familiar pattern.</p>"
           ]
         }
       ],
@@ -99,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "A digraph is two letters, one sound.",
-        "sh = /ʃ/, ch = /tʃ/, th = /θ/ or /ð/, ph = /f/, wh = /w/.",
-        "ck = /k/ at the end of a word after a short vowel.",
-        "Find digraphs at the start and end of words.",
-        "Use digraph words to build your own sentences."
+        "I know that a digraph is two letters, one sound.",
+        "I will remember: sh = /ʃ/, ch = /tʃ/, th = /θ/ or /ð/, ph = /f/, wh = /w/.",
+        "I will remember: ck = /k/ at the end of a word after a short vowel.",
+        "I will find digraphs at the start and end of words.",
+        "I will use digraph words to build my own sentences."
       ],
       "exercises": [
         {
@@ -285,20 +307,17 @@
           "indicator_code": "B4.2.2.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write two words for each digraph: sh, ch, th, ck. (b) Use four of your words in four meaningful sentences. (c) Explain when we use 'ck' instead of 'k'.",
-          "options": [],
-          "answer": "(a) sh: ship, fish; ch: chair, lunch; th: thin, bath; ck: lock, duck. (b) e.g. The ship carried many boxes. I ate rice for lunch. The thin cat drank milk. Please lock the door. (c) 'ck' is used at the end of a one-syllable word right after a short vowel sound, e.g. back, neck, sock, duck.",
-          "explanation": "Correct words, sentences and the 'ck' rule earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "ship",
-            "chair",
-            "thin",
-            "lock",
-            "short vowel",
-            "end"
+          "type": "multiple_choice",
+          "prompt": "When do we spell the /k/ sound at the end of a word with 'ck'?",
+          "options": [
+            "After a long vowel sound at the end of a word, like cake",
+            "At the start of a word, just before the vowel, like kite",
+            "After a short vowel at the end of a one-syllable word, like duck",
+            "After another consonant at the end of a word, like milk"
           ],
+          "answer": "After a short vowel at the end of a one-syllable word, like duck",
+          "explanation": "'ck' comes straight after a short vowel at the end of a short word: back, neck, sock, duck.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.2.1.3"
         }
       ]
@@ -403,5 +422,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

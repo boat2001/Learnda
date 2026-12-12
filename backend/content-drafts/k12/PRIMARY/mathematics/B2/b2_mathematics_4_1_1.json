@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Collecting and Recording Data",
-      "description": "Ask a question, collect answers with tallies, ticks or lists, and organise the data in a table to answer questions.",
+      "description": "Our class wants to choose a story for reading time. Counting each learner’s choice once gives better information than asking only the loudest voices.",
       "objectives": [
         "Ask a simple question to collect data from classmates.",
         "Record answers with tally marks, ticks or a list.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Our class wants to choose a story for reading time. Counting each learner’s choice once gives better information than asking only the loudest voices.</p>"
+          ]
+        },
+        {
           "heading": "Asking a question",
           "paragraphs": [
             "<p>Data starts with a question: “Which colour do you like best: red, blue or green?”</p><p>Ask each pupil once and record the answer.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Make 2 labels: animal story and journey story. Record one mark for each person’s choice.</p>",
+            "<p>If 4 choose animals and 3 choose a journey, the counts are 4 and 3. There were 7 choices in all.</p>",
+            "<p>Check the total against the number of people who answered, and do not count one person twice.</p>"
           ]
         },
         {
@@ -70,6 +86,14 @@
           "heading": "Reading the table",
           "paragraphs": [
             "<p>Most liked: red (8). Least: green (4).</p><p>Pupils asked: 8 + 5 + 4 = <strong>17</strong>.</p><p>Red has 3 more than blue.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a pretend survey with 7 picture cards. Sort and count the choices.</p>",
+            "<p>Explain which has more and how you checked the total.</p>"
           ]
         }
       ],
@@ -92,10 +116,10 @@
         }
       ],
       "summary_points": [
-        "Start with a clear question.",
-        "Tally in groups of five.",
-        "Count tallies and write the numbers in a table.",
-        "Use the table to compare and find totals."
+        "I will start with a clear question.",
+        "I will remember: Tally in groups of five.",
+        "I will count tallies and write the numbers in a table.",
+        "I will use the table to compare and find totals."
       ],
       "exercises": [
         {
@@ -277,16 +301,17 @@
           "indicator_code": "B2.4.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write a survey question you could ask your class and list three possible answers.",
-          "options": [],
-          "answer": "Example: Which game do you like best? Ampe, football, oware.",
-          "explanation": "A clear question and three choices.",
-          "difficulty": "hard",
-          "keywords": [
-            "question",
-            "answers"
+          "type": "multiple_choice",
+          "prompt": "Which is a good survey question for your class?",
+          "options": [
+            "Why is the sky blue?",
+            "What is 2 + 2?",
+            "Where is Accra?",
+            "Which game do you like best?"
           ],
+          "answer": "Which game do you like best?",
+          "explanation": "A survey question has answers you can count, like ampe, football or oware.",
+          "difficulty": "hard",
           "indicator_code": "B2.4.1.1.1"
         }
       ]
@@ -377,5 +402,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

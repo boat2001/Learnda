@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Equal and Not Equal Expressions",
-      "description": "Use = and ≠ to compare expressions with addition and subtraction within 1000, and find missing numbers that make both sides equal.",
+      "description": "Ama sees 8 + 4 on one card and 7 + 5 on another. The calculations look different, but their values might match.",
       "objectives": [
         "Decide if two expressions are equal or not equal.",
         "Use = and ≠ correctly in number sentences.",
@@ -59,9 +59,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sees 8 + 4 on one card and 7 + 5 on another. The calculations look different, but their values might match.</p>"
+          ]
+        },
+        {
           "heading": "Equal or not equal?",
           "paragraphs": [
             "<p>Work out each side first.</p><p>250 + 150 = 500 − 100 because both are 400.</p><p>300 + 25 ≠ 350 because 325 is not 350.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Work out both sides: 8 + 4 = 12 and 7 + 5 = 12. So 8 + 4 = 7 + 5 is true.</p>",
+            "<p>The equals sign says the values match; it does not mean an answer must appear only on the right. If one side were 11, we would use ≠ instead.</p>"
           ]
         },
         {
@@ -74,6 +89,13 @@
           "heading": "Tricks that help",
           "paragraphs": [
             "<p>Look for links: 46 + 38 = 48 + __. 48 is 2 more than 46, so the missing number is 2 less than 38: <strong>36</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can compare both sides of a number sentence. I will work out their values before choosing = or ≠.</p>"
           ]
         }
       ],
@@ -96,10 +118,10 @@
         }
       ],
       "summary_points": [
-        "Find the value of each side.",
-        "= means equal; ≠ means not equal.",
-        "A missing number must balance both sides.",
-        "Look for links to save time."
+        "I will find the value of each side.",
+        "I will remember: = means equal. I will remember: ≠ means not equal.",
+        "I know that a missing number must balance both sides.",
+        "I will look for links to save time."
       ],
       "exercises": [
         {
@@ -279,17 +301,17 @@
           "indicator_code": "B3.1.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Kojo says 380 + 120 = 600 − 100. Ama says they are not equal. Who is right? Explain.",
-          "options": [],
-          "answer": "Kojo is right. 380 + 120 = 500 and 600 − 100 = 500, so both sides are equal.",
-          "explanation": "Work out both sides.",
-          "difficulty": "hard",
-          "keywords": [
-            "500",
-            "equal",
-            "Kojo"
+          "type": "multiple_choice",
+          "prompt": "Kojo says 380 + 120 = 600 − 100. Who is right?",
+          "options": [
+            "Ama — the sides are not equal",
+            "Neither of them",
+            "Kojo — both sides are 500",
+            "Both sides are 600"
           ],
+          "answer": "Kojo — both sides are 500",
+          "explanation": "380 + 120 = 500 and 600 − 100 = 500.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.2.2.1"
         }
       ]
@@ -380,5 +402,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

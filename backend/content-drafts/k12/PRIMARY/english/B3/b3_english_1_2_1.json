@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Making Up Rhymes and Tongue-Twisters",
-      "description": "Compose your own short rhymes and tongue-twisters, using rhyming words and repeated sounds, and recite them to the class.",
+      "description": "Kojo wants to write a rhyme about a hat. Choosing words that sound alike is a start, but the line also needs to make sense.",
       "objectives": [
         "Find words that rhyme to use in a short rhyme.",
         "Compose a two- or four-line rhyme.",
@@ -52,9 +52,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo wants to write a rhyme about a hat. Choosing words that sound alike is a start, but the line also needs to make sense.</p>"
+          ]
+        },
+        {
           "heading": "Step 1: Collect rhyming words",
           "paragraphs": [
             "<p>Choose a topic, then list words that rhyme with it:</p><ul><li><strong>rain</strong> – train, plain, lane, again</li><li><strong>goat</strong> – boat, coat, float, note</li><li><strong>sun</strong> – fun, run, done, one</li><li><strong>tree</strong> – bee, see, free, three</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Hat, cat and mat share an ending sound. Try \"A little cat sat by my hat.\"</p>",
+            "<p>Read the line aloud to hear the rhythm and check meaning. For a tongue-twister, repeat a sound in several words, but keep the scene understandable.</p>",
+            "<p>A slow clear version is useful before a quicker one.</p>"
           ]
         },
         {
@@ -67,6 +83,13 @@
           "heading": "Making a tongue-twister",
           "paragraphs": [
             "<p>Pick one sound and use it in almost every word:</p><ul><li>/p/: <em>Pretty Pokua picked pink pawpaws.</em></li><li>/b/: <em>Brave Baba bought big blue balloons.</em></li><li>/sh/: <em>Shy Shaibu shares shiny shells.</em></li></ul><p>Recite: say it slowly, then faster. Speak clearly and smile!</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can make a short rhyme and explain its scene. I will choose sound patterns that support meaning instead of filling a line with random words.</p>"
           ]
         }
       ],
@@ -93,10 +116,10 @@
         }
       ],
       "summary_points": [
-        "Choose a topic and list rhyming words.",
-        "End lines with words that rhyme.",
-        "For a tongue-twister, repeat one sound.",
-        "Recite clearly, slowly first, then faster."
+        "I will choose a topic and list rhyming words.",
+        "I will end lines with words that rhyme.",
+        "I will remember: For a tongue-twister, repeat one sound.",
+        "I will remember: Recite clearly, slowly first, then faster."
       ],
       "exercises": [
         {
@@ -250,17 +273,17 @@
           "indicator_code": "B3.1.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Compose a two-line rhyme about your school or a tongue-twister using one sound.",
-          "options": [],
-          "answer": "E.g. My school is big, my school is bright, / We learn and play from morning till night. OR Kind Kofi keeps clean cups.",
-          "explanation": "Marks for rhyme or repeated sound.",
-          "difficulty": "hard",
-          "keywords": [
-            "rhyme",
-            "repeated sound",
-            "line"
+          "type": "multiple_choice",
+          "prompt": "Which pair of lines rhymes?",
+          "options": [
+            "My school is big and we have a field, / We learn to read and write in class.",
+            "My school is big, my school is bright, / We learn and play from morning till night.",
+            "I go to school every day, / My teacher is called Mr Mensah.",
+            "Our classroom has many desks, / We sweep it in the morning."
           ],
+          "answer": "My school is big, my school is bright, / We learn and play from morning till night.",
+          "explanation": "Bright and night end with the same sound, so they rhyme.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.2.1.1"
         }
       ]
@@ -347,5 +370,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

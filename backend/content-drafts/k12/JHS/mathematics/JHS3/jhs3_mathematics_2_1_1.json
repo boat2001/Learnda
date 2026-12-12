@@ -297,18 +297,17 @@
           "indicator_code": "JHS3.2.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Taxi A charges GH₵5 plus GH₵2 per km ($C = 5 + 2d$). Taxi B charges GH₵3 per km ($C = 3d$). (a) Make a table of $C$ for both taxis for $d = 0, 2, 4, 6$. (b) Describe the graphs and find where they intersect. (c) Which taxi is cheaper for an 8 km trip, and by how much?",
-          "options": [],
-          "answer": "(a) A: 5, 9, 13, 17. B: 0, 6, 12, 18. (b) Two straight lines; A starts at 5 with gradient 2, B starts at 0 with gradient 3. They intersect where $5 + 2d = 3d$, at $d = 5$, $C = 15$. (c) A: $5 + 16 = 21$; B: $24$. Taxi A is cheaper by GH₵3.",
-          "explanation": "Tabulate, find the intersection, then compare beyond it.",
-          "difficulty": "hard",
-          "keywords": [
-            "5, 9, 13, 17",
-            "0, 6, 12, 18",
-            "(5, 15)",
-            "Taxi A by GH₵3"
+          "type": "multiple_choice",
+          "prompt": "Taxi A: $C = 5 + 2d$. Taxi B: $C = 3d$. At what distance do they cost the same?",
+          "options": [
+            "3 km",
+            "2 km",
+            "8 km",
+            "5 km"
           ],
+          "answer": "5 km",
+          "explanation": "5 + 2d = 3d, so d = 5. B is cheaper below 5 km; A is cheaper above.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.2.1.1.1"
         }
       ]

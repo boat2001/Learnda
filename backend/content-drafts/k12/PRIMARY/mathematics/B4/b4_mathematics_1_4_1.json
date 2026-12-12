@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Tenths and Hundredths",
-      "description": "Show decimals in tenths and hundredths with objects, pictures and symbols, round decimals to the nearest tenth, and use models to add and subtract decimals up to hundredths.",
+      "description": "Ama folds a strip into ten equal parts, then each part into ten again. The smaller pieces help explain hundredths.",
       "objectives": [
         "Show tenths and hundredths using objects, pictures and symbols.",
         "Read and write decimals using place value.",
@@ -62,9 +62,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama folds a strip into ten equal parts, then each part into ten again. The smaller pieces help explain hundredths.</p>"
+          ]
+        },
+        {
           "heading": "Tenths and hundredths",
           "paragraphs": [
             "<p>Cut one whole into 10 equal parts: each part is one <strong>tenth</strong>, $\\tfrac{1}{10} = 0.1$. Cut it into 100 equal parts: each is one <strong>hundredth</strong>, $\\tfrac{1}{100} = 0.01$.</p><p>On a 10 × 10 grid (100 small squares), shading 3 full columns and 7 more squares shows 37 hundredths = <strong>0.37</strong>.</p><table><tr><th>Ones</th><th>.</th><th>Tenths</th><th>Hundredths</th></tr><tr><td>2</td><td>.</td><td>4</td><td>6</td></tr></table><p>2.46 = 2 ones + 4 tenths + 6 hundredths. Read it as <em>two point four six</em>.</p><p>Money uses hundredths: GH₵3.75 = 3 cedis and 75 pesewas (1 pesewa = GH₵0.01).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>One tenth is 0.1. One hundredth is 0.01, and 10 hundredths make 1 tenth.</p>",
+            "<p>In 0.37, 3 means 3 tenths and 7 means 7 hundredths. Compare 0.4 and 0.37 as 0.40 and 0.37: 40 hundredths is greater than 37.</p>",
+            "<p>Extra digits do not automatically mean a larger value.</p>"
           ]
         },
         {
@@ -77,6 +93,13 @@
           "heading": "Adding and subtracting decimals",
           "paragraphs": [
             "<p><strong>Line up the decimal points</strong>, then add or subtract as with whole numbers.</p><p>$0.64 + 0.39$: think of 64 hundredths + 39 hundredths = 103 hundredths = <strong>1.03</strong>. On grids: one full grid and 3 squares.</p><p>$2.45 + 1.3 = 2.45 + 1.30 = 3.75$ (write a 0 to fill the empty place).</p><p>$5.20 - 2.75$: 520 hundredths − 275 hundredths = 245 hundredths = <strong>2.45</strong>.</p><p>Example: A pencil costs GH₵1.50 and a ruler GH₵2.35. Total = GH₵3.85. Change from GH₵5 = GH₵1.15.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can connect a decimal to a fraction of a whole. I will compare place values instead of count digits.</p>"
           ]
         }
       ],
@@ -103,11 +126,11 @@
         }
       ],
       "summary_points": [
-        "0.1 = one tenth; 0.01 = one hundredth.",
-        "In 2.46: 2 ones, 4 tenths, 6 hundredths.",
-        "Round to the nearest tenth by looking at the hundredths digit.",
-        "Line up the decimal points to add or subtract.",
-        "Fill empty places with zeros: 1.3 = 1.30."
+        "I will remember: 0.1 = one tenth. I will remember: 0.01 = one hundredth.",
+        "I know that in 2.46: 2 ones, 4 tenths, 6 hundredths.",
+        "I will remember: Round to the nearest tenth by looking at the hundredths digit.",
+        "I will line up the decimal points to add or subtract.",
+        "I will remember: Fill empty places with zeros: 1.3 = 1.30."
       ],
       "exercises": [
         {
@@ -289,20 +312,17 @@
           "indicator_code": "B4.1.4.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Describe how to show 0.46 on a 10 × 10 grid and write it in a place-value table. (b) Round 0.46, 5.73 and 8.95 to the nearest tenth. (c) Use hundredths to explain $0.75 + 0.48$ and give the answer.",
-          "options": [],
-          "answer": "(a) Shade 4 full columns (4 tenths) and 6 more squares (6 hundredths): ones 0, tenths 4, hundredths 6. (b) 0.5; 5.7; 9.0. (c) 75 hundredths + 48 hundredths = 123 hundredths = 1 whole and 23 hundredths = 1.23.",
-          "explanation": "Correct model, roundings and explained sum earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "4 columns",
-            "6 squares",
-            "0.5",
-            "5.7",
-            "9.0",
-            "1.23"
+          "type": "multiple_choice",
+          "prompt": "What is $0.75 + 0.48$?",
+          "options": [
+            "1.23",
+            "0.123",
+            "1.13",
+            "1.32"
           ],
+          "answer": "1.23",
+          "explanation": "75 hundredths + 48 hundredths = 123 hundredths, which is 1 whole and 23 hundredths: 1.23.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.4.1.1"
         }
       ]
@@ -407,5 +427,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

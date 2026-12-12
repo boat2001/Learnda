@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Division Facts and Fact Families",
-      "description": "Recall division facts up to 81 ÷ 9 quickly, use fact families and divisibility patterns, and apply division facts to divide larger numbers and solve problems.",
+      "description": "The sports team has 72 bibs. One organiser wants 8 equal piles; another wants piles of 9. We do not need two unrelated facts. One multiplication can help with both plans.",
       "objectives": [
         "Recall division facts with divisors up to 9.",
         "Use fact families to find unknown division facts.",
@@ -56,9 +56,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>The sports team has 72 bibs. One organiser wants 8 equal piles; another wants piles of 9.</p>",
+            "<p>We do not need two unrelated facts. One multiplication can help with both plans.</p>"
+          ]
+        },
+        {
           "heading": "Fact families",
           "paragraphs": [
             "<p>Every multiplication fact gives two division facts. From $8 \\times 9 = 72$:</p><p>$72 \\div 8 = 9$ and $72 \\div 9 = 8$.</p><p>Think 'what times the divisor gives the dividend?' $63 \\div 7$: $7 \\times ? = 63$ → 9.</p><p>Hardest facts to practise: $42 \\div 6$, $48 \\div 8$, $54 \\div 9$, $56 \\div 7$, $63 \\div 9$, $64 \\div 8$, $72 \\div 9$, $81 \\div 9$.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Since 8 × 9 = 72, sharing 72 bibs into 8 equal piles gives 9 per pile. Making piles of 9 gives 8 piles.</p>",
+            "<p>So 72 ÷ 8 = 9 and 72 ÷ 9 = 8. Now imagine 720 bibs shared into 8 equal piles: each pile is ten times as large, giving 90.</p>",
+            "<p>But 720 ÷ 80 is 9, because both the total and the number in each group have grown ten times. Say what each number counts.</p>"
           ]
         },
         {
@@ -71,6 +88,14 @@
           "heading": "Problems with division facts",
           "paragraphs": [
             "<p>Example 1: 72 learners are grouped in 9 equal teams. Each team has $72 \\div 9 = 8$ learners.</p><p>Example 2: A 480 m running track is split into 8 equal sections. Each section is $480 \\div 8 = 60$ m.</p><p>Example 3: 63 mangoes are packed 7 to a bag. Bags = $63 \\div 7 = 9$.</p><p>Remember: $0 \\div n = 0$, $n \\div 1 = n$, $n \\div n = 1$, and dividing by 0 is not possible.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can turn a known multiplication into division facts and check each answer by multiplying back. If 0 items are shared among 8 groups, each gets 0.</p>",
+            "<p>Dividing by zero is undefined; I will not treat it as another ordinary sharing fact.</p>"
           ]
         }
       ],
@@ -97,11 +122,11 @@
         }
       ],
       "summary_points": [
-        "Use multiplication to find division facts.",
-        "One multiplication fact gives two division facts.",
-        "If 56 ÷ 7 = 8, then 560 ÷ 7 = 80.",
-        "Digit-sum tests check division by 3 and 9.",
-        "Division by 0 is not possible."
+        "I will use multiplication to find division facts.",
+        "I know that one multiplication fact gives two division facts.",
+        "I will remember: If 56 ÷ 7 = 8, then 560 ÷ 7 = 80.",
+        "I will remember: Digit-sum tests check division by 3 and 9.",
+        "I know that division by 0 is not possible."
       ],
       "exercises": [
         {
@@ -285,20 +310,17 @@
           "indicator_code": "B5.1.2.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write the full fact family for 6, 9 and 54. (b) Use the fact $72 \\div 8 = 9$ to find $720 \\div 8$, $7{,}200 \\div 8$ and $720 \\div 80$. (c) Use the digit-sum test to decide whether 243 and 247 are divisible by 9.",
-          "options": [],
-          "answer": "(a) 6 × 9 = 54; 9 × 6 = 54; 54 ÷ 6 = 9; 54 ÷ 9 = 6. (b) 90; 900; 9. (c) 243: 2 + 4 + 3 = 9, so it is divisible by 9 (243 ÷ 9 = 27); 247: 2 + 4 + 7 = 13, not divisible by 9.",
-          "explanation": "A complete family, three extended facts and both tests earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "54 ÷ 6 = 9",
-            "90",
-            "900",
-            "9",
-            "digit sum",
-            "27"
+          "type": "multiple_choice",
+          "prompt": "Which number is divisible by 9?",
+          "options": [
+            "247",
+            "245",
+            "241",
+            "243"
           ],
+          "answer": "243",
+          "explanation": "A number is divisible by 9 if its digits add up to a multiple of 9: 2 + 4 + 3 = 9. For 247, 2 + 4 + 7 = 13.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.2.3.1"
         }
       ]
@@ -403,5 +425,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

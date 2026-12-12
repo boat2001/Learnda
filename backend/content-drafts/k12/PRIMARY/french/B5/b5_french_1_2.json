@@ -55,7 +55,7 @@
   "generated": {
     "lesson": {
       "title": "Se présenter: Age, Occupation, Address and Likes",
-      "description": "Introduce yourself more fully in French – your age, what you do, where you live and what you like – understand and read dialogues in which people introduce themselves, and write a postcard to a pen pal.",
+      "description": "Esi makes a fictional introduction card for a classroom exchange. She wants to say her character’s name, age, town and favourite activity. Four short sentences can already tell a friendly story.",
       "objectives": [
         "Understand a dialogue in which two people introduce themselves.",
         "Ask and answer questions about age, occupation and address.",
@@ -64,9 +64,29 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi makes a fictional introduction card for a classroom exchange. She wants to say her character’s name, age, town and favourite activity.</p>",
+            "<p>Four short sentences can already tell a friendly story.</p>"
+          ]
+        },
+        {
           "heading": "Age, occupation and address",
           "paragraphs": [
             "<table><tr><th>Question</th><th>Answer</th></tr><tr><td>Quel âge as-tu ?</td><td>J'ai dix ans. (I am 10 – use avoir!)</td></tr><tr><td>Qu'est-ce que tu fais ? / Tu es élève ?</td><td>Je suis élève en classe 5. (I'm a pupil in Class 5.)</td></tr><tr><td>Où habites-tu ?</td><td>J'habite à Takoradi.</td></tr><tr><td>Quelle est ton adresse ?</td><td>J'habite 12, rue de l'École, Takoradi.</td></tr></table><p>For adults: <em>Je suis infirmière. J'ai trente-deux ans.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Try: “Je m’appelle Esi. J’ai dix ans.</p>",
+            "<p>J’habite à Ho. J’aime le dessin.”</p>",
+            "<p>These mean “My name is Esi. I am ten.</p>",
+            "<p>I live in Ho. I like drawing.”</p>",
+            "<p>French uses avoir for age: j’ai, not je suis. Add “Je suis élève” to say the character is a pupil.</p>",
+            "<p>For a preference, “Je préfère les mangues aux oranges” compares mangoes with oranges. Practise one sentence at a time, then join them naturally instead of reading a list of translated words.</p>"
           ]
         },
         {
@@ -85,6 +105,14 @@
           "heading": "Postcard to a pen pal",
           "paragraphs": [
             "<p><em>Chère Camille,<br>Je m'appelle Dela Kumah. J'ai dix ans. Je suis élève en classe 5 à Ho. J'habite 4, avenue de la Paix, Ho, Ghana. J'aime lire et je préfère les bananes aux oranges. Écris-moi vite !<br>Amitiés, Dela</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can introduce a made-up character and ask a partner “Quel âge as-tu ?” in a safe role-play.</p>",
+            "<p>I will not put my real home address or private details on a public card. Using fictional information lets me practise the language fully.</p>"
           ]
         }
       ],
@@ -119,11 +147,11 @@
         }
       ],
       "summary_points": [
-        "Age uses avoir: J'ai dix ans (not je suis dix ans).",
-        "Où habites-tu ? – J'habite à + town.",
-        "Je suis élève / Je suis + job.",
-        "J'aime…, Je préfère… give likes and preferences.",
-        "A postcard: Cher/Chère…, information, closing like Amitiés."
+        "I will remember: Age uses avoir: J'ai dix ans (not je suis dix ans).",
+        "I will remember: Où habites-tu ? – J'habite à + town.",
+        "I will remember: Je suis élève / Je suis + job.",
+        "I will remember: J'aime…, Je préfère… give likes and preferences.",
+        "I know that a postcard: Cher/Chère…, information, closing like Amitiés."
       ],
       "exercises": [
         {
@@ -294,19 +322,17 @@
           "indicator_code": "B5.1.2.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write a short postcard to a pen pal giving your age, your occupation and your address.",
-          "options": [],
-          "answer": "E.g. Cher Paul, je m'appelle Ama. J'ai neuf ans. Je suis élève en classe 5. J'habite 7, rue du Marché, Koforidua. Amitiés, Ama.",
-          "explanation": "Marks for age, occupation, address and letter form.",
-          "difficulty": "hard",
-          "keywords": [
-            "j'ai",
-            "ans",
-            "élève",
-            "j'habite",
-            "adresse"
+          "type": "multiple_choice",
+          "prompt": "How do you say 'I am nine years old' in French?",
+          "options": [
+            "Je suis neuf ans.",
+            "J'ai neuf heures.",
+            "J'ai neuf ans.",
+            "Je suis à neuf."
           ],
+          "answer": "J'ai neuf ans.",
+          "explanation": "In French we 'have' our age: j'ai neuf ans (literally 'I have nine years').",
+          "difficulty": "hard",
           "indicator_code": "B5.1.2.4.1"
         }
       ]
@@ -393,5 +419,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

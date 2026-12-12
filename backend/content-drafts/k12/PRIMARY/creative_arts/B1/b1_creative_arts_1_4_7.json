@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Visual Arts: Appraising Displayed Works",
-      "description": "Judge displayed artworks for their beauty and usefulness, share your views and feelings, and suggest ways each work could be improved.",
+      "description": "Kojo returns to the display with a partner. This time he looks for a detail he missed before. Careful looking can change what we notice.",
       "objectives": [
         "Decide how beautiful and useful displayed artworks are.",
         "Report your views and feelings about the artworks.",
@@ -56,9 +56,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo returns to the display with a partner. This time he looks for a detail he missed before.</p>",
+            "<p>Careful looking can change what we notice.</p>"
+          ]
+        },
+        {
           "heading": "Beauty and usefulness",
           "paragraphs": [
             "<p><strong>Beauty</strong>: Are the colours bright and well chosen? Is the work neat? Are the shapes and patterns pleasing?</p><p><strong>Usefulness</strong>: Can the artwork be used (a basket, a pot, a mat)? Does it teach a message (a poster)? Does it decorate a place?</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Choose one artwork. Look at its lines, colours or shapes.</p>",
+            "<p>Say, \"I notice a long blue line.\" Ask the artist what it shows rather than assume you know.</p>",
+            "<p>If offering a suggestion, make it gentle and specific: \"Could the label be easier to read?\" The artist can explain their choices.</p>"
           ]
         },
         {
@@ -71,6 +88,13 @@
           "heading": "Suggesting improvements",
           "paragraphs": [
             "<p>Suggestions should be <strong>kind</strong> and <strong>specific</strong>: 'Add more colour to the sky', 'Make the letters bigger so people can read the message', 'Smooth the edges of the basket'. Artists can then <strong>modify</strong> (change) their work to make it better.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Tell a partner one detail you noticed and one question you would ask. Listen to their response without insisting that everyone must like the same things.</p>"
           ]
         }
       ],
@@ -263,19 +287,17 @@
           "indicator_code": "B1.1.4.7.2"
         },
         {
-          "type": "theory",
-          "prompt": "Appraise an artwork in your class: say one thing about its beauty, one about its usefulness, and one suggestion.",
-          "options": [],
-          "answer": "E.g. Ama's mat has bright red and yellow strips, so it is beautiful. It is useful for sitting on. It could be better if the edges were tighter.",
-          "explanation": "Marks for beauty, usefulness and a suggestion.",
-          "difficulty": "hard",
-          "keywords": [
-            "beautiful",
-            "useful",
-            "colour",
-            "suggestion",
-            "better"
+          "type": "multiple_choice",
+          "prompt": "Which is a kind suggestion about Ama's mat?",
+          "options": [
+            "It is ugly and nobody likes it.",
+            "Throw it away and make a new one.",
+            "It is the worst mat in the class.",
+            "It could be better if the edges were tighter."
           ],
+          "answer": "It could be better if the edges were tighter.",
+          "explanation": "A good suggestion is kind and helps the artist improve.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.4.7.2"
         }
       ]
@@ -362,5 +384,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

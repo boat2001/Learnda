@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Ghanaian Coins",
-      "description": "Recognise and name Ghanaian coins, from one pesewa to one cedi, and know that 100 pesewas make one cedi.",
+      "description": "At our pretend shop, Ama sees two coins. One looks wider. Does that mean it is worth more? Let us look for the value instead of guessing from the size.",
       "objectives": [
         "Name each Ghanaian coin by looking at it.",
         "Put coins in order from the smallest value to the largest.",
@@ -59,21 +59,46 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>At our pretend shop, Ama sees two coins. One looks wider.</p>",
+            "<p>Does that mean it is worth more? Let us look for the value instead of guessing from the size.</p>"
+          ]
+        },
+        {
           "heading": "Our coins",
           "paragraphs": [
-            "<p>Ghana uses <strong>pesewas (Gp)</strong> and <strong>cedis (GH₵)</strong>. The coins are:</p><ul><li>1 pesewa</li><li>5 pesewas</li><li>10 pesewas</li><li>20 pesewas</li><li>50 pesewas</li><li>1 cedi</li></ul><p>Each coin has its value written on it.</p>"
+            "<p>Ghana uses <strong>pesewas</strong> and <strong>cedis</strong>. Coins include 1, 5, 10, 20 and 50 pesewas, and 1 and 2 cedis. Read the value on a coin rather than guessing by its size.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use drawings of coins. Put a 20-pesewa coin beside a 50-pesewa coin.</p>",
+            "<p>Read the numbers: 50 pesewas is worth more than 20 pesewas. Two drawings marked 50 pesewas make 100 pesewas.</p>",
+            "<p>That is 1 cedi. We count the value of the coins, not just how many coins we have.</p>"
           ]
         },
         {
           "heading": "Smallest to biggest value",
           "paragraphs": [
-            "<p>In order of value: 1p, 5p, 10p, 20p, 50p, 1 cedi.</p><p>A bigger coin size does not always mean a bigger value. Always read the number.</p>"
+            "<p>In order of value: 1 pesewa, 5 pesewas, 10 pesewas, 20 pesewas, 50 pesewas, 1 cedi, 2 cedis.</p><p>A coin’s physical size does not tell us its value. Use paper coin drawings for safe practice.</p>"
           ]
         },
         {
           "heading": "Pesewas and cedis",
           "paragraphs": [
             "<p><strong>100 pesewas = 1 cedi</strong>.</p><p>Two 50 pesewa coins make 1 cedi. Five 20 pesewa coins also make 1 cedi. Ten 10 pesewa coins make 1 cedi.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a pretend coin display with a grown-up. Put the values in order and point to the number on each drawing.</p>",
+            "<p>Use paper money for play and keep real coins away from your mouth.</p>"
           ]
         }
       ],
@@ -96,7 +121,7 @@
         }
       ],
       "summary_points": [
-        "Ghana coins: 1p, 5p, 10p, 20p, 50p and GH₵1.",
+        "Ghanaian coins include 1p, 5p, 10p, 20p, 50p, 1 cedi and 2 cedis.",
         "Read the number on a coin to know its value.",
         "100 pesewas make 1 cedi.",
         "Two 50p coins make 1 cedi."
@@ -104,7 +129,7 @@
       "exercises": [
         {
           "type": "multiple_choice",
-          "prompt": "Which coin has the greatest value?",
+          "prompt": "Which of these coins has the greatest value?",
           "options": [
             "50 pesewas",
             "20 pesewas",
@@ -279,17 +304,17 @@
           "indicator_code": "B1.1.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name the six Ghanaian coins from the smallest value to the largest.",
-          "options": [],
-          "answer": "1 pesewa, 5 pesewas, 10 pesewas, 20 pesewas, 50 pesewas, 1 cedi.",
-          "explanation": "Six coins in order.",
-          "difficulty": "hard",
-          "keywords": [
-            "pesewa",
-            "cedi",
-            "50"
+          "type": "multiple_choice",
+          "prompt": "Which coin is worth the least?",
+          "options": [
+            "5 pesewas",
+            "50 pesewas",
+            "1 pesewa",
+            "1 cedi"
           ],
+          "answer": "1 pesewa",
+          "explanation": "From smallest: 1p, 5p, 10p, 20p, 50p, 1 cedi, 2 cedis.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.4.1.1"
         }
       ]
@@ -379,6 +404,13 @@
         "round": "problem",
         "time_limit_seconds": 60
       }
+    ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": [
+      "https://www.bog.gov.gh/wp-content/uploads/2026/07/Notice-No.23-BOG-SEC-GOV-2026-REJECTION-OF-GHANA-CEDI-COINS.pdf"
     ]
   }
 }

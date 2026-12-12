@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Properties of Squares, Rectangles and Regular Polygons",
-      "description": "Explore the sides, angles and diagonals of squares and rectangles by measuring and paper folding, and prove whether a polygon is regular by measuring or by folding and superimposing.",
+      "description": "Ama sorts shape cards for a class mosaic. One card has four equal sides but its corners are slanted. Another has four right angles but two long and two short sides. Which properties matter for each name?",
       "objectives": [
         "Describe the properties of the sides, angles and diagonals of squares and rectangles.",
         "Use paper folding to investigate these properties.",
@@ -62,9 +62,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sorts shape cards for a class mosaic. One card has four equal sides but its corners are slanted.</p>",
+            "<p>Another has four right angles but two long and two short sides. Which properties matter for each name?</p>"
+          ]
+        },
+        {
           "heading": "Squares and rectangles",
           "paragraphs": [
             "<table><tr><th>Property</th><th>Square</th><th>Rectangle</th></tr><tr><td>Sides</td><td>4 equal sides; opposite sides parallel</td><td>Opposite sides equal and parallel</td></tr><tr><td>Angles</td><td>4 right angles (90°)</td><td>4 right angles (90°)</td></tr><tr><td>Diagonals</td><td>Equal in length, bisect each other, cross at right angles, bisect the corner angles (45° each)</td><td>Equal in length and bisect each other, but do not cross at right angles (unless it is a square)</td></tr><tr><td>Lines of symmetry</td><td>4</td><td>2</td></tr></table><p>A square is a special rectangle with all sides equal.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A square has four equal sides and four right angles. A rectangle has four right angles and equal opposite sides; a square is a special rectangle.</p>",
+            "<p>A slanted rhombus may have equal sides without right angles, so it need not be a square. A regular polygon needs both equal sides and equal angles.</p>",
+            "<p>Measuring just one pair of sides is not enough. Fold suitable paper models to compare sides and diagonals, then use a ruler and right-angle tester to check the properties.</p>"
           ]
         },
         {
@@ -77,6 +94,14 @@
           "heading": "Regular polygons",
           "paragraphs": [
             "<p>A polygon is <strong>regular</strong> when <em>all sides are equal</em> and <em>all angles are equal</em>. Both conditions are needed.</p><ul><li>A rhombus has equal sides but unequal angles → not regular.</li><li>A rectangle has equal angles but unequal sides → not regular.</li><li>A square has both → regular.</li></ul><p><strong>Prove it</strong>:</p><ul><li><em>By measuring</em>: use a ruler on every side and a protractor on every angle. An equilateral triangle: sides 5 cm, 5 cm, 5 cm; angles 60°, 60°, 60° → regular.</li><li><em>By folding and superimposing</em>: fold the shape along each line of symmetry or place a traced copy over it, turning it each time. If every side and corner lands exactly on another, the polygon is regular.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can give reasons for a shape name instead of judging by its position on the page. Turning a square onto a corner does not change its sides or angles.</p>",
+            "<p>I will compare all the required properties before calling a polygon regular.</p>"
           ]
         }
       ],
@@ -107,11 +132,11 @@
         }
       ],
       "summary_points": [
-        "Squares and rectangles have 4 right angles and opposite sides equal and parallel.",
-        "Both have equal diagonals that bisect each other.",
-        "Only the square's diagonals meet at right angles.",
-        "A regular polygon has all sides AND all angles equal.",
-        "Prove regularity by measuring, or by folding and superimposing."
+        "I will remember: Squares and rectangles have 4 right angles and opposite sides equal and parallel.",
+        "I will remember: Both have equal diagonals that bisect each other.",
+        "I will remember: Only the square's diagonals meet at right angles.",
+        "I know that a regular polygon has all sides AND all angles equal.",
+        "I will remember: Prove regularity by measuring, or by folding and superimposing."
       ],
       "exercises": [
         {
@@ -293,20 +318,17 @@
           "indicator_code": "B5.3.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) List four properties shared by squares and rectangles and one property only squares have. (b) Describe a paper-folding activity that shows the diagonals of a square are equal and meet at right angles. (c) Explain why a rectangle is not a regular polygon even though all its angles are equal.",
-          "options": [],
-          "answer": "(a) Shared: four right angles; opposite sides equal; opposite sides parallel; equal diagonals that bisect each other. Only squares: all four sides equal (or diagonals meet at right angles, or 4 lines of symmetry). (b) Cut out a square, fold along both diagonals and open it; the creases cross at the centre and the angles there fit a book corner (right angles); fold one diagonal onto the other or measure – they are the same length. (c) A regular polygon needs all sides equal as well as all angles equal; a rectangle's length and width differ.",
-          "explanation": "Correct properties, a clear folding method and the reason earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "right angles",
-            "parallel",
-            "equal diagonals",
-            "fold",
-            "sides equal",
-            "regular"
+          "type": "multiple_choice",
+          "prompt": "Which property do squares have that rectangles do not always have?",
+          "options": [
+            "All four angles are right angles.",
+            "All four sides are equal.",
+            "Opposite sides are parallel.",
+            "The diagonals are equal."
           ],
+          "answer": "All four sides are equal.",
+          "explanation": "Squares and rectangles both have four right angles, parallel opposite sides and equal diagonals. Only a square has four equal sides.",
+          "difficulty": "hard",
           "indicator_code": "B5.3.1.1.1"
         }
       ]
@@ -411,5 +433,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

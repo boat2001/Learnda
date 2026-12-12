@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Nsɛnkyerɛnne wɔ Ntwerɛeɛ mu (Using Punctuation)",
-      "description": "Use commas, full stops and question marks correctly in your own Twi writing.",
+      "description": "Kojo adds punctuation to a draft after reading its meaning. Marks should show structure and purpose rather than decorate each line.",
       "objectives": [
         "Place commas between items and after opening words.",
         "Close Twi statements with full stops.",
@@ -61,9 +61,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo adds punctuation to a draft after reading its meaning. Marks should show structure and purpose rather than decorate each line.</p>"
+          ]
+        },
+        {
           "heading": "( , )",
           "paragraphs": [
             "<ul><li>Nneɛma dodoɔ ntam: <em>Yɛwɔ nkokɔ, nnwan ne mmirekyie.</em> (Ɛnhia ( , ) wɔ “ne” anim.)</li><li>Nsɛmfua a ɛdi kan akyi: <em>Anɔpa yi, osuo tɔeɛ.</em></li><li>Obi din a wofrɛ no: <em>Kofi, bra ha.</em></li></ul><p class=\"note\"><em>English note:</em> Commas: between list items (none before “ne”), after opening words, after a name you call.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Identify statements, direct questions and list items using taught models. Choose the appropriate end mark and use commas where the structure requires them.</p>",
+            "<p>A voice pause alone does not prove a comma belongs there. Compare the punctuated sentence with its intended message.</p>"
           ]
         },
         {
@@ -76,6 +91,13 @@
           "heading": "( ? )",
           "paragraphs": [
             "<p>Asɛmmisa nsɛmfua: <em>hwan, dɛn, ɛhe, sɛn, adɛn, ahe</em>, anaa <em>so … ? / … anaa?</em> Sɛ kasamu bisa asɛm a, wie no ( ? ): <em>Ɛhe na wote?</em> Nanso <em>Mebisaa no sɛ ɛhe na ɔte.</em> wie ( . ), ɛfiri sɛ ɛka asɛm.</p><p class=\"note\"><em>English note:</em> Use ? for direct questions. A reported question (“I asked him where he lives.”) ends with a full stop.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can justify a taught punctuation choice. I will read the whole sentence again after adding or changing a mark.</p>"
           ]
         }
       ],
@@ -102,10 +124,10 @@
         }
       ],
       "summary_points": [
-        "( , ) wɔ nneɛma dodoɔ ntam, nanso ɛnni “ne” anim.",
-        "( , ) wɔ nsɛmfua a ɛdi kan ne din a wofrɛ akyi.",
-        "( . ) wie asɛm biara.",
-        "( ? ) wie asɛmmisa a ɛyɛ tẽẽ."
+        "I will remember: ( , ) wɔ nneɛma dodoɔ ntam, nanso ɛnni “ne” anim.",
+        "I will remember: ( , ) wɔ nsɛmfua a ɛdi kan ne din a wofrɛ akyi.",
+        "I will remember: ( . ) wie asɛm biara.",
+        "I will remember: ( ? ) wie asɛmmisa a ɛyɛ tẽẽ."
       ],
       "exercises": [
         {
@@ -257,26 +279,31 @@
           "indicator_code": "B4.5.2.1.3"
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Twi question word for “who”?",
-          "options": [],
+          "options": [
+            "hwan",
+            "ɛhe",
+            "deɛn",
+            "berɛ bɛn"
+          ],
           "answer": "hwan",
-          "explanation": "Hwan.",
+          "explanation": "Hwan = who. Ɛhe = where, deɛn = what, berɛ bɛn = when.",
           "difficulty": "hard",
-          "keywords": [],
           "indicator_code": "B4.5.2.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Kyerɛw kasamu mmiɛnsa: baako wɔ ( , ) wɔ nneɛma dodoɔ ntam, baako wie ( . ), baako yɛ asɛmmisa a ɛwie ( ? ).",
-          "options": [],
-          "answer": "Metɔɔ bɛsɛ, nkatee ne ankaa. Yɛn kurom yɛ fɛ. Ɛhe na wo maame wɔ?",
-          "explanation": "All three marks used correctly.",
-          "difficulty": "hard",
-          "keywords": [
-            ",",
-            "?"
+          "type": "multiple_choice",
+          "prompt": "Kasamu bɛn na ( , ) wɔ nneɛma dodoɔ ntam?",
+          "options": [
+            "Yɛn kurom yɛ fɛ yie.",
+            "Ɛhe na wo maame wɔ?",
+            "Metɔɔ bɛsɛ, nkatee ne ankaa.",
+            "Me ne Kofi kɔɔ dwam."
           ],
+          "answer": "Metɔɔ bɛsɛ, nkatee ne ankaa.",
+          "explanation": "Bɛsɛ, nkatee ne ankaa yɛ nneɛma dodoɔ, enti ( , ) tetew wɔn mu.",
+          "difficulty": "hard",
           "indicator_code": "B4.5.2.1.3"
         }
       ]
@@ -372,5 +399,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

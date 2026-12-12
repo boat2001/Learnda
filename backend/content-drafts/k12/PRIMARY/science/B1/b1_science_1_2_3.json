@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "What Is a Mixture?",
-      "description": "Learn that a mixture is made when two or more things are put together, and find mixtures at home and in school.",
+      "description": "Ama has red and blue paper squares. She puts them in one tray. The colours are together, but each square is still there. She has made a mixture.",
       "objectives": [
         "Explain what a mixture is.",
         "Make simple mixtures with things around you.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama has red and blue paper squares. She puts them in one tray.</p>",
+            "<p>The colours are together, but each square is still there. She has made a mixture.</p>"
+          ]
+        },
+        {
           "heading": "Putting things together",
           "paragraphs": [
             "<p>A <strong>mixture</strong> is made when two or more things are put together.</p><p>Mix rice and beans: you get <em>waakye</em> grains before cooking. Mix sand and stones: a mixture.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A mixture has 2 or more materials together. Mix large red and blue paper pieces in a bowl.</p>",
+            "<p>We can still pick out the red pieces and separate them. Some mixtures are harder to separate: sugar can dissolve in water so we no longer see the grains.</p>",
+            "<p>Not seeing a material does not always mean it has gone.</p>"
           ]
         },
         {
@@ -74,6 +91,14 @@
           "heading": "Seeing the parts",
           "paragraphs": [
             "<p>In some mixtures we can still see each part, like beans and rice. In others, like sugar in water, a part seems to disappear but is still there (taste it!).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a safe paper mixture and sort it back into groups. Never taste a classroom mixture.</p>",
+            "<p>Only use drinking water and food with a grown-up’s permission.</p>"
           ]
         }
       ],
@@ -275,16 +300,17 @@
           "indicator_code": "B1.1.2.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two mixtures you see at home and say what is in each.",
-          "options": [],
-          "answer": "Example: fruit salad (pawpaw, pineapple, banana); gari soakings (gari, water, sugar).",
-          "explanation": "Two mixtures with their parts.",
-          "difficulty": "hard",
-          "keywords": [
-            "mixture",
-            "and"
+          "type": "multiple_choice",
+          "prompt": "Which one is a mixture?",
+          "options": [
+            "Plain water",
+            "Fruit salad",
+            "A stone",
+            "Salt"
           ],
+          "answer": "Fruit salad",
+          "explanation": "Fruit salad mixes pawpaw, pineapple and banana.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.3.1"
         }
       ]
@@ -380,5 +406,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

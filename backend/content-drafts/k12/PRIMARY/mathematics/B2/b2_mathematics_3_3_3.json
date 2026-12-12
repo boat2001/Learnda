@@ -44,7 +44,7 @@
   "generated": {
     "lesson": {
       "title": "Days, Months and Hours",
-      "description": "Read a calendar, know the days of the week and the months of the year, and use hours on a clock to time simple events.",
+      "description": "Ama plans a visit next week. A clock will tell her the hour, but it cannot by itself tell her which date the visit is on.",
       "objectives": [
         "Name the 7 days of the week and the 12 months of the year in order.",
         "Read dates on a calendar and solve simple problems with days and months.",
@@ -52,9 +52,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama plans a visit next week. A clock will tell her the hour, but it cannot by itself tell her which date the visit is on.</p>"
+          ]
+        },
+        {
           "heading": "Days and months",
           "paragraphs": [
             "<p>A week has <strong>7 days</strong>: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.</p><p>A year has <strong>12 months</strong>: January to December.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Days form weeks, and dates sit in months on a calendar. A week has 7 days.</p>",
+            "<p>Months have different numbers of days, so use the calendar rather than guess. On an analogue clock, the short hand shows the hour and the long hand points to 12 at an exact hour.</p>",
+            "<p>Keep the calendar and clock jobs separate.</p>"
           ]
         },
         {
@@ -67,6 +83,14 @@
           "heading": "Hours on a clock",
           "paragraphs": [
             "<p>When the long hand points to 12, the short hand shows the hour. 8 o’clock, 9 o’clock …</p><p>School starts at 8 o’clock and break is at 10 o’clock. That is <strong>2 hours</strong>.</p><p>We can also time short events with claps or counts.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Mark a pretend visit on a calendar with a helper. Say its day and date, then set a teaching clock to the hour.</p>",
+            "<p>Do not share real travel plans publicly.</p>"
           ]
         }
       ],
@@ -97,10 +121,10 @@
         }
       ],
       "summary_points": [
-        "7 days make a week.",
-        "12 months make a year.",
-        "A calendar shows dates in weeks.",
-        "The short hand shows the hour."
+        "I will remember: 7 days make a week.",
+        "I will remember: 12 months make a year.",
+        "I know that a calendar shows dates in weeks.",
+        "I know that the short hand shows the hour."
       ],
       "exercises": [
         {
@@ -282,17 +306,17 @@
           "indicator_code": "B2.3.3.3.2"
         },
         {
-          "type": "theory",
-          "prompt": "School starts at 8 o’clock and closes at 2 o’clock. How many hours is that? Show how you counted.",
-          "options": [],
-          "answer": "Count on: 9, 10, 11, 12, 1, 2 — that is 6 hours.",
-          "explanation": "Count each hour.",
-          "difficulty": "hard",
-          "keywords": [
-            "6",
-            "hours",
-            "count"
+          "type": "multiple_choice",
+          "prompt": "School starts at 8 o'clock and closes at 2 o'clock. How many hours is that?",
+          "options": [
+            "10 hours",
+            "6 hours",
+            "5 hours",
+            "4 hours"
           ],
+          "answer": "6 hours",
+          "explanation": "Count on: 9, 10, 11, 12, 1, 2 — that is 6 hours.",
+          "difficulty": "hard",
           "indicator_code": "B2.3.3.3.2"
         }
       ]
@@ -383,5 +407,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

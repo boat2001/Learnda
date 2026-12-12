@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Reading for Fun: Short Twi Sentences",
-      "description": "Enjoy reading short Twi sentences of three or four words about everyday life, and talk about what you read.",
+      "description": "A short Twi story can be enjoyed one sentence at a time. Ama chooses a familiar page because she likes the animals in it.",
       "objectives": [
         "Read short Twi sentences on your own.",
         "Say what each sentence means.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A short Twi story can be enjoyed one sentence at a time. Ama chooses a familiar page because she likes the animals in it.</p>"
+          ]
+        },
+        {
           "heading": "At home",
           "paragraphs": [
             "<p><em>Maame noa aduane.</em> (Mother cooks food.)<br><em>Papa kenkan nhoma.</em> (Father reads a book.)<br><em>Abofra no di agorɔ.</em> (The child plays.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Look at the picture, then hear or read a short sentence with help. Talk about what happens.</p>",
+            "<p>A favourite line may be worth hearing again. Reading for fun does not mean you must know every word alone.</p>",
+            "<p>A helper can explain a word while you keep enjoying the story.</p>"
           ]
         },
         {
@@ -70,6 +86,13 @@
           "heading": "My favourite",
           "paragraphs": [
             "<p>Pick the sentence you like best. Read it to a friend and say: <em>Mepɛ saa asɛm yi.</em> (I like this sentence.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose a familiar short text and share one part you enjoy. You can point, draw or say why you chose it.</p>"
           ]
         }
       ],
@@ -253,17 +276,17 @@
           "indicator_code": "B1.6.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Read your favourite sentence from the lesson, give its meaning, and say why you like it.",
-          "options": [],
-          "answer": "Kraman no tu mmirika. (The dog runs.) I like it because dogs are fast and fun.",
-          "explanation": "Sentence, meaning and reason.",
-          "difficulty": "hard",
-          "keywords": [
-            "sentence",
-            "like",
-            "because"
+          "type": "multiple_choice",
+          "prompt": "“Kraman no tu mmirika.” What does it mean?",
+          "options": [
+            "The dog sleeps.",
+            "The hen runs.",
+            "The dog eats.",
+            "The dog runs."
           ],
+          "answer": "The dog runs.",
+          "explanation": "kraman = dog; tu mmirika = runs.",
+          "difficulty": "hard",
           "indicator_code": "B1.6.1.1.1"
         }
       ]
@@ -359,5 +382,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

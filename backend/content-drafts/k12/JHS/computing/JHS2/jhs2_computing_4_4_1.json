@@ -290,24 +290,17 @@
           "indicator_code": "JHS2.4.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Describe how an artificial neuron works and show the calculation for inputs 1 and 0, weights 0.7 and 0.5, and threshold 0.6. (b) Describe the three types of layers in an ANN and explain how the network is trained to recognise diseased cassava leaves. (c) Compare intelligence in humans, animals and machines under three headings. (d) Explain why humans should still check AI decisions.",
-          "options": [],
-          "answer": "(a) An artificial neuron receives inputs, multiplies each by a weight, adds the results, and applies an activation rule (e.g. a threshold) to decide its output. Sum = 1 × 0.7 + 0 × 0.5 = 0.7; 0.7 ≥ 0.6, so it fires (output 1). (b) Input layer – receives data such as pixel values of a leaf photo; hidden layers – detect patterns such as spots, colours and shapes; output layer – gives the result (healthy/diseased). Training: show many labelled photos; the network guesses, compares with the correct label, and adjusts weights to reduce error; repeat until it classifies new photos accurately. (c) Learning – humans learn from few examples and teaching; animals combine instinct and experience; machines need large datasets. Reasoning/creativity – humans think abstractly and imagine; some animals solve problems and use tools; machines find patterns and generate content but lack true understanding. Emotion/awareness – humans and many animals have emotions; machines have none. Speed/memory – machines are fastest with vast memory. Flexibility – humans are general learners; most AI is narrow. (d) AI can be biased if trained on unfair data, can make confident mistakes, and lacks common sense and ethics, so humans must check outputs and make final decisions, especially in health, justice and education.",
-          "explanation": "Correct neuron calculation, layers, training and comparison.",
-          "difficulty": "hard",
-          "keywords": [
-            "inputs × weights",
-            "sum 0.7",
-            "fires",
-            "input layer",
-            "hidden layer",
-            "output layer",
-            "training adjusts weights",
-            "comparison headings",
-            "bias",
-            "human oversight"
+          "type": "multiple_choice",
+          "prompt": "Inputs 1 and 0, weights 0.7 and 0.5, threshold 0.6. What does the neuron output?",
+          "options": [
+            "1 (it fires)",
+            "0 (it does not fire)",
+            "0.5",
+            "1.2"
           ],
+          "answer": "1 (it fires)",
+          "explanation": "1 × 0.7 + 0 × 0.5 = 0.7, which is above 0.6.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.4.4.1.1"
         }
       ]

@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Strategies for Adding and Subtracting to 100",
-      "description": "Use the column method and your own strategies to add and subtract within 100, and solve one-step and two-step word problems.",
+      "description": "Kojo sees 46 + 28 and wonders which part to add first. A clear route makes a harder calculation feel smaller.",
       "objectives": [
         "Add and subtract in columns of tens and ones.",
         "Use your own strategies, such as jumping on a number line, to add and subtract.",
@@ -61,9 +61,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees 46 + 28 and wonders which part to add first. A clear route makes a harder calculation feel smaller.</p>"
+          ]
+        },
+        {
           "heading": "The column method",
           "paragraphs": [
             "<p>Write tens under tens and ones under ones.</p><p><code>&nbsp;&nbsp;47<br>+ 36<br>----<br>&nbsp;&nbsp;83</code></p><p>7 + 6 = 13: write 3, carry 1 ten. 4 + 3 + 1 = 8 tens.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Split 28 into 20 and 8. Start with 46 + 20 = 66.</p>",
+            "<p>Then add 8: 66 + 4 = 70, and 70 + 4 = 74. Check the split: 4 + 4 is the whole 8.</p>",
+            "<p>For 74 − 28, take away 20 to get 54, then 8 to get 46. Explain each jump on a number line.</p>"
           ]
         },
         {
@@ -76,6 +92,14 @@
           "heading": "Word problems with two steps",
           "paragraphs": [
             "<p>Mama Akos had 50 oranges. She sold 18 in the morning and 15 in the afternoon. How many are left?</p><p>Step 1: 18 + 15 = 33 sold. Step 2: 50 − 33 = <strong>17 left</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose one route and show all its jumps. Ask a partner to check that the jumps add to the amount you meant to use.</p>",
+            "<p>Different correct routes can reach the same answer.</p>"
           ]
         }
       ],
@@ -98,10 +122,10 @@
         }
       ],
       "summary_points": [
-        "Line up tens and ones in the column method.",
-        "Carry a ten when the ones add to 10 or more.",
-        "Number line jumps and round-and-adjust are useful strategies.",
-        "Two-step problems need two calculations."
+        "I will line up tens and ones in the column method.",
+        "I will remember: Carry a ten when the ones add to 10 or more.",
+        "I will remember: Number line jumps and round-and-adjust are useful strategies.",
+        "I know that two-step problems need two calculations."
       ],
       "exercises": [
         {
@@ -285,17 +309,17 @@
           "indicator_code": "B2.1.2.4.3"
         },
         {
-          "type": "theory",
-          "prompt": "Kwesi had 60 marbles. He won 25 and then lost 30. How many marbles does he have now? Show both steps.",
-          "options": [],
-          "answer": "Step 1: 60 + 25 = 85. Step 2: 85 − 30 = 55 marbles.",
-          "explanation": "Two steps.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "Kwesi had 60 marbles. He won 25 and then lost 30. How many does he have now?",
+          "options": [
             "85",
             "55",
-            "step"
+            "45",
+            "115"
           ],
+          "answer": "55",
+          "explanation": "60 + 25 = 85, then 85 − 30 = 55.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.2.4.3"
         }
       ]
@@ -386,5 +410,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

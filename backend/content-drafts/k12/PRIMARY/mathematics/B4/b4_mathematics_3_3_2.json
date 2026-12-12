@@ -55,7 +55,7 @@
   "generated": {
     "lesson": {
       "title": "Area of Rectangles and Squares",
-      "description": "Understand area as the number of square units covering a shape, choose referents for cm² and m², estimate area, use the formulas for rectangles and squares, and make different rectangles with the same area.",
+      "description": "Kojo covers a rectangle with equal square tiles. Counting the rows and columns helps measure its surface.",
       "objectives": [
         "Explain that area is measured in square units.",
         "Choose and justify everyday referents for 1 cm² and 1 m².",
@@ -65,9 +65,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo covers a rectangle with equal square tiles. Counting the rows and columns helps measure its surface.</p>"
+          ]
+        },
+        {
           "heading": "Square units and referents",
           "paragraphs": [
             "<p><strong>Area</strong> is the amount of surface a shape covers. We measure it by counting <strong>square units</strong>.</p><ul><li>1 cm² is a square 1 cm by 1 cm – about the size of a fingernail or a small square on a graph sheet.</li><li>1 m² is a square 1 m by 1 m – about the size of a large classroom window or a big sheet of manila card taped together.</li></ul><p>A <strong>referent</strong> is a familiar object you use to picture a unit.</p><p>Use cm² for small surfaces (a book cover, a stamp) and m² for large surfaces (a classroom floor, a football pitch).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A rectangle 6 centimetres long and 4 centimetres wide contains 6 × 4 = 24 square centimetres. The unit is area, not centimetres alone.</p>",
+            "<p>Tiles must cover without gaps or overlaps. A square with side 5 centimetres has area 25 square centimetres.</p>",
+            "<p>Perimeter uses a different calculation.</p>"
           ]
         },
         {
@@ -80,6 +96,13 @@
           "heading": "Formulas and same-area rectangles",
           "paragraphs": [
             "<p>A rectangle 5 cm long and 3 cm wide has 3 rows of 5 squares: 15 cm².</p><p><strong>Rectangle</strong>: $A = \\text{length} \\times \\text{width}$. <strong>Square</strong>: $A = \\text{side} \\times \\text{side}$.</p><ul><li>A room 7 m by 4 m: $A = 28$ m².</li><li>A square tile of side 30 cm: $A = 900$ cm².</li></ul><p>Different rectangles can have the <strong>same area</strong>. For 24 cm²:</p><table><tr><th>Length</th><th>Width</th><th>Area</th><th>Perimeter</th></tr><tr><td>24 cm</td><td>1 cm</td><td>24 cm²</td><td>50 cm</td></tr><tr><td>12 cm</td><td>2 cm</td><td>24 cm²</td><td>28 cm</td></tr><tr><td>8 cm</td><td>3 cm</td><td>24 cm²</td><td>22 cm</td></tr><tr><td>6 cm</td><td>4 cm</td><td>24 cm²</td><td>20 cm</td></tr></table><p>The area stays the same while the perimeter changes.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain length times width using equal squares. I will record square units and check which measurement the problem requests.</p>"
           ]
         }
       ],
@@ -110,11 +133,11 @@
         }
       ],
       "summary_points": [
-        "Area is measured in square units: cm² or m².",
-        "A fingernail is about 1 cm²; a big window is about 1 m².",
-        "Estimate by counting how many referents fit along each side.",
-        "Rectangle: A = length × width. Square: A = side × side.",
-        "Rectangles with the same area can have different perimeters."
+        "I will remember: Area is measured in square units: cm² or m².",
+        "I know that a fingernail is about 1 cm². I know that a big window is about 1 m².",
+        "I will estimate by counting how many referents fit along each side.",
+        "I will remember: Rectangle: A = length × width. I will remember: Square: A = side × side.",
+        "I will remember: Rectangles with the same area can have different perimeters."
       ],
       "exercises": [
         {
@@ -326,20 +349,17 @@
           "indicator_code": "B4.3.3.2.5"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Name a referent for 1 cm² and one for 1 m², and explain your choices. (b) Find the area of a rectangle 14 m by 6 m and a square of side 9 cm. (c) List all rectangles with whole-number sides and an area of 36 cm², and say which has the smallest perimeter.",
-          "options": [],
-          "answer": "(a) e.g. a fingernail (about 1 cm by 1 cm); a large window or a 1 m by 1 m square of card (about 1 m by 1 m). (b) 14 × 6 = 84 m²; 9 × 9 = 81 cm². (c) 36 × 1, 18 × 2, 12 × 3, 9 × 4, 6 × 6; the 6 × 6 square has the smallest perimeter (24 cm).",
-          "explanation": "Justified referents, correct areas and the full list earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "fingernail",
-            "window",
-            "84 m²",
-            "81 cm²",
-            "6 × 6",
-            "24 cm"
+          "type": "multiple_choice",
+          "prompt": "Each rectangle below has an area of 36 cm². Which one has the smallest perimeter?",
+          "options": [
+            "9 cm by 4 cm",
+            "6 cm by 6 cm",
+            "12 cm by 3 cm",
+            "36 cm by 1 cm"
           ],
+          "answer": "6 cm by 6 cm",
+          "explanation": "The perimeters are 24 cm, 26 cm, 30 cm and 74 cm. The square, 6 cm by 6 cm, has the smallest.",
+          "difficulty": "hard",
           "indicator_code": "B4.3.3.2.2"
         }
       ]
@@ -444,5 +464,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

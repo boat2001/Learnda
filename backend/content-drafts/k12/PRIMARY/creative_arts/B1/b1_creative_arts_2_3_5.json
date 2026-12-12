@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Performing Arts: Performing for an Audience",
-      "description": "It's show time! Perform your songs, dances and dramas about your community's culture, surroundings and issues confidently in front of an audience.",
+      "description": "Esi feels nervous before the show. She takes a breath and remembers the first line. A small performance can begin slowly and calmly.",
       "objectives": [
         "Perform works that show the community's history and culture.",
         "Perform works that show natural and man-made surroundings.",
@@ -61,9 +61,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi feels nervous before the show. She takes a breath and remembers the first line.</p>",
+            "<p>A small performance can begin slowly and calmly.</p>"
+          ]
+        },
+        {
           "heading": "Before you perform",
           "paragraphs": [
             "<ul><li>Put on your <strong>costume</strong> and get your <strong>props</strong> ready.</li><li><strong>Warm up</strong> – stretch, hum, breathe deeply.</li><li>Wait quietly <strong>backstage</strong> or at the side.</li><li>Listen for the <strong>MC</strong> to call your item.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Face the audience when that suits the action. Speak clearly enough for them to hear without shouting.</p>",
+            "<p>Listen for your cue: the word or action that tells you your turn has come. If a word is forgotten, pause and let the group help.</p>",
+            "<p>The audience listens respectfully and claps at the end.</p>"
           ]
         },
         {
@@ -76,6 +93,14 @@
           "heading": "Sharing the message",
           "paragraphs": [
             "<p>At Basic 1's show, the adowa dancers showed the beauty of their <strong>culture</strong>; the 'River Flows' singers made the audience imagine the <strong>river</strong>; and the gutter play reminded parents and pupils about <strong>cleanliness</strong>. After the show, the headteacher said, 'You have taught us all something today!'</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Perform your short scene for a partner. Practise beginning, taking turns and finishing together.</p>",
+            "<p>Joining in with support is a useful achievement.</p>"
           ]
         }
       ],
@@ -268,19 +293,17 @@
           "indicator_code": "B1.2.3.5.3"
         },
         {
-          "type": "theory",
-          "prompt": "Write three things a good performer does on stage.",
-          "options": [],
-          "answer": "E.g. Faces the audience; sings loudly and clearly; keeps together with the group (and bows at the end).",
-          "explanation": "One mark per correct point.",
-          "difficulty": "hard",
-          "keywords": [
-            "face",
-            "loud",
-            "clear",
-            "together",
-            "bow"
+          "type": "multiple_choice",
+          "prompt": "What does a good performer do on stage?",
+          "options": [
+            "Faces the audience and sings clearly",
+            "Turns their back to the audience",
+            "Whispers so nobody can hear",
+            "Laughs at the other performers"
           ],
+          "answer": "Faces the audience and sings clearly",
+          "explanation": "Good performers face the audience, are loud and clear, and keep together.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.3.5.2"
         }
       ]
@@ -367,5 +390,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

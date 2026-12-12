@@ -12,7 +12,7 @@ const obj = (properties, required = Object.keys(properties)) => ({ type: 'object
 const question = (types, extra = {}) => obj({
   type: { type: 'string', enum: types },
   prompt: str,
-  options: strArray, // 4 for multiple_choice, ["True","False"] for true_false, [] otherwise
+  options: strArray, // 4 for multiple_choice, ["True","False"] for true_false
   answer: str,
   explanation: str,
   ...extra,
@@ -27,23 +27,23 @@ const SCHOOL_SCHEMA = obj({
     chunks: { type: 'array', items: obj({ heading: str, paragraphs: strArray }) },
     key_terms: { type: 'array', items: obj({ term: str, meaning: str }) },
     summary_points: strArray,
-    exercises: { type: 'array', items: question(['multiple_choice', 'true_false', 'short_answer']) },
+    // Learners pick, never type: typed answers rarely match the expected wording.
+    exercises: { type: 'array', items: question(['multiple_choice', 'true_false']) },
   }),
   practice: obj({
     title: str,
     description: str,
     questions: {
       type: 'array',
-      items: question(['multiple_choice', 'true_false', 'theory'], {
+      items: question(['multiple_choice', 'true_false'], {
         difficulty: { type: 'string', enum: ['easy', 'medium', 'hard'] },
-        keywords: strArray, // marking keywords for theory answers
         indicator_code: str,
       }),
     },
   }),
   arena: {
     type: 'array',
-    items: question(['multiple_choice', 'true_false', 'short_answer'], {
+    items: question(['multiple_choice', 'true_false'], {
       round: { type: 'string', enum: ['general', 'speed', 'true_false', 'problem', 'riddle'] },
       time_limit_seconds: { type: 'integer' },
     }),
@@ -57,6 +57,9 @@ const KG_SCHEMA = obj({
     description: str,
     objectives: strArray,
     note_for_adult: str,
+    story_opening: str,
+    teaching: strArray,
+    home_connection: str,
     activities: {
       type: 'array',
       items: obj({

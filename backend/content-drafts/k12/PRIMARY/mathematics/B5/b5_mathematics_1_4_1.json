@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Decimal Fractions to Thousandths",
-      "description": "Represent decimals up to thousandths and link them to fractions, compare and order decimals and fractions, round to the nearest tenth and hundredth, add and subtract decimals, and multiply a decimal by a whole number.",
+      "description": "Kojo sees two ribbon lengths, 0.4 m and 0.375 m. “The second has more digits, so is it longer?” Let us give the digits their place values before deciding.",
       "objectives": [
         "Represent decimals up to thousandths and relate them to fractions.",
         "Compare and order decimals and common fractions using <, > and =.",
@@ -61,9 +61,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees two ribbon lengths, 0.4 m and 0.375 m. “The second has more digits, so is it longer?”</p>",
+            "<p>Let us give the digits their place values before deciding.</p>"
+          ]
+        },
+        {
           "heading": "Tenths, hundredths and thousandths",
           "paragraphs": [
             "<table><tr><th>Ones</th><th>.</th><th>Tenths</th><th>Hundredths</th><th>Thousandths</th></tr><tr><td>3</td><td>.</td><td>4</td><td>0</td><td>7</td></tr></table><p>3.407 = $3 + \\tfrac{4}{10} + \\tfrac{0}{100} + \\tfrac{7}{1000} = 3\\tfrac{407}{1000}$. Read: <em>three point four zero seven</em>.</p><p>$0.1 = \\tfrac{1}{10}$, $0.01 = \\tfrac{1}{100}$, $0.001 = \\tfrac{1}{1000}$. Fractions to decimals: $\\tfrac{3}{4} = \\tfrac{75}{100} = 0.75$; $\\tfrac{1}{8} = \\tfrac{125}{1000} = 0.125$.</p><p>Model: a large cube made of 1,000 small cubes – one small cube is 0.001 of it; a rod of 10 small cubes is 0.01; a flat of 100 is 0.1.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Write 0.4 as 0.400: both mean four tenths. Now compare 400 thousandths with 375 thousandths, so 0.400 m is longer.</p>",
+            "<p>Their difference is 0.025 m. For 1.250 + 0.375, line up decimal points so ones meet ones, tenths meet tenths and so on.</p>",
+            "<p>The sum is 1.625. A trailing zero can name the same value in smaller units; it does not add length.</p>",
+            "<p>To round 0.375 to hundredths, it lies halfway between 0.37 and 0.38, so the usual round-half-up convention gives 0.38.</p>"
           ]
         },
         {
@@ -76,6 +94,13 @@
           "heading": "Adding, subtracting and multiplying",
           "paragraphs": [
             "<p>Line up the decimal points; fill gaps with zeros.</p><ul><li>$0.645 + 0.39 = 0.645 + 0.390 = 1.035$ (645 thousandths + 390 thousandths = 1,035 thousandths)</li><li>$5.2 - 1.736 = 5.200 - 1.736 = 3.464$</li></ul><p><strong>Decimal × whole number</strong> is repeated addition. $0.125 \\times 4 = 0.125 + 0.125 + 0.125 + 0.125 = 0.5$. Or multiply as whole numbers and place the point: $125 \\times 4 = 500$ thousandths = 0.500.</p><p>$2.35 \\times 6 = 14.10$ (235 × 6 = 1,410 hundredths).</p><p>Example: A bottle holds 1.5 litres. How much do 8 bottles hold? $1.5 \\times 8 = 12$ litres.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can read a measurement as ones, tenths, hundredths and thousandths instead of treating the digits after the point as a separate whole number. Before adding or subtracting, I will align places and estimate the size of the result.</p>"
           ]
         }
       ],
@@ -102,11 +127,11 @@
         }
       ],
       "summary_points": [
-        "0.1 = 1/10, 0.01 = 1/100, 0.001 = 1/1000.",
-        "Add zeros to make the same number of places before comparing.",
-        "Round to the nearest tenth using the hundredths digit; to the nearest hundredth using the thousandths digit.",
-        "Line up decimal points to add and subtract.",
-        "To multiply by a whole number, multiply the digits and keep the same number of decimal places."
+        "I will remember: 0.1 = 1/10, 0.01 = 1/100, 0.001 = 1/1000.",
+        "I will add zeros to make the same number of places before comparing.",
+        "I will remember: Round to the nearest tenth using the hundredths digit. I know that to the nearest hundredth using the thousandths digit.",
+        "I will line up decimal points to add and subtract.",
+        "I know that to multiply by a whole number, multiply the digits and keep the same number of decimal places."
       ],
       "exercises": [
         {
@@ -320,20 +345,17 @@
           "indicator_code": "B5.1.4.1.5"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write 5.072 in a place-value table and as a mixed number. (b) Round 5.072 to the nearest tenth and hundredth. (c) Work out $5.072 + 2.98$ and $5.072 \\times 3$, explaining how you placed the decimal point.",
-          "options": [],
-          "answer": "(a) Ones 5, tenths 0, hundredths 7, thousandths 2; 5 72/1000 (= 5 9/125). (b) 5.1; 5.07. (c) 5.072 + 2.980 = 8.052 (points lined up); 5,072 × 3 = 15,216 thousandths = 15.216 (three decimal places kept).",
-          "explanation": "A correct table, roundings and calculations with reasons earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "thousandths 2",
-            "5 72/1000",
-            "5.1",
+          "type": "multiple_choice",
+          "prompt": "What is 5.072 rounded to the nearest tenth?",
+          "options": [
+            "5.0",
             "5.07",
-            "8.052",
-            "15.216"
+            "5.08",
+            "5.1"
           ],
+          "answer": "5.1",
+          "explanation": "The hundredths digit is 7, which is 5 or more, so the tenths digit goes up: 5.072 ≈ 5.1.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.4.1.1"
         }
       ]
@@ -438,5 +460,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -301,18 +301,17 @@
           "indicator_code": "JHS1.4.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "A football team scored these goals in 8 matches: 3, 0, 5, 1, 2, 6, 1, 4. (a) Find the mean. (b) Find the median. (c) The coach says the team \"usually scores 3 goals\". Is this fair? Explain using your answers.",
-          "options": [],
-          "answer": "(a) Total $= 22$; mean $= 22 \\div 8 = 2.75$. (b) In order: 0, 1, 1, 2, 3, 4, 5, 6; median $= \\frac{2 + 3}{2} = 2.5$. (c) Not quite: both averages are below 3 (2.75 and 2.5), so \"about 2 or 3 goals\" is fairer.",
-          "explanation": "Add and divide for the mean; order and take the middle two for the median; compare both with the claim.",
-          "difficulty": "hard",
-          "keywords": [
-            "22 ÷ 8",
-            "2.75",
+          "type": "multiple_choice",
+          "prompt": "Goals in 8 matches: 3, 0, 5, 1, 2, 6, 1, 4. What is the mean?",
+          "options": [
             "2.5",
-            "below 3"
+            "3",
+            "2.75",
+            "22"
           ],
+          "answer": "2.75",
+          "explanation": "Total 22 ÷ 8 = 2.75. The median is 2.5, so 'usually 3 goals' is a little high.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.4.1.2.2"
         }
       ]

@@ -292,25 +292,17 @@
           "indicator_code": "JHS1.4.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain the terms program, syntax, bug and debugging. (b) State the most suitable data type for: a pupil's age; average score; pupil's name; grade letter; whether fees are paid. (c) Distinguish between a variable and a constant with an example of each. (d) Trace the program and give the final values: price = 20; qty = 3; total = price * qty; total = total - 5. (e) State three rules for naming variables.",
-          "options": [],
-          "answer": "(a) Program – a set of instructions a computer follows; syntax – the grammar rules of a programming language; bug – an error in a program; debugging – finding and fixing errors. (b) Age – integer; average score – float; name – string; grade letter – char; fees paid – Boolean. (c) A variable is a named storage whose value can change, e.g. score = score + 5; a constant keeps the same value, e.g. PI = 3.14 or VAT_RATE. (d) price = 20, qty = 3, total = 60, then total = 55. Final: price 20, qty 3, total 55. (e) Start with a letter or underscore; no spaces (use underscores); no special symbols; do not use reserved words; use meaningful names; remember case sensitivity.",
-          "explanation": "Accurate terms, types, distinction, trace and rules.",
-          "difficulty": "hard",
-          "keywords": [
-            "program",
-            "syntax",
-            "bug",
-            "integer",
-            "float",
-            "string",
-            "char",
-            "Boolean",
-            "variable vs constant",
-            "total 55",
-            "naming rules"
+          "type": "multiple_choice",
+          "prompt": "What is the best data type for whether fees are paid?",
+          "options": [
+            "Integer",
+            "String",
+            "Float",
+            "Boolean"
           ],
+          "answer": "Boolean",
+          "explanation": "Boolean holds true/false. Age is an integer; name is a string; average is a float.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.4.1.1.3"
         }
       ]

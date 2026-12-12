@@ -55,7 +55,7 @@
   "generated": {
     "lesson": {
       "title": "Identifier les professions et les métiers: Who Does What?",
-      "description": "Extend your French job vocabulary, ask and answer questions about what family members do, talk about the job you want and why, match jobs to pictures and write about workers' tasks and workplaces.",
+      "description": "Ama makes job cards for a fictional town. The baker and mechanic have different tools and tasks, so a useful introduction says more than a job name.",
       "objectives": [
         "Understand a text or video about different jobs.",
         "Ask and answer questions about what family members do.",
@@ -64,9 +64,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama makes job cards for a fictional town. The baker and mechanic have different tools and tasks, so a useful introduction says more than a job name.</p>"
+          ]
+        },
+        {
           "heading": "More jobs and workplaces",
           "paragraphs": [
             "<table><tr><th>Job</th><th>Works at/in</th><th>Does</th></tr><tr><td>le boulanger / la boulangère</td><td>la boulangerie</td><td>fait du pain</td></tr><tr><td>le mécanicien</td><td>le garage</td><td>répare les voitures</td></tr><tr><td>le menuisier</td><td>l'atelier</td><td>fabrique des meubles</td></tr><tr><td>le maçon</td><td>le chantier</td><td>construit des maisons</td></tr><tr><td>la coiffeuse</td><td>le salon de coiffure</td><td>coiffe les cheveux</td></tr><tr><td>le pharmacien</td><td>la pharmacie</td><td>vend des médicaments</td></tr><tr><td>l'ingénieur</td><td>le bureau / le chantier</td><td>dessine des ponts et des routes</td></tr><tr><td>le journaliste</td><td>la radio / la télévision</td><td>donne les informations</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>“La boulangère fait du pain” means “The baker makes bread.” “Le mécanicien répare les voitures” means “The mechanic repairs cars.”</p>",
+            "<p>Ask “Où travaille-t-elle ?” or “Où travaille-t-il ?”</p>",
+            "<p>to ask where the person works. For a future wish, try “Je voudrais être journaliste parce que j’aime écrire”: I would like to be a journalist because I like writing.</p>",
+            "<p>Learn the noun and its form in the model, while remembering that people of different genders can do skilled work in every field.</p>"
           ]
         },
         {
@@ -79,6 +96,14 @@
           "heading": "My future job",
           "paragraphs": [
             "<p><strong>Plus tard, je voudrais être ingénieur parce que j'aime les maths.</strong><br><em>Je voudrais devenir journaliste parce que j'aime parler.</em><br><em>Je veux être médecin pour aider les malades.</em></p><p><strong>pour</strong> + infinitive = in order to.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can match a job with a workplace and a task, then explain a fictional character’s ambition. I will not assume a classmate’s family job or future choice.</p>",
+            "<p>A clear parce que reason makes my sentence more personal and meaningful.</p>"
           ]
         }
       ],
@@ -109,10 +134,10 @@
         }
       ],
       "summary_points": [
-        "Each job has a workplace and tasks.",
-        "Que fait ton père ? – Il est … Il …",
-        "Où travaille… ? – Il/Elle travaille à/au/dans…",
-        "Je voudrais être … parce que… / pour…"
+        "I know that each job has a workplace and tasks.",
+        "I will remember: Que fait ton père ? – Il est … Il ….",
+        "I will remember: Où travaille… ? – Il/Elle travaille à/au/dans….",
+        "I will remember: Je voudrais être … parce que… / pour…."
       ],
       "exercises": [
         {
@@ -281,18 +306,17 @@
           "indicator_code": "B5.4.7.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write what three workers do: un menuisier, une coiffeuse, un ingénieur.",
-          "options": [],
-          "answer": "Le menuisier fabrique des meubles. La coiffeuse coiffe les cheveux. L'ingénieur dessine des ponts et des routes.",
-          "explanation": "One mark per correct sentence.",
-          "difficulty": "hard",
-          "keywords": [
-            "fabrique",
-            "coiffe",
-            "dessine",
-            "construit"
+          "type": "multiple_choice",
+          "prompt": "What does 'un menuisier' do?",
+          "options": [
+            "Il coiffe les cheveux.",
+            "Il fabrique des meubles.",
+            "Il dessine des ponts.",
+            "Il soigne les malades."
           ],
+          "answer": "Il fabrique des meubles.",
+          "explanation": "A menuisier (carpenter) makes furniture. A coiffeuse does hair and an ingénieur designs bridges.",
+          "difficulty": "hard",
           "indicator_code": "B5.4.7.4.1"
         }
       ]
@@ -379,5 +403,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

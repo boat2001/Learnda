@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Labelling: Drawing and Writing About Me",
-      "description": "Draw simple pictures of yourself, your friends and objects, label them, and try writing a few words about yourself using the sounds you know.",
+      "description": "Esi draws herself holding a ball. A few words can help someone understand her picture. Let us turn her drawing into a message.",
       "objectives": [
         "Draw a simple picture of yourself, a friend or an object.",
         "Write labels for the parts of your picture.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi draws herself holding a ball. A few words can help someone understand her picture.</p>",
+            "<p>Let us turn her drawing into a message.</p>"
+          ]
+        },
+        {
           "heading": "What is a label?",
           "paragraphs": [
             "<p>A <strong>label</strong> is a word that tells us what something is. We write it next to the thing and draw a line or arrow to it.</p><p>Picture of a girl → labels: <em>head, eyes, nose, mouth, hand, leg, dress</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A label names a thing in a picture. Write ball beside the ball, with a line pointing to it if needed.</p>",
+            "<p>Write Esi beside the person. A label can be just one word; it does not need to tell the whole story.</p>",
+            "<p>A helper can say the sounds while you try writing them.</p>"
           ]
         },
         {
@@ -74,6 +91,14 @@
           "heading": "Writing with the sounds you know",
           "paragraphs": [
             "<p>When you don't know how to spell a word, say it slowly and write the sounds you hear. This is called <strong>invented spelling</strong>. It's OK! Your teacher will help you learn the correct spelling later.</p><p><em>Child writes: \"I am Kwesi. I lik futbol. I hav a dog.\"</em><br><em>Correct: \"I am Kwesi. I like football. I have a dog.\"</em></p><p>Try: <em>I am ___. I am ___ years old. I like ___.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw yourself doing something you like. Add one or 2 labels with help.</p>",
+            "<p>Keep personal details, such as your home address, out of a public picture.</p>"
           ]
         }
       ],
@@ -253,18 +278,17 @@
           "indicator_code": "B1.4.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Draw yourself and write three labels on your picture. Then write one sentence about yourself.",
-          "options": [],
-          "answer": "E.g. labels: head, hands, feet. Sentence: I am Akua and I like dancing.",
-          "explanation": "Marks for labels and a sentence.",
-          "difficulty": "hard",
-          "keywords": [
-            "head",
-            "hands",
-            "I am",
-            "I like"
+          "type": "multiple_choice",
+          "prompt": "Which is a good label for a picture of yourself?",
+          "options": [
+            "sky",
+            "car",
+            "tree",
+            "hands"
           ],
+          "answer": "hands",
+          "explanation": "Labels name the parts of your body in the picture.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.4.1.1"
         }
       ]
@@ -351,5 +375,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

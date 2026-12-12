@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Forming Letters and Copying Twi Words",
-      "description": "Build every Twi letter from strokes, form small and capital letters neatly, and copy words from letter cards.",
+      "description": "Esi wants to copy a short word, but the curved letters look similar. She can slow down and check one letter at a time.",
       "objectives": [
         "Build Twi letters from simple strokes.",
         "Form small letters neatly on the line.",
@@ -63,9 +63,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi wants to copy a short word, but the curved letters look similar. She can slow down and check one letter at a time.</p>"
+          ]
+        },
+        {
           "heading": "Strokes for every letter",
           "paragraphs": [
             "<p>Straight letters: <strong>l t i k</strong>. Round letters: <strong>o a d g</strong>. Hump letters: <strong>m n h</strong>. Special Twi letters: <strong>ɛ</strong> (start at the top, curve in, curve out) and <strong>ɔ</strong> (start at the top right, curve round to the bottom).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Look at the model ɔpon. Point to its letters in order.</p>",
+            "<p>Copy the first, then compare it before moving on. Keep the letters facing the same way as the model and leave space around the word.</p>",
+            "<p>Look, write and check is a useful routine. Copying many rushed words will not fix an unclear shape.</p>"
           ]
         },
         {
@@ -84,6 +100,14 @@
           "heading": "Copying from cards",
           "paragraphs": [
             "<p>Teacher puts cards on the board: <strong>maame</strong>, <strong>papa</strong>, <strong>kyɛ</strong>, <strong>ɔpon</strong>. Look at one letter at a time and copy it. Check that every ɛ and ɔ is written correctly.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose one taught short word. Copy it once carefully and ask a helper to show a part you formed clearly.</p>",
+            "<p>Try a correction only where it is needed.</p>"
           ]
         }
       ],
@@ -295,17 +319,17 @@
           "indicator_code": "B1.3.3.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Copy these words neatly and say what they mean: papa, ɔpon.",
-          "options": [],
-          "answer": "papa – father; ɔpon – door.",
-          "explanation": "Correct copies with meaning.",
-          "difficulty": "hard",
-          "keywords": [
-            "papa",
-            "ɔpon",
+          "type": "multiple_choice",
+          "prompt": "What does “ɔpon” mean?",
+          "options": [
+            "father",
+            "window",
+            "chair",
             "door"
           ],
+          "answer": "door",
+          "explanation": "ɔpon = door; papa = father.",
+          "difficulty": "hard",
           "indicator_code": "B1.3.3.1.4"
         }
       ]
@@ -401,5 +425,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

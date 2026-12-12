@@ -294,19 +294,17 @@
           "indicator_code": "JHS1.4.2.2.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) List the components needed to make an LED light up from a battery, and describe how to connect them. (b) Explain the job of the resistor and why the LED's direction matters. (c) Explain how resistors, diodes and capacitors work together in a phone charger.",
-          "options": [],
-          "answer": "(a) Battery, switch, resistor, LED and wires: battery positive → switch → resistor → LED long leg; LED short leg → battery negative. (b) The resistor limits current so the LED does not burn out; the LED is a diode, so current flows only from the long leg (anode) to the short leg (cathode), otherwise it does not light. (c) Diodes change AC to DC; capacitors smooth the DC; resistors (with transistors) control the current reaching the phone; if one fails the charger does not work properly.",
-          "explanation": "Correct circuit, correct reasons, and interdependence in a real gadget.",
-          "difficulty": "hard",
-          "keywords": [
-            "series connection",
-            "resistor limits current",
-            "one-way diode",
-            "AC to DC",
-            "capacitor smooths"
+          "type": "multiple_choice",
+          "prompt": "Why is a resistor connected to an LED?",
+          "options": [
+            "It limits current so the LED does not burn out",
+            "It makes the LED shine much more brightly",
+            "It stores electric charge to use much later",
+            "It changes the light from the LED into sound"
           ],
+          "answer": "It limits current so the LED does not burn out",
+          "explanation": "An LED only works one way, so its long leg goes towards the positive side.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.4.2.2.3"
         }
       ]

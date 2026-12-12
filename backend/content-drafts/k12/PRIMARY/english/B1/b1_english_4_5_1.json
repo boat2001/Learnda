@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Writing Simple Words and Sentences",
-      "description": "List the things in your school, write simple familiar words, and use describing words to write short sentences.",
+      "description": "Kojo has a picture and 3 word cards: I, can and run. Put together in order, they can tell a complete little idea.",
       "objectives": [
         "Make a list of objects in the school.",
         "Write simple, familiar words correctly.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo has a picture and 3 word cards: I, can and run. Put together in order, they can tell a complete little idea.</p>"
+          ]
+        },
+        {
           "heading": "Making a list",
           "paragraphs": [
             "<p>A <strong>list</strong> is words written one under the other. <em>Things in our classroom:</em></p><ol><li>desk</li><li>chair</li><li>board</li><li>chalk</li><li>book</li><li>bag</li><li>door</li><li>window</li></ol><p><em>Things outside:</em> tree, flag, tap, field, bin.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Place the cards in this order: \"I can run.\" Start with a capital I.</p>",
+            "<p>Leave a space after each word. Put a full stop after run to show the idea is finished.</p>",
+            "<p>Read the whole sentence back. If you write \"I run can\", the same cards no longer give the same clear message.</p>"
           ]
         },
         {
@@ -72,6 +88,13 @@
           "heading": "Sentences with describing words",
           "paragraphs": [
             "<p>A <strong>describing word</strong> tells what something is like – its colour, size or feel.</p><ul><li><em>The <strong>big</strong> tree is green.</em></li><li><em>I have a <strong>red</strong> pen.</em></li><li><em>The <strong>clean</strong> classroom is nice.</em></li><li><em>The tea is <strong>hot</strong>.</em></li><li><em>My bag is <strong>new</strong>.</em></li></ul><p>A sentence starts with a capital letter and ends with a full stop.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Tell a helper a short sentence about something you can do. Write it with support, then point to each word while reading it back.</p>"
           ]
         }
       ],
@@ -251,18 +274,17 @@
           "indicator_code": "B1.4.5.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Write a list of four things in your classroom, then write one sentence about one of them using a describing word.",
-          "options": [],
-          "answer": "E.g. desk, chair, board, window. The window is big.",
-          "explanation": "Marks for list and sentence.",
-          "difficulty": "hard",
-          "keywords": [
-            "desk",
-            "chair",
-            "board",
-            "big"
+          "type": "multiple_choice",
+          "prompt": "Which sentence uses a describing word?",
+          "options": [
+            "I see a window.",
+            "This is a window.",
+            "The window is big.",
+            "Open the window."
           ],
+          "answer": "The window is big.",
+          "explanation": "'Big' is a describing word (adjective).",
+          "difficulty": "hard",
           "indicator_code": "B1.4.5.1.1"
         }
       ]
@@ -349,5 +371,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

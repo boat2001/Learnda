@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Writing Sentences About Pets, People and Places",
-      "description": "Write short Twi sentences with correct spacing about objects, pets, people and places.",
+      "description": "Esi wants to tell about a pretend pet. She has words, but spaces and order turn them into a clear written sentence.",
       "objectives": [
         "Write short sentences about objects and pets.",
         "Write short sentences about people and places.",
@@ -60,9 +60,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi wants to tell about a pretend pet. She has words, but spaces and order turn them into a clear written sentence.</p>"
+          ]
+        },
+        {
           "heading": "Objects and pets",
           "paragraphs": [
             "<p><em>Me kraman din de Bobi.</em> (My dog’s name is Bobi.)<br><em>Agyinamoa no yɛ fitaa.</em> (The cat is white.)<br><em>Me bɔɔl yɛ kɔkɔɔ.</em> (My ball is red.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use the taught model Me kraman din de Bobi with help. Read its meaning, then point to the separate words.</p>",
+            "<p>Copy the sentence and leave a gap after each word, not after every letter. A helper can support a new sentence about a drawing without asking for private family information.</p>"
           ]
         },
         {
@@ -75,6 +90,13 @@
           "heading": "Spacing check",
           "paragraphs": [
             "<p>Put one finger space after each word. Count your words and your spaces: a four-word sentence has three spaces.</p><p>Wrong: <em>Mekramandinde Bobi.</em> Right: <em>Me kraman din de Bobi.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can write a short taught sentence and read it back. I will check its spaces, capital and final mark.</p>"
           ]
         }
       ],
@@ -101,10 +123,10 @@
         }
       ],
       "summary_points": [
-        "We can write about pets, things, people and places.",
-        "Leave one finger space between words.",
-        "A sentence with n words has n − 1 spaces.",
-        "Start with a capital and end with a full stop."
+        "I can write about pets, things, people and places.",
+        "I will leave one finger space between words.",
+        "I know that a sentence with n words has n − 1 spaces.",
+        "I will start with a capital and end with a full stop."
       ],
       "exercises": [
         {
@@ -256,16 +278,17 @@
           "indicator_code": "B2.3.4.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write one sentence about your pet or a thing you own and one about a place, with correct spacing.",
-          "options": [],
-          "answer": "Me kraman yɛ tuntum. Yɛn fie wɔ Obuasi.",
-          "explanation": "Two spaced sentences.",
-          "difficulty": "hard",
-          "keywords": [
-            "yɛ",
-            "wɔ"
+          "type": "multiple_choice",
+          "prompt": "Which sentence has correct spacing?",
+          "options": [
+            "Mekraman yɛtuntum.",
+            "Me kraman yɛ tuntum.",
+            "Me kramanyɛ tuntum.",
+            "Mekraman yɛ tuntum."
           ],
+          "answer": "Me kraman yɛ tuntum.",
+          "explanation": "Leave a space between each word: My dog is black.",
+          "difficulty": "hard",
           "indicator_code": "B2.3.4.1.2"
         }
       ]
@@ -361,5 +384,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

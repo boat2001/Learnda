@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Living, Dead and Never Alive",
-      "description": "Compare things that are living, things that were once alive but are now dead, and things that have never been alive, using the characteristics of living things.",
+      "description": "Esi puts a seed packet, a wooden spoon and a stone on the science table. All three look still. “Still” is not the same as “never alive”, so we need better sorting clues.",
       "objectives": [
         "List the characteristics of living things.",
         "Explain the difference between living and dead things.",
@@ -56,21 +56,46 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi puts a seed packet, a wooden spoon and a stone on the science table. All three look still.</p>",
+            "<p>“Still” is not the same as “never alive”, so we need better sorting clues.</p>"
+          ]
+        },
+        {
           "heading": "Characteristics of living things",
           "paragraphs": [
             "<p>Living things carry out life processes. A useful memory word is <strong>MRS GREN</strong>:</p><ul><li><strong>M</strong>ovement</li><li><strong>R</strong>espiration</li><li><strong>S</strong>ensitivity</li><li><strong>G</strong>rowth</li><li><strong>R</strong>eproduction</li><li><strong>E</strong>xcretion</li><li><strong>N</strong>utrition</li></ul><p>A thing is living if it carries out all of these processes, even if some are hard to see (plants move slowly by growing towards light).</p>"
           ]
         },
         {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A viable seed is alive even while dormant, meaning its activity is very low until suitable conditions allow growth. The wooden spoon is made from wood that was once part of a living tree.</p>",
+            "<p>The stone was never a living organism. Paper is also made from material that came from living plants; it is clearer to call it once-living material than pretend the finished sheet was an organism.</p>",
+            "<p>A toy car can move using a battery, but movement alone does not make it alive.</p>"
+          ]
+        },
+        {
           "heading": "Dead and never alive",
           "paragraphs": [
-            "<p><strong>Dead</strong> things were once alive but no longer carry out life processes: a dry leaf, a cut log of wood, a dead insect, a cooked fish, cotton cloth, paper (made from trees), leather (from animal skin), charcoal.</p><p><strong>Never alive</strong> things have never carried out life processes: stones, sand, water, metal (iron, aluminium pots), glass, plastic, air.</p><p>Tricky cases: a car moves and uses fuel, but it does not grow, reproduce or respond by itself – it is <em>never alive</em>. A seed in a packet looks lifeless but is <em>living</em> (dormant) – plant it and it grows.</p>"
+            "<p><strong>Dead</strong> things were once alive but no longer carry out life processes: a dry leaf, a cut log of wood, a dead insect, a cooked fish, cotton cloth, paper (made from trees), leather (from animal skin), charcoal.</p><p><strong>Never alive</strong> things have never carried out life processes: stones, sand, water, metal (iron, aluminium pots), glass, plastic, air.</p><p>Tricky cases: a car moves and uses fuel, but it does not grow, reproduce or respond by itself – it is <em>never alive</em>. A viable seed in a packet may look lifeless but is <em>living</em> (dormant) – plant it and it grows.</p>"
           ]
         },
         {
           "heading": "Sorting",
           "paragraphs": [
             "<table><tr><th>Living</th><th>Dead (once alive)</th><th>Never alive</th></tr><tr><td>goat, mango tree, grass, mushroom, human, a planted yam sett</td><td>firewood, dry leaves, wooden table, bone, feather on the ground, kenkey (made from maize)</td><td>rock, gold, water, plastic chair, glass bottle, cement block</td></tr></table><p>Ask: 'Was it ever part of a living thing?' If yes but it no longer does life processes, it is dead.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain my sorting with evidence about life processes and where the material came from. I will distinguish “a living thing”, “something that has died” and “material from something once living”.</p>",
+            "<p>I will handle only teacher-approved objects, leaving dead animals and unknown substances alone.</p>"
           ]
         }
       ],
@@ -97,11 +122,11 @@
         }
       ],
       "summary_points": [
-        "Living things show MRS GREN.",
-        "Dead things were once alive: wood, paper, leather.",
-        "Never-alive things: rocks, metal, water, plastic, glass.",
-        "Moving alone does not make something alive (e.g. a car).",
-        "Seeds can be alive though they look lifeless."
+        "I will remember: Living things show MRS GREN.",
+        "I will remember: Dead things were once alive: wood, paper, leather.",
+        "I will remember: Never-alive things: rocks, metal, water, plastic, glass.",
+        "I will remember: Moving alone does not make something alive (e.g. a car).",
+        "I will remember: Seeds can be alive though they look lifeless."
       ],
       "exercises": [
         {
@@ -283,21 +308,17 @@
           "indicator_code": "B5.1.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) List the seven characteristics of living things. (b) Explain the difference between dead things and never-alive things with two examples of each. (c) Sort: goat, paper, stone, mango tree, feather, plastic bottle.",
-          "options": [],
-          "answer": "(a) Movement, respiration, sensitivity, growth, reproduction, excretion, nutrition (MRS GREN). (b) Dead things were once alive but have stopped life processes (firewood, leather); never-alive things never carried out life processes (rock, metal). (c) Living: goat, mango tree; dead: paper, feather; never alive: stone, plastic bottle.",
-          "explanation": "All seven, a clear distinction and correct sorting earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "movement",
-            "respiration",
-            "growth",
-            "once alive",
-            "never",
-            "goat",
-            "stone"
+          "type": "multiple_choice",
+          "prompt": "Which of these is dead (once alive) rather than never alive?",
+          "options": [
+            "a feather",
+            "a stone",
+            "a plastic bottle",
+            "a metal spoon"
           ],
+          "answer": "a feather",
+          "explanation": "A feather came from a living bird, so it is dead. Stones, plastic and metal were never alive.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.1.2.1"
         }
       ]
@@ -402,5 +423,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

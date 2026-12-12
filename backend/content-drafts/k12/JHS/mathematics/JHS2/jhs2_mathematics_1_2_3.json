@@ -309,18 +309,17 @@
           "indicator_code": "JHS2.1.2.3.3"
         },
         {
-          "type": "theory",
-          "prompt": "A laboratory sample starts with 100 bacteria, and the number doubles every hour. (a) How many bacteria are there after 5 hours? (b) After how many hours will there be 6,400 bacteria? Show your working with indices.",
-          "options": [],
-          "answer": "(a) $100 \\times 2^5 = 3200$. (b) $100 \\times 2^n = 6400$, so $2^n = 64 = 2^6$ and $n = 6$ hours.",
-          "explanation": "Doubling $n$ times multiplies by $2^n$; then match bases.",
-          "difficulty": "hard",
-          "keywords": [
-            "100 × 2^5",
-            "3,200",
-            "2^n = 64",
-            "6 hours"
+          "type": "multiple_choice",
+          "prompt": "100 bacteria double every hour. After how many hours are there 6,400?",
+          "options": [
+            "5",
+            "64",
+            "6",
+            "7"
           ],
+          "answer": "6",
+          "explanation": "100 × 2ⁿ = 6,400, so 2ⁿ = 64 = 2⁶.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.1.2.3.4"
         }
       ]

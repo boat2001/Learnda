@@ -301,18 +301,17 @@
           "indicator_code": "JHS3.3.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) By splitting a polygon into triangles from one vertex, explain why the sum of the interior angles of an $n$-sided polygon is $(n - 2) \\times 180°$. (b) Use the formula to find the sum of the interior angles of a decagon (10 sides). (c) Find each interior angle of a regular decagon, and check using exterior angles.",
-          "options": [],
-          "answer": "(a) Diagonals from one vertex reach every vertex except itself and its two neighbours, making $n - 2$ triangles; each has angle sum 180°, so the total is $(n - 2) \\times 180°$. (b) $8 \\times 180° = 1440°$. (c) $1440° \\div 10 = 144°$. Check: exterior $= 360° \\div 10 = 36°$, and $180° - 36° = 144°$. ✔",
-          "explanation": "The triangles' angles together make up the polygon's angles exactly.",
-          "difficulty": "hard",
-          "keywords": [
-            "n − 2 triangles",
-            "1440°",
-            "144°",
-            "exterior 36°"
+          "type": "multiple_choice",
+          "prompt": "What is the sum of the interior angles of a decagon (10 sides)?",
+          "options": [
+            "1800°",
+            "1260°",
+            "360°",
+            "1440°"
           ],
+          "answer": "1440°",
+          "explanation": "(10 − 2) × 180° = 1440°.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.3.1.1.1"
         }
       ]

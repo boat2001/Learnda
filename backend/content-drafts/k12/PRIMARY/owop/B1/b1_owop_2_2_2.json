@@ -39,7 +39,7 @@
   "generated": {
     "lesson": {
       "title": "Animals Around Us",
-      "description": "Identify domestic and wild animals in your environment and learn how they are useful to people.",
+      "description": "A hen scratches near the house while a bird flies overhead. Ama can watch them, but she should not chase them to make a lesson more exciting.",
       "objectives": [
         "Name animals found in the community.",
         "Sort animals into domestic and wild.",
@@ -47,9 +47,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A hen scratches near the house while a bird flies overhead. Ama can watch them, but she should not chase them to make a lesson more exciting.</p>"
+          ]
+        },
+        {
           "heading": "Domestic and wild animals",
           "paragraphs": [
             "<p><strong>Domestic animals</strong> live with people and are cared for by them: goat, sheep, cow, fowl, duck, dog, cat, pig, donkey, guinea fowl.</p><p><strong>Wild animals</strong> live on their own in forests, grasslands and water: grasscutter, antelope, monkey, elephant, snake, lion, crocodile.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Animals need suitable food, water and places to live. Some live with people and some live in the wild.</p>",
+            "<p>A hen has feathers and a goat has hair; these features help us describe them. Being kind means giving animals space and letting trained or trusted adults handle their care.</p>"
           ]
         },
         {
@@ -62,6 +77,14 @@
           "heading": "Caring for animals",
           "paragraphs": [
             "<p>Abdul feeds his family's goats, gives them water and keeps their pen clean. We should be <strong>kind</strong> to animals and not hurt them.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Watch an animal from a safe distance. Describe how it moves and one feature you notice.</p>",
+            "<p>Use a picture if there is no safe animal to observe.</p>"
           ]
         }
       ],
@@ -253,19 +276,17 @@
           "indicator_code": "B1.2.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two domestic animals and two wild animals. Give one use of a domestic animal.",
-          "options": [],
-          "answer": "E.g. Domestic: goat, dog. Wild: monkey, snake. A dog guards the house.",
-          "explanation": "Marks for correct sorting and a use.",
-          "difficulty": "hard",
-          "keywords": [
-            "domestic",
-            "wild",
-            "goat",
-            "dog",
-            "use"
+          "type": "multiple_choice",
+          "prompt": "Which animal is a domestic animal?",
+          "options": [
+            "Monkey",
+            "Lion",
+            "Dog",
+            "Snake"
           ],
+          "answer": "Dog",
+          "explanation": "Domestic animals live with people. A dog guards the house.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.2.2.1"
         }
       ]
@@ -352,5 +373,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

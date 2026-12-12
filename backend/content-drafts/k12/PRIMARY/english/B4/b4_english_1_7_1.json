@@ -55,7 +55,7 @@
   "generated": {
     "lesson": {
       "title": "Listening Comprehension of Stories",
-      "description": "Listen to narrative texts and make connections with events, recognise moral lessons, use background knowledge, identify the main idea and details, and compare and contrast information.",
+      "description": "Kojo listens to a story and notices a clue that changes his first impression. Hearing the whole account matters before deciding.",
       "objectives": [
         "Connect events in a story to each other and to your own life.",
         "Recognise and discuss the moral lesson of a story.",
@@ -65,9 +65,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo listens to a story and notices a clue that changes his first impression. Hearing the whole account matters before deciding.</p>"
+          ]
+        },
+        {
           "heading": "A story to listen to",
           "paragraphs": [
             "<p><strong>Two Farmers</strong> (read aloud by the teacher)</p><p><em>Mensah and Badu were neighbours in a village near Techiman. When the rains came, Mensah cleared his land quickly, planted maize and weeded it every week. Badu said, 'There is plenty of time,' and spent his days playing draughts under the big tree.</em></p><p><em>By the time Badu planted, the rains were almost over. His maize grew thin and yellow. Mensah's farm was green and full of fat cobs. At harvest, Mensah filled his barn. Badu had only a few small cobs.</em></p><p><em>When the dry season came, Badu's family was hungry. Mensah shared some maize with them and said, 'Next year, let us farm together.' Badu agreed and thanked him. The next year, both barns were full.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Identify characters, main events and the sequence. For an inference, connect clues with relevant knowledge and explain the link.</p>",
+            "<p>A detail you imagine is not part of the story unless the words support it. Listening again can confirm or challenge a first answer.</p>"
           ]
         },
         {
@@ -80,6 +95,13 @@
           "heading": "Main idea, details and comparing",
           "paragraphs": [
             "<p><strong>Main idea</strong>: Planting on time and working hard brings a good harvest; laziness brings hunger.</p><p><strong>Supporting details</strong>: Mensah weeded every week; Badu played draughts; Badu's maize was thin and yellow; Mensah filled his barn.</p><p><strong>Compare and contrast</strong>:</p><table><tr><th></th><th>Mensah</th><th>Badu (at first)</th></tr><tr><td>When he planted</td><td>early, when rains came</td><td>late</td></tr><tr><td>Work habit</td><td>weeded weekly</td><td>played draughts</td></tr><tr><td>Harvest</td><td>full barn</td><td>few small cobs</td></tr><tr><td>Same</td><td colspan='2'>both were neighbours and maize farmers; both had full barns in the end</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can support a listening answer with a story detail. I will revise an interpretation when another part of the text changes the evidence.</p>"
           ]
         }
       ],
@@ -110,11 +132,11 @@
         }
       ],
       "summary_points": [
-        "Link events by cause and effect, and link them to your life.",
-        "Find the moral: what should we learn?",
-        "Use what you already know to understand new ideas.",
-        "Main idea = what the story is mostly about; details support it.",
-        "Compare shows likeness; contrast shows difference."
+        "I will link events by cause and effect, and link them to my life.",
+        "I will find the moral: what should we learn?",
+        "I will use what me already know to understand new ideas.",
+        "I will remember: Main idea = what the story is mostly about. I will remember: details support it.",
+        "I know that compare shows likeness. I will remember: contrast shows difference."
       ],
       "exercises": [
         {
@@ -296,21 +318,17 @@
           "indicator_code": "B4.1.7.1.7"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain how one event in 'Two Farmers' caused another. (b) State the main idea and two supporting details. (c) Compare and contrast Mensah and Badu in two ways each, and state one moral lesson.",
-          "options": [],
-          "answer": "(a) Badu played instead of planting early, so he planted when the rains were ending; as a result his maize was poor and his family went hungry. (b) Main idea: planting on time and working hard brings a good harvest. Details: Mensah weeded every week; Badu played draughts; Mensah filled his barn; Badu had a few small cobs. (c) Compare: both were neighbours and maize farmers; both had full barns in the end. Contrast: Mensah planted early, Badu late; Mensah worked hard, Badu idled; Mensah's harvest was big, Badu's small. Moral: do things at the right time / hard work pays / share and forgive.",
-          "explanation": "Cause-effect, main idea with details, comparison and a moral earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "late",
-            "hungry",
-            "main idea",
-            "weeded",
-            "both",
-            "but",
-            "on time"
+          "type": "multiple_choice",
+          "prompt": "In the story 'Two Farmers', why was Badu's harvest poor?",
+          "options": [
+            "He planted too early, before the rains had started.",
+            "His neighbour Mensah took some of his maize seeds.",
+            "He played instead of planting early, so he planted late.",
+            "Animals came at night and ate all his young maize."
           ],
+          "answer": "He played instead of planting early, so he planted late.",
+          "explanation": "Badu played draughts while others planted. He planted as the rains were ending, so his maize was poor.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.7.1.7"
         }
       ]
@@ -415,5 +433,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Understanding Passages: Listening and Reading",
-      "description": "Answer questions on a Twi passage the teacher reads aloud and on one you read yourself.",
+      "description": "Esi hears one passage read aloud and reads another with support. Both tasks ask her to build meaning from connected ideas.",
       "objectives": [
         "Listen to a Twi passage and answer questions.",
         "Read a Twi passage yourself and answer questions.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi hears one passage read aloud and reads another with support. Both tasks ask her to build meaning from connected ideas.</p>"
+          ]
+        },
+        {
           "heading": "Passage 1 (teacher reads): Yɛn Sukuu Turo",
           "paragraphs": [
             "<p><em>Yɛn sukuu wɔ turo kɛseɛ bi. Yɛdua ntomato, nkruma ne mako wɔ mu. Ɛdwoada biara, B3 mmofra gu so nsuo. Afe yi, yɛtwaa nnɔbaeɛ pii na yɛtɔn bi de sika no tɔɔ nhoma maa nhomakorabea no.</em></p><p>(Our school has a big garden. We plant tomatoes, okra and pepper in it. Every Monday, the B3 children water it. This year we harvested many crops and sold some, and used the money to buy books for the library.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Identify who, where and the main action. In the school garden account, link the harvest and sale to buying library books.</p>",
+            "<p>Separate what the passage states from what you imagine. Listening again or rereading can reveal a missed link.</p>",
+            "<p>A summary should keep the important chain of events.</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "Finding answers",
           "paragraphs": [
             "<p>Read the question, find the key word, then look for it in the passage.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can support an answer with a passage detail. I will ask to hear or read a difficult part again instead of guessing.</p>"
           ]
         }
       ],
@@ -101,10 +124,10 @@
         }
       ],
       "summary_points": [
-        "The school garden grows tomatoes, okra and pepper.",
-        "The garden money bought library books.",
-        "The mouse escaped the cat by running into its hole.",
-        "Look back at the text to find answers."
+        "I know that the school garden grows tomatoes, okra and pepper.",
+        "I know that the garden money bought library books.",
+        "I know that the mouse escaped the cat by running into its hole.",
+        "I will look back at the text to find answers."
       ],
       "exercises": [
         {
@@ -271,16 +294,17 @@
           "indicator_code": "B3.2.6.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "What lesson did the mouse learn? Answer using the passage.",
-          "options": [],
-          "answer": "The mouse learnt to be careful: it now looks around before it comes out of its hole.",
-          "explanation": "Lesson from text.",
-          "difficulty": "hard",
-          "keywords": [
-            "careful",
-            "looks"
+          "type": "multiple_choice",
+          "prompt": "What lesson did the mouse learn?",
+          "options": [
+            "To be careful and look around first",
+            "To sleep all day in its hole",
+            "To steal food from the kitchen",
+            "To run away from its friends"
           ],
+          "answer": "To be careful and look around first",
+          "explanation": "It now looks around before it comes out of its hole.",
+          "difficulty": "hard",
           "indicator_code": "B3.2.6.1.2"
         }
       ]
@@ -376,5 +400,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Evapotranspiration",
-      "description": "Learn how water moves from land and plants into the air through evaporation from soil and water surfaces and transpiration from leaves, and demonstrate it with simple experiments.",
+      "description": "Kojo sees a wet surface dry and learns that plants also release water vapour. Two processes contribute to water returning to the air.",
       "objectives": [
         "Explain evaporation and transpiration.",
         "Explain evapotranspiration as the two processes together.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees a wet surface dry and learns that plants also release water vapour. Two processes contribute to water returning to the air.</p>"
+          ]
+        },
+        {
           "heading": "Evaporation and transpiration",
           "paragraphs": [
             "<p><strong>Evaporation</strong> is when liquid water turns into water vapour. Wet clothes dry on the line; puddles disappear after rain; water evaporates from rivers and the soil.</p><p><strong>Transpiration</strong> is the loss of water vapour from plants, mainly through tiny holes called <strong>stomata</strong> on the underside of leaves. Roots take up water, it travels up the stem, and some escapes from the leaves.</p><p><strong>Evapotranspiration</strong> = evaporation from soil and water surfaces + transpiration from plants. It is an important part of the water cycle.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Evaporation changes liquid water into vapour from surfaces. Transpiration releases water vapour from plants, mainly through leaves.</p>",
+            "<p>Evapotranspiration combines these contributions. Conditions such as warmth, air movement and humidity affect rates.</p>",
+            "<p>A demonstration must be interpreted carefully; droplets on a cover alone do not prove every possible source of water.</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "What speeds it up?",
           "paragraphs": [
             "<table><tr><th>Factor</th><th>Effect</th></tr><tr><td>Heat / sunshine</td><td>More heat → faster evapotranspiration</td></tr><tr><td>Wind</td><td>Moving air carries vapour away → faster</td></tr><tr><td>Dry air (low humidity), e.g. harmattan</td><td>Faster</td></tr><tr><td>More leaves</td><td>More transpiration</td></tr><tr><td>Damp, still air</td><td>Slower</td></tr></table><p>Why it matters: forests return lots of water vapour to the air, helping clouds and rain form. Cutting down trees can reduce rainfall in an area.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain the two parts of evapotranspiration. I will use controlled observations and avoid claiming more than the model shows.</p>"
           ]
         }
       ],
@@ -101,11 +124,11 @@
         }
       ],
       "summary_points": [
-        "Evaporation: water to vapour from soil, rivers and wet surfaces.",
-        "Transpiration: water vapour escaping from leaves through stomata.",
-        "Evapotranspiration is both together.",
-        "A bag over leaves collects droplets, showing transpiration.",
-        "Heat, wind and dry air increase evapotranspiration."
+        "I will remember: Evaporation: water to vapour from soil, rivers and wet surfaces.",
+        "I will remember: Transpiration: water vapour escaping from leaves through stomata.",
+        "I will remember: Evapotranspiration is both together.",
+        "I know that a bag over leaves collects droplets, showing transpiration.",
+        "I know that heat, wind and dry air increase evapotranspiration."
       ],
       "exercises": [
         {
@@ -287,21 +310,17 @@
           "indicator_code": "B4.2.1.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain the terms evaporation, transpiration and evapotranspiration. (b) Describe an experiment to show that plants lose water through their leaves, including a control. (c) Give three conditions that increase evapotranspiration and explain why forests are important for rain.",
-          "options": [],
-          "answer": "(a) Evaporation – liquid water turning to vapour from soil, water bodies and wet surfaces; transpiration – water vapour lost from leaves through stomata; evapotranspiration – both together. (b) Tie a clear dry polythene bag over a leafy branch and another over a leafless branch; leave in sunlight for 1–2 hours; droplets form in the leafy bag but little or none in the control, showing water came from the leaves. (c) Heat/sunshine, wind, dry air (also more leaves). Forests release large amounts of water vapour by transpiration, which forms clouds and rain.",
-          "explanation": "Clear definitions, a controlled experiment and correct factors earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "vapour",
-            "stomata",
-            "polythene bag",
-            "control",
-            "droplets",
-            "wind",
-            "clouds"
+          "type": "multiple_choice",
+          "prompt": "A clear bag is tied over a leafy branch and another over a leafless branch, in sunlight. Water drops form only in the first bag. What does this show?",
+          "options": [
+            "Plants take in water through their leaves.",
+            "Plants lose water through their leaves.",
+            "The sun makes water out of the air.",
+            "Branches without leaves hold more water."
           ],
+          "answer": "Plants lose water through their leaves.",
+          "explanation": "The water came from the leaves. This loss of water vapour from leaves is called transpiration. The leafless branch is the control.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.1.3.1"
         }
       ]
@@ -406,5 +425,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

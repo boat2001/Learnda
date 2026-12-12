@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Kinds of Weather",
-      "description": "Weather is what the sky and air are like each day. Learn to describe sunny, rainy, cloudy, windy and harmattan weather and what we do in each.",
+      "description": "Ama has a hat ready, but sees clouds gathering. Weather can change, so she looks again before going out with her carer.",
       "objectives": [
         "Name different kinds of weather.",
         "Describe what each kind of weather is like.",
@@ -51,9 +51,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama has a hat ready, but sees clouds gathering. Weather can change, so she looks again before going out with her carer.</p>"
+          ]
+        },
+        {
           "heading": "What is weather?",
           "paragraphs": [
             "<p><strong>Weather</strong> is what the air and sky are like at a place on a particular day. It can change from morning to evening!</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Sunny tells us there is bright sunshine. Cloudy tells us clouds cover much of the sky.</p>",
+            "<p>Rainy tells us rain is falling. Windy tells us air is moving strongly enough to notice.</p>",
+            "<p>More than one word may fit: a day can be cloudy and windy. Describe what is happening now.</p>"
           ]
         },
         {
@@ -66,6 +82,14 @@
           "heading": "Weather and us",
           "paragraphs": [
             "<p>On a <strong>sunny</strong> day Kwesi wears a light shirt and drinks plenty of water. On a <strong>rainy</strong> day he uses an umbrella or raincoat. During <strong>harmattan</strong> he wears a sweater in the morning and puts shea butter on his skin and lips. Farmers plant when the rains come.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>From a safe place, draw a weather symbol. Choose suitable clothes with a grown-up.</p>",
+            "<p>Keep away from floodwater and stay safely indoors during a storm.</p>"
           ]
         }
       ],
@@ -257,18 +281,17 @@
           "indicator_code": "B1.2.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Describe today's weather and say what you should wear.",
-          "options": [],
-          "answer": "E.g. Today is sunny and hot. I should wear light clothes and a hat, and drink water.",
-          "explanation": "Marks for describing the weather and suitable clothing.",
-          "difficulty": "hard",
-          "keywords": [
-            "sunny",
-            "rainy",
-            "cloudy",
-            "wear"
+          "type": "multiple_choice",
+          "prompt": "Today is sunny and hot. What should you wear?",
+          "options": [
+            "A thick jumper",
+            "A raincoat",
+            "Light clothes and a hat",
+            "Heavy boots"
           ],
+          "answer": "Light clothes and a hat",
+          "explanation": "Light clothes keep us cool on a hot day. Drink water too.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.1.2.1"
         }
       ]
@@ -355,5 +378,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

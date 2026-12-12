@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Why We Need Standard Units",
-      "description": "See why measuring with hand spans can give different answers, and why we use standard units such as the metre and centimetre.",
+      "description": "Esi says the desk is 8 hand spans long. Her teacher gets 6. Nobody moved the desk! Their hands are different sizes.",
       "objectives": [
         "Explain why people get different results with hand spans.",
         "Name the metre and centimetre as standard units of length.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi says the desk is 8 hand spans long. Her teacher gets 6.</p>",
+            "<p>Nobody moved the desk! Their hands are different sizes.</p>"
+          ]
+        },
+        {
           "heading": "Different hands, different answers",
           "paragraphs": [
             "<p>Teacher measures the board: 10 spans. Kofi measures it: 15 spans. The board did not change. Their <strong>hands are different sizes</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A measurement needs both a number and a unit. Different hand spans give different counts.</p>",
+            "<p>A standard unit, such as a centimetre, has an agreed size. With a ruler, start at the zero mark, not automatically at the plastic edge.</p>",
+            "<p>Read where the object ends and include centimetres in your answer.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Using a ruler",
           "paragraphs": [
             "<p>Put the 0 mark at one end of the object. Read the number at the other end.</p><p>A pencil from 0 to 15 is <strong>15 cm</strong> long. Everyone who measures it gets 15 cm.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Compare equal paper units with a ruler’s units. Explain why shared units make measurements easier to compare.</p>",
+            "<p>Ask for help lining up the ruler accurately.</p>"
           ]
         }
       ],
@@ -92,10 +117,10 @@
         }
       ],
       "summary_points": [
-        "Body units differ from person to person.",
-        "Standard units are the same everywhere.",
-        "Use cm for short things and m for long things.",
-        "Start measuring from 0 on a ruler."
+        "I will remember: Body units differ from person to person.",
+        "I will remember: Standard units are the same everywhere.",
+        "I will use cm for short things and m for long things.",
+        "I will start measuring from 0 on a ruler."
       ],
       "exercises": [
         {
@@ -275,17 +300,17 @@
           "indicator_code": "B2.3.3.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Explain why a carpenter making a door should use a tape measure instead of hand spans.",
-          "options": [],
-          "answer": "Hand spans differ between people, so measurements would not match. A tape measure uses standard units, so the door will fit the frame.",
-          "explanation": "Standard units are the same for everyone.",
-          "difficulty": "hard",
-          "keywords": [
-            "standard",
-            "same",
-            "fit"
+          "type": "multiple_choice",
+          "prompt": "Why should a carpenter use a tape measure, not hand spans?",
+          "options": [
+            "Hand spans are too heavy",
+            "Hand spans differ between people",
+            "Tape measures are prettier",
+            "Hands get dirty"
           ],
+          "answer": "Hand spans differ between people",
+          "explanation": "A tape measure uses standard units, so the door will fit.",
+          "difficulty": "hard",
           "indicator_code": "B2.3.3.2.1"
         }
       ]
@@ -381,5 +406,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

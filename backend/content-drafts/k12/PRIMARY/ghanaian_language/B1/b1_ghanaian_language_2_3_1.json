@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Hearing Sounds and Rhymes in Twi Words",
-      "description": "Listen for the first and last sounds in short Twi words, and find and make Twi words that rhyme.",
+      "description": "Kojo hears the start of papa and the start of maame. Their first sounds differ. Our ears can notice parts of words before we write them.",
       "objectives": [
         "Hear the first sound of a short Twi word.",
         "Hear the last sound of a short Twi word.",
@@ -60,9 +60,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo hears the start of papa and the start of maame. Their first sounds differ.</p>",
+            "<p>Our ears can notice parts of words before we write them.</p>"
+          ]
+        },
+        {
           "heading": "First sounds",
           "paragraphs": [
             "<p>Say each word slowly and listen to the start:</p><ul><li><em>papa</em> (father) begins with <strong>p</strong></li><li><em>maame</em> (mother) begins with <strong>m</strong></li><li><em>sika</em> (money) begins with <strong>s</strong></li><li><em>dua</em> (tree) begins with <strong>d</strong></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A helper says papa slowly. Listen for its first sound, /p/.</p>",
+            "<p>Then hear maame and its first sound, /m/. First sound means the sound you hear at the beginning, not the whole first syllable.</p>",
+            "<p>Try listening before looking at the letters. Use your teacher’s spoken model so pronunciation stays clear.</p>"
           ]
         },
         {
@@ -75,6 +92,14 @@
           "heading": "Rhyming words",
           "paragraphs": [
             "<p>Words <strong>rhyme</strong> when they end with the same sound.</p><ul><li><em>kɔ</em> (go) – <em>dɔ</em> (love)</li><li><em>ba</em> (come) – <em>da</em> (sleep)</li><li><em>dua</em> (tree) – <em>bua</em> (answer)</li><li><em>kuruwa</em> (cup) – <em>ketewa</em> (small)</li></ul><p>Make your own: change the first sound and keep the end.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Listen to 2 taught words. Say whether their starts sound the same or different.</p>",
+            "<p>Repeat with help; this is sound practice rather than a speed game.</p>"
           ]
         }
       ],
@@ -271,17 +296,17 @@
           "indicator_code": "B1.2.3.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write two Twi words that rhyme and say why they rhyme.",
-          "options": [],
-          "answer": "Kɔ and dɔ rhyme because both end with the sound ɔ.",
-          "explanation": "A rhyming pair and the shared ending.",
-          "difficulty": "hard",
-          "keywords": [
-            "kɔ",
+          "type": "multiple_choice",
+          "prompt": "Which word rhymes with “kɔ”?",
+          "options": [
+            "ka",
             "dɔ",
-            "end"
+            "di",
+            "bu"
           ],
+          "answer": "dɔ",
+          "explanation": "Kɔ and dɔ both end with the sound ɔ.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.3.1.2"
         }
       ]
@@ -377,5 +402,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

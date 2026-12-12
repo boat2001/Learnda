@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Writing Sentences on a Topic (Drafting)",
-      "description": "Turn your plan into a first draft by writing your ideas as simple, complete sentences that stay on the topic.",
+      "description": "Kojo has a plan but no paragraph yet. Drafting turns those notes into sentences that a reader can follow.",
       "objectives": [
         "Turn plan notes into complete sentences.",
         "Write a first draft that stays on the topic.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo has a plan but no paragraph yet. Drafting turns those notes into sentences that a reader can follow.</p>"
+          ]
+        },
+        {
           "heading": "From notes to sentences",
           "paragraphs": [
             "<table><tr><th>Plan note</th><th>Sentence</th></tr><tr><td>Afua, 8 years</td><td>My name is Afua and I am eight years old.</td></tr><tr><td>live in Koforidua</td><td>I live in Koforidua with my family.</td></tr><tr><td>tall, short hair</td><td>I am tall and I have short hair.</td></tr><tr><td>like singing</td><td>I love singing in the church choir.</td></tr><tr><td>dream: nurse</td><td>When I grow up, I want to be a nurse.</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Take the first planned point and write a complete sentence. Add a connected detail, then move to the next point.</p>",
+            "<p>Do not stop after every word to make the page perfect. Mark an uncertain spelling and ask later.</p>",
+            "<p>A draft is a working version that can be improved.</p>"
           ]
         },
         {
@@ -70,6 +86,13 @@
           "heading": "The draft",
           "paragraphs": [
             "<p><em>My name is Afua and I am eight years old. I live in Koforidua with my family. I am tall and I have short hair. I have two brothers called Kojo and Yaw. I love singing in the church choir and eating jollof rice. When I grow up, I want to be a nurse because I like helping sick people.</em></p><p>A draft is a first try. It's fine if it has small mistakes – you will revise and proofread later.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can turn notes into connected sentences. I will keep the main idea clear while leaving time to revise.</p>"
           ]
         }
       ],
@@ -92,10 +115,10 @@
         }
       ],
       "summary_points": [
-        "Turn each plan note into a full sentence.",
-        "Every sentence needs a subject and a verb.",
-        "Stay on the topic.",
-        "A draft is a first try; you will improve it later."
+        "I will turn each plan note into a full sentence.",
+        "I know that every sentence needs a subject and a verb.",
+        "I will stay on the topic.",
+        "I know that a draft is a first try. I will improve it later."
       ],
       "exercises": [
         {
@@ -249,18 +272,17 @@
           "indicator_code": "B3.4.9.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Use your plan for 'My School' to write four sentences.",
-          "options": [],
-          "answer": "E.g. My school is Adenta Basic School. It has eight classrooms and a library. My teacher is Mr Ofori. I like the school because I learn new things every day.",
-          "explanation": "Marks for four complete, on-topic sentences.",
-          "difficulty": "hard",
-          "keywords": [
-            "school",
-            "sentence",
-            "capital",
-            "full stop"
+          "type": "multiple_choice",
+          "prompt": "Which sentence fits a piece on 'My School'?",
+          "options": [
+            "My father has a big farm.",
+            "Goats eat grass in the field.",
+            "I like waakye for lunch.",
+            "It has eight classrooms and a library."
           ],
+          "answer": "It has eight classrooms and a library.",
+          "explanation": "Every sentence should be about the topic.",
+          "difficulty": "hard",
           "indicator_code": "B3.4.9.2.1"
         }
       ]
@@ -347,5 +369,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Where Living Things Live",
-      "description": "Learn that living things live on land, in water and in the air, and name animals and plants found in each place.",
+      "description": "Kojo sees a bird near a tree and a fish in a picture of a pond. They need different kinds of places to live. Let us match a living thing to its home.",
       "objectives": [
         "Name three places where living things live.",
         "Give examples of animals that live on land, in water and in the air.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees a bird near a tree and a fish in a picture of a pond. They need different kinds of places to live.</p>",
+            "<p>Let us match a living thing to its home.</p>"
+          ]
+        },
+        {
           "heading": "On land",
           "paragraphs": [
             "<p>Many living things live on <strong>land</strong>: goats, dogs, snails, ants, lizards, trees and grass.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A habitat is a place where a living thing lives and gets what it needs. A fish’s habitat includes water.</p>",
+            "<p>A tree gives some birds places to rest or nest. A home must suit the animal or plant.</p>",
+            "<p>We do not move a wild creature just to test where it can live.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "In the air",
           "paragraphs": [
             "<p>Birds, bats, butterflies and bees fly in the <strong>air</strong>. But they rest and make nests on land, in trees or on buildings.</p><p>The place where a living thing lives is its <strong>home</strong> or <strong>habitat</strong>. It gives food, water and shelter.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw a familiar living thing and a place that suits it. Add one thing it needs there, such as food, water or shelter.</p>",
+            "<p>Observe animals from a safe distance.</p>"
           ]
         }
       ],
@@ -281,17 +306,17 @@
           "indicator_code": "B1.3.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name one animal that lives on land, one that lives in water and one that flies in the air.",
-          "options": [],
-          "answer": "Land: goat. Water: fish. Air: bird.",
-          "explanation": "One each.",
-          "difficulty": "hard",
-          "keywords": [
-            "land",
-            "water",
-            "air"
+          "type": "multiple_choice",
+          "prompt": "Which animal lives in water?",
+          "options": [
+            "Fish",
+            "Goat",
+            "Bird",
+            "Dog"
           ],
+          "answer": "Fish",
+          "explanation": "Fish live in water, goats on land, birds fly in the air.",
+          "difficulty": "hard",
           "indicator_code": "B1.3.2.1.1"
         }
       ]
@@ -387,5 +412,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

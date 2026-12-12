@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Equal Sets and the Equals Sign",
-      "description": "Solve small story problems by joining, taking away and comparing groups up to 20, and learn that the equals sign means both sides have the same amount.",
+      "description": "Kojo and Ama each need a plate of fruit. Kojo has 3 pieces. Ama has 2. Their plates do not yet have the same number. Let us help them make equal groups.",
       "objectives": [
         "Solve story problems up to 20 using objects and pictures.",
         "Explain that = means “the same amount as”.",
@@ -54,9 +54,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo and Ama each need a plate of fruit. Kojo has 3 pieces.</p>",
+            "<p>Ama has 2. Their plates do not yet have the same number.</p>",
+            "<p>Let us help them make equal groups.</p>"
+          ]
+        },
+        {
           "heading": "Story problems with objects",
           "paragraphs": [
             "<p>Kwame has 9 toffees. Akosua has 6 toffees. Who has more, and by how many? Line them up in pairs: 6 pairs match and Kwame has 3 extra.</p><p>Kwame has <strong>3 more</strong>. 9 − 6 = 3. This is <em>comparing</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Draw 3 circles in one row and 3 in another. Pair each top circle with one below.</p>",
+            "<p>None is left without a partner, so the groups are equal. The sign = means the amounts on both sides are the same.</p>",
+            "<p>In 2 + 1 = 3, the left side makes 3 and the right side shows 3 too.</p>"
           ]
         },
         {
@@ -75,6 +93,14 @@
           "heading": "Making a story for a number sentence",
           "paragraphs": [
             "<p>Number sentence: <strong>14 − 4 = 10</strong>.</p><p>Story: “Mama Efua had 14 loaves of bread. She sold 4. Now she has 10 loaves.”</p><p>Number sentence: <strong>8 + 7 = 15</strong>. Story: “8 boys and 7 girls are playing ampe. 15 children are playing.”</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Give Ama one more pretend piece of fruit. Now each plate has 3.</p>",
+            "<p>Move the pieces farther apart: there are still 3 on each plate. The space a group takes up does not change its number.</p>"
           ]
         }
       ],
@@ -271,17 +297,17 @@
           "indicator_code": "B1.1.2.2.3"
         },
         {
-          "type": "theory",
-          "prompt": "Write a short story for the number sentence 5 + 9 = 14.",
-          "options": [],
-          "answer": "Example: Kojo had 5 sweets and his aunt gave him 9 more. Now he has 14 sweets.",
-          "explanation": "A joining story with 5 and 9 making 14.",
-          "difficulty": "hard",
-          "keywords": [
-            "5",
-            "9",
-            "14"
+          "type": "multiple_choice",
+          "prompt": "Which story matches 5 + 9 = 14?",
+          "options": [
+            "Kojo had 14 sweets and ate 9. Now he has 5.",
+            "Kojo had 5 sweets and got 9 more. Now he has 14.",
+            "Kojo had 5 sweets and ate 9 of them.",
+            "Kojo had 9 sweets and gave away 5."
           ],
+          "answer": "Kojo had 5 sweets and got 9 more. Now he has 14.",
+          "explanation": "Adding means getting more: 5 + 9 = 14.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.2.3"
         },
         {
@@ -387,5 +413,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

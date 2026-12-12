@@ -291,26 +291,17 @@
           "indicator_code": "JHS2.3.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Draw (describe) the basic data communication model and explain each component using the example of sending a WhatsApp photo. (b) Explain simplex, half-duplex and full-duplex transmission with an example each. (c) Distinguish between the internet and the World Wide Web. (d) Explain what an IP address is, compare IPv4 and IPv6, and explain the role of DNS.",
-          "options": [],
-          "answer": "(a) Message – the photo; sender – your phone; transmission medium – Wi-Fi/mobile radio signals and network cables/fibre; receiver – your friend's phone; protocol – rules such as TCP/IP governing how data is packaged and delivered. (b) Simplex – one direction only, e.g. TV/radio broadcast or keyboard input; half-duplex – both directions but one at a time, e.g. walkie-talkie; full-duplex – both directions simultaneously, e.g. phone or video call. (c) The internet is the global network of interconnected networks (the infrastructure); the WWW is a service on the internet consisting of linked web pages viewed in browsers using HTTP/HTTPS. Email and video calls use the internet but are not the web. (d) An IP address is a unique number that identifies a device so data can reach it. IPv4: 32-bit, four numbers 0–255 (e.g. 192.168.1.10), about 4.3 billion addresses, running out. IPv6: 128-bit, hexadecimal groups with colons, vastly more addresses. DNS translates human-friendly domain names (e.g. www.ghana.gov.gh) into IP addresses.",
-          "explanation": "Accurate model, modes, distinctions and addressing.",
-          "difficulty": "hard",
-          "keywords": [
-            "message",
-            "sender",
-            "receiver",
-            "medium",
-            "protocol",
-            "simplex",
-            "half-duplex",
-            "full-duplex",
-            "internet vs web",
-            "IPv4 32-bit",
-            "IPv6 128-bit",
-            "DNS"
+          "type": "multiple_choice",
+          "prompt": "Which transmission mode is a walkie-talkie?",
+          "options": [
+            "Simplex",
+            "Half-duplex",
+            "Full-duplex",
+            "Broadcast only"
           ],
+          "answer": "Half-duplex",
+          "explanation": "Both can talk, but not at the same time. A phone call is full-duplex; radio broadcast is simplex.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.3.1.1.2"
         }
       ]

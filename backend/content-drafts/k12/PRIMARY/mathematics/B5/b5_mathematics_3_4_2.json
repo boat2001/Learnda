@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Reflection of 2-D Shapes",
-      "description": "Recognise the image of a 2-D shape after a single reflection in a mirror line, and draw reflections on a grid using vertical and horizontal mirror lines.",
+      "description": "Esi draws half a butterfly beside a vertical mirror line. “The other wing should match, but it must face the other way,” she says. Reflection gives us a careful way to place it.",
       "objectives": [
         "Explain what a reflection is.",
         "Identify the correct image of a shape after a reflection.",
@@ -60,9 +60,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi draws half a butterfly beside a vertical mirror line. “The other wing should match, but it must face the other way,” she says.</p>",
+            "<p>Reflection gives us a careful way to place it.</p>"
+          ]
+        },
+        {
           "heading": "What is a reflection?",
           "paragraphs": [
             "<p>A <strong>reflection</strong> flips a shape over a line called the <strong>mirror line</strong>. The new shape is the <strong>image</strong>.</p><p>In a reflection:</p><ul><li>the image is the <em>same size and shape</em> as the original;</li><li>each point of the image is the <em>same distance</em> from the mirror line as the original point, but on the other side;</li><li>the image is <em>reversed</em> (back to front) – like the word AMBULANCE written backwards on the front of an ambulance so drivers read it in their mirrors.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Choose a corner 2 squares left of the vertical line. Its image goes 2 squares right, directly across the line.</p>",
+            "<p>Repeat for each corner and join matching points in order. A point on the mirror line stays where it is.</p>",
+            "<p>For a horizontal line, count straight up or down instead. Matching points lie on opposite sides at equal perpendicular distances: the shortest distances to the line.</p>",
+            "<p>The image keeps the original size and shape; it is flipped rather than merely slid.</p>"
           ]
         },
         {
@@ -74,7 +92,15 @@
         {
           "heading": "Identifying images",
           "paragraphs": [
-            "<p>To decide whether a shape is a reflection of another:</p><ul><li>Check it is the same size and shape.</li><li>Check it is flipped (reversed), not just slid or turned.</li><li>Check matching points are the same distance from the line.</li></ul><p>Example: the letter <strong>F</strong> reflected in a vertical line looks like a backwards F. Reflected in a horizontal line, it looks like an upside-down F (the arms point down-right instead of up-right).</p><p>Shapes with a line of symmetry along the mirror line look unchanged, e.g. the letter A in a vertical line through its middle.</p>"
+            "<p>To decide whether a shape is a reflection of another:</p><ul><li>Check it is the same size and shape.</li><li>Check it is flipped (reversed), not just slid or turned.</li><li>Check matching points are the same distance from the line.</li></ul><p>Example: the letter <strong>F</strong> reflected in a vertical line looks like a backwards F. Reflected in a horizontal line, it looks like an upside-down F (the top and bottom positions reverse while the arms still extend to the right).</p><p>Shapes with a line of symmetry along the mirror line look unchanged, e.g. the letter A in a vertical line through its middle.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can fold a paper model along the mirror line to check whether matching points meet. I will not judge a reflection only by whether it looks similar.</p>",
+            "<p>Checking every corner helps me find a wing that is accidentally one square too far away.</p>"
           ]
         }
       ],
@@ -101,11 +127,11 @@
         }
       ],
       "summary_points": [
-        "A reflection flips a shape over a mirror line.",
-        "The image is the same size and shape but reversed.",
-        "Each image point is the same distance from the line as its original.",
-        "Vertical line: points move left/right. Horizontal line: points move up/down.",
-        "Check size, flip and distances to identify a reflection."
+        "I know that a reflection flips a shape over a mirror line.",
+        "I know that the image is the same size and shape but reversed.",
+        "I know that each image point is the same distance from the line as its original.",
+        "I will remember: Vertical line: points move left/right. I will remember: Horizontal line: points move up/down.",
+        "I will check size, flip and distances to identify a reflection."
       ],
       "exercises": [
         {
@@ -287,20 +313,17 @@
           "indicator_code": "B5.3.4.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) List three things that stay the same and one thing that changes when a shape is reflected. (b) Describe the steps to reflect a triangle in a horizontal mirror line on squared paper. (c) Explain how you can tell whether shape Q is a reflection of shape P.",
-          "options": [],
-          "answer": "(a) Same: size, shape, distances of points from the mirror line (also angles and side lengths). Changes: it is reversed/flipped (orientation). (b) For each corner, count squares straight up or down to the line; count the same number on the other side; mark the image point; join the image points in the same order. (c) Check Q is the same size and shape as P, that it is flipped (not just slid or turned), and that each pair of matching points is the same distance from the mirror line.",
-          "explanation": "Correct properties, clear steps and a valid test earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "same size",
-            "reversed",
-            "distance",
-            "count squares",
-            "join",
-            "flipped"
+          "type": "multiple_choice",
+          "prompt": "When a shape is reflected in a mirror line, what changes?",
+          "options": [
+            "Its size gets bigger or smaller.",
+            "Its angles change to new sizes.",
+            "It is flipped, so it faces the other way.",
+            "Its sides become longer."
           ],
+          "answer": "It is flipped, so it faces the other way.",
+          "explanation": "A reflection keeps the size, shape, sides and angles the same. Only the orientation is flipped.",
+          "difficulty": "hard",
           "indicator_code": "B5.3.4.2.2"
         }
       ]
@@ -405,5 +428,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

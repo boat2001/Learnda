@@ -44,7 +44,7 @@
   "generated": {
     "lesson": {
       "title": "Asking and Answering Questions",
-      "description": "Ask and answer Yes/No questions and Wh-questions (who, what, where, when, why) with the right sounds, letting your voice go up or down.",
+      "description": "Ama wants to find her pencil. \"Where is my pencil?\" gives Kojo a clear way to help. Different question words ask for different kinds of answers.",
       "objectives": [
         "Ask and answer Yes/No questions clearly.",
         "Make your voice go up at the end of a Yes/No question.",
@@ -53,9 +53,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama wants to find her pencil. \"Where is my pencil?\"</p>",
+            "<p>gives Kojo a clear way to help. Different question words ask for different kinds of answers.</p>"
+          ]
+        },
+        {
           "heading": "Yes/No questions",
           "paragraphs": [
             "<p>These questions are answered with <strong>yes</strong> or <strong>no</strong>. They often start with <em>Is, Are, Do, Does, Can</em>.</p><ul><li><em>Is this your bag? ↗</em> – <em>Yes, it is.</em></li><li><em>Do you like milk? ↗</em> – <em>No, I don't.</em></li><li><em>Can you swim? ↗</em> – <em>Yes, I can.</em></li></ul><p>Your voice goes <strong>up</strong> (↗) at the end of a Yes/No question.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Who asks about a person: \"Who has the book?\" Esi.</p>",
+            "<p>Where asks about a place: \"Where is the book?\" On the table.</p>",
+            "<p>What asks about a thing or action: \"What is Esi holding?\" A book.</p>",
+            "<p>Listen for the first word before you choose your answer.</p>"
           ]
         },
         {
@@ -68,6 +86,14 @@
           "heading": "Speaking clearly",
           "paragraphs": [
             "<p>Say each word clearly. Look at the person. Answer with a full sentence: not just <em>\"Cape Coast\"</em> but <em>\"I live in Cape Coast.\"</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use a toy and a book to practise who, what and where. Answer with a word or a short sentence.</p>",
+            "<p>Then swap and ask your own clear question.</p>"
           ]
         }
       ],
@@ -249,19 +275,17 @@
           "indicator_code": "B1.1.8.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write one Yes/No question and one Wh-question you could ask a new classmate.",
-          "options": [],
-          "answer": "E.g. Do you like football? What is your name?",
-          "explanation": "One mark for each correct question.",
-          "difficulty": "hard",
-          "keywords": [
-            "do",
-            "is",
-            "what",
-            "where",
-            "who"
+          "type": "multiple_choice",
+          "prompt": "Which is a Wh-question?",
+          "options": [
+            "Do you like football?",
+            "Are you seven?",
+            "What is your name?",
+            "Is this your bag?"
           ],
+          "answer": "What is your name?",
+          "explanation": "Wh-questions start with what, where, who, when or why. The others are Yes/No questions.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.8.1.2"
         }
       ]
@@ -348,5 +372,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

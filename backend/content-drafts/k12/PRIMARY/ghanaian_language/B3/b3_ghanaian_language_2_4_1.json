@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Decoding Words and Compound Words",
-      "description": "Use your knowledge of Twi letters and sounds to read new words, including compound words.",
+      "description": "Esi meets a long word naming a place. Looking for taught parts can make decoding more manageable.",
       "objectives": [
         "Read new Twi words sound by sound.",
         "Treat Twi digraphs as one sound while decoding.",
@@ -60,9 +60,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi meets a long word naming a place. Looking for taught parts can make decoding more manageable.</p>"
+          ]
+        },
+        {
           "heading": "Sound by sound",
           "paragraphs": [
             "<p>Look at each letter, say its sound, then blend:</p><p>n-k-a-t-i-e → <strong>nkatie</strong> (groundnuts)<br>k-ɔ-k-ɔ-ɔ → <strong>kɔkɔɔ</strong> (red)<br>ny-a-n-s-a → <strong>nyansa</strong> (wisdom)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The lesson links ayaresa and bea in ayaresabea. Hear the whole word from a fluent speaker and study the taught meaning, hospital.</p>",
+            "<p>A part can be a clue, but the full word still needs a checked spelling and pronunciation. After decoding, reread the sentence to connect it to the message.</p>"
           ]
         },
         {
@@ -75,6 +90,13 @@
           "heading": "Compound words",
           "paragraphs": [
             "<p>Split, read each part, then join:</p><p><em>nhoma</em> + <em>korabea</em> → <strong>nhomakorabea</strong> (library)<br><em>ayaresa</em> + <em>bea</em> → <strong>ayaresabea</strong> (hospital)<br><em>agodi</em> + <em>bea</em> → <strong>agodibea</strong> (playground)</p><p><em>-bea</em> means “place”.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use a taught word part as a clue. I will not treat a guessed split as proof of a new word’s meaning.</p>"
           ]
         }
       ],
@@ -101,10 +123,10 @@
         }
       ],
       "summary_points": [
-        "Read new words sound by sound, then blend.",
-        "Digraphs make one sound.",
-        "Split compound words into parts.",
-        "The ending -bea means place."
+        "I will read new words sound by sound, then blend.",
+        "I will remember: Digraphs make one sound.",
+        "I will remember: Split compound words into parts.",
+        "I know that the ending -bea means place."
       ],
       "exercises": [
         {
@@ -271,17 +293,17 @@
           "indicator_code": "B3.2.4.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Decode and explain two compound words ending in -bea.",
-          "options": [],
-          "answer": "Agodibea = agodi + bea (playground). Ayaresabea = ayaresa + bea (hospital).",
-          "explanation": "Two compounds.",
-          "difficulty": "hard",
-          "keywords": [
-            "bea",
-            "agodibea",
-            "ayaresabea"
+          "type": "multiple_choice",
+          "prompt": "What does “agodibea” mean?",
+          "options": [
+            "playground",
+            "hospital",
+            "market",
+            "kitchen"
           ],
+          "answer": "playground",
+          "explanation": "agodi + bea = place for play. ayaresabea = hospital.",
+          "difficulty": "hard",
           "indicator_code": "B3.2.4.1.2"
         }
       ]
@@ -377,5 +399,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

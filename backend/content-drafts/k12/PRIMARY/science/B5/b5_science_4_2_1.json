@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Electric Circuit Components and Their Functions",
-      "description": "Identify components of electric circuits – cells, wires, switches, bulbs, buzzers, fuses, resistors – state their functions, and build and test simple circuits including conductors and insulators.",
+      "description": "Kojo builds a torch model with a cell, wires, a switch and a small lamp. The lamp stays dark until he closes the switch. One gap can interrupt the whole route.",
       "objectives": [
         "Identify the components of an electric circuit.",
         "State the function of each component.",
@@ -56,9 +56,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo builds a torch model with a cell, wires, a switch and a small lamp. The lamp stays dark until he closes the switch.</p>",
+            "<p>One gap can interrupt the whole route.</p>"
+          ]
+        },
+        {
           "heading": "Components and functions",
           "paragraphs": [
             "<table><tr><th>Component</th><th>Function</th></tr><tr><td>Cell / battery</td><td>supplies electrical energy</td></tr><tr><td>Connecting wire</td><td>conducts current between components</td></tr><tr><td>Switch</td><td>opens or closes the circuit</td></tr><tr><td>Bulb / lamp</td><td>gives light</td></tr><tr><td>Buzzer / bell</td><td>gives sound</td></tr><tr><td>Motor</td><td>produces movement</td></tr><tr><td>Fuse</td><td>a thin wire that melts if too much current flows, protecting the circuit and preventing fires</td></tr><tr><td>Resistor</td><td>reduces the current flowing</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A complete circuit gives current a continuous conducting path through the components and back to the cell. The cell supplies energy; the switch opens or closes the path; the lamp transfers electrical energy to light and heat.</p>",
+            "<p>To test a material, a teacher can place an approved sample in a gap and observe whether it completes the circuit. A metal paper clip may conduct; a plastic sample may insulate.</p>",
+            "<p>A lamp not lighting can also mean a loose connection or unsuitable component, so check the setup before blaming the sample.</p>"
           ]
         },
         {
@@ -71,6 +88,14 @@
           "heading": "Conductors and insulators",
           "paragraphs": [
             "<p>Leave a gap in the circuit and place different objects across it.</p><ul><li><strong>Conductors</strong> let current pass – the bulb lights: copper wire, iron nail, aluminium foil, coins, graphite (pencil lead), salty water.</li><li><strong>Insulators</strong> do not – the bulb stays off: plastic, rubber, wood, glass, paper, cloth.</li></ul><p>This is why wires are copper inside (conductor) and plastic outside (insulator), and why electricians wear rubber-soled shoes and use tools with plastic handles.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can trace the full loop with my finger on a circuit drawing and explain each component. I will use only the teacher’s low-voltage kit.</p>",
+            "<p>I will never connect a cell’s terminals directly with wire, test wall sockets or experiment with mains electricity.</p>"
           ]
         }
       ],
@@ -97,11 +122,11 @@
         }
       ],
       "summary_points": [
-        "Cells supply energy; wires carry current; switches control it.",
-        "Bulbs, buzzers and motors change electricity into light, sound and movement.",
-        "Fuses protect against too much current.",
-        "Metals conduct; plastic, rubber, wood and glass insulate.",
-        "More cells → brighter bulb; more bulbs → dimmer bulbs."
+        "I will remember: Cells supply energy. I will remember: wires carry current. I will remember: switches control it.",
+        "I will remember: Bulbs, buzzers and motors change electricity into light, sound and movement.",
+        "I will remember: Fuses protect against too much current.",
+        "I will remember: Metals conduct. I will remember: plastic, rubber, wood and glass insulate.",
+        "I will remember: More cells → brighter bulb. I will remember: more bulbs → dimmer bulbs."
       ],
       "exercises": [
         {
@@ -283,21 +308,17 @@
           "indicator_code": "B5.4.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Name five circuit components and their functions. (b) Describe how to build a circuit with a cell, switch and bulb and explain why the bulb lights. (c) Describe how to use the circuit to sort materials into conductors and insulators, giving two examples of each.",
-          "options": [],
-          "answer": "(a) Cell – energy; wire – carries current; switch – opens/closes; bulb – light; buzzer – sound; motor – movement; fuse – protects from high current; resistor – reduces current. (b) Join the cell's + end to the switch, the switch to the bulb, and the bulb back to the − end; closing the switch makes a complete loop so current flows and the bulb lights. (c) Leave a gap in the circuit, place each material across it; if the bulb lights it is a conductor (copper, iron nail, foil), if not it is an insulator (plastic, rubber, wood).",
-          "explanation": "Correct functions, a working circuit and the test earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "cell",
-            "switch",
-            "fuse",
-            "complete loop",
-            "gap",
-            "conductor",
-            "insulator"
+          "type": "multiple_choice",
+          "prompt": "You test materials in a circuit. Which one is a conductor that lights the bulb?",
+          "options": [
+            "a plastic ruler",
+            "a rubber band",
+            "a wooden stick",
+            "a metal spoon"
           ],
+          "answer": "a metal spoon",
+          "explanation": "Metals conduct electricity, so the bulb lights. Plastic, rubber and wood are insulators.",
+          "difficulty": "hard",
           "indicator_code": "B5.4.2.1.1"
         }
       ]
@@ -402,5 +423,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

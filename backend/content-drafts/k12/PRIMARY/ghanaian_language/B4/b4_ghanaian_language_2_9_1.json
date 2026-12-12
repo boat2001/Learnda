@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Nsɛm Tiawa ne Asɛmti (Summarising and Titles)",
-      "description": "Find the main sentence in a Twi paragraph and give a short, fitting title to a passage.",
+      "description": "Ama wants a title for a short account. The most colourful detail may not represent its main idea.",
       "objectives": [
         "Find the sentence that carries the main idea of a Twi paragraph.",
         "Tell the main sentence apart from the sentences that support it.",
@@ -60,9 +60,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama wants a title for a short account. The most colourful detail may not represent its main idea.</p>"
+          ]
+        },
+        {
           "heading": "Asɛm titiriw kasamu",
           "paragraphs": [
             "<p>Nkyekyɛmu biara wɔ kasamu baako a ɛka asɛm titiriw no. Ɛtaa ba mfitiaseɛ. Kasamu a aka no boa no.</p><p><em><strong>Nnua ho wɔ mfasoɔ pii.</strong> Wɔma yɛn mframa pa. Wɔma yɛn nnuaba. Yɛde wɔn yɛ efie ne nkongua.</em></p><p class=\"note\"><em>English note:</em> Each paragraph has one main (topic) sentence, often the first. The others support it. Here: “Trees are very useful.”</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Read the whole passage and identify its central point. A topic sentence may be stated or the idea may need to be inferred from several sentences.</p>",
+            "<p>Summarise in your own words without adding events. Choose a title that fits the whole account rather than a small detail that appears once.</p>"
           ]
         },
         {
@@ -75,6 +90,13 @@
           "heading": "Asɛmti a ɛfata",
           "paragraphs": [
             "<p>Asɛmti yɛ din tiawa a ɛkyerɛ deɛ asɛm no nyinaa fa ho. Ɛsɛ sɛ ɛyɛ tiawa (nsɛmfua 2–5), ɛfa asɛm no nyinaa ho, na ɛtwetwe kenkanfoɔ.</p><p>Nkyekyɛmu a ɛwɔ atifi hɔ no: <em>Nnua Mfasoɔ</em>.</p><p class=\"note\"><em>English note:</em> A title is short (2–5 words), covers the whole passage and attracts the reader. Example: “The Uses of Trees”.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can identify a main idea and suggest a fitting title. I will check that my summary preserves the original message.</p>"
           ]
         }
       ],
@@ -105,10 +127,10 @@
         }
       ],
       "summary_points": [
-        "Nkyekyɛmu biara wɔ asɛm titiriw kasamu.",
-        "Ɛtaa ba mfitiaseɛ.",
-        "Kasamu foforɔ no boa asɛm titiriw no.",
-        "Asɛmti yɛ tiawa na ɛfa asɛm no nyinaa ho."
+        "I will remember: Nkyekyɛmu biara wɔ asɛm titiriw kasamu.",
+        "I will remember: Ɛtaa ba mfitiaseɛ.",
+        "I will remember: Kasamu foforɔ no boa asɛm titiriw no.",
+        "I will remember: Asɛmti yɛ tiawa na ɛfa asɛm no nyinaa ho."
       ],
       "exercises": [
         {
@@ -260,26 +282,31 @@
           "indicator_code": "B4.2.9.1.2"
         },
         {
-          "type": "short_answer",
-          "prompt": "How many words should a good title usually have? (range)",
-          "options": [],
-          "answer": "2-5",
-          "explanation": "Two to five words.",
+          "type": "multiple_choice",
+          "prompt": "How many words should a good title usually have?",
+          "options": [
+            "2 to 5 words",
+            "10 to 15 words",
+            "one long sentence",
+            "a whole paragraph"
+          ],
+          "answer": "2 to 5 words",
+          "explanation": "Asɛmti pa yɛ tiawa: nsɛmfua 2 kosi 5, te sɛ “Me Sukuu Pa”.",
           "difficulty": "hard",
-          "keywords": [],
           "indicator_code": "B4.2.9.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Kyerɛw nkyekyɛmu tiawa a ɛfa wo sukuu ho (kasamu 3–4), hyɛ asɛm titiriw kasamu nsenseneɛ ase, na ma no asɛmti.",
-          "options": [],
-          "answer": "Asɛmti: Me Sukuu Pa. Me sukuu yɛ fɛ. Ɛwɔ adesuadan pii. Yɛn akyerɛkyerɛfoɔ yɛ adwuma yie.",
-          "explanation": "Paragraph, main sentence, title.",
-          "difficulty": "hard",
-          "keywords": [
-            "asɛmti",
-            "sukuu"
+          "type": "multiple_choice",
+          "prompt": "Asɛmti bɛn na ɛfata nkyekyɛmu a ɛfa wo sukuu ho?",
+          "options": [
+            "Me Maame Afuo",
+            "Ɛnnɛ Wim Tebea",
+            "Me Sukuu Pa",
+            "Me Kraman"
           ],
+          "answer": "Me Sukuu Pa",
+          "explanation": "Asɛmti no kyerɛ deɛ nkyekyɛmu no fa ho: wo sukuu.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.9.1.2"
         }
       ]
@@ -375,5 +402,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -50,7 +50,7 @@
   "generated": {
     "lesson": {
       "title": "Visual Arts: Exploring Ideas from Our Community",
-      "description": "Look around your community for visual artworks – kente, pottery, carvings, beads, baskets and murals – and talk about what they tell us about our people, our surroundings and the issues we face.",
+      "description": "Esi notices bright cloth at the market and a line of roofs along the street. Ideas for pictures can begin in places we already know.",
       "objectives": [
         "Talk about the people of your community and their way of life.",
         "Name visual artworks made or found in your community.",
@@ -58,9 +58,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi notices bright cloth at the market and a line of roofs along the street. Ideas for pictures can begin in places we already know.</p>"
+          ]
+        },
+        {
           "heading": "Our people and their culture",
           "paragraphs": [
             "<p>Every community has a <strong>history</strong> and a <strong>way of life</strong>. Some people are farmers, fishermen, traders, weavers or carvers. They have festivals, foods, clothes and languages. Artworks help us remember and share this culture.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Look closely at one familiar scene. Name a colour, a shape and a line you notice.</p>",
+            "<p>A roof may suggest a triangle; a basket may suggest curved lines. An artist can use these observations in a new picture without copying every detail.</p>",
+            "<p>Looking comes before choosing what to make.</p>"
           ]
         },
         {
@@ -73,6 +89,13 @@
           "heading": "What artworks tell us",
           "paragraphs": [
             "<p>Artworks can show the <strong>natural environment</strong> (trees, rivers, animals) and the <strong>man-made environment</strong> (houses, markets, cars). They can also show <strong>topical issues</strong> – things people talk about now, such as keeping the town clean, washing hands or stopping galamsey. On the wall of Akim Oda clinic, a mural shows a child sleeping under a mosquito net – it teaches people to prevent malaria.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Sketch one thing you noticed in your community from a safe place or a memory. Tell someone which detail gave you the idea.</p>"
           ]
         }
       ],
@@ -265,19 +288,17 @@
           "indicator_code": "B1.1.1.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Name two visual artworks in your community and say what one of them shows.",
-          "options": [],
-          "answer": "E.g. Kente cloth and a wall mural. The mural shows children planting trees to keep the town green.",
-          "explanation": "Marks for two artworks and a description.",
-          "difficulty": "hard",
-          "keywords": [
-            "kente",
-            "pottery",
-            "mural",
-            "carving",
-            "shows"
+          "type": "multiple_choice",
+          "prompt": "Which one is a visual artwork?",
+          "options": [
+            "A song",
+            "A dance",
+            "A story",
+            "Kente cloth"
           ],
+          "answer": "Kente cloth",
+          "explanation": "Visual art is something we look at, like kente, murals, pots and baskets.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.1.1.2"
         }
       ]
@@ -364,5 +385,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

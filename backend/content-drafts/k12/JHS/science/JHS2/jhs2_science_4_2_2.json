@@ -293,19 +293,17 @@
           "indicator_code": "JHS2.4.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Draw (describe) a circuit to charge a capacitor from a battery and then discharge it through an LED. (b) Describe what you observe during charging and during discharging. (c) Predict and explain the effect of using a larger resistor in the circuit.",
-          "options": [],
-          "answer": "(a) Battery positive → resistor → capacitor positive leg; capacitor negative → battery negative; a two-way switch lets the capacitor be connected either to the battery (charge) or across an LED with a series resistor (discharge), with the LED's long leg towards the capacitor's positive side. (b) Charging: current flows briefly and the capacitor's voltage rises to the battery's, then current stops. Discharging: the LED lights brightly and then gradually fades and goes out. (c) Charging and discharging take longer, so the LED glows more dimly but for a longer time, because a larger resistance lets charge flow more slowly.",
-          "explanation": "Correct circuit, observations and reasoning.",
-          "difficulty": "hard",
-          "keywords": [
-            "battery-resistor-capacitor",
-            "switch to LED",
-            "voltage rises then current stops",
-            "LED fades",
-            "longer time with larger resistor"
+          "type": "multiple_choice",
+          "prompt": "What happens to an LED as a capacitor discharges through it?",
+          "options": [
+            "It gets brighter forever",
+            "It never lights",
+            "It flashes and explodes",
+            "It glows and slowly dims"
           ],
+          "answer": "It glows and slowly dims",
+          "explanation": "A larger resistor makes charging and discharging slower.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.4.2.2.1"
         }
       ]

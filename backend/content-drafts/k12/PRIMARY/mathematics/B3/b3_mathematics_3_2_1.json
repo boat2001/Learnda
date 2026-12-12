@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Distances on a Number Line",
-      "description": "Show whole numbers as distances from a starting point on a number line and use the line to find how far apart two numbers are.",
+      "description": "Ama’s counter moves from 2 to 7 on a number line. The finishing label is 7, but the distance moved is something different.",
       "objectives": [
         "Mark whole numbers on a number line as distances from zero.",
         "Find the distance between two points on a number line.",
@@ -55,9 +55,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama’s counter moves from 2 to 7 on a number line. The finishing label is 7, but the distance moved is something different.</p>"
+          ]
+        },
+        {
           "heading": "Numbers as distances",
           "paragraphs": [
             "<p>On a number line, each number tells <strong>how far it is from 0</strong>.</p><p>7 is 7 equal steps from 0. On a line counting in 10s, 40 is 4 jumps of 10 from 0.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Count the equal spaces: 2 to 3 is one, then 4, 5, 6 and 7 make 5 spaces in all. The distance is 5 units.</p>",
+            "<p>Moving from 7 back to 2 has the same distance in the opposite direction. Do not count both endpoint labels as separate spaces.</p>"
           ]
         },
         {
@@ -70,6 +85,13 @@
           "heading": "Distance problems",
           "paragraphs": [
             "<p>Along the road from Kumasi, the school is at km 12 and the market at km 30. They are 30 − 12 = <strong>18 km</strong> apart.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish a position from the distance between positions. I will show the spaces counted on my line.</p>"
           ]
         }
       ],
@@ -92,10 +114,10 @@
         }
       ],
       "summary_points": [
-        "Each number is a distance from 0.",
-        "Count the jumps to find a distance.",
-        "Distance = bigger number − smaller number.",
-        "Check the interval of the line before counting."
+        "I know that each number is a distance from 0.",
+        "I will count the jumps to find a distance.",
+        "I will remember: Distance = bigger number − smaller number.",
+        "I will check the interval of the line before counting."
       ],
       "exercises": [
         {
@@ -277,17 +299,17 @@
           "indicator_code": "B3.3.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Draw a number line from 0 to 50 counting in 10s. Show the distance from 10 to 40 and write it.",
-          "options": [],
-          "answer": "Marks at 0, 10, 20, 30, 40, 50. From 10 to 40 is 3 jumps of 10 = 30.",
-          "explanation": "Correct line and distance 30.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "On a number line counting in 10s, how far is it from 10 to 40?",
+          "options": [
+            "40",
+            "50",
             "30",
-            "jumps",
-            "number line"
+            "3"
           ],
+          "answer": "30",
+          "explanation": "3 jumps of 10 = 30.",
+          "difficulty": "hard",
           "indicator_code": "B3.3.2.1.1"
         }
       ]
@@ -378,5 +400,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -290,37 +290,31 @@
           "indicator_code": "JHS3.4.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) What is an expert system? (b) Name and explain four components of an expert system.",
-          "options": [],
-          "answer": "(a) An expert system is a knowledge-based computer program that imitates the reasoning of a human expert in a narrow field, using facts and IF–THEN rules to give advice or decisions. (b) Any four: knowledge base – stores facts and rules from experts; inference engine – applies the rules to the user's facts to reach conclusions; user interface – lets the user enter information and see results; explanation facility – explains how and why a conclusion was reached; knowledge acquisition facility – allows rules to be added or updated.",
-          "explanation": "A full answer defines the system and describes each component's role.",
-          "difficulty": "medium",
-          "keywords": [
-            "human expert",
-            "knowledge base",
-            "inference engine",
-            "user interface",
-            "explanation facility",
-            "rules"
+          "type": "multiple_choice",
+          "prompt": "Which part of an expert system stores facts and rules?",
+          "options": [
+            "The knowledge base",
+            "The user interface",
+            "The printer",
+            "The keyboard"
           ],
+          "answer": "The knowledge base",
+          "explanation": "The inference engine applies the rules to reach conclusions.",
+          "difficulty": "medium",
           "indicator_code": "JHS3.4.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "The Ministry of Food and Agriculture wants an expert system to help cocoa farmers identify diseases. State three advantages and two limitations of such a system.",
-          "options": [],
-          "answer": "Advantages (any three): farmers in remote areas get expert advice at any time; advice is consistent; it reduces the need for extension officers to visit every farm; it preserves experts' knowledge; it can explain why it reached a diagnosis; it is cheaper over time. Limitations (any two): it works only for the diseases in its rules; it cannot learn new diseases by itself; wrong answers from farmers lead to wrong advice; it is costly to build and maintain; it may need a phone or computer and literacy.",
-          "explanation": "Answers should apply general advantages and limitations to the farming context.",
-          "difficulty": "hard",
-          "keywords": [
-            "available",
-            "consistent",
-            "remote",
-            "narrow",
-            "cannot learn",
-            "cost"
+          "type": "multiple_choice",
+          "prompt": "Which is a limitation of an expert system for cocoa farmers?",
+          "options": [
+            "It gives advice to farmers at any time",
+            "It cannot handle problems outside its rules",
+            "It gives the same advice every time",
+            "It reaches farmers in remote villages"
           ],
+          "answer": "It cannot handle problems outside its rules",
+          "explanation": "It also needs devices, power and updating.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.4.4.1.1"
         }
       ]

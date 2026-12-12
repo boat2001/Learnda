@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Home and School: Finding the Way Home",
-      "description": "Describe where your home is and how to get there from school, using landmarks and direction words like left, right, straight on, near and opposite.",
+      "description": "Esi walks home with her carer. They pass a familiar shop before turning. That shop is a landmark: a place that helps them recognise the route.",
       "objectives": [
         "Describe where your home is.",
         "Use direction words to show the way home.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi walks home with her carer. They pass a familiar shop before turning.</p>",
+            "<p>That shop is a landmark: a place that helps them recognise the route.</p>"
+          ]
+        },
+        {
           "heading": "Where do I live?",
           "paragraphs": [
             "<p>Your <strong>home</strong> is the place where you live with your family. You can describe it by naming your <strong>town</strong>, <strong>area</strong> and things near it: 'I live in Adenta, near the big mango tree, opposite the Presby church.'</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A route is a way from one place to another. A landmark helps us know where we are.</p>",
+            "<p>For a pretend route, draw school, a tree and home. Follow them in order with your finger.</p>",
+            "<p>Real routes must be checked with a trusted adult; a picture cannot show every road danger.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Kojo's way home",
           "paragraphs": [
             "<p>'From school, I go straight on to the filling station. I turn left at the filling station. I walk past the market. My house is the blue one opposite the mosque.'</p><p>Knowing your way home and your address helps you stay safe. Always walk home with a trusted person.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Talk through a familiar journey with your carer. Do not walk it alone for the lesson or share your address publicly.</p>",
+            "<p>If lost, seek safe help rather than going away with someone.</p>"
           ]
         }
       ],
@@ -262,20 +287,17 @@
           "indicator_code": "B1.1.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write directions from your school to your home using at least two direction words and one landmark.",
-          "options": [],
-          "answer": "E.g. From school, go straight on to the church. Turn right at the church. My house is next to the kiosk.",
-          "explanation": "Marks for direction words and a landmark.",
-          "difficulty": "hard",
-          "keywords": [
-            "left",
-            "right",
-            "straight",
-            "landmark",
-            "opposite",
-            "next to"
+          "type": "multiple_choice",
+          "prompt": "Which direction uses a landmark?",
+          "options": [
+            "Walk, walk, walk.",
+            "Go somewhere over there.",
+            "Turn right at the church.",
+            "Come to my house."
           ],
+          "answer": "Turn right at the church.",
+          "explanation": "A landmark like a church helps people find the way.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.4.1.1"
         }
       ]
@@ -362,5 +384,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

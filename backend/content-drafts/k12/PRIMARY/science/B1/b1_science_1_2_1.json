@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Everyday Materials",
-      "description": "Name the materials things are made from, such as wood, metal, plastic, clay, cloth and glass, and group them by how they look and feel.",
+      "description": "Esi has a wooden spoon and a plastic cup. One object tells us what it is used for; another word tells us what it is made from.",
       "objectives": [
         "Name common materials found around us.",
         "Describe materials by colour, shape, size, texture and mass.",
@@ -60,9 +60,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi has a wooden spoon and a plastic cup. One object tells us what it is used for; another word tells us what it is made from.</p>"
+          ]
+        },
+        {
           "heading": "What are materials?",
           "paragraphs": [
             "<p><strong>Materials</strong> are what things are made of.</p><ul><li>Wood: tables, doors</li><li>Metal: pots, spoons</li><li>Plastic: buckets, chairs</li><li>Clay: pots, bricks</li><li>Cloth: dresses, kente</li><li>Glass: windows, bottles</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A cup is an object. Plastic can be its material.</p>",
+            "<p>A chair may be made from wood or plastic. Feel safe samples with a helper: cloth bends easily, while a metal spoon is hard.</p>",
+            "<p>We choose materials because of what they are like and what we want to make.</p>"
           ]
         },
         {
@@ -75,6 +91,14 @@
           "heading": "Grouping materials",
           "paragraphs": [
             "<p>Sort objects into groups: all rough things together, all smooth things together. Or all heavy things and all light things.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Point to a safe object and name its material if you know it. If you are unsure, ask a helper rather than guess.</p>",
+            "<p>Leave glass and sharp edges alone.</p>"
           ]
         }
       ],
@@ -282,16 +306,17 @@
           "indicator_code": "B1.1.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Sort these into smooth and rough: glass, sandpaper, plastic plate, tree bark.",
-          "options": [],
-          "answer": "Smooth: glass, plastic plate. Rough: sandpaper, tree bark.",
-          "explanation": "Correct groups.",
-          "difficulty": "hard",
-          "keywords": [
-            "smooth",
-            "rough"
+          "type": "multiple_choice",
+          "prompt": "Which one feels rough?",
+          "options": [
+            "Glass",
+            "A plastic plate",
+            "Sandpaper",
+            "A mirror"
           ],
+          "answer": "Sandpaper",
+          "explanation": "Sandpaper and tree bark are rough. Glass and plastic are smooth.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.1.2"
         }
       ]
@@ -387,5 +412,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

@@ -43,6 +43,32 @@ const unitNounFor = (levelGroup) => (
     : { singular: 'Subject', plural: 'Subjects' }
 );
 
+/**
+ * Best score (0-100) and number of finished goes for each practice set, for a
+ * signed-in learner: { best_score, attempts, last_completed_at } by set id.
+ * Guests get an empty map (their scores live on their device).
+ */
+const practiceScores = async (ContentEngagement, user, items) => {
+  const scores = new Map();
+  if (!user?.id || !items.length) return scores;
+  const rows = await ContentEngagement.findAll({
+    where: { user_id: user.id, action: 'complete', content_id: items.map((item) => item.id) },
+    attributes: ['content_id', 'metadata', 'created_at'],
+    raw: true,
+  });
+  rows.forEach((row) => {
+    const id = String(row.content_id);
+    const percent = Number(row.metadata?.practice_summary?.percent_score);
+    const entry = scores.get(id) || { best_score: null, attempts: 0, last_completed_at: null };
+    entry.attempts += 1;
+    if (Number.isFinite(percent)) entry.best_score = Math.max(entry.best_score ?? 0, Math.round(percent));
+    const at = row.created_at ? new Date(row.created_at).toISOString() : null;
+    if (at && (!entry.last_completed_at || at > entry.last_completed_at)) entry.last_completed_at = at;
+    scores.set(id, entry);
+  });
+  return scores;
+};
+
 const serializeUnit = (unit, classLevel) => ({
   id: unit.id,
   slug: unit.slug,
@@ -344,11 +370,16 @@ router.get('/:slug/practice', optionalAuth, async (req, res) => {
     // Free Learner weekly allowance is applied; the list only carries counts.
     const paperAllowance = await getPaperAllowance(models.ContentEngagement, req.user);
 
+    // A signed-in learner's best score and number of goes on each set, so the
+    // list can show what they have done and what is still to try.
+    const scores = await practiceScores(models.ContentEngagement, req.user, items);
+    const withScore = (item) => ({ ...(item.toJSON ? item.toJSON() : item), ...(scores.get(String(item.id)) || {}) });
+
     return res.json({ success: true, data: {
       subject: serializeUnit(unit, classLevel),
       class_level: classLevel,
-      quizzes: items.filter((item) => item.subtype === 'quiz'),
-      papers: items.filter((item) => item.subtype === 'past_question').map(toPaperSummary),
+      quizzes: items.filter((item) => item.subtype === 'quiz').map(withScore),
+      papers: items.filter((item) => item.subtype === 'past_question').map((item) => ({ ...toPaperSummary(item), ...(scores.get(String(item.id)) || {}) })),
       paper_allowance: paperAllowance,
     } });
   } catch (error) {

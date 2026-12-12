@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Understanding Division",
-      "description": "Understand division as sharing equally, as repeated subtraction, and as the reverse of multiplication.",
+      "description": "Kojo shares 12 counters equally among 3 plates. A fair share means each plate must end with the same number.",
       "objectives": [
         "Share objects equally among groups and find how many in each.",
         "Use repeated subtraction to find how many groups.",
@@ -53,9 +53,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo shares 12 counters equally among 3 plates. A fair share means each plate must end with the same number.</p>"
+          ]
+        },
+        {
           "heading": "Sharing equally",
           "paragraphs": [
             "<p>Mama has 12 oranges to share equally among 3 children. Give one at a time: each child gets <strong>4</strong>.</p><p>We write <strong>12 ÷ 3 = 4</strong>. The sign ÷ is read “divided by” or “shared by”.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Place one counter on each plate, then repeat until all 12 are used. Each plate has 4: 12 ÷ 3 = 4.</p>",
+            "<p>Division can also ask how many groups of 3 fit into 12; that gives 4 groups. The same calculation can answer different questions, so name what the answer counts.</p>"
           ]
         },
         {
@@ -68,6 +83,13 @@
           "heading": "Division undoes multiplication",
           "paragraphs": [
             "<p>3 × 5 = 15, so 15 ÷ 3 = 5 and 15 ÷ 5 = 3.</p><p>To find 16 ÷ 4, ask “4 times what is 16?” 4 × 4 = 16, so the answer is 4.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish the number of groups from the amount in each group. I will check a division with multiplication.</p>"
           ]
         }
       ],
@@ -94,10 +116,10 @@
         }
       ],
       "summary_points": [
-        "Division shares a total into equal groups.",
-        "It can be done by repeated subtraction.",
-        "Multiplication facts give division answers.",
-        "12 ÷ 3 = 4 because 3 × 4 = 12."
+        "I know that division shares a total into equal groups.",
+        "I will remember: It can be done by repeated subtraction.",
+        "I know that multiplication facts give division answers.",
+        "I will remember: 12 ÷ 3 = 4 because 3 × 4 = 12."
       ],
       "exercises": [
         {
@@ -279,17 +301,17 @@
           "indicator_code": "B3.1.2.6.3"
         },
         {
-          "type": "theory",
-          "prompt": "Explain two ways to work out 15 ÷ 3.",
-          "options": [],
-          "answer": "Sharing: give 15 objects out to 3 groups one at a time — each gets 5. Inverse: 3 × 5 = 15, so 15 ÷ 3 = 5.",
-          "explanation": "Two methods giving 5.",
-          "difficulty": "hard",
-          "keywords": [
-            "share",
-            "5",
-            "multiply"
+          "type": "multiple_choice",
+          "prompt": "What is 15 ÷ 3?",
+          "options": [
+            "3",
+            "12",
+            "45",
+            "5"
           ],
+          "answer": "5",
+          "explanation": "Share 15 into 3 groups, or use 3 × 5 = 15.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.2.6.3"
         }
       ]
@@ -375,5 +397,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

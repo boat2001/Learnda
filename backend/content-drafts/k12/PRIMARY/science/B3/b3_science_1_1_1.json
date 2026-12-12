@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Classifying Plants and Animals",
-      "description": "Classify living things into plants and animals by comparing their life processes: how they feed, move, breathe, grow and reproduce.",
+      "description": "Ama sorts pictures of living things, but one group becomes muddled. A clear sorting feature helps her explain where each picture belongs.",
       "objectives": [
         "List the life processes of living things.",
         "Compare how plants and animals carry out life processes.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sorts pictures of living things, but one group becomes muddled. A clear sorting feature helps her explain where each picture belongs.</p>"
+          ]
+        },
+        {
           "heading": "Life processes",
           "paragraphs": [
             "<p>All living things <strong>feed</strong>, <strong>breathe</strong>, <strong>grow</strong>, <strong>move</strong>, <strong>reproduce</strong>, <strong>excrete</strong> (get rid of waste) and <strong>respond</strong> to changes around them.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Classifying means grouping by shared features. First choose a feature, such as whether a plant has a woody stem in the examples shown.</p>",
+            "<p>Apply the same rule to every item. An animal that flies is not automatically a bird; bats are mammals.</p>",
+            "<p>Use several relevant features rather than one quick guess.</p>"
           ]
         },
         {
@@ -70,6 +86,13 @@
           "heading": "Sorting living things",
           "paragraphs": [
             "<p><strong>Plants</strong>: maize, mango tree, grass, cocoa, plantain. <strong>Animals</strong>: goat, snail, butterfly, crocodile, human.</p><p>Ask: does it make its own food and stay rooted? Plant. Does it eat and move about? Animal.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can state the rule for a group and explain a match. I will use pictures or safe observations rather than handle unknown plants or animals.</p>"
           ]
         }
       ],
@@ -96,10 +119,10 @@
         }
       ],
       "summary_points": [
-        "Living things feed, breathe, grow, move, reproduce, excrete and respond.",
-        "Plants make their own food; animals eat food.",
-        "Animals move from place to place; plants stay rooted.",
-        "Use these differences to classify."
+        "I will remember: Living things feed, breathe, grow, move, reproduce, excrete and respond.",
+        "I know that plants make their own food. I know that animals eat food.",
+        "I know that animals move from place to place. I know that plants stay rooted.",
+        "I will use these differences to classify."
       ],
       "exercises": [
         {
@@ -281,18 +304,17 @@
           "indicator_code": "B3.1.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Give two differences between plants and animals using life processes.",
-          "options": [],
-          "answer": "Plants make their own food but animals eat food; animals move from place to place but plants stay in one place.",
-          "explanation": "Two process differences.",
-          "difficulty": "hard",
-          "keywords": [
-            "food",
-            "move",
-            "plants",
-            "animals"
+          "type": "multiple_choice",
+          "prompt": "How are plants different from animals?",
+          "options": [
+            "Plants make their own food",
+            "Plants move from place to place",
+            "Animals make their own food",
+            "Animals never need food"
           ],
+          "answer": "Plants make their own food",
+          "explanation": "Animals eat food and move about; plants stay in one place.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.1.1.1"
         }
       ]
@@ -388,5 +410,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

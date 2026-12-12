@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Visual Arts: Exhibiting Our Artworks",
-      "description": "Hold your class exhibition! Set up your artworks, welcome visitors and talk about what your works show about your community's culture, surroundings and issues.",
+      "description": "Esi welcomes a visitor to the class display. \"This picture shows our market,\" she says. Exhibiting means helping others see and understand the work.",
       "objectives": [
         "Exhibit artworks that show the community's history and culture.",
         "Exhibit artworks that show natural and man-made surroundings.",
@@ -57,9 +57,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi welcomes a visitor to the class display. \"This picture shows our market,\" she says.</p>",
+            "<p>Exhibiting means helping others see and understand the work.</p>"
+          ]
+        },
+        {
           "heading": "Setting up",
           "paragraphs": [
             "<p>An <strong>exhibition</strong> is a public show of artworks. On exhibition day: put up works according to your plan, check that labels are straight, keep paths clear, and put a <strong>welcome sign</strong> at the door. Prepare a <strong>visitors' book</strong> for comments.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Put each artwork where the plan says it should go. Check that it is secure.</p>",
+            "<p>A visitor can look, then listen to the artist describe one choice. Handle another person’s work only with permission.</p>",
+            "<p>A display is a chance to share ideas, not a contest about who matters most.</p>"
           ]
         },
         {
@@ -72,6 +89,14 @@
           "heading": "Being a good exhibitor",
           "paragraphs": [
             "<ul><li>Speak <strong>clearly</strong> and <strong>politely</strong>.</li><li><strong>Listen</strong> to visitors' questions.</li><li>Do not touch others' works without permission.</li><li><strong>Thank</strong> visitors for coming.</li><li>After the exhibition, take down works carefully.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Practise showing a picture to a partner. Say its title and one detail.</p>",
+            "<p>Invite them to look carefully, then thank them for listening.</p>"
           ]
         }
       ],
@@ -264,19 +289,17 @@
           "indicator_code": "B1.1.3.5.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write what you would say to a visitor about your artwork: its title, materials and what it shows.",
-          "options": [],
-          "answer": "E.g. Good morning. My artwork is called 'Clean Market'. I made it with crayons and paper. It shows people sweeping the market to keep it clean.",
-          "explanation": "Marks for greeting, title, materials and message.",
-          "difficulty": "hard",
-          "keywords": [
-            "title",
-            "materials",
-            "shows",
-            "message",
-            "greeting"
+          "type": "multiple_choice",
+          "prompt": "What is the best way to tell a visitor about your artwork?",
+          "options": [
+            "Go away. I don't want to talk about my artwork today.",
+            "My artwork is called 'Clean Market'. I made it with crayons.",
+            "It is just a picture. There is nothing to say about it.",
+            "Don't look at it. It is not very good at all."
           ],
+          "answer": "My artwork is called 'Clean Market'. I made it with crayons.",
+          "explanation": "Say its title, the materials you used and what it shows.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.3.5.3"
         }
       ]
@@ -363,5 +386,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

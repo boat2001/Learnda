@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Place Value to 100,000",
-      "description": "Learn the value of each digit in numbers up to 100,000, read and write them in figures and words, find neighbours on a number chart, compare and order numbers, round them, and skip count in 50s and 100s.",
+      "description": "Ama reads 42,608 on a store record. Each digit carries a different value, and the zero keeps one place empty rather than disappearing.",
       "objectives": [
         "Show the value of each digit in a number up to 100,000.",
         "Read and write numbers up to 100,000 in figures and in words.",
@@ -63,10 +63,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama reads 42,608 on a store record. Each digit carries a different value, and the zero keeps one place empty rather than disappearing.</p>"
+          ]
+        },
+        {
           "heading": "Place value",
           "paragraphs": [
             "<p>Every digit has a value that depends on its <strong>place</strong>. Look at the number 47,365:</p><table><tr><th>Ten thousands</th><th>Thousands</th><th>Hundreds</th><th>Tens</th><th>Ones</th></tr><tr><td>4</td><td>7</td><td>3</td><td>6</td><td>5</td></tr><tr><td>40,000</td><td>7,000</td><td>300</td><td>60</td><td>5</td></tr></table><p>Expanded form: $47{,}365 = 40{,}000 + 7{,}000 + 300 + 60 + 5$.</p><p>In words: <em>forty-seven thousand, three hundred and sixty-five</em>.</p><p>You can model numbers with multi-base blocks or graph sheets: a big square of 100 small squares is one hundred, ten hundreds make one thousand.</p>",
             "<p>More examples:</p><ul><li>$80{,}402$ → eighty thousand, four hundred and two (the 0s hold empty places).</li><li>Twenty-nine thousand and fifty → $29{,}050$.</li><li>$100{,}000$ → one hundred thousand (ten ten-thousands).</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Expand 42,608 as 40,000 + 2,000 + 600 + 8. The zero shows no tens.</p>",
+            "<p>Compare 42,680: its 8 means 80, not 8. Start comparing large numbers at the greatest place and move right only when values there match.</p>",
+            "<p>Draw a place-value chart to explain the decision.</p>"
           ]
         },
         {
@@ -81,6 +97,13 @@
           "paragraphs": [
             "<p><strong>Rounding</strong>: look at the digit to the right of the place you are rounding to. If it is 5 or more, round <em>up</em>; if it is 4 or less, round <em>down</em>.</p><ul><li>$7{,}462$ to the nearest ten → 7,460 (the ones digit 2 is less than 5).</li><li>$7{,}462$ to the nearest hundred → 7,500 (the tens digit 6 is 5 or more).</li><li>$7{,}462$ to the nearest thousand → 7,000 (the hundreds digit 4 is less than 5).</li></ul><p>Example: A school has 2,846 pupils. About how many, to the nearest hundred? 2,800.</p>",
             "<p><strong>Skip counting</strong>:</p><ul><li>Forwards in 50s from 2,300: 2,350, 2,400, 2,450, 2,500…</li><li>Backwards in 100s from 9,700: 9,600, 9,500, 9,400, 9,300…</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can read, expand and compare numbers using place value. I will keep zero placeholders when recording an empty place.</p>"
           ]
         }
       ],
@@ -111,11 +134,11 @@
         }
       ],
       "summary_points": [
-        "The places are ones, tens, hundreds, thousands and ten thousands.",
-        "Zeros hold empty places, as in 80,402.",
-        "Compare numbers starting from the biggest place.",
-        "Round up if the next digit is 5 or more; round down if it is 4 or less.",
-        "Skip counting in 50s or 100s means adding or taking away the same amount each time."
+        "I know that the places are ones, tens, hundreds, thousands and ten thousands.",
+        "I will remember: Zeros hold empty places, as in 80,402.",
+        "I will compare numbers starting from the biggest place.",
+        "I will remember: Round up if the next digit is 5 or more. I will remember: round down if it is 4 or less.",
+        "I will remember: Skip counting in 50s or 100s means adding or taking away the same amount each time."
       ],
       "exercises": [
         {
@@ -218,13 +241,17 @@
           "indicator_code": "B4.1.1.1.2"
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Write 'seventy-one thousand, two hundred and four' in figures.",
-          "options": [],
+          "options": [
+            "71,240",
+            "71,204",
+            "70,204",
+            "712,004"
+          ],
           "answer": "71,204",
-          "explanation": "0 holds the tens place.",
+          "explanation": "71 thousands, 2 hundreds, 0 tens and 4 ones make 71,204.",
           "difficulty": "medium",
-          "keywords": [],
           "indicator_code": "B4.1.1.1.2"
         },
         {
@@ -333,20 +360,17 @@
           "indicator_code": "B4.1.1.1.6"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write 58,406 in expanded form and in words. (b) Round 58,406 to the nearest ten, hundred and thousand. (c) Count backwards in 100s from 7,250, writing four numbers.",
-          "options": [],
-          "answer": "(a) 50,000 + 8,000 + 400 + 6; fifty-eight thousand, four hundred and six. (b) Nearest ten: 58,410; nearest hundred: 58,400; nearest thousand: 58,000. (c) 7,150; 7,050; 6,950; 6,850.",
-          "explanation": "Correct expanded form, words, three roundings and counting earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "50,000",
-            "fifty-eight thousand",
-            "58,410",
+          "type": "multiple_choice",
+          "prompt": "What is 58,406 rounded to the nearest hundred?",
+          "options": [
             "58,400",
+            "58,410",
             "58,000",
-            "7,150"
+            "58,500"
           ],
+          "answer": "58,400",
+          "explanation": "Look at the tens digit: 0 is less than 5, so round down to 58,400.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.1.1.5"
         }
       ]
@@ -451,5 +475,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

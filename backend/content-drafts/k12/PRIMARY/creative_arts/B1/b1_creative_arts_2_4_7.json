@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Performing Arts: Appraising Performances",
-      "description": "Judge the beauty and usefulness of performances you have watched, report your views and feelings, and suggest ways they could be improved.",
+      "description": "Kojo watches the rainy-morning play again. Now he knows when the rain begins and how the group ends. A second look helps him give a clearer response.",
       "objectives": [
         "Decide how beautiful and useful performances were.",
         "Report your views and feelings about performances.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo watches the rainy-morning play again. Now he knows when the rain begins and how the group ends.</p>",
+            "<p>A second look helps him give a clearer response.</p>"
+          ]
+        },
+        {
           "heading": "Judging beauty",
           "paragraphs": [
             "<p>A performance is <strong>beautiful</strong> when the singing is clear and pleasant, the drumming keeps a steady <strong>rhythm</strong>, dancers move <strong>together</strong>, costumes are colourful, and actors show <strong>feelings</strong> well.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Follow the beginning, middle and ending. Name one thing that made the story clear, such as a repeated sound or a spoken line.</p>",
+            "<p>If something was hard to follow, describe that moment kindly. \"I could not hear the last line\" is more useful than \"Your play was bad.\"</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "Reporting and suggesting",
           "paragraphs": [
             "<p>Use sentence starters: 'I enjoyed… because…', 'It was useful because…', 'It made me feel…', 'It would be better if…'.</p><p>Kwesi's report: 'I enjoyed the kpanlogo dance because everyone moved together. It was useful because it showed our Ga culture. It made me feel proud. It would be better if the drummers started more softly so we could hear the song.'</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Tell the group one helpful detail and ask one respectful question. Performers can choose a small improvement to try, then show the part again.</p>"
           ]
         }
       ],
@@ -263,19 +286,17 @@
           "indicator_code": "B1.2.4.7.1"
         },
         {
-          "type": "theory",
-          "prompt": "Report on a performance you watched: say what you enjoyed, how it was useful, and one way it could be improved.",
-          "options": [],
-          "answer": "E.g. I enjoyed the Ananse play because the actors were funny. It was useful because it taught us not to be greedy. It would be better if they spoke more loudly.",
-          "explanation": "Marks for enjoyment, usefulness and suggestion.",
-          "difficulty": "hard",
-          "keywords": [
-            "enjoyed",
-            "useful",
-            "because",
-            "better",
-            "suggest"
+          "type": "multiple_choice",
+          "prompt": "Which is a good way to improve the Ananse play?",
+          "options": [
+            "The actors should stop the play",
+            "The actors could speak more loudly",
+            "Nobody should watch it again",
+            "It should have no actors"
           ],
+          "answer": "The actors could speak more loudly",
+          "explanation": "A helpful report says what was good and gives one way to improve.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.4.7.2"
         }
       ]
@@ -362,5 +383,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

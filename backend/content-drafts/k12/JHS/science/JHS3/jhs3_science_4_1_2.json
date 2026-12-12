@@ -212,18 +212,17 @@
           "indicator_code": "JHS3.4.1.2.1"
         },
         {
-          "type": "short_answer",
-          "prompt": "Suppose one unit costs GH₵2.00. In a day, a 1200 W iron is used for 0.5 h and a 150 W fridge runs for 20 h. Find the total cost for the day.",
-          "options": [],
-          "answer": "GH₵7.20",
-          "explanation": "Iron $1.2 \\times 0.5 = 0.6$ kWh; fridge $0.15 \\times 20 = 3$ kWh; total 3.6 kWh × 2.00 = GH₵7.20.",
-          "difficulty": "hard",
-          "keywords": [
-            "0.6 kWh",
-            "3 kWh",
-            "3.6 kWh",
-            "7.20"
+          "type": "multiple_choice",
+          "prompt": "A unit costs GH₵2.00. A 1200 W iron runs 0.5 h and a 150 W fridge runs 20 h. What is the cost for the day?",
+          "options": [
+            "GH₵3.60",
+            "GH₵14.40",
+            "GH₵6.00",
+            "GH₵7.20"
           ],
+          "answer": "GH₵7.20",
+          "explanation": "Iron 0.6 kWh + fridge 3 kWh = 3.6 kWh; 3.6 × 2 = 7.20.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.4.1.2.1"
         },
         {
@@ -300,20 +299,17 @@
           "indicator_code": "JHS3.4.1.2.4"
         },
         {
-          "type": "theory",
-          "prompt": "(a) With the aid of a labelled diagram description, explain how a total solar eclipse is formed and why some places see only a partial eclipse. (b) Describe how you would demonstrate both types of eclipse in class. (c) State one safety precaution when observing a solar eclipse.",
-          "options": [],
-          "answer": "(a) The Moon moves directly between the Sun and Earth (Sun–Moon–Earth in a straight line) at new moon. The Moon blocks sunlight and casts a shadow on Earth. Places in the umbra (dark central shadow) see a total eclipse; places in the penumbra (partly lit outer shadow) see only a partial eclipse. Labels: Sun, Moon, Earth, rays, umbra, penumbra. (b) In a dark room use a torch as the Sun, a football as Earth and a small ball as the Moon; place the small ball between the torch and the football to show a solar eclipse (shadow on the football), then move the football between the torch and the small ball to show a lunar eclipse (shadow on the small ball). (c) Never look directly at the Sun; use approved eclipse glasses or a pinhole projector.",
-          "explanation": "Correct alignment, umbra/penumbra and safe demonstration.",
-          "difficulty": "hard",
-          "keywords": [
-            "Sun–Moon–Earth",
-            "umbra total",
-            "penumbra partial",
-            "torch and balls",
-            "Sun–Earth–Moon",
-            "do not look at Sun"
+          "type": "multiple_choice",
+          "prompt": "What causes a total solar eclipse?",
+          "options": [
+            "The Earth passes between the Sun and Moon",
+            "The Sun passes between Earth and Moon",
+            "Clouds cover the Sun",
+            "The Moon passes between the Sun and Earth"
           ],
+          "answer": "The Moon passes between the Sun and Earth",
+          "explanation": "Places in the darkest shadow see a total eclipse; others see a partial one.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.4.1.2.4"
         }
       ]

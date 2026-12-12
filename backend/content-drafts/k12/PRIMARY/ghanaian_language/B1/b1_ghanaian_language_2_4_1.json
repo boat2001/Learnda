@@ -53,7 +53,7 @@
   "generated": {
     "lesson": {
       "title": "Blending Sounds into Syllables and Words",
-      "description": "Join Twi sounds into syllables, join syllables into words, and break words back into their parts.",
+      "description": "Small spoken parts can join to make a word. Esi hears si, then ka. Together they become sika in this lesson.",
       "objectives": [
         "Join a consonant and a vowel to make a syllable.",
         "Join syllables to make a short word.",
@@ -61,9 +61,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Small spoken parts can join to make a word. Esi hears si, then ka.</p>",
+            "<p>Together they become sika in this lesson.</p>"
+          ]
+        },
+        {
           "heading": "Sounds to syllables",
           "paragraphs": [
             "<p>A consonant and a vowel join to make a <strong>syllable</strong>:</p><p>b + a = <strong>ba</strong> &nbsp; m + a = <strong>ma</strong> &nbsp; k + ɔ = <strong>kɔ</strong> &nbsp; d + i = <strong>di</strong> &nbsp; s + ɛ = <strong>sɛ</strong></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A helper says si and ka separately, then joins them: sika. These are syllables, or spoken beats.</p>",
+            "<p>Clap one beat for si and one for ka. Next, listen to papa as pa and pa.</p>",
+            "<p>A syllable may contain more than one sound, so counting beats is different from counting letters.</p>"
           ]
         },
         {
@@ -75,7 +92,15 @@
         {
           "heading": "Breaking words apart",
           "paragraphs": [
-            "<p>Clap once for each syllable:</p><ul><li><em>nhoma</em> (book) → n-ho-ma (3 claps)</li><li><em>sukuu</em> (school) → su-kuu (2 claps)</li><li><em>di</em> (eat) → d-i (2 sounds, 1 syllable)</li></ul>"
+            "<p>Listen to your teacher’s spoken model and clap once for each syllable, or spoken beat. For example, <strong>papa</strong> has pa-pa, 2 beats; <strong>sika</strong> has si-ka, 2 beats. A syllable is different from a single sound. Do not count each written letter as a separate beat.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use the teacher’s model to join parts of a taught word. Say it whole, then clap its beats.</p>",
+            "<p>Do not add extra claps for letters that are not separate beats.</p>"
           ]
         }
       ],
@@ -245,15 +270,15 @@
         },
         {
           "type": "multiple_choice",
-          "prompt": "How many syllables are in “nhoma”?",
+          "prompt": "How many syllables are shown in pa-pa?",
           "options": [
             "1",
             "2",
             "4",
             "3"
           ],
-          "answer": "3",
-          "explanation": "N-ho-ma.",
+          "answer": "2",
+          "explanation": "Pa-pa has two spoken beats: pa and pa.",
           "difficulty": "medium",
           "keywords": [],
           "indicator_code": "B1.2.4.1.3"
@@ -287,17 +312,17 @@
           "indicator_code": "B1.2.4.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Break “papa” into syllables, then into sounds.",
-          "options": [],
-          "answer": "Syllables: pa – pa. Sounds: p – a – p – a.",
-          "explanation": "Both levels shown.",
-          "difficulty": "hard",
-          "keywords": [
-            "pa",
-            "p",
-            "a"
+          "type": "multiple_choice",
+          "prompt": "How do you break “papa” into syllables?",
+          "options": [
+            "p – apa",
+            "pa – pa",
+            "pap – a",
+            "p – a – p – a"
           ],
+          "answer": "pa – pa",
+          "explanation": "Syllables: pa – pa. Sounds: p – a – p – a.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.4.1.3"
         }
       ]
@@ -393,5 +418,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

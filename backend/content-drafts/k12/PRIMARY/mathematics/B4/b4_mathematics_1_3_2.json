@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Comparing and Ordering Fractions",
-      "description": "Compare and order fractions using pictures and by rewriting them with a lowest common denominator, and see where fractions are used in everyday life.",
+      "description": "Esi compares 3/4 and 2/3 of equal strips. A larger numerator alone cannot settle the question.",
       "objectives": [
         "Compare fractions with the same denominator.",
         "Compare fractions with different denominators using the LCD.",
@@ -61,9 +61,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi compares 3/4 and 2/3 of equal strips. A larger numerator alone cannot settle the question.</p>"
+          ]
+        },
+        {
           "heading": "Same denominators",
           "paragraphs": [
             "<p>When denominators are the same, the parts are the same size. Compare the numerators.</p><p>$\\tfrac{5}{8} > \\tfrac{3}{8}$ because 5 eighths is more than 3 eighths.</p><p>Order: $\\tfrac{2}{7}, \\tfrac{6}{7}, \\tfrac{1}{7}, \\tfrac{4}{7}$ → $\\tfrac{1}{7} < \\tfrac{2}{7} < \\tfrac{4}{7} < \\tfrac{6}{7}$.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use twelfths: 3/4 = 9/12 and 2/3 = 8/12. With the same denominator and whole, 9 parts exceed 8, so 3/4 is greater.</p>",
+            "<p>Draw equal strips to verify. Comparing fractions from different-sized wholes answers a different question, so state the whole first.</p>"
           ]
         },
         {
@@ -77,6 +92,13 @@
           "paragraphs": [
             "<ul><li><strong>Food</strong>: half a loaf, a quarter of a watermelon, three-quarters of a cup of rice.</li><li><strong>Time</strong>: quarter past eight, half an hour.</li><li><strong>Money</strong>: 50 pesewas is half of GH₵1.</li><li><strong>Measuring</strong>: ½ litre of water, ¼ kg of sugar.</li><li><strong>Sharing</strong>: a family farm split equally among 3 children – each gets one-third.</li><li><strong>Sport</strong>: the first half of a football match.</li></ul>",
             "<p>Example: Kojo ate $\\tfrac{2}{5}$ of a pawpaw and Abena ate $\\tfrac{1}{2}$ of an equal pawpaw. Who ate more? LCD 10: $\\tfrac{4}{10}$ and $\\tfrac{5}{10}$. Abena ate more.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can create a common unit to compare fractions. I will explain the equal whole and denominator before ordering them.</p>"
           ]
         }
       ],
@@ -103,11 +125,11 @@
         }
       ],
       "summary_points": [
-        "Same denominator: the bigger numerator is the bigger fraction.",
-        "Different denominators: rewrite with the LCD first.",
-        "Same numerator: the smaller denominator is the bigger fraction.",
-        "Pictures of equal strips help you compare.",
-        "Fractions are used for food, time, money, measuring and sharing."
+        "I will remember: Same denominator: the bigger numerator is the bigger fraction.",
+        "I will remember: Different denominators: rewrite with the LCD first.",
+        "I will remember: Same numerator: the smaller denominator is the bigger fraction.",
+        "I will remember: Pictures of equal strips help me compare.",
+        "I will remember: Fractions are used for food, time, money, measuring and sharing."
       ],
       "exercises": [
         {
@@ -291,20 +313,17 @@
           "indicator_code": "B4.1.3.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Order $\\tfrac{2}{3}, \\tfrac{5}{6}, \\tfrac{7}{12}$ from least to greatest, showing the LCD. (b) Explain why $\\tfrac{1}{4} > \\tfrac{1}{6}$ using a picture or words. (c) Give three different examples of where fractions are used in daily life in Ghana.",
-          "options": [],
-          "answer": "(a) LCD 12: 8/12, 10/12, 7/12 → 7/12 < 2/3 < 5/6. (b) A strip cut into 4 equal parts has bigger parts than the same strip cut into 6, so one quarter is bigger than one sixth. (c) e.g. half a loaf of bread; quarter past eight; 50 pesewas is half a cedi; ½ litre of sachet water; a farm shared in thirds.",
-          "explanation": "Correct ordering with LCD, explanation and three examples earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "12",
-            "7/12",
-            "5/6",
-            "bigger parts",
-            "half",
-            "quarter"
+          "type": "multiple_choice",
+          "prompt": "Which list shows $\\tfrac{2}{3}$, $\\tfrac{5}{6}$ and $\\tfrac{7}{12}$ from least to greatest?",
+          "options": [
+            "$\\tfrac{7}{12}$, $\\tfrac{2}{3}$, $\\tfrac{5}{6}$",
+            "$\\tfrac{2}{3}$, $\\tfrac{5}{6}$, $\\tfrac{7}{12}$",
+            "$\\tfrac{5}{6}$, $\\tfrac{2}{3}$, $\\tfrac{7}{12}$",
+            "$\\tfrac{2}{3}$, $\\tfrac{7}{12}$, $\\tfrac{5}{6}$"
           ],
+          "answer": "$\\tfrac{7}{12}$, $\\tfrac{2}{3}$, $\\tfrac{5}{6}$",
+          "explanation": "With 12 as the common denominator: 2/3 = 8/12 and 5/6 = 10/12. So 7/12 < 8/12 < 10/12.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.3.2.3"
         }
       ]
@@ -409,5 +428,12 @@
         "time_limit_seconds": 35
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Multi-Step Word Problems",
-      "description": "Solve word problems that need more than one of the four operations. Read carefully, plan the steps, calculate, and check that the answer makes sense.",
+      "description": "Ama buys 3 pretend packs priced at 12 cedis each and pays with 50. The total cost must be found before the change.",
       "objectives": [
         "Read a word problem and find what is being asked.",
         "Choose the operations needed and the order of the steps.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama buys 3 pretend packs priced at 12 cedis each and pays with 50. The total cost must be found before the change.</p>"
+          ]
+        },
+        {
           "heading": "A plan for word problems",
           "paragraphs": [
             "<ol><li><strong>Read</strong> the problem twice. Underline the numbers and the question.</li><li><strong>Plan</strong>: what must I find first? Which operation?</li><li><strong>Do</strong>: work out each step.</li><li><strong>Check</strong>: does the answer make sense? Estimate or work backwards.</li></ol><p>Key words can help: <em>total, altogether</em> → add or multiply; <em>left, change, how many more</em> → subtract; <em>each, share, per</em> → divide or multiply.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>First multiply: 3 × 12 = 36 cedis. Then subtract: 50 − 36 = 14 cedis change.</p>",
+            "<p>Check by adding cost and change to recover the payment. A two-step problem needs the result of the first step for the second.</p>",
+            "<p>Write the units so numbers keep their meaning.</p>"
           ]
         },
         {
@@ -72,6 +88,13 @@
           "heading": "Writing it as one number sentence",
           "paragraphs": [
             "<p>You can write the steps together using brackets. Work out the brackets first.</p><ul><li>Example 1: $300 - (3 \\times 85) = 300 - 255 = 45$.</li><li>Example 3: $250 - (85 + 97) = 250 - 182 = 68$.</li></ul><p>Common mistakes: doing the steps in the wrong order, or answering only the first step. Always read the question again at the end.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can plan the order of operations from the story. I will explain each intermediate answer, not just write a final number.</p>"
           ]
         }
       ],
@@ -98,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "Read, plan, do, check.",
-        "Decide what to find first, then use that answer in the next step.",
-        "Key words point to the operation, but always think about the meaning.",
-        "Brackets show the step to do first.",
-        "Check by working backwards or estimating."
+        "I will read, plan, do, check.",
+        "I will remember: Decide what to find first, then use that answer in the next step.",
+        "I know that key words point to the operation, but always think about the meaning.",
+        "I will remember: Brackets show the step to do first.",
+        "I will check by working backwards or estimating."
       ],
       "exercises": [
         {
@@ -284,19 +307,17 @@
           "indicator_code": "B4.1.2.6.1"
         },
         {
-          "type": "theory",
-          "prompt": "A school bought 4 boxes of exercise books. Each box has 125 books. The books are shared equally among 10 classes, and each class gives 5 books to the library. (a) How many books were bought? (b) How many books does each class get? (c) How many books does each class keep after giving to the library? Show each step.",
-          "options": [],
-          "answer": "(a) 4 × 125 = 500 books. (b) 500 ÷ 10 = 50 books per class. (c) 50 − 5 = 45 books kept by each class.",
-          "explanation": "Three correct steps in order with working earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "500",
+          "type": "multiple_choice",
+          "prompt": "A school bought 4 boxes of exercise books with 125 books in each box. The books were shared equally among 10 classes, and each class gave 5 books to the library. How many books did each class keep?",
+          "options": [
             "50",
-            "45",
-            "4 × 125",
-            "÷ 10"
+            "55",
+            "495",
+            "45"
           ],
+          "answer": "45",
+          "explanation": "4 × 125 = 500 books. 500 ÷ 10 = 50 books per class. 50 − 5 = 45 books kept.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.2.6.1"
         }
       ]
@@ -401,5 +422,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

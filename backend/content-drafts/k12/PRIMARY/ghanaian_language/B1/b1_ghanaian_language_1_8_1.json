@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Listening to a Story: Akua’s Goat",
-      "description": "Listen to a short Twi story, say what it is about and answer simple questions.",
+      "description": "Akua cannot find her little goat. Her brother helps her look. Let us listen for the clue that tells us where they find it.",
       "objectives": [
         "Listen carefully to a short story.",
         "Say what the story is about in one sentence.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Akua cannot find her little goat. Her brother helps her look.</p>",
+            "<p>Let us listen for the clue that tells us where they find it.</p>"
+          ]
+        },
+        {
           "heading": "The story: Akua ne N’aponkye",
           "paragraphs": [
             "<p><em>Akua wɔ aponkye ketewa bi.</em> (Akua has a small goat.)<br><em>Aponkye no din de Kɔkɔɔ.</em> (The goat’s name is Kɔkɔɔ.)<br><em>Da bi, Kɔkɔɔ yeraeɛ.</em> (One day, Kɔkɔɔ got lost.)<br><em>Akua ne ne nuabarima Yaw hwehwɛɛ no.</em> (Akua and her brother Yaw searched for it.)<br><em>Wɔhunuu no wɔ afuo no mu.</em> (They found it in the farm.)<br><em>Akua ani gyeeɛ paa.</em> (Akua was very happy.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The story names Akua as the owner and Kɔkɔɔ as the goat. They find the goat at the farm.</p>",
+            "<p>First hear the story, then hear it again for those details. If asked who owns the goat, give a person’s name.</p>",
+            "<p>If asked where it was found, give the place. The question word guides the kind of answer.</p>"
           ]
         },
         {
@@ -74,6 +91,14 @@
           "heading": "Answering questions",
           "paragraphs": [
             "<ul><li>Who owns the goat? – Akua.</li><li>What is the goat’s name? – Kɔkɔɔ.</li><li>Where did they find it? – In the farm (<em>afuo</em>).</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use 3 drawings: the goat, the search and the finding. Put them in order and retell the story with help.</p>",
+            "<p>Look back at the words if a detail is forgotten.</p>"
           ]
         }
       ],
@@ -270,17 +295,17 @@
           "indicator_code": "B1.1.8.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "In one sentence, say what the story “Akua ne N’aponkye” is about.",
-          "options": [],
-          "answer": "It is about Akua’s small goat, Kɔkɔɔ, which got lost and was found in the farm.",
-          "explanation": "One-sentence summary.",
-          "difficulty": "hard",
-          "keywords": [
-            "goat",
-            "lost",
-            "found"
+          "type": "multiple_choice",
+          "prompt": "What is the story “Akua ne N’aponkye” about?",
+          "options": [
+            "Akua's new school bag and shoes",
+            "Akua's trip to the big city",
+            "Akua's hen that laid eggs",
+            "Akua's lost goat that was found in the farm"
           ],
+          "answer": "Akua's lost goat that was found in the farm",
+          "explanation": "Akua's small goat, Kɔkɔɔ, got lost and was found in the farm.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.8.1.1"
         }
       ]
@@ -376,5 +401,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

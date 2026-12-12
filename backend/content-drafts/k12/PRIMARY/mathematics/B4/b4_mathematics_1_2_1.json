@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Multiplication Facts to 10 × 10",
-      "description": "Learn and recall the multiplication facts up to 10 × 10 using arrays, repeated addition, patterns in the multiplication table, and the turn-around (commutative) rule.",
+      "description": "Kojo forgets 7 × 8 but remembers 5 × 8. A known fact can help reconstruct a missing one.",
       "objectives": [
         "Recall multiplication facts up to 10 × 10.",
         "Show a multiplication fact as repeated addition or an array.",
@@ -60,9 +60,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo forgets 7 × 8 but remembers 5 × 8. A known fact can help reconstruct a missing one.</p>"
+          ]
+        },
+        {
           "heading": "What multiplication means",
           "paragraphs": [
             "<p>Multiplication is quick adding of equal groups. $4 \\times 3$ means 4 groups of 3: $3 + 3 + 3 + 3 = 12$.</p><p>An <strong>array</strong> shows it as rows and columns. 4 rows of 3 chairs = 12 chairs.</p><p>●●●<br>●●●<br>●●●<br>●●●</p><p><strong>Turn-around rule</strong>: $4 \\times 3 = 3 \\times 4 = 12$. Turn the array on its side and the total stays the same. So if you know $3 \\times 8$, you also know $8 \\times 3$.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Split 7 groups of 8 into 5 groups and 2 groups. That gives 40 + 16 = 56.</p>",
+            "<p>An array shows why the parts still form all 7 groups. Swapping rows and columns also shows 8 × 7 = 56.</p>",
+            "<p>Understanding the pattern supports recall instead of relying only on speed.</p>"
           ]
         },
         {
@@ -75,6 +91,13 @@
           "heading": "Patterns that help",
           "paragraphs": [
             "<ul><li>×10: put a 0 on the end: $7 \\times 10 = 70$.</li><li>×5: half of ×10: $8 \\times 5 = 80 \\div 2 = 40$. Answers end in 0 or 5.</li><li>×2: double: $9 \\times 2 = 18$.</li><li>×4: double, then double again: $6 \\times 4$ → 12 → 24.</li><li>×9: the digits of the answer add up to 9: 18, 27, 36, 45… and the tens digit is one less than the number: $7 \\times 9 = 63$.</li><li>Square facts lie on the diagonal: $6 \\times 6 = 36$, $7 \\times 7 = 49$, $8 \\times 8 = 64$.</li></ul><p>Example: A crate holds 6 rows of 8 eggs. Eggs = $6 \\times 8 = 48$.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can rebuild a multiplication fact from facts I know. I will explain the equal groups rather than guess an answer quickly.</p>"
           ]
         }
       ],
@@ -101,11 +124,11 @@
         }
       ],
       "summary_points": [
-        "4 × 3 means 4 groups of 3.",
-        "The order does not change the product: 4 × 3 = 3 × 4.",
-        "×10 adds a zero; ×5 is half of ×10; ×2 is doubling.",
-        "In the 9s, the digits of the product add up to 9.",
-        "Practise the 6s, 7s, 8s and 9s most."
+        "I will remember: 4 × 3 means 4 groups of 3.",
+        "I know that the order does not change the product: 4 × 3 = 3 × 4.",
+        "I will remember: ×10 adds a zero. I will remember: ×5 is half of ×10. I will remember: ×2 is doubling.",
+        "I know that in the 9s, the digits of the product add up to 9.",
+        "I will practise the 6s, 7s, 8s and 9s most."
       ],
       "exercises": [
         {
@@ -287,19 +310,17 @@
           "indicator_code": "B4.1.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write the 7 times table from 7 × 1 to 7 × 10. (b) Show $4 \\times 6$ as repeated addition and as an array description. (c) Explain the pattern in the 9 times table that helps you check answers.",
-          "options": [],
-          "answer": "(a) 7, 14, 21, 28, 35, 42, 49, 56, 63, 70. (b) 6 + 6 + 6 + 6 = 24; an array of 4 rows with 6 in each row = 24. (c) In the 9s, the digits of each product add up to 9 (18 → 1 + 8, 27 → 2 + 7), and the tens digit is one less than the number multiplied (9 × 6 = 54).",
-          "explanation": "A complete table, both representations and the 9s pattern earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "7, 14, 21",
-            "70",
-            "6 + 6 + 6 + 6",
-            "24",
-            "add up to 9"
+          "type": "multiple_choice",
+          "prompt": "Which repeated addition is the same as $4 \\times 6$?",
+          "options": [
+            "4 + 6 + 4 + 6",
+            "4 + 4 + 4 + 4",
+            "6 + 6 + 6 + 6 + 6",
+            "6 + 6 + 6 + 6"
           ],
+          "answer": "6 + 6 + 6 + 6",
+          "explanation": "4 × 6 means 4 groups of 6: 6 + 6 + 6 + 6 = 24.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.2.1.1"
         }
       ]
@@ -404,5 +425,12 @@
         "time_limit_seconds": 35
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

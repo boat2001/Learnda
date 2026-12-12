@@ -39,7 +39,7 @@
   "generated": {
     "lesson": {
       "title": "Religious Festivals",
-      "description": "Festivals are happy times of celebration. Learn about Christian, Islamic and traditional festivals celebrated in Ghana.",
+      "description": "Ama hears that a neighbour is preparing for a religious festival. A special day can help people remember a story or express their faith.",
       "objectives": [
         "Explain what a religious festival is.",
         "Name festivals of the three main religions in Ghana.",
@@ -47,9 +47,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama hears that a neighbour is preparing for a religious festival. A special day can help people remember a story or express their faith.</p>"
+          ]
+        },
+        {
           "heading": "What is a festival?",
           "paragraphs": [
             "<p>A <strong>festival</strong> is a special time when people come together to <strong>celebrate</strong>, thank God and remember important events. People wear nice clothes, share food, pray, sing and dance.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>For Christians, Christmas remembers the birth of Jesus. For Muslims, Eid al-Fitr marks the end of Ramadan.</p>",
+            "<p>Other festivals have other meanings. A meaning is why a day matters; food, music or gathering may be part of how it is observed.</p>",
+            "<p>Practices can differ between families.</p>"
           ]
         },
         {
@@ -62,6 +78,13 @@
           "heading": "What happens at festivals",
           "paragraphs": [
             "<p>At Christmas, Kofi's family goes to church, eats rice and chicken, and visits relatives. At Eid, Amina wears new clothes, prays at the praying ground and shares meat with neighbours. At Homowo, Naa's family sprinkles <em>kpekple</em> and laughs at hunger. At every festival people <strong>pray, give thanks, share and forgive</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a simple festival picture and explain one meaning with a carer’s help. Do not assume every classmate celebrates the same day.</p>"
           ]
         }
       ],
@@ -254,19 +277,17 @@
           "indicator_code": "B1.2.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name one festival from each of the three religions and say one thing people do at one of them.",
-          "options": [],
-          "answer": "E.g. Christmas (Christian), Eid al-Fitr (Islamic), Homowo (Traditional). At Eid al-Fitr people wear new clothes and pray together.",
-          "explanation": "One mark per festival and one for an activity.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "Which is an Islamic festival?",
+          "options": [
             "Christmas",
-            "Eid",
             "Homowo",
-            "pray",
-            "share"
+            "Easter",
+            "Eid al-Fitr"
           ],
+          "answer": "Eid al-Fitr",
+          "explanation": "At Eid al-Fitr people wear new clothes and pray together.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.2.1.1"
         }
       ]
@@ -353,5 +374,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

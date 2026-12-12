@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Percentage of a Quantity",
-      "description": "Find a percentage of a quantity and find what percent one number is of another, use benchmark percentages like 10%, 25% and 50% to estimate, and solve real-life percent problems.",
+      "description": "The reading club has 80 pretend tokens. It plans to use 25% for new story cards. A percentage sounds different from a fraction, but it is another way to describe a share.",
       "objectives": [
         "Find a percentage of a whole-number quantity.",
         "Express one quantity as a percentage of another.",
@@ -58,9 +58,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>The reading club has 80 pretend tokens. It plans to use 25% for new story cards.</p>",
+            "<p>A percentage sounds different from a fraction, but it is another way to describe a share.</p>"
+          ]
+        },
+        {
           "heading": "Finding a percentage of a quantity",
           "paragraphs": [
             "<p>Percent means 'out of 100', so 30% of 80 = $\\tfrac{30}{100} \\times 80 = 24$.</p><p>A quick way: find 1% (divide by 100) or 10% (divide by 10), then multiply.</p><ul><li>10% of 60 = 6, so 30% of 60 = 18.</li><li>1% of 40 = 0.4, so 15% of 40 = 6.</li><li>5% is half of 10%: 5% of 80 = 4.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Twenty-five percent means 25 out of every 100 equal parts, which is one quarter. One quarter of 80 is 80 ÷ 4 = 20 tokens.</p>",
+            "<p>For 15% of 80, find 10% = 8 and 5% = 4, then add to get 12. If 20 is 25% of an unknown whole, the whole contains four such quarters: 4 × 20 = 80.</p>",
+            "<p>Always ask, “A percentage of what?” The same percentage can give different amounts when the whole changes.</p>"
           ]
         },
         {
@@ -73,6 +90,13 @@
           "heading": "Percent in real life",
           "paragraphs": [
             "<ul><li><strong>Tests</strong>: Akosua scores 42 out of 50 → $\\tfrac{42}{50} = \\tfrac{84}{100} = 84\\%$.</li><li><strong>Discounts</strong>: a GH₵80 pair of shoes is reduced by 25%. Discount = GH₵20, new price GH₵60.</li><li><strong>Attendance</strong>: 36 of 40 learners came to school → 90%.</li><li><strong>Savings interest</strong>: GH₵50 earns 10% interest → GH₵5 more.</li><li><strong>Phone battery</strong>: 75% charged means three-quarters full.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can connect useful benchmarks: 50% is one half, 25% is one quarter and 10% is one tenth. I will label both the percentage and the whole in a sale-price or class-survey problem so I do not confuse a rate with an amount.</p>"
           ]
         }
       ],
@@ -99,11 +123,11 @@
         }
       ],
       "summary_points": [
-        "x% of a quantity = x/100 × the quantity.",
-        "Find 10% by dividing by 10, then build other percents from it.",
-        "50% = ½, 25% = ¼, 75% = ¾, 20% = ⅕.",
-        "To find what percent A is of B, write A/B with denominator 100.",
-        "Percent is used for marks, discounts, interest and attendance."
+        "I will remember: x% of a quantity = x/100 × the quantity.",
+        "I will find 10% by dividing by 10, then build other percents from it.",
+        "I will remember: 50% = ½, 25% = ¼, 75% = ¾, 20% = ⅕.",
+        "I know that to find what percent A is of B, write A/B with denominator 100.",
+        "I will remember: Percent is used for marks, discounts, interest and attendance."
       ],
       "exercises": [
         {
@@ -287,21 +311,17 @@
           "indicator_code": "B5.1.5.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Find 15% of 80 using the 10% method and explain each step. (b) Estimate 52% of 61 and 9% of 98 using benchmarks. (c) A shop sells a GH₵90 radio. In a sale the price drops by 30%. Kofi pays with GH₵70. How much change does he get?",
-          "options": [],
-          "answer": "(a) 10% of 80 = 8; 5% = half of 8 = 4; 15% = 8 + 4 = 12. (b) About 50% of 60 = 30; about 10% of 100 = 10. (c) 30% of 90 = 27; sale price 90 − 27 = GH₵63; change 70 − 63 = GH₵7.",
-          "explanation": "Correct method, estimates and the multi-step answer earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "10%",
-            "8",
-            "12",
-            "30",
-            "10",
+          "type": "multiple_choice",
+          "prompt": "A GH₵90 radio is reduced by 30% in a sale. Kofi pays with GH₵70. How much change does he get?",
+          "options": [
+            "GH₵7",
+            "GH₵27",
             "GH₵63",
-            "GH₵7"
+            "GH₵10"
           ],
+          "answer": "GH₵7",
+          "explanation": "30% of 90 = 27, so the sale price is 90 − 27 = GH₵63. Change: 70 − 63 = GH₵7.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.5.1.2"
         }
       ]
@@ -406,5 +426,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

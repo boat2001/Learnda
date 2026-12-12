@@ -290,24 +290,17 @@
           "indicator_code": "JHS1.2.3.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "A canteen records sales in Excel: column A = Item, B = Quantity, C = Unit price (GH₵), D = Amount, rows 2 to 6. (a) Write the formula for D2 and explain how to copy it to D3:D6. (b) Write formulas for: the total amount in D7; the average unit price; the highest quantity sold; the number of items listed. (c) If B2 = 3 and C2 = 45, what is D2? (d) Explain the difference between =B2+C2*2 and =(B2+C2)*2 when B2 = 3 and C2 = 45. (e) Name two error messages and their causes.",
-          "options": [],
-          "answer": "(a) =B2*C2; select D2 and drag the fill handle down to D6 (references change to B3*C3, etc.). (b) Total: =SUM(D2:D6); average price: =AVERAGE(C2:C6); highest quantity: =MAX(B2:B6); number of items: =COUNTA(A2:A6) or =COUNT(B2:B6) for numeric quantities. (c) 3 × 45 = 135, so D2 = GH₵135. (d) =B2+C2*2 = 3 + 90 = 93 (multiplication first); =(B2+C2)*2 = 48 × 2 = 96 (brackets first). (e) #DIV/0! – dividing by zero or an empty cell; #NAME? – misspelled function; #VALUE! – text used in a calculation; ###### – column too narrow.",
-          "explanation": "Correct formulas, results and error explanations.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "Quantity is in B2 and unit price in C2. What formula goes in D2 for the amount?",
+          "options": [
+            "=B2+C2",
+            "=SUM(B2)",
             "=B2*C2",
-            "fill handle",
-            "=SUM",
-            "=AVERAGE",
-            "=MAX",
-            "COUNT",
-            "135",
-            "93",
-            "96",
-            "error messages"
+            "=C2-B2"
           ],
+          "answer": "=B2*C2",
+          "explanation": "Drag the fill handle down to copy it. Total: =SUM(D2:D6).",
+          "difficulty": "hard",
           "indicator_code": "JHS1.2.3.3.1"
         }
       ]

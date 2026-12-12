@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Hot and Cold",
-      "description": "Learn what the words hot and cold mean, find hot and cold things around us, and stay safe near hot objects.",
+      "description": "Ama sees steam rising from a cooking pot and keeps back. Her drinking water is cool. Hot and cold help us describe temperature safely.",
       "objectives": [
         "Describe things as hot, warm or cold.",
         "Name hot and cold things at home and in school.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sees steam rising from a cooking pot and keeps back. Her drinking water is cool.</p>",
+            "<p>Hot and cold help us describe temperature safely.</p>"
+          ]
+        },
+        {
           "heading": "Hot things",
           "paragraphs": [
             "<p><strong>Hot</strong> things give out a lot of heat: fire, boiling water, a hot iron, food just cooked, the sun at noon.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Temperature tells how hot or cold something is. We do not need to touch a hot pot to know it may burn.</p>",
+            "<p>A grown-up can compare safe, cool and lukewarm water, or show a thermometer. Heat can move from a warmer thing to a cooler thing.</p>",
+            "<p>Never use touch to test an unknown hot object.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Safety with hot things",
           "paragraphs": [
             "<ul><li>Do not touch a hot pot; use a cloth.</li><li>Stay away from fires and hot irons.</li><li>Let hot food cool before eating.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Sort pictures of a hot cooking pot and a cool drink. Explain why the pot is for grown-ups to handle.</p>",
+            "<p>Ask for help if you are unsure whether an object is safe to touch.</p>"
           ]
         }
       ],
@@ -275,16 +300,17 @@
           "indicator_code": "B1.4.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two hot things and two cold things found at home.",
-          "options": [],
-          "answer": "Hot: fire, cooked soup. Cold: ice, iced water.",
-          "explanation": "Two of each.",
-          "difficulty": "hard",
-          "keywords": [
-            "hot",
-            "cold"
+          "type": "multiple_choice",
+          "prompt": "Which one is hot?",
+          "options": [
+            "Ice",
+            "Iced water",
+            "Fire",
+            "Ice cream"
           ],
+          "answer": "Fire",
+          "explanation": "Fire and cooked soup are hot. Ice is cold.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.1.2.1"
         }
       ]
@@ -380,5 +406,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

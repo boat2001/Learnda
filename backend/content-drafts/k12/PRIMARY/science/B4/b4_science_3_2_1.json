@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "The Solar System",
-      "description": "Learn that the sun is at the centre of the solar system, name the eight planets in order, and understand how the sun's gravity keeps the planets moving around it.",
+      "description": "Esi makes a solar-system model, but the planets are close together on the table. A useful model can show order without showing true scale.",
       "objectives": [
         "Say why the sun sits in the middle of our planetary family.",
         "Name the eight planets in order from the sun.",
@@ -60,9 +60,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi makes a solar-system model, but the planets are close together on the table. A useful model can show order without showing true scale.</p>"
+          ]
+        },
+        {
           "heading": "The sun at the centre",
           "paragraphs": [
             "<p>The <strong>solar system</strong> is the sun and everything that travels around it: planets, their moons, asteroids and comets. 'Solar' means 'of the sun'.</p><p>The sun is at the <strong>centre</strong> because it is by far the biggest and heaviest object – over 99% of all the mass in the solar system. Its strong pull (<strong>gravity</strong>) keeps the planets moving around it in paths called <strong>orbits</strong>.</p><p>The sun is a star. Its light takes about 8 minutes to reach the Earth.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The Sun is a star. Eight planets orbit it, with Earth third from the Sun.</p>",
+            "<p>The Moon orbits Earth rather than being a planet of the Sun in the taught grouping. Pluto is classified as a dwarf planet.</p>",
+            "<p>Explain which feature the model shows and which sizes or distances have been simplified.</p>"
           ]
         },
         {
@@ -75,6 +91,13 @@
           "heading": "Inner and outer planets",
           "paragraphs": [
             "<ul><li><strong>Inner planets</strong> (Mercury, Venus, Earth, Mars): small and rocky.</li><li><strong>Outer planets</strong> (Jupiter, Saturn, Uranus, Neptune): very large, mostly gas or ice.</li></ul><p>The further a planet is from the sun, the longer it takes to go round it and the colder it usually is. Earth takes 1 year; Mercury takes about 88 days; Neptune about 165 years.</p><p>Pluto was once called a planet but since 2006 it is called a dwarf planet.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can name the model’s purpose and a limitation. I will not treat a classroom spacing diagram as a scale map of space.</p>"
           ]
         }
       ],
@@ -101,11 +124,11 @@
         }
       ],
       "summary_points": [
-        "The sun is at the centre of the solar system.",
-        "The sun's gravity keeps the planets in orbit.",
-        "Order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
-        "Inner planets are rocky; outer planets are giant and gassy or icy.",
-        "Planets further from the sun take longer to orbit it."
+        "I know that the sun is at the centre of the solar system.",
+        "I know that the sun's gravity keeps the planets in orbit.",
+        "I will order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+        "I will remember: Inner planets are rocky. I will remember: outer planets are giant and gassy or icy.",
+        "I will remember: Planets further from the sun take longer to orbit it."
       ],
       "exercises": [
         {
@@ -287,21 +310,17 @@
           "indicator_code": "B4.3.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain why the sun is at the centre of the solar system. (b) Name the eight planets in order from the sun and give a way to remember them. (c) Compare inner and outer planets, and explain why planets far from the sun are colder.",
-          "options": [],
-          "answer": "(a) The sun is the biggest and heaviest object in the solar system (over 99% of its mass); its strong gravity pulls the planets so they orbit it. (b) Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune – 'My Very Educated Mother Just Served Us Noodles'. (c) Inner planets are small and rocky and close to the sun; outer planets are huge and mostly gas or ice and far away. Far planets receive less of the sun's heat and light, so they are colder.",
-          "explanation": "A clear reason, the correct order and a valid comparison earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "gravity",
-            "biggest",
-            "Mercury",
-            "Neptune",
-            "rocky",
-            "gas",
-            "less heat"
+          "type": "multiple_choice",
+          "prompt": "Why are the planets far from the sun colder than those near it?",
+          "options": [
+            "They are made of ice that the sun cannot melt.",
+            "They spin faster, which blows their heat away.",
+            "They are hidden behind the other planets.",
+            "They receive less of the sun's heat and light."
           ],
+          "answer": "They receive less of the sun's heat and light.",
+          "explanation": "The farther a planet is from the sun, the less heat and light reach it, so it is colder.",
+          "difficulty": "hard",
           "indicator_code": "B4.3.2.1.1"
         }
       ]
@@ -406,5 +425,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Position and Movement with Cardinal Points",
-      "description": "Describe where objects are and how they move using the cardinal points north, south, east and west, on maps and grids.",
+      "description": "Esi moves a counter north and then east on a map. The north arrow anchors directions even when the paper is turned.",
       "objectives": [
         "Name the four cardinal points and where they are on a compass.",
         "Describe the position of a place using north, south, east and west.",
@@ -60,9 +60,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi moves a counter north and then east on a map. The north arrow anchors directions even when the paper is turned.</p>"
+          ]
+        },
+        {
           "heading": "The four cardinal points",
           "paragraphs": [
             "<p>The four main directions are the <strong>cardinal points</strong>: <strong>North (N)</strong>, <strong>East (E)</strong>, <strong>South (S)</strong> and <strong>West (W)</strong>. Going clockwise from North: N, E, S, W. A memory sentence: <em>Never Eat Sour Watermelon</em>.</p><p>North and South are opposite; East and West are opposite. On most maps North is at the top.</p><p>The sun rises in the <strong>east</strong> and sets in the <strong>west</strong>. In the morning, if you face the rising sun, East is in front, West behind, North on your left and South on your right.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Start at the marked point and follow 3 equal grid spaces north, then 2 east. Record each move in order.</p>",
+            "<p>North is not always the direction a person faces; it follows the map’s orientation. Returning to the start needs opposite movements with the right distances.</p>"
           ]
         },
         {
@@ -75,6 +90,13 @@
           "heading": "Movement on a grid",
           "paragraphs": [
             "<p>On a grid, each move is one square. Directions are given as <em>number of squares + direction</em>.</p><p>Start at the school. Move 2 squares north, then 3 squares east. You end up 2 squares north and 3 squares east of the school.</p><p>To get back: 3 squares west, then 2 squares south (reverse the order and the directions).</p><p>Example: A robot starts at square (1, 1). It moves 4 east and 2 north, then 1 west. It ends 3 squares east and 2 squares north of its start.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can describe a grid route using cardinal points. I will state the start, direction and distance of each move.</p>"
           ]
         }
       ],
@@ -105,11 +127,11 @@
         }
       ],
       "summary_points": [
-        "The cardinal points are N, E, S and W (clockwise).",
-        "North is opposite south; east is opposite west.",
-        "The sun rises in the east and sets in the west.",
-        "Describe position as 'X is north of Y'.",
-        "Give movements as a number of squares and a direction."
+        "I know that the cardinal points are N, E, S and W (clockwise).",
+        "I will remember: North is opposite south. I will remember: east is opposite west.",
+        "I know that the sun rises in the east and sets in the west.",
+        "I will describe position as 'X is north of Y'.",
+        "I will give movements as a number of squares and a direction."
       ],
       "exercises": [
         {
@@ -291,19 +313,17 @@
           "indicator_code": "B4.3.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Name the four cardinal points in clockwise order from north and give a way to remember them. (b) Explain how to find north using the morning sun. (c) Write directions on a grid from your house to a shop that is 4 squares east and 2 squares south, and the directions back.",
-          "options": [],
-          "answer": "(a) North, East, South, West – 'Never Eat Sour Watermelon'. (b) Face the rising sun: that is east; north is on your left, south on your right and west behind you. (c) Go: 4 squares east, then 2 squares south. Back: 2 squares north, then 4 squares west.",
-          "explanation": "Correct order, sun method and both sets of directions earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "North, East, South, West",
-            "rising sun",
-            "left",
-            "4 squares east",
-            "2 squares north"
+          "type": "multiple_choice",
+          "prompt": "In the morning you stand facing the rising sun. Which direction is on your left?",
+          "options": [
+            "south",
+            "north",
+            "west",
+            "east"
           ],
+          "answer": "north",
+          "explanation": "The sun rises in the east. Facing east, north is on your left, south on your right and west behind you.",
+          "difficulty": "hard",
           "indicator_code": "B4.3.2.1.1"
         }
       ]
@@ -408,5 +428,12 @@
         "time_limit_seconds": 35
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

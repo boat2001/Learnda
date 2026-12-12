@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Nkyerɛkyerɛ Ntwerɛeɛ (Informative Writing)",
-      "description": "Write in Twi about your own day and about events shown in pictures, then check and correct your writing.",
+      "description": "Esi records a school-day sequence. Informative writing should make the actual events clear rather than turn every detail into a dramatic story.",
       "objectives": [
         "Write an ordered account of what you did during the day.",
         "Write sentences that tell the events in a set of pictures.",
@@ -53,9 +53,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi records a school-day sequence. Informative writing should make the actual events clear rather than turn every detail into a dramatic story.</p>"
+          ]
+        },
+        {
           "heading": "Me da no",
           "paragraphs": [
             "<p><em>Ɛnnɛ, mesɔreɛ anɔpa nnɔnsia. Mepraa yɛn abansoɔ, na mehohoroeɛ. Afei mekɔɔ sukuu. Awia, me ne me nnamfo dii aduane. Anwummerɛ, meyɛɛ me fiefie adesua.</em></p><p>Fa ɛberɛ nsɛmfua: <em>anɔpa, awia, anwummerɛ, afei, ɛno akyi</em>.</p><p class=\"note\"><em>English note:</em> A day account in order: morning, afternoon, evening, using time words like afei (then) and ɛno akyi (after that).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use taught time links to organise the account. Include relevant known facts and keep the sequence consistent.</p>",
+            "<p>When describing pictures, separate observation from inference. A reader should know what happened and how the information is known.</p>",
+            "<p>Use a pretend day if real personal routines should stay private.</p>"
           ]
         },
         {
@@ -68,6 +84,13 @@
           "heading": "Hwɛ wo ntwerɛeɛ mu yie",
           "paragraphs": [
             "<ul><li>Kasamu biara hyɛ ase de nkyerɛwdeɛ kɛseɛ?</li><li>( . ) ne ( ? ) wɔ wɔn baabi?</li><li>Nsɛmfua no sua no yie? (ɛ ne ɔ)</li><li>Nneɛma no wɔ ɛtoatoa so?</li></ul><p class=\"note\"><em>English note:</em> Editing checklist: capitals, punctuation, spelling (watch ɛ and ɔ), and order.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can organise information clearly using checked language. I will not fill a factual gap with an invented detail.</p>"
           ]
         }
       ],
@@ -98,10 +121,10 @@
         }
       ],
       "summary_points": [
-        "Kyerɛw wo da no ɛtoatoa so: anɔpa, awia, anwummerɛ.",
-        "Mfoni biara, kasamu baako.",
-        "Fa afei ne ɛno akyi kyerɛ ɛtoatoa so.",
-        "Hwɛ nkyerɛwdeɛ kɛseɛ, nsɛnkyerɛnne ne nsɛmfua sua mu ansa na wode ama."
+        "I will remember: Kyerɛw wo da no ɛtoatoa so: anɔpa, awia, anwummerɛ.",
+        "I will remember: Mfoni biara, kasamu baako.",
+        "I will remember: Fa afei ne ɛno akyi kyerɛ ɛtoatoa so.",
+        "I will remember: Hwɛ nkyerɛwdeɛ kɛseɛ, nsɛnkyerɛnne ne nsɛmfua sua mu ansa na wode ama."
       ],
       "exercises": [
         {
@@ -268,16 +291,17 @@
           "indicator_code": "B4.4.6.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Kyerɛw kasamu 4 a ɛka wo da no ho, na kyerɛ adeɛ baako a wohwɛ ansa na wode ama.",
-          "options": [],
-          "answer": "Mesɔreɛ anɔpa. Mekɔɔ sukuu. Awia medii aduane. Anwummerɛ meyɛɛ me fiefie adesua. Mehwɛ sɛ kasamu biara wie ( . ).",
-          "explanation": "Day account + one edit check.",
-          "difficulty": "hard",
-          "keywords": [
-            "anɔpa",
-            "anwummerɛ"
+          "type": "multiple_choice",
+          "prompt": "Ansa na wode wo nkyekyɛmu bɛma no, ɛdeɛn na ɛsɛ sɛ wohwɛ?",
+          "options": [
+            "Sɛ kasamu biara wie ( . )",
+            "Sɛ wo krataa no yɛ fɛ",
+            "Sɛ wo pɛnsere yɛ foforɔ",
+            "Sɛ wo damfo akenkan"
           ],
+          "answer": "Sɛ kasamu biara wie ( . )",
+          "explanation": "Hwɛ sɛ kasamu biara wie yie, na nkyerɛwdeɛ kɛseɛ wɔ mfitiaseɛ.",
+          "difficulty": "hard",
           "indicator_code": "B4.4.6.1.3"
         }
       ]
@@ -373,5 +397,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

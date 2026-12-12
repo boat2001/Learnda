@@ -289,20 +289,17 @@
           "indicator_code": "B6.1.2.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Work out $4{,}235 \\div 7$ by short division. (b) Work out $1{,}725 \\div 23$ by long division, showing each DMSB step. (c) A farmer has 1,000 seedlings to plant in rows of 36. How many full rows are there, how many seedlings are left over, and how would you check?",
-          "options": [],
-          "answer": "(a) 42 ÷ 7 = 6; 3 ÷ 7 = 0 r 3 → 35 ÷ 7 = 5; answer 605. (b) 172 ÷ 23 = 7 (161), 172 − 161 = 11, bring down 5 → 115; 115 ÷ 23 = 5 (115), remainder 0; answer 75. (c) 36 × 27 = 972, 1,000 − 972 = 28 → 27 full rows, 28 left over; check 27 × 36 + 28 = 1,000.",
-          "explanation": "Correct quotients with working and a checked remainder earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "605",
-            "75",
-            "161",
-            "115",
-            "27 full rows",
-            "28"
+          "type": "multiple_choice",
+          "prompt": "1,000 seedlings are planted in rows of 36. How many full rows are there, and how many are left over?",
+          "options": [
+            "28 rows, 27 left over",
+            "27 rows, 8 left over",
+            "26 rows, 64 left over",
+            "27 rows, 28 left over"
           ],
+          "answer": "27 rows, 28 left over",
+          "explanation": "36 × 27 = 972 and 1,000 − 972 = 28. Check: 27 × 36 + 28 = 1,000.",
+          "difficulty": "hard",
           "indicator_code": "B6.1.2.4.1"
         }
       ]

@@ -311,19 +311,17 @@
           "indicator_code": "JHS2.1.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "In a market, 40 traders were asked what they sell. 25 sell tomatoes, 20 sell pepper and 8 sell neither. (a) How many sell tomatoes or pepper or both? (b) How many sell both? (c) Describe a Venn diagram showing this.",
-          "options": [],
-          "answer": "(a) $40 - 8 = 32$. (b) $25 + 20 - 32 = 13$. (c) Tomatoes only 12, both 13, pepper only 7, and 8 outside both circles.",
-          "explanation": "Use $n(T \\cup P) = n(T) + n(P) - n(T \\cap P)$.",
-          "difficulty": "hard",
-          "keywords": [
-            "32",
+          "type": "multiple_choice",
+          "prompt": "Of 40 traders, 25 sell tomatoes, 20 sell pepper and 8 sell neither. How many sell both?",
+          "options": [
+            "12",
+            "7",
             "13",
-            "12 tomatoes only",
-            "7 pepper only",
-            "8 outside"
+            "5"
           ],
+          "answer": "13",
+          "explanation": "40 − 8 = 32 sell at least one. 25 + 20 − 32 = 13.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.1.1.2.2"
         }
       ]

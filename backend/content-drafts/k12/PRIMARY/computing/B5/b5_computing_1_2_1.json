@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "The Windows Desktop and File Explorer",
-      "description": "Go further with the desktop: personalise and edit the background, pin apps to the Taskbar and Start, create shortcuts, move and copy files into folders, and find your way around File Explorer.",
+      "description": "Kojo has saved a poem on the desktop, but the class project folder is empty. “I wrote it, so where did it go?” Finding the file is easier when we check its name and location together.",
       "objectives": [
         "Change and adjust the desktop background picture, colour and fit.",
         "Pin programs to the Taskbar or Start menu.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo has saved a poem on the desktop, but the class project folder is empty. “I wrote it, so where did it go?”</p>",
+            "<p>Finding the file is easier when we check its name and location together.</p>"
+          ]
+        },
+        {
           "heading": "Personalising and customising",
           "paragraphs": [
             "<p>Right-click the desktop → <strong>Personalise</strong>. In Settings you will find:</p><ul><li><strong>Background</strong> – choose Picture, Solid colour or Slideshow; choose a fit (Fill, Fit, Stretch, Tile, Centre, Span). Use <strong>Browse</strong> to choose your own photo; before using it you can crop or brighten it in the <strong>Photos</strong> app.</li><li><strong>Colours</strong> – choose light or dark mode and an accent colour for the Start menu and Taskbar.</li><li><strong>Lock screen</strong> – the picture shown before you sign in.</li><li><strong>Themes</strong> – a ready-made set of background, colours and sounds.</li><li><strong>Taskbar</strong> – move it, hide it automatically, or choose which icons show.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Open File Explorer on the classroom Windows computer and look at the address bar to see the current folder. In a teacher-approved practice folder, copy a sample poem and paste it into a second folder: both places now have a copy.</p>",
+            "<p>Cut and paste moves the file instead. A shortcut points to an item; it is not a second copy of the whole document.</p>",
+            "<p>Pinning an app gives quick access, while changing a background changes appearance. The exact menus differ across Windows versions, so follow labels and your teacher’s demonstration.</p>"
           ]
         },
         {
@@ -80,6 +97,14 @@
           "heading": "File Explorer",
           "paragraphs": [
             "<p><strong>File Explorer</strong> (Windows key + E, or the yellow folder icon) shows everything stored on the computer.</p><ul><li><strong>Navigation pane</strong> (left) – Quick access, This PC, Network.</li><li><strong>This PC</strong> – Desktop, Documents, Downloads, Music, Pictures, Videos and drives such as <em>Local Disk (C:)</em> and a USB flash drive.</li><li><strong>Address bar</strong> – shows where you are, e.g. <em>This PC › Documents › English B5</em>.</li><li><strong>Search box</strong> – find a file by name.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can organise my own practice files with clear names and folders. I will check the destination after a copy or move and avoid changing a shared computer’s settings without permission.</p>",
+            "<p>A tidy screen helps, but knowing the saved location matters more than remembering an icon’s position.</p>"
           ]
         }
       ],
@@ -110,11 +135,11 @@
         }
       ],
       "summary_points": [
-        "Personalise → Background, Colours, Lock screen, Themes and Taskbar.",
-        "Right-click a program to pin it to the Taskbar or Start.",
-        "A shortcut has an arrow and points to the real file.",
-        "Copy keeps the original; Cut moves it.",
-        "File Explorer (Win + E) shows This PC, drives and folders."
+        "I will remember: Personalise → Background, Colours, Lock screen, Themes and Taskbar.",
+        "I will remember: Right-click a program to pin it to the Taskbar or Start.",
+        "I know that a shortcut has an arrow and points to the real file.",
+        "I know that copy keeps the original. I will remember: Cut moves it.",
+        "I will remember: File Explorer (Win + E) shows This PC, drives and folders."
       ],
       "exercises": [
         {
@@ -253,18 +278,17 @@
           "indicator_code": "B5.1.2.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Explain how to put a shortcut to a document called 'Timetable' on the desktop.",
-          "options": [],
-          "answer": "Find Timetable in File Explorer, right-click it, choose Send to, then Desktop (create shortcut). The shortcut icon with an arrow appears on the desktop.",
-          "explanation": "Right-click → Send to → Desktop.",
-          "difficulty": "hard",
-          "keywords": [
-            "right-click",
-            "send to",
-            "desktop",
-            "shortcut"
+          "type": "multiple_choice",
+          "prompt": "How do you put a shortcut to a document called 'Timetable' on the desktop?",
+          "options": [
+            "Right-click it, choose Send to, then Desktop (create shortcut).",
+            "Double-click it and press Delete on the keyboard.",
+            "Rename it to 'Desktop' so that it moves there.",
+            "Copy all its text and paste it onto the desktop."
           ],
+          "answer": "Right-click it, choose Send to, then Desktop (create shortcut).",
+          "explanation": "Send to → Desktop (create shortcut) puts a shortcut icon with a small arrow on the desktop.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.2.1.4"
         },
         {
@@ -417,5 +441,12 @@
         "time_limit_seconds": 15
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

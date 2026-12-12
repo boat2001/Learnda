@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Telling the Time with Minutes",
-      "description": "Tell the time in Twi by the hour, the half hour and the minute.",
+      "description": "Esi compares ten past eight with ten to nine. Both mention ten minutes, but the clock positions differ.",
       "objectives": [
         "Tell the time by the hour and half hour in Twi.",
         "Tell the time with minutes past the hour.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi compares ten past eight with ten to nine. Both mention ten minutes, but the clock positions differ.</p>"
+          ]
+        },
+        {
           "heading": "Hour and half hour",
           "paragraphs": [
             "<p><em>Ɛyɛ dɔn nwɔtwe.</em> (It is eight o’clock.)<br><em>Ɛyɛ dɔn nwɔtwe ne fa.</em> (It is half past eight.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use the taught model for minutes past and minutes remaining to the next hour. On 8:10, ten minutes have passed after eight.</p>",
+            "<p>On 8:50, ten minutes remain before nine. Match each complete spoken phrase to a teaching clock and let a fluent speaker model pronunciation.</p>",
+            "<p>Do not choose a time from one number alone.</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "Minutes to",
           "paragraphs": [
             "<p><em>Aka simma du ma ayɛ dɔn nkron.</em> (Ten minutes remain to make nine o’clock, 8:50.)<br><em>Aka simma dunum ma ayɛ dɔn nkron.</em> (8:45.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish a taught minutes-past phrase from a minutes-to phrase. I will check both the hour and minutes.</p>"
           ]
         }
       ],
@@ -97,10 +120,10 @@
         }
       ],
       "summary_points": [
-        "Ɛyɛ dɔn … tells the hour.",
-        "Ne fa means half past.",
-        "Ne simma … gives minutes past the hour.",
-        "Aka simma … ma ayɛ dɔn … gives minutes to the hour."
+        "I will remember: Ɛyɛ dɔn … tells the hour.",
+        "I will remember: Ne fa means half past.",
+        "I will remember: Ne simma … gives minutes past the hour.",
+        "I will remember: Aka simma … ma ayɛ dɔn … gives minutes to the hour."
       ],
       "exercises": [
         {
@@ -267,16 +290,17 @@
           "indicator_code": "B3.1.11.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "School starts at 7:30 and break is at 10:15. Say both times in Twi.",
-          "options": [],
-          "answer": "Sukuu firi aseɛ dɔn nson ne fa. Ahomegyeɛ yɛ dɔn du ne simma dunum.",
-          "explanation": "Both times.",
-          "difficulty": "hard",
-          "keywords": [
-            "ne fa",
-            "simma dunum"
+          "type": "multiple_choice",
+          "prompt": "How do you say 7:30 in Twi?",
+          "options": [
+            "dɔn nwɔtwe ne fa",
+            "dɔn nson pɛ",
+            "dɔn nson ne fa",
+            "dɔn du ne fa"
           ],
+          "answer": "dɔn nson ne fa",
+          "explanation": "“ne fa” means and a half. 10:15 is dɔn du ne simma dunum.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.11.1.2"
         }
       ]
@@ -372,5 +396,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

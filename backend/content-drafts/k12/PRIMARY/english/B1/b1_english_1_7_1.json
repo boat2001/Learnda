@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Listening Comprehension",
-      "description": "Listen to a short story about Mawuli's trip to the market, say what happened in order, talk about the characters, and describe pictures of vehicles and animals.",
+      "description": "There is a bag by the door in our little story. We will listen for a clue about whose bag it is. We do not need to guess from its colour.",
       "objectives": [
         "Listen to and say back a short story.",
         "Tell the events of the story in the right order.",
@@ -63,9 +63,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>There is a bag by the door in our little story. We will listen for a clue about whose bag it is.</p>",
+            "<p>We do not need to guess from its colour.</p>"
+          ]
+        },
+        {
           "heading": "Story: Mawuli Goes to the Market",
           "paragraphs": [
             "<p><em>On Saturday, Mawuli went to Ho market with his mother, Mama Afi. They took a red trotro. At the market, Mama Afi bought tomatoes, onions and fish. Mawuli carried the small basket.</em></p><p><em>Suddenly, a little boy was crying. He could not find his mother. Mawuli held his hand and took him to the market office. A kind woman called his mother on the loudspeaker. Soon his mother came running. \"Thank you!\" she said. Mama Afi was proud of Mawuli.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Listen: \"Esi puts her book in a bag. She carries the bag to school.\"</p>",
+            "<p>The words tell us it is Esi’s bag. If asked who carries it, we answer Esi.</p>",
+            "<p>If asked where she takes it, we answer school. We use what we hear, rather than add a new event.</p>"
           ]
         },
         {
@@ -84,6 +101,14 @@
           "heading": "Describing pictures",
           "paragraphs": [
             "<p>When you describe, say the <strong>colour, size, shape</strong> and <strong>what it does</strong>:</p><ul><li><em>This is a red trotro. It is big. It carries many people.</em></li><li><em>This is a tractor. It is green. It works on the farm.</em></li><li><em>This is a goat. It has horns and four legs. It says 'meeh'.</em></li><li><em>This is a canoe. It is long. It moves on water.</em></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Ask someone to read those 2 sentences. Tell them one thing you know from the words.</p>",
+            "<p>If you are unsure, ask to hear them again.</p>"
           ]
         }
       ],
@@ -267,17 +292,17 @@
           "indicator_code": "B1.1.7.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Describe a goat in two sentences (what it looks like and the sound it makes).",
-          "options": [],
-          "answer": "E.g. A goat has four legs and two horns. It says 'meeh'.",
-          "explanation": "Marks for appearance and sound.",
-          "difficulty": "hard",
-          "keywords": [
-            "legs",
-            "horns",
-            "meeh"
+          "type": "multiple_choice",
+          "prompt": "What sound does a goat make?",
+          "options": [
+            "Moo",
+            "Meeh",
+            "Woof",
+            "Quack"
           ],
+          "answer": "Meeh",
+          "explanation": "A goat says 'meeh'. A cow says 'moo' and a dog says 'woof'.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.7.1.4"
         }
       ]
@@ -364,5 +389,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

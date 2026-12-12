@@ -308,18 +308,17 @@
           "indicator_code": "JHS2.2.2.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "A rectangle has area $(4a^2 - 10a) \\text{ cm}^2$ and width $2a$ cm. (a) Factorise the area and write the length. (b) When $a = 4$, find the length, the width and the area, and check that length × width = area.",
-          "options": [],
-          "answer": "(a) $4a^2 - 10a = 2a(2a - 5)$, so the length is $(2a - 5)$ cm. (b) Length $= 3$ cm, width $= 8$ cm, area $= 4(16) - 10(4) = 24 \\text{ cm}^2$; $3 \\times 8 = 24$. ✔",
-          "explanation": "Take out the common factor $2a$, then substitute $a = 4$.",
-          "difficulty": "hard",
-          "keywords": [
-            "2a(2a − 5)",
-            "length 2a − 5",
-            "3 cm and 8 cm",
-            "24 cm²"
+          "type": "multiple_choice",
+          "prompt": "Factorise $4a^2 - 10a$.",
+          "options": [
+            "$2(2a^2 - 5)$",
+            "$4a(a - 10)$",
+            "$a(4a - 5)$",
+            "$2a(2a - 5)$"
           ],
+          "answer": "$2a(2a - 5)$",
+          "explanation": "The HCF is 2a. With width 2a, the length is (2a − 5).",
+          "difficulty": "hard",
           "indicator_code": "JHS2.2.2.1.4"
         }
       ]

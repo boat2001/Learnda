@@ -315,18 +315,17 @@
           "indicator_code": "JHS1.3.2.3.5"
         },
         {
-          "type": "theory",
-          "prompt": "A cyclist rides 6 km on a bearing of 090°, then 8 km on a bearing of 000°. (a) Write each stage as a column vector. (b) Find the total displacement as a column vector. (c) Find the distance from the start to the finish. (d) What is the back bearing of the first stage?",
-          "options": [],
-          "answer": "(a) $\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}$ and $\\begin{pmatrix} 0 \\\\ 8 \\end{pmatrix}$. (b) $\\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}$. (c) $\\sqrt{36 + 64} = 10$ km. (d) $090° + 180° = 270°$.",
-          "explanation": "East is $+x$ and north is $+y$; add the vectors, then use $\\sqrt{x^2 + y^2}$.",
-          "difficulty": "hard",
-          "keywords": [
-            "(6, 0) and (0, 8)",
-            "(6, 8)",
-            "10 km",
-            "270°"
+          "type": "multiple_choice",
+          "prompt": "A cyclist rides 6 km on a bearing of 090°, then 8 km on a bearing of 000°. How far is the finish from the start?",
+          "options": [
+            "14 km",
+            "2 km",
+            "48 km",
+            "10 km"
           ],
+          "answer": "10 km",
+          "explanation": "The displacement is (6, 8), so the distance is $\\sqrt{36 + 64} = 10$ km.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.3.2.3.5"
         }
       ]

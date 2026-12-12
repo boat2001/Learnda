@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Reading for Fun: The Talking Drum",
-      "description": "Read a short Twi story aloud for enjoyment, with correct sounds and expression.",
+      "description": "Ama enjoys the talking-drum story and wants to share a favourite moment. Enjoyment can lead into careful rereading rather than a rush to finish.",
       "objectives": [
         "Read a short Twi story aloud correctly.",
         "Enjoy and talk about the story.",
@@ -51,9 +51,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama enjoys the talking-drum story and wants to share a favourite moment. Enjoyment can lead into careful rereading rather than a rush to finish.</p>"
+          ]
+        },
+        {
           "heading": "Atumpan Kasa",
           "paragraphs": [
             "<p><em>Kwabena papa yɛ ɔkyerɛma.</em> (Kwabena’s father is a drummer.)<br><em>Ɔbɔ atumpan wɔ ahemfie.</em> (He plays the talking drums at the palace.)<br><em>Da bi, Kwabena bisaa sɛ: “Papa, atumpan no tumi kasa?”</em> (One day, Kwabena asked: “Father, can the drums talk?”)<br><em>Papa sereeɛ na ɔbɔɔ: “Kwabena, bra fie!”</em> (Father laughed and drummed: “Kwabena, come home!”)<br><em>Kwabena ani gyeeɛ, na ɔsee sɛ, “Ɛnnɛ mehunuu sɛ twene nso kasa!”</em> (Kwabena was happy and said, “Today I learnt that drums also speak!”)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Hear or read the passage with help. Follow the events and notice how sound or dialogue affects the scene.</p>",
+            "<p>Separate a story’s imaginative elements from a factual claim. Choose one line to revisit and explain what you enjoyed, using a detail from the text rather than only saying it was good.</p>"
           ]
         },
         {
@@ -66,6 +81,13 @@
           "heading": "Read it well",
           "paragraphs": [
             "<p>Read the question with a rising voice and Kwabena’s last words with a happy voice.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can share a personal response supported by a story detail. I will ask for help with a word without losing the enjoyment of the passage.</p>"
           ]
         }
       ],
@@ -92,10 +114,10 @@
         }
       ],
       "summary_points": [
-        "Kwabena’s father is a drummer.",
-        "He plays the atumpan at the palace.",
-        "The drums “spoke” Kwabena’s name.",
-        "Read questions with a rising voice."
+        "I will remember: Kwabena’s father is a drummer.",
+        "I will remember: He plays the atumpan at the palace.",
+        "I know that the drums “spoke” Kwabena’s name.",
+        "I will read questions with a rising voice."
       ],
       "exercises": [
         {
@@ -247,16 +269,17 @@
           "indicator_code": "B3.6.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Read the story aloud and say one thing you enjoyed about it.",
-          "options": [],
-          "answer": "I enjoyed when the drums called Kwabena home, because it showed the drums can talk.",
-          "explanation": "Enjoyment with reason.",
-          "difficulty": "hard",
-          "keywords": [
-            "drums",
-            "because"
+          "type": "multiple_choice",
+          "prompt": "In the story, what called Kwabena home?",
+          "options": [
+            "His mother",
+            "A bird",
+            "The drums",
+            "The rain"
           ],
+          "answer": "The drums",
+          "explanation": "It shows that drums can talk and send messages.",
+          "difficulty": "hard",
           "indicator_code": "B3.6.1.1.1"
         }
       ]
@@ -352,5 +375,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

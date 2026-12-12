@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Phonics: Sounds, Spelling and Word Structure",
-      "description": "See how spelling links to sounds, decode unknown words using blends, digraphs and vowel sounds, and break words into prefixes, suffixes, roots and compound parts.",
+      "description": "Esi meets a word with a familiar beginning and ending. Looking through its structure helps her read rather than guess.",
       "objectives": [
         "Understand the link between spelling and the sounds of speech.",
         "Decode unknown words using blends, digraphs and vowel sounds.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi meets a word with a familiar beginning and ending. Looking through its structure helps her read rather than guess.</p>"
+          ]
+        },
+        {
           "heading": "One sound, different spellings",
           "paragraphs": [
             "<p>The same sound can be spelt in different ways:</p><ul><li>long /ay/: r<strong>ai</strong>n, pl<strong>ay</strong>, c<strong>a</strong>k<strong>e</strong></li><li>long /ee/: tr<strong>ee</strong>, b<strong>ea</strong>ch, happ<strong>y</strong></li><li>/f/: <strong>f</strong>ish, <strong>ph</strong>one</li><li>/k/: <strong>c</strong>at, <strong>k</strong>ite, du<strong>ck</strong></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>In jumping, jump is a base word and ing is an ending. Read the base, then join the ending.</p>",
+            "<p>A teacher can model changes in other words. Sound-spelling patterns help, but some spellings need extra teaching.</p>",
+            "<p>After working out the word, reread the sentence to check its meaning.</p>"
           ]
         },
         {
@@ -72,6 +88,13 @@
           "heading": "Structural analysis",
           "paragraphs": [
             "<table><tr><th>Part</th><th>Meaning</th><th>Examples</th></tr><tr><td>prefix <em>un-</em></td><td>not</td><td>unhappy, unkind, untidy</td></tr><tr><td>prefix <em>re-</em></td><td>again</td><td>redo, rewrite, refill</td></tr><tr><td>suffix <em>-ful</em></td><td>full of</td><td>helpful, careful, joyful</td></tr><tr><td>suffix <em>-less</em></td><td>without</td><td>careless, homeless, useless</td></tr><tr><td>suffix <em>-er</em></td><td>a person who</td><td>farmer, teacher, singer</td></tr><tr><td>compound</td><td>two words</td><td>raincoat, bedroom, toothbrush</td></tr></table><p>Find the <strong>root</strong> first: <em>un-<strong>help</strong>-ful</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use a taught word part to help decoding. I will still look through the whole word and ask about an unfamiliar pattern.</p>"
           ]
         }
       ],
@@ -98,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "One sound can have different spellings: ai, ay, a-e.",
-        "Use blends, digraphs and vowel sounds to decode.",
-        "Prefixes (un-, re-) change meaning at the start.",
-        "Suffixes (-ful, -less, -er) change meaning at the end.",
-        "Find the root word first."
+        "I know that one sound can have different spellings: ai, ay, a-e.",
+        "I will use blends, digraphs and vowel sounds to decode.",
+        "I will remember: Prefixes (un-, re-) change meaning at the start.",
+        "I will remember: Suffixes (-ful, -less, -er) change meaning at the end.",
+        "I will find the root word first."
       ],
       "exercises": [
         {
@@ -271,19 +294,17 @@
           "indicator_code": "B3.2.2.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Make two new words from 'help' using a prefix or suffix and say what each means.",
-          "options": [],
-          "answer": "E.g. helpful – full of help; helpless – without help; helper – a person who helps; unhelpful – not helpful.",
-          "explanation": "Marks for words and meanings.",
-          "difficulty": "hard",
-          "keywords": [
-            "helpful",
-            "helpless",
-            "helper",
-            "prefix",
-            "suffix"
+          "type": "multiple_choice",
+          "prompt": "What does 'helpless' mean?",
+          "options": [
+            "Without help",
+            "Full of help",
+            "A person who helps",
+            "Helping again"
           ],
+          "answer": "Without help",
+          "explanation": "-less means without; -ful means full of; -er means a person who.",
+          "difficulty": "hard",
           "indicator_code": "B3.2.2.1.3"
         }
       ]
@@ -370,5 +391,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

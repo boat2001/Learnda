@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Buying and Giving Change",
-      "description": "Use Ghanaian cedi notes and pesewa coins to pay for items, find totals and work out the change.",
+      "description": "Ama pays 20 pretend cedis for a book priced at 13. The change is the part of her payment that should come back.",
       "objectives": [
         "Find the total cost of two or three items.",
         "Choose notes and coins to pay an amount.",
@@ -59,9 +59,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama pays 20 pretend cedis for a book priced at 13. The change is the part of her payment that should come back.</p>"
+          ]
+        },
+        {
           "heading": "Money we use",
           "paragraphs": [
             "<p>Notes: GH₵1, GH₵2, GH₵5, GH₵10, GH₵20, GH₵50. Coins: 10p, 20p, 50p, GH₵1, GH₵2.</p><p>GH₵1 = 100 pesewas.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Count up from 13 to 20: add 7. So the change is 7 cedis.</p>",
+            "<p>Check by joining price and change: 13 + 7 = 20. Write the unit with the amount.</p>",
+            "<p>When pesewas appear, remember 100 pesewas equals 1 cedi; do not add unlike units as if their numbers meant the same thing.</p>"
           ]
         },
         {
@@ -74,6 +90,13 @@
           "heading": "Giving change",
           "paragraphs": [
             "<p>Pay with GH₵20 for things costing GH₵16. Change = 20 − 16 = <strong>GH₵4</strong>.</p><p>Shopkeepers count up: 16 → 17, 18, 19, 20 gives 4 cedis change.</p><p>With pesewas: an item costs GH₵2.50, pay GH₵5 → change GH₵2.50.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can check change using price plus change equals payment. I will use paper money for practice and agree real transactions with a carer.</p>"
           ]
         }
       ],
@@ -96,10 +119,10 @@
         }
       ],
       "summary_points": [
-        "Add prices to find the total.",
-        "Pay with notes and coins that cover the total.",
-        "Change = amount paid − total cost.",
-        "Count up from the cost to the amount paid."
+        "I will add prices to find the total.",
+        "I will remember: Pay with notes and coins that cover the total.",
+        "I will change = amount paid − total cost.",
+        "I will count up from the cost to the amount paid."
       ],
       "exercises": [
         {
@@ -281,17 +304,17 @@
           "indicator_code": "B3.1.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "A shopkeeper sells you rice for GH₵18. You pay with GH₵50. Show how the shopkeeper counts up to give change.",
-          "options": [],
-          "answer": "18 → 20 is GH₵2, 20 → 50 is GH₵30. Change = GH₵32.",
-          "explanation": "Counting up gives GH₵32.",
-          "difficulty": "hard",
-          "keywords": [
-            "32",
-            "count up",
-            "50"
+          "type": "multiple_choice",
+          "prompt": "Rice costs GH₵18. You pay with GH₵50. What is your change?",
+          "options": [
+            "GH₵42",
+            "GH₵32",
+            "GH₵38",
+            "GH₵68"
           ],
+          "answer": "GH₵32",
+          "explanation": "Count up: 18 → 20 is 2, 20 → 50 is 30. 2 + 30 = 32.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.4.1.1"
         }
       ]
@@ -382,5 +405,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Parler de sa maison: My House",
-      "description": "Learn the French names of the rooms and common objects in a house, ask someone to name an object, sing a short song about the house, and write and label objects.",
+      "description": "Esi draws a pretend home and places a chair in a room. The picture lets French words connect to meaning without sharing her real address.",
       "objectives": [
         "Understand a short text or video about rooms and objects in a house.",
         "Ask someone to name a household object and answer.",
@@ -52,9 +52,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi draws a pretend home and places a chair in a room. The picture lets French words connect to meaning without sharing her real address.</p>"
+          ]
+        },
+        {
           "heading": "The rooms (les pièces)",
           "paragraphs": [
             "<table><tr><th>French</th><th>English</th></tr><tr><td>le salon</td><td>living room / hall</td></tr><tr><td>la chambre</td><td>bedroom</td></tr><tr><td>la cuisine</td><td>kitchen</td></tr><tr><td>la salle de bains</td><td>bathroom</td></tr><tr><td>les toilettes</td><td>toilet</td></tr><tr><td>la cour</td><td>compound / yard</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>La cuisine names the kitchen and la chambre a bedroom in the taught list. Il y a means there is or there are.</p>",
+            "<p>Use a model such as Il y a une table with a matching drawing. Learn the noun with its article because grammatical gender is part of the phrase.</p>"
           ]
         },
         {
@@ -73,6 +88,13 @@
           "heading": "Song: Ma maison",
           "paragraphs": [
             "<p><em>(to a clapping rhythm)</em><br><em>Dans ma maison, il y a un salon,<br>Une table, des chaises, et la télévision.<br>Dans la cuisine, la marmite est là,<br>Dans ma chambre, mon lit, la la la !</em></p><p><strong>Il y a</strong> = there is / there are.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can label a simple home drawing using checked words. I will respect different home arrangements and keep personal locations private.</p>"
           ]
         }
       ],
@@ -103,10 +125,10 @@
         }
       ],
       "summary_points": [
-        "Rooms: le salon, la chambre, la cuisine, la salle de bains.",
-        "Objects: la table, la chaise, le lit, la télévision, la marmite.",
-        "Qu'est-ce que c'est ? – C'est un/une…",
-        "Il y a means there is / there are."
+        "I will remember: Rooms: le salon, la chambre, la cuisine, la salle de bains.",
+        "I will remember: Objects: la table, la chaise, le lit, la télévision, la marmite.",
+        "I will remember: Qu'est-ce que c'est ? – C'est un/une….",
+        "I will remember: Il y a means there is / there are."
       ],
       "exercises": [
         {
@@ -275,19 +297,17 @@
           "indicator_code": "B4.2.1.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write the French names of four objects you have in your house, with le or la.",
-          "options": [],
-          "answer": "E.g. la table, la chaise, le lit, la télévision, le frigo, la marmite, le ventilateur, la porte.",
-          "explanation": "One mark per correct word with article.",
-          "difficulty": "hard",
-          "keywords": [
-            "table",
-            "chaise",
-            "lit",
-            "télévision",
-            "marmite"
+          "type": "multiple_choice",
+          "prompt": "Which object in the house has the correct word for 'the' (le or la)?",
+          "options": [
+            "la table",
+            "le table",
+            "la lit",
+            "le chaise"
           ],
+          "answer": "la table",
+          "explanation": "Table and chaise are feminine (la table, la chaise); lit is masculine (le lit).",
+          "difficulty": "hard",
           "indicator_code": "B4.2.1.4.1"
         }
       ]
@@ -374,5 +394,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Pictographs and Bar Graphs",
-      "description": "Draw complete pictographs and bar graphs with a title, labelled axes and a key or scale, and use them to solve 'how many altogether', comparison and take-apart problems.",
+      "description": "Kojo compares a pictograph with a bar graph of the same choices. They should agree even though the drawings differ.",
       "objectives": [
         "Draw a pictograph with a title, labels and a key.",
         "Draw a bar graph with a title, labelled axes and an even scale.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo compares a pictograph with a bar graph of the same choices. They should agree even though the drawings differ.</p>"
+          ]
+        },
+        {
           "heading": "Drawing a pictograph",
           "paragraphs": [
             "<p>Data: Books read by four classes – B4A 30, B4B 45, B4C 20, B4D 35.</p><ol><li>Choose a key that divides the data easily: 📘 = 10 books.</li><li>Work out the symbols: 3, 4½, 2, 3½.</li><li>Draw the rows with equal-sized symbols lined up neatly.</li><li>Add the title <em>Books read in March</em>, the category label <em>Class</em> and the key.</li></ol>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Read the title, categories, key or scale first. A bar reaching 12 on the scale represents 12 items, not 12 blocks merely because of its colour.</p>",
+            "<p>In a pictograph, convert symbols using the key. Compare totals to check the two representations.</p>",
+            "<p>A misleading scale can change the visual impression without changing the data.</p>"
           ]
         },
         {
@@ -72,6 +88,13 @@
           "heading": "Solving problems from graphs",
           "paragraphs": [
             "<ul><li><strong>How many altogether?</strong> $30 + 45 + 20 + 35 = 130$ books.</li><li><strong>Comparing</strong>: How many more did B4B read than B4C? $45 - 20 = 25$.</li><li><strong>Take apart</strong>: B4D read 35 books; 15 were storybooks. How many were not? $35 - 15 = 20$.</li><li><strong>Most and least</strong>: B4B read the most; B4C the least.</li></ul><p>Tip: read the scale carefully – a bar halfway between 40 and 50 shows 45.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can read and compare graph representations. I will use labels and scale rather than decide only from how impressive a bar looks.</p>"
           ]
         }
       ],
@@ -98,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "Pick a key or scale that fits the data easily.",
-        "Every graph needs a title and labels; pictographs need a key.",
-        "Bars should be the same width with equal gaps.",
-        "Add values to find totals; subtract to compare.",
-        "Read halfway points on the scale carefully."
+        "I will remember: Pick a key or scale that fits the data easily.",
+        "I know that every graph needs a title and labels. I will remember: pictographs need a key.",
+        "I will remember: Bars should be the same width with equal gaps.",
+        "I will add values to find totals. I will subtract to compare.",
+        "I will read halfway points on the scale carefully."
       ],
       "exercises": [
         {
@@ -284,21 +307,17 @@
           "indicator_code": "B4.4.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "Votes for class prefect: Ama 25, Kofi 15, Esi 30, Yaw 10. (a) Describe how to draw a complete bar graph of this data (axes, labels, scale, title). (b) Who won and by how many votes over the second place? (c) How many pupils voted altogether, and how many did not vote for Esi?",
-          "options": [],
-          "answer": "(a) Horizontal axis labelled 'Candidate' with Ama, Kofi, Esi, Yaw; vertical axis labelled 'Number of votes' with scale 0, 5, 10, … 30; equal-width bars to 25, 15, 30, 10; title e.g. 'Votes for class prefect'. (b) Esi won with 30, 5 more than Ama (25). (c) 25 + 15 + 30 + 10 = 80 voted; 80 − 30 = 50 did not vote for Esi.",
-          "explanation": "A complete graph description and correct problem answers earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "Candidate",
-            "Number of votes",
-            "scale",
-            "title",
-            "Esi",
+          "type": "multiple_choice",
+          "prompt": "Votes for class prefect: Ama 25, Kofi 15, Esi 30, Yaw 10. How many pupils did not vote for Esi?",
+          "options": [
+            "50",
             "80",
-            "50"
+            "30",
+            "55"
           ],
+          "answer": "50",
+          "explanation": "25 + 15 + 30 + 10 = 80 pupils voted. 80 − 30 = 50 did not vote for Esi.",
+          "difficulty": "hard",
           "indicator_code": "B4.4.1.2.1"
         }
       ]
@@ -403,5 +422,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

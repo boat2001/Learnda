@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "One-to-One and Many-to-One Correspondence in Graphs",
-      "description": "Read graphs where one symbol stands for one item, build graphs where one symbol stands for many items, compare graphs of the same data, and know the main features of a graph: title, axes, labels and key.",
+      "description": "Ama reads a graph with one symbol for 5 books. Counting symbols as single books would give the wrong answer.",
       "objectives": [
         "Read and interpret graphs that use one-to-one correspondence.",
         "Display data in graphs that use many-to-one correspondence.",
@@ -63,9 +63,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama reads a graph with one symbol for 5 books. Counting symbols as single books would give the wrong answer.</p>"
+          ]
+        },
+        {
           "heading": "One-to-one correspondence",
           "paragraphs": [
             "<p>In <strong>one-to-one correspondence</strong>, each symbol stands for <em>one</em> item.</p><p><strong>Title: Pupils' favourite fruits</strong> (each ● = 1 pupil)</p><table><tr><th>Fruit</th><th>Pupils</th></tr><tr><td>Mango</td><td>● ● ● ● ● ●</td></tr><tr><td>Orange</td><td>● ● ● ●</td></tr><tr><td>Banana</td><td>● ● ● ● ● ● ● ●</td></tr><tr><td>Pawpaw</td><td>● ●</td></tr></table><p>Banana is most popular (8); pawpaw least (2). Mango has 2 more than orange. Total pupils = 6 + 4 + 8 + 2 = 20.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>If a row has 4 full symbols and each means 5 books, it represents 20 books. In a one-to-one graph, each symbol would mean just one.</p>",
+            "<p>A key establishes the correspondence. Explain any partial symbol only as the key allows; do not invent half an item where the data cannot have one.</p>"
           ]
         },
         {
@@ -78,6 +93,13 @@
           "heading": "Comparing graphs and their features",
           "paragraphs": [
             "<p>The fruit data can be drawn two ways: a pictograph with 1 ● = 1 pupil, or one with 1 ● = 2 pupils (mango 3 ●, orange 2 ●, banana 4 ●, pawpaw 1 ●).</p><ul><li><strong>Same</strong>: the data, the order of the categories, which fruit is most popular.</li><li><strong>Different</strong>: the key, the number of symbols, and how long each row looks.</li></ul><p><strong>Features of a graph</strong>:</p><ul><li><strong>Title</strong> – what the graph is about.</li><li><strong>Horizontal axis</strong> and its <strong>label</strong> – e.g. Month.</li><li><strong>Vertical axis</strong> and its <strong>label</strong> – e.g. Number of bags, with an even scale.</li><li><strong>Key</strong> (legend) – what one symbol stands for.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use a graph’s key before counting. I will name what each symbol and the final number represent.</p>"
           ]
         }
       ],
@@ -108,11 +130,11 @@
         }
       ],
       "summary_points": [
-        "One-to-one: count the symbols to get the number.",
-        "Many-to-one: multiply the number of symbols by the key.",
-        "A half symbol stands for half the key value.",
-        "Graphs of the same data can look different if the keys differ.",
-        "Every graph needs a title, labelled axes and, for pictographs, a key."
+        "I know that one-to-one: count the symbols to get the number.",
+        "I know that many-to-one: multiply the number of symbols by the key.",
+        "I know that a half symbol stands for half the key value.",
+        "I will remember: Graphs of the same data can look different if the keys differ.",
+        "I know that every graph needs a title, labelled axes and, for pictographs, a key."
       ],
       "exercises": [
         {
@@ -294,20 +316,17 @@
           "indicator_code": "B4.4.1.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "A class recorded transport to school: walk 24, bicycle 8, bus 16, car 4. (a) Choose a key for a pictograph and say how many symbols each row needs. (b) Name the four features your graph must have. (c) If another pupil drew the same data with key ● = 2, explain one way the two graphs are the same and one way they differ.",
-          "options": [],
-          "answer": "(a) e.g. ● = 4 pupils: walk 6, bicycle 2, bus 4, car 1. (b) Title (e.g. 'How pupils travel to school'), horizontal axis and label, vertical axis and label (or category list), key. (c) Same: walking is still the most common and the data are the same; different: with ● = 2 the rows have twice as many symbols (walk 12, bicycle 4, bus 8, car 2).",
-          "explanation": "A sensible key with symbol counts, all features and a valid comparison earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "key",
+          "type": "multiple_choice",
+          "prompt": "In a pictograph, each ● stands for 4 pupils. 24 pupils walk to school. How many ● go in the 'walk' row?",
+          "options": [
+            "4",
             "6",
-            "title",
-            "axis",
-            "label",
-            "twice"
+            "12",
+            "24"
           ],
+          "answer": "6",
+          "explanation": "Each symbol is 4 pupils, so 24 ÷ 4 = 6 symbols.",
+          "difficulty": "hard",
           "indicator_code": "B4.4.1.1.2"
         }
       ]
@@ -412,5 +431,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Heat and Temperature",
-      "description": "Understand the difference and relationship between heat (a form of energy that flows) and temperature (how hot or cold something is), measure temperature with a thermometer, and see how heat flows from hot to cold.",
+      "description": "Ama sees a small cup and a large bowl of warm water. “If they show the same temperature, are they identical in every way?” Temperature tells us something important, but not everything.",
       "objectives": [
         "Explain the meaning of heat and temperature.",
         "Describe the relationship between heat and temperature.",
@@ -56,9 +56,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sees a small cup and a large bowl of warm water. “If they show the same temperature, are they identical in every way?”</p>",
+            "<p>Temperature tells us something important, but not everything.</p>"
+          ]
+        },
+        {
           "heading": "Heat versus temperature",
           "paragraphs": [
             "<p><strong>Heat</strong> is a form of energy that flows from a hotter object to a colder one. Its unit is the <em>joule (J)</em>.</p><p><strong>Temperature</strong> is a measure of how hot or cold something is. It is measured with a <strong>thermometer</strong> in degrees Celsius (°C).</p><p><strong>Relationship</strong>: when an object gains heat, its temperature usually rises; when it loses heat, its temperature falls. A big pot of water needs much more heat than a small cup to reach the same temperature – so heat and temperature are linked but not the same.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Temperature describes how hot or cold something is, measured with a suitable thermometer. Heat is energy transferred because of a temperature difference.</p>",
+            "<p>When a warm object is placed near a cooler one, energy tends to transfer from warmer to cooler. Two different amounts of the same material can have the same temperature without storing the same amount of internal energy.</p>",
+            "<p>For a classroom measurement, read the scale carefully, include °C and allow the thermometer to settle as directed.</p>"
           ]
         },
         {
@@ -71,6 +88,14 @@
           "heading": "Heat flows from hot to cold",
           "paragraphs": [
             "<ul><li>A hot cup of tea left on a table cools down – heat flows into the cooler air.</li><li>Ice in a drink melts – heat flows from the drink into the ice, so the drink gets colder.</li><li>Holding a cold bottle makes your hand feel cold – heat leaves your hand.</li></ul><p>Heat stops flowing when both objects reach the <strong>same temperature</strong>.</p><p>Experiment: put a hot water bottle and a cold one in contact. Measure both every 2 minutes: the hot one cools and the cold one warms until they are equal.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish “the thermometer reads 30°C” from “energy is transferring from a warmer object”. I will use teacher-approved, safe-temperature samples.</p>",
+            "<p>I will not touch an unknown hot object or use boiling water to see whether my prediction is right.</p>"
           ]
         }
       ],
@@ -97,11 +122,11 @@
         }
       ],
       "summary_points": [
-        "Heat is energy; temperature is how hot or cold.",
-        "Adding heat usually raises temperature.",
-        "Thermometers measure temperature in °C.",
-        "Heat flows from hot to cold until temperatures are equal.",
-        "Body temperature is about 37 °C."
+        "I know that heat is energy. I will remember: temperature is how hot or cold.",
+        "I know that adding heat usually raises temperature.",
+        "I will remember: Thermometers measure temperature in °C.",
+        "I know that heat flows from hot to cold until temperatures are equal.",
+        "I will remember: Body temperature is about 37 °C."
       ],
       "exercises": [
         {
@@ -283,21 +308,17 @@
           "indicator_code": "B5.4.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain the difference between heat and temperature, with their units. (b) Describe how to use a thermometer correctly. (c) Explain, with an example, what happens when a hot object touches a cold object.",
-          "options": [],
-          "answer": "(a) Heat is energy that flows from hotter to colder objects, measured in joules; temperature is how hot or cold something is, measured in °C with a thermometer. (b) Hold by the top; place the bulb in the substance; wait until the level stops; read at eye level. (c) Heat flows from the hot object to the cold one; the hot one cools and the cold one warms until they reach the same temperature, e.g. a hot drink cools in a room, or ice cools a drink.",
-          "explanation": "A clear distinction, correct method and heat-flow explanation earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "energy",
-            "joules",
-            "°C",
-            "thermometer",
-            "eye level",
-            "hot to cold",
-            "same temperature"
+          "type": "multiple_choice",
+          "prompt": "A hot cup of tea is left on a table. What happens?",
+          "options": [
+            "Cold flows from the air into the tea until it boils.",
+            "Heat flows from the tea to the air until they are equally warm.",
+            "The tea gets hotter because it is on the table.",
+            "Nothing happens, because heat cannot move."
           ],
+          "answer": "Heat flows from the tea to the air until they are equally warm.",
+          "explanation": "Heat always flows from a hotter object to a colder one until they reach the same temperature.",
+          "difficulty": "hard",
           "indicator_code": "B5.4.1.2.1"
         }
       ]
@@ -402,5 +423,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

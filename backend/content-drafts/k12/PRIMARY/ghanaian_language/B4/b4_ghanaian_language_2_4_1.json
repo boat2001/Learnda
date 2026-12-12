@@ -54,7 +54,7 @@
   "generated": {
     "lesson": {
       "title": "Nnyigyei ne Nkyerɛwee (Phonics: Letters and Sounds)",
-      "description": "Recognise initial sounds, digraphs in sentences, blend two-syllable words, and say consonant clusters found in short paragraphs.",
+      "description": "Esi sees familiar letter pairs in a longer sentence. A written pattern helps only when linked to a checked spoken model.",
       "objectives": [
         "Recognise the first sounds of Twi words.",
         "Find digraphs in Twi sentences.",
@@ -63,9 +63,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi sees familiar letter pairs in a longer sentence. A written pattern helps only when linked to a checked spoken model.</p>"
+          ]
+        },
+        {
           "heading": "Nnyigyei a ɛdi kan",
           "paragraphs": [
             "<p><em><strong>m</strong>aame, <strong>m</strong>mofra, <strong>m</strong>pa</em> – ne nyinaa fi aseɛ <strong>m</strong>. <em><strong>k</strong>wan, <strong>k</strong>ɔ, <strong>k</strong>uro</em> – ne nyinaa fi aseɛ <strong>k</strong>.</p><p class=\"note\"><em>English note:</em> Initial sounds: words starting with the same sound.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Hear the teacher’s words, then identify a shared beginning or taught digraph. Compare letters with sounds carefully: a pair can represent one sound, while a syllable is a spoken beat.</p>",
+            "<p>Read the whole sentence after decoding. Do not assume English pronunciation rules explain every Twi spelling.</p>"
           ]
         },
         {
@@ -78,6 +93,13 @@
           "heading": "Nnyigyei a yɛbom ne consonant clusters",
           "paragraphs": [
             "<p>Syllables: <em>pɔn + kɔ → pɔnkɔ</em> (horse), <em>dɔ + teɛ → dɔteɛ</em> (mud), <em>nkɔ + mmɔ → nkɔmmɔ</em> (conversation).</p><p>Paragraph: <em>Kwabena <strong>fr</strong>ɛɛ ne nua sɛ ɔm<strong>br</strong>a mmɛ<strong>pr</strong>a adwumadan no. Wɔ<strong>pr</strong>aeɛ no, wɔde nsuo <strong>fr</strong>aa nnuro de hohoroo fam.</em></p><p class=\"note\"><em>English note:</em> Blend syllables; spot consonant clusters fr, br, pr in the paragraph.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use a taught sound-spelling clue and verify the whole word. I will ask a fluent speaker about an unfamiliar pronunciation.</p>"
           ]
         }
       ],
@@ -108,10 +130,10 @@
         }
       ],
       "summary_points": [
-        "Nsɛmfua bi fi aseɛ wɔ nnyigyeɛ koro so.",
-        "Ky, hw, tw, gy yɛ nkyerɛwee mmienu a ɛyɛ nnyigyeɛ baako.",
-        "Bom nnyigyei abien yɛ asɛmfua: pɔn + kɔ = pɔnkɔ.",
-        "Fr, br, pr yɛ consonant clusters."
+        "I will remember: Nsɛmfua bi fi aseɛ wɔ nnyigyeɛ koro so.",
+        "I will remember: Ky, hw, tw, gy yɛ nkyerɛwee mmienu a ɛyɛ nnyigyeɛ baako.",
+        "I will remember: Bom nnyigyei abien yɛ asɛmfua: pɔn + kɔ = pɔnkɔ.",
+        "I will remember: Fr, br, pr yɛ consonant clusters."
       ],
       "exercises": [
         {
@@ -280,17 +302,17 @@
           "indicator_code": "B4.2.4.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Kyerɛw nsɛmfua mmiɛnsa a consonant cluster wɔ mu na kyerɛ wɔn ase.",
-          "options": [],
-          "answer": "fra – mix; pra – sweep; frɛ – call.",
-          "explanation": "Three cluster words.",
-          "difficulty": "hard",
-          "keywords": [
-            "fra",
-            "pra",
-            "frɛ"
+          "type": "multiple_choice",
+          "prompt": "Asɛmfua bɛn na consonant cluster wɔ mu? (Which word has a consonant cluster?)",
+          "options": [
+            "frɛ",
+            "dua",
+            "ani",
+            "ɔba"
           ],
+          "answer": "frɛ",
+          "explanation": "Wɔ “frɛ” (call) mu, f ne r bom kɔ. Fra (mix) ne pra (sweep) nso wɔ consonant cluster.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.4.1.4"
         }
       ]
@@ -386,5 +408,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

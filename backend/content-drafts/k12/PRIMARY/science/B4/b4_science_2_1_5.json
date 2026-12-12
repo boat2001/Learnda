@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Making Water Safe for Use",
-      "description": "Learn why untreated water can make us sick and demonstrate simple ways to make water safe: settling, filtering, boiling, chlorination and solar disinfection, plus safe storage.",
+      "description": "Esi sees cloudy water pass through a simple filter and become clearer. The visible change is real, but drinking safety needs more than appearance.",
       "objectives": [
         "Explain why water from rivers, ponds and wells may be unsafe.",
         "Demonstrate settling (sedimentation) and filtration.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi sees cloudy water pass through a simple filter and become clearer. The visible change is real, but drinking safety needs more than appearance.</p>"
+          ]
+        },
+        {
           "heading": "Why water can be unsafe",
           "paragraphs": [
             "<p>Water from rivers, streams, ponds, dug-out wells and even rain barrels may contain:</p><ul><li><strong>germs</strong> (bacteria, viruses, worms) from human and animal waste;</li><li><strong>dirt and mud</strong> that make it cloudy;</li><li><strong>chemicals</strong>, for example from illegal mining (galamsey) that pollutes rivers like the Pra and Ankobra.</li></ul><p>Drinking unsafe water can cause <strong>cholera, typhoid, diarrhoea and guinea worm</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Filtering can remove some particles, depending on the filter. Disease-causing microbes or dissolved chemicals may remain.</p>",
+            "<p>Boiling can kill many germs but does not remove every chemical hazard. Adults choose safe treatment for the source and store treated water safely.</p>",
+            "<p>Children should not drink demonstration water or handle chemicals and boiling equipment.</p>"
           ]
         },
         {
@@ -68,9 +84,18 @@
           ]
         },
         {
-          "heading": "Killing germs and storing safely",
+          "heading": "Adult treatment and safe storage",
           "paragraphs": [
-            "<ul><li><strong>Boiling</strong>: bring water to a rolling boil for at least 1 minute, let it cool, keep it covered.</li><li><strong>Chlorination</strong>: add a small, measured amount of chlorine (tablets or liquid bleach in the right dose) and wait 30 minutes before drinking. This is how water companies treat tap water.</li><li><strong>Solar disinfection (SODIS)</strong>: fill clear plastic bottles with clear water and leave them in full sunshine for at least 6 hours.</li></ul><p><strong>Safe storage</strong>: use clean containers with lids; use a clean cup with a handle or a tap to draw water; do not dip hands into stored water; wash containers regularly.</p>"
+            "<p>Boiling kills disease-causing germs. A responsible adult handles boiling water and lets it cool safely. Chlorination uses a suitable water-treatment product with exact instructions. Solar disinfection also needs suitable water, containers and conditions. Children should not handle bleach, heat water or drink water from a classroom filter experiment.</p>",
+            "<p>Settling and simple filtering remove some dirt; clearer water may still contain germs. Boiling and disinfecting do not remove harmful chemicals such as mining pollution. A trusted adult follows local water-safety advice and chooses a suitable safe source.</p>",
+            "<p>Keep safe drinking water in clean, covered containers. Use a clean tap or suitable clean utensil rather than dipping hands into the water. Ask a carer if you are unsure whether water is safe.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish clearer water from proven safe drinking water. I will use water provided by a trusted carer and leave treatment to adults.</p>"
           ]
         }
       ],
@@ -101,11 +126,10 @@
         }
       ],
       "summary_points": [
-        "Untreated water may carry germs, dirt and chemicals.",
-        "Settling and filtering remove dirt but may not kill all germs.",
-        "Boiling, chlorination and solar disinfection kill germs.",
-        "Store water in clean, covered containers.",
-        "Unsafe water can cause cholera, typhoid and diarrhoea."
+        "I can explain settling and filtering without calling clear water safe.",
+        "I know that boiling kills germs but does not remove harmful chemicals.",
+        "I will leave water treatment to a responsible adult.",
+        "I will use safe drinking water and keep it protected from contamination."
       ],
       "exercises": [
         {
@@ -287,21 +311,17 @@
           "indicator_code": "B4.2.1.5.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Give two reasons why water from a stream may be unsafe to drink. (b) Describe how to make a simple sand filter with a plastic bottle and how to use it. (c) Explain why filtered water should still be boiled or chlorinated, and give two rules for storing water safely.",
-          "options": [],
-          "answer": "(a) It may contain germs from human/animal waste; mud and dirt; chemicals from mining or farms. (b) Cut the bottom off a plastic bottle and turn it upside down; put cotton wool in the neck, then layers of gravel, small stones, coarse sand and fine sand on top; pour muddy water in and collect the clearer water underneath. (c) Filtering removes dirt but tiny germs can pass through, so boiling or chlorine is needed to kill them. Storage: use a clean covered container; draw water with a clean cup or tap; do not dip hands in; wash containers often.",
-          "explanation": "Valid reasons, a clear filter design and the germ explanation with storage rules earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "germs",
-            "mud",
-            "cotton wool",
-            "sand",
-            "gravel",
-            "boil",
-            "covered"
+          "type": "multiple_choice",
+          "prompt": "Why should water that has passed through a sand filter still be boiled before drinking?",
+          "options": [
+            "Boiling makes the water taste of sand.",
+            "The sand adds salt that boiling removes.",
+            "Filtered water is too cold to drink safely.",
+            "Tiny germs can pass through the filter."
           ],
+          "answer": "Tiny germs can pass through the filter.",
+          "explanation": "A sand filter removes mud and dirt, but germs are too small to be caught, so boiling or chlorine is needed to kill them.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.1.5.1"
         }
       ]
@@ -406,5 +426,14 @@
         "time_limit_seconds": 35
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [
+      "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-household-water-treatment.html"
+    ],
+    "question_review": false
   }
 }

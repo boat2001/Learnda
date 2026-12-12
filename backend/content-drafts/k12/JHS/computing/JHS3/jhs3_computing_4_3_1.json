@@ -289,38 +289,31 @@
           "indicator_code": "JHS3.4.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name five components needed to build an obstacle-avoiding robot car and state the function of each.",
-          "options": [],
-          "answer": "Any five: ultrasonic sensor – measures distance to obstacles; controller (Arduino/micro:bit) – runs the program and decides actions; DC motors and wheels – move the robot; motor driver – supplies enough current to the motors under the controller's command; battery pack – provides power; chassis – holds the parts together; jumper wires – connect components; switch – turns power on and off.",
-          "explanation": "Each component plays a role in sensing, thinking, acting, powering or holding the robot.",
-          "difficulty": "medium",
-          "keywords": [
-            "sensor",
-            "controller",
-            "motors",
-            "motor driver",
-            "battery",
-            "chassis"
+          "type": "multiple_choice",
+          "prompt": "Which component lets a robot car detect obstacles?",
+          "options": [
+            "DC motor",
+            "Ultrasonic sensor",
+            "Battery",
+            "Wheels"
           ],
+          "answer": "Ultrasonic sensor",
+          "explanation": "The controller decides; motors and wheels move the car.",
+          "difficulty": "medium",
           "indicator_code": "JHS3.4.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Your class has no robot kit. Describe how you would build and test a robot artefact using simulator software, from planning to evaluation.",
-          "options": [],
-          "answer": "Plan: decide the robot's purpose (e.g. avoid obstacles), list the virtual parts and sketch the design and algorithm. Build: open a simulator such as Tinkercad Circuits or a virtual robot platform, add the controller, sensors, motors and power, and connect them. Program: write the algorithm with blocks or code (forever: read distance; if close, stop and turn, else move forward). Test: run the simulation with obstacles in different positions and record expected and actual results. Evaluate and improve: fix problems found, adjust the program or parts, and present the results.",
-          "explanation": "A simulator follows the same design–build–program–test–improve cycle as real hardware.",
-          "difficulty": "hard",
-          "keywords": [
-            "plan",
-            "simulator",
-            "components",
-            "program",
-            "test",
-            "evaluate",
-            "improve"
+          "type": "multiple_choice",
+          "prompt": "Without a robot kit, how can a class build and test a robot?",
+          "options": [
+            "Draw it on paper only",
+            "Skip testing completely",
+            "Use robot simulator software",
+            "Buy an expensive kit first"
           ],
+          "answer": "Use robot simulator software",
+          "explanation": "Plan, build virtually, program, test and evaluate.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.4.3.1.1"
         }
       ]

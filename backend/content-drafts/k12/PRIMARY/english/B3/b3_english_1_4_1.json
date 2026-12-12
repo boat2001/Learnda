@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Responding to and Extending Stories",
-      "description": "Ask and answer questions about a story you heard, tell a parallel story with similar events, and make up new events to extend the story.",
+      "description": "Ama finishes a story and wonders what the character might do next. An extension should connect to the ending we actually read.",
       "objectives": [
         "Respond to and ask questions about a story.",
         "Tell a parallel story that follows the same pattern.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama finishes a story and wonders what the character might do next. An extension should connect to the ending we actually read.</p>"
+          ]
+        },
+        {
           "heading": "Story: The Thirsty Crow of Bolga",
           "paragraphs": [
             "<p><em>It was the dry season in Bolgatanga. A crow was very thirsty. It found a pot with a little water at the bottom, but its beak could not reach. The crow thought hard. Then it picked up small stones, one by one, and dropped them into the pot. Slowly the water rose to the top. The crow drank and flew away happily.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>If a story ends with a child returning a lost book, a new scene might show its owner thanking them. Explain why the new event fits.</p>",
+            "<p>Your extension is your invention, not part of the original text. Keep characters and earlier events consistent unless you clearly introduce a change.</p>"
           ]
         },
         {
@@ -72,6 +87,13 @@
           "heading": "Parallel and extended stories",
           "paragraphs": [
             "<p><strong>Parallel story</strong> (same pattern, new characters): <em>A little girl, Adiza, wanted a mango high in a tree. She could not reach. She thought hard, brought a long stick and a stool, and knocked the mango down. She shared it with her brother.</em></p><p><strong>Extended story</strong> (what happens next): <em>The next day, the crow saw a thirsty goat by the same pot. The crow showed the goat how to add stones. Now the goat and the crow are friends.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish the author’s ending from my own continuation. I will use a clue from the story to explain why my new event fits.</p>"
           ]
         }
       ],
@@ -98,10 +120,10 @@
         }
       ],
       "summary_points": [
-        "Respond to stories by asking and answering questions.",
-        "Find the problem and the solution.",
-        "A parallel story keeps the pattern but changes characters or setting.",
-        "Extend a story by creating new events."
+        "I will remember: Respond to stories by asking and answering questions.",
+        "I will find the problem and the solution.",
+        "I know that a parallel story keeps the pattern but changes characters or setting.",
+        "I will remember: Extend a story by creating new events."
       ],
       "exercises": [
         {
@@ -255,17 +277,17 @@
           "indicator_code": "B3.1.4.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Write two or three sentences to extend the crow story: what happened the next day?",
-          "options": [],
-          "answer": "E.g. The next day the pot was empty. The crow flew to a stream near the market. There it met other birds and showed them where to find water.",
-          "explanation": "Marks for new, logical events.",
-          "difficulty": "hard",
-          "keywords": [
-            "next day",
-            "crow",
-            "new event"
+          "type": "multiple_choice",
+          "prompt": "Which sentence best continues the crow story the next day?",
+          "options": [
+            "The crow is a black bird with two wings and a sharp beak.",
+            "The crow flew to a stream and showed other birds the water.",
+            "Crows are birds that can fly high above the trees and roofs.",
+            "The pot in the story was made of clay by a woman in town."
           ],
+          "answer": "The crow flew to a stream and showed other birds the water.",
+          "explanation": "Extending a story tells what happens next.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.4.1.3"
         }
       ]
@@ -352,5 +374,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

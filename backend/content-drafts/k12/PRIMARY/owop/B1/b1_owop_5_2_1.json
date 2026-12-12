@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Introduction to Computing: Parts of a Computer",
-      "description": "Identify the parts of a desktop computer – monitor, system unit, keyboard, mouse and cables – and how they connect to each other.",
+      "description": "Esi wants to draw using a computer. She sees a screen, keys and a pointing tool. Each part helps with a different job.",
       "objectives": [
         "Name the main parts of a computer.",
         "Say what each part does.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi wants to draw using a computer. She sees a screen, keys and a pointing tool.</p>",
+            "<p>Each part helps with a different job.</p>"
+          ]
+        },
+        {
           "heading": "Main parts",
           "paragraphs": [
             "<ul><li><strong>Monitor</strong> – the screen.</li><li><strong>System unit</strong> – the box that does the work; it is the 'brain'.</li><li><strong>Keyboard</strong> – for typing.</li><li><strong>Mouse</strong> – for pointing and clicking.</li><li><strong>Speakers</strong> – for sound.</li><li><strong>Cables</strong> – wires that join parts and bring power.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A monitor shows information. A keyboard helps enter letters and numbers.</p>",
+            "<p>A mouse or touchpad helps move a pointer and choose things. Some devices use a touch screen instead.</p>",
+            "<p>We can match the part to its job without opening the computer. The device follows instructions; it does not know everything.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Setting up the computer",
           "paragraphs": [
             "<p>Madam Akos showed Class 1 how to set up a computer. She placed the monitor on the table, joined it to the system unit, plugged in the keyboard and mouse, and finally connected the power. Pupils never plug in cables themselves – an adult does it.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Point to parts on a picture or an available device with permission. Say each job.</p>",
+            "<p>Keep liquids away and let an adult handle cables and repairs.</p>"
           ]
         }
       ],
@@ -262,19 +287,17 @@
           "indicator_code": "B1.5.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name four parts of a computer and explain how the keyboard connects to the computer.",
-          "options": [],
-          "answer": "Monitor, system unit, keyboard and mouse. The keyboard plugs into a USB port on the system unit (or connects wirelessly).",
-          "explanation": "Marks for four parts and the connection.",
-          "difficulty": "hard",
-          "keywords": [
-            "monitor",
-            "system unit",
-            "keyboard",
-            "mouse",
-            "USB"
+          "type": "multiple_choice",
+          "prompt": "Where does the keyboard plug into the computer?",
+          "options": [
+            "The bottom of the mouse",
+            "The front of the screen",
+            "A USB port on the system unit",
+            "The hole in the wall socket"
           ],
+          "answer": "A USB port on the system unit",
+          "explanation": "Keyboards plug into a USB port, or connect without a wire.",
+          "difficulty": "hard",
           "indicator_code": "B1.5.2.1.1"
         }
       ]
@@ -361,5 +384,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

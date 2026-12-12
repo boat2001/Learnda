@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Revising and Proofreading",
-      "description": "Improve your draft by adding or taking out ideas (revising), correct punctuation and spelling (proofreading), and read your final writing aloud to the class.",
+      "description": "Ama finds that one sentence is out of order and another has a missing full stop. Those are different kinds of improvement.",
       "objectives": [
         "Revise a draft by adding or removing ideas.",
         "Proofread to correct punctuation and spelling errors.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama finds that one sentence is out of order and another has a missing full stop. Those are different kinds of improvement.</p>"
+          ]
+        },
+        {
           "heading": "Revising: improving ideas",
           "paragraphs": [
             "<p>Ask yourself:</p><ul><li><strong>Add</strong>: Is anything missing? Can I add a detail or describing word? <em>I have a dog. → I have a playful brown dog called Bingo.</em></li><li><strong>Remove</strong>: Is there an idea that is off topic or repeated? Cross it out.</li><li><strong>Move</strong>: Are the ideas in the best order?</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Revising improves ideas, order and clarity. Proofreading checks details such as spelling and punctuation.</p>",
+            "<p>First read for meaning and move the out-of-order sentence. Then check capitals, word forms and end marks.</p>",
+            "<p>Correcting every full stop will not fix an unclear idea, so use both passes.</p>"
           ]
         },
         {
@@ -72,6 +88,13 @@
           "heading": "Reading aloud",
           "paragraphs": [
             "<p>Write your final copy neatly. Then read it to your group or class:</p><ul><li>Stand straight and hold your paper below your face.</li><li>Read clearly and not too fast.</li><li>Look up at your audience sometimes.</li><li>Listen to kind feedback: <em>I liked… / Maybe you could add…</em></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can revise meaning before proofreading details. I will read the whole passage again after making changes.</p>"
           ]
         }
       ],
@@ -98,10 +121,10 @@
         }
       ],
       "summary_points": [
-        "Revise: add details, remove off-topic ideas, reorder.",
-        "Proofread with CUPS.",
-        "Write a neat final copy.",
-        "Read aloud clearly and listen to feedback."
+        "I will revise: add details, remove off-topic ideas, reorder.",
+        "I will remember: Proofread with CUPS.",
+        "I will write a neat final copy.",
+        "I will read aloud clearly and listen to feedback."
       ],
       "exercises": [
         {
@@ -270,19 +293,17 @@
           "indicator_code": "B3.4.9.3.3"
         },
         {
-          "type": "theory",
-          "prompt": "Proofread and rewrite: 'yesterday i went to the markit with mama we bought fish'",
-          "options": [],
-          "answer": "Yesterday I went to the market with Mama. We bought fish.",
-          "explanation": "Marks for capitals, spelling and full stops.",
-          "difficulty": "hard",
-          "keywords": [
-            "Yesterday",
-            "I",
-            "market",
-            "Mama",
-            "full stop"
+          "type": "multiple_choice",
+          "prompt": "Proofread: 'yesterday i went to the markit with mama'. Which is correct?",
+          "options": [
+            "Yesterday I went to the markit with Mama.",
+            "Yesterday I go to the market with Mama.",
+            "Yesterday I went to the market with Mama.",
+            "Yesterday I went to the market with mama"
           ],
+          "answer": "Yesterday I went to the market with Mama.",
+          "explanation": "Fix the capitals, the spelling of 'market' and add a full stop.",
+          "difficulty": "hard",
           "indicator_code": "B3.4.9.3.2"
         }
       ]
@@ -369,5 +390,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

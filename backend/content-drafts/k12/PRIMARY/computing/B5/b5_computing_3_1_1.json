@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Word: File Menu, Insert, Design and Layout",
-      "description": "Manage Word documents with New, Open, Save, Save As, Print and Close, then use the Insert, Design and Layout tabs to add pictures and tables, style a page and set margins, orientation and columns.",
+      "description": "Esi’s school newsletter needs a title, two short reports and an events table. Pressing the space bar many times makes the page look tidy for a moment, but one edit scatters everything. Word has better tools for structure.",
       "objectives": [
         "Use the File menu to create, open, save, print and close documents.",
         "Insert pictures, tables, shapes, page numbers and headers.",
@@ -58,9 +58,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi’s school newsletter needs a title, two short reports and an events table. Pressing the space bar many times makes the page look tidy for a moment, but one edit scatters everything.</p>",
+            "<p>Word has better tools for structure.</p>"
+          ]
+        },
+        {
           "heading": "File menu in Word",
           "paragraphs": [
             "<ul><li><strong>New</strong> (Ctrl+N) – blank document or template such as a letter or certificate.</li><li><strong>Open</strong> (Ctrl+O) – open a saved document.</li><li><strong>Save</strong> (Ctrl+S) and <strong>Save As</strong> – name and store the file (e.g. <em>Letter to Uncle.docx</em>); Save As can make a PDF.</li><li><strong>Print</strong> (Ctrl+P) – choose printer, number of copies and pages.</li><li><strong>Close</strong> – close the document.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Start with a clear title and use suitable heading styles. Insert a table with Date, Event and Venue columns rather than line up entries with repeated spaces.</p>",
+            "<p>Use Layout for margins or orientation and Insert for elements such as a picture or page number; exact tools depend on the version. Preview the page before printing or exporting.</p>",
+            "<p>A landscape page is wider than it is tall; portrait is taller than it is wide. Neither choice changes whether the report itself is accurate.</p>"
           ]
         },
         {
@@ -79,6 +96,14 @@
           "heading": "Example: a school newsletter",
           "paragraphs": [
             "<ol><li>File → New → Blank document. Save As <em>Newsletter Term 2</em>.</li><li>Insert → WordArt for the title <em>Asante Akim Primary News</em>.</li><li>Layout → Columns → <strong>Two</strong> for the stories.</li><li>Insert → Pictures: a photo of the sports day.</li><li>Insert → Table: 3 columns – Date | Event | Venue.</li><li>Design → Page Borders: a simple box border.</li><li>Insert → Page Number at the bottom. Save and Print.</li></ol>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can choose a document tool because it solves a layout problem. I will save a named working file, check the content and preview any shared copy.</p>",
+            "<p>I will use only approved photographs and check that the newsletter does not reveal private information.</p>"
           ]
         }
       ],
@@ -109,10 +134,10 @@
         }
       ],
       "summary_points": [
-        "File menu: New, Open, Save, Save As, Print, Close.",
-        "Insert adds tables, pictures, shapes, headers, page numbers and WordArt.",
-        "Design adds themes, watermarks, page colours and borders.",
-        "Layout sets margins, orientation, size and columns."
+        "I will remember: File menu: New, Open, Save, Save As, Print, Close.",
+        "I will remember: Insert adds tables, pictures, shapes, headers, page numbers and WordArt.",
+        "I will design adds themes, watermarks, page colours and borders.",
+        "I will remember: Layout sets margins, orientation, size and columns."
       ],
       "exercises": [
         {
@@ -281,20 +306,17 @@
           "indicator_code": "B5.3.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Describe how you would make a class timetable in Word using the Insert and Layout tabs.",
-          "options": [],
-          "answer": "Open a new document; set Layout → Orientation → Landscape; Insert → Table with 6 columns (time, Monday–Friday) and enough rows for the periods; type the subjects; add a title with WordArt; save and print.",
-          "explanation": "Mentions table and layout settings.",
-          "difficulty": "hard",
-          "keywords": [
-            "table",
-            "landscape",
-            "rows",
-            "columns",
-            "insert",
-            "layout"
+          "type": "multiple_choice",
+          "prompt": "You are making a class timetable in Word. How do you add a grid with columns for Monday to Friday?",
+          "options": [
+            "Home → Bold, and type the days of the week",
+            "File → Save, and then print the document",
+            "Insert → Table, and choose the number of columns",
+            "Layout → Margins, and choose Narrow"
           ],
+          "answer": "Insert → Table, and choose the number of columns",
+          "explanation": "Insert → Table makes rows and columns. Layout → Orientation → Landscape gives more room for wide tables.",
+          "difficulty": "hard",
           "indicator_code": "B5.3.1.1.2"
         },
         {
@@ -417,5 +439,12 @@
         "time_limit_seconds": 15
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

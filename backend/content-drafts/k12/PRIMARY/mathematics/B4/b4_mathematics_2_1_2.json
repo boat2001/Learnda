@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Representing Patterns",
-      "description": "Turn a pattern shown in a table into a model made of objects or drawings, and turn a model made of objects into a table or chart.",
+      "description": "Ama draws growing rows of tiles. A drawing, table and number rule can show the same pattern in different forms.",
       "objectives": [
         "Build a concrete or pictorial model of a pattern from a table.",
         "Make a table or chart from a pattern built with objects.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama draws growing rows of tiles. A drawing, table and number rule can show the same pattern in different forms.</p>"
+          ]
+        },
+        {
           "heading": "From a table to objects",
           "paragraphs": [
             "<table><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>Bottle tops</th><td>2</td><td>4</td><td>6</td><td>8</td></tr></table><p>Build it with bottle tops: step 1 – a column of 2; step 2 – two columns of 2; step 3 – three columns of 2…</p><p>●<br>●</p><p>● ●<br>● ●</p><p>● ● ●<br>● ● ●</p><p>Each step adds one more column of 2. The model shows the rule <em>add 2</em> (or <em>2 × step</em>).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Suppose figure 1 has 2 tiles, figure 2 has 4 and figure 3 has 6. Record figure number and tile count in a table.</p>",
+            "<p>The rule is 2 times the figure number. Explain how the picture makes that rule visible.</p>",
+            "<p>A table without labels can hide which number is the input.</p>"
           ]
         },
         {
@@ -72,6 +88,13 @@
           "heading": "Charts and growing patterns",
           "paragraphs": [
             "<p>A <strong>chart</strong> such as a bar chart can also show a pattern. Bars of height 1, 3, 5, 7 grow by 2 each time.</p><p>Square tile pattern: step 1 is 1 tile; step 2 is a 2 × 2 square (4 tiles); step 3 is 3 × 3 (9 tiles).</p><table><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>Tiles</th><td>1</td><td>4</td><td>9</td><td>16</td></tr></table><p>Both the tiles and the table show square numbers.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can connect a picture pattern with its table and rule. I will make clear what each number counts.</p>"
           ]
         }
       ],
@@ -98,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "Each column of a table can be built as one step of a model.",
-        "Count the objects in each step to make a table.",
-        "The model and the table show the same rule.",
-        "Shared sides change the rule (triangles: add 2, not 3).",
-        "Use the model to see why the pattern grows the way it does."
+        "I know that each column of a table can be built as one step of a model.",
+        "I will count the objects in each step to make a table.",
+        "I know that the model and the table show the same rule.",
+        "I will remember: Shared sides change the rule (triangles: add 2, not 3).",
+        "I will use the model to see why the pattern grows the way it does."
       ],
       "exercises": [
         {
@@ -284,20 +307,17 @@
           "indicator_code": "B4.2.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) The table Step 1, 2, 3, 4 → Chairs 6, 12, 18, 24 shows chairs around tables. Describe how you would build steps 1 to 3 with objects. (b) A pattern of houses made with sticks uses 5 sticks for 1 house, 9 for 2 houses and 13 for 3 houses. Make a table up to 5 houses. (c) Explain why each new house needs 4 sticks, not 5.",
-          "options": [],
-          "answer": "(a) Step 1: one table with 6 chairs; step 2: two tables with 6 chairs each (12); step 3: three tables with 6 chairs each (18). (b) Houses 1, 2, 3, 4, 5 → Sticks 5, 9, 13, 17, 21. (c) Each new house shares one wall with the house before, so only 4 new sticks are needed.",
-          "explanation": "A correct model, a complete table and the shared-side reason earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "6 chairs",
-            "18",
+          "type": "multiple_choice",
+          "prompt": "A row of houses made with sticks uses 5 sticks for 1 house, 9 sticks for 2 houses and 13 sticks for 3 houses. How many sticks are needed for 5 houses?",
+          "options": [
+            "25",
             "17",
             "21",
-            "shares",
-            "4 sticks"
+            "20"
           ],
+          "answer": "21",
+          "explanation": "Each new house shares a wall, so it needs 4 more sticks: 13, 17, 21. Five houses need 21 sticks.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.1.2.1"
         }
       ]
@@ -402,5 +422,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

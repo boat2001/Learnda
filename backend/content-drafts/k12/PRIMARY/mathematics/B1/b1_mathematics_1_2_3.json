@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Addition and Subtraction Facts to 10",
-      "description": "Learn quick ways to remember adding facts up to 10, such as doubles, counting on and making ten, and use each one to find a matching take-away fact.",
+      "description": "Ama has 10 spaces on her bead string. She fills 6 spaces and sees 4 empty ones. The full string can help us see little number pairs.",
       "objectives": [
         "Recall adding facts with totals up to 10.",
         "Use doubles and counting on to find answers quickly.",
@@ -55,9 +55,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama has 10 spaces on her bead string. She fills 6 spaces and sees 4 empty ones.</p>",
+            "<p>The full string can help us see little number pairs.</p>"
+          ]
+        },
+        {
           "heading": "Counting on",
           "paragraphs": [
             "<p>To add a small number, start from the bigger number and count on.</p><p>6 + 2: start at 6 and say 7, 8. So <strong>6 + 2 = 8</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Draw 10 boxes. Colour 6, then colour the other 4 in a different colour.</p>",
+            "<p>We can see 6 + 4 = 10. Turn the picture round: 4 + 6 still makes 10.</p>",
+            "<p>If we hide the 4 coloured boxes, 6 remain. So 10 − 4 = 6.</p>",
+            "<p>One picture helps us understand joining and taking away.</p>"
           ]
         },
         {
@@ -70,6 +88,14 @@
           "heading": "Pairs that make ten",
           "paragraphs": [
             "<p>Use your ten fingers! Pairs that make 10: 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5.</p><p>Each pair gives two take-away facts: 10 − 3 = 7 and 10 − 7 = 3.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Use your drawing to tell Ama how many beads she needs. Try a different pair that fills all 10 spaces.</p>",
+            "<p>Show the two groups before saying the number sentence.</p>"
           ]
         }
       ],
@@ -281,17 +307,17 @@
           "indicator_code": "B1.1.2.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "Explain a quick way to work out 6 + 7 − 6 without counting every step.",
-          "options": [],
-          "answer": "6 + 7 − 6: adding 6 then taking 6 away leaves 7.",
-          "explanation": "Adding a number and taking the same number away cancels out.",
-          "difficulty": "hard",
-          "keywords": [
-            "add",
-            "take away",
-            "7"
+          "type": "multiple_choice",
+          "prompt": "What is 6 + 7 − 6?",
+          "options": [
+            "13",
+            "6",
+            "7",
+            "19"
           ],
+          "answer": "7",
+          "explanation": "Adding 6 and then taking 6 away leaves 7.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.3.1"
         }
       ]
@@ -391,5 +417,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

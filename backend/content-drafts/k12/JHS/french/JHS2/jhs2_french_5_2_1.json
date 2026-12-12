@@ -284,20 +284,17 @@
           "indicator_code": "JHS2.5.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write a shopping list in French with six items and quantities (e.g. un kilo de…), then write two sentences describing the quality of two items.",
-          "options": [],
-          "answer": "Example: Liste : un kilo de riz, un litre d'huile, une douzaine d'œufs, un paquet de sucre, une boîte de tomates, un sac de gari. — Les mangues sont mûres et délicieuses. Le poisson n'est pas frais, il est pourri.",
-          "explanation": "Quantity expressions must use de/d', and quality adjectives must agree.",
-          "difficulty": "hard",
-          "keywords": [
-            "un kilo de",
-            "un litre d'",
-            "une douzaine d'",
-            "mûres",
-            "frais",
-            "délicieuses"
+          "type": "multiple_choice",
+          "prompt": "Which is a correct quantity for a shopping list?",
+          "options": [
+            "une douzaine de œufs",
+            "un douzaine des œufs",
+            "une douzaine d'œufs",
+            "une douze d'œufs"
           ],
+          "answer": "une douzaine d'œufs",
+          "explanation": "After a quantity, use 'de' (d' before a vowel): un kilo de riz, un litre d'huile.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.5.2.1.4"
         }
       ]

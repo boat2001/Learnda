@@ -58,7 +58,7 @@
   "generated": {
     "lesson": {
       "title": "Patterns and Relationships",
-      "description": "Extend, describe and predict patterns, check predictions with drawings, decide whether a number belongs in a pattern, and write pattern rules in words and in algebra, including relationships in tables.",
+      "description": "Esi builds a border with counters. The first design uses 5, the second 8 and the third 11. Kojo wants to build design 10 without making all the designs before it. A rule can save time.",
       "objectives": [
         "Extend a pattern and explain how each term differs from the one before.",
         "Describe a pattern using mathematical language.",
@@ -69,9 +69,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi builds a border with counters. The first design uses 5, the second 8 and the third 11.</p>",
+            "<p>Kojo wants to build design 10 without making all the designs before it. A rule can save time.</p>"
+          ]
+        },
+        {
           "heading": "Extending and describing patterns",
           "paragraphs": [
             "<p>Pattern A: 4, 7, 10, 13, … Each term is <em>three more</em> than the one before. Next terms: 16, 19, 22.</p><p>Pattern B: 1, 3, 7, 15, … Each term is <em>one more than twice</em> the one before ($2 \\times 7 + 1 = 15$). Next: 31.</p><p>Pattern C: 80, 40, 20, 10 … Each term is <em>half</em> the one before. Next: 5.</p><p>Useful words: <em>one more, five less, double, one less than twice, half of, times three</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Each new design adds 3 counters. The table begins position 1 → 5, 2 → 8, 3 → 11.</p>",
+            "<p>Three times the position gives 3, 6, 9; adding 2 gives the required counts. So the rule is 3n + 2, where n is the position.</p>",
+            "<p>At position 10, 3 × 10 + 2 = 32. To check whether 20 belongs, solve 3n + 2 = 20: n = 6, a whole-number position.</p>",
+            "<p>But 21 would give n = 19/3, so it is not in this pattern at a whole-number position.</p>"
           ]
         },
         {
@@ -84,6 +102,13 @@
           "heading": "Rules in words and algebra; tables",
           "paragraphs": [
             "<table><tr><th>Term number (n)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>10</th></tr><tr><th>Term</th><td>4</td><td>7</td><td>10</td><td>13</td><td>31</td></tr></table><p>Rule in words: <em>multiply the term number by 3 and add 1</em>. Rule in algebra: <strong>$3n + 1$</strong>.</p><p>Other table: Input $x$: 1, 2, 3, 4 → Output $y$: 5, 10, 15, 20. Relationship: $y = 5x$.</p><p>Input 2, 4, 6 → Output 1, 3, 5: $y = x - 1$.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can describe a pattern in words, a table and an expression. A few numbers can fit more than one rule, so I will state the intended building rule and check it against the model rather than assume a guess is the only possible pattern.</p>"
           ]
         }
       ],
@@ -114,11 +139,11 @@
         }
       ],
       "summary_points": [
-        "Say how each term changes: 'three more', 'double', 'one more than twice'.",
-        "Predict a term, then draw or build to verify it.",
-        "A number belongs in a pattern only if it fits the rule exactly.",
-        "Rules can be written in algebra: 3n + 1 for 4, 7, 10, …",
-        "Table relationships can be written as y = 5x or y = x − 1."
+        "I will say how each term changes: 'three more', 'double', 'one more than twice'.",
+        "I will predict a term, then draw or build to verify it.",
+        "I know that a number belongs in a pattern only if it fits the rule exactly.",
+        "I will remember: Rules can be written in algebra: 3n + 1 for 4, 7, 10, ….",
+        "I will remember: Table relationships can be written as y = 5x or y = x − 1."
       ],
       "exercises": [
         {
@@ -330,20 +355,17 @@
           "indicator_code": "B5.2.1.1.8"
         },
         {
-          "type": "theory",
-          "prompt": "A pattern of dots is 1, 4, 7, 10, … (a) Describe the pattern in words and write the rule in algebra. (b) Predict the 8th term and explain how a drawing would verify it. (c) Is 100 in the pattern? Explain.",
-          "options": [],
-          "answer": "(a) Start at 1 and add 3 each time; nth term = 3n − 2. (b) 3 × 8 − 2 = 22; draw the shapes adding 3 dots each time up to the 8th and count 22 dots. (c) 3n − 2 = 100 → 3n = 102 → n = 34, a whole number, so yes: 100 is the 34th term.",
-          "explanation": "A correct description, rule, prediction and membership reasoning earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "add 3",
-            "3n − 2",
-            "22",
-            "draw",
-            "34th",
-            "100"
+          "type": "multiple_choice",
+          "prompt": "A pattern of dots goes 1, 4, 7, 10, … What is the 8th term?",
+          "options": [
+            "24",
+            "25",
+            "19",
+            "22"
           ],
+          "answer": "22",
+          "explanation": "The pattern adds 3 each time, so the rule is 3n − 2. The 8th term is 3 × 8 − 2 = 22.",
+          "difficulty": "hard",
           "indicator_code": "B5.2.1.1.7"
         }
       ]
@@ -448,5 +470,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

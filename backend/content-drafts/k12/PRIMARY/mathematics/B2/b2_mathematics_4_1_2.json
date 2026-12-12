@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Concrete Graphs and Pictographs",
-      "description": "Make graphs with real objects and with pictures, and read them to answer questions about the data.",
+      "description": "Esi turns the class’s choices into pictures. A clear key tells a reader what each picture stands for.",
       "objectives": [
         "Build a concrete graph using real objects in columns.",
         "Draw a pictograph where one picture stands for one item.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi turns the class’s choices into pictures. A clear key tells a reader what each picture stands for.</p>"
+          ]
+        },
+        {
           "heading": "Concrete graphs",
           "paragraphs": [
             "<p>Pupils put their shoes in lines on the floor by colour: black, brown, white. The longest line shows the most common colour.</p><p>This is a <strong>concrete graph</strong> because it uses real things.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Suppose one book picture stands for one learner. Draw 4 pictures for animal stories and 3 for journey stories.</p>",
+            "<p>Label the rows and include the key: one picture means one learner. Start rows at the same point and use equal spacing.</p>",
+            "<p>Without the key, a reader may not know what to count.</p>"
           ]
         },
         {
@@ -70,6 +86,14 @@
           "heading": "Reading graphs",
           "paragraphs": [
             "<p>Most sunshine: Wednesday (5). Least: Tuesday (2).</p><p>Wednesday had 3 more hours than Tuesday. Total: 4 + 2 + 5 = 11 hours.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Read Esi’s pictograph using its key. Point to the row with more choices and say how many more.</p>",
+            "<p>If a later graph uses a different key, read that key before counting.</p>"
           ]
         }
       ],
@@ -96,10 +120,10 @@
         }
       ],
       "summary_points": [
-        "Concrete graphs use real objects.",
-        "Pictographs use same-size pictures in rows.",
-        "A key tells what each picture means.",
-        "Read graphs to compare and find totals."
+        "I will remember: Concrete graphs use real objects.",
+        "I will remember: Pictographs use same-size pictures in rows.",
+        "I know that a key tells what each picture means.",
+        "I will read graphs to compare and find totals."
       ],
       "exercises": [
         {
@@ -281,17 +305,17 @@
           "indicator_code": "B2.4.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Draw a pictograph for this data: goats 3, sheep 5, cows 2. Give it a title and a key.",
-          "options": [],
-          "answer": "Title: Animals on Mr Mensah’s farm. Goats ●●●, Sheep ●●●●●, Cows ●●. Key: ● = 1 animal.",
-          "explanation": "Correct rows, title and key.",
-          "difficulty": "hard",
-          "keywords": [
-            "title",
-            "key",
-            "pictures"
+          "type": "multiple_choice",
+          "prompt": "In a pictograph, ● = 1 animal. How do you show 5 sheep?",
+          "options": [
+            "●●●●●",
+            "●●●",
+            "●●",
+            "●"
           ],
+          "answer": "●●●●●",
+          "explanation": "Each symbol stands for one animal, so 5 sheep need 5 symbols.",
+          "difficulty": "hard",
           "indicator_code": "B2.4.1.2.1"
         }
       ]
@@ -382,5 +406,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

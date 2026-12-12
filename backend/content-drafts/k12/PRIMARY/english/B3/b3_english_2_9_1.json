@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Fluency: Reading Longer Texts",
-      "description": "Read longer texts with good pace, accuracy and expression, recognise more than 200 high-frequency words automatically, and keep using self-correction to make meaning.",
+      "description": "Kojo reads a longer passage in one rush and loses the meaning. Pauses and phrase groups can help him keep it connected.",
       "objectives": [
         "Read longer texts with pace, accuracy and expression.",
         "Recognise over 200 high-frequency words automatically.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo reads a longer passage in one rush and loses the meaning. Pauses and phrase groups can help him keep it connected.</p>"
+          ]
+        },
+        {
           "heading": "Reading longer texts well",
           "paragraphs": [
             "<ul><li><strong>Phrasing</strong> – read in meaningful groups: <em>After school / we walked home / along the dusty road.</em></li><li><strong>Punctuation</strong> – pause at commas, stop at full stops, raise your voice at '?', show excitement at '!'.</li><li><strong>Dialogue</strong> – change your voice for each character.</li><li><strong>Practice</strong> – re-read the same passage to get smoother each time.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Preview a paragraph, work out unfamiliar words and read in meaningful phrases. Pause at suitable punctuation, then continue the thought.</p>",
+            "<p>If the passage stops making sense, reread a sentence rather than speed up. Expression should support the author’s meaning.</p>",
+            "<p>Fluent reading is accurate and understandable, not just fast.</p>"
           ]
         },
         {
@@ -72,6 +88,13 @@
           "heading": "High-frequency words and self-correction",
           "paragraphs": [
             "<p>High-frequency words appear in almost every text: <em>because, before, around, always, another, between, children, different, enough, every, family, friends, important, learn, morning, never, nothing, people, place, really, school, something, sometimes, thought, through, together, until, without, world, would</em>. Practise them with flash cards until you read them in under a second.</p><p>Self-correct: if you read <em>\"put shea butter on your skirt\"</em>, ask: does that make sense with 'or it will crack'? Re-read: <strong>skin</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can keep meaning across several sentences. I will slow down and reread when I lose the thread.</p>"
           ]
         }
       ],
@@ -98,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "Read in phrases, not word by word.",
-        "Use punctuation to guide pauses and expression.",
-        "Change voices for dialogue.",
-        "Know high-frequency words automatically.",
-        "Self-correct when meaning breaks down."
+        "I will read in phrases, not word by word.",
+        "I will use punctuation to guide pauses and expression.",
+        "I will change voices for dialogue.",
+        "I will remember: Know high-frequency words automatically.",
+        "I will remember: Self-correct when meaning breaks down."
       ],
       "exercises": [
         {
@@ -256,19 +279,17 @@
           "indicator_code": "B3.2.9.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Name two things a fluent reader does when reading a long passage aloud.",
-          "options": [],
-          "answer": "E.g. reads in phrases at a steady pace; pauses at punctuation; changes voice for dialogue; self-corrects mistakes.",
-          "explanation": "One mark per correct point.",
-          "difficulty": "hard",
-          "keywords": [
-            "phrases",
-            "pace",
-            "punctuation",
-            "expression",
-            "self-correct"
+          "type": "multiple_choice",
+          "prompt": "What does a fluent reader do when reading aloud?",
+          "options": [
+            "Reads every word separately",
+            "Skips the hard words",
+            "Reads as fast as possible",
+            "Pauses at punctuation"
           ],
+          "answer": "Pauses at punctuation",
+          "explanation": "Fluent readers read in phrases at a steady pace and pause at punctuation.",
+          "difficulty": "hard",
           "indicator_code": "B3.2.9.1.3"
         }
       ]
@@ -355,5 +376,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

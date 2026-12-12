@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Things Around Us",
-      "description": "Look carefully at the things in your home, school and community, describe them using your senses, and notice how they are different.",
+      "description": "Ama opens her eyes in the yard. A tree, a bucket and a bird are all nearby. A scientist starts by noticing carefully. Let us notice with her.",
       "objectives": [
         "Use your senses to observe things around you.",
         "Describe things by their colour, shape, size and feel.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama opens her eyes in the yard. A tree, a bucket and a bird are all nearby.</p>",
+            "<p>A scientist starts by noticing carefully. Let us notice with her.</p>"
+          ]
+        },
+        {
           "heading": "Using our senses",
           "paragraphs": [
             "<p>We find out about things using our <strong>five senses</strong>:</p><ul><li>eyes to <strong>see</strong></li><li>ears to <strong>hear</strong></li><li>nose to <strong>smell</strong></li><li>tongue to <strong>taste</strong> (only safe foods!)</li><li>skin to <strong>feel</strong></li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Look at a leaf and a clean spoon. We can describe the leaf as green and the spoon as hard.</p>",
+            "<p>A description tells what we notice. We can use sight, hearing and safe touch with help.</p>",
+            "<p>Never taste or smell an unknown thing to find out what it is.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Things in different places",
           "paragraphs": [
             "<p>At home: pots, chairs, a cat, a broom. At school: desks, chalk, trees, pupils. Outside: rocks, birds, grass, cars.</p><p>Some things move and grow; others do not.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose 2 safe things near you. Say one thing you notice about each.</p>",
+            "<p>Give a real observation, such as its colour, rather than just saying it is nice.</p>"
           ]
         }
       ],
@@ -277,17 +302,17 @@
           "indicator_code": "B1.1.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Describe an orange using two senses.",
-          "options": [],
-          "answer": "Sight: it is round and orange or green. Smell: it smells sweet. Touch: it feels a little rough.",
-          "explanation": "Two senses used to describe.",
-          "difficulty": "hard",
-          "keywords": [
-            "round",
-            "smell",
-            "feel"
+          "type": "multiple_choice",
+          "prompt": "Which sense tells you an orange smells sweet?",
+          "options": [
+            "Sight (eyes)",
+            "Smell (nose)",
+            "Hearing (ears)",
+            "Touch (skin)"
           ],
+          "answer": "Smell (nose)",
+          "explanation": "We smell with our nose.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.1.1.1"
         }
       ]
@@ -383,5 +408,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

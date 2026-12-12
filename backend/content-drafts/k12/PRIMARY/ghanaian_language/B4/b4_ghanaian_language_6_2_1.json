@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Kenkan Dennen ma Afoforɔ (Reading Aloud Together)",
-      "description": "Read long Twi passages aloud to and with others – taking turns, following along, and reading clearly enough for listeners.",
+      "description": "Esi reads to a group using large print and a comfortable seated position. Good communication does not require one body posture for everyone.",
       "objectives": [
         "Read a long Twi passage aloud clearly for listeners.",
         "Take turns and follow along when reading in a group.",
@@ -51,9 +51,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi reads to a group using large print and a comfortable seated position. Good communication does not require one body posture for everyone.</p>"
+          ]
+        },
+        {
           "heading": "Kenkan ma atiefoɔ",
           "paragraphs": [
             "<ul><li>Gyina tẽẽ, kura nhoma no yie, ma wo nne nnu wɔn a wɔwɔ akyire hɔ.</li><li>Hwɛ wo atiefoɔ ɛberɛ ne ɛberɛ mu.</li><li>Kenkan ntɛm a ɛfata – ɛnnyɛ ntɛm dodo, ɛnnyɛ brɛoo dodo.</li></ul><p class=\"note\"><em>English note:</em> Reading to listeners: stand straight, hold the book well, project your voice, look up sometimes, and keep a good pace.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Practise accurate words and meaningful phrase groups before increasing pace. Use a suitable voice, assistive support or shared roles so listeners can follow.</p>",
+            "<p>Attention can be shown without forced eye contact. If a word is unclear, use a model and reread its sentence.</p>"
           ]
         },
         {
@@ -66,6 +81,13 @@
           "heading": "Siesie wo ho",
           "paragraphs": [
             "<p>Sɛ wokenkan asɛmfua bi mfomsoɔ a, gyina, san kenkan no yie, na toa so. <em>“Ɔkɔɔ akyirikyiri hwehwɛ nsuo… daabi – nante kɔ akyirikyiri hwehwɛ nsuo.”</em> Nsɛmfua a ɛyɛ den: kyekyɛ mu nnyigyeɛ (<em>a-kyi-ri-kyi-ri</em>).</p><p class=\"note\"><em>English note:</em> If you misread a word, stop, re-read it correctly and carry on. Break hard words into syllables.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can read a taught text clearly with appropriate support. I will prioritise meaning over loudness, speed or a fixed posture.</p>"
           ]
         }
       ],
@@ -96,10 +118,10 @@
         }
       ],
       "summary_points": [
-        "Gyina tẽẽ na ma wo nne nnu atiefoɔ nyinaa.",
-        "Kuo mu, fa w’ani di so bere a ɛnyɛ wo berɛ.",
-        "Sɛ wofom a, san kenkan no yie.",
-        "Kyekyɛ nsɛmfua a ɛyɛ den mu nnyigyeɛ."
+        "I will remember: Gyina tẽẽ na ma wo nne nnu atiefoɔ nyinaa.",
+        "I will remember: Kuo mu, fa w’ani di so bere a ɛnyɛ wo berɛ.",
+        "I will remember: Sɛ wofom a, san kenkan no yie.",
+        "I will remember: Kyekyɛ nsɛmfua a ɛyɛ den mu nnyigyeɛ."
       ],
       "exercises": [
         {
@@ -251,26 +273,31 @@
           "indicator_code": "B4.6.2.1.1"
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Twi for “your turn”?",
-          "options": [],
+          "options": [
+            "wo berɛ",
+            "me berɛ",
+            "ne berɛ",
+            "yɛn berɛ"
+          ],
           "answer": "wo berɛ",
-          "explanation": "Wo berɛ.",
+          "explanation": "Wo = your, me = my, ne = his or her, yɛn = our.",
           "difficulty": "hard",
-          "keywords": [],
           "indicator_code": "B4.6.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Kyerɛ nneɛma mmiɛnsa a ɛsɛ sɛ woyɛ bere a wokenkan nkyekyɛmu tenten dennen ma wo adesuadan.",
-          "options": [],
-          "answer": "Mɛgyina tẽẽ, mɛma me nne nnu obiara, na mɛgye ahome wɔ nsɛnkyerɛnne ho. Sɛ mefom a, mɛsan akenkan.",
-          "explanation": "Posture, voice, punctuation, correction.",
-          "difficulty": "medium",
-          "keywords": [
-            "nne",
-            "ahome"
+          "type": "multiple_choice",
+          "prompt": "Ɛdeɛn na ɛsɛ sɛ woyɛ bere a wokenkan dennen ma w'adesuadan?",
+          "options": [
+            "Kasa brɛoo na hwɛ fam daa.",
+            "Kenkan ntɛm na twa nsɛmfua bi.",
+            "Kata w'anim na kenkan wɔ w'adwene mu.",
+            "Gyina tẽẽ na ma wo nne nnu obiara."
           ],
+          "answer": "Gyina tẽẽ na ma wo nne nnu obiara.",
+          "explanation": "Gyina tẽẽ, ma wo nne nnu obiara, gye ahome wɔ nsɛnkyerɛnne ho, na sɛ wofom a, san kenkan.",
+          "difficulty": "medium",
           "indicator_code": "B4.6.2.1.1"
         }
       ]
@@ -366,5 +393,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

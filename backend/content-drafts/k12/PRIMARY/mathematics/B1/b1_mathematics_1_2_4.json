@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Adding and Subtracting to 20",
-      "description": "Add and subtract numbers up to 20 by counting on, counting back and finding the missing number, and solve one-step story problems.",
+      "description": "Esi has 12 crayons. Kojo gives her 5 more. Counting them all from 1 would work, but we can also start with the number she already has.",
       "objectives": [
         "Count on to add numbers within 20.",
         "Count back to subtract numbers within 20.",
@@ -57,9 +57,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi has 12 crayons. Kojo gives her 5 more.</p>",
+            "<p>Counting them all from 1 would work, but we can also start with the number she already has.</p>"
+          ]
+        },
+        {
           "heading": "Counting on and counting back",
           "paragraphs": [
             "<p>12 + 3: start at 12, count on 13, 14, 15. <strong>12 + 3 = 15</strong>.</p><p>17 − 4: start at 17, count back 16, 15, 14, 13. <strong>17 − 4 = 13</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>For 12 + 5, keep 12 in mind. Count on 5 steps: 13, 14, 15, 16, 17.</p>",
+            "<p>We land on 17. For 17 − 5, count back 5 steps: 16, 15, 14, 13, 12.</p>",
+            "<p>Do not count the starting number as a step. A row of numbered boxes can help you see each move.</p>"
           ]
         },
         {
@@ -78,6 +95,14 @@
           "heading": "Story problems",
           "paragraphs": [
             "<p>Abena collected 8 snail shells on Monday and 9 on Tuesday. How many in all? 8 + 9 = 17 shells.</p><p>A class had 20 crayons. 6 got lost. How many remain? 20 − 6 = 14 crayons.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Esi now has 17 crayons. Draw 12 marks, then add 5 marks.</p>",
+            "<p>Check the answer by counting all the marks. Counting on is a shortcut, and the picture helps us check it.</p>"
           ]
         }
       ],
@@ -289,17 +314,17 @@
           "indicator_code": "B1.1.2.4.2"
         },
         {
-          "type": "theory",
-          "prompt": "Musah has 11 cedis. A ball costs 18 cedis. How much more money does he need? Show how you found it.",
-          "options": [],
-          "answer": "Count on from 11 to 18: 7 jumps. He needs 7 cedis.",
-          "explanation": "Find the missing number in 11 + __ = 18.",
-          "difficulty": "hard",
-          "keywords": [
-            "7",
-            "count on",
-            "18"
+          "type": "multiple_choice",
+          "prompt": "Musah has 11 cedis. A ball costs 18 cedis. How much more does he need?",
+          "options": [
+            "29 cedis",
+            "7 cedis",
+            "8 cedis",
+            "6 cedis"
           ],
+          "answer": "7 cedis",
+          "explanation": "Count on from 11 to 18: that is 7 jumps.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.4.2"
         }
       ]
@@ -385,5 +410,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

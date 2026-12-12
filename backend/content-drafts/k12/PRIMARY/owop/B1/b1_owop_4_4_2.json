@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Simple Farm Tools",
-      "description": "Farmers use simple tools to clear, dig, plant, water and harvest. Identify common farm tools in Ghana and what each one is used for.",
+      "description": "Kojo sees a hoe in a farm picture. It has a job, but it is not a toy. Let us learn tools by looking before thinking about using them.",
       "objectives": [
         "Name simple farm tools.",
         "State what each tool is used for.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees a hoe in a farm picture. It has a job, but it is not a toy.</p>",
+            "<p>Let us learn tools by looking before thinking about using them.</p>"
+          ]
+        },
+        {
           "heading": "Common farm tools",
           "paragraphs": [
             "<table><tr><th>Tool</th><th>Use</th></tr><tr><td><strong>Cutlass (machete)</strong></td><td>clearing bush, cutting</td></tr><tr><td><strong>Hoe</strong></td><td>digging, weeding, making mounds</td></tr><tr><td><strong>Axe</strong></td><td>cutting down trees and splitting wood</td></tr><tr><td><strong>Rake</strong></td><td>gathering rubbish, levelling soil</td></tr><tr><td><strong>Watering can</strong></td><td>watering plants</td></tr><tr><td><strong>Pickaxe</strong></td><td>breaking hard ground</td></tr><tr><td><strong>Basket</strong></td><td>carrying harvested crops</td></tr><tr><td><strong>Sickle</strong></td><td>cutting grass and harvesting rice</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A watering can carries water to plants. A hoe helps work soil.</p>",
+            "<p>A cutlass is a sharp tool used by trained adults for tasks such as clearing vegetation. Match a tool to its job in a picture.</p>",
+            "<p>Knowing the job does not mean a child should handle the tool.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Caring for tools",
           "paragraphs": [
             "<p>After work, Grandpa Atta <strong>washes</strong> the soil off his hoe and cutlass, <strong>dries</strong> them, <strong>oils</strong> the blades so they do not rust, and <strong>stores</strong> them in the shed. Well-kept tools last many years.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a picture matching game for farm tools and their uses. Leave sharp, heavy and powered tools to adults.</p>",
+            "<p>Use a small cup only with permission if helping water a plant.</p>"
           ]
         }
       ],
@@ -262,19 +287,17 @@
           "indicator_code": "B1.4.4.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name three farm tools and give the use of each.",
-          "options": [],
-          "answer": "E.g. Cutlass – clearing bush; hoe – weeding; watering can – watering plants.",
-          "explanation": "One mark per tool with correct use.",
-          "difficulty": "hard",
-          "keywords": [
-            "cutlass",
-            "hoe",
-            "axe",
-            "rake",
-            "watering can"
+          "type": "multiple_choice",
+          "prompt": "What is a hoe used for?",
+          "options": [
+            "Cutting bush",
+            "Weeding",
+            "Watering plants",
+            "Carrying water"
           ],
+          "answer": "Weeding",
+          "explanation": "A hoe is for weeding; a cutlass clears bush; a watering can waters plants.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.4.2.1"
         }
       ]
@@ -361,5 +384,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Farming in Our Community",
-      "description": "Farmers grow crops and rear animals to feed us. Describe the steps of farming – clearing, planting, weeding, harvesting – and the animals farmers keep.",
+      "description": "Esi sees vegetables arrive at the market. Before they reached the stall, someone cared for plants or animals on a farm. Food has a journey.",
       "objectives": [
         "Explain what farming is.",
         "Describe farming activities in the community.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi sees vegetables arrive at the market. Before they reached the stall, someone cared for plants or animals on a farm.</p>",
+            "<p>Food has a journey.</p>"
+          ]
+        },
+        {
           "heading": "What is farming?",
           "paragraphs": [
             "<p><strong>Farming</strong> is growing <strong>crops</strong> and rearing <strong>animals</strong> for food and money. A person who farms is a <strong>farmer</strong>. Crop farming grows maize, cassava, yam, rice, plantain, cocoa, tomatoes and vegetables. Animal farming (livestock) keeps fowls, goats, sheep, cattle and pigs. Fishing is also a kind of farming in rivers, lakes and the sea.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Farming includes growing crops and rearing animals. A crop is a plant grown for use, such as maize.</p>",
+            "<p>A farmer prepares a suitable place, plants and cares for the crop, then harvests it when ready. Different crops need different care.</p>",
+            "<p>Many people help food move from farms to meals.</p>"
           ]
         },
         {
@@ -74,6 +91,13 @@
           "heading": "Uncle Yaw's farm",
           "paragraphs": [
             "<p>Uncle Yaw lives near Techiman. In March he clears his land. When the rains come in April he plants maize. He weeds twice and harvests in July. He also keeps fowls and goats. Some maize feeds his family; the rest he sells at Techiman market.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw a simple journey from a maize plant to a meal, with a carer’s help. Thank people who grow, transport, sell or prepare food.</p>"
           ]
         }
       ],
@@ -266,18 +290,17 @@
           "indicator_code": "B1.4.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write four farming activities in the correct order.",
-          "options": [],
-          "answer": "Clearing the land, planting, weeding, harvesting.",
-          "explanation": "Marks for four correct activities in order.",
-          "difficulty": "hard",
-          "keywords": [
-            "clearing",
-            "planting",
-            "weeding",
-            "harvesting"
+          "type": "multiple_choice",
+          "prompt": "What do farmers do first?",
+          "options": [
+            "Harvest",
+            "Weed",
+            "Plant",
+            "Clear the land"
           ],
+          "answer": "Clear the land",
+          "explanation": "Clear the land, plant, weed, then harvest.",
+          "difficulty": "hard",
           "indicator_code": "B1.4.4.1.1"
         }
       ]
@@ -364,5 +387,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

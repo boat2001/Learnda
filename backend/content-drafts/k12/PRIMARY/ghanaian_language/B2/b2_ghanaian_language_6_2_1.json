@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Reading Aloud Together: Market Day",
-      "description": "Read a short Twi passage aloud in turns with classmates and the teacher, using clear voices.",
+      "description": "The class reads the market passage together. Hearing a clear model first helps each learner join the same line.",
       "objectives": [
         "Read a short Twi passage aloud in turns.",
         "Read with a clear voice and correct sounds.",
@@ -59,9 +59,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>The class reads the market passage together. Hearing a clear model first helps each learner join the same line.</p>"
+          ]
+        },
+        {
           "heading": "Dwabɔ Da (Market Day)",
           "paragraphs": [
             "<p><em>Ɛnnɛ yɛ dwabɔ da wɔ yɛn kurom.</em> (Today is market day in our town.)<br><em>Nnipa pii firi nkuraa so ba dwam.</em> (Many people come to the market from the villages.)<br><em>Maame Esi tɔn bayerɛ ne brodeɛ.</em> (Madam Esi sells yam and plantain.)<br><em>Me ne me nuabaa tɔɔ nkatie ne ankaa.</em> (My sister and I bought groundnuts and oranges.)<br><em>Yɛsan baa fie anwummerɛ.</em> (We came back home in the evening.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Listen to one model sentence, echo it, then read together. Follow the words with your eyes or a guide so you know where the group is.</p>",
+            "<p>Pause where the punctuation and meaning call for it. If you lose your place, listen and rejoin calmly.</p>",
+            "<p>Shared reading supports practice; it is not a shouting competition.</p>"
           ]
         },
         {
@@ -74,6 +90,13 @@
           "heading": "Reading voice",
           "paragraphs": [
             "<p>Read loud enough for the whole class. Pause at commas and full stops. Say ɛ and ɔ clearly.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can take a comfortable turn in a familiar passage. I will listen to others and ask for a word to be modelled when needed.</p>"
           ]
         }
       ],
@@ -100,10 +123,10 @@
         }
       ],
       "summary_points": [
-        "Read aloud in turns and together.",
-        "Pause at commas and full stops.",
-        "On market day people come from the villages.",
-        "They came home in the evening."
+        "I will read aloud in turns and together.",
+        "I will pause at commas and full stops.",
+        "I will remember: On market day people come from the villages.",
+        "I will remember: They came home in the evening."
       ],
       "exercises": [
         {
@@ -255,17 +278,17 @@
           "indicator_code": "B2.6.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Read the passage aloud with a partner, then say in two sentences what happened.",
-          "options": [],
-          "answer": "It was market day and many people came to the market. The narrator and sister bought groundnuts and oranges and went home in the evening.",
-          "explanation": "Summary.",
-          "difficulty": "hard",
-          "keywords": [
-            "market",
-            "bought",
-            "evening"
+          "type": "multiple_choice",
+          "prompt": "What did the narrator and sister buy on market day?",
+          "options": [
+            "Rice and fish",
+            "Bread and eggs",
+            "Yam and plantain",
+            "Groundnuts and oranges"
           ],
+          "answer": "Groundnuts and oranges",
+          "explanation": "Many people came to the market, and they went home in the evening.",
+          "difficulty": "hard",
           "indicator_code": "B2.6.2.1.1"
         }
       ]
@@ -361,5 +384,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

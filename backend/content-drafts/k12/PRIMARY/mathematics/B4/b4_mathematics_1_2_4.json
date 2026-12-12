@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Division Facts up to 81",
-      "description": "Learn division facts up to 81 ÷ 9 by sharing equally, grouping, and using the link between multiplication and division in fact families.",
+      "description": "Kojo knows 8 × 7 = 56. That one fact can answer two related division questions when he names the groups carefully.",
       "objectives": [
         "Explain division as sharing equally and as grouping.",
         "Use multiplication facts to find division facts.",
@@ -56,9 +56,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo knows 8 × 7 = 56. That one fact can answer two related division questions when he names the groups carefully.</p>"
+          ]
+        },
+        {
           "heading": "Two meanings of division",
           "paragraphs": [
             "<p><strong>Sharing</strong>: 24 sweets shared equally among 4 children. Each gets $24 \\div 4 = 6$.</p><p><strong>Grouping</strong>: 24 sweets put in bags of 4. How many bags? $24 \\div 4 = 6$ bags.</p><p>The parts of a division: $24 \\div 4 = 6$ → 24 is the <em>dividend</em>, 4 is the <em>divisor</em>, 6 is the <em>quotient</em>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>If 56 counters are shared among 8 groups, each gets 7. If groups of 7 are made from 56, there are 8 groups.</p>",
+            "<p>Thus 56 ÷ 8 = 7 and 56 ÷ 7 = 8. Explain what the divisor and answer count in each situation, even though the same multiplication supports both.</p>"
           ]
         },
         {
@@ -71,6 +86,13 @@
           "heading": "Useful rules",
           "paragraphs": [
             "<ul><li>Any number divided by 1 stays the same: $9 \\div 1 = 9$.</li><li>Any number (not 0) divided by itself is 1: $8 \\div 8 = 1$.</li><li>0 divided by any number is 0: $0 \\div 5 = 0$.</li><li>You cannot divide by 0.</li><li>÷ 2 is halving: $18 \\div 2 = 9$.</li></ul><p>Example: 45 pupils are put into teams of 5 for a quiz. Number of teams = $45 \\div 5 = 9$.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can use a multiplication fact to check division. I will distinguish group size from number of groups.</p>"
           ]
         }
       ],
@@ -97,11 +119,11 @@
         }
       ],
       "summary_points": [
-        "Division means sharing equally or grouping.",
-        "Use multiplication to divide: 63 ÷ 9 = 7 because 9 × 7 = 63.",
-        "A fact family has two multiplication and two division facts.",
-        "A number divided by itself is 1; divided by 1 stays the same.",
-        "You cannot divide by zero."
+        "I know that division means sharing equally or grouping.",
+        "I will use multiplication to divide: 63 ÷ 9 = 7 because 9 × 7 = 63.",
+        "I know that a fact family has two multiplication and two division facts.",
+        "I know that a number divided by itself is 1. I will remember: divided by 1 stays the same.",
+        "I cannot divide by zero."
       ],
       "exercises": [
         {
@@ -283,19 +305,17 @@
           "indicator_code": "B4.1.2.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write the fact family for 7, 8 and 56. (b) Explain sharing and grouping using 32 ÷ 4. (c) Explain why $9 \\div 0$ has no answer.",
-          "options": [],
-          "answer": "(a) 7 × 8 = 56; 8 × 7 = 56; 56 ÷ 7 = 8; 56 ÷ 8 = 7. (b) Sharing: 32 sweets shared among 4 children gives 8 each. Grouping: 32 sweets in bags of 4 makes 8 bags. (c) No number times 0 gives 9, because anything times 0 is 0, so we cannot divide by 0.",
-          "explanation": "A full fact family, both meanings and the zero rule earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "7 × 8 = 56",
-            "56 ÷ 7 = 8",
-            "sharing",
-            "grouping",
-            "times 0"
+          "type": "multiple_choice",
+          "prompt": "Why does $9 \\div 0$ have no answer?",
+          "options": [
+            "Because 9 is an odd number and cannot be shared out",
+            "No number times 0 gives 9, since anything times 0 is 0",
+            "Because the answer is 0, and 0 is not a real number",
+            "Because 9 ÷ 0 is just 9, so there is nothing new"
           ],
+          "answer": "No number times 0 gives 9, since anything times 0 is 0",
+          "explanation": "Division undoes multiplication. No number × 0 can make 9, so we cannot divide by 0.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.2.4.1"
         }
       ]
@@ -400,5 +420,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

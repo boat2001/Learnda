@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Reading for Meaning",
-      "description": "Use self-correction strategies while reading, answer factual, inferential and vocabulary questions about a text, and retell it in your own words with an illustration.",
+      "description": "Ama reads that the soil is dry and the leaves droop. The text may give some details directly and leave a reader to connect others.",
       "objectives": [
         "Use self-correction strategies to keep meaning while reading.",
         "Answer factual, inferential and vocabulary questions.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama reads that the soil is dry and the leaves droop. The text may give some details directly and leave a reader to connect others.</p>"
+          ]
+        },
+        {
           "heading": "Text: The Rainmaker's Garden",
           "paragraphs": [
             "<p><em>During the long dry season in Wa, the vegetables in Madam Fuseina's garden began to wither. Their leaves turned brown and drooped. Fuseina did not give up. Every evening she carried buckets of water from the borehole. She also covered the soil with dry grass so the sun would not steal the water.</em></p><p><em>Her neighbours laughed. \"Why waste your strength?\" they asked. But after three weeks, her tomatoes and okro were green and strong, while other gardens were bare. When the market opened, Fuseina sold her vegetables quickly. The neighbours came to her and asked, \"Please, teach us your secret.\"</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>First identify what is stated: dry soil and drooping leaves. A reader may infer the plant needs care, but should not invent an exact cause or outcome without support.</p>",
+            "<p>An inference joins clues with relevant knowledge. Return to the words when explaining an answer.</p>"
           ]
         },
         {
@@ -72,6 +87,13 @@
           "heading": "Three kinds of questions",
           "paragraphs": [
             "<ul><li><strong>Factual:</strong> <em>Where did Fuseina get water?</em> – From the borehole.</li><li><strong>Inferential:</strong> <em>Why did the neighbours stop laughing?</em> – Because her garden was green while theirs were bare.</li><li><strong>Vocabulary:</strong> <em>What does 'drooped' mean?</em> – hung down weakly.</li></ul><p><strong>Retell and illustrate:</strong> draw Fuseina carrying water, then write: <em>Fuseina watered her garden every evening in the dry season and covered the soil with grass. Her vegetables grew, and her neighbours asked to learn from her.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can separate a stated fact from a supported inference. I will name the clue rather than call every guess an answer from the text.</p>"
           ]
         }
       ],
@@ -98,11 +120,11 @@
         }
       ],
       "summary_points": [
-        "Re-read, read on, check letters and ask if it makes sense.",
-        "Factual answers are in the text.",
-        "Inferential answers use clues.",
-        "Vocabulary questions ask what words mean.",
-        "Retell in your own words and illustrate."
+        "I will remember: Re-read, read on, check letters and ask if it makes sense.",
+        "I will remember: Factual answers are in the text.",
+        "I will remember: Inferential answers use clues.",
+        "I will remember: Vocabulary questions ask what words mean.",
+        "I will retell in my own words and illustrate."
       ],
       "exercises": [
         {
@@ -256,18 +278,17 @@
           "indicator_code": "B3.2.7.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Retell 'The Rainmaker's Garden' in three sentences, then say what picture you would draw to illustrate it.",
-          "options": [],
-          "answer": "E.g. In the dry season Fuseina's vegetables began to wither. She watered them every evening and covered the soil with grass. Her garden grew well and the neighbours asked for her secret. Picture: Fuseina carrying a bucket to her green garden.",
-          "explanation": "Marks for retelling and illustration idea.",
-          "difficulty": "hard",
-          "keywords": [
-            "dry season",
-            "watered",
-            "grass",
-            "neighbours"
+          "type": "multiple_choice",
+          "prompt": "How did Fuseina save her garden in the dry season?",
+          "options": [
+            "She watered it and covered the soil with grass",
+            "She left it and went to the market",
+            "She cut down all her vegetables",
+            "She sold her garden to a neighbour"
           ],
+          "answer": "She watered it and covered the soil with grass",
+          "explanation": "She watered every evening and covered the soil, and her garden grew well.",
+          "difficulty": "hard",
           "indicator_code": "B3.2.7.1.3"
         }
       ]
@@ -354,5 +375,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

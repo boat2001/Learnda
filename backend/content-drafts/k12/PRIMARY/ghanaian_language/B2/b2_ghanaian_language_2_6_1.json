@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Reading Pictures, Predicting and Answering",
-      "description": "Understand pictures, guess what happens next, find the title and author of a book, explain new words and answer questions.",
+      "description": "Ama’s crop story stops when she goes to call her grandfather. The clues let us suggest what may happen, but not claim we know the ending.",
       "objectives": [
         "Say what a picture means.",
         "Guess what will happen next in a story.",
@@ -61,9 +61,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama’s crop story stops when she goes to call her grandfather. The clues let us suggest what may happen, but not claim we know the ending.</p>"
+          ]
+        },
+        {
           "heading": "The book",
           "paragraphs": [
             "<p>Title (<em>nhoma din</em>): <strong>Ama ne Ne Nnɔbaeɛ</strong> (Ama and Her Crops)<br>Author (<em>ɔkyerɛwfoɔ</em>): <strong>Kwadwo Boateng</strong></p><p>The cover shows a girl with a watering can in a small garden.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Look at the garden cover and hear the text. Insects are eating leaves, and the grandfather knows farming.</p>",
+            "<p>A prediction can connect those clues to possible help. Say it as a possibility.</p>",
+            "<p>Read on to check, and change your idea if the story develops differently.</p>"
           ]
         },
         {
@@ -76,6 +92,13 @@
           "heading": "What next?",
           "paragraphs": [
             "<p>Use clues to predict: <em>Dɛn na ɛbɛsi akyiri?</em> (What will happen next?) Grandfather is a farmer, so he will probably show Ama how to protect her plants.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can make a prediction and name its clue. I will separate what the text says from what I think might happen.</p>"
           ]
         }
       ],
@@ -106,10 +129,10 @@
         }
       ],
       "summary_points": [
-        "A picture can tell part of a story.",
-        "The title and author are on the cover.",
-        "Use clues to predict what happens next.",
-        "Explain new words and answer questions from the text."
+        "I know that a picture can tell part of a story.",
+        "I know that the title and author are on the cover.",
+        "I will use clues to predict what happens next.",
+        "I will explain new words and answer questions from the text."
       ],
       "exercises": [
         {
@@ -293,17 +316,17 @@
           "indicator_code": "B2.2.6.1.5"
         },
         {
-          "type": "theory",
-          "prompt": "Why did Ama go to call her grandfather? Answer from the text.",
-          "options": [],
-          "answer": "Because small insects were eating the leaves of her tomatoes.",
-          "explanation": "Reason from the text.",
-          "difficulty": "hard",
-          "keywords": [
-            "insects",
-            "leaves",
-            "tomatoes"
+          "type": "multiple_choice",
+          "prompt": "Why did Ama go to call her grandfather?",
+          "options": [
+            "She wanted to go to the market",
+            "Insects were eating her tomato leaves",
+            "Her goat was lost in the farm",
+            "It was time to eat supper"
           ],
+          "answer": "Insects were eating her tomato leaves",
+          "explanation": "The answer comes straight from the text.",
+          "difficulty": "hard",
           "indicator_code": "B2.2.6.1.5"
         }
       ]
@@ -399,5 +422,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

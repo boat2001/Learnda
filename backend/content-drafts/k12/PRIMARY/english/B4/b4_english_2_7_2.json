@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Responding to Texts",
-      "description": "Give your opinion about a text with reasons from it, link what you read to your own life and the real world, and recognise how texts are organised into an introduction, body and conclusion.",
+      "description": "Kojo disagrees with a character’s choice. A strong response explains both the text and his reason for reacting.",
       "objectives": [
         "Say what you think of a text and back it up with evidence.",
         "Link events in a text to your own experiences and to real life.",
@@ -54,9 +54,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo disagrees with a character’s choice. A strong response explains both the text and his reason for reacting.</p>"
+          ]
+        },
+        {
           "heading": "A text to respond to",
           "paragraphs": [
             "<p><em><strong>Our School Garden</strong></em></p><p><em><u>Introduction</u>: Last term, our B4 class started a vegetable garden behind the school. We wanted fresh food and to learn about farming.</em></p><p><em><u>Body</u>: First, we cleared the weeds and loosened the soil with hoes. Then we planted tomatoes, pepper and garden eggs. Every morning, two pupils watered the beds. When insects attacked the leaves, our science teacher showed us how to spray neem-leaf water. After eight weeks, we harvested our first basket of tomatoes.</em></p><p><em><u>Conclusion</u>: The garden taught us teamwork and patience. We sold some vegetables to buy new seeds, and we now plan to plant okro next term.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>State the event accurately first. Then say, \"I think the character should have asked for help because…\" using a relevant detail.</p>",
+            "<p>A response may include a feeling, judgement or connection, but it should not rewrite the author’s events as if they were different.</p>"
           ]
         },
         {
@@ -69,6 +84,13 @@
           "heading": "Structure of a text",
           "paragraphs": [
             "<table><tr><th>Part</th><th>What it does</th><th>In 'Our School Garden'</th></tr><tr><td>Introduction</td><td>Tells what the text is about and why</td><td>Class started a garden for fresh food and learning</td></tr><tr><td>Body</td><td>Gives the main details or steps</td><td>Clearing, planting, watering, spraying, harvesting</td></tr><tr><td>Conclusion</td><td>Sums up and ends the text</td><td>Lessons learned and future plans</td></tr></table><p>Knowing the structure helps you find information quickly and write well-organised texts yourself.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can support a response with evidence. I will distinguish the text’s facts from my opinion or imagined alternative.</p>"
           ]
         }
       ],
@@ -95,11 +117,11 @@
         }
       ],
       "summary_points": [
-        "Give opinions with reasons: 'I think… because…'.",
-        "Use evidence from the text.",
-        "Link texts to your life and to the world.",
-        "Introduction tells what and why; body gives details.",
-        "Conclusion sums up and ends the text."
+        "I will give opinions with reasons: 'I think… because…'.",
+        "I will use evidence from the text.",
+        "I will link texts to my life and to the world.",
+        "I will remember: Introduction tells what and why. I will remember: body gives details.",
+        "I will remember: Conclusion sums up and ends the text."
       ],
       "exercises": [
         {
@@ -281,21 +303,17 @@
           "indicator_code": "B4.2.7.2.3"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Give your opinion of the school garden project with two reasons from the text. (b) Make one text-to-self and one text-to-world connection. (c) Explain what the introduction, body and conclusion of the text each do, with an example from each.",
-          "options": [],
-          "answer": "(a) e.g. I think it was an excellent project because the pupils learned teamwork and patience, and because they grew fresh vegetables and sold some to buy seeds. (b) Text-to-self: it reminds me of helping my father weed our maize farm. Text-to-world: many schools and families in Ghana grow vegetables to save money and eat healthily. (c) Introduction tells what and why – the class started a garden for fresh food and learning. Body gives details – clearing weeds, planting tomatoes, watering, spraying neem water, harvesting. Conclusion sums up – teamwork and patience learned; plan to plant okro.",
-          "explanation": "Opinion with reasons, two connections and structure explained earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "because",
-            "teamwork",
-            "reminds me",
-            "Ghana",
-            "introduction",
-            "body",
-            "conclusion"
+          "type": "multiple_choice",
+          "prompt": "Which is a text-to-self connection to the school garden story?",
+          "options": [
+            "Many schools in Ghana grow vegetables to save money.",
+            "It reminds me of helping my father weed our maize farm.",
+            "The pupils planted tomatoes and watered them every day.",
+            "The text has an introduction, a body and a conclusion."
           ],
+          "answer": "It reminds me of helping my father weed our maize farm.",
+          "explanation": "A text-to-self connection links the story to your own life. A link to the wider world is text-to-world.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.7.2.1"
         }
       ]
@@ -400,5 +418,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

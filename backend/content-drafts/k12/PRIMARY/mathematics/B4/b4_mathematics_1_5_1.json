@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Introducing Percent",
-      "description": "Understand percent as 'out of 100' using grids, pictures and number lines, and compare and order a mix of fractions, decimals and percents.",
+      "description": "Kojo colours 25 squares on a hundred-square grid. Percent gives a way to describe the shaded part using a hundred as the reference.",
       "objectives": [
         "Explain that percent means 'out of 100'.",
         "Show percents on a 100-square grid and a number line.",
@@ -61,9 +61,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo colours 25 squares on a hundred-square grid. Percent gives a way to describe the shaded part using a hundred as the reference.</p>"
+          ]
+        },
+        {
           "heading": "What is percent?",
           "paragraphs": [
             "<p><strong>Percent</strong> means <em>out of 100</em>. The sign is %. 25% means 25 out of 100 = $\\tfrac{25}{100}$ = 0.25.</p><p>On a 100-square grid, shading 40 squares shows 40%. The whole grid is 100%; nothing shaded is 0%.</p><p>On a number line from 0% to 100%, 50% sits exactly in the middle, 25% is a quarter of the way, and 75% three-quarters of the way.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Percent means per hundred. Shading 25 of 100 equal squares gives 25%, or 25/100, which equals 1/4.</p>",
+            "<p>A percentage describes a proportion, not a fixed number of items. One quarter of a group of 20 is 5, while one quarter of 100 is 25.</p>"
           ]
         },
         {
@@ -76,6 +91,13 @@
           "heading": "Comparing and ordering",
           "paragraphs": [
             "<p>Change everything to the same form – percents are easiest.</p><p>Order $\\tfrac{1}{2}$, 0.45, 48%: → 50%, 45%, 48% → least to greatest: <strong>0.45, 48%, ½</strong>.</p><p>Order 0.3, 35%, $\\tfrac{1}{4}$: → 30%, 35%, 25% → <strong>¼, 0.3, 35%</strong>.</p><p>Example: In a test, Akua scored $\\tfrac{17}{20}$ and Kojo scored 80%. Who did better? $\\tfrac{17}{20} = \\tfrac{85}{100} = 85\\%$. Akua did better.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can relate a simple percentage to a hundred grid. I will identify the whole before finding an amount.</p>"
           ]
         }
       ],
@@ -102,11 +124,11 @@
         }
       ],
       "summary_points": [
-        "Percent means out of 100: 37% = 37/100 = 0.37.",
-        "½ = 50%, ¼ = 25%, ¾ = 75%, 1/10 = 10%.",
-        "Make the denominator 100 to change a fraction to a percent.",
-        "To compare, change all numbers to percents first.",
-        "100% is the whole; 0% is nothing."
+        "I will remember: Percent means out of 100: 37% = 37/100 = 0.37.",
+        "I will remember: ½ = 50%, ¼ = 25%, ¾ = 75%, 1/10 = 10%.",
+        "I will make the denominator 100 to change a fraction to a percent.",
+        "I know that to compare, change all numbers to percents first.",
+        "I will remember: 100% is the whole. I will remember: 0% is nothing."
       ],
       "exercises": [
         {
@@ -288,20 +310,17 @@
           "indicator_code": "B4.1.5.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain what 40% means and show it on a 100-square grid. (b) Write $\\tfrac{1}{2}$, $\\tfrac{3}{4}$ and $\\tfrac{2}{5}$ as decimals and percents. (c) Order 0.55, $\\tfrac{1}{2}$, 52% and $\\tfrac{3}{5}$ from greatest to least.",
-          "options": [],
-          "answer": "(a) 40% means 40 out of 100; shade 40 of the 100 small squares (4 full columns). (b) 1/2 = 0.5 = 50%; 3/4 = 0.75 = 75%; 2/5 = 0.4 = 40%. (c) 3/5 (60%), 0.55 (55%), 52%, 1/2 (50%).",
-          "explanation": "Correct meaning, conversions and ordering earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "out of 100",
-            "40 squares",
-            "0.5",
-            "75%",
-            "0.4",
-            "60%"
+          "type": "multiple_choice",
+          "prompt": "Which decimal and percent are the same as $\\tfrac{3}{4}$?",
+          "options": [
+            "0.34 and 34%",
+            "0.43 and 43%",
+            "0.7 and 70%",
+            "0.75 and 75%"
           ],
+          "answer": "0.75 and 75%",
+          "explanation": "3/4 = 75/100, which is 0.75 as a decimal and 75% as a percent.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.5.1.1"
         }
       ]
@@ -406,5 +425,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

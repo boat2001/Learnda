@@ -296,19 +296,17 @@
           "indicator_code": "JHS3.3.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "Describe, step by step, how to construct the inscribed circle of a triangle ABC with AB = 7 cm, BC = 6 cm and AC = 5 cm, using only a ruler and a pair of compasses.",
-          "options": [],
-          "answer": "1. Draw AB = 7 cm. 2. With compasses set to 5 cm draw an arc from A, and with 6 cm an arc from B; they meet at C. Join AC and BC. 3. Bisect angle A and angle B; the bisectors meet at the incentre I. 4. From I construct a perpendicular to AB, meeting it at P. 5. With centre I and radius IP, draw the circle; it touches all three sides.",
-          "explanation": "Construct the triangle (SSS), bisect two angles, then use the perpendicular distance to a side as the radius.",
-          "difficulty": "hard",
-          "keywords": [
-            "construct triangle with arcs",
-            "bisect two angles",
-            "incentre",
-            "perpendicular to a side",
-            "radius IP"
+          "type": "multiple_choice",
+          "prompt": "To construct the inscribed circle of a triangle, what do you bisect?",
+          "options": [
+            "Two of the sides",
+            "All three sides",
+            "Two of the angles",
+            "One side only"
           ],
+          "answer": "Two of the angles",
+          "explanation": "The angle bisectors meet at the incentre, the centre of the inscribed circle.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.3.1.2.1"
         }
       ]

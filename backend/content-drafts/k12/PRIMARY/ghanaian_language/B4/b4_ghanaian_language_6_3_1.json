@@ -50,7 +50,7 @@
   "generated": {
     "lesson": {
       "title": "Nsɛm, Anwensɛm ne Abasɛm Kenkan (Reading Texts, Poems and Stories)",
-      "description": "Read Twi texts from other books with the right tone, answer questions on them, find word meanings from context or a dictionary, and sum them up briefly.",
+      "description": "Kojo hears a poem in which a cockerel calls the Sun. The image is expressive, not an explanation of why sunrise happens.",
       "objectives": [
         "Read Twi passages and poems with a tone that fits their mood.",
         "Answer questions about a passage read.",
@@ -59,9 +59,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo hears a poem in which a cockerel calls the Sun. The image is expressive, not an explanation of why sunrise happens.</p>"
+          ]
+        },
+        {
           "heading": "Nne a ɛfata",
           "paragraphs": [
             "<p><em>Akokɔnini e, wo bɔ nkuro so,<br>Wo frɛ owia sɛ ɔmmra,<br>Wo nne yɛ den, wo nne yɛ fɛ,<br>Akokɔnini e, yɛda wo ase.</em></p><p>Anwensɛm yi yɛ anigyeɛ – kenkan no nne a ɛyɛ dɛ na ɛkɔ soro. Asɛm a ɛyɛ awerɛhoɔ deɛ, kenkan no brɛoo ne nne a ɛyɛ komm.</p><p class=\"note\"><em>English note:</em> Match your tone to the mood: a happy poem (a cockerel calling the sun) gets a bright voice; a sad story a slow, soft voice.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Identify the text’s form, mood and central meaning. A poem may personify an animal or use an image, while an information text makes factual claims needing evidence.</p>",
+            "<p>Choose expression that supports the particular passage rather than assign one voice to every happy or sad story.</p>"
           ]
         },
         {
@@ -74,6 +89,13 @@
           "heading": "Bua nsɛmmisa na ka no tiawa",
           "paragraphs": [
             "<p>Nsɛmmisa: <em>Hwan na ɔfrɛ owia?</em> – <em>Akokɔnini.</em></p><p>Nsɛm tiawa: <em>Anwensɛm no da akokɔnini ase sɛ ɔfrɛ owia anɔpa biara.</em> Kasamu baako anaa mmienu, asɛm titiriw nko ara.</p><p class=\"note\"><em>English note:</em> Answer questions from the text, then summarise the main idea in one or two sentences.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can respond to different text forms with evidence. I will distinguish a poetic image from a literal scientific claim.</p>"
           ]
         }
       ],
@@ -104,10 +126,10 @@
         }
       ],
       "summary_points": [
-        "Ma wo nne mfata asɛm no tebea: anigyeɛ anaa awerɛhoɔ.",
-        "Fa nsɛm a atwa ho ahyia anaa nsɛmfua nhoma hunu ase.",
-        "Bua nsɛmmisa firi asɛm no mu.",
-        "Ka asɛm titiriw no tiawa wɔ kasamu baako anaa mmienu mu."
+        "I will remember: Ma wo nne mfata asɛm no tebea: anigyeɛ anaa awerɛhoɔ.",
+        "I will remember: Fa nsɛm a atwa ho ahyia anaa nsɛmfua nhoma hunu ase.",
+        "I will remember: Bua nsɛmmisa firi asɛm no mu.",
+        "I will remember: Ka asɛm titiriw no tiawa wɔ kasamu baako anaa mmienu mu."
       ],
       "exercises": [
         {
@@ -274,16 +296,17 @@
           "indicator_code": "B4.6.3.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Ka asɛm “Abura no” (Abena ne nsuo) tiawa wɔ kasamu mmienu mu.",
-          "options": [],
-          "answer": "Abena kurom nni nsuo, enti ɔkɔsrɛɛ akura a ɛbɛn wɔn no nsuo. Wɔboa tuu abura foforɔ, na nkuro mmienu no nyaa nsuo bɔɔ adamfo.",
-          "explanation": "Two-sentence summary.",
-          "difficulty": "hard",
-          "keywords": [
-            "nsuo",
-            "abura"
+          "type": "multiple_choice",
+          "prompt": "Asɛm “Abura no” tiawa bɛn na ɛyɛ papa?",
+          "options": [
+            "Abena kurom wɔ nsuo pii, enti ɔtɔn bi maa nkuro a ɛbɛn wɔn nyinaa.",
+            "Abena kɔɔ sukuu, na ne kyerɛkyerɛfoɔ maa no akyɛdeɛ wɔ ne kurom.",
+            "Abena kurom nni nsuo; ɔkɔsrɛɛ nsuo, wɔtuu abura, na nkuro no bɔɔ adamfo.",
+            "Nkuro mmienu no koo daa, na wɔansan ammɔ adamfo bio da koraa."
           ],
+          "answer": "Abena kurom nni nsuo; ɔkɔsrɛɛ nsuo, wɔtuu abura, na nkuro no bɔɔ adamfo.",
+          "explanation": "Asɛm tiawa ka asɛm no titiriw: ɔhaw (nsuo nni hɔ), deɛ wɔyɛeɛ (wɔtuu abura) ne awieɛ (wɔbɔɔ adamfo).",
+          "difficulty": "hard",
           "indicator_code": "B4.6.3.1.4"
         }
       ]
@@ -379,5 +402,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

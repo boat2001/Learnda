@@ -46,7 +46,7 @@
   "generated": {
     "lesson": {
       "title": "Main Ideas, Sequence and Scanning for Details",
-      "description": "Build meaning from a passage, recall its main ideas in order, scan quickly for specific details such as names, numbers and dates, and read closely and silently for full comprehension.",
+      "description": "Esi needs one date from a dam passage, while Ama needs to explain its overall effect. The same text calls for two reading approaches. Let us choose the approach that fits the task.",
       "objectives": [
         "State what a passage is about in your own words.",
         "List the main ideas in the order they appear.",
@@ -55,9 +55,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi needs one date from a dam passage, while Ama needs to explain its overall effect. The same text calls for two reading approaches.</p>",
+            "<p>Let us choose the approach that fits the task.</p>"
+          ]
+        },
+        {
           "heading": "Passage: 'The Akosombo Dam'",
           "paragraphs": [
             "<p><em>The Akosombo Dam was built across the Volta River in the Eastern Region. Construction began in 1961 and the dam was opened in 1966. It was planned by Ghana's first President, Dr Kwame Nkrumah, to provide cheap electricity for industries and homes.</em></p><p><em>When the dam was completed, the river water backed up to form Lake Volta. Covering about 8,500 square kilometres, it is one of the largest man-made lakes in the world. About 80,000 people had to move from their villages to new towns.</em></p><p><em>Today, the dam's power station supplies a large share of Ghana's electricity and also sells power to neighbouring countries such as Togo and Benin. Lake Volta supports fishing and transport, and boats carry goods and passengers between the north and south.</em></p><p><em>However, the dam has caused problems too. The lake flooded farmland, and still water has helped spread diseases such as bilharzia. Engineers and health workers continue to manage these challenges.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>To scan for a date, look for the relevant number and then read its surrounding sentence carefully. To explain the whole passage, identify each paragraph’s main idea and its relationship to the others.</p>",
+            "<p>A paragraph about electricity benefits and another about resettlement costs both matter to a balanced summary. Scanning finds a detail quickly; it does not replace close reading for meaning.</p>",
+            "<p>A date in a passage is evidence of what that passage says, but a real historical claim should also be checked against an appropriate source.</p>"
           ]
         },
         {
@@ -70,6 +87,14 @@
           "heading": "Scanning versus close reading",
           "paragraphs": [
             "<p><strong>Scanning</strong> = looking quickly for one specific piece of information.</p><ul><li>Know exactly what you're looking for: a date? a number? a name?</li><li>Let your eyes run down the page looking for that <strong>type</strong> of word (numbers, capital letters).</li><li>Stop when you find it, then read the sentence around it.</li></ul><p><em>Scan: When was the dam opened? → find '1966'. How big is Lake Volta? → find '8,500 square kilometres'.</em></p><p><strong>Close silent reading</strong> = reading every sentence carefully to understand reasons, opinions and connections: <em>Why did people have to move? (The lake flooded their villages.)</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can scan, stop and verify a detail, then switch to close reading when I need connections. I will not build the whole interpretation from one isolated number.</p>",
+            "<p>Main ideas help me keep benefits and difficulties in the same account.</p>"
           ]
         }
       ],
@@ -96,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "Find the main idea of each paragraph.",
-        "Recall main ideas in the order they appear.",
-        "Scan for dates, numbers and names.",
-        "Read closely and silently to understand reasons.",
-        "Combine main ideas to state the overall meaning."
+        "I will find the main idea of each paragraph.",
+        "I will remember: Recall main ideas in the order they appear.",
+        "I will remember: Scan for dates, numbers and names.",
+        "I will read closely and silently to understand reasons.",
+        "I will combine main ideas to state the overall meaning."
       ],
       "exercises": [
         {
@@ -284,22 +309,17 @@
           "indicator_code": "B5.2.7.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Write the main idea of each of the four paragraphs in order. (b) Explain the difference between scanning and close reading, giving one question from the passage suited to each. (c) Give two benefits and two problems of the Akosombo Dam from the passage.",
-          "options": [],
-          "answer": "(a) 1. The dam was built (1961–1966) to give cheap electricity. 2. It formed Lake Volta and people were resettled. 3. It supplies electricity and supports fishing and transport. 4. It has caused problems like flooding and disease. (b) Scanning is looking quickly for a specific fact, e.g. 'When was the dam opened?' (1966); close reading is reading carefully to understand reasons, e.g. 'Why did people move?' (the lake flooded their villages). (c) Benefits: electricity for Ghana and neighbours; fishing and transport on Lake Volta. Problems: flooded farmland and resettlement; spread of diseases such as bilharzia.",
-          "explanation": "Ordered main ideas, a clear distinction and accurate benefits/problems earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "electricity",
-            "Lake Volta",
-            "resettled",
-            "fishing",
-            "problems",
-            "scan",
-            "close reading",
-            "bilharzia"
+          "type": "multiple_choice",
+          "prompt": "You want to find the year the Akosombo Dam was built. Which reading skill should you use?",
+          "options": [
+            "Close reading of every single word",
+            "Scanning: looking quickly for one fact",
+            "Skimming for the general idea only",
+            "Reading the passage aloud twice"
           ],
+          "answer": "Scanning: looking quickly for one fact",
+          "explanation": "Scanning means looking quickly for a specific fact, such as a date. Close reading is for understanding details.",
+          "difficulty": "hard",
           "indicator_code": "B5.2.7.1.2"
         }
       ]
@@ -404,5 +424,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

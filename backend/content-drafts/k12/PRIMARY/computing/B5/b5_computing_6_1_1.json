@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Networks and the Internet",
-      "description": "Understand what a computer network is, the types of networks, what the Internet is, and how information travels across the Internet from one device to another.",
+      "description": "Two classroom computers share a printer. Ama calls that “the internet”, but a local network can work without connecting to the wider internet. Let us separate the ideas.",
       "objectives": [
         "Explain what a computer network is and give examples.",
         "Name types of networks such as LAN and WAN.",
@@ -54,9 +54,27 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Two classroom computers share a printer. Ama calls that “the internet”, but a local network can work without connecting to the wider internet.</p>",
+            "<p>Let us separate the ideas.</p>"
+          ]
+        },
+        {
           "heading": "What is a network?",
           "paragraphs": [
             "<p>A <strong>computer network</strong> is two or more computers or devices connected so they can share information and resources such as printers, files and an internet connection. They connect with <strong>cables</strong> or <strong>wirelessly</strong> (Wi-Fi, Bluetooth, mobile signals).</p><ul><li><strong>PAN</strong> (Personal Area Network) – your phone linked to wireless earphones.</li><li><strong>LAN</strong> (Local Area Network) – computers in one school ICT lab sharing a printer.</li><li><strong>MAN</strong> (Metropolitan Area Network) – networks across a city such as Kumasi.</li><li><strong>WAN</strong> (Wide Area Network) – networks across countries; the biggest WAN is the Internet.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A network connects devices so they can exchange data or share resources. A local school network might link computers and a printer.</p>",
+            "<p>The internet connects many networks around the world. A router helps direct data between networks, while Wi-Fi is one way devices connect wirelessly.</p>",
+            "<p>Having a Wi-Fi symbol does not prove the internet connection is working. A cable connection can also join a network.</p>",
+            "<p>Follow a message from device to local connection to the wider network and back as a simple model.</p>"
           ]
         },
         {
@@ -69,6 +87,14 @@
           "heading": "How the Internet works",
           "paragraphs": [
             "<ol><li>You type a web address in your phone's browser.</li><li>Your request goes to your <strong>ISP</strong> through the mobile mast or Wi-Fi <strong>router</strong>.</li><li>Every device has an <strong>IP address</strong> – a number like a house address – so the request knows where to go.</li><li>The request travels through cables, including <strong>undersea fibre-optic cables</strong> that land on Ghana's coast, to the <strong>server</strong> (a powerful computer that stores the website).</li><li>The server breaks the page into small <strong>packets</strong> and sends them back.</li><li>Your device puts the packets together and shows the page.</li></ol><p>All this happens in a second or two, following agreed rules called <strong>protocols</strong> (e.g. TCP/IP).</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain why a local printer might work while a web page does not load. I will report connection problems rather than change router settings, join unknown networks or share the school’s password.</p>",
+            "<p>Our diagram describes connections without needing anyone’s real account details.</p>"
           ]
         }
       ],
@@ -103,10 +129,10 @@
         }
       ],
       "summary_points": [
-        "A network connects devices to share information and resources.",
-        "PAN, LAN, MAN and WAN differ by the area they cover.",
-        "The Internet is the largest WAN – a network of networks.",
-        "Requests travel through the ISP to servers and come back as packets."
+        "I know that a network connects devices to share information and resources.",
+        "I will remember: PAN, LAN, MAN and WAN differ by the area they cover.",
+        "I know that the Internet is the largest WAN – a network of networks.",
+        "I will remember: Requests travel through the ISP to servers and come back as packets."
       ],
       "exercises": [
         {
@@ -230,18 +256,17 @@
           "indicator_code": "B5.6.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Describe in three simple steps what happens when you open a website on your phone.",
-          "options": [],
-          "answer": "The phone sends the request through the ISP (mast or router); the request travels to the server that stores the website using its IP address; the server sends the page back in packets and the phone shows it.",
-          "explanation": "Request → ISP → server → packets back.",
-          "difficulty": "hard",
-          "keywords": [
-            "isp",
-            "server",
-            "request",
-            "packets"
+          "type": "multiple_choice",
+          "prompt": "What happens first when you open a website on your phone?",
+          "options": [
+            "The server prints the web page on paper for you.",
+            "The website is copied onto your phone's SIM card.",
+            "The phone sends a request through the internet provider.",
+            "The phone switches off and restarts with the page."
           ],
+          "answer": "The phone sends a request through the internet provider.",
+          "explanation": "The request goes through your internet provider to the website's server, which sends the page back in packets.",
+          "difficulty": "hard",
           "indicator_code": "B5.6.1.1.2"
         },
         {
@@ -394,5 +419,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

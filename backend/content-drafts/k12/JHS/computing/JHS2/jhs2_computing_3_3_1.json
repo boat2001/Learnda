@@ -291,24 +291,17 @@
           "indicator_code": "JHS2.3.3.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Describe the four major data threats with an example each, and state the security goal each attacks. (b) Distinguish between authentication and authorisation, giving two methods of authentication. (c) Explain encryption and decryption, and encrypt the word SCHOOL using a Caesar shift of 2. (d) Map at least one protection method to each of the four threats and justify each.",
-          "options": [],
-          "answer": "(a) Interruption – data/service made unavailable, e.g. server crash or flooding attack – availability. Interception – unauthorised reading/copying, e.g. password stolen on public Wi-Fi – confidentiality. Modification – data altered, e.g. changing exam marks or transfer amounts – integrity. Fabrication – fake data or impersonation, e.g. phishing SMS pretending to be a bank – authenticity. (b) Authentication verifies who a user is; authorisation decides what that verified user may access or do. Authentication methods: password/PIN; one-time code on phone/token; fingerprint or face recognition; two-factor authentication. (c) Encryption converts plaintext into unreadable ciphertext using a key; decryption converts it back with the key. SCHOOL shifted by 2: S→U, C→E, H→J, O→Q, O→Q, L→N = UEJQQN. (d) Interruption – backups and UPS so service can be restored; firewalls/antivirus. Interception – encryption (HTTPS, WPA2/WPA3, VPN) makes captured data unreadable. Modification – authorisation and audit logs so only permitted users change data and changes are traceable; digital signatures detect tampering. Fabrication – strong authentication and digital signatures/certificates verify the true sender; awareness of phishing.",
-          "explanation": "Correct threats, distinctions, cipher and mapping.",
-          "difficulty": "hard",
-          "keywords": [
-            "interruption",
-            "interception",
-            "modification",
-            "fabrication",
-            "authentication vs authorisation",
-            "UEJQQN",
-            "backups",
-            "encryption",
-            "audit logs",
-            "digital signatures"
+          "type": "multiple_choice",
+          "prompt": "A hacker reads passwords as they travel across a network. Which threat is this?",
+          "options": [
+            "Interruption",
+            "Interception",
+            "Modification",
+            "Fabrication"
           ],
+          "answer": "Interception",
+          "explanation": "Interception attacks confidentiality. Encryption protects against it.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.3.3.1.2"
         }
       ]

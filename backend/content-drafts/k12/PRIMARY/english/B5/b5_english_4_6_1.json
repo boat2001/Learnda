@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Organising Ideas in Writing",
-      "description": "Organise ideas before and during writing by grouping related points, choosing a logical order (time, importance, cause and effect, comparison), and using an outline so that writing flows clearly from beginning to end.",
+      "description": "Ama has ideas on scraps of paper for a school-library report. They are useful, but the reader needs them in a sensible order. Planning can feel like sorting a puzzle before joining the pieces.",
       "objectives": [
         "Group related ideas together before writing.",
         "Choose a suitable order: time, importance, cause–effect or comparison.",
@@ -54,9 +54,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama has ideas on scraps of paper for a school-library report. They are useful, but the reader needs them in a sensible order.</p>",
+            "<p>Planning can feel like sorting a puzzle before joining the pieces.</p>"
+          ]
+        },
+        {
           "heading": "Grouping ideas",
           "paragraphs": [
             "<p>After brainstorming, ideas are often mixed up. <strong>Group</strong> them into categories.</p><p><em>Topic: 'Our school sports day'. Brainstorm: relay race, parents came, early morning, trophies, tired but happy, march past, sack race, prize-giving, preparing the field, cheering, closing prayer.</em></p><table><tr><th>Before</th><th>During</th><th>After</th></tr><tr><td>preparing the field, early morning</td><td>march past, relay race, sack race, parents came, cheering</td><td>prize-giving, trophies, closing prayer, tired but happy</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Group notes about the same aspect, such as location, resources and use. Choose an order that fits the purpose: a process often needs time order, a description might move from outside to inside, and an argument might move from claim to reasons.</p>",
+            "<p>Give each group a working heading, then arrange the headings before drafting. If a note fits nowhere, decide whether it needs a new section or should be left out.</p>",
+            "<p>A plan can change when a better connection becomes clear.</p>"
           ]
         },
         {
@@ -69,6 +86,13 @@
           "heading": "From outline to writing",
           "paragraphs": [
             "<p><strong>Outline</strong> for 'Our school sports day' (time order):</p><ol><li>Introduction: what, when, where.</li><li>Before: preparing the field early in the morning.</li><li>During: march past, races, parents cheering.</li><li>After: prize-giving and trophies.</li><li>Conclusion: feelings – tired but happy.</li></ol><p><em>Opening: 'Last Friday, our school held its annual sports day on the town park.'</em><br><em>Transition between parts: 'Once the field was ready, the march past began.' / 'After the last race, everyone gathered for the prize-giving.'</em></p><p>Check: Does each part have one focus? Do ideas follow logically? Are there clear transitions?</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can group related ideas and explain why one section comes before another. I will use a short outline to guide the reader rather than follow the order in which ideas happened to occur to me.</p>"
           ]
         }
       ],
@@ -95,11 +119,11 @@
         }
       ],
       "summary_points": [
-        "Group brainstormed ideas into categories.",
-        "Choose an order: time, importance, cause–effect, comparison or space.",
-        "Make an outline before writing.",
-        "Use transitions to move between ideas.",
-        "Check that each part has one focus."
+        "I will group brainstormed ideas into categories.",
+        "I will choose an order: time, importance, cause–effect, comparison or space.",
+        "I will make an outline before writing.",
+        "I will use transitions to move between ideas.",
+        "I will check that each part has one focus."
       ],
       "exercises": [
         {
@@ -283,21 +307,17 @@
           "indicator_code": ""
         },
         {
-          "type": "theory",
-          "prompt": "Topic: 'A day at the market'. (a) Brainstorm at least eight ideas and group them into three categories. (b) Choose an order and explain why it suits the topic. (c) Write a five-part outline. (d) Write two transition sentences that link parts of your outline.",
-          "options": [],
-          "answer": "e.g. (a) Brainstorm: woke early, took a taxi, crowded lanes, bargaining, fresh tomatoes, fish smell, lost Mum briefly, bought new sandals, carried heavy basin home, tired but pleased. Categories – Going: woke early, took a taxi. At the market: crowded lanes, bargaining, tomatoes, fish smell, lost Mum, sandals. Coming home: heavy basin, tired but pleased. (b) Time order, because the events happened one after another during the day. (c) 1. Introduction – who, when, where. 2. Going to the market. 3. Shopping and sights. 4. Getting lost and found. 5. Returning home and feelings. (d) 'As soon as we stepped out of the taxi, the noise of the market surrounded us.' 'After Mum found me near the sandal stall, we finished shopping and headed home.'",
-          "explanation": "Grouped ideas, a justified order, an outline and transitions earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "group",
-            "categories",
-            "time order",
-            "outline",
-            "introduction",
-            "transition",
-            "after"
+          "type": "multiple_choice",
+          "prompt": "You are outlining 'A day at the market'. Which order suits this topic best?",
+          "options": [
+            "Order of size: biggest stalls first",
+            "Alphabetical order of the things you bought",
+            "Random order, as ideas come to you",
+            "Time order: going, at the market, coming home"
           ],
+          "answer": "Time order: going, at the market, coming home",
+          "explanation": "A day's events are best told in the order they happened.",
+          "difficulty": "hard",
           "indicator_code": ""
         }
       ]
@@ -402,5 +422,12 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

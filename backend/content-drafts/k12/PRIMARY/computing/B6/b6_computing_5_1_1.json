@@ -251,19 +251,17 @@
           "indicator_code": "B6.5.1.1.5"
         },
         {
-          "type": "theory",
-          "prompt": "Describe the relational data model in two sentences.",
-          "options": [],
-          "answer": "In the relational model, data is stored in tables (relations) made of rows (records) and columns (fields). Each row is unique, identified by a primary key, and tables are linked using foreign keys.",
-          "explanation": "Tables, rows/columns, keys linking.",
-          "difficulty": "hard",
-          "keywords": [
-            "tables",
-            "rows",
-            "columns",
-            "primary key",
-            "foreign key"
+          "type": "multiple_choice",
+          "prompt": "In the relational data model, how is data stored?",
+          "options": [
+            "In one long paragraph of text",
+            "In pictures and drawings",
+            "In folders of loose papers",
+            "In tables of rows and columns"
           ],
+          "answer": "In tables of rows and columns",
+          "explanation": "Tables hold records (rows) and fields (columns). A primary key identifies each row, and foreign keys link tables.",
+          "difficulty": "hard",
           "indicator_code": "B6.5.1.1.5"
         },
         {
@@ -282,19 +280,17 @@
           "indicator_code": "B6.5.1.1.6"
         },
         {
-          "type": "theory",
-          "prompt": "List the steps in designing a simple database for a school library.",
-          "options": [],
-          "answer": "Decide its purpose; identify entities such as Books, Members and Loans; list fields for each; choose primary keys such as BookID and MemberID; link tables with foreign keys in Loans; avoid repeated data.",
-          "explanation": "Purpose, entities, fields, keys, links.",
-          "difficulty": "hard",
-          "keywords": [
-            "purpose",
-            "entities",
-            "fields",
-            "primary key",
-            "foreign key"
+          "type": "multiple_choice",
+          "prompt": "When designing a library database, which field is the best primary key for the Books table?",
+          "options": [
+            "BookID",
+            "Title",
+            "Author",
+            "Colour"
           ],
+          "answer": "BookID",
+          "explanation": "A primary key must be unique. Two books can share a title or author, but each BookID is different.",
+          "difficulty": "hard",
           "indicator_code": "B6.5.1.1.6"
         },
         {

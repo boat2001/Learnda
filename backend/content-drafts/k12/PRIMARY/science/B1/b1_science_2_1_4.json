@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Water and Air Around Us",
-      "description": "Find out where we get water and how we use it at home and at school, and do simple activities that show air is all around us.",
+      "description": "A plant gets a little water. A curtain moves in a breeze. Water and air can both be around us, but we notice them in different ways.",
       "objectives": [
         "Name sources of water in the community.",
         "List uses of water at home and at school.",
@@ -60,9 +60,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>A plant gets a little water. A curtain moves in a breeze.</p>",
+            "<p>Water and air can both be around us, but we notice them in different ways.</p>"
+          ]
+        },
+        {
           "heading": "Sources of water",
           "paragraphs": [
             "<p>We get water from <strong>rain</strong>, <strong>rivers</strong>, <strong>streams</strong>, <strong>wells</strong>, <strong>boreholes</strong>, <strong>lakes</strong> and <strong>pipes (taps)</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>We see water in a cup and feel moving air from a fan. Water flows as a liquid; air spreads as a gas.</p>",
+            "<p>Living things need water and air, though their needs differ. Clear-looking water is not always safe to drink, so a trusted grown-up provides drinking water.</p>"
           ]
         },
         {
@@ -75,6 +91,14 @@
           "heading": "Air is everywhere",
           "paragraphs": [
             "<p>We cannot see air, but we can show it is there:</p><ul><li>Blow up a balloon — air fills it.</li><li>Wave your hand near your face — you feel air.</li><li>Leaves and flags move in the wind.</li><li>Push an “empty” bottle into water — bubbles of air come out.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Name a place where you notice water and a way you notice air. Use looking and gentle movement.</p>",
+            "<p>Do not play beside deep water or taste unknown water.</p>"
           ]
         }
       ],
@@ -213,17 +237,17 @@
           "indicator_code": "B1.2.1.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two sources of water and two uses of water.",
-          "options": [],
-          "answer": "Sources: well, river, rain. Uses: drinking, bathing.",
-          "explanation": "Two sources and two uses.",
-          "difficulty": "medium",
-          "keywords": [
-            "source",
-            "use",
-            "drink"
+          "type": "multiple_choice",
+          "prompt": "Which is a source of water?",
+          "options": [
+            "A chair",
+            "A book",
+            "A shoe",
+            "A well"
           ],
+          "answer": "A well",
+          "explanation": "Wells, rivers and rain give us water for drinking and bathing.",
+          "difficulty": "medium",
           "indicator_code": "B1.2.1.4.1"
         },
         {
@@ -392,5 +416,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

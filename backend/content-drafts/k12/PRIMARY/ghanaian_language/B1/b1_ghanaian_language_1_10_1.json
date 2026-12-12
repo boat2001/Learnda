@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Commands in Twi",
-      "description": "Learn what a command is, and respond to simple Twi commands used at home and in class.",
+      "description": "Esi hears a short instruction in class. Before she acts, her teacher shows what the words mean. Listening and watching help her learn together.",
       "objectives": [
         "Explain that a command tells someone to do something.",
         "Understand common Twi commands.",
@@ -60,9 +60,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi hears a short instruction in class. Before she acts, her teacher shows what the words mean.</p>",
+            "<p>Listening and watching help her learn together.</p>"
+          ]
+        },
+        {
           "heading": "What is a command?",
           "paragraphs": [
             "<p>A <strong>command</strong> tells someone to do something. In Twi, many commands are one word.</p><p><em>Sɔre!</em> (Stand up!) <em>Tena ase!</em> (Sit down!)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Start with Sɔre: stand up. The teacher says it and shows a comfortable standing action.</p>",
+            "<p>Next, Tena ase means sit down. Watch and try together before taking a turn alone.</p>",
+            "<p>A command tells someone to do something. Follow only safe instructions and ask for help when the meaning is unclear.</p>"
           ]
         },
         {
@@ -75,6 +92,14 @@
           "heading": "Polite commands",
           "paragraphs": [
             "<p>Add <em>Mepa wo kyɛw</em> (please) to be polite: <em>Mepa wo kyɛw, fa nsuo brɛ me.</em> (Please, bring me water.)</p><p>Game: Teacher says <em>Sɔre – hwɛ soro – bɔ wo nsam – tena ase!</em> (Stand – look up – clap – sit!)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Play a gentle instruction game using 2 commands already taught. Say, show, then invite a turn.</p>",
+            "<p>A gesture or supported movement can be an answer too.</p>"
           ]
         }
       ],
@@ -277,17 +302,17 @@
           "indicator_code": "B1.1.10.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Give three Twi commands your teacher uses and their meanings.",
-          "options": [],
-          "answer": "Sɔre (Stand up), Tena ase (Sit down), Tie (Listen).",
-          "explanation": "Three commands with meanings.",
-          "difficulty": "hard",
-          "keywords": [
-            "Sɔre",
-            "Tena ase",
-            "Tie"
+          "type": "multiple_choice",
+          "prompt": "Your teacher says “Tena ase.” What should you do?",
+          "options": [
+            "Sit down",
+            "Stand up",
+            "Listen",
+            "Go out"
           ],
+          "answer": "Sit down",
+          "explanation": "Tena ase = sit down; Sɔre = stand up; Tie = listen.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.10.1.2"
         }
       ]
@@ -383,5 +408,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

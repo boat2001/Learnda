@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Sources of Electrical Energy",
-      "description": "Identify where electricity comes from: power stations such as Akosombo Dam, solar panels, generators, batteries and wind.",
+      "description": "Esi’s torch uses a battery, while a building may use electricity from a supply network. The source and the device must suit each other.",
       "objectives": [
         "Name different sources of electrical energy.",
         "Describe how electricity reaches our homes.",
@@ -59,9 +59,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi’s torch uses a battery, while a building may use electricity from a supply network. The source and the device must suit each other.</p>"
+          ]
+        },
+        {
           "heading": "Where electricity comes from",
           "paragraphs": [
             "<ul><li><strong>Hydroelectric dams</strong> – flowing water turns turbines. Akosombo, Kpong and Bui dams.</li><li><strong>Thermal power plants</strong> – burn gas or oil (e.g. at Aboadze).</li><li><strong>Solar panels</strong> – sunlight.</li><li><strong>Wind turbines</strong> – moving air.</li><li><strong>Generators</strong> – burn petrol or diesel.</li><li><strong>Batteries</strong> – stored chemical energy.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A battery supplies electrical energy to a suitable circuit. Solar cells can convert light into electrical energy.</p>",
+            "<p>Generators use movement to produce electricity. These sources work differently.</p>",
+            "<p>Knowing their names does not make wiring safe: adults handle connections and repairs, and small batteries must stay away from mouths.</p>"
           ]
         },
         {
@@ -74,6 +90,13 @@
           "heading": "Renewable or not",
           "paragraphs": [
             "<p><strong>Renewable</strong> sources do not run out: water, sun, wind. <strong>Non-renewable</strong> sources can run out and cause pollution: oil, gas, diesel.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can match a familiar device to an appropriate source in a picture. I will not connect unknown power sources or experiment with sockets.</p>"
           ]
         }
       ],
@@ -100,10 +123,10 @@
         }
       ],
       "summary_points": [
-        "Electricity comes from dams, power plants, solar panels, wind, generators and batteries.",
-        "Akosombo Dam makes hydroelectricity.",
-        "Cables carry electricity to homes.",
-        "Sun, water and wind are renewable."
+        "I will remember: Electricity comes from dams, power plants, solar panels, wind, generators and batteries.",
+        "I will remember: Akosombo Dam makes hydroelectricity.",
+        "I will remember: Cables carry electricity to homes.",
+        "I will remember: Sun, water and wind are renewable."
       ],
       "exercises": [
         {
@@ -285,17 +308,17 @@
           "indicator_code": "B3.4.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Name two sources of electricity and say whether each is renewable or non-renewable.",
-          "options": [],
-          "answer": "Solar panels – renewable; diesel generator – non-renewable.",
-          "explanation": "Two sources classified.",
-          "difficulty": "hard",
-          "keywords": [
-            "renewable",
-            "non-renewable",
-            "solar"
+          "type": "multiple_choice",
+          "prompt": "Which source of electricity is renewable?",
+          "options": [
+            "Diesel generator",
+            "Petrol generator",
+            "Kerosene lamp",
+            "Solar panels"
           ],
+          "answer": "Solar panels",
+          "explanation": "Sunlight never runs out; diesel and petrol do.",
+          "difficulty": "hard",
           "indicator_code": "B3.4.2.1.1"
         }
       ]
@@ -391,5 +414,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

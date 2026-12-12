@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Mental Strategies for Multiplying by 2-Digit Numbers",
-      "description": "Multiply multi-digit numbers by 2-digit numbers quickly using annexing zeros, halving and doubling, and the distributive property.",
+      "description": "Our pretend stationery stall needs 16 packs with 25 pencils in each. Kojo reaches for a long calculation, but Esi spots a shortcut. We can change the factors while keeping the total.",
       "objectives": [
         "Multiply by multiples of 10 by annexing zeros.",
         "Use halving and doubling to simplify a product.",
@@ -61,9 +61,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Our pretend stationery stall needs 16 packs with 25 pencils in each. Kojo reaches for a long calculation, but Esi spots a shortcut.</p>",
+            "<p>We can change the factors while keeping the total.</p>"
+          ]
+        },
+        {
           "heading": "Annexing zeros",
           "paragraphs": [
             "<p>To multiply by a multiple of 10, multiply the non-zero digits, then annex (add) the zeros.</p><ul><li>$34 \\times 20 = 34 \\times 2 \\times 10 = 68 \\times 10 = 680$</li><li>$125 \\times 40 = 500 \\times 10 = 5{,}000$</li><li>$60 \\times 70 = 42$ with two zeros = $4{,}200$</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Sixteen lots of 25 equal eight lots of 50, which equal four lots of 100: 16 × 25 = 400. Each time, one factor is halved while the other doubles.</p>",
+            "<p>For 23 × 14, a different route is easier: 23 × (10 + 4) = 230 + 92 = 322. For 37 × 19, use 20 lots and remove one lot: 740 − 37 = 703.</p>",
+            "<p>A good shortcut has a reason; it is not just a trick to memorise.</p>"
           ]
         },
         {
@@ -76,6 +93,14 @@
           "heading": "Distributive property",
           "paragraphs": [
             "<p>Split the 2-digit number into tens and ones.</p><ul><li>$23 \\times 14 = 23 \\times 10 + 23 \\times 4 = 230 + 92 = 322$</li><li>$146 \\times 12 = 1{,}460 + 292 = 1{,}752$</li></ul><p>Or use a nearby tens number and subtract:</p><ul><li>$37 \\times 19 = 37 \\times 20 - 37 = 740 - 37 = 703$</li><li>$52 \\times 99 = 5{,}200 - 52 = 5{,}148$</li></ul><p>Example: A school buys 15 bags of rice at GH₵48 each. $48 \\times 15 = 48 \\times 10 + 48 \\times 5 = 480 + 240 = 720$ → GH₵720.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I will choose a mental method that fits the numbers and explain why it keeps the value. For 60 × 70, I can say 6 tens times 7 tens makes 42 hundreds, or 4,200.</p>",
+            "<p>This place-value explanation helps me check how many zeros belong in the answer.</p>"
           ]
         }
       ],
@@ -102,11 +127,11 @@
         }
       ],
       "summary_points": [
-        "Multiply the digits, then annex the zeros: 60 × 70 = 4,200.",
-        "Halving one factor and doubling the other keeps the product the same.",
-        "Split a 2-digit number into tens and ones and add the parts.",
-        "Use a nearby ten and subtract: × 19 = × 20 − once.",
-        "Pick the strategy that makes the numbers easiest."
+        "I will multiply the digits, then annex the zeros: 60 × 70 = 4,200.",
+        "I will remember: Halving one factor and doubling the other keeps the product the same.",
+        "I will remember: Split a 2-digit number into tens and ones and add the parts.",
+        "I will use a nearby ten and subtract: × 19 = × 20 − once.",
+        "I will remember: Pick the strategy that makes the numbers easiest."
       ],
       "exercises": [
         {
@@ -288,20 +313,17 @@
           "indicator_code": "B5.1.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Work out each product mentally and name the strategy: (a) $350 \\times 40$; (b) $45 \\times 22$; (c) $128 \\times 15$. Then explain why halving and doubling does not change the product.",
-          "options": [],
-          "answer": "(a) 35 × 4 = 140, annex two zeros → 14,000 (annexing zeros). (b) 90 × 11 = 990 (halving and doubling), or 45 × 20 + 45 × 2 = 900 + 90 = 990. (c) 1,280 + 640 = 1,920 (distributive), or 64 × 30 = 1,920 (halving and doubling). Halving one factor divides the product by 2 and doubling the other multiplies it by 2, so the two changes cancel out.",
-          "explanation": "Correct products with named strategies and the explanation earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "14,000",
+          "type": "multiple_choice",
+          "prompt": "What is $45 \\times 22$? (Hint: halve one number and double the other.)",
+          "options": [
+            "900",
+            "1,090",
             "990",
-            "1,920",
-            "annex",
-            "distributive",
-            "cancel"
+            "880"
           ],
+          "answer": "990",
+          "explanation": "Double 45 and halve 22: 90 × 11 = 990. Halving and doubling keeps the product the same.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.2.1.2"
         }
       ]
@@ -406,5 +428,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

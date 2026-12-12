@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Weather Around Us",
-      "description": "Describe the weather as sunny, rainy, cloudy, windy or cold, and learn how weather affects what we wear and do.",
+      "description": "Kojo plans to play outside, but rain taps on the roof. Looking at today’s weather helps him choose what to do now.",
       "objectives": [
         "Name different weather conditions.",
         "Describe today’s weather.",
@@ -55,9 +55,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo plans to play outside, but rain taps on the roof. Looking at today’s weather helps him choose what to do now.</p>"
+          ]
+        },
+        {
           "heading": "What is weather?",
           "paragraphs": [
             "<p><strong>Weather</strong> is what the sky and air are like at a place and time. It can change from day to day.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Weather is what the air and sky are like at a place and time. It may be sunny, cloudy, rainy or windy.</p>",
+            "<p>Look from a safe place and say what you can actually notice. A weather picture records an observation, not a promise that the whole day will stay the same.</p>"
           ]
         },
         {
@@ -70,6 +85,14 @@
           "heading": "Weather and us",
           "paragraphs": [
             "<p>On a rainy day we carry an umbrella or raincoat. On a hot day we wear light clothes and drink water. In harmattan we use body cream to stop dry skin.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw today’s weather with a grown-up. Compare your drawing with tomorrow’s.</p>",
+            "<p>Stay indoors during a storm and never stand under a tree to watch lightning.</p>"
           ]
         }
       ],
@@ -281,17 +304,17 @@
           "indicator_code": "B1.5.4.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Describe today’s weather and say what you wore because of it.",
-          "options": [],
-          "answer": "Example: Today is sunny and hot, so I wore light clothes and a cap.",
-          "explanation": "Weather plus suitable clothing.",
-          "difficulty": "hard",
-          "keywords": [
-            "sunny",
-            "rainy",
-            "wore"
+          "type": "multiple_choice",
+          "prompt": "It is raining today. What should you take to school?",
+          "options": [
+            "An umbrella",
+            "Sunglasses",
+            "A fan",
+            "A swimming costume"
           ],
+          "answer": "An umbrella",
+          "explanation": "We dress for the weather. An umbrella keeps us dry in the rain.",
+          "difficulty": "hard",
           "indicator_code": "B1.5.4.1.1"
         }
       ]
@@ -387,5 +410,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

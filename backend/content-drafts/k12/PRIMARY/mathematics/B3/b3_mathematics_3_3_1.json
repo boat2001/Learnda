@@ -49,7 +49,7 @@
   "generated": {
     "lesson": {
       "title": "Metres and Centimetres",
-      "description": "Learn how metres and centimetres are related, choose everyday referents for each, and estimate and measure lengths and perimeters.",
+      "description": "Kojo measures a ribbon longer than his ruler. Shared units let him combine lengths without inventing a new hand span each time.",
       "objectives": [
         "Explain that 1 metre equals 100 centimetres.",
         "Choose a familiar object as a referent for 1 m and 1 cm.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo measures a ribbon longer than his ruler. Shared units let him combine lengths without inventing a new hand span each time.</p>"
+          ]
+        },
+        {
           "heading": "Metres and centimetres",
           "paragraphs": [
             "<p><strong>1 metre (m) = 100 centimetres (cm)</strong>.</p><p>2 m = 200 cm. 350 cm = 3 m 50 cm.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>One metre is 100 centimetres. A ribbon of 1 metre and 25 centimetres measures 125 centimetres.</p>",
+            "<p>To use a ruler, line the start up with zero and read the end. If measuring in sections, mark each section carefully so there are no gaps or overlaps.</p>"
           ]
         },
         {
@@ -72,6 +87,13 @@
           "heading": "Estimate, then measure",
           "paragraphs": [
             "<p>Estimate the length of the desk: “about 1 m”. Measure with a tape: 110 cm. Close!</p><p><strong>Perimeter</strong> is the distance all the way around a shape. A rectangle 30 cm by 20 cm has perimeter 30 + 20 + 30 + 20 = <strong>100 cm</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can record a length with its unit. I will keep metres and centimetres clear when comparing or combining measurements.</p>"
           ]
         }
       ],
@@ -98,10 +120,10 @@
         }
       ],
       "summary_points": [
-        "1 m = 100 cm.",
-        "Use referents to estimate lengths.",
-        "Check estimates by measuring.",
-        "Perimeter = add all the side lengths."
+        "I will remember: 1 m = 100 cm.",
+        "I will use referents to estimate lengths.",
+        "I will check estimates by measuring.",
+        "I will remember: Perimeter = add all the side lengths."
       ],
       "exercises": [
         {
@@ -283,17 +305,17 @@
           "indicator_code": "B3.3.3.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Kojo estimates his desk is 2 m long. He measures 95 cm. Was his estimate good? Explain.",
-          "options": [],
-          "answer": "No. 2 m is 200 cm, but the desk is 95 cm, which is less than half of 2 m. A better estimate is about 1 m.",
-          "explanation": "Compare estimate with measure.",
-          "difficulty": "hard",
-          "keywords": [
-            "200",
-            "95",
-            "estimate"
+          "type": "multiple_choice",
+          "prompt": "Kojo guessed his desk is 2 m long. It measures 95 cm. Was it a good estimate?",
+          "options": [
+            "No, about 1 m is closer",
+            "Yes, it is exactly right",
+            "Yes, 95 cm is about 2 m",
+            "No, it is about 10 m"
           ],
+          "answer": "No, about 1 m is closer",
+          "explanation": "2 m is 200 cm. 95 cm is less than half of that.",
+          "difficulty": "hard",
           "indicator_code": "B3.3.3.1.3"
         }
       ]
@@ -384,5 +406,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

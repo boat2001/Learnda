@@ -290,22 +290,17 @@
           "indicator_code": "JHS2.4.3.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Explain the sense–think–act cycle using a robot vacuum cleaner as an example. (b) Describe three functions of a robot controller and explain why a motor driver is needed. (c) Explain the roles of the chassis, gears and two types of actuator. (d) An ultrasonic sensor detects an echo after 0.006 s. Taking the speed of sound as 340 m/s, calculate the distance to the obstacle and write pseudocode to stop the robot if the distance is less than 0.5 m.",
-          "options": [],
-          "answer": "(a) Sense – bump, cliff and distance sensors detect walls, stairs and furniture; Think – the controller decides to turn, reverse or continue cleaning; Act – wheel motors steer the robot and brush/vacuum motors clean. The loop repeats continuously. (b) Reads sensor inputs; runs the stored program to make decisions; sends output signals to motors, lights and buzzers; communicates wirelessly. A motor driver is needed because motors need more current than the controller's pins can supply. (c) Chassis – frame holding parts; gears – change speed and torque (large driven gear: slower, stronger); DC motor – continuous rotation for wheels; servo motor – precise angles for arms/grippers; stepper motor – exact steps. (d) Distance = 340 × 0.006 ÷ 2 = 1.02 m. Pseudocode: READ distance; IF distance < 0.5 THEN stop motors ELSE move forward ENDIF (inside a loop).",
-          "explanation": "Clear cycle, controller, mechanics and calculation.",
-          "difficulty": "hard",
-          "keywords": [
-            "sense think act",
-            "controller functions",
-            "motor driver current",
-            "gears torque",
-            "servo",
-            "DC motor",
-            "1.02 m",
-            "IF distance < 0.5"
+          "type": "multiple_choice",
+          "prompt": "In a robot vacuum, which part of sense–think–act is the controller deciding to turn?",
+          "options": [
+            "Sense",
+            "Act",
+            "Think",
+            "Charge"
           ],
+          "answer": "Think",
+          "explanation": "Sensors detect walls (sense); the controller decides (think); wheels move (act).",
+          "difficulty": "hard",
           "indicator_code": "JHS2.4.3.1.1"
         }
       ]

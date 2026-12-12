@@ -50,7 +50,7 @@
   "generated": {
     "lesson": {
       "title": "Counting and Place Value to 10,000",
-      "description": "Count and estimate to 10,000, find neighbours on a number chart, describe numbers using thousands, hundreds, tens and ones, and compare them with >, < and =.",
+      "description": "Esi writes 3,042 on a storage label. The zero seems quiet, but removing it would change the number. Let us see what each place contributes.",
       "objectives": [
         "Count forward and backward in 10s, 100s and 1000s, and estimate large quantities.",
         "Find the numbers just before, after, above and below a number on a chart.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi writes 3,042 on a storage label. The zero seems quiet, but removing it would change the number.</p>",
+            "<p>Let us see what each place contributes.</p>"
+          ]
+        },
+        {
           "heading": "Counting big numbers",
           "paragraphs": [
             "<p>Count in thousands: 1000, 2000, 3000 … 10,000.</p><p>Count in hundreds from 4300: 4300, 4400, 4500, 4600.</p><p><strong>Estimate</strong>: a bag holds about 100 groundnuts, so 30 bags hold about 3000.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>In 3,042 there are 3 thousands, no hundreds, 4 tens and 2 ones. Expand it as 3,000 + 40 + 2.</p>",
+            "<p>Compare 3,402: the 4 now means 400. A digit’s position decides its value.</p>",
+            "<p>Build both with place-value drawings before reading the whole numbers.</p>"
           ]
         },
         {
@@ -80,6 +97,13 @@
           "heading": "Comparing and ordering",
           "paragraphs": [
             "<p>Compare thousands first, then hundreds, tens and ones.</p><p>4,812 and 4,798: thousands same; 8 hundreds &gt; 7 hundreds, so <strong>4,812 &gt; 4,798</strong>.</p><p>Order smallest to largest: 2,099; 2,909; 9,002; 9,020.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a digit’s value rather than only name the digit. I will keep empty places clear when I write a number.</p>"
           ]
         }
       ],
@@ -106,10 +130,10 @@
         }
       ],
       "summary_points": [
-        "Count in 10s, 100s and 1000s up to 10,000.",
-        "Each digit has a value set by its place.",
-        "Expanded form: 6,375 = 6000 + 300 + 70 + 5.",
-        "Compare from the largest place first."
+        "I will count in 10s, 100s and 1000s up to 10,000.",
+        "I know that each digit has a value set by its place.",
+        "I will remember: Expanded form: 6,375 = 6000 + 300 + 70 + 5.",
+        "I will compare from the largest place first."
       ],
       "exercises": [
         {
@@ -293,17 +317,17 @@
           "indicator_code": "B3.1.1.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Explain how you know that 4,503 is greater than 4,350.",
-          "options": [],
-          "answer": "The thousands are the same (4). Compare hundreds: 5 hundreds is more than 3 hundreds, so 4,503 is greater.",
-          "explanation": "Compare place by place.",
-          "difficulty": "hard",
-          "keywords": [
-            "thousands",
-            "hundreds",
-            "greater"
+          "type": "multiple_choice",
+          "prompt": "Why is 4,503 greater than 4,350?",
+          "options": [
+            "It has more thousands",
+            "It has more ones",
+            "It has more hundreds",
+            "It has fewer digits"
           ],
+          "answer": "It has more hundreds",
+          "explanation": "The thousands are the same, so compare hundreds: 5 is more than 3.",
+          "difficulty": "hard",
           "indicator_code": "B3.1.1.1.4"
         }
       ]
@@ -394,5 +418,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

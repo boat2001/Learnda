@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Why and How We Study History",
-      "description": "History is the story of what people did in the past. Learn why we study it and where we find out about the past: from elders, objects, pictures, buildings and written records.",
+      "description": "Ama finds a picture of her first day at school. She looks smaller, but it is still her! The picture is a clue about something that happened before today.",
       "objectives": [
         "Say what history is about.",
         "Talk about events from your own past, such as your first day at school.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama finds a picture of her first day at school. She looks smaller, but it is still her!</p>",
+            "<p>The picture is a clue about something that happened before today.</p>"
+          ]
+        },
+        {
           "heading": "What is history?",
           "paragraphs": [
             "<p><strong>History</strong> is the study of what <strong>people did in the past</strong>. Yesterday is the past. Last year is the past. The time when your grandparents were children is also the past.</p><p>You have your own history too! Think about your <strong>first day at school</strong>. Who took you there? Who was your first teacher? Did you cry or smile? Those things happened in the past, so they are part of your history.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>History is learning about people and events in the past. A photograph, a story from a witness or an old object can be a source: something that gives information.</p>",
+            "<p>A picture may show clothes, but it cannot tell every thought a person had. We ask what each source really tells us.</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "Where do we find out about the past?",
           "paragraphs": [
             "<p>Things that tell us about the past are called <strong>sources</strong>.</p><ul><li><strong>Oral sources</strong> – stories told by grandparents, elders and linguists.</li><li><strong>Written sources</strong> – books, letters, birth certificates, diaries.</li><li><strong>Objects</strong> – old pots, stools, beads, coins and tools.</li><li><strong>Pictures and photographs</strong> – family albums.</li><li><strong>Buildings</strong> – old houses, forts and castles.</li></ul><p>Akosua found out about her family by asking her grandmother and looking at old photographs.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose a safe memory or a family story you are happy to share. Say how you know about it: you remember it, someone told you, or a picture shows it.</p>"
           ]
         }
       ],
@@ -267,18 +290,17 @@
           "indicator_code": "B1.1.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write two things that happened on your first day at school and name one source that could help you remember them.",
-          "options": [],
-          "answer": "E.g. My mother took me to school. I met my teacher, Madam Ama. A photograph or my mother's story can help me remember.",
-          "explanation": "Award marks for two past events and one correct source.",
-          "difficulty": "hard",
-          "keywords": [
-            "first day",
-            "school",
-            "photograph",
-            "mother"
+          "type": "multiple_choice",
+          "prompt": "What can help you remember your first day at school?",
+          "options": [
+            "A football",
+            "A photograph",
+            "A broom",
+            "A cup"
           ],
+          "answer": "A photograph",
+          "explanation": "Photographs and family stories are sources that help us remember the past.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.1.1.1"
         }
       ]
@@ -365,5 +387,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

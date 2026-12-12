@@ -289,38 +289,31 @@
           "indicator_code": "JHS3.4.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "A shop gives a 10% discount when a customer spends more than GH₵200. Write pseudocode that inputs the amount spent, works out the discount (0 if none) and outputs the amount to pay. Test it with GH₵250 and GH₵150.",
-          "options": [],
-          "answer": "START; INPUT amount; IF amount > 200 THEN discount ← amount * 0.1 ELSE discount ← 0 ENDIF; pay ← amount − discount; OUTPUT pay; STOP. Test: 250 → discount 25, pay 225. 150 → discount 0, pay 150.",
-          "explanation": "The algorithm uses sequence and selection; test data checks both branches.",
-          "difficulty": "medium",
-          "keywords": [
-            "INPUT",
-            "IF",
-            "THEN",
-            "ELSE",
-            "ENDIF",
-            "OUTPUT",
-            "225"
+          "type": "multiple_choice",
+          "prompt": "With a 10% discount over GH₵200, how much does a customer pay for GH₵250?",
+          "options": [
+            "GH₵225",
+            "GH₵250",
+            "GH₵25",
+            "GH₵200"
           ],
+          "answer": "GH₵225",
+          "explanation": "Discount = 25, so pay = 250 − 25. For GH₵150 there is no discount.",
+          "difficulty": "medium",
           "indicator_code": "JHS3.4.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Describe the flowchart for this pseudocode, naming each symbol in order: START; count ← 1; WHILE count ≤ 3 DO OUTPUT \"Hello\"; count ← count + 1 ENDWHILE; STOP. How many times is Hello output?",
-          "options": [],
-          "answer": "Oval: START → rectangle: count ← 1 → diamond: count ≤ 3? → Yes: parallelogram OUTPUT \"Hello\" → rectangle: count ← count + 1 → arrow back to the diamond; No: oval STOP. Hello is output 3 times (count = 1, 2, 3).",
-          "explanation": "Each pseudocode line becomes one symbol, and the WHILE becomes a diamond with a loop-back arrow.",
-          "difficulty": "hard",
-          "keywords": [
-            "oval",
-            "rectangle",
-            "diamond",
-            "parallelogram",
-            "arrow back",
-            "3 times"
+          "type": "multiple_choice",
+          "prompt": "count starts at 1; WHILE count ≤ 3, output 'Hello' and add 1. How many times is Hello output?",
+          "options": [
+            "2",
+            "4",
+            "1",
+            "3"
           ],
+          "answer": "3",
+          "explanation": "count = 1, 2, 3 each print Hello; at 4 the loop stops.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.4.2.1.2"
         }
       ]

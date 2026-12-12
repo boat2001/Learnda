@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Mental Strategies for Multiplication",
-      "description": "Multiply in your head using known facts, doubling and halving, patterns in the 9s, adding zeros, and breaking numbers apart with the distributive property.",
+      "description": "Esi wants to calculate 6 × 15 mentally. Splitting 15 makes the work smaller without changing the total.",
       "objectives": [
         "Skip count on or back from a known fact.",
         "Use doubling and halving to make multiplication easier.",
@@ -62,9 +62,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi wants to calculate 6 × 15 mentally. Splitting 15 makes the work smaller without changing the total.</p>"
+          ]
+        },
+        {
           "heading": "Using a known fact",
           "paragraphs": [
             "<p><strong>Skip count from a fact you know.</strong> You know $5 \\times 7 = 35$. Then $6 \\times 7$ is one more 7: $35 + 7 = 42$. And $4 \\times 7$ is one 7 less: $35 - 7 = 28$.</p><p><strong>Doubling</strong>: $4 \\times 8$ is double $2 \\times 8$: double 16 = 32. $8 \\times 6$ is double $4 \\times 6$: double 24 = 48.</p><p><strong>9s pattern</strong>: $9 \\times n = 10 \\times n - n$. $9 \\times 7 = 70 - 7 = 63$.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use 15 = 10 + 5. Then 6 × 15 = 6 × 10 + 6 × 5 = 60 + 30 = 90.</p>",
+            "<p>A rectangle split into 2 parts shows the same 6 rows in each part. Check that both parts were multiplied; adding an unmultiplied 5 would lose groups.</p>"
           ]
         },
         {
@@ -78,6 +93,13 @@
           "paragraphs": [
             "<p><strong>Halve one number and double the other</strong> – the product stays the same:</p><ul><li>$5 \\times 16 = 10 \\times 8 = 80$</li><li>$25 \\times 12 = 50 \\times 6 = 100 \\times 3 = 300$</li></ul>",
             "<p><strong>Distributive property</strong> – break a number into tens and ones, multiply each part, then add:</p><p>$7 \\times 13 = 7 \\times 10 + 7 \\times 3 = 70 + 21 = 91$</p><p>$6 \\times 24 = 6 \\times 20 + 6 \\times 4 = 120 + 24 = 144$</p><p>You can also subtract: $8 \\times 19 = 8 \\times 20 - 8 = 160 - 8 = 152$.</p><p>Example: Tickets to a school fun fair cost GH₵15. How much for 6 tickets? $6 \\times 15 = 60 + 30 = 90$ → GH₵90.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can explain a mental multiplication using a useful split. I will check that the parts cover the original amount.</p>"
           ]
         }
       ],
@@ -104,11 +126,11 @@
         }
       ],
       "summary_points": [
-        "From a known fact, add or take away one group: 6 × 7 = 5 × 7 + 7.",
-        "×4 is double-double; ×8 is double three times.",
-        "9 × n = 10 × n − n.",
-        "Multiply the digits, then annex the zeros: 4 × 200 = 800.",
-        "Halve one and double the other, or break apart into tens and ones."
+        "I will remember: From a known fact, add or take away one group: 6 × 7 = 5 × 7 + 7.",
+        "I will remember: ×4 is double-double. I will remember: ×8 is double three times.",
+        "I will remember: 9 × n = 10 × n − n.",
+        "I will multiply the digits, then annex the zeros: 4 × 200 = 800.",
+        "I will remember: Halve one and double the other, or break apart into tens and ones."
       ],
       "exercises": [
         {
@@ -292,20 +314,17 @@
           "indicator_code": "B4.1.2.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "Show two different mental strategies for each: (a) $8 \\times 6$; (b) $4 \\times 25$; (c) $7 \\times 19$. Name each strategy.",
-          "options": [],
-          "answer": "(a) Doubling: 4 × 6 = 24, double = 48; known fact: 8 × 5 = 40, + 8 = 48. (b) Halving and doubling: 2 × 50 = 100; double-double: 25 → 50 → 100. (c) Distributive: 7 × 10 + 7 × 9 = 70 + 63 = 133; subtracting: 7 × 20 − 7 = 140 − 7 = 133.",
-          "explanation": "Two correct, named strategies per part earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "48",
-            "100",
-            "133",
-            "doubling",
-            "distributive",
-            "halving"
+          "type": "multiple_choice",
+          "prompt": "Which is a correct mental strategy for $7 \\times 19$?",
+          "options": [
+            "7 × 20 + 7 = 147",
+            "7 × 20 − 7 = 133",
+            "7 × 10 + 9 = 79",
+            "7 + 19 = 26"
           ],
+          "answer": "7 × 20 − 7 = 133",
+          "explanation": "19 is one less than 20, so work out 7 × 20 = 140, then take away one 7: 140 − 7 = 133.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.2.2.2"
         }
       ]
@@ -410,5 +429,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Using Action Words",
-      "description": "Use action words (verbs) in the present tense to talk about things we do every day, how things are now, and things happening right now with '-ing'.",
+      "description": "Kojo jumps, then sits. His body has shown 2 actions. Words can tell us those actions when we cannot see them.",
       "objectives": [
         "Use the simple present to talk about things we do every day.",
         "Use the simple present to say how things are now.",
@@ -53,9 +53,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo jumps, then sits. His body has shown 2 actions.</p>",
+            "<p>Words can tell us those actions when we cannot see them.</p>"
+          ]
+        },
+        {
           "heading": "Action words",
           "paragraphs": [
             "<p>An <strong>action word</strong> (verb) tells what someone does: <strong>run, jump, eat, sing, read, write, sleep, play, swim, cook</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>In \"Esi claps\", claps tells what Esi does. In \"Esi draws\", draws tells a different action.</p>",
+            "<p>These are action words. Keep the person the same and change the action: \"Esi sings.\"</p>",
+            "<p>The message changes because the action changes.</p>"
           ]
         },
         {
@@ -68,6 +85,14 @@
           "heading": "Happening now: -ing",
           "paragraphs": [
             "<p>For actions happening <strong>right now</strong>, use <strong>am / is / are</strong> + action word + <strong>-ing</strong>:</p><ul><li><em>I <strong>am writing</strong> now.</em></li><li><em>Ama <strong>is reading</strong> a book.</em></li><li><em>The birds <strong>are singing</strong>.</em></li><li><em>It <strong>is raining</strong>.</em></li></ul><p>Look out of the window and say what is happening: <em>A man is walking. A goat is eating grass.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose a safe action to show or describe. Ask a partner to name it.</p>",
+            "<p>Put the action word into a short sentence.</p>"
           ]
         }
       ],
@@ -262,17 +287,17 @@
           "indicator_code": "B1.5.4.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Write one sentence about something you do every day and one about what you are doing now.",
-          "options": [],
-          "answer": "E.g. I sweep the compound every morning. I am writing in my book now.",
-          "explanation": "Marks for a habit and an -ing sentence.",
-          "difficulty": "hard",
-          "keywords": [
-            "every day",
-            "am",
-            "-ing"
+          "type": "multiple_choice",
+          "prompt": "Which sentence tells what you are doing now?",
+          "options": [
+            "I sweep every morning.",
+            "I went to Ho yesterday.",
+            "I will play tomorrow.",
+            "I am writing in my book now."
           ],
+          "answer": "I am writing in my book now.",
+          "explanation": "'Am writing' shows something happening now.",
+          "difficulty": "hard",
           "indicator_code": "B1.5.4.1.3"
         }
       ]
@@ -359,5 +384,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

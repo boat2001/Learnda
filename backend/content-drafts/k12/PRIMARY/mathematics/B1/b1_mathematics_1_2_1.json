@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Joining and Taking Away",
-      "description": "Learn that adding means putting groups together to find how many in all, and subtracting means taking some away to find how many are left.",
+      "description": "Esi puts 3 oranges in a bowl. Her carer adds 2 more. The bowl has changed! Let us find out what happens when things join and when some go away.",
       "objectives": [
         "Put two small groups together and count how many there are in all.",
         "Take some objects away from a group and count what is left.",
@@ -59,9 +59,29 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi puts 3 oranges in a bowl. Her carer adds 2 more.</p>",
+            "<p>The bowl has changed! Let us find out what happens when things join and when some go away.</p>"
+          ]
+        },
+        {
           "heading": "Adding is joining",
           "paragraphs": [
             "<p>Esi has 3 oranges. Her mother gives her 2 more. Put them together and count: 1, 2, 3, 4, 5.</p><p>Esi now has <strong>5 oranges altogether</strong>. We write <strong>3 + 2 = 5</strong>. The sign <strong>+</strong> is read “plus” and means “join”.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Let us do it slowly. Put down 3 counters.</p>",
+            "<p>Put 2 beside them. Touch each counter once: 1, 2, 3, 4, 5.</p>",
+            "<p>Nothing was counted twice. We write 3 + 2 = 5.</p>",
+            "<p>Now start with 5. Move 2 away.</p>",
+            "<p>Count the 3 still there. That is 5 − 2 = 3.</p>",
+            "<p>Adding joined the groups; subtracting took some away.</p>"
           ]
         },
         {
@@ -74,6 +94,14 @@
           "heading": "Using counters",
           "paragraphs": [
             "<p>Use bottle tops, stones or sticks as counters.</p><ul><li>To add, put two piles together and count them all.</li><li>To subtract, start with one pile, remove some, and count what remains.</li></ul><p>Kojo has 7 bottle tops and gives 3 to Abena. 7 − 3 = 4, so Kojo has 4 left.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Back at Esi’s bowl, we can explain both changes. There were 3 oranges, 2 joined them, and then there were 5.</p>",
+            "<p>Use large counters to show a little joining story of your own. Tell someone what changed.</p>"
           ]
         }
       ],
@@ -107,7 +135,7 @@
         "Adding joins groups: 3 + 2 = 5.",
         "Subtracting takes away: 6 − 2 = 4.",
         "Counters help us see adding and taking away.",
-        "“Altogether” tells us to add; “left” tells us to subtract."
+        "Read what happens in the whole story before choosing to add or subtract."
       ],
       "exercises": [
         {
@@ -274,17 +302,17 @@
           "indicator_code": "B1.1.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Draw or explain how you would use bottle tops to find 6 + 3.",
-          "options": [],
-          "answer": "Make a group of 6 bottle tops and a group of 3, put them together and count all of them: 9.",
-          "explanation": "Joining the groups and counting all gives 9.",
-          "difficulty": "hard",
-          "keywords": [
-            "join",
-            "count",
-            "9"
+          "type": "multiple_choice",
+          "prompt": "Make a group of 6 bottle tops and a group of 3. Put them together. How many are there?",
+          "options": [
+            "8",
+            "10",
+            "9",
+            "3"
           ],
+          "answer": "9",
+          "explanation": "6 + 3 = 9. Count them all.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.1.1"
         },
         {
@@ -390,5 +418,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

@@ -291,26 +291,17 @@
           "indicator_code": "JHS2.2.1.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "You are preparing a class timetable and report in Word. (a) Describe how to insert a 6-column, 8-row table, merge the top row for the title, and split one cell into two. (b) Explain how to add a Total column using a formula and how to update it. (c) Describe how to apply borders and shading. (d) Describe how to set narrow margins, landscape orientation, a header with the school name, page numbers at the bottom, and a page break before the report section.",
-          "options": [],
-          "answer": "(a) Insert → Table → Insert Table → 6 columns, 8 rows → OK. Select the top row → Layout → Merge Cells and type the title. Select the cell to split → Layout → Split Cells → 2 columns, 1 row → OK. (b) Add a column (Layout → Insert Right), click the Total cell → Layout → Formula → =SUM(LEFT) → OK; copy to other rows or repeat; after changing values select the cell(s) and press F9 (Update Field). (c) Select the table → Table Design → Borders → All Borders (choose line weight/colour); select the header row → Shading → choose a colour; or apply a Table Style. (d) Layout → Margins → Narrow; Orientation → Landscape; Insert → Header → type the school name; Insert → Page Number → Bottom of Page → choose style; place the cursor before the report heading → Ctrl + Enter (or Layout → Breaks → Page).",
-          "explanation": "Accurate procedures for tables and page layout.",
-          "difficulty": "hard",
-          "keywords": [
-            "Insert Table",
-            "Merge Cells",
-            "Split Cells",
-            "=SUM(LEFT)",
-            "F9",
-            "Borders",
-            "Shading",
-            "Narrow",
-            "Landscape",
-            "Header",
-            "Page Number",
-            "Ctrl+Enter"
+          "type": "multiple_choice",
+          "prompt": "How do you join the top row of a Word table into one cell?",
+          "options": [
+            "Select the row → Home → Bold",
+            "Insert → Picture",
+            "Design → Page Colour",
+            "Select the row → Layout → Merge Cells"
           ],
+          "answer": "Select the row → Layout → Merge Cells",
+          "explanation": "Split Cells divides a cell; Formula can add a Total column.",
+          "difficulty": "hard",
           "indicator_code": "JHS2.2.1.1.3"
         }
       ]

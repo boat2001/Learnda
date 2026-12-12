@@ -43,7 +43,7 @@
   "generated": {
     "lesson": {
       "title": "Reading for Pleasure",
-      "description": "Discover the joy of reading – choose storybooks, picture books, rhymes and simple information books, read for fun, and share what you enjoyed.",
+      "description": "Esi picks a book because the cover has a funny goat. Kojo chooses one about a journey. We can enjoy different books.",
       "objectives": [
         "Choose an age-appropriate book you would like to read.",
         "Read different kinds of texts: stories, rhymes, picture books and information books.",
@@ -51,9 +51,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi picks a book because the cover has a funny goat. Kojo chooses one about a journey.</p>",
+            "<p>We can enjoy different books.</p>"
+          ]
+        },
+        {
           "heading": "Why read for fun?",
           "paragraphs": [
             "<p>Reading is like going on a trip without leaving your chair! Books make us laugh, teach us new words and tell us about the world. The more we read, the better we read.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Look at a cover and talk about what interests you. Open the book and explore a page.</p>",
+            "<p>A helper can read while you follow the pictures and words. You may enjoy the sound of a line, a surprising event or a favourite character.</p>",
+            "<p>Reading for pleasure is time to enjoy a book, with help when needed.</p>"
           ]
         },
         {
@@ -66,6 +83,14 @@
           "heading": "Choosing and sharing a book",
           "paragraphs": [
             "<p><strong>Choose:</strong> look at the cover and title. Open a page and read it. If you know most words, it is a good book for you.</p><p><strong>Share:</strong> tell a friend: <em>\"My book is called 'Abena's Kite'. It is about a girl who makes a kite. I liked it because the kite flew very high!\"</em></p><p>Keep a <strong>reading chart</strong>: draw a star for every book you finish.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose a book or a short story to share. Tell someone one part you liked.</p>",
+            "<p>You can revisit a favourite; you do not have to finish a new book each time.</p>"
           ]
         }
       ],
@@ -249,17 +274,17 @@
           "indicator_code": "B1.6.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Tell a friend about a book you enjoyed: its title, what it is about and why you liked it.",
-          "options": [],
-          "answer": "E.g. My book is 'The Big Rain'. It is about a girl who shares her umbrella. I liked it because she was kind.",
-          "explanation": "Marks for title, topic and reason.",
-          "difficulty": "hard",
-          "keywords": [
-            "title",
-            "about",
-            "because"
+          "type": "multiple_choice",
+          "prompt": "Why did you like 'The Big Rain'? Which is a good reason?",
+          "options": [
+            "It is a book with a lot of pages.",
+            "It has a picture of rain on the front.",
+            "I don't know why I liked it at all.",
+            "I liked it because the girl was kind."
           ],
+          "answer": "I liked it because the girl was kind.",
+          "explanation": "A good reason uses 'because' and says something from the story.",
+          "difficulty": "hard",
           "indicator_code": "B1.6.1.1.1"
         }
       ]
@@ -346,5 +371,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

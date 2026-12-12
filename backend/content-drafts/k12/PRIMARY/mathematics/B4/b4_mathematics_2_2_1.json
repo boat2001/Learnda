@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Writing Equations with Unknowns",
-      "description": "Write a word problem as an equation, using a symbol or letter for the unknown number, and write picture or object models of equations in symbols.",
+      "description": "Esi knows that an unknown number plus 7 gives 19. A symbol can stand for the missing amount without changing what equality means.",
       "objectives": [
         "Explain what an equation and an unknown are.",
         "Write a word problem as an equation with a symbol for the unknown.",
@@ -57,9 +57,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi knows that an unknown number plus 7 gives 19. A symbol can stand for the missing amount without changing what equality means.</p>"
+          ]
+        },
+        {
           "heading": "Equations and unknowns",
           "paragraphs": [
             "<p>An <strong>equation</strong> says two things are equal. It has an equals sign: $7 + 5 = 12$.</p><p>An <strong>unknown</strong> is a number we do not know yet. We show it with a box, a shape or a letter: $\\square + 5 = 12$, or $n + 5 = 12$.</p><p>Think of a balance scale: both sides must weigh the same.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Write n + 7 = 19. The letter n represents one unknown value in this problem.</p>",
+            "<p>Both sides must have the same value. A drawing of a covered group plus 7 counters models it.</p>",
+            "<p>Choose the operation from the relationship in the story rather than copy a nearby number into any equation.</p>"
           ]
         },
         {
@@ -72,6 +88,13 @@
           "heading": "From pictures to symbols",
           "paragraphs": [
             "<p>Balance: on the left, a closed bag and 3 marbles; on the right, 10 marbles. Equation: $b + 3 = 10$.</p><p>Groups: 3 boxes, each with the same unknown number of chalk sticks, and 18 sticks in total. Equation: $3 \\times c = 18$.</p><p>Number line: a jump of 7 from an unknown start lands on 19. Equation: $\\square + 7 = 19$.</p><p>Bar model: a bar of 24 split into a known part 9 and an unknown part. Equation: $9 + \\square = 24$.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can represent a missing amount with a symbol. I will explain what the symbol stands for in the context.</p>"
           ]
         }
       ],
@@ -98,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "An equation has an equals sign; both sides have the same value.",
-        "Use a box or a letter for the unknown.",
-        "'More, got, added' → +; 'gave away, left' → −; 'equal groups' → ×; 'shared' → ÷.",
-        "A balance, groups, number line or bar can show an equation.",
-        "Write the unknown where it belongs in the story."
+        "I know that an equation has an equals sign. I will remember: both sides have the same value.",
+        "I will use a box or a letter for the unknown.",
+        "I will remember: 'More, got, added' → +. I will remember: 'gave away, left' → −. I will remember: 'equal groups' → ×. I will remember: 'shared' → ÷.",
+        "I know that a balance, groups, number line or bar can show an equation.",
+        "I will write the unknown where it belongs in the story."
       ],
       "exercises": [
         {
@@ -284,19 +307,17 @@
           "indicator_code": "B4.2.2.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write an equation for each, choosing a letter for the unknown: (a) Kwame bought some books at GH₵7 each and paid GH₵35. (b) A rope was cut, and 9 m was removed, leaving 16 m. (c) Describe a balance model for $n + 5 = 13$.",
-          "options": [],
-          "answer": "(a) 7 × b = 35. (b) r − 9 = 16. (c) On the left pan place a closed bag (n) and 5 marbles; on the right pan place 13 marbles; the scale is level, showing n + 5 = 13.",
-          "explanation": "Two correct equations and a clear balance model earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "Kwame bought some books at GH₵7 each and paid GH₵35. Which equation shows this, with b for the number of books?",
+          "options": [
             "7 × b = 35",
-            "r − 9 = 16",
-            "bag",
-            "5 marbles",
-            "13"
+            "7 + b = 35",
+            "b − 7 = 35",
+            "35 × b = 7"
           ],
+          "answer": "7 × b = 35",
+          "explanation": "Each book costs GH₵7, so b books cost 7 × b, and that equals GH₵35.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.2.1.1"
         }
       ]
@@ -401,5 +422,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

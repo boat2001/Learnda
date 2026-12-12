@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Double Bar Graphs",
-      "description": "Draw double bar graphs with a title, labelled axes and a key to compare two sets of data side by side, interpret them, and recognise double bar graphs in newspapers, magazines and on the internet.",
+      "description": "Two reading teams compare books finished in January and February. A single bar per team would hide the month-to-month change. Let us give each team a pair of bars.",
       "objectives": [
         "Explain when a double bar graph is useful.",
         "Draw a double bar graph with a title, labelled axes, scale and key.",
@@ -61,9 +61,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Two reading teams compare books finished in January and February. A single bar per team would hide the month-to-month change.</p>",
+            "<p>Let us give each team a pair of bars.</p>"
+          ]
+        },
+        {
           "heading": "What is a double bar graph?",
           "paragraphs": [
             "<p>A <strong>double bar graph</strong> shows <em>two sets of data</em> for the same categories, using pairs of bars side by side in two colours. The <strong>key</strong> (legend) tells which colour is which.</p><p>Data – Learners who walk or take a bus to school:</p><table><tr><th>Class</th><th>Walk</th><th>Bus</th></tr><tr><td>B5A</td><td>24</td><td>12</td></tr><tr><td>B5B</td><td>18</td><td>20</td></tr><tr><td>B5C</td><td>30</td><td>8</td></tr></table>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use this pretend data: Team A finishes 8 books in January and 12 in February; Team B finishes 10 and 9. Put the teams on the horizontal axis and book counts on the vertical axis with equal steps from zero.</p>",
+            "<p>Use a labelled key for the two months and equal bar widths. Team A’s increase is 12 − 8 = 4 books; Team B’s decrease is 10 − 9 = 1.</p>",
+            "<p>February’s total is 12 + 9 = 21. Read the key before comparing heights.</p>"
           ]
         },
         {
@@ -76,6 +93,14 @@
           "heading": "Reading double bar graphs",
           "paragraphs": [
             "<ul><li>Which class has the most walkers? B5C (30).</li><li>In which class do more learners take the bus than walk? B5B (20 > 18).</li><li>Total bus users: $12 + 20 + 8 = 40$.</li><li>Difference in B5A: $24 - 12 = 12$ more walk.</li></ul><p><strong>In the media</strong>: newspapers and websites use double bar graphs to compare things like boys' and girls' exam pass rates by year, rainfall in two cities by month, or imports and exports of two products.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can compare within a pair, between teams and across a whole month. I will use labels or patterns as well as colour so everyone can read the graph.</p>",
+            "<p>A clear title and even scale help a reader check my claim instead of guessing what the bars mean.</p>"
           ]
         }
       ],
@@ -102,11 +127,11 @@
         }
       ],
       "summary_points": [
-        "Use a double bar graph to compare two sets of data for the same categories.",
-        "Pairs of bars stand side by side; a key explains the colours.",
-        "Include a title, axis labels and an even scale.",
-        "Compare within a pair and across categories.",
-        "Double bar graphs often appear in newspapers and on websites."
+        "I will use a double bar graph to compare two sets of data for the same categories.",
+        "I will remember: Pairs of bars stand side by side. I know that a key explains the colours.",
+        "I will include a title, axis labels and an even scale.",
+        "I will compare within a pair and across categories.",
+        "I will remember: Double bar graphs often appear in newspapers and on websites."
       ],
       "exercises": [
         {
@@ -288,21 +313,17 @@
           "indicator_code": "B5.4.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "Books borrowed from the library – Term 1: fiction 40, science 25, history 15; Term 2: fiction 35, science 30, history 20. (a) Describe how to draw a complete double bar graph of this data. (b) Which type of book was borrowed more in Term 2 than Term 1? (c) Name one place in the media where you might see a double bar graph and what it could compare.",
-          "options": [],
-          "answer": "(a) Horizontal axis 'Type of book' with fiction, science, history; vertical axis 'Number of books' with scale 0, 5, 10, … 45; two bars per type (e.g. green Term 1, yellow Term 2); key showing the colours; title 'Library books borrowed in Terms 1 and 2'. (b) Science (25 → 30) and history (15 → 20). (c) e.g. a newspaper comparing boys' and girls' BECE pass rates by year; a weather website comparing rainfall in two cities.",
-          "explanation": "A complete description, correct comparison and a media example earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "key",
-            "title",
-            "scale",
-            "two bars",
-            "science",
-            "history",
-            "newspaper"
+          "type": "multiple_choice",
+          "prompt": "Books borrowed – Term 1: fiction 40, science 25, history 15. Term 2: fiction 35, science 30, history 20. Which types were borrowed more in Term 2?",
+          "options": [
+            "science and history",
+            "fiction only",
+            "fiction and science",
+            "history only"
           ],
+          "answer": "science and history",
+          "explanation": "Science went from 25 to 30 and history from 15 to 20. Fiction went down from 40 to 35.",
+          "difficulty": "hard",
           "indicator_code": "B5.4.1.2.1"
         }
       ]
@@ -407,5 +428,12 @@
         "time_limit_seconds": 45
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

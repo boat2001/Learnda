@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Myself: I Am Special",
-      "description": "Every person is unique. Find out about the things that make you special – your name, looks, likes and talents.",
+      "description": "Ama likes quiet drawing. Kojo likes telling stories. They do not have to enjoy the same things to be good friends. Let us notice what makes each person themselves.",
       "objectives": [
         "Describe your own features such as name, age, height and hair.",
         "Name your likes and talents.",
@@ -59,9 +59,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama likes quiet drawing. Kojo likes telling stories.</p>",
+            "<p>They do not have to enjoy the same things to be good friends. Let us notice what makes each person themselves.</p>"
+          ]
+        },
+        {
           "heading": "All about me",
           "paragraphs": [
             "<p>My name is <strong>Kwabena</strong>. I am <strong>six years</strong> old. I was born on a <strong>Tuesday</strong>. I have short black hair and brown eyes. I am taller than my sister.</p><p>You can describe yourself too: your <strong>name</strong>, <strong>age</strong>, <strong>day of birth</strong>, <strong>height</strong>, <strong>skin colour</strong>, <strong>hair</strong> and <strong>voice</strong>.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Your name, interests and experiences help tell your story. Some things about you may be like a friend’s and others may differ.</p>",
+            "<p>Say, \"I like drawing.\" A friend might say, \"I like music.\"</p>",
+            "<p>Both choices matter. People deserve respect whatever their appearance, ability or interests.</p>"
           ]
         },
         {
@@ -74,6 +91,14 @@
           "heading": "Nobody is just like me",
           "paragraphs": [
             "<p>Even twins have differences. Our <strong>fingerprints</strong> are all different! Being <strong>unique</strong> means there is only one of you. We should be proud of ourselves and respect others who are different.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Draw yourself doing something you enjoy. Tell a partner one detail and listen to theirs.</p>",
+            "<p>You can choose what to share and keep private details private.</p>"
           ]
         }
       ],
@@ -266,18 +291,17 @@
           "indicator_code": "B1.1.2.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write three sentences about yourself: your name, one feature and one talent.",
-          "options": [],
-          "answer": "E.g. My name is Esi. I have long black hair. I am good at drawing.",
-          "explanation": "One mark per correct sentence.",
-          "difficulty": "hard",
-          "keywords": [
-            "name",
-            "hair",
-            "talent",
-            "age"
+          "type": "multiple_choice",
+          "prompt": "Which sentence tells about a talent?",
+          "options": [
+            "My name is Esi.",
+            "I have long black hair.",
+            "I am good at drawing.",
+            "I am seven years old."
           ],
+          "answer": "I am good at drawing.",
+          "explanation": "A talent is something you are good at doing.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.1.1"
         }
       ]
@@ -364,5 +388,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

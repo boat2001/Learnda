@@ -293,37 +293,31 @@
           "indicator_code": "JHS3.4.1.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Using repeated division by 2, convert $37_{10}$ to binary, showing all working. (b) Check your answer by converting it back to decimal.",
-          "options": [],
-          "answer": "(a) 37 ÷ 2 = 18 r 1; 18 ÷ 2 = 9 r 0; 9 ÷ 2 = 4 r 1; 4 ÷ 2 = 2 r 0; 2 ÷ 2 = 1 r 0; 1 ÷ 2 = 0 r 1. Reading remainders from bottom up: $37_{10} = 100101_2$. (b) $1 \\times 32 + 0 \\times 16 + 0 \\times 8 + 1 \\times 4 + 0 \\times 2 + 1 \\times 1 = 32 + 4 + 1 = 37$.",
-          "explanation": "Remainders read upward give the binary number; place values confirm it.",
-          "difficulty": "medium",
-          "keywords": [
-            "divide by 2",
-            "remainder",
-            "bottom up",
+          "type": "multiple_choice",
+          "prompt": "What is $37_{10}$ in binary?",
+          "options": [
             "100101",
-            "place value",
-            "37"
+            "100111",
+            "110101",
+            "101001"
           ],
+          "answer": "100101",
+          "explanation": "32 + 4 + 1 = 37.",
+          "difficulty": "medium",
           "indicator_code": "JHS3.4.1.1.1"
         },
         {
-          "type": "theory",
-          "prompt": "What is an Integrated Development Environment (IDE)? Name and explain four tools found in an IDE, and give one example of an IDE.",
-          "options": [],
-          "answer": "An IDE is software that combines the tools needed to write, run and debug programs in one place. Tools (any four): code editor – where code is typed; syntax highlighting – colours different parts of code; auto-completion – suggests keywords and names; compiler/interpreter or run button – translates and runs the code; output console – shows results and errors; error highlighting – marks lines with mistakes; debugger with breakpoints – runs code step by step to find errors; file/project explorer – organises files. Examples: IDLE, Thonny, Visual Studio Code, Code::Blocks.",
-          "explanation": "An IDE integrates many separate programming tools into one application.",
-          "difficulty": "hard",
-          "keywords": [
-            "editor",
-            "syntax highlighting",
-            "debugger",
-            "compiler",
-            "console",
-            "Thonny"
+          "type": "multiple_choice",
+          "prompt": "Which IDE tool helps find errors in code?",
+          "options": [
+            "Debugger",
+            "Code editor",
+            "File explorer",
+            "Theme picker"
           ],
+          "answer": "Debugger",
+          "explanation": "IDEs combine an editor, compiler/interpreter, debugger and more. IDLE and VS Code are examples.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.4.1.1.2"
         }
       ]

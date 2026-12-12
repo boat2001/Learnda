@@ -50,7 +50,7 @@
   "generated": {
     "lesson": {
       "title": "Performing Arts: Planning and Experimenting",
-      "description": "Plan your own song, dance or short play by thinking about community performances, developing ideas, trying out instruments and movements, and deciding what to use.",
+      "description": "Ama tries a clap followed by 2 knee taps. Kojo tries the taps first. They are experimenting before choosing their performance.",
       "objectives": [
         "Use community performances you have seen to plan your own.",
         "Develop ideas for a song, dance or drama.",
@@ -58,9 +58,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama tries a clap followed by 2 knee taps. Kojo tries the taps first.</p>",
+            "<p>They are experimenting before choosing their performance.</p>"
+          ]
+        },
+        {
           "heading": "Getting ideas",
           "paragraphs": [
             "<p>Remember performances you have seen: the adowa at a funeral, kpanlogo at a festival, the Ananse story Grandma told. Ask: <em>What did I enjoy? What story or message do I want to share?</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Experimenting means trying possibilities and noticing what works. Repeat a short sound pattern slowly.</p>",
+            "<p>Change one part and listen again. Keep the version the group can follow.</p>",
+            "<p>A plan names the beginning, who does each part and how the piece ends. Choose seated actions or gestures when needed.</p>"
           ]
         },
         {
@@ -73,6 +90,14 @@
           "heading": "Experimenting and deciding",
           "paragraphs": [
             "<p>Kwame's group wanted to make a 'rain dance'. They tried: patting fingers on desks for light rain, stamping for thunder, and shaking a bottle-top rattle for wind. They tried slow and fast movements. Finally they <strong>decided</strong>: shakers for wind, finger taps for rain, a drum for thunder, and swaying arms like trees.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>With a partner, try 2 short patterns. Agree on one and practise a clear ending.</p>",
+            "<p>A steady, gentle performance matters more than being loud.</p>"
           ]
         }
       ],
@@ -265,19 +290,17 @@
           "indicator_code": "B1.2.2.2.4"
         },
         {
-          "type": "theory",
-          "prompt": "Plan a short performance: say what it is about, two instruments or sounds you will use, and one movement.",
-          "options": [],
-          "answer": "E.g. A song about the market. I will use clapping and a gankogui bell. We will sway like traders carrying loads.",
-          "explanation": "Marks for idea, sounds and movement.",
-          "difficulty": "hard",
-          "keywords": [
-            "song",
-            "dance",
-            "drum",
-            "clap",
-            "movement"
+          "type": "multiple_choice",
+          "prompt": "In a song about the market, which movement fits best?",
+          "options": [
+            "Lying down and sleeping on the floor",
+            "Swaying like traders carrying loads",
+            "Swimming slowly like a little fish",
+            "Flying around like a big aeroplane"
           ],
+          "answer": "Swaying like traders carrying loads",
+          "explanation": "Movements should match what the song is about.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.2.2.4"
         }
       ]
@@ -364,5 +387,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

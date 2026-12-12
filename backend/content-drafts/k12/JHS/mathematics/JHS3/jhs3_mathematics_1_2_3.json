@@ -291,18 +291,17 @@
           "indicator_code": "JHS3.1.2.3.4"
         },
         {
-          "type": "theory",
-          "prompt": "Without a calculator, estimate $\\sqrt{40}$ correct to 1 decimal place. Show how you located it between two whole numbers, the trial values you squared, and how you decided.",
-          "options": [],
-          "answer": "$6^2 = 36$ and $7^2 = 49$, so $\\sqrt{40}$ is between 6 and 7, nearer 6. $6.3^2 = 39.69$ and $6.4^2 = 40.96$, so it is between 6.3 and 6.4. 40 is 0.31 above 39.69 but 0.96 below 40.96, so it is nearer 6.3. Answer: 6.3 (check: $\\sqrt{40} \\approx 6.32$).",
-          "explanation": "Bracket between whole numbers, then between tenths, then choose the nearer.",
-          "difficulty": "hard",
-          "keywords": [
-            "between 6 and 7",
-            "6.3² = 39.69",
-            "6.4² = 40.96",
+          "type": "multiple_choice",
+          "prompt": "What is $\\sqrt{40}$ to 1 decimal place?",
+          "options": [
+            "6.4",
+            "6.5",
+            "7.0",
             "6.3"
           ],
+          "answer": "6.3",
+          "explanation": "6.3² = 39.69 and 6.4² = 40.96. 40 is closer to 39.69.",
+          "difficulty": "hard",
           "indicator_code": "JHS3.1.2.3.4"
         }
       ]

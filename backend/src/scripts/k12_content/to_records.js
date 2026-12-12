@@ -14,6 +14,7 @@ const {
   firstLessonExcerpt,
   normalizeLessonExercises,
   normalizePracticeOutput,
+  normalizeIllustration,
 } = require('../import_pipeline/content_builders');
 const { ROUNDS, isPlayable } = require('../../services/arena/engine');
 
@@ -43,6 +44,8 @@ function summaryChunk(lesson) {
 // (not HTML), so it is escaped.
 function kgChunks(lesson) {
   const chunks = [{ heading: 'For the adult', paragraphs: [`<p>${escapeHtml(lesson.note_for_adult)}</p>`] }];
+  if (lesson.story_opening) chunks.push({ heading: 'Our story', paragraphs: [`<p>${escapeHtml(lesson.story_opening)}</p>`] });
+  if (lesson.teaching?.length) chunks.push({ heading: 'Let us find out', paragraphs: lesson.teaching.map((line) => `<p>${escapeHtml(line)}</p>`) });
   for (const activity of lesson.activities) {
     const paragraphs = [`<p><em>${escapeHtml(LEARNING_AREA_NAMES[activity.learning_area] || activity.learning_area)}</em></p>`];
     if (activity.materials.length) paragraphs.push(`<p><strong>You need:</strong> ${activity.materials.map(escapeHtml).join(', ')}</p>`);
@@ -52,6 +55,7 @@ function kgChunks(lesson) {
     }
     chunks.push({ heading: activity.heading, paragraphs });
   }
+  if (lesson.home_connection) chunks.push({ heading: 'Try it in your day', paragraphs: [`<p>${escapeHtml(lesson.home_connection)}</p>`] });
   if (lesson.new_words.length) chunks.push({ heading: 'New words', paragraphs: [`<p>${lesson.new_words.map(escapeHtml).join(', ')}</p>`] });
   return chunks;
 }
@@ -59,6 +63,11 @@ function kgChunks(lesson) {
 function kgStructure(lesson) {
   return {
     note_for_adult: safeText(lesson.note_for_adult),
+    story_opening: safeText(lesson.story_opening),
+    teaching: (lesson.teaching || []).map(safeText).filter(Boolean),
+    home_connection: safeText(lesson.home_connection),
+    // Pictures are optional: one for the story, one per activity.
+    story_illustration: normalizeIllustration(lesson.story_illustration),
     activities: lesson.activities.map((activity) => ({
       heading: safeText(activity.heading),
       learning_area: activity.learning_area,
@@ -66,6 +75,7 @@ function kgStructure(lesson) {
       steps: activity.steps.map(safeText).filter(Boolean),
       // Line breaks matter here: the player sings the song line by line.
       song_lines: String(activity.song_or_rhyme || '').split(/\r?\n/).map(safeText).filter(Boolean),
+      illustration: normalizeIllustration(activity.illustration),
     })),
   };
 }

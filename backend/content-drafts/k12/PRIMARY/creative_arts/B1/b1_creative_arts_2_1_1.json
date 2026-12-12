@@ -50,7 +50,7 @@
   "generated": {
     "lesson": {
       "title": "Performing Arts: Exploring Ideas from Our Community",
-      "description": "Music, dance and drama are performing arts. Explore the songs, drumming, dances and stories of your community and what they tell us about our people, surroundings and current issues.",
+      "description": "Esi hears a steady beat at a gathering. Later she watches a storyteller use a funny voice. Sounds, movement and stories can all give performance ideas.",
       "objectives": [
         "Talk about the people of the community and their history and culture.",
         "Name performing artworks found in the community.",
@@ -58,9 +58,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi hears a steady beat at a gathering. Later she watches a storyteller use a funny voice.</p>",
+            "<p>Sounds, movement and stories can all give performance ideas.</p>"
+          ]
+        },
+        {
           "heading": "What are performing arts?",
           "paragraphs": [
             "<p><strong>Performing arts</strong> are arts done in front of an audience: <strong>music</strong> (singing, drumming, playing instruments), <strong>dance</strong> and <strong>drama</strong> (acting, storytelling). They help communities celebrate, mourn, worship, teach and remember their history.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Performing arts include music, dance and drama. Listen to a safe rhythm or watch a familiar movement.</p>",
+            "<p>Notice what repeats and what changes. You can use that observation to create your own short piece.</p>",
+            "<p>Ask about a tradition’s meaning before using a special song or action.</p>"
           ]
         },
         {
@@ -73,6 +90,13 @@
           "heading": "What performances tell us",
           "paragraphs": [
             "<p>Some songs are about the <strong>natural environment</strong> – the rain, birds and rivers. Others are about the <strong>man-made environment</strong> – the market, the trotro. Many teach about <strong>topical issues</strong>, like the school song 'Wash, wash your hands, with soap and water'. Fishermen in Elmina sing as they pull their nets, and their songs tell of the sea.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose a safe action or a gentle beat from daily life. Show how it could become part of a performance, with respect for the people who inspired it.</p>"
           ]
         }
       ],
@@ -265,18 +289,17 @@
           "indicator_code": "B1.2.1.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Name one dance, one instrument and one song from your community, and say what the song is about.",
-          "options": [],
-          "answer": "E.g. Adowa dance, atumpan drum, and a work song about farming in the rain.",
-          "explanation": "Marks for each item and the song's meaning.",
-          "difficulty": "hard",
-          "keywords": [
-            "dance",
-            "drum",
-            "song",
-            "about"
+          "type": "multiple_choice",
+          "prompt": "Which one is a Ghanaian drum?",
+          "options": [
+            "Adowa",
+            "Kente",
+            "Atumpan",
+            "Gari"
           ],
+          "answer": "Atumpan",
+          "explanation": "Atumpan is a talking drum. Adowa is a dance.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.1.1.2"
         }
       ]
@@ -363,5 +386,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

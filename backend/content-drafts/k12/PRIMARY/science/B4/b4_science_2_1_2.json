@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Objects in the Day and Night Sky",
-      "description": "Identify the objects we can see in the sky during the day and at night – the sun, moon, stars, planets, clouds, birds, aeroplanes and satellites – and learn some facts about each.",
+      "description": "Ama sees the Moon in a daytime sky photograph. An object’s name as a night-sky object does not mean it is visible only at night.",
       "objectives": [
         "Name objects seen in the sky during the day.",
         "Name objects seen in the sky at night.",
@@ -60,9 +60,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama sees the Moon in a daytime sky photograph. An object’s name as a night-sky object does not mean it is visible only at night.</p>"
+          ]
+        },
+        {
           "heading": "The day sky",
           "paragraphs": [
             "<ul><li><strong>The sun</strong>: a star – a huge ball of hot, glowing gases. It gives us light and heat. <em>Never look straight at the sun</em>; it can damage your eyes.</li><li><strong>Clouds</strong>: made of tiny water droplets; dark clouds often bring rain.</li><li><strong>Birds</strong> such as hawks and vultures.</li><li><strong>Aeroplanes</strong>, kites and drones (man-made).</li><li>Sometimes <strong>the moon</strong> can be seen during the day too, and a <strong>rainbow</strong> after rain when the sun shines.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The Sun emits light. The Moon reflects sunlight and can sometimes be seen during daylight.</p>",
+            "<p>Stars also emit light, though daylight usually makes other stars hard to see from Earth. Identify the object and conditions rather than sort pictures by a rigid day-only or night-only rule.</p>"
           ]
         },
         {
@@ -75,6 +90,13 @@
           "heading": "Natural and man-made",
           "paragraphs": [
             "<table><tr><th>Natural</th><th>Man-made</th></tr><tr><td>sun, moon, stars, planets, clouds, birds, rainbows, meteors</td><td>aeroplanes, satellites, kites, drones, helicopters, weather balloons</td></tr></table><p>Ghana launched its first satellite, <em>GhanaSat-1</em>, in 2017. Satellites help with weather forecasts, TV and phone signals.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can distinguish a light source from a reflecting object. I will observe through safe images and never look directly at the Sun.</p>"
           ]
         }
       ],
@@ -101,11 +123,11 @@
         }
       ],
       "summary_points": [
-        "Day sky: sun, clouds, birds, aeroplanes, sometimes the moon.",
-        "Night sky: moon, stars, planets, satellites, meteors.",
-        "The sun is a star; the moon only reflects sunlight.",
-        "Stars are still there in the day but the sun outshines them.",
-        "Never look directly at the sun."
+        "I will remember: Day sky: sun, clouds, birds, aeroplanes, sometimes the moon.",
+        "I will remember: Night sky: moon, stars, planets, satellites, meteors.",
+        "I know that the sun is a star. I know that the moon only reflects sunlight.",
+        "I will remember: Stars are still there in the day but the sun outshines them.",
+        "I will never look directly at the sun."
       ],
       "exercises": [
         {
@@ -287,21 +309,17 @@
           "indicator_code": "B4.2.1.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) List four objects you can see in the day sky and four in the night sky. (b) Sort them into natural and man-made. (c) Explain why the moon shines and why its shape seems to change.",
-          "options": [],
-          "answer": "(a) Day: sun, clouds, birds, aeroplanes (also rainbow, kites); night: moon, stars, planets, satellites (also meteors). (b) Natural: sun, clouds, birds, rainbow, moon, stars, planets, meteors; man-made: aeroplanes, kites, satellites, drones. (c) The moon does not make light; it reflects sunlight. As it moves around the Earth we see different amounts of its lit half, so its shape (phase) seems to change.",
-          "explanation": "Correct lists, sorting and explanation earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "sun",
-            "clouds",
-            "moon",
-            "stars",
-            "natural",
-            "man-made",
-            "reflects"
+          "type": "multiple_choice",
+          "prompt": "Why does the moon shine at night?",
+          "options": [
+            "It makes its own light like a lamp.",
+            "It burns gas like a small star.",
+            "It reflects light from the sun.",
+            "It shines light from the Earth's lights."
           ],
+          "answer": "It reflects light from the sun.",
+          "explanation": "The moon makes no light of its own. It reflects sunlight, and we see different amounts of its lit side, so its shape seems to change.",
+          "difficulty": "hard",
           "indicator_code": "B4.2.1.2.1"
         }
       ]
@@ -406,5 +424,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

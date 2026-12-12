@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Spelling: Missing Letters and Four-Letter Words",
-      "description": "Fill in missing letters in Twi words and spell four-letter Twi words correctly.",
+      "description": "Kojo sees a missing letter in a familiar word. Guessing a random mark is less useful than checking sound, meaning and the model.",
       "objectives": [
         "Fill in missing letters in Twi words.",
         "Spell four-letter Twi words correctly.",
@@ -60,9 +60,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo sees a missing letter in a familiar word. Guessing a random mark is less useful than checking sound, meaning and the model.</p>"
+          ]
+        },
+        {
           "heading": "Missing letters",
           "paragraphs": [
             "<p>s_kuu → <strong>sukuu</strong> (school)<br>nh_ma → <strong>nhoma</strong> (book)<br>ɛp_no → <strong>ɛpono</strong> (table)<br>kr_man → <strong>kraman</strong> (dog)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Read the taught word sukuu, then compare s_kuu. The missing written letter is u.</p>",
+            "<p>A helper says the complete word and you check the full spelling. In dwom, d and w are 2 letters even when the pair represents one sound.</p>",
+            "<p>Letter counts and sound counts are different tasks.</p>"
           ]
         },
         {
@@ -75,6 +91,13 @@
           "heading": "Spelling check",
           "paragraphs": [
             "<p>Say the word slowly. Write each sound. Look again: did you use ɛ or e? ɔ or o?</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can complete a taught spelling using a checked model. I will look carefully at ɛ and e, or ɔ and o, instead of treating them as interchangeable.</p>"
           ]
         }
       ],
@@ -101,10 +124,10 @@
         }
       ],
       "summary_points": [
-        "Say the word slowly to find missing letters.",
-        "Sika, papa, nsuo and dwom have four letters.",
-        "Digraphs count as two letters in spelling.",
-        "Check every ɛ and ɔ."
+        "I will say the word slowly to find missing letters.",
+        "I will remember: Sika, papa, nsuo and dwom have four letters.",
+        "I will remember: Digraphs count as two letters in spelling.",
+        "I will check every ɛ and ɔ."
       ],
       "exercises": [
         {
@@ -273,17 +296,17 @@
           "indicator_code": "B2.5.7.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write four four-letter Twi words and their meanings.",
-          "options": [],
-          "answer": "sika – money; papa – father; nsuo – water; dwom – song.",
-          "explanation": "Four words.",
-          "difficulty": "hard",
-          "keywords": [
-            "sika",
-            "nsuo",
-            "dwom"
+          "type": "multiple_choice",
+          "prompt": "What does “dwom” mean?",
+          "options": [
+            "song",
+            "money",
+            "water",
+            "father"
           ],
+          "answer": "song",
+          "explanation": "dwom = song; sika = money; nsuo = water; papa = father.",
+          "difficulty": "hard",
           "indicator_code": "B2.5.7.1.2"
         }
       ]
@@ -379,5 +402,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

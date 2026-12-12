@@ -306,19 +306,17 @@
           "indicator_code": "JHS1.3.3.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Triangle PQR has vertices $P(1, 1)$, $Q(4, 1)$ and $R(1, 3)$. (a) Find the vertices of its image $P'Q'R'$ after a translation by $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$. (b) Are PQR and $P'Q'R'$ congruent? Give a reason using side lengths.",
-          "options": [],
-          "answer": "(a) $P'(3, 4)$, $Q'(6, 4)$, $R'(3, 6)$. (b) Yes. $PQ = P'Q' = 3$ units and $PR = P'R' = 2$ units, and the right angle at P is kept at P'; a translation does not change size or shape.",
-          "explanation": "Add the vector to each vertex, then compare matching sides.",
-          "difficulty": "hard",
-          "keywords": [
+          "type": "multiple_choice",
+          "prompt": "$P(1, 1)$ is translated by $\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$. Where is $P'$?",
+          "options": [
+            "(2, 3)",
             "(3, 4)",
-            "(6, 4)",
-            "(3, 6)",
-            "congruent",
-            "same side lengths"
+            "(4, 3)",
+            "(−1, −2)"
           ],
+          "answer": "(3, 4)",
+          "explanation": "Add 2 to x and 3 to y. A translation keeps size and shape, so the triangles are congruent.",
+          "difficulty": "hard",
           "indicator_code": "JHS1.3.3.1.3"
         }
       ]

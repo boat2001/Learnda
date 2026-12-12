@@ -19,6 +19,7 @@ function checkQuestion(q, label, errors) {
   if (q.type === 'true_false' && (q.options.join('|') !== 'True|False' || !['True', 'False'].includes(q.answer))) {
     errors.push(`${label}: true_false must use options ["True","False"] and answer one of them`);
   }
+  if (!['multiple_choice', 'true_false'].includes(q.type)) errors.push(`${label}: ${q.type} asks the learner to type; use multiple_choice or true_false`);
   if (!q.prompt.trim()) errors.push(`${label}: empty prompt`);
   if (!q.answer.trim()) errors.push(`${label}: empty answer`);
 }
@@ -32,7 +33,6 @@ function validateSchool(generated, topic) {
   if (!between(practice.questions.length, 8, 12)) errors.push(`practice: ${practice.questions.length} questions (expected about 10)`);
   practice.questions.forEach((q, i) => {
     checkQuestion(q, `practice ${i + 1}`, errors);
-    if (q.type === 'theory' && q.keywords.length < 2) errors.push(`practice ${i + 1}: theory question needs marking keywords`);
     if (q.indicator_code && !topic.indicator_codes.includes(q.indicator_code)) errors.push(`practice ${i + 1}: unknown indicator ${q.indicator_code}`);
   });
   const untested = topic.indicator_codes.filter((code) => !practice.questions.some((q) => q.indicator_code === code));

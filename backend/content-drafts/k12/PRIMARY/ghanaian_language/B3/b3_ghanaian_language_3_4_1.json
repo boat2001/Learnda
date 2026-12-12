@@ -44,7 +44,7 @@
   "generated": {
     "lesson": {
       "title": "Writing Sentences from a Substitution Table",
-      "description": "Build correct Twi sentences from a substitution table, with good spacing and correct capital and small letters.",
+      "description": "Esi chooses words from a table, but not every possible combination makes a sensible sentence. Meaning must guide the choice.",
       "objectives": [
         "Build sentences from a substitution table.",
         "Leave correct spaces between words.",
@@ -52,9 +52,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b3_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi chooses words from a table, but not every possible combination makes a sensible sentence. Meaning must guide the choice.</p>"
+          ]
+        },
+        {
           "heading": "The substitution table",
           "paragraphs": [
             "<table><tr><th>Who</th><th>Action</th><th>What</th><th>Where</th></tr><tr><td>Kofi</td><td>tɔ</td><td>ankaa</td><td>wɔ dwam.</td></tr><tr><td>Ama</td><td>noa</td><td>nkwan</td><td>wɔ gyaade.</td></tr><tr><td>Yɛn kyerɛkyerɛfoɔ</td><td>kenkan</td><td>nhoma</td><td>wɔ adesuadan mu.</td></tr></table><p>Take one item from each column: <em>Kofi tɔ ankaa wɔ dwam.</em> (Kofi buys oranges at the market.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use the taught model Kofi tɔ ankaa wɔ dwam with the teacher’s meaning. Identify the person, action, object and place.</p>",
+            "<p>Change only a suitable part using another checked model. A sentence about cooking a book is not a sensible account merely because it uses one word from each column.</p>"
           ]
         },
         {
@@ -67,6 +82,13 @@
           "heading": "Letters and spaces",
           "paragraphs": [
             "<ul><li>Capital letter at the start and for names: <strong>K</strong>ofi, <strong>A</strong>ma.</li><li>Small letters for other words: <em>tɔ, ankaa, dwam</em>.</li><li>One space between words, a full stop at the end.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b3_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can build a meaningful sentence from taught choices. I will read it back and check capitals, spacing and its final mark.</p>"
           ]
         }
       ],
@@ -93,10 +115,10 @@
         }
       ],
       "summary_points": [
-        "Pick one item from each column to build a sentence.",
-        "Choose words that make sense together.",
-        "Capitals for sentence starts and names; small letters elsewhere.",
-        "Leave one space between words and end with a full stop."
+        "I will remember: Pick one item from each column to build a sentence.",
+        "I will choose words that make sense together.",
+        "I will remember: Capitals for sentence starts and names. I will remember: small letters elsewhere.",
+        "I will leave one space between words and end with a full stop."
       ],
       "exercises": [
         {
@@ -248,17 +270,17 @@
           "indicator_code": "B3.3.4.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Build two different sentences from the table and write them with correct letters and spacing.",
-          "options": [],
-          "answer": "Kofi tɔ ankaa wɔ dwam. Ama noa nkwan wɔ gyaade.",
-          "explanation": "Two correct sentences.",
-          "difficulty": "hard",
-          "keywords": [
-            "Kofi",
-            "Ama",
-            "wɔ"
+          "type": "multiple_choice",
+          "prompt": "Which sentence has correct letters and spacing?",
+          "options": [
+            "Kofi tɔ ankaa wɔ dwam.",
+            "Kofitɔ ankaa wɔdwam.",
+            "kofi tɔ ankaa wɔ dwam",
+            "Kofi tɔankaa wɔ dwam."
           ],
+          "answer": "Kofi tɔ ankaa wɔ dwam.",
+          "explanation": "Start with a capital, leave spaces and end with a full stop.",
+          "difficulty": "hard",
           "indicator_code": "B3.3.4.1.2"
         }
       ]
@@ -354,5 +376,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B3",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -44,7 +44,7 @@
   "generated": {
     "lesson": {
       "title": "Instructions, Directions and Requests",
-      "description": "Give and follow simple commands and instructions in class and at home, and make polite requests using the word 'please'.",
+      "description": "Kojo hears, \"Put the book on the table.\" He knows both the thing to move and where it should go. Clear instructions help us act safely.",
       "objectives": [
         "Follow simple commands such as 'Stand up' and 'Open your book'.",
         "Give simple instructions to a friend.",
@@ -53,9 +53,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Kojo hears, \"Put the book on the table.\" He knows both the thing to move and where it should go.</p>",
+            "<p>Clear instructions help us act safely.</p>"
+          ]
+        },
+        {
           "heading": "Commands and instructions",
           "paragraphs": [
             "<p>A <strong>command</strong> tells someone to do something:</p><ul><li><em>Stand up.</em> 🧍</li><li><em>Sit down.</em> 🪑</li><li><em>Open your book.</em> 📖</li><li><em>Close the door.</em> 🚪</li><li><em>Come here.</em> 👋</li><li><em>Clap your hands.</em> 👏</li><li><em>Line up quietly.</em></li></ul><p>When you hear a command, <strong>listen</strong> and <strong>do</strong> it.</p><p><em>Game: Teacher Says</em> – do the action only when you hear 'Teacher says…'.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Let us follow one step: pick up a pencil. Now add another: put it beside the book.</p>",
+            "<p>Do the steps in the order you hear them. A request asks politely: \"Please pass the book.\"</p>",
+            "<p>If you do not understand, say, \"Please say it again.\" Asking for help is part of listening well.</p>"
           ]
         },
         {
@@ -68,6 +85,14 @@
           "heading": "Responding politely",
           "paragraphs": [
             "<p><em>Kofi: Please, may I borrow your eraser?</em><br><em>Ama: Yes, here you are.</em><br><em>Kofi: Thank you.</em><br><em>Ama: You're welcome.</em></p><p>If you cannot help, say: <em>Sorry, I am using it.</em></p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Give a partner one safe instruction using a classroom object. Wait for them to finish before adding another.</p>",
+            "<p>Never follow an instruction that could hurt someone.</p>"
           ]
         }
       ],
@@ -249,17 +274,17 @@
           "indicator_code": "B1.1.9.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Write a polite request to go to the toilet and a polite reply to 'thank you'.",
-          "options": [],
-          "answer": "Please, may I go to the toilet? / You're welcome.",
-          "explanation": "Marks for please and you're welcome.",
-          "difficulty": "hard",
-          "keywords": [
-            "please",
-            "may I",
-            "you're welcome"
+          "type": "multiple_choice",
+          "prompt": "How do you ask politely to go to the toilet?",
+          "options": [
+            "I am going to the toilet now.",
+            "Please, may I go to the toilet?",
+            "Toilet! Let me go now!",
+            "Move, I want the toilet."
           ],
+          "answer": "Please, may I go to the toilet?",
+          "explanation": "Use 'please' and 'may I' to ask politely.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.9.1.2"
         }
       ]
@@ -346,5 +371,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

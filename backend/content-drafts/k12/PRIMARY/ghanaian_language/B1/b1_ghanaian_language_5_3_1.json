@@ -45,7 +45,7 @@
   "generated": {
     "lesson": {
       "title": "Action Words in Twi",
-      "description": "Write short Twi action words of two and three letters, and use them in simple sentences.",
+      "description": "Ama drinks and Kojo eats in our picture story. Words tell us the actions when a picture is not there.",
       "objectives": [
         "Write two-letter Twi action words.",
         "Write three-letter Twi action words.",
@@ -53,9 +53,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama drinks and Kojo eats in our picture story. Words tell us the actions when a picture is not there.</p>"
+          ]
+        },
+        {
           "heading": "Two-letter action words",
           "paragraphs": [
             "<p><strong>di</strong> (eat), <strong>kɔ</strong> (go), <strong>da</strong> (sleep), <strong>ba</strong> (come), <strong>fa</strong> (take), <strong>tu</strong> (pull out, fly), <strong>bɔ</strong> (hit, beat)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Di means eat and nom means drink in the taught examples. Hear Kofi di aduane: Kofi eats food.</p>",
+            "<p>Di tells the action. Hear Ama nom nsuo: Ama drinks water.</p>",
+            "<p>Nom tells the different action. Link the word to a gentle mime, then hear it inside the sentence again.</p>"
           ]
         },
         {
@@ -68,6 +84,13 @@
           "heading": "Action words in sentences",
           "paragraphs": [
             "<p><em>Kofi <strong>di</strong> aduane.</em> (Kofi eats food.)<br><em>Ama <strong>nom</strong> nsuo.</em> (Ama drinks water.)<br><em>Yɛ<strong>sua</strong> Twi.</em> (We learn Twi.)<br><em>Maame <strong>noa</strong> nkwan.</em> (Mother cooks soup.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose one taught action word and act it safely or describe it. Let a partner name it, then hear a full model sentence using it.</p>"
           ]
         }
       ],
@@ -283,16 +306,17 @@
           "indicator_code": "B1.5.3.1.3"
         },
         {
-          "type": "theory",
-          "prompt": "Write a Twi sentence with the action word “di” and give its meaning.",
-          "options": [],
-          "answer": "Kofi di aduane. (Kofi eats food.)",
-          "explanation": "Sentence and meaning.",
-          "difficulty": "hard",
-          "keywords": [
-            "di",
-            "aduane"
+          "type": "multiple_choice",
+          "prompt": "“Kofi di aduane.” What is the action word?",
+          "options": [
+            "Kofi",
+            "aduane",
+            "no",
+            "di"
           ],
+          "answer": "di",
+          "explanation": "“di” means eats. Kofi eats food.",
+          "difficulty": "hard",
           "indicator_code": "B1.5.3.1.3"
         }
       ]
@@ -388,5 +412,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

@@ -55,7 +55,7 @@
   "generated": {
     "lesson": {
       "title": "Demander et donner l'heure: Telling the Time",
-      "description": "Ask and say what time it is in French, read clocks, set the hands of a clock to a time, and write a simple timetable for your day.",
+      "description": "Ama compares 3:15 and 3:45 on teaching clocks. The second can be expressed relative to the next hour.",
       "objectives": [
         "Understand times given in a short dialogue or announcement.",
         "Ask and answer questions about the time.",
@@ -64,9 +64,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama compares 3:15 and 3:45 on teaching clocks. The second can be expressed relative to the next hour.</p>"
+          ]
+        },
+        {
           "heading": "What time is it?",
           "paragraphs": [
             "<p><strong>Quelle heure est-il ?</strong> – What time is it?<br><strong>Il est une heure.</strong> (1:00) <strong>Il est deux heures.</strong> (2:00)<br><strong>Il est midi.</strong> – It is noon (12:00 in the day). <strong>Il est minuit.</strong> – It is midnight.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Il est trois heures et quart means quarter past three. Il est quatre heures moins le quart means quarter to four, or 3:45.</p>",
+            "<p>The minute hand and hour hand both matter. Learn the complete phrase from a model and compare it with the displayed time rather than choose an hour from one number alone.</p>"
           ]
         },
         {
@@ -79,6 +94,13 @@
           "heading": "My day (mon emploi du temps)",
           "paragraphs": [
             "<p><strong>À quelle heure… ?</strong> – At what time…?<br><em>Je me lève à six heures.</em> (I get up at 6.)<br><em>Je vais à l'école à sept heures.</em><br><em>La récréation est à dix heures.</em><br><em>Je rentre à la maison à trois heures.</em><br><em>Je me couche à huit heures et demie.</em></p><p><em>Dialogue at Kotoka Airport:</em> « Le vol pour Abidjan part à onze heures et quart. » – The flight to Abidjan leaves at 11:15.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can match a taught time phrase to a clock. I will distinguish minutes past from minutes remaining to the next hour.</p>"
           ]
         }
       ],
@@ -109,10 +131,10 @@
         }
       ],
       "summary_points": [
-        "Quelle heure est-il ? – Il est … heures.",
-        "et quart = :15, et demie = :30, moins le quart = :45.",
-        "Midi = noon, minuit = midnight.",
-        "À quelle heure… ? asks when something happens."
+        "I will remember: Quelle heure est-il ? – Il est … heures.",
+        "I will remember: et quart = :15, et demie = :30, moins le quart = :45.",
+        "I will remember: Midi = noon, minuit = midnight.",
+        "I will remember: À quelle heure… ? asks when something happens."
       ],
       "exercises": [
         {
@@ -283,18 +305,17 @@
           "indicator_code": "B4.4.2.4.1"
         },
         {
-          "type": "theory",
-          "prompt": "Write three lines of your daily timetable in French with times (get up, go to school, go to bed).",
-          "options": [],
-          "answer": "E.g. Je me lève à cinq heures et demie. Je vais à l'école à sept heures. Je me couche à neuf heures.",
-          "explanation": "One mark per correct line.",
-          "difficulty": "hard",
-          "keywords": [
-            "je me lève",
-            "école",
-            "je me couche",
-            "heures"
+          "type": "multiple_choice",
+          "prompt": "How do you say 'I go to school at seven o'clock' in French?",
+          "options": [
+            "Je vais à l'école à sept heures.",
+            "Je me lève à sept heures.",
+            "Je me couche à sept heures.",
+            "Je vais à l'école à six heures."
           ],
+          "answer": "Je vais à l'école à sept heures.",
+          "explanation": "Je vais à l'école means 'I go to school' and à sept heures means 'at seven o'clock'. Je me lève means 'I get up'.",
+          "difficulty": "hard",
           "indicator_code": "B4.4.2.4.1"
         }
       ]
@@ -381,5 +402,12 @@
         "time_limit_seconds": 25
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

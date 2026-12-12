@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Reading Quietly: Pictures and Short Sentences",
-      "description": "Read a picture story quietly and read short Twi sentences of four or five words without speaking aloud.",
+      "description": "Ama has a moment to explore a short page quietly. Quiet reading is a chance to follow meaning at her own pace, with help available.",
       "objectives": [
         "Read a picture story in order without talking.",
         "Read short Twi sentences quietly.",
@@ -56,21 +56,45 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama has a moment to explore a short page quietly. Quiet reading is a chance to follow meaning at her own pace, with help available.</p>"
+          ]
+        },
+        {
           "heading": "Picture reading",
           "paragraphs": [
             "<p>Look at four pictures in order:</p><ol><li>A boy wakes up.</li><li>He washes his face.</li><li>He eats <em>koko</em> (porridge).</li><li>He walks to school with his bag.</li></ol><p>Read the pictures with your eyes. Then tell a friend the story.</p>"
           ]
         },
         {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Begin with a sentence already practised aloud. Look along the words and think about its message.</p>",
+            "<p>You may use a finger to keep your place. If you need to whisper or ask for support while learning, that is fine.</p>",
+            "<p>Understanding comes before strict silence. A picture can support meaning without replacing the words.</p>"
+          ]
+        },
+        {
           "heading": "Quiet reading rules",
           "paragraphs": [
-            "<ul><li>Keep your lips closed.</li><li>Move your eyes, not your mouth.</li><li>Use your finger under the line if you need to.</li></ul>"
+            "<p>Follow a familiar sentence at your own pace. Use a finger or reading guide if helpful. You may whisper or ask for support while you learn. Understanding matters more than keeping completely silent.</p>"
           ]
         },
         {
           "heading": "Short sentences to read",
           "paragraphs": [
             "<p><em>Kofi kɔ sukuu anɔpa.</em> (Kofi goes to school in the morning.)<br><em>Ama nom nsuo wɔ fie.</em> (Ama drinks water at home.)<br><em>Akokɔ no di aburo.</em> (The hen eats corn.)<br><em>Me maame tɔn nkatie.</em> (My mother sells groundnuts.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Choose one familiar taught sentence. Explore it quietly, then tell a helper what it means.</p>",
+            "<p>Ask to hear a tricky part rather than guessing.</p>"
           ]
         }
       ],
@@ -254,16 +278,17 @@
           "indicator_code": "B1.2.7.1.2"
         },
         {
-          "type": "theory",
-          "prompt": "Read quietly: “Akokɔ no di aburo.” Then say what it means.",
-          "options": [],
-          "answer": "The hen eats corn.",
-          "explanation": "Meaning.",
-          "difficulty": "hard",
-          "keywords": [
-            "hen",
-            "corn"
+          "type": "multiple_choice",
+          "prompt": "“Akokɔ no di aburo.” What does it mean?",
+          "options": [
+            "The hen eats corn.",
+            "The goat eats grass.",
+            "The child eats food.",
+            "The dog eats meat."
           ],
+          "answer": "The hen eats corn.",
+          "explanation": "akokɔ = hen; di = eats; aburo = corn.",
+          "difficulty": "hard",
           "indicator_code": "B1.2.7.1.2"
         }
       ]
@@ -359,5 +384,10 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }

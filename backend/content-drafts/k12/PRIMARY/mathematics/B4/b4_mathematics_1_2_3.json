@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Multiplying by a 1-Digit Number",
-      "description": "Multiply 2-, 3- and 4-digit numbers by a 1-digit number using the expanded (partial products) method and the column method with carrying, then estimate to check your answer.",
+      "description": "Ama prepares 4 identical packs, each with 23 paper pieces. Tens and ones help her multiply the whole pack correctly.",
       "objectives": [
         "Multiply multi-digit numbers by a 1-digit number using partial products.",
         "Use the column method with carrying.",
@@ -56,9 +56,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama prepares 4 identical packs, each with 23 paper pieces. Tens and ones help her multiply the whole pack correctly.</p>"
+          ]
+        },
+        {
           "heading": "Partial products",
           "paragraphs": [
             "<p>Break the bigger number into place values, multiply each part, then add.</p><p>$243 \\times 4$:</p><ul><li>$200 \\times 4 = 800$</li><li>$40 \\times 4 = 160$</li><li>$3 \\times 4 = 12$</li><li>Total: $800 + 160 + 12 = 972$</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Multiply 4 × 20 = 80 and 4 × 3 = 12. Join them: 80 + 12 = 92.</p>",
+            "<p>In a written method, 12 ones become 1 ten and 2 ones. Explain that exchange with a drawing before treating carrying as a mysterious extra digit.</p>"
           ]
         },
         {
@@ -71,6 +86,13 @@
           "heading": "Estimating and word problems",
           "paragraphs": [
             "<p><strong>Estimate</strong> by rounding first: $367 \\times 5 \\approx 400 \\times 5 = 2{,}000$. Our answer 1,835 is close, so it is sensible.</p><p>Example: A farmer packs 128 tubers of yam into each truck. He fills 6 trucks. How many tubers?</p><p>$128 \\times 6$: ones $8 \\times 6 = 48$ (write 8, carry 4); tens $2 \\times 6 + 4 = 16$ (write 6, carry 1); hundreds $1 \\times 6 + 1 = 7$. Answer: <strong>768 tubers</strong>. Check: $130 \\times 6 = 780$ ✓.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can connect a written multiplication to place value. I will estimate first and check the final total against the story.</p>"
           ]
         }
       ],
@@ -97,11 +119,11 @@
         }
       ],
       "summary_points": [
-        "Partial products: multiply each place value, then add.",
-        "Column method: start with the ones and carry to the next column.",
-        "Add the carried digit after multiplying that column.",
-        "Round first to estimate and check your answer.",
-        "Zeros in the number still need a column: 0 × 3 + carry."
+        "I will remember: Partial products: multiply each place value, then add.",
+        "I will remember: Column method: start with the ones and carry to the next column.",
+        "I will add the carried digit after multiplying that column.",
+        "I will remember: Round first to estimate and check my answer.",
+        "I will remember: Zeros in the number still need a column: 0 × 3 + carry."
       ],
       "exercises": [
         {
@@ -283,20 +305,17 @@
           "indicator_code": "B4.1.2.3.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Work out $476 \\times 5$ using partial products. (b) Work out $2{,}318 \\times 4$ using the column method, showing each carry. (c) Estimate both answers to check them.",
-          "options": [],
-          "answer": "(a) 400 × 5 = 2,000; 70 × 5 = 350; 6 × 5 = 30; total 2,380. (b) Ones 8 × 4 = 32 (write 2, carry 3); tens 1 × 4 + 3 = 7; hundreds 3 × 4 = 12 (write 2, carry 1); thousands 2 × 4 + 1 = 9 → 9,272. (c) 500 × 5 = 2,500 (close to 2,380); 2,300 × 4 = 9,200 (close to 9,272).",
-          "explanation": "Correct products with working and sensible estimates earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "2,000",
-            "350",
+          "type": "multiple_choice",
+          "prompt": "What is $476 \\times 5$?",
+          "options": [
+            "2,030",
+            "2,350",
             "2,380",
-            "carry",
-            "9,272",
-            "estimate"
+            "2,480"
           ],
+          "answer": "2,380",
+          "explanation": "400 × 5 = 2,000; 70 × 5 = 350; 6 × 5 = 30. Add them: 2,000 + 350 + 30 = 2,380.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.2.3.1"
         }
       ]
@@ -401,5 +420,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

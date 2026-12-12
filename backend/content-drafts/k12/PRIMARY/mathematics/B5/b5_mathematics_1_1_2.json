@@ -52,7 +52,7 @@
   "generated": {
     "lesson": {
       "title": "Roman Numerals to C",
-      "description": "Extend Roman numerals to 100 using I, V, X, L and C, and convert between Hindu-Arabic numbers and Roman numerals up to C.",
+      "description": "Esi finds a chapter labelled XLVIII in a storybook. It looks like a secret code, but we already have the key: I, V, X, L and C. Let us unlock the chapter number in small parts.",
       "objectives": [
         "Know the values of I, V, X, L and C.",
         "Apply the adding, subtracting and repeating rules up to 100.",
@@ -61,9 +61,26 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b5_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi finds a chapter labelled XLVIII in a storybook. It looks like a secret code, but we already have the key: I, V, X, L and C.</p>",
+            "<p>Let us unlock the chapter number in small parts.</p>"
+          ]
+        },
+        {
           "heading": "Five Roman symbols",
           "paragraphs": [
             "<table><tr><th>Symbol</th><th>I</th><th>V</th><th>X</th><th>L</th><th>C</th></tr><tr><th>Value</th><td>1</td><td>5</td><td>10</td><td>50</td><td>100</td></tr></table><p>Rules:</p><ul><li><strong>Add</strong> when a smaller symbol comes after a bigger one: LX = 50 + 10 = 60.</li><li><strong>Subtract</strong> when I comes before V or X, or X comes before L or C: IV = 4, IX = 9, XL = 40, XC = 90.</li><li><strong>Repeat</strong> I, X or C up to three times only: XXX = 30. V and L are never repeated.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>XL is 40 because X comes before L in this allowed subtractive pair. VIII is 8, so XLVIII means 48.</p>",
+            "<p>For 94, split the number into 90 and 4: XC and IV give XCIV. Notice that 99 is XCIX: 90 plus 9.</p>",
+            "<p>Writing IC would use a pair that is not allowed in the standard forms we are learning. We build tens first, then ones, rather than subtract any small symbol from any large symbol.</p>"
           ]
         },
         {
@@ -76,6 +93,14 @@
           "heading": "Converting",
           "paragraphs": [
             "<p><strong>Number → Roman</strong>: write the tens, then the ones.</p><ul><li>$47 = 40 + 7 = \\text{XL} + \\text{VII} = \\text{XLVII}$</li><li>$94 = 90 + 4 = \\text{XC} + \\text{IV} = \\text{XCIV}$</li><li>$68 = 60 + 8 = \\text{LX} + \\text{VIII} = \\text{LXVIII}$</li></ul><p><strong>Roman → number</strong>: split into tens part and ones part.</p><ul><li>LXXIX = LXX (70) + IX (9) = 79</li><li>XLIV = XL (40) + IV (4) = 44</li><li>XCIX = XC (90) + IX (9) = 99</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b5_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can make a chapter-label matching game with ordinary numbers and Roman numerals through 100. I will explain each match in parts, such as LXXIV = 70 + 4 = 74.</p>",
+            "<p>If my partner disagrees, we can point to the symbol rules and check together.</p>"
           ]
         }
       ],
@@ -103,10 +128,10 @@
       ],
       "summary_points": [
         "I = 1, V = 5, X = 10, L = 50, C = 100.",
-        "XL = 40 and XC = 90 use the subtractive rule.",
-        "Only I, X and C may repeat, at most three times.",
-        "Convert by writing the tens part and then the ones part.",
-        "99 = XCIX, not IC."
+        "I will remember: XL = 40 and XC = 90 use the subtractive rule.",
+        "I will remember: Only I, X and C may repeat, at most three times.",
+        "I will convert by writing the tens part and then the ones part.",
+        "I will remember: 99 = XCIX, not IC."
       ],
       "exercises": [
         {
@@ -245,13 +270,17 @@
           "indicator_code": "B5.1.1.2.2"
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "What number is XCVI?",
-          "options": [],
+          "options": [
+            "96",
+            "94",
+            "116",
+            "104"
+          ],
           "answer": "96",
-          "explanation": "90 + 6.",
+          "explanation": "XC = 90 (10 before 100) and VI = 6, so XCVI = 96.",
           "difficulty": "medium",
-          "keywords": [],
           "indicator_code": "B5.1.1.2.2"
         },
         {
@@ -285,21 +314,17 @@
           "indicator_code": "B5.1.1.2.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Give the values of I, V, X, L and C. (b) Explain why 90 is XC and not LXXXX. (c) Convert 58 and 99 to Roman numerals, and LXIX and XLIII to numbers.",
-          "options": [],
-          "answer": "(a) I = 1, V = 5, X = 10, L = 50, C = 100. (b) A symbol cannot be repeated more than three times, so 90 uses the subtractive rule: X before C means 100 − 10 = 90. (c) 58 = LVIII; 99 = XCIX; LXIX = 69; XLIII = 43.",
-          "explanation": "Correct values, rule and four conversions earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "L = 50",
-            "C = 100",
-            "subtract",
-            "LVIII",
+          "type": "multiple_choice",
+          "prompt": "How is 99 written in Roman numerals?",
+          "options": [
+            "IC",
             "XCIX",
-            "69",
-            "43"
+            "LXXXXVIIII",
+            "XCVIIII"
           ],
+          "answer": "XCIX",
+          "explanation": "99 = 90 + 9 = XC + IX. A symbol is never repeated more than three times, and I can only come before V or X.",
+          "difficulty": "hard",
           "indicator_code": "B5.1.1.2.1"
         }
       ]
@@ -404,5 +429,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B5",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

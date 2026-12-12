@@ -51,7 +51,7 @@
   "generated": {
     "lesson": {
       "title": "Dividing by a 1-Digit Number",
-      "description": "Divide 2-digit numbers by a 1-digit number using partial quotients and short division, deal with remainders, and check by multiplying.",
+      "description": "Esi shares 96 counters equally among 4 trays. Dividing the tens first gives a clear route.",
       "objectives": [
         "Divide a 2-digit number by a 1-digit number.",
         "Use partial quotients and short division.",
@@ -60,9 +60,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi shares 96 counters equally among 4 trays. Dividing the tens first gives a clear route.</p>"
+          ]
+        },
+        {
           "heading": "Partial quotients",
           "paragraphs": [
             "<p>Take away easy multiples of the divisor until nothing (or a small remainder) is left.</p><p>$84 \\div 4$:</p><ul><li>Take away $10 \\times 4 = 40$ → 44 left.</li><li>Take away $10 \\times 4 = 40$ → 4 left.</li><li>Take away $1 \\times 4 = 4$ → 0 left.</li><li>Quotient: $10 + 10 + 1 = 21$.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Split 96 into 80 and 16, both divisible by 4. Each tray gets 20 from the 80 and 4 from the 16, giving 24.</p>",
+            "<p>Check 4 × 24 = 96. For a different division, a remainder may be left; explain what it means in the story rather than hide it.</p>"
           ]
         },
         {
@@ -75,6 +90,13 @@
           "heading": "Remainders",
           "paragraphs": [
             "<p>Sometimes a number does not divide exactly. The amount left over is the <strong>remainder</strong>.</p><p>$58 \\div 6$: $6 \\times 9 = 54$, and $58 - 54 = 4$. So $58 \\div 6 = 9$ remainder 4, written <strong>9 r 4</strong>. The remainder is always smaller than the divisor.</p><p>Check: $9 \\times 6 + 4 = 58$ ✓.</p><p>Word problems – think about the remainder:</p><ul><li>50 pupils travel in cars of 4. $50 \\div 4 = 12$ r 2. They need <strong>13 cars</strong> (the 2 extra still need a car).</li><li>50 sweets put in bags of 4. 12 full bags, 2 sweets left over.</li></ul>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can divide using suitable parts and verify by multiplication. I will account for every item, including any remainder.</p>"
           ]
         }
       ],
@@ -101,11 +123,11 @@
         }
       ],
       "summary_points": [
-        "Take away chunks of the divisor and add up the chunks.",
-        "In short division, start with the tens and carry any remainder to the ones.",
-        "The remainder must be smaller than the divisor.",
-        "Check: quotient × divisor + remainder = dividend.",
-        "In word problems, decide whether to round the answer up because of the remainder."
+        "I will take away chunks of the divisor and add up the chunks.",
+        "I know that in short division, start with the tens and carry any remainder to the ones.",
+        "I know that the remainder must be smaller than the divisor.",
+        "I will check: quotient × divisor + remainder = dividend.",
+        "I know that in word problems, decide whether to round the answer up because of the remainder."
       ],
       "exercises": [
         {
@@ -289,20 +311,17 @@
           "indicator_code": "B4.1.2.5.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Work out $87 \\div 3$ using short division and explain each step. (b) Work out $70 \\div 8$ and give the remainder. (c) Check both answers by multiplying.",
-          "options": [],
-          "answer": "(a) Tens: 8 ÷ 3 = 2 r 2; write 2, carry 2 to make 27; ones: 27 ÷ 3 = 9; answer 29. (b) 8 × 8 = 64, 70 − 64 = 6, so 8 r 6. (c) 29 × 3 = 87 ✓; 8 × 8 + 6 = 70 ✓.",
-          "explanation": "Correct quotients, remainder and checks earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "29",
-            "carry",
-            "8 r 6",
-            "64",
-            "87",
-            "70"
+          "type": "multiple_choice",
+          "prompt": "What is $70 \\div 8$?",
+          "options": [
+            "8 remainder 6",
+            "8 remainder 2",
+            "9 remainder 2",
+            "7 remainder 14"
           ],
+          "answer": "8 remainder 6",
+          "explanation": "8 × 8 = 64 and 70 − 64 = 6, so 70 ÷ 8 = 8 remainder 6. Check: 8 × 8 + 6 = 70.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.2.5.1"
         }
       ]
@@ -407,5 +426,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -46,7 +46,7 @@
   "generated": {
     "lesson": {
       "title": "Telling About Places I Have Been",
-      "description": "Tell short stories in Twi about a visit to the market, the hospital, school, and a place of worship or the chief’s palace.",
+      "description": "Esi wants to tell about a market visit. A place, an event and a time clue can turn separate words into a little account.",
       "objectives": [
         "Tell what happened on a visit to the market.",
         "Tell what happened on a visit to the hospital.",
@@ -55,9 +55,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b2_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Esi wants to tell about a market visit. A place, an event and a time clue can turn separate words into a little account.</p>"
+          ]
+        },
+        {
           "heading": "At the market (dwam)",
           "paragraphs": [
             "<p><em>Ɛnnora me ne Maame kɔɔ dwam.</em> (Yesterday Mother and I went to the market.)<br><em>Yɛtɔɔ ntomato ne bayerɛ.</em> (We bought tomatoes and yam.)<br><em>Maame bisaa sɛ: “Ɛyɛ sɛn?”</em> (Mother asked: “How much is it?”)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>Use the taught market model with a helper. Identify where the speaker went, whom they went with and what happened.</p>",
+            "<p>Practise one complete line before changing details. A place account does not need private addresses or another person’s medical information.</p>",
+            "<p>Choose a real or pretend event you are comfortable sharing.</p>"
           ]
         },
         {
@@ -76,6 +92,13 @@
           "heading": "At church, mosque or palace",
           "paragraphs": [
             "<p><em>Kwasiada yɛkɔ asɔre.</em> (On Sunday we go to church.) <em>Efiada Nkramofoɔ kɔ mosiki.</em> (On Friday Muslims go to the mosque.)<br><em>Ɛnnora yɛkɔɔ ahemfie hɔ kɔkyiaa ɔhene.</em> (Yesterday we went to the palace to greet the chief.)</p>"
+          ]
+        },
+        {
+          "editorial_section": "b2_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can tell a short connected account of a familiar place with support. I will keep private details out of public work.</p>"
           ]
         }
       ],
@@ -106,10 +129,10 @@
         }
       ],
       "summary_points": [
-        "Use ɛnnora (yesterday) or ɛnnɛ (today) to tell when it happened.",
-        "At the market we ask “Ɛyɛ sɛn?”",
-        "At the hospital the doctor gives aduro.",
-        "Ahemfie is the chief’s palace."
+        "I will use ɛnnora (yesterday) or ɛnnɛ (today) to tell when it happened.",
+        "I will remember: At the market we ask “Ɛyɛ sɛn?”.",
+        "I will remember: At the hospital the doctor gives aduro.",
+        "I will remember: Ahemfie is the chief’s palace."
       ],
       "exercises": [
         {
@@ -278,16 +301,17 @@
           "indicator_code": "B2.1.7.1.4"
         },
         {
-          "type": "theory",
-          "prompt": "Tell about a visit to the market in two Twi sentences with English meanings.",
-          "options": [],
-          "answer": "Me ne Maame kɔɔ dwam. Yɛtɔɔ bayerɛ. (Mother and I went to the market. We bought yam.)",
-          "explanation": "Two sentences.",
-          "difficulty": "hard",
-          "keywords": [
-            "dwam",
-            "tɔɔ"
+          "type": "multiple_choice",
+          "prompt": "“Me ne Maame kɔɔ dwam.” What does it mean?",
+          "options": [
+            "Mother and I went to school.",
+            "Mother and I went to the market.",
+            "Mother went to the farm.",
+            "I went to church alone."
           ],
+          "answer": "Mother and I went to the market.",
+          "explanation": "dwam = market; kɔɔ = went.",
+          "difficulty": "hard",
           "indicator_code": "B2.1.7.1.1"
         }
       ]
@@ -383,5 +407,12 @@
         "time_limit_seconds": 60
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B2",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -47,7 +47,7 @@
   "generated": {
     "lesson": {
       "title": "Parts of an Electric Circuit",
-      "description": "Identify the basic components of an electric circuit – cell (battery), wires, switch, bulb and other loads – learn their symbols, and understand what makes a circuit complete.",
+      "description": "Ama’s teacher shows a low-voltage circuit model with a cell, wires, a lamp and a switch. The lamp needs a complete conducting path.",
       "objectives": [
         "Name the basic components of a simple electric circuit.",
         "State the job of each component.",
@@ -56,9 +56,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama’s teacher shows a low-voltage circuit model with a cell, wires, a lamp and a switch. The lamp needs a complete conducting path.</p>"
+          ]
+        },
+        {
           "heading": "Components and their jobs",
           "paragraphs": [
             "<table><tr><th>Component</th><th>Job</th></tr><tr><td>Cell / battery</td><td>source of electrical energy; pushes current round the circuit</td></tr><tr><td>Connecting wires</td><td>carry electric current between parts (copper inside, plastic covering outside)</td></tr><tr><td>Switch</td><td>opens or closes the circuit to turn it off or on</td></tr><tr><td>Bulb (lamp)</td><td>changes electrical energy into light</td></tr><tr><td>Buzzer / bell</td><td>changes electrical energy into sound</td></tr><tr><td>Motor</td><td>changes electrical energy into movement</td></tr><tr><td>Bulb holder</td><td>holds the bulb and connects it to the wires</td></tr></table><p>A battery is two or more cells joined together, but people often call a single cell a 'battery'.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>The cell supplies electrical energy. Wires connect components and a closed switch completes the path in the simple circuit.</p>",
+            "<p>An open switch breaks it. Check connections with the teacher rather than assume a dark lamp always means a dead cell.</p>",
+            "<p>Use only suitable supervised low-voltage kits; never connect a model to wall power.</p>"
           ]
         },
         {
@@ -71,6 +87,13 @@
           "heading": "Complete and incomplete circuits",
           "paragraphs": [
             "<p>Current flows only through a <strong>complete (closed) circuit</strong> – an unbroken loop from one end of the cell, through the components, back to the other end.</p><p>The bulb will NOT light if:</p><ul><li>the switch is open;</li><li>a wire is loose or broken;</li><li>the bulb is broken (filament snapped) or not screwed in;</li><li>the cell is flat (used up);</li><li>both wires are joined to the same end of the cell.</li></ul><p>Safety: only use small cells for experiments. Never play with mains sockets – mains electricity can kill.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can identify the role of each taught circuit part. I will leave batteries, damaged parts and real wiring to adults.</p>"
           ]
         }
       ],
@@ -101,11 +124,11 @@
         }
       ],
       "summary_points": [
-        "Basic parts: cell, wires, switch, bulb (or buzzer, motor).",
-        "The cell provides energy; wires carry current; the switch controls it.",
-        "Bulbs give light, buzzers give sound, motors give movement.",
-        "Current flows only in a complete, unbroken loop.",
-        "Never experiment with mains electricity."
+        "I will remember: Basic parts: cell, wires, switch, bulb (or buzzer, motor).",
+        "I know that the cell provides energy. I will remember: wires carry current. I know that the switch controls it.",
+        "I will remember: Bulbs give light, buzzers give sound, motors give movement.",
+        "I will remember: Current flows only in a complete, unbroken loop.",
+        "I will never experiment with mains electricity."
       ],
       "exercises": [
         {
@@ -287,21 +310,17 @@
           "indicator_code": "B4.4.2.2.1"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Name four components of a simple circuit and state the job of each. (b) Describe the symbols for a cell, a bulb and a switch. (c) Give three reasons why a bulb in a circuit may not light and one safety rule for working with electricity.",
-          "options": [],
-          "answer": "(a) Cell – provides energy; wires – carry current; switch – opens/closes the circuit; bulb – gives light (also buzzer – sound, motor – movement). (b) Cell: a long thin line and a short thick line; bulb: a circle with a cross; switch: a line with a gap and a raised lever (open) or lever across (closed). (c) Open switch; loose or broken wire; broken bulb; flat cell; both wires on the same terminal. Safety: never put objects into mains sockets / only use small cells.",
-          "explanation": "Correct components, symbols, faults and a safety rule earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "cell",
-            "wires",
-            "switch",
-            "bulb",
-            "circle with a cross",
-            "loose",
-            "mains"
+          "type": "multiple_choice",
+          "prompt": "A bulb in a simple circuit does not light. Which could be the reason?",
+          "options": [
+            "The bulb is new.",
+            "The wires are short.",
+            "The cell is full.",
+            "The switch is open."
           ],
+          "answer": "The switch is open.",
+          "explanation": "An open switch breaks the circuit, so no current flows. Loose wires, a broken bulb or a flat cell also stop it lighting.",
+          "difficulty": "hard",
           "indicator_code": "B4.4.2.2.1"
         }
       ]
@@ -406,5 +425,12 @@
         "time_limit_seconds": 30
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -48,7 +48,7 @@
   "generated": {
     "lesson": {
       "title": "Positive and Negative Numbers",
-      "description": "Use positive and negative numbers to describe real situations such as temperature, money and floors below ground, and count forwards and backwards through zero on a number line.",
+      "description": "Ama marks positions above and below a chosen zero. A negative sign tells which side of zero a value belongs on.",
       "objectives": [
         "Explain what positive and negative numbers mean.",
         "Describe real-life situations with positive and negative values.",
@@ -57,9 +57,24 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b4_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama marks positions above and below a chosen zero. A negative sign tells which side of zero a value belongs on.</p>"
+          ]
+        },
+        {
           "heading": "What are negative numbers?",
           "paragraphs": [
             "<p>Numbers greater than zero are <strong>positive</strong>: 1, 2, 3, … Numbers less than zero are <strong>negative</strong>; we write them with a minus sign: −1, −2, −3, … Zero is neither positive nor negative.</p><p>Number line:</p><p>$-5 \\quad -4 \\quad -3 \\quad -2 \\quad -1 \\quad 0 \\quad 1 \\quad 2 \\quad 3 \\quad 4 \\quad 5$</p><p>Numbers get bigger as you move right and smaller as you move left. So $-1 > -4$, because −1 is to the right of −4.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>On a number line, −4 lies left of zero and +4 lies right. Their distances from zero match, but their positions differ.</p>",
+            "<p>Since −2 lies to the right of −5, −2 is greater. Use equal spaces and an agreed reference point rather than assume a larger written digit always means a greater signed value.</p>"
           ]
         },
         {
@@ -73,6 +88,13 @@
           "paragraphs": [
             "<p><strong>Counting forwards</strong> (adding 1 each time): −4, −3, −2, −1, 0, 1, 2, 3.</p><p><strong>Counting backwards</strong> (taking away 1 each time): 3, 2, 1, 0, −1, −2, −3, −4.</p><p>Steps of 2 backwards from 6: 6, 4, 2, 0, −2, −4, −6.</p>",
             "<p>Example: The temperature in a cold room was 2 °C. It fell by 5 degrees. Count back 5 from 2: 1, 0, −1, −2, −3. New temperature: −3 °C.</p><p>Example: A lift is on floor −2. It goes up 4 floors. Count on 4: −1, 0, 1, 2. It stops on floor 2.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b4_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>I can compare signed values on a number line. I will name the reference point and direction in a real-life model.</p>"
           ]
         }
       ],
@@ -99,11 +121,11 @@
         }
       ],
       "summary_points": [
-        "Positive numbers are above zero; negative numbers are below zero.",
-        "On a number line, right is bigger and left is smaller.",
-        "−1 is greater than −4.",
-        "Negative numbers describe cold temperatures, debts and floors below ground.",
-        "Count through zero carefully: 1, 0, −1, −2…"
+        "I will remember: Positive numbers are above zero. I will remember: negative numbers are below zero.",
+        "I will remember: On a number line, right is bigger and left is smaller.",
+        "I will remember: −1 is greater than −4.",
+        "I will remember: Negative numbers describe cold temperatures, debts and floors below ground.",
+        "I will count through zero carefully: 1, 0, −1, −2…."
       ],
       "exercises": [
         {
@@ -287,20 +309,17 @@
           "indicator_code": "B4.1.1.4.2"
         },
         {
-          "type": "theory",
-          "prompt": "(a) Give two real-life situations described by negative numbers and write a number for each. (b) Draw or write a number line from −6 to 6. (c) Count backwards in 3s from 9 until you pass −6.",
-          "options": [],
-          "answer": "(a) e.g. a freezer at −5 °C; owing GH₵20 → −20; a basement floor −1; a diver 10 m below sea level → −10. (b) −6, −5, −4, −3, −2, −1, 0, 1, 2, 3, 4, 5, 6. (c) 9, 6, 3, 0, −3, −6, −9.",
-          "explanation": "Correct situations, number line and counting earn full marks.",
-          "difficulty": "hard",
-          "keywords": [
-            "freezer",
-            "owe",
-            "−6",
-            "0",
-            "−3",
-            "−9"
+          "type": "multiple_choice",
+          "prompt": "Count backwards in 3s from 9. Which list is correct?",
+          "options": [
+            "9, 6, 3, 0, 3, 6",
+            "9, 6, 3, −1, −4, −7",
+            "9, 6, 3, 0, −3, −6",
+            "9, 6, 3, 0, −2, −5"
           ],
+          "answer": "9, 6, 3, 0, −3, −6",
+          "explanation": "Take away 3 each time. After 0 the numbers go below zero: −3, −6.",
+          "difficulty": "hard",
           "indicator_code": "B4.1.1.4.1"
         }
       ]
@@ -405,5 +424,12 @@
         "time_limit_seconds": 40
       }
     ]
+  },
+  "editorial": {
+    "school_story_version": 1,
+    "reviewed_class": "B4",
+    "learner_voice": "first_person",
+    "fact_check_sources": [],
+    "question_review": false
   }
 }

@@ -50,7 +50,7 @@
   "generated": {
     "lesson": {
       "title": "Visual Arts: Planning and Experimenting",
-      "description": "Before making an artwork, artists plan. Think about artworks you have seen in your community, develop your own ideas, try out tools and materials, and decide which ones to use.",
+      "description": "Ama wants to draw a market stall. Before making her final picture, she tries short lines, long lines and patches of colour on spare paper.",
       "objectives": [
         "Use what you have seen in the community to plan an artwork.",
         "Develop your own ideas for an artwork.",
@@ -58,9 +58,25 @@
       ],
       "chunks": [
         {
+          "editorial_section": "b1_story_opening",
+          "heading": "Let us begin",
+          "paragraphs": [
+            "<p>Ama wants to draw a market stall. Before making her final picture, she tries short lines, long lines and patches of colour on spare paper.</p>"
+          ]
+        },
+        {
           "heading": "Getting ideas",
           "paragraphs": [
             "<p>Think about artworks you saw: the patterns on kente, the shapes of clay pots, the pictures on a shop wall. Ask: <em>What do I like about them? What would I like to make?</em> Draw quick <strong>sketches</strong> of your ideas in a sketchbook.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_model",
+          "heading": "Let us work it out together",
+          "paragraphs": [
+            "<p>A plan helps us decide what to make and what we need. A trial helps us see what a material can do.</p>",
+            "<p>Try a light pencil line, then a darker one without pressing hard. Notice the difference.</p>",
+            "<p>Choose a material that suits your idea and is safe to use. A trial can change the plan.</p>"
           ]
         },
         {
@@ -73,6 +89,14 @@
           "heading": "Experimenting and deciding",
           "paragraphs": [
             "<p><strong>Experimenting</strong> means trying things out. Efua tried three ways of making a pattern: drawing with crayon, printing with a leaf, and sticking seeds. She liked the leaf prints best because they looked like adinkra stamps. She <strong>decided</strong>: 'I will make a leaf-print card with paint and paper.' Making a firm decision helps you start your work with confidence.</p>"
+          ]
+        },
+        {
+          "editorial_section": "b1_story_everyday",
+          "heading": "Try it in your day",
+          "paragraphs": [
+            "<p>Make a small practice picture before the main artwork. Say what you tried and what you will keep.</p>",
+            "<p>Trying something that does not work is useful information.</p>"
           ]
         }
       ],
@@ -265,20 +289,17 @@
           "indicator_code": "B1.1.2.2.4"
         },
         {
-          "type": "theory",
-          "prompt": "Plan an artwork: say what you will make, two materials and one tool you will use, and why.",
-          "options": [],
-          "answer": "E.g. I will make a collage of a farm. Materials: seeds and paper. Tool: scissors. I chose seeds because they show the crops in our village.",
-          "explanation": "Marks for idea, materials, tool and reason.",
-          "difficulty": "hard",
-          "keywords": [
-            "material",
-            "tool",
-            "paper",
-            "clay",
-            "seeds",
-            "because"
+          "type": "multiple_choice",
+          "prompt": "You want to make a collage of a farm. Which tool will help you cut paper?",
+          "options": [
+            "A spoon",
+            "A broom",
+            "A cup",
+            "Scissors"
           ],
+          "answer": "Scissors",
+          "explanation": "Scissors cut paper. Seeds and paper can be the materials.",
+          "difficulty": "hard",
           "indicator_code": "B1.1.2.2.4"
         }
       ]
@@ -365,5 +386,10 @@
         "time_limit_seconds": 20
       }
     ]
+  },
+  "editorial": {
+    "b1_story_version": 1,
+    "reviewed_class": "B1",
+    "fact_check_sources": []
   }
 }
