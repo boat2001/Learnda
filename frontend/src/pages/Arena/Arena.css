@@ -765,3 +765,8 @@
   .arena-grid__side { gap: var(--space-5); }
   .arena-cards { gap: var(--space-5); }
 }
+
+/* Large screens: all the round types fit on one row. */
+@media (min-width: 1500px) {
+  .arena-rounds { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+}

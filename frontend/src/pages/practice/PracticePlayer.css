@@ -1,0 +1,163 @@
+/* Practice in the lesson player's look (PracticeSession.jsx). The player's own
+   styles (LessonPlayer.css, LessonLevels.css) do most of the work; these are
+   the practice-only pieces: clock, rules, score dial and answer review. */
+
+.lp-hud--static { cursor: default; }
+
+/* Long quizzes and papers: more stitches on the trail, so smaller ones. */
+.lp-trail--dense .lp-trail__stitches { padding: 0 1px; }
+.lp-trail--dense .lp-trail__stitches button { width: 5px; }
+.lp-trail--dense .lp-trail__stitches button::after { left: 1px; }
+
+/* ---------- top bar ---------- */
+.pq-right .lp-tick { color: var(--ink-green); }
+.pq-right strong { background: var(--tint-green); color: var(--ink-green); }
+.pq-timer { font-variant-numeric: tabular-nums; }
+.pq-timer span { min-width: 3.2rem; text-align: center; }
+.pq-timer.is-low { border-color: var(--pen, #d93025); color: var(--pen, #d93025); animation: pq-tick 1s ease-in-out infinite; }
+.pq-timer.is-low svg { color: inherit; }
+@keyframes pq-tick { 50% { transform: scale(1.06); } }
+
+/* ---------- cover ---------- */
+.pq-rules {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pq-rules li {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.pq-rules li span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: .8rem;
+  background: var(--tone-tint);
+  font-size: 1.2rem;
+}
+
+/* ---------- typed answers ---------- */
+.pq-typed { display: grid; gap: .5rem; }
+.pq-typed__hint { margin: 0; font-weight: 700; color: var(--ink-soft); }
+.pq-answer--long { min-height: 9rem; resize: vertical; line-height: 1.5; font-size: 1.1rem; }
+.lp-answer.is-missed { border-color: var(--line-strong); background: var(--surface-sunken); }
+.lp-answer:read-only:focus { box-shadow: none; }
+
+.pq-skip { align-self: center; justify-self: auto; padding: .5rem .4rem; color: var(--ink-soft); }
+
+/* ---------- results ---------- */
+.pq-results { max-width: 46rem; margin-inline: auto; }
+.pq-results .fun-corner, .pq-review { width: 100%; }
+
+.pq-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  height: 11rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--tone) calc(var(--pq-p) * 1%), var(--surface-sunken) 0);
+  box-shadow: 0 5px 0 var(--line);
+  transition: --pq-p 1s ease-out;
+}
+@property --pq-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+.pq-dial.is-pass { background: conic-gradient(var(--brand-green) calc(var(--pq-p) * 1%), var(--surface-sunken) 0); }
+.pq-dial__face {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 8.4rem;
+  height: 8.4rem;
+  border-radius: 50%;
+  background: var(--paper, var(--surface));
+}
+.pq-dial__face strong { font-family: var(--font-family-heading); font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.pq-dial__face span { margin-top: .25rem; font-size: .8rem; font-weight: 800; color: var(--ink-faint); }
+.pq-dial.is-pass .pq-dial__face span { color: var(--ink-green); }
+
+.pq-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.pq-btn--soft { border: 2px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: 0 4px 0 var(--line); }
+.pq-btn--soft:hover { border-color: var(--tone); color: var(--ink); }
+
+/* ---------- answer review ---------- */
+.pq-review { display: grid; gap: .8rem; text-align: left; }
+.pq-review__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.pq-review__head h3 { margin: 0; font-family: var(--font-family-heading); font-size: 1.3rem; }
+.pq-review__filter { display: inline-flex; padding: .2rem; border: 2px solid var(--line); border-radius: 2rem; background: var(--surface); }
+.pq-review__filter button {
+  min-height: 2.2rem;
+  padding: 0 .9rem;
+  border: 0;
+  border-radius: 2rem;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 800;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.pq-review__filter button[aria-pressed="true"] { background: var(--tone); color: #fff; }
+.lp-phase--finish .pq-review__filter button[aria-pressed="true"] { color: var(--brand-navy); }
+.pq-review__all { margin: 0; font-weight: 800; color: var(--ink-green); }
+.pq-review__list { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.pq-review__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .8rem;
+  align-items: start;
+  padding: .9rem 1rem;
+  border: 2px solid var(--line);
+  border-left-width: 6px;
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.pq-review__item.is-right { border-left-color: var(--brand-green); }
+.pq-review__item.is-missed { border-left-color: var(--pen, #d93025); }
+.pq-review__num {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  font-weight: 900;
+  font-size: .9rem;
+}
+.pq-review__body { display: grid; gap: .35rem; min-width: 0; }
+.pq-review__q { margin: 0; font-weight: 800; line-height: 1.4; }
+.pq-review__line { margin: 0; display: flex; flex-wrap: wrap; gap: .2rem .5rem; align-items: baseline; color: var(--ink-soft); }
+.pq-review__line > span:first-child { font-size: .75rem; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); }
+.pq-review__line em { font-style: normal; color: var(--ink-faint); }
+.pq-review__line--answer { color: var(--ink-green); font-weight: 800; }
+.pq-review__why { margin: .15rem 0 0; padding: .5rem .7rem; border-radius: .7rem; background: var(--tint-amber); color: var(--ink); font-size: .92rem; line-height: 1.45; }
+.pq-review__mark { display: grid; padding-top: .1rem; }
+
+/* ---------- could not open ---------- */
+.pq-missing { justify-items: center; text-align: center; }
+
+/* ---------- classes ---------- */
+.lp--kg .pq-dial, .lp--primary .pq-dial { width: 12.5rem; height: 12.5rem; }
+.lp--kg .pq-dial__face, .lp--primary .pq-dial__face { width: 9.6rem; height: 9.6rem; }
+.lp--primary .pq-review__item, .lp--kg .pq-review__item { border-radius: 1.3rem; }
+.lp--primary .pq-rules li span { border-radius: 50%; }
+
+@media (max-width: 640px) {
+  .pq-dial { width: 9.5rem; height: 9.5rem; }
+  .pq-dial__face { width: 7.2rem; height: 7.2rem; }
+  .pq-dial__face strong { font-size: 2.2rem; }
+  .pq-review__item { padding: .8rem; gap: .6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-timer.is-low { animation: none; }
+  .pq-dial { transition: none; }
+}

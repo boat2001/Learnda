@@ -36,9 +36,11 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  max-width: var(--container-max);
+  /* The cap applies to the content itself, so banners capped at
+     --container-max line up with the page edges. */
+  max-width: calc(var(--container-max) + 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: var(--space-5) var(--space-5) var(--space-6);
+  padding: var(--space-5) var(--page-gutter) var(--space-6);
   /* At least one screen tall, so the footer starts at the bottom. */
   min-height: calc(100svh - var(--header-height));
   min-width: 0;
@@ -80,14 +82,15 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 1024px) {
-  .content-wrapper { padding: var(--space-4) var(--space-4) var(--space-6); }
+  :root { --page-gutter: var(--space-4); }
+  .content-wrapper { padding: var(--space-4) var(--page-gutter) var(--space-6); }
 }
 
 @media (max-width: 768px) {
   .app-content.sidebar-open,
   .app-content.sidebar-collapsed { margin-left: 0; }
 
-  .content-wrapper { padding: var(--space-4) var(--space-4) var(--space-5); }
+  .content-wrapper { padding: var(--space-4) var(--page-gutter) var(--space-5); }
 }
 
 @media print {

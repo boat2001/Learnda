@@ -69,6 +69,10 @@ export function describeLessonStep(step) {
         assessment: true,
       };
     }
+    case 'play': {
+      const puzzles = (step.puzzles || []).map((p) => `${p.spec?.left} = ${p.spec?.right}`).join('; ');
+      return { stepKind: 'hands-on balance-scale puzzle (the learner keeps the scale level to find x; guide them, do not give x away)', stepText: [step.title, puzzles].filter(Boolean).join('\n'), assessment: true };
+    }
     case 'words':
       return { stepKind: 'key words', stepText: (step.terms || []).map((t) => `${t.term}: ${t.meaning}`).join('\n'), assessment: false };
     case 'recap':

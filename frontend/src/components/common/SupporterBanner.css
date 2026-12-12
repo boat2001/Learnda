@@ -2,7 +2,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  max-width: var(--container-max);
+  /* Same edges as the page content below it. */
+  max-width: min(var(--container-max), calc(100% - 2 * var(--page-gutter)));
   margin: var(--space-3) auto 0;
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border-radius: var(--radius-lg);

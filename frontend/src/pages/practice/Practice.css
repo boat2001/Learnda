@@ -50,6 +50,13 @@
 
 @keyframes practice-shimmer { to { background-position: -200% 0; } }
 
+/* Large screens: add columns instead of stretching the tiles. */
+@media (min-width: 1500px) {
+  .practice-list--playful { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .practice-list--visual { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); }
+  .practice-list--structured { grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); }
+}
+
 @media (max-width: 960px) {
   .practice-list--visual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .practice-list--playful { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -60,22 +67,140 @@
   .practice-list--playful { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 }
 
-.practice-detail { display: grid; gap: 1rem; min-width: 0; }
-.practice-detail__back { display: inline-flex; align-items: center; gap: 0.4rem; justify-self: start; font-weight: 700; font-size: 0.9rem; }
-.practice-detail__tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.practice-detail__tabs button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.85rem; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--ink-soft); font-weight: 700; }
-.practice-detail__tabs button[aria-selected='true'] { background: var(--tint-amber); color: var(--ink-amber); border-color: var(--brand-amber); }
-.practice-detail__tabs span { border-radius: var(--radius-full); padding: 0.05rem 0.45rem; background: var(--surface); font-size: 0.8rem; }
-.practice-detail__sets { display: grid; gap: 0.85rem; }
-.practice-set { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
-.practice-set > div { min-width: 0; }
-.practice-set h2 { margin: 0; font-size: 1.1rem; line-height: 1.4; overflow-wrap: anywhere; }
-.practice-set p { margin: 0.35rem 0; color: var(--ink-soft); font-size: 0.9rem; }
-.practice-set span, .practice-detail__note { color: var(--ink-soft); font-size: 0.85rem; }
-.practice-set .btn { flex: none; min-height: 44px; font-size: 0.9rem; }
-.practice-detail .practice-empty { padding: 1.5rem 1rem; gap: 0.75rem; }
-.practice-detail .practice-empty h2 { font-size: 1.2rem; }
-@media (max-width: 600px) { .practice-set { align-items: stretch; flex-direction: column; } .practice-set .btn { align-self: flex-start; } }
+/* ---------- one subject's practice (PracticeDetail.jsx) ----------
+   The hero, back link and notes come from the Learn subject page
+   (SubjectPage.css), so the two pages match. */
+.practice-detail__lead { margin: .2rem 0 0; color: var(--ink-soft); font-weight: 600; }
+
+.practice-detail__switch {
+  display: inline-flex;
+  justify-self: start;
+  gap: .25rem;
+  padding: .3rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+}
+.practice-detail__switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.practice-detail__switch button[aria-selected='true'] { background: var(--subject); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--subject) 60%, #000); }
+.practice-detail__switch span { min-width: 1.5rem; padding: .05rem .45rem; border-radius: var(--radius-full); background: var(--surface-sunken); color: var(--ink-soft); font-size: .78rem; text-align: center; }
+.practice-detail__switch button[aria-selected='true'] span { background: rgba(255, 255, 255, .25); color: #fff; }
+
+.practice-detail__terms { display: flex; flex-wrap: wrap; gap: .45rem; }
+.practice-detail__terms button {
+  min-height: 2.3rem;
+  padding: 0 .95rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.practice-detail__terms button[aria-pressed='true'] { border-color: var(--subject); background: var(--subject-tint); color: var(--subject-ink); }
+
+.practice-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: var(--space-2) 0 0;
+  list-style: none;
+}
+.practice-card { position: relative; display: flex; }
+.practice-card__button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--line);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+.practice-card__button:hover { border-color: var(--subject); color: var(--ink); }
+.practice-card__button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+.practice-card.is-next .practice-card__button { border-color: var(--subject); box-shadow: 0 4px 0 var(--subject); }
+.practice-card__button.is-empty { opacity: .7; }
+
+.practice-card__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius-full);
+  border: 3px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-weight: 900;
+}
+.practice-card.is-next .practice-card__num { border-color: var(--subject); background: var(--subject-tint); color: var(--subject-ink); }
+.practice-card.is-passed .practice-card__num { border-color: var(--brand-amber); background: var(--tint-amber); font-size: 1.3rem; }
+
+.practice-card__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.practice-card__strand { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .72rem; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; color: var(--subject-ink); }
+.practice-card__title { font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.practice-card__meta { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: .8rem; font-weight: 700; color: var(--ink-faint); }
+
+.practice-card__go { flex: none; font-size: 1.8rem; color: var(--ink-faint); }
+.practice-card.is-next .practice-card__go { color: var(--subject); }
+.practice-card__score {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  min-width: 3.6rem;
+  padding: .3rem .5rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  line-height: 1.1;
+}
+.practice-card__score strong { font-size: 1.05rem; font-weight: 900; }
+.practice-card__score small { font-size: .7rem; font-weight: 800; color: var(--ink-faint); }
+.practice-card__score.is-pass { background: var(--tint-green); color: var(--ink-green); }
+.practice-card__lock { flex: none; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: var(--radius-full); background: var(--tint-amber); color: var(--ink-amber); font-size: .78rem; font-weight: 800; white-space: nowrap; }
+
+.practice-detail__note { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+
+/* KG and Primary: bigger, rounder, bouncier cards. */
+.practice-detail--young .practice-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.practice-detail--young .practice-card__button { flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-2xl); }
+.practice-detail--young .practice-card__button:hover { transform: rotate(-1deg) translateY(-2px); }
+.practice-detail--young .practice-card__num { width: 3rem; height: 3rem; font-size: 1.2rem; }
+.practice-detail--young .practice-card__title { font-size: 1.1rem; }
+.practice-detail--young .practice-card__score,
+.practice-detail--young .practice-card__go,
+.practice-detail--young .practice-card__lock { position: absolute; top: var(--space-4); right: var(--space-4); }
+.practice-detail--young .practice-card__strand { white-space: normal; }
+
+@media (max-width: 600px) {
+  .practice-detail__switch { justify-self: stretch; }
+  .practice-detail__switch button { flex: 1; justify-content: center; padding: 0 .6rem; }
+  .practice-card__button { padding: var(--space-3); }
+}
 
 /* Weekly past-paper allowance (Free Learners) or the guest's free paper. */
 .practice-allowance {

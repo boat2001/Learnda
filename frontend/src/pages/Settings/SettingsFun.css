@@ -865,3 +865,39 @@ button.st-power--slim .st-power__step {
   }
   button.st-power--slim .st-power__step { font-size: 0.8rem; }
 }
+
+/* ═══════════════ Large screens ═══════════════
+   The tabs become a rail on the left, and the section's cards sit two
+   to a row beside it, instead of one narrow column in the middle. */
+@media (min-width: 1500px) {
+  .st-page:has(> .st-tabs) {
+    max-width: 84rem;
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .st-page > .st-hero { grid-column: 1 / -1; }
+  .st-page > .st-tabs {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+  .st-page > .st-tabs .st-tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+  .st-page > .st-tabs .st-tab__emoji { font-size: 1.5rem; }
+  .st-page > .st-tabs .st-tab__label { text-align: left; }
+
+  .st-body > .st-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+    align-items: start;
+  }
+  /* Headings, notes and anything that is not a card keep the full width. */
+  .st-body > .st-panel > :not(.st-card) { grid-column: 1 / -1; }
+}

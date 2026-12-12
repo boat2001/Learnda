@@ -43,7 +43,7 @@ export default function BadgeUnlockModal({ badge, onClose }) {
 
   return (
     <>
-      <ConfettiOverlay active={confettiActive} mode="burst" onDone={() => setConfettiActive(false)} />
+      <ConfettiOverlay active={confettiActive} mode="cannons" emojis={['🏅', '⭐', '🎉']} onDone={() => setConfettiActive(false)} />
       <div
         className={`badge-backdrop ${visible ? 'badge-backdrop--visible' : ''}`}
         onClick={handleClose}

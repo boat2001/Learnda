@@ -185,8 +185,14 @@
   --sidebar-width: 15rem;
   --sidebar-width-collapsed: 5.5rem;
   --bottom-nav-height: 4.5rem;
-  --container-max: 70rem;
+  /* Widest the page content gets. Smaller screens are limited by the space
+     itself, so this only bites on large monitors. */
+  --container-max: 100rem;
   --container-padding: 1rem;
+  /* Space between the page content and the edges of the content area.
+     It grows a little on wide screens; Layout.css narrows it on tablets
+     and phones. */
+  --page-gutter: clamp(1.5rem, 2.5vw, 3rem);
 
   /* ===== COMPONENTS ===== */
   --button-height: 3rem;

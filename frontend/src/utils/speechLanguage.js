@@ -19,6 +19,16 @@ const ENGLISH_WORDS = new Set((
 
 export const hasAkanLetters = (text) => AKAN_LETTERS.test(text);
 
+// Twi cheers spelt without ɛ or ɔ, so the letter test misses them ("Ayekoo!").
+const TWI_CHEERS = new Set('ayekoo ayeekoo ayekoo-o mmo mo medaase akwaaba ampa yiye'.split(' '));
+
+/** True when a short line is Twi: Akan letters, or made only of Twi cheers. */
+export function isTwiLine(text) {
+  if (hasAkanLetters(text)) return true;
+  const words = String(text || '').toLowerCase().match(/[\p{L}'-]+/gu) || [];
+  return words.length > 0 && words.every((w) => TWI_CHEERS.has(w));
+}
+
 function englishShare(text) {
   const words = text.toLowerCase().match(/[a-z']+/g) || [];
   if (!words.length) return 0;
@@ -104,7 +114,7 @@ export function textItems(text) {
     .map((s) => s.trim())
     .filter((s) => /[\p{L}\p{N}]/u.test(s))
     .reduce((items, sentence) => {
-      const lang = hasAkanLetters(sentence) ? 'twi' : 'en';
+      const lang = isTwiLine(sentence) ? 'twi' : 'en';
       const last = items[items.length - 1];
       if (last && last.lang === lang) last.text += ` ${sentence}`;
       else items.push({ text: sentence, lang });

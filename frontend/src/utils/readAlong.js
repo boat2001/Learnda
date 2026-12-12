@@ -19,16 +19,37 @@ export function readingBlocks(root) {
   return leaves.length ? leaves : [root];
 }
 
-/** One block's words: [{ start, end, node, from, to }] and its spoken text. */
+/**
+ * One block's words: [{ start, end, node, from, to }] and its spoken text.
+ * An element with data-say (an answer's "A" badge) is read as those words,
+ * even when it is hidden from screen readers, and lights up as a whole.
+ */
 function mapBlock(block) {
-  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
-    acceptNode: (node) => (node.parentElement?.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+    acceptNode: (node) => {
+      if (node.nodeType === 1) {
+        if (node.hasAttribute('data-say')) return NodeFilter.FILTER_ACCEPT;
+        return node.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+      }
+      if (node.parentElement?.closest('[data-say]')) return NodeFilter.FILTER_REJECT;
+      return node.parentElement?.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    },
   });
   const words = [];
   let text = '';
   let glued = false; // the last node ended mid-word, so the next may continue it
   while (walker.nextNode()) {
     const node = walker.currentNode;
+    if (node.nodeType === 1) {
+      (node.getAttribute('data-say').match(/\S+/g) || []).forEach((word) => {
+        if (text) text += ' ';
+        const start = text.length;
+        text += word;
+        words.push({ start, end: text.length, node, from: 0, to: node.childNodes.length });
+      });
+      glued = false;
+      continue;
+    }
     const value = node.nodeValue || '';
     const pattern = /\S+/g;
     let match;
@@ -48,9 +69,11 @@ function mapBlock(block) {
 export function buildReadAlong(blocks) {
   const mapped = blocks.map((block) => ({ block, ...mapBlock(block) })).filter((b) => b.text);
   let marked = null;
+  let said = null;
 
   const clear = () => {
     if (hasHighlights()) { CSS.highlights.delete('read-along'); CSS.highlights.delete('read-along-line'); }
+    if (said) { said.classList.remove('is-said'); said = null; }
     if (marked) { marked.classList.remove('is-reading'); marked = null; }
   };
 
@@ -73,6 +96,9 @@ export function buildReadAlong(blocks) {
     while (first > 0 && line.words[first - 1].end === line.words[first].start) first -= 1;
     while (last < line.words.length - 1 && line.words[last + 1].start === line.words[last].end) last += 1;
     const pieces = line.words.slice(first, last + 1);
+    // A data-say badge ("A") lights up whole while it is being said.
+    const badge = pieces[0].node.nodeType === 1 ? pieces[0].node : null;
+    if (badge !== said) { said?.classList.remove('is-said'); said = badge; said?.classList.add('is-said'); }
     try {
       const ranges = pieces.map((w) => {
         const range = document.createRange();

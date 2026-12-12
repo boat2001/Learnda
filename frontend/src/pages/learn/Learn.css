@@ -55,6 +55,13 @@
 
 @keyframes learn-shimmer { to { background-position: -200% 0; } }
 
+/* Large screens: add columns instead of stretching the tiles. */
+@media (min-width: 1500px) {
+  .subject-grid--playful { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .subject-grid--visual { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); }
+  .subject-grid--structured { grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); }
+}
+
 @media (max-width: 960px) {
   .subject-grid--visual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .subject-grid--playful { grid-template-columns: repeat(3, minmax(0, 1fr)); }

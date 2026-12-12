@@ -22,12 +22,10 @@ const LINES = {
     halfway: [line('Halfway there! Buzz buzz, keep going!')],
     checkFirst: [line('Question time! Tap “Read to me” and I’ll read it with you.')],
     check: [line('Here’s another one. I believe in you!'), line('Take your time. You can do it!')],
+    play: [line('Puzzle time! Tap the stones and keep the scale level.'), line('Let’s play! Can you keep it balanced?')],
     checkChoice: [line('Ready? Pick the answer you think is right.')],
     checkTrueFalse: [line('True or false? You decide!')],
     checkTyped: [line('Type your answer in the box. You can do it!')],
-    right: [line('Yay! You got it!'), line('Woohoo! Well done!'), line('Super! That’s right!'), line('Ayekoo! You are so clever!')],
-    rightSecond: [line('Yes! You kept trying and you got it!'), line('See? Trying again works!')],
-    streak: [line('Three in a row! You’re on fire!'), line('Wow, so many right! You’re a star!')],
     retry: [line('Oops! That’s okay. Try another one!'), line('Almost! Have one more go.')],
     missed: [line('That’s okay! Now you know the answer. That’s learning!'), line('Don’t give up! Every mistake helps you grow.')],
     words: [line('Let’s play with the key words!')],
@@ -38,6 +36,14 @@ const LINES = {
     idleCheck: [line('Not sure? Peek at the reading. It’s just below!')],
     idleLong: [line('I miss you! Let’s keep going together.')],
     poke: [line('Buzz! I’m right here with you.'), line('You’re doing so well!'), line('Learning is fun with you!'), line('Hee hee, that tickles!')],
+    // Practice: one go at each question, then a score.
+    practiceStart: [
+      (n) => withName(n, 'Hello', 'Quiz time! Read each question, then pick your answer. I’ll cheer you on!'),
+      (n) => withName(n, 'Hi', 'Let’s see what you know. Take your time with each one!'),
+    ],
+    practiceFinish: [(n) => line(n ? `All done, ${n}! Let’s see your score! 🎉` : 'All done! Let’s see your score! 🎉', 'All done! Let’s see your score!')],
+    practiceIdleCheck: [line('Not sure? Read it again slowly. Tap “Read to me” if you like.')],
+    practiceHalfway: [line('Halfway there! Buzz buzz, keep going!')],
   },
   older: {
     start: [
@@ -50,12 +56,10 @@ const LINES = {
     halfway: [line('Halfway through. Keep that focus!')],
     checkFirst: [line('Time to test yourself. No rush. Tap “Read to me” to hear it.')],
     check: [line('Next question. You’ve got this.'), line('No rush. Think it through.')],
+    play: [line('Hands-on time. Keep the scale level and the answer falls out.'), line('Your turn to try it. Whatever you take from one side, take from the other.')],
     checkChoice: [line('Read it carefully, then pick.')],
     checkTrueFalse: [line('True or false. Trust your thinking.')],
     checkTyped: [line('Type your answer. Check your spelling before you press Check.')],
-    right: [line('Spot on!'), line('Correct. Well thought out!'), line('Nailed it!'), line('Sharp work!')],
-    rightSecond: [line('Got there! That’s how you learn.'), line('Second try, still a win.')],
-    streak: [line('Three in a row. You’re in the zone!'), line('That’s a streak. Keep it going!')],
     retry: [line('Not that one. Have another look.'), line('Close. Rethink it and try again.')],
     missed: [line('Now you know it. That counts.'), line('Mistakes are part of learning. Never give up!')],
     words: [line('Key words now. Lock them in.')],
@@ -66,6 +70,13 @@ const LINES = {
     idleCheck: [line('Stuck? Peek at the reading below the answers.')],
     idleLong: [line('Don’t stop now. You’re closer than you think!')],
     poke: [line('I’m here with you.'), line('You’re doing really well.'), line('One step at a time.'), line('Keep going, you’ve got this!')],
+    practiceStart: [
+      (n) => withName(n, 'Hey', 'One go at each question, and you see the answer straight away.'),
+      (n) => withName(n, 'Hi', 'Let’s see what you know. Read each one carefully.'),
+    ],
+    practiceFinish: [(n) => line(n ? `Done, ${n}! Let’s see how you did. 🎉` : 'Done! Let’s see how you did. 🎉', 'Done! Let’s see how you did.')],
+    practiceIdleCheck: [line('Stuck? Rule out the answers you know are wrong.')],
+    practiceHalfway: [line('Halfway through. Keep that focus!')],
   },
 };
 

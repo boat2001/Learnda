@@ -1,69 +1,171 @@
+// A topic quiz or practice paper, in the lesson player's look and feel.
+// One go at each question with the answer shown straight away; papers run
+// against the clock (quizzes do not). The Bee rides the progress trail, the
+// score saves like before, and the end has the same "How was it?" corner as
+// lessons. Wording and size follow the class (KG/Primary vs JHS/SHS).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import ScoreRing from './ScoreRing';
-import {
-  safeText, playPracticeCompletionTone,
-  firstText, normalizeText, getUserRankFromEntries,
-  getPracticePillLabel, getPracticeActionLabel,
-  getBackTarget, getQuestionState, buildPersistencePayload,
-  PRACTICE_DISCUSSION_PREFIX,
-} from './practiceSessionHelpers';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import {
-  FiAlertTriangle,
-  FiArrowLeft,
-  FiCheckCircle,
-  FiChevronLeft,
-  FiChevronRight,
-  FiFlag,
-  FiHeart,
-  FiMessageSquare,
-  FiMoon,
-  FiRefreshCw,
-  FiShare2,
-  FiSun,
-  FiTrendingUp,
-  FiUsers,
-  FiX,
-  FiXCircle,
-} from 'react-icons/fi';
-import DiscussionPanel, { getUserKey, saveStoredJson, createEmptyDiscussionBoards, normalizeDiscussionBucket } from '../../components/discussion/DiscussionPanel';
-import ShareToCommunityModal from '../../components/community/ShareToCommunityModal';
-import ProgressLeaderboardDrawer from '../ProgressLeaderboardDrawer';
-import { useContent } from '../../hooks/useContent';
-import { formatOrdinalRank } from '../../utils/formatOrdinalRank';
-import usePageTitle from '../../hooks/usePageTitle';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { FiArrowLeft, FiChevronDown, FiFlag, FiHeadphones, FiLogOut, FiMenu, FiMoon, FiSquare, FiSun, FiVolume2, FiVolumeX, FiClock } from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth';
-import { canGuestOpenPaper, markGuestPaperOpened, recordGuestCompletion } from '../../utils/guestProgress';
-import ContributionWallPanel, { isContributionRequired } from '../../components/subscription/ContributionWallPanel';
+import usePageTitle from '../../hooks/usePageTitle';
 import { useSubscription } from '../../hooks/useSubscription';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import { useGamification } from '../../hooks/useGamification';
-import CoursePageSkeleton from '../../components/common/CoursePageSkeleton';
+import { getClassLabel } from '../../constants/education';
+import { canGuestOpenPaper, markGuestPaperOpened, recordGuestCompletion } from '../../utils/guestProgress';
+import ContributionWallPanel, { isContributionRequired } from '../../components/subscription/ContributionWallPanel';
 import UpgradePrompt from '../../components/subscription/UpgradePrompt';
 import ConfettiOverlay from '../../components/gamification/ConfettiOverlay';
-import ShareToStudyGroupModal from '../../components/studyGroups/ShareToStudyGroupModal';
-import contentService from '../../services/contentService';
-import { evaluateExercise, formatDurationLabel } from '../../utils/lessonAssessment';
-import {
-  getStoredThemePreference,
-  resolveThemePreference,
-  saveThemePreference,
-  subscribeToSystemThemeChange,
-} from '../../utils/theme';
-import { playUiSound } from '../../utils/uiSounds';
-import {
-  PRACTICE_PASS_PERCENT,
-  buildPracticeQuestions,
-  evaluatePracticeSubmission,
-  getPracticeTimerSeconds,
-} from '../../utils/practiceSession';
-import { stripPracticeCourseTitleSuffix } from '../../utils/practiceCourseTitle';
-import { findSamplePracticeById } from '../../utils/samplePracticePapers';
-import { FEATURE_FLAGS } from '../../config/featureFlags';
 import MathText from '../../components/common/MathText';
-import '../learn/LessonViewer.css';
-import './PracticeSession.css';
+import contentService from '../../services/contentService';
+import { PRACTICE_PASS_PERCENT, buildPracticeQuestions, getPracticeTimerSeconds } from '../../utils/practiceSession';
+import { findSamplePracticeById } from '../../utils/samplePracticePapers';
+import { getStoredThemePreference, resolveThemePreference, saveThemePreference } from '../../utils/theme';
+import { getUiSoundsEnabled, playUiSound, setUiSoundsEnabledLocal } from '../../utils/uiSounds';
+import { lessonLevel } from '../learn/player/buildLessonSteps';
+import { Bee, ProgressTrail, RedCross, RedTick, Stamp, Tally } from '../learn/player/marks';
+import { CountUp } from '../learn/player/SchoolPages';
+import { praiseFor } from '../learn/player/praise';
+import useBeeBuddy from '../learn/player/useBeeBuddy';
+import { canSpeak, stopSpeaking } from '../learn/player/speech';
+import { FunCorner, FunMenuItems, useFunExtras } from '../learn/player/FunExtras';
+import { describeLessonStep, useBeePageContext } from '../../components/bee/beeContext';
+import PracticeQuestion from './PracticeQuestion';
+import { practiceTitle } from './practiceTitle';
+import { buildPersistencePayload, getBackTarget } from './practiceSessionHelpers';
+import '../learn/player/LessonPlayer.css';
+import '../learn/player/LessonLevels.css';
+import './PracticePlayer.css';
 
+const CHEER_EMOJI = ['🎉', '🌟', '🙌', '🥳', '🔥', '💪'];
+const CONFETTI = 10;
+
+
+const clock = (seconds) => {
+  const s = Math.max(0, Math.round(seconds));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const pad = (n) => String(n).padStart(2, '0');
+  return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
+};
+
+const minutesLabel = (seconds) => {
+  const m = Math.max(1, Math.round(seconds / 60));
+  return m === 1 ? '1 min' : `${m} min`;
+};
+
+function stampFor(summary) {
+  if (summary.timedOut) return 'TIME UP';
+  if (summary.percentScore >= 90) return 'EXCELLENT';
+  if (summary.percentScore >= 80) return 'VERY GOOD';
+  if (summary.percentScore >= PRACTICE_PASS_PERCENT) return 'PASSED';
+  if (summary.percentScore >= 50) return 'GOOD TRY';
+  return 'KEEP GOING';
+}
+
+/** The longest run of right answers, in question order. */
+function bestRun(questions, answers) {
+  let best = 0;
+  let run = 0;
+  questions.forEach((q) => {
+    if (answers[q.id]?.correct) { run += 1; best = Math.max(best, run); } else run = 0;
+  });
+  return best;
+}
+
+/** Right answers in a row, counting back from question `at`. */
+function runEndingAt(questions, answers, at) {
+  let run = 0;
+  for (let i = at; i >= 0; i -= 1) {
+    if (answers[questions[i].id]?.correct) run += 1; else break;
+  }
+  return run;
+}
+
+/** What the bottom bar says once a question is answered. */
+function PracticeVerdict({ question, outcome, number, kid }) {
+  const { exercise } = question;
+  const right = outcome.correct;
+  const emoji = right ? CHEER_EMOJI[(number + exercise.prompt.length) % CHEER_EMOJI.length] : '💡';
+  const answer = exercise.correctAnswer || outcome.result?.expectedAnswer || '';
+  let title;
+  if (right) title = praiseFor({ number, exercise }, 1);
+  else if (exercise.type === 'theory') title = answer ? <>A good answer says: <MathText text={answer} /></> : (kid ? 'Nice try!' : 'Not quite.');
+  else title = answer ? <>The answer is <MathText text={answer} /></> : (kid ? 'Nice try!' : 'Not quite.');
+  const note = exercise.explanation || outcome.result?.explanation || '';
+  return (
+    <div className={`lp-verdict lp-verdict--${right ? 'right' : 'missed'}`}>
+      <span className="lp-verdict__burst" aria-hidden="true">
+        <span className="lp-verdict__emoji">{emoji}</span>
+        {right && Array.from({ length: CONFETTI }, (_, i) => <i key={i} style={{ '--i': i }} />)}
+      </span>
+      <div className="lp-verdict__text">
+        <strong><span>{title}</span></strong>
+        {note && <p><MathText text={note} /></p>}
+      </div>
+    </div>
+  );
+}
+
+/** The score as a ring that fills up. */
+function ScoreDial({ percent, passed }) {
+  const [shown, setShown] = useState(0);
+  useEffect(() => { const t = window.setTimeout(() => setShown(percent), 120); return () => window.clearTimeout(t); }, [percent]);
+  return (
+    <div className={`pq-dial${passed ? ' is-pass' : ''}`} style={{ '--pq-p': shown }} role="img" aria-label={`${percent} percent`}>
+      <div className="pq-dial__face">
+        <strong><CountUp to={percent} />%</strong>
+        <span>{passed ? 'passed' : `${PRACTICE_PASS_PERCENT}% to pass`}</span>
+      </div>
+    </div>
+  );
+}
+
+function AnswerReview({ summary, kid }) {
+  const missed = summary.evaluations.filter((e) => !e.result.correct);
+  const [onlyMissed, setOnlyMissed] = useState(missed.length > 0);
+  const list = onlyMissed ? missed : summary.evaluations;
+  return (
+    <section className="pq-review" aria-labelledby="pq-review-title">
+      <div className="pq-review__head">
+        <h3 id="pq-review-title">{kid ? 'Look at your answers' : 'Check your answers'}</h3>
+        {missed.length > 0 && missed.length < summary.evaluations.length && (
+          <div className="pq-review__filter" role="group" aria-label="Which answers to show">
+            <button type="button" aria-pressed={onlyMissed} onClick={() => setOnlyMissed(true)}>To learn ({missed.length})</button>
+            <button type="button" aria-pressed={!onlyMissed} onClick={() => setOnlyMissed(false)}>All ({summary.evaluations.length})</button>
+          </div>
+        )}
+      </div>
+      {!missed.length && <p className="pq-review__all">{kid ? 'Every single one right! 🏆' : 'Every answer right. 🏆'}</p>}
+      <ol className="pq-review__list">
+        {list.map((e) => {
+          const n = summary.evaluations.indexOf(e) + 1;
+          const right = e.result.correct;
+          const answer = e.exercise.correctAnswer || e.result.expectedAnswer;
+          return (
+            <li key={e.id} className={`pq-review__item ${right ? 'is-right' : 'is-missed'}`}>
+              <span className="pq-review__num">{n}</span>
+              <div className="pq-review__body">
+                <MathText as="p" className="pq-review__q" text={e.exercise.prompt} />
+                <p className="pq-review__line">
+                  <span>{kid ? 'You said' : 'Your answer'}</span>
+                  {String(e.response || '').trim() ? <MathText text={e.response} /> : <em>{e.result.missing ? 'Not answered' : 'Blank'}</em>}
+                </p>
+                {!right && answer && (
+                  <p className="pq-review__line pq-review__line--answer">
+                    <span>{e.exercise.type === 'theory' ? 'Key points' : 'Answer'}</span>
+                    <MathText text={answer} />
+                  </p>
+                )}
+                {e.exercise.explanation && <MathText as="p" className="pq-review__why" text={`💡 ${e.exercise.explanation}`} />}
+              </div>
+              <span className="pq-review__mark">{right ? <RedTick size={30} /> : <RedCross size={24} />}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
 
 export default function PracticeSession() {
   const { practiceId } = useParams();
@@ -72,15 +174,6 @@ export default function PracticeSession() {
   const { user } = useAuth();
   const { hasFeature } = useSubscription();
   const { trackEvent } = useAnalytics();
-  const {
-    xp,
-    leaderboard,
-    leaderboardRank,
-    loading: gamificationLoading,
-    refreshLeaderboard,
-    getUserRank,
-  } = useGamification();
-  const { likeContent } = useContent();
 
   const seededPractice = location.state?.practiceItem || null;
   const matchedSamplePractice = useMemo(() => findSamplePracticeById(practiceId), [practiceId]);
@@ -88,271 +181,106 @@ export default function PracticeSession() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [paywall, setPaywall] = useState(null); // { reason, allowance } when a plan or account is needed
-  const [phase, setPhase] = useState('intro');
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [responses, setResponses] = useState({});
-  const [submissionError, setSubmissionError] = useState('');
-  const [attemptSummary, setAttemptSummary] = useState(null);
-  const [remainingSeconds, setRemainingSeconds] = useState(0);
-  const [themePreference, setThemePreference] = useState(getStoredThemePreference);
-  const [practiceTheme, setPracticeTheme] = useState(() => resolveThemePreference(getStoredThemePreference()));
-  const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
-  const [studyGroupShareOpen, setStudyGroupShareOpen] = useState(false);
-  const [communityShareOpen, setCommunityShareOpen] = useState(false);
-  const [isMobileRailOpen, setIsMobileRailOpen] = useState(false);
-  const [shareSubmenuOpen, setShareSubmenuOpen] = useState(false);
-  const [celebrationMode, setCelebrationMode] = useState(null);
-  const [likeState, setLikeState] = useState({ liked: false, count: 0, pending: false });
-  const [discussionModal, setDiscussionModal] = useState('');
-  const [practiceDiscussionBoard, setPracticeDiscussionBoard] = useState(createEmptyDiscussionBoards);
-  const [discussionDraft, setDiscussionDraft] = useState('');
-  const [discussionComposerType, setDiscussionComposerType] = useState('comment');
-  const [discussionReplyDrafts, setDiscussionReplyDrafts] = useState({});
-  const [discussionActiveReply, setDiscussionActiveReply] = useState('');
-  const [questionEvals, setQuestionEvals] = useState({});
+  const [phase, setPhase] = useState('intro'); // intro | active | done
+  const [at, setAt] = useState(0);
+  const [furthest, setFurthest] = useState(0);
+  const [answers, setAnswers] = useState({}); // question id -> { response, result, correct }
+  const [summary, setSummary] = useState(null);
+  const [remaining, setRemaining] = useState(0);
+  const [answerReady, setAnswerReady] = useState(false);
+  const [readingAloud, setReadingAloud] = useState(false);
+  const [soundOn, setSoundOn] = useState(getUiSoundsEnabled);
+  const [theme, setTheme] = useState(() => resolveThemePreference(getStoredThemePreference()));
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [cheer, setCheer] = useState(null);
+  const [party, setParty] = useState(null);
+  const celebrate = useCallback((mode, emojis) => setParty({ mode, emojis, key: Date.now() }), []);
 
-  const timerRef = useRef(null);
   const startedAtRef = useRef(null);
   const submittingRef = useRef(false);
-  const audioContextRef = useRef(null);
-  const questionNavRef = useRef(null);
+  const listenRef = useRef(null);
+  const menuRef = useRef(null);
+  const topRef = useRef(null);
 
-  usePageTitle(practice?.title || 'Practice Session');
-
-  const practiceQuestions = useMemo(() => buildPracticeQuestions(practice || {}), [practice]);
-  const timerDurationSeconds = useMemo(
-    () => getPracticeTimerSeconds(practice || {}, practiceQuestions),
-    [practice, practiceQuestions]
-  );
-  const evaluationMap = useMemo(() => {
-    const entries = attemptSummary?.evaluations || [];
-    return entries.reduce((accumulator, entry) => {
-      accumulator[entry.id] = entry;
-      return accumulator;
-    }, {});
-  }, [attemptSummary]);
-  const practicePillLabel = useMemo(() => getPracticePillLabel(practice), [practice]);
-  const practiceActionLabel = useMemo(() => getPracticeActionLabel(practice), [practice]);
-  const courseName = stripPracticeCourseTitleSuffix(
-    firstText(
-      location.state?.course?.title,
-      practice?.course?.title,
-      practice?.course_title,
-      practice?.course,
-      practice?.metadata?.course_title,
-      practice?.metadata?.source_title,
-    ) || 'Practice Session',
-  );
-  const studyGroupSharePayload = useMemo(() => {
-    if (!practice) return null;
-    const path =
-      typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : '';
-    return {
-      kind: 'practice',
-      title: practice?.title || 'Practice session',
-      subtitle: courseName,
-      url: path || `/practice/session/${practiceId}`,
-    };
-  }, [practice, practiceId, courseName]);
-
-  const communitySharePayload = useMemo(() => {
-    if (!practice) return null;
-    const path =
-      typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : '';
-    return {
-      kind: 'practice',
-      title: practice?.title || 'Practice session',
-      subtitle: courseName,
-      url: path || `/practice/session/${practiceId}`,
-    };
-  }, [practice, practiceId, courseName]);
-  const canAccess = !practice?.is_premium || hasFeature('premium_content');
-  const backTarget = useMemo(() => getBackTarget(location.state || {}), [location.state]);
-  const isTimerCritical = phase === 'active' && remainingSeconds <= 60;
-  const currentQuestion = practiceQuestions[currentQuestionIndex] || null;
-  const currentEvaluation = currentQuestion ? evaluationMap[currentQuestion.id] || null : null;
-  const canReviewAnswers = Boolean(attemptSummary?.evaluations?.length);
-  const currentUserRank = useMemo(
-    () =>
-      (Number.isFinite(Number(leaderboardRank)) && Number(leaderboardRank) > 0
-        ? Number(leaderboardRank)
-        : null) ??
-      getUserRankFromEntries(leaderboard, user?.id) ??
-      getUserRank(),
-    [getUserRank, leaderboard, leaderboardRank, user?.id]
-  );
-  const isCurrentChecked = phase === 'active' && currentQuestion ? Boolean(questionEvals[currentQuestion.id]) : false;
-  const currentImmediateEval = phase === 'active' && currentQuestion ? (questionEvals[currentQuestion.id] || null) : null;
-  const hasCurrentResponse = phase === 'active' && currentQuestion ? Boolean(safeText(responses[currentQuestion.id])) : false;
-  const allQuestionsChecked = phase === 'active' && practiceQuestions.length > 0 && practiceQuestions.every((q) => Boolean(questionEvals[q.id]));
-  const timerDisplay = formatDurationLabel(phase === 'active' ? remainingSeconds : timerDurationSeconds);
-  const practiceYear = (() => {
-    const sources = [
-      practice?.metadata?.sitting_date,
-      practice?.metadata?.time_window,
-      practice?.metadata?.session_label,
-      practice?.metadata?.source_label,
-      practice?.title,
-    ];
-    for (const src of sources) {
-      const m = String(src || '').match(/\b(19|20)\d{2}\b/);
-      if (m) return m[0];
+  // The bottom bar's real height, so the stage centres in the space above it.
+  const barWatch = useRef({ observer: null, root: null });
+  const barRef = useCallback((bar) => {
+    const watch = barWatch.current;
+    watch.observer?.disconnect();
+    watch.observer = null;
+    if (!bar) { watch.root?.style.setProperty('--bar-space', '0px'); return; }
+    watch.root = bar.closest('.lp');
+    const update = () => watch.root?.style.setProperty('--bar-space', `${bar.offsetHeight}px`);
+    update();
+    if (typeof ResizeObserver !== 'undefined') {
+      watch.observer = new ResizeObserver(update);
+      watch.observer.observe(bar);
     }
-    return '';
-  })();
-  const headerKicker = `${practicePillLabel}${practiceYear ? ` | ${practiceYear}` : ''}`;
-  const headerTopic = courseName;
-  const progressSegments = useMemo(
-    () =>
-      practiceQuestions.map((question, index) => {
-        if (phase === 'submitted') {
-          return {
-            id: question.id,
-            progress: 1,
-            complete: true,
-            current: false,
-          };
-        }
-
-        if (phase === 'review') {
-          const evaluation = evaluationMap[question.id];
-          return {
-            id: question.id,
-            progress: index === currentQuestionIndex ? 1 : evaluation ? 1 : 0,
-            complete: Boolean(evaluation),
-            current: index === currentQuestionIndex,
-          };
-        }
-
-        if (phase === 'active') {
-          const hasResponse = Boolean(safeText(responses[question.id]));
-          return {
-            id: question.id,
-            progress: index < currentQuestionIndex ? 1 : index === currentQuestionIndex ? (hasResponse ? 0.82 : 0.46) : 0,
-            complete: index < currentQuestionIndex || hasResponse,
-            current: index === currentQuestionIndex,
-          };
-        }
-
-        return {
-          id: question.id,
-          progress: index === 0 ? 0.28 : 0,
-          complete: false,
-          current: index === 0,
-        };
-      }),
-    [currentQuestionIndex, evaluationMap, phase, practiceQuestions, responses]
-  );
-
-  const practiceDiscussionStorageKey = useMemo(
-    () => (practiceId ? `${PRACTICE_DISCUSSION_PREFIX}:${practiceId}` : ''),
-    [practiceId]
-  );
-
-  const currentDiscussionEntries = useMemo(() => {
-    if (discussionModal === 'discussion') {
-      return [
-        ...(practiceDiscussionBoard.question || []).map((e) => ({ ...e, discussionType: 'question' })),
-        ...(practiceDiscussionBoard.comment || []).map((e) => ({ ...e, discussionType: 'comment' })),
-      ].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
-    }
-    return discussionModal ? practiceDiscussionBoard[discussionModal] || [] : [];
-  }, [discussionModal, practiceDiscussionBoard]);
-
-  useEffect(() => {
-    if (!practice) return;
-    setLikeState((prev) => ({
-      ...prev,
-      liked: Boolean(practice.is_liked),
-      count: Number(practice.like_count ?? practice.likes ?? prev.count),
-    }));
-  }, [practice]);
-
-  useEffect(() => {
-    if (!practiceDiscussionStorageKey) return;
-    try {
-      const stored = JSON.parse(window.localStorage.getItem(practiceDiscussionStorageKey) || 'null');
-      if (stored && typeof stored === 'object') setPracticeDiscussionBoard(normalizeDiscussionBucket(stored));
-    } catch {
-      // Ignore malformed or unavailable cached discussion state.
-    }
-  }, [practiceDiscussionStorageKey]);
-
-  useEffect(() => {
-    if (!practiceDiscussionStorageKey) return;
-    saveStoredJson(practiceDiscussionStorageKey, practiceDiscussionBoard);
-  }, [practiceDiscussionBoard, practiceDiscussionStorageKey]);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const prev = root.style.scrollbarGutter;
-    root.style.scrollbarGutter = 'stable';
-    return () => { root.style.scrollbarGutter = prev; };
   }, []);
+  useEffect(() => () => barWatch.current.observer?.disconnect(), []);
 
   useEffect(() => {
-    const nav = questionNavRef.current;
-    if (!nav) return;
-    const chip = nav.querySelector(`[data-chip-index="${currentQuestionIndex}"]`);
-    if (!chip) return;
-    chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-  }, [currentQuestionIndex]);
+    if (!menuOpen) return undefined;
+    const onDown = (event) => { if (!menuRef.current?.contains(event.target)) setMenuOpen(false); };
+    const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [menuOpen]);
 
-  useEffect(() => {
-    const resolved = resolveThemePreference(themePreference);
-    setPracticeTheme((previous) => (previous === resolved ? previous : resolved));
-  }, [themePreference]);
+  const title = practiceTitle(practice?.title);
+  usePageTitle(practice ? title : 'Practice');
 
-  useEffect(() => {
-    if (themePreference !== 'auto') {
-      return undefined;
-    }
+  const meta = practice?.metadata || {};
+  const isPaper = String(practice?.type || practice?.subtype || '').toLowerCase() === 'past_question';
+  const noun = isPaper ? 'paper' : 'quiz';
+  const questions = useMemo(() => buildPracticeQuestions(practice || {}), [practice]);
+  const total = questions.length;
+  const timerSeconds = useMemo(() => (isPaper ? getPracticeTimerSeconds(practice || {}, questions) : 0), [isPaper, practice, questions]);
+  const level = useMemo(() => (practice ? lessonLevel(practice) : 'jhs'), [practice]);
+  const kid = level === 'kg' || level === 'primary';
+  const classCode = String(meta.class_level_code || practice?.class_level_code || '').toUpperCase();
+  // Quizzes carry the subject's slug, not its name: "social_studies" reads as "Social Studies".
+  const slugName = String(meta.subject_slug || '').split(/[_-]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+  const subjectName = location.state?.subjectName || meta.subject_name || slugName;
+  const year = (String(meta.sitting_date || meta.session_label || meta.source_label || practice?.title || '').match(/\b(19|20)\d{2}\b/) || [''])[0];
+  const canAccess = !practice?.is_premium || hasFeature('premium_content');
+  const previousBest = Number.isFinite(Number(location.state?.best?.best_score)) ? Number(location.state.best.best_score) : null;
 
-    return subscribeToSystemThemeChange(() => {
-      const resolved = resolveThemePreference('auto');
-      setPracticeTheme((previous) => (previous === resolved ? previous : resolved));
-    });
-  }, [themePreference]);
+  // Back to this subject's practice list when we know it, else to Practice.
+  const backTarget = useMemo(() => {
+    const fromState = getBackTarget(location.state || {});
+    if (location.state?.coursePath || location.state?.fromCoursePath) return fromState;
+    if (meta.subject_slug) return { to: `/practice/${encodeURIComponent(meta.subject_slug)}${classCode ? `?class=${encodeURIComponent(classCode)}` : ''}`, state: undefined };
+    return fromState;
+  }, [location.state, meta.subject_slug, classCode]);
+  const backLabel = subjectName ? `Back to ${subjectName} practice` : 'Back to practice';
+  const handleBack = useCallback(() => { stopSpeaking(); navigate(backTarget.to, { state: backTarget.state }); }, [backTarget, navigate]);
+  const lessonsPath = meta.subject_slug ? `/learn/${encodeURIComponent(meta.subject_slug)}${classCode ? `?class=${encodeURIComponent(classCode)}` : ''}` : '/learn';
 
-  useEffect(() => {
-    if (!showLeaderboardModal || !user) return undefined;
-    void refreshLeaderboard('global', 'weekly');
-    return undefined;
-  }, [refreshLeaderboard, showLeaderboardModal, user]);
-
+  // ---- load ----
   useEffect(() => {
     let isMounted = true;
-
     const loadPractice = async () => {
       if (seededPractice && String(seededPractice?.id || '') === String(practiceId || '')) {
-        setPractice(seededPractice);
-        setError('');
-        setLoading(false);
+        setPractice(seededPractice); setError(''); setLoading(false);
         return;
       }
-
       if (matchedSamplePractice) {
-        setPractice(matchedSamplePractice);
-        setError('');
-        setLoading(false);
+        setPractice(matchedSamplePractice); setError(''); setLoading(false);
         return;
       }
-
       try {
         setLoading(true);
         setError('');
         setPaywall(null);
         const response = await contentService.getContentById(practiceId);
         if (!isMounted) return;
-        if (!response?.success || !response.content) {
-          throw new Error(response?.error || 'Practice item not found.');
-        }
+        if (!response?.success || !response.content) throw new Error(response?.error || 'Practice item not found.');
         // A guest's first past paper is free; the next one asks for a free account.
         if (!user?.id && response.content.type === 'past_question') {
-          if (!canGuestOpenPaper(practiceId)) {
-            setPaywall({ reason: 'guest_paper' });
-            return;
-          }
+          if (!canGuestOpenPaper(practiceId)) { setPaywall({ reason: 'guest_paper' }); return; }
           markGuestPaperOpened(practiceId);
         }
         setPractice(response.content);
@@ -364,1215 +292,492 @@ export default function PracticeSession() {
         }
         setError(loadError?.message || 'Failed to load this practice item.');
       } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
+        if (isMounted) setLoading(false);
       }
     };
-
     loadPractice();
-
-    return () => {
-      isMounted = false;
-    };
+    return () => { isMounted = false; };
   }, [matchedSamplePractice, practiceId, seededPractice, user?.id]);
 
-  useEffect(() => {
-    setRemainingSeconds(timerDurationSeconds);
-  }, [timerDurationSeconds]);
+  useEffect(() => { setRemaining(timerSeconds); }, [timerSeconds]);
 
-  useEffect(() => () => {
-    if (timerRef.current) {
-      window.clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-  }, []);
+  // ---- the steps the trail and the Bee follow: start, each question, score ----
+  const steps = useMemo(() => [
+    { kind: 'intro', id: 'intro' },
+    ...questions.map((q, i) => ({ kind: 'check', id: q.id, number: i + 1, total, exercise: q.exercise })),
+    { kind: 'finish', id: 'finish' },
+  ], [questions, total]);
+  const trailIndex = phase === 'intro' ? 0 : phase === 'done' ? total + 1 : at + 1;
+  const step = steps[trailIndex] || null;
+  const question = phase === 'active' ? questions[at] : null;
+  const outcome = question ? answers[question.id] || null : null;
+  const answeredCount = Object.keys(answers).length;
+  const rightCount = Object.values(answers).filter((a) => a.correct).length;
+  const allAnswered = total > 0 && answeredCount >= total;
+  const streak = phase === 'active' ? runEndingAt(questions, answers, at) : 0;
 
-  const persistCompletion = useCallback(async (summary, evaluations) => {
-    const metadata = buildPersistencePayload({
-      summary,
-      timerDurationSeconds,
-      evaluations,
-      practiceType: practice?.type || 'quiz',
-    });
+  const buddy = useBeeBuddy({
+    ready: Boolean(practice) && total > 0,
+    step,
+    index: trailIndex,
+    total: steps.length,
+    result: step?.kind === 'check' && answers[step.id] ? { tries: 1, done: true, correct: answers[step.id].correct } : null,
+    level,
+    name: String(user?.first_name || user?.full_name || '').trim().split(/\s+/)[0] || '',
+    resumeAt: 0,
+    soundOn,
+    readingAloud,
+    flow: 'practice',
+  });
 
+  // Let the floating Bee see the question on screen.
+  const beeContext = useMemo(() => (practice ? {
+    lessonTitle: title,
+    subject: subjectName,
+    classLevel: classCode,
+    ...(question ? describeLessonStep({ kind: 'check', exercise: question.exercise, number: at + 1, total }) : {}),
+  } : null), [practice, title, subjectName, classCode, question, at, total]);
+  useBeePageContext(beeContext);
+
+  const atRef = useRef(at);
+  atRef.current = phase === 'active' ? at : -1;
+  const extras = useFunExtras({
+    contentId: practiceId,
+    title,
+    kind: noun,
+    level,
+    where: useCallback(() => (atRef.current >= 0 ? `Question ${atRef.current + 1}` : ''), []),
+  });
+
+  // ---- saving ----
+  const persistCompletion = useCallback(async (result, evaluations) => {
+    const metadata = buildPersistencePayload({ summary: result, timerDurationSeconds: timerSeconds, evaluations, practiceType: practice?.type || 'quiz' });
     if (!user?.id) {
       // Kept on this device; GuestProgressHost offers to save it to an account.
-      recordGuestCompletion({
-        id: practiceId,
-        kind: practice?.type === 'past_question' ? 'paper' : 'quiz',
-        title: practice?.title,
-        durationSeconds: summary.durationSeconds,
-        metadata,
-      });
+      recordGuestCompletion({ id: practiceId, kind: isPaper ? 'paper' : 'quiz', title: practice?.title, durationSeconds: result.durationSeconds, metadata });
       return;
     }
-
-    await contentService.completeContent(practiceId, {
-      duration_seconds: summary.durationSeconds,
-      metadata,
-    });
-
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(
-        new CustomEvent('learnda:learning-progress-updated', {
-          detail: {
-            practiceId,
-            courseId: location.state?.course?.id || practice?.course?.id || null,
-            completed: true,
-            percentScore: summary.percentScore,
-          },
-        })
-      );
-    }
-  }, [location.state?.course?.id, practice?.course?.id, practice?.title, practice?.type, practiceId, timerDurationSeconds, user?.id]);
-
-  const stopTimer = useCallback(() => {
-    if (timerRef.current) {
-      window.clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-  }, []);
-
-  const handleBack = useCallback(() => {
-    navigate(backTarget.to, { state: backTarget.state });
-  }, [backTarget.state, backTarget.to, navigate]);
-
-  const handleAnswerChange = useCallback((questionId, value, opts = {}) => {
-    if (opts.fromOptionSelect) {
-      playUiSound('quizOptionSelect');
-    }
-    setResponses((current) => ({
-      ...current,
-      [questionId]: value,
+    await contentService.completeContent(practiceId, { duration_seconds: result.durationSeconds, metadata });
+    window.dispatchEvent(new CustomEvent('learnda:learning-progress-updated', {
+      detail: { practiceId, courseId: location.state?.course?.id || practice?.course?.id || null, completed: true, percentScore: result.percentScore },
     }));
-    setSubmissionError('');
-  }, []);
+  }, [isPaper, location.state?.course?.id, practice?.course?.id, practice?.title, practice?.type, practiceId, timerSeconds, user?.id]);
 
-  const handleSubmitPractice = useCallback(async ({ timedOut = false, allowIncomplete = false } = {}) => {
-    if (submittingRef.current || !practiceQuestions.length) return;
-
-    const evaluation = evaluatePracticeSubmission({
-      questions: practiceQuestions,
-      responses,
-      startedAt: startedAtRef.current,
-      allowIncomplete,
-    });
-
-    if (!evaluation.isReady) {
-      const unfinishedIndex = practiceQuestions.findIndex((question) => question.id === evaluation.unfinishedQuestion?.id);
-      if (unfinishedIndex >= 0) {
-        setCurrentQuestionIndex(unfinishedIndex);
-      }
-      setSubmissionError('Answer every question before you submit the practice.');
-      return;
-    }
-
+  // ---- finishing ----
+  const finish = useCallback(async ({ timedOut = false } = {}) => {
+    if (submittingRef.current || !total) return;
     submittingRef.current = true;
-    stopTimer();
-
-    const nextSummary = {
-      ...evaluation,
-      timedOut,
-      submittedAt: new Date().toISOString(),
-    };
-
-    setSubmissionError('');
-    setAttemptSummary(nextSummary);
-    setRemainingSeconds(Math.max(0, timerDurationSeconds - nextSummary.durationSeconds));
-    setCurrentQuestionIndex(0);
-    setPhase('submitted');
-    setCelebrationMode(nextSummary.passed ? (nextSummary.percentScore >= 80 ? 'fireworks' : 'burst') : null);
-    playPracticeCompletionTone(audioContextRef, nextSummary.passed);
-
-    try {
-      await persistCompletion(nextSummary, evaluation.evaluations);
-    } catch (_persistError) {
-      // Keep the local result visible even if persistence fails.
-    } finally {
-      submittingRef.current = false;
-    }
-
-    trackEvent('practice_session_submitted', {
-      practice_id: practiceId,
-      practice_type: practice?.type || 'quiz',
-      score_percent: nextSummary.percentScore,
-      correct_count: nextSummary.correctCount,
-      total_questions: nextSummary.totalQuestions,
-      unanswered_count: nextSummary.unansweredCount,
-      timed_out: timedOut,
-      duration_seconds: nextSummary.durationSeconds,
-    });
-  }, [persistCompletion, practice?.type, practiceId, practiceQuestions, responses, stopTimer, timerDurationSeconds, trackEvent]);
-
-  useEffect(() => {
-    if (phase !== 'active') {
-      stopTimer();
-      return undefined;
-    }
-
-    const tick = () => {
-      if (!startedAtRef.current) return;
-      const elapsedSeconds = Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000));
-      const nextRemaining = Math.max(0, timerDurationSeconds - elapsedSeconds);
-      setRemainingSeconds(nextRemaining);
-
-      if (nextRemaining <= 0) {
-        handleSubmitPractice({ timedOut: true, allowIncomplete: true });
-      }
-    };
-
-    tick();
-    timerRef.current = window.setInterval(tick, 1000);
-
-    return () => {
-      if (timerRef.current) {
-        window.clearInterval(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-  }, [handleSubmitPractice, phase, stopTimer, timerDurationSeconds]);
-
-  const handleCheckAnswer = useCallback(() => {
-    if (!currentQuestion || isCurrentChecked) return;
-    const response = safeText(responses[currentQuestion.id] || '');
-    const result = evaluateExercise(currentQuestion.exercise, response);
-    setQuestionEvals((prev) => ({ ...prev, [currentQuestion.id]: { response, result } }));
-  }, [currentQuestion, isCurrentChecked, responses]);
-
-  const handleFinishChecking = useCallback(async () => {
-    if (submittingRef.current || !practiceQuestions.length) return;
-    submittingRef.current = true;
-    stopTimer();
-
-    const durationSeconds = startedAtRef.current
-      ? Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000))
-      : 0;
-
-    const evaluations = practiceQuestions.map((q) => {
-      const checked = questionEvals[q.id];
+    stopSpeaking();
+    setReadingAloud(false);
+    const durationSeconds = startedAtRef.current ? Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000)) : 0;
+    const evaluations = questions.map((q) => {
+      const answer = answers[q.id];
       return {
         ...q,
-        response: checked?.response ?? '',
-        result: checked?.result ?? { correct: false, isReady: false, missing: true, expectedAnswer: '', explanation: '' },
+        response: answer?.response ?? '',
+        result: answer?.result ?? { correct: false, isReady: false, missing: true, expectedAnswer: q.exercise?.correctAnswer || '', explanation: q.exercise?.explanation || '' },
       };
     });
-
     const correctCount = evaluations.filter((e) => e.result.correct).length;
-    const unansweredCount = evaluations.filter((e) => e.result.missing).length;
     const percentScore = Math.round((correctCount / evaluations.length) * 100);
-    const passed = percentScore >= PRACTICE_PASS_PERCENT;
-
-    const nextSummary = {
+    const result = {
       isReady: true,
       evaluations,
       correctCount,
       totalQuestions: evaluations.length,
-      unansweredCount,
+      unansweredCount: evaluations.filter((e) => e.result.missing).length,
       percentScore,
       durationSeconds,
-      passed,
-      timedOut: false,
+      passed: percentScore >= PRACTICE_PASS_PERCENT,
+      timedOut,
       submittedAt: new Date().toISOString(),
+      bestRun: bestRun(questions, answers),
+      dateLabel: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase(),
     };
-
-    setSubmissionError('');
-    setAttemptSummary(nextSummary);
-    setRemainingSeconds(Math.max(0, timerDurationSeconds - durationSeconds));
-    setCurrentQuestionIndex(0);
-    setPhase('submitted');
-    setCelebrationMode(nextSummary.passed ? (nextSummary.percentScore >= 80 ? 'fireworks' : 'burst') : null);
-    playPracticeCompletionTone(audioContextRef, nextSummary.passed);
+    setSummary(result);
+    setPhase('done');
+    setFurthest(total + 1);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0 });
+    playUiSound('lessonComplete');
+    if (percentScore === 100) { celebrate('grand', ['🏆', '⭐', '🎉', '🐝']); window.setTimeout(() => playUiSound('lessonStreak'), 700); }
+    else if (result.passed) celebrate('cannons', ['🎉', '⭐', '🐝']);
+    else if (kid) celebrate('pop', ['🌟', '🐝']);
 
     try {
-      await persistCompletion(nextSummary, evaluations);
-    } catch (_persistError) {
-      // Keep the local result visible even if persistence fails.
+      await persistCompletion(result, evaluations);
+    } catch {
+      // Keep the result on screen even if saving fails.
     } finally {
       submittingRef.current = false;
     }
-
     trackEvent('practice_session_submitted', {
       practice_id: practiceId,
       practice_type: practice?.type || 'quiz',
-      score_percent: nextSummary.percentScore,
-      correct_count: nextSummary.correctCount,
-      total_questions: nextSummary.totalQuestions,
-      unanswered_count: nextSummary.unansweredCount,
-      timed_out: false,
-      duration_seconds: nextSummary.durationSeconds,
+      score_percent: result.percentScore,
+      correct_count: result.correctCount,
+      total_questions: result.totalQuestions,
+      unanswered_count: result.unansweredCount,
+      timed_out: timedOut,
+      duration_seconds: result.durationSeconds,
     });
-  }, [persistCompletion, practice?.type, practiceId, practiceQuestions, questionEvals, stopTimer, timerDurationSeconds, trackEvent]);
+  }, [answers, celebrate, kid, persistCompletion, practice?.type, practiceId, questions, total, trackEvent]);
 
-  const handleStartPractice = useCallback(async () => {
-    if (!canAccess || !practiceQuestions.length) return;
+  // Papers only: the clock. At zero the paper hands itself in.
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
+  useEffect(() => {
+    if (phase !== 'active' || !isPaper || !timerSeconds) return undefined;
+    const tick = () => {
+      if (!startedAtRef.current) return;
+      const left = Math.max(0, timerSeconds - Math.round((Date.now() - startedAtRef.current) / 1000));
+      setRemaining(left);
+      if (left <= 0) finishRef.current({ timedOut: true });
+    };
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [isPaper, phase, timerSeconds]);
 
-    setResponses({});
-    setQuestionEvals({});
-    setAttemptSummary(null);
-    setSubmissionError('');
-    setCurrentQuestionIndex(0);
-    setRemainingSeconds(timerDurationSeconds);
+  // ---- moving ----
+  const goToQuestion = useCallback((next) => {
+    stopSpeaking();
+    setReadingAloud(false);
+    setAt(next);
+    setAnswerReady(false);
+    setCheer(null);
+    setFurthest((prev) => Math.max(prev, next + 1));
+    topRef.current?.scrollIntoView({ block: 'start' });
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  const start = useCallback(() => {
+    if (!canAccess || !total) return;
+    playUiSound('lessonStart');
+    setAnswers({});
+    setSummary(null);
+    setRemaining(timerSeconds);
+    setFurthest(1);
     setPhase('active');
+    goToQuestion(0);
     startedAtRef.current = Date.now();
     submittingRef.current = false;
-
-    contentService
-      .trackContentView(practiceId, {
-        duration_seconds: 0,
-        progress_percentage: 5,
-        metadata: {
-          practice_started_at: new Date().toISOString(),
-          practice_type: practice?.type || 'quiz',
-        },
-      })
-      .catch(() => {});
-
+    contentService.trackContentView(practiceId, {
+      duration_seconds: 0,
+      progress_percentage: 5,
+      metadata: { practice_started_at: new Date().toISOString(), practice_type: practice?.type || 'quiz' },
+    }).catch(() => {});
     trackEvent('practice_session_started', {
       practice_id: practiceId,
       practice_type: practice?.type || 'quiz',
-      timer_duration_seconds: timerDurationSeconds,
-      total_questions: practiceQuestions.length,
+      timer_duration_seconds: timerSeconds,
+      total_questions: total,
     });
-  }, [canAccess, practice?.type, practiceId, practiceQuestions.length, timerDurationSeconds, trackEvent]);
+  }, [canAccess, goToQuestion, practice?.type, practiceId, timerSeconds, total, trackEvent]);
 
-  const handleRetakePractice = useCallback(() => {
-    stopTimer();
+  const retry = useCallback(() => {
+    stopSpeaking();
     setPhase('intro');
-    setAttemptSummary(null);
-    setResponses({});
-    setQuestionEvals({});
-    setSubmissionError('');
-    setCurrentQuestionIndex(0);
-    setRemainingSeconds(timerDurationSeconds);
+    setAnswers({});
+    setSummary(null);
+    setAt(0);
+    setFurthest(0);
+    setRemaining(timerSeconds);
     startedAtRef.current = null;
     submittingRef.current = false;
+    window.scrollTo({ top: 0 });
+    trackEvent('practice_session_restarted', { practice_id: practiceId, practice_type: practice?.type || 'quiz' });
+  }, [practice?.type, practiceId, timerSeconds, trackEvent]);
 
-    trackEvent('practice_session_restarted', {
-      practice_id: practiceId,
-      practice_type: practice?.type || 'quiz',
-    });
-  }, [practice?.type, practiceId, stopTimer, timerDurationSeconds, trackEvent]);
-
-  const handleOpenReview = useCallback(() => {
-    if (!canReviewAnswers) return;
-    setPhase('review');
-    setCurrentQuestionIndex(0);
-    trackEvent('practice_session_review_opened', {
-      practice_id: practiceId,
-      practice_type: practice?.type || 'quiz',
-    });
-  }, [canReviewAnswers, practice?.type, practiceId, trackEvent]);
-
-  const handleThemeToggle = useCallback(() => {
-    const nextPreference = practiceTheme === 'dark' ? 'light' : 'dark';
-    const next = saveThemePreference(nextPreference);
-    setThemePreference(next.preference);
-    setPracticeTheme(next.resolved);
-  }, [practiceTheme]);
-
-  const handleOpenLeaderboard = useCallback(() => {
-    setShowLeaderboardModal(true);
-    trackEvent('practice_leaderboard_opened', {
-      practice_id: practiceId,
-      practice_type: practice?.type || 'quiz',
-    });
-  }, [practice?.type, practiceId, trackEvent]);
-
-  const handleReadInstructions = useCallback(() => {
-    navigate(`${backTarget.to}#practice-prelims`, { state: backTarget.state });
-    trackEvent('practice_session_read_instructions', {
-      practice_id: practiceId,
-      practice_type: practice?.type || 'quiz',
-    });
-  }, [backTarget.state, backTarget.to, navigate, practice?.type, practiceId, trackEvent]);
-
-  const handleShareToCommunity = useCallback(() => {
-    if (!user) {
-      navigate('/login', { state: { from: location.pathname } });
-      return;
+  /** The next question still to answer after this one (wrapping round), or -1. */
+  const nextOpen = useCallback((from) => {
+    for (let k = 1; k <= total; k += 1) {
+      const i = (from + k) % total;
+      if (!answers[questions[i].id]) return i;
     }
-    setShareSubmenuOpen(false);
-    setIsMobileRailOpen(false);
-    setCommunityShareOpen(true);
-  }, [navigate, location.pathname, user]);
+    return -1;
+  }, [answers, questions, total]);
 
-  const handleShareToStudyGroupRail = useCallback(() => {
-    if (!user) {
-      navigate('/login', { state: { from: location.pathname } });
-      return;
+  const advance = useCallback(() => {
+    if (phase === 'intro') { start(); return; }
+    if (phase !== 'active' || !outcome) return;
+    if (allAnswered) { finish(); return; }
+    playUiSound('lessonSwipeForward');
+    // Straight on to the next question; after the last, back to any skipped.
+    const next = at + 1 < total && !answers[questions[at + 1].id] ? at + 1 : nextOpen(at);
+    if (next >= 0) goToQuestion(next);
+  }, [allAnswered, answers, at, finish, goToQuestion, nextOpen, outcome, phase, questions, start, total]);
+
+  const skip = () => {
+    const next = nextOpen(at);
+    if (next >= 0 && next !== at) { playUiSound('lessonSwipeForward'); goToQuestion(next); }
+  };
+
+  const back = () => {
+    if (phase === 'active' && at > 0) { playUiSound('lessonSwipeBack'); goToQuestion(at - 1); return; }
+    handleBack();
+  };
+
+  const onAnswer = (value) => {
+    const next = { ...answers, [question.id]: value };
+    setAnswers(next);
+    if (value.correct) {
+      const run = runEndingAt(questions, next, at);
+      if (run === 3 || run === 5 || run === 8 || run === 12) { setCheer(run); playUiSound('lessonStreak'); celebrate('pop', ['🔥', '⭐']); }
     }
-    setShareSubmenuOpen(false);
-    setIsMobileRailOpen(false);
-    setStudyGroupShareOpen(true);
-  }, [navigate, location.pathname, user]);
+  };
 
-  const handleToggleLike = useCallback(async () => {
-    if (!user) {
-      navigate('/login', { state: { from: location.pathname } });
-      return;
-    }
-    if (likeState.pending || !practiceId) return;
-    setLikeState((prev) => ({ ...prev, pending: true }));
-    try {
-      await likeContent(practiceId);
-      setLikeState((prev) => ({ liked: !prev.liked, count: prev.liked ? Math.max(0, prev.count - 1) : prev.count + 1, pending: false }));
-    } catch (_) {
-      setLikeState((prev) => ({ ...prev, pending: false }));
-    }
-    setIsMobileRailOpen(false);
-  }, [likeContent, likeState.pending, location.pathname, navigate, practiceId, user]);
-
-  const handleOpenDiscussion = useCallback(() => {
-    setIsMobileRailOpen(false);
-    setShareSubmenuOpen(false);
-    setDiscussionModal('discussion');
-    setDiscussionComposerType('comment');
-    setDiscussionDraft('');
-    setDiscussionActiveReply('');
-  }, []);
-
-  const handleReportError = useCallback(() => {
-    setIsMobileRailOpen(false);
-    setShareSubmenuOpen(false);
-    setDiscussionModal('error');
-    setDiscussionDraft('');
-    setDiscussionActiveReply('');
-  }, []);
-
-  const handleDiscussionSubmit = useCallback((event) => {
-    event.preventDefault();
-    if (!discussionModal || !safeText(discussionDraft)) return;
-    if (!user) {
-      navigate('/login', { state: { from: location.pathname } });
-      return;
-    }
-    const targetType = discussionModal === 'discussion' ? discussionComposerType : discussionModal;
-    const entry = {
-      id: `${practiceId}-${targetType}-${Date.now()}`,
-      body: safeText(discussionDraft),
-      authorKey: getUserKey(user),
-      authorName: user?.full_name || user?.name || 'Learnda Student',
-      authorAvatar: user?.avatar_url || null,
-      createdAt: new Date().toISOString(),
-      likes: 0,
-      likedBy: [],
-      replies: [],
+  const canAdvance = phase === 'intro' ? canAccess && total > 0 : phase === 'active' && Boolean(outcome);
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.target.closest?.('input, textarea, button, a, select, [contenteditable="true"]') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'Enter' && canAdvance) { event.preventDefault(); advance(); }
     };
-    setPracticeDiscussionBoard((prev) => ({
-      ...prev,
-      [targetType]: [...(prev[targetType] || []), entry],
-    }));
-    setDiscussionDraft('');
-  }, [discussionComposerType, discussionDraft, discussionModal, location.pathname, navigate, practiceId, user]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [advance, canAdvance]);
 
-  const handleDiscussionReply = useCallback((entryId, boardType) => {
-    if (!boardType || !safeText(discussionReplyDrafts[entryId])) return;
-    if (!user) return;
-    const reply = {
-      id: `${entryId}-reply-${Date.now()}`,
-      body: safeText(discussionReplyDrafts[entryId]),
-      authorKey: getUserKey(user),
-      authorName: user?.full_name || user?.name || 'Learnda Student',
-      authorAvatar: user?.avatar_url || null,
-      createdAt: new Date().toISOString(),
-    };
-    setPracticeDiscussionBoard((prev) => ({
-      ...prev,
-      [boardType]: (prev[boardType] || []).map((e) =>
-        e.id === entryId ? { ...e, replies: [...(e.replies || []), reply] } : e
-      ),
-    }));
-    setDiscussionReplyDrafts((prev) => ({ ...prev, [entryId]: '' }));
-    setDiscussionActiveReply('');
-  }, [discussionReplyDrafts, user]);
+  const toggleSound = () => { setUiSoundsEnabledLocal(!soundOn); setSoundOn(!soundOn); if (!soundOn) playUiSound('toggleOn'); };
+  const toggleTheme = () => { const next = theme === 'dark' ? 'light' : 'dark'; saveThemePreference(next); setTheme(next); };
 
-  const handleDiscussionLike = useCallback((entryId, boardType) => {
-    if (!boardType || !user) return;
-    const likerKey = getUserKey(user);
-    setPracticeDiscussionBoard((prev) => ({
-      ...prev,
-      [boardType]: (prev[boardType] || []).map((e) => {
-        if (e.id !== entryId) return e;
-        const likedBy = Array.isArray(e.likedBy) ? e.likedBy : [];
-        const already = likedBy.includes(likerKey);
-        const next = already ? likedBy.filter((k) => k !== likerKey) : [...likedBy, likerKey];
-        return { ...e, likedBy: next, likes: next.length };
-      }),
-    }));
-  }, [user]);
-
-  const handleEditDiscussionEntry = useCallback((entryId, nextBody, boardType) => {
-    if (!boardType || !safeText(nextBody)) return;
-    setPracticeDiscussionBoard((prev) => ({
-      ...prev,
-      [boardType]: (prev[boardType] || []).map((e) =>
-        e.id === entryId ? { ...e, body: safeText(nextBody) } : e
-      ),
-    }));
-  }, []);
-
-  const handleEditDiscussionReply = useCallback((entryId, replyId, nextBody, boardType) => {
-    if (!boardType || !safeText(nextBody)) return;
-    setPracticeDiscussionBoard((prev) => ({
-      ...prev,
-      [boardType]: (prev[boardType] || []).map((e) =>
-        e.id === entryId
-          ? { ...e, replies: (e.replies || []).map((r) => (r.id === replyId ? { ...r, body: safeText(nextBody) } : r)) }
-          : e
-      ),
-    }));
-  }, []);
-
-  const handleShareSocial = useCallback(() => {
-    const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
-    const shareTitle = practice?.title || courseName || 'Practice session';
-    if (navigator.share) {
-      navigator.share({ title: shareTitle, url: shareUrl }).catch(() => undefined);
-    } else {
-      try {
-        navigator.clipboard.writeText(shareUrl);
-      } catch {
-        // Clipboard access is not available in every browser context.
-      }
-    }
-    setShareSubmenuOpen(false);
-    setIsMobileRailOpen(false);
-  }, [courseName, practice?.title]);
-
-  const practiceRailItems = [
-    {
-      key: 'practice-like',
-      name: likeState.liked ? 'Liked' : 'Like',
-      icon: <FiHeart />,
-      active: likeState.liked,
-      onClick: handleToggleLike,
-    },
-    {
-      key: 'practice-discussion',
-      name: 'Discussion',
-      icon: <FiMessageSquare />,
-      badge: ((practiceDiscussionBoard.question?.length ?? 0) + (practiceDiscussionBoard.comment?.length ?? 0)) || null,
-      active: discussionModal === 'discussion',
-      onClick: handleOpenDiscussion,
-    },
-    {
-      key: 'practice-report',
-      name: 'Report Error',
-      icon: <FiAlertTriangle />,
-      badge: practiceDiscussionBoard.error?.length || null,
-      active: discussionModal === 'error',
-      onClick: handleReportError,
-    },
-    {
-      key: 'practice-share',
-      name: 'Share',
-      icon: <FiShare2 />,
-      active: shareSubmenuOpen,
-      keepRailOpen: true,
-      onClick: () => setShareSubmenuOpen((v) => !v),
-      children: [
-        FEATURE_FLAGS.studyGroups && {
-          key: 'practice-share-groups',
-          name: 'Study Groups',
-          icon: <FiUsers />,
-          onClick: handleShareToStudyGroupRail,
-        },
-        FEATURE_FLAGS.community && {
-          key: 'practice-share-community',
-          name: 'Community',
-          icon: <FiShare2 />,
-          onClick: handleShareToCommunity,
-        },
-        {
-          key: 'practice-share-social',
-          name: 'Social Media',
-          icon: <FiShare2 />,
-          onClick: handleShareSocial,
-        },
-      ].filter(Boolean),
-    },
-    {
-      key: 'practice-leaderboard',
-      name: 'Leaderboard',
-      icon: <FiTrendingUp />,
-      onClick: handleOpenLeaderboard,
-    },
-  ];
-
+  // ---- render ----
   if (loading) {
-    return <CoursePageSkeleton />;
+    return (
+      <div className="lp lp--loading" aria-busy="true">
+        <div className="lp-stage"><div className="lp-skeleton" /><div className="lp-skeleton lp-skeleton--short" /><div className="lp-skeleton" /></div>
+      </div>
+    );
   }
 
-  if (paywall) {
+  if (paywall || error || !total) {
     return (
-      <div className="practice-session-shell">
-        <div className="practice-session-panel practice-session-empty">
-          <button type="button" className="practice-session-back" onClick={handleBack}>
-            <FiArrowLeft />
-            <span>Back</span>
-          </button>
-          <ContributionWallPanel reason={paywall.reason} allowance={paywall.allowance} source="practice_session" />
+      <div className={`lp lp--${level}`}>
+        <div className="lp-stage lp-page lp-missing pq-missing">
+          {paywall ? (
+            <ContributionWallPanel reason={paywall.reason} allowance={paywall.allowance} source="practice_session" />
+          ) : (
+            <>
+              <Bee size={64} />
+              <h1 className="lp-heading">{error ? 'We could not open this practice' : 'No questions here yet'}</h1>
+              <p>{error ? 'Check your connection and try again.' : 'This practice is on its way. Try the lessons for now.'}</p>
+            </>
+          )}
+          <button type="button" className="lp-btn lp-btn--go" onClick={handleBack}><FiArrowLeft aria-hidden="true" /> {backLabel}</button>
         </div>
       </div>
     );
   }
 
-  if (error) {
-    return (
-      <div className="practice-session-shell">
-        <div className="practice-session-panel practice-session-empty">
-          <button type="button" className="practice-session-back" onClick={handleBack}>
-            <FiArrowLeft />
-            <span>Back</span>
-          </button>
-          <h1>Practice item unavailable</h1>
-          <p>{error}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!practiceQuestions.length) {
-    return (
-      <div className="practice-session-shell">
-        <div className="practice-session-panel practice-session-empty">
-          <button type="button" className="practice-session-back" onClick={handleBack}>
-            <FiArrowLeft />
-            <span>Back</span>
-          </button>
-          <h1>No practice questions yet</h1>
-          <p>This practice item is live, but the question set has not been added yet.</p>
-        </div>
-      </div>
-    );
-  }
+  const isEnd = phase === 'done';
+  const playPhase = phase === 'intro' ? 'explore' : phase === 'active' ? 'try' : 'finish';
+  const lowTime = isPaper && phase === 'active' && remaining <= 60;
+  const stepLabel = (i) => (i === 0 ? 'Start' : i === total + 1 ? 'Your score' : `Question ${i}${answers[questions[i - 1].id] ? (answers[questions[i - 1].id].correct ? ' (right)' : ' (missed)') : ''}`);
+  const primaryLabel = phase === 'intro'
+    ? (kid ? "Let's go!" : `Start the ${noun}`)
+    : outcome ? (allAnswered ? (kid ? 'See my score!' : 'See my score') : 'Next') : 'Check';
+  const checking = phase === 'active' && !outcome;
+  const settingButtons = (
+    <>
+      <button type="button" className="lp-hud lp-hud--icon" aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Turn sound off' : 'Turn sound on'} onClick={toggleSound}>{soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}</button>
+      <button type="button" className="lp-hud lp-hud--icon" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>{theme === 'dark' ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</button>
+    </>
+  );
 
   return (
-    <div className={`lesson-shell practice-lesson-shell theme-${practiceTheme} ${isTimerCritical ? 'is-practice-timer-critical' : ''} ${isMobileRailOpen ? 'is-rail-open' : ''}`.trim()}>
-      {!canAccess && (
-        <div className="lesson-upgrade-strip">
-          <UpgradePrompt
-            requiredPlan="Serious Student"
-            feature="premium practice sessions"
-            onUpgrade={() => window.dispatchEvent(new CustomEvent('openUpgradeModal'))}
-          />
-        </div>
-      )}
-
-      <div className="lesson-shell-body practice-lesson-shell-body">
-
-        <div
-          className={`lesson-action-dock ${isMobileRailOpen ? 'is-mobile-open' : ''}`}
-          onMouseLeave={() => setShareSubmenuOpen(false)}
-        >
-          <div className="lesson-rail-edge-trigger" aria-hidden="true" />
-          <button
-            type="button"
-            className="lesson-rail-mobile-handle"
-            onClick={() => {
-              setIsMobileRailOpen((v) => {
-                if (v) setShareSubmenuOpen(false);
-                return !v;
-              });
-            }}
-            aria-label={isMobileRailOpen ? 'Hide practice tools' : 'Show practice tools'}
-            aria-expanded={isMobileRailOpen}
-          >
-            {isMobileRailOpen ? <FiChevronLeft /> : <FiChevronRight />}
-          </button>
-          <aside className="lesson-action-rail" aria-label="Practice tools">
-            {practiceRailItems.map((item) => (
-              <div key={item.key} className={`lesson-rail-item ${item.children?.length ? 'has-children' : ''}`}>
-                <button
-                  type="button"
-                  className={`lesson-rail-button ${item.active ? 'is-active' : ''}`}
-                  data-label={item.name}
-                  onClick={() => {
-                    item.onClick?.();
-                    if (!item.keepRailOpen) setIsMobileRailOpen(false);
-                  }}
-                  disabled={item.disabled}
-                  aria-label={item.name}
-                  aria-pressed={item.active ? 'true' : undefined}
-                >
-                  <span className="lesson-rail-button-icon">{item.icon}</span>
-                  <span className="lesson-rail-button-label">{item.name}</span>
-                  {typeof item.badge !== 'undefined' && item.badge !== null ? <small>{item.badge}</small> : null}
-                </button>
-                {item.children?.length && item.active ? (
-                  <div className="lesson-rail-submenu">
-                    {item.children.map((child) => (
-                      <button
-                        key={child.key}
-                        type="button"
-                        className="lesson-rail-submenu-button"
-                        disabled={child.disabled}
-                        onClick={() => {
-                          child.onClick?.();
-                          setShareSubmenuOpen(false);
-                          setIsMobileRailOpen(false);
-                        }}
-                      >
-                        <span className="lesson-rail-submenu-icon">{child.icon}</span>
-                        <span>{child.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </aside>
-          <button
-            type="button"
-            className="lesson-rail-overlay"
-            onClick={() => {
-              setIsMobileRailOpen(false);
-              setShareSubmenuOpen(false);
-            }}
-            aria-label="Close practice tools"
-          />
-        </div>
-
-        <main className="lesson-stage-layout practice-lesson-stage-layout">
-          <section className="lesson-main-panel">
-            <div className="lesson-stage-header">
-              <div className="lesson-stage-toolbar">
-                <button
-                  type="button"
-                  className="lesson-back-button lesson-stage-back"
-                  onClick={handleBack}
-                  aria-label="Back to practice"
-                >
-                  <FiArrowLeft />
-                </button>
-
-                <span className="lesson-stage-kicker lesson-stage-toolbar-kicker">
-                  {headerKicker}
+    <div className={`lp lp--${level} lp-phase--${playPhase} pq`} ref={topRef}>
+      <header className="lp-top">
+        <Link to="/learn" className="lp-brand" aria-label="Learnda home" title="Learnda home" onClick={() => stopSpeaking()}><img src={`${import.meta.env.BASE_URL}learnda-logo.webp`} width="64" height="64" alt="" /></Link>
+        <div className="lp-top__middle">
+          <div className="lp-top__tools">
+            <div className="lp-top__context" role="group" aria-label="Subject and class">
+              <Link to={backTarget.to} state={backTarget.state} className="lp-tag lp-tag--subject" onClick={() => stopSpeaking()}>{subjectName || 'Practice'}</Link>
+              {classCode && <span className="lp-tag">{getClassLabel(classCode)}</span>}
+              <span className="lp-tag">{isPaper ? `Paper${year ? ` ${year}` : ''}` : 'Quiz'}</span>
+            </div>
+            <span className="lp-top__spacer" />
+            <div className="lp-top__score">
+              {phase !== 'intro' && (
+                <span className="lp-hud lp-hud--static pq-right" role="img" aria-label={`${rightCount} right so far`}>
+                  <RedTick size={20} /><strong>{rightCount}</strong><span>right</span>
                 </span>
-
-                <div className="lesson-stage-toolbar-actions">
-                  <button
-                    type="button"
-                    className="lesson-theme-toggle"
-                    onClick={handleThemeToggle}
-                    aria-label={practiceTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                  >
-                    {practiceTheme === 'dark' ? <FiSun /> : <FiMoon />}
-                  </button>
-
-                  <div className="lesson-header-stat xp practice-lesson-xp-stat">
-                    <span>XP</span>
-                    <div>
-                      <strong>{Math.max(0, Math.round(Number(xp || 0))).toLocaleString()}</strong>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    className="lesson-header-stat lesson-header-action rank practice-lesson-rank-stat"
-                    onClick={handleOpenLeaderboard}
-                    aria-label={currentUserRank ? `Open leaderboard. Current position ${formatOrdinalRank(currentUserRank)}` : 'Open leaderboard'}
-                  >
-                    <FiTrendingUp />
-                    <div>
-                      <strong>{currentUserRank ? formatOrdinalRank(currentUserRank) : 'Unranked'}</strong>
-                    </div>
-                  </button>
-                </div>
-
-                <div className="lesson-stage-topic-button lesson-stage-toolbar-topic practice-lesson-topic" role="presentation">
-                  <span className="lesson-stage-topic-text">{headerTopic}</span>
-                  <span className={`practice-lesson-topic-timer ${isTimerCritical ? 'is-critical' : ''}`.trim()}>
-                    {timerDisplay}
-                  </span>
-                </div>
-              </div>
-
-              <div
-                className="lesson-stage-progress-line"
-                aria-label={`${Math.round((phase === 'submitted' ? 1 : practiceQuestions.length ? ((currentQuestionIndex + 1) / practiceQuestions.length) : 0) * 100)} percent practice progress`}
-              >
-                {progressSegments.map((segment) => (
-                  <span
-                    key={segment.id}
-                    className={`lesson-progress-segment ${segment.complete ? 'is-complete' : ''} ${segment.current ? 'is-current' : ''}`.trim()}
-                    style={{ '--segment-progress': `${Math.round(segment.progress * 100)}%` }}
-                    aria-hidden="true"
-                  >
-                    <i />
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="lesson-stage-card is-assessment-stage-card practice-lesson-stage-card">
-      {phase === 'intro' && (
-        <section className="practice-session-grid practice-lesson-grid">
-          <article className="practice-session-panel practice-session-hero-card practice-session-intro-card practice-lesson-panel">
-            <span className="practice-session-kicker">Quiz snapshot</span>
-            <h2>{courseName}</h2>
-            <div className="practice-session-meta-grid">
-              <div className="practice-session-meta-card">
-                <strong>{practiceQuestions.length}</strong>
-                <span>Total questions</span>
-              </div>
-              <div className="practice-session-meta-card">
-                <strong>{formatDurationLabel(timerDurationSeconds)}</strong>
-                <span>Session timer</span>
-              </div>
-              <div className="practice-session-meta-card">
-                <strong>{PRACTICE_PASS_PERCENT}%</strong>
-                <span>Target score</span>
-              </div>
-            </div>
-          </article>
-        </section>
-      )}
-
-      {phase === 'active' && currentQuestion && (
-        <section className="practice-session-grid practice-session-grid-active practice-lesson-grid">
-          <div className="practice-session-question-col">
-          <article className="practice-session-panel practice-session-question-shell practice-lesson-panel">
-            <div className="practice-session-question-nav" ref={questionNavRef}>
-              {practiceQuestions.map((question, index) => (
-                <button
-                  key={question.id}
-                  type="button"
-                  data-chip-index={index}
-                  className={`practice-session-question-chip ${getQuestionState({
-                    index,
-                    currentIndex: currentQuestionIndex,
-                    activePhase: phase,
-                    response: responses[question.id],
-                    evaluation: evaluationMap[question.id],
-                    questionEval: questionEvals[question.id],
-                  })}`.trim()}
-                  onClick={() => setCurrentQuestionIndex(index)}
-                >
-                  {index + 1}
-                </button>
-              ))}
-            </div>
-
-            <div className="lesson-assessment-panel practice-session-question-card">
-              <div className="lesson-assessment-head practice-session-assessment-head">
-                <div className="lesson-assessment-copy">
-                  <span>{`Question ${currentQuestionIndex + 1} of ${practiceQuestions.length}`}</span>
-                  <MathText as="h3" text={currentQuestion.exercise?.prompt} />
-                </div>
-              </div>
-
-              <section className="lesson-assessment-question practice-session-assessment-question">
-                {(currentQuestion.exercise?.type === 'multiple_choice' || currentQuestion.exercise?.type === 'true_false') && (
-                  <div className="lesson-assessment-choice-list practice-session-choice-list">
-                    {(currentQuestion.exercise?.options || []).map((option, optionIndex) => {
-                      const isSelected = normalizeText(responses[currentQuestion.id]) === normalizeText(option);
-                      const isCorrectOption = isCurrentChecked && normalizeText(currentQuestion.exercise?.correctAnswer) === normalizeText(option);
-                      const isWrongAnswer = isCurrentChecked && isSelected && !isCorrectOption;
-                      const optionLabel = String.fromCharCode(65 + optionIndex);
-                      return (
-                        <label
-                          key={`${currentQuestion.id}-${option}`}
-                          className={[
-                            'lesson-choice-card',
-                            'practice-session-choice',
-                            isSelected && 'is-selected',
-                            isCurrentChecked && 'is-revealed',
-                            isCorrectOption && 'is-correct-answer',
-                            isWrongAnswer && 'is-wrong-answer',
-                          ].filter(Boolean).join(' ')}
-                        >
-                          <input
-                            type="radio"
-                            name={currentQuestion.id}
-                            value={option}
-                            checked={isSelected}
-                            onChange={() =>
-                              handleAnswerChange(currentQuestion.id, option, { fromOptionSelect: true })
-                            }
-                            disabled={isCurrentChecked}
-                          />
-                          <span className="practice-session-choice-marker">{optionLabel}</span>
-                          <MathText className="practice-session-choice-copy" text={option} />
-                          <span className="lesson-choice-state" aria-hidden="true" />
-                        </label>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {(currentQuestion.exercise?.type === 'fill_in' || currentQuestion.exercise?.type === 'theory') && (
-                  <div className="lesson-free-response lesson-assessment-response practice-session-response">
-                    <div className="lesson-free-response-head">
-                      <strong>Your response</strong>
-                      <span>{currentQuestion.exercise?.type === 'theory' ? 'Short written answer' : 'One precise answer'}</span>
-                    </div>
-                    <textarea
-                      value={responses[currentQuestion.id] || ''}
-                      onChange={(event) => handleAnswerChange(currentQuestion.id, event.target.value)}
-                      rows={currentQuestion.exercise?.type === 'theory' ? 6 : 4}
-                      placeholder={currentQuestion.exercise?.placeholder || 'Type your answer'}
-                      readOnly={isCurrentChecked}
-                    />
-                  </div>
-                )}
-
-                {isCurrentChecked && currentImmediateEval && (
-                  <div className={`practice-feedback-block ${currentImmediateEval.result.correct ? 'is-correct' : 'is-wrong'}`}>
-                    <div className="practice-feedback-status">
-                      {currentImmediateEval.result.correct
-                        ? <FiCheckCircle className="practice-feedback-icon" />
-                        : <FiXCircle className="practice-feedback-icon" />}
-                      <strong>{currentImmediateEval.result.correct ? 'Correct!' : 'Not quite.'}</strong>
-                    </div>
-                    {!currentImmediateEval.result.correct && currentImmediateEval.result.expectedAnswer && (
-                      <div className="practice-feedback-expected">
-                        <span>Expected answer</span>
-                        <MathText as="p" text={currentImmediateEval.result.expectedAnswer} />
-                      </div>
-                    )}
-                    {currentImmediateEval.result.explanation && (
-                      <div className="practice-feedback-explanation">
-                        <span>Explanation</span>
-                        <MathText as="p" text={currentImmediateEval.result.explanation} />
-                      </div>
-                    )}
-                  </div>
-                )}
-              </section>
-            </div>
-
-            {submissionError ? <p className="practice-session-feedback error">{submissionError}</p> : null}
-          </article>
-
-            <div className="practice-session-actions">
-              <button
-                type="button"
-                className="lesson-next-chunk-btn secondary"
-                onClick={() => setCurrentQuestionIndex((current) => Math.max(0, current - 1))}
-                disabled={currentQuestionIndex <= 0}
-              >
-                <FiChevronLeft />
-                Previous
-              </button>
-
-              {!isCurrentChecked ? (
-                <button
-                  type="button"
-                  className="lesson-check-answer"
-                  onClick={handleCheckAnswer}
-                  disabled={!hasCurrentResponse}
-                >
-                  Check answer
-                  <FiCheckCircle />
-                </button>
-              ) : allQuestionsChecked ? (
-                <button type="button" className="lesson-check-answer" onClick={handleFinishChecking}>
-                  See results
-                  <FiFlag />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="lesson-next-chunk-btn"
-                  onClick={() => {
-                    const afterCurrent = practiceQuestions.findIndex((q, i) => i > currentQuestionIndex && !questionEvals[q.id]);
-                    const target = afterCurrent >= 0
-                      ? afterCurrent
-                      : practiceQuestions.findIndex((q) => !questionEvals[q.id]);
-                    if (target >= 0) setCurrentQuestionIndex(target);
-                  }}
-                >
-                  Next question
-                  <FiChevronRight />
-                </button>
+              )}
+              {streak >= 2 && <span className="lp-streak" title={`${streak} right in a row`}><Tally count={streak} /></span>}
+              {isPaper && phase !== 'done' && (
+                <span className={`lp-hud lp-hud--static pq-timer${lowTime ? ' is-low' : ''}`} role="timer" aria-label={`${clock(phase === 'active' ? remaining : timerSeconds)} left`}>
+                  <FiClock aria-hidden="true" /><span>{clock(phase === 'active' ? remaining : timerSeconds)}</span>
+                </span>
               )}
             </div>
+            <div className="lp-top__toggles" role="group" aria-label="Sound and theme">{settingButtons}</div>
           </div>
-        </section>
-      )}
-
-      {phase === 'submitted' && attemptSummary && (
-        <>
-          <ConfettiOverlay
-            active={Boolean(celebrationMode)}
-            mode={celebrationMode || 'burst'}
-            onDone={() => setCelebrationMode(null)}
+          <ProgressTrail
+            label="Practice progress"
+            count={steps.length}
+            index={trailIndex}
+            furthest={phase === 'done' ? 0 : furthest}
+            labelFor={stepLabel}
+            locked={(i) => i === 0 || i === total + 1 || phase !== 'active'}
+            onJump={(i) => { playUiSound(i - 1 < at ? 'lessonSwipeBack' : 'lessonSwipeForward'); goToQuestion(i - 1); }}
+            bubble={buddy.bubble}
+            onBee={buddy.poke}
+            onBubbleClose={buddy.dismiss}
           />
-        <section className="practice-session-grid practice-lesson-grid">
-          <article className={`practice-session-panel practice-session-result-card practice-lesson-panel ${attemptSummary.passed ? 'is-result-pass' : 'is-result-fail'}`.trim()}>
-            <div className="practice-session-result-head">
-              <div>
-                <span>{attemptSummary.passed ? 'Practice cleared 🎉' : 'Practice finished'}</span>
-                <h2>{attemptSummary.passed ? 'Strong run under pressure.' : 'Your weak spots are visible now.'}</h2>
-                <p>
-                  {attemptSummary.timedOut
-                    ? 'The timer closed the session. Review the missed items, then go again.'
-                    : attemptSummary.passed
-                      ? 'You hit the score target. Review the answers or run it again for a faster finish.'
-                      : `You need ${PRACTICE_PASS_PERCENT}% to clear this session cleanly.`}
-                </p>
-              </div>
-              <ScoreRing percent={attemptSummary.percentScore} passed={attemptSummary.passed} />
-            </div>
-
-            <div className="practice-session-attempt-stats">
-              <div>
-                <span>Correct</span>
-                <strong>{`${attemptSummary.correctCount}/${attemptSummary.totalQuestions}`}</strong>
-              </div>
-              <div>
-                <span>Unanswered</span>
-                <strong>{attemptSummary.unansweredCount}</strong>
-              </div>
-              <div>
-                <span>Duration</span>
-                <strong>{formatDurationLabel(attemptSummary.durationSeconds)}</strong>
-              </div>
-            </div>
-
-            <div className="practice-session-result-actions">
-              {canReviewAnswers ? (
-                <button type="button" className="lesson-next-chunk-btn secondary" onClick={handleOpenReview}>
-                  Review answers
+        </div>
+        <div className="lp-pop lp-menu" ref={menuRef}>
+          <button type="button" className="lp-menu__button" aria-expanded={menuOpen} aria-haspopup="menu" aria-label="Practice menu" title="Practice menu" onClick={() => { playUiSound('click'); setMenuOpen((open) => !open); }}><FiMenu aria-hidden="true" /></button>
+          {menuOpen && (
+            <div className="lp-pop__panel lp-pop__panel--menu">
+              <div className="lp-menu__toggles" role="group" aria-label="Sound and theme">
+                <button type="button" role="switch" aria-checked={soundOn} className="lp-menu__setting" onClick={toggleSound}>
+                  {soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}<span>Sound</span><span className="lp-switch" aria-hidden="true" />
                 </button>
-              ) : null}
-              <button type="button" className="lesson-next-chunk-btn secondary" onClick={handleRetakePractice}>
-                <FiRefreshCw />
-                Retake
-              </button>
-              <button type="button" className="lesson-next-chunk-btn" onClick={handleBack}>
-                Back to practice
-              </button>
-            </div>
-          </article>
-        </section>
-        </>
-      )}
-
-      {phase === 'review' && currentQuestion && attemptSummary && (
-        <section className="practice-session-grid practice-session-grid-active practice-lesson-grid">
-          <div className="practice-session-question-col">
-          <article className="practice-session-panel practice-session-question-shell practice-lesson-panel">
-            <div className="practice-session-progress">
-              <div className="practice-session-progress-copy">
-                <span>{`Review ${currentQuestionIndex + 1} of ${practiceQuestions.length}`}</span>
-                <strong>{currentQuestion.chunkTitle || `Question ${currentQuestionIndex + 1}`}</strong>
-              </div>
-              <div className="practice-session-progress-bar" aria-hidden="true">
-                <span style={{ width: `${Math.round(((currentQuestionIndex + 1) / practiceQuestions.length) * 100)}%` }} />
-              </div>
-            </div>
-
-            <div className="practice-session-question-nav" ref={questionNavRef}>
-              {practiceQuestions.map((question, index) => (
-                <button
-                  key={question.id}
-                  type="button"
-                  data-chip-index={index}
-                  className={`practice-session-question-chip ${getQuestionState({
-                    index,
-                    currentIndex: currentQuestionIndex,
-                    activePhase: phase,
-                    response: responses[question.id],
-                    evaluation: evaluationMap[question.id],
-                  })}`.trim()}
-                  onClick={() => setCurrentQuestionIndex(index)}
-                >
-                  {index + 1}
+                <button type="button" role="switch" aria-checked={theme === 'dark'} className="lp-menu__setting" onClick={toggleTheme}>
+                  {theme === 'dark' ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}<span>Dark mode</span><span className="lp-switch" aria-hidden="true" />
                 </button>
-              ))}
-            </div>
-
-            <div className={`lesson-assessment-panel practice-session-question-card review ${currentEvaluation?.result?.correct ? 'is-correct' : 'is-wrong'}`.trim()}>
-              <div className="lesson-assessment-head practice-session-assessment-head">
-                <div className="lesson-assessment-copy">
-                  <span>{currentEvaluation?.result?.correct ? 'Correct' : currentEvaluation?.result?.missing ? 'Unanswered' : 'Incorrect'}</span>
-                  <MathText as="h3" text={currentQuestion.exercise?.prompt} />
-                  <p>Use the expected answer and explanation to spot the exact gap before you retake the session.</p>
-                </div>
-                <div className="lesson-assessment-meta">
-                  <strong>{`Review ${currentQuestionIndex + 1}`}</strong>
-                  <small>{currentQuestion.exercise?.type?.replace(/_/g, ' ') || 'question'}</small>
-                </div>
               </div>
-
-              {(currentQuestion.exercise?.type === 'multiple_choice' || currentQuestion.exercise?.type === 'true_false') && (
-                <div className="lesson-assessment-choice-list practice-session-choice-list">
-                  {(currentQuestion.exercise?.options || []).map((option, optionIndex) => {
-                    const isSelected = normalizeText(currentEvaluation?.response) === normalizeText(option);
-                    const isCorrect = normalizeText(currentQuestion.exercise?.correctAnswer) === normalizeText(option);
-                    const optionLabel = String.fromCharCode(65 + optionIndex);
-                    return (
-                      <div
-                        key={`${currentQuestion.id}-${option}`}
-                          className={`lesson-choice-card practice-session-choice review ${isSelected ? 'is-selected' : ''} ${isCorrect ? 'is-correct' : ''}`.trim()}
-                        >
-                          <span className="practice-session-choice-marker">{optionLabel}</span>
-                          <MathText className="practice-session-choice-copy" text={option} />
-                          <span className="lesson-choice-state" aria-hidden="true" />
-                        </div>
-                      );
-                    })}
+              <div className="lp-menu__lesson">
+                <button type="button" className="lp-menu__head" aria-expanded={detailsOpen} aria-controls="pq-details" onClick={() => setDetailsOpen((open) => !open)}>
+                  <span>{isPaper ? 'Paper details' : 'Quiz details'}</span><FiChevronDown aria-hidden="true" />
+                </button>
+                {detailsOpen && (
+                  <div className="lp-menu__details" id="pq-details">
+                    <p className="lp-menu__eyebrow">{[subjectName, getClassLabel(classCode), isPaper ? 'Practice paper' : 'Topic quiz'].filter(Boolean).join(' · ')}</p>
+                    <strong className="lp-menu__title">{title}</strong>
+                    <span className="lp-menu__position">{phase === 'active' ? `Question ${at + 1} of ${total} · ${answeredCount} answered` : phase === 'done' ? 'Finished' : 'Get ready'}</span>
                   </div>
-              )}
-
-              {(currentQuestion.exercise?.type === 'fill_in' || currentQuestion.exercise?.type === 'theory') && (
-                <div className="practice-session-review-block">
-                  <div>
-                    <span>Your answer</span>
-                    <p>{safeText(currentEvaluation?.response) || 'No answer submitted.'}</p>
-                  </div>
-                  <div>
-                    <span>Expected answer</span>
-                    <MathText as="p" text={currentEvaluation?.result?.expectedAnswer || 'No answer supplied.'} />
-                  </div>
-                </div>
-              )}
-
-              <div className="practice-session-review-block">
-                <div>
-                  <span>Expected answer</span>
-                  <MathText as="p" text={currentEvaluation?.result?.expectedAnswer || 'Review guidance unavailable.'} />
-                </div>
-                <div>
-                  <span>Explanation</span>
-                  <MathText as="p" text={currentEvaluation?.result?.explanation || 'No explanation was attached to this item.'} />
-                </div>
+                )}
+              </div>
+              <div role="menu" aria-label="Practice menu">
+                <FunMenuItems extras={extras} kind={noun} onPick={() => { setMenuOpen(false); stopSpeaking(); }} />
+                {phase === 'active' && answeredCount > 0 && !allAnswered && (
+                  <>
+                    <p className="lp-menu__group" aria-hidden="true">Done for now?</p>
+                    <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); finish(); }}><FiFlag aria-hidden="true" />Finish and see my score</button>
+                  </>
+                )}
+                <hr className="lp-menu__rule" role="separator" />
+                <Link role="menuitem" to={backTarget.to} state={backTarget.state} onClick={() => stopSpeaking()}><FiLogOut aria-hidden="true" />{backLabel}</Link>
               </div>
             </div>
+          )}
+        </div>
+      </header>
 
-          </article>
+      <main className="lp-stage" key={`${phase}-${phase === 'active' ? at : 0}`}>
+        {phase === 'intro' && (
+          <section className="lp-page lp-cover pq-cover">
+            <p className="lp-cover__where">
+              <span>{subjectName || 'Practice'}</span>
+              {classCode && <span>{getClassLabel(classCode)}</span>}
+              <span>{isPaper ? 'Practice paper' : 'Topic quiz'}</span>
+            </p>
+            <h1 className="lp-cover__title">{title}</h1>
+            {practice.description && practiceTitle(practice.description) !== title && <p className="lp-cover__desc">{practice.description}</p>}
+            <ul className="lp-cover__plan" aria-label={`What is in this ${noun}`}>
+              <li><strong>{total}</strong><span>{total === 1 ? 'question' : 'questions'}</span></li>
+              {isPaper
+                ? <li><strong>{Math.max(1, Math.round(timerSeconds / 60))}</strong><span>minutes on the clock</span></li>
+                : <li><strong>~{Math.max(2, Math.round(total * (kid ? 0.75 : 1)))}</strong><span>minutes</span></li>}
+              <li><strong>{PRACTICE_PASS_PERCENT}%</strong><span>to pass</span></li>
+            </ul>
+            <ul className="pq-rules" aria-label="How it works">
+              <li><span aria-hidden="true">👆</span>{kid ? 'One go at each question. Think first!' : 'One go at each question.'}</li>
+              <li><span aria-hidden="true">💡</span>{kid ? 'Then I show you the right answer.' : 'See the right answer straight after.'}</li>
+              <li><span aria-hidden="true">{isPaper ? '⏱️' : '🐢'}</span>{isPaper ? `The clock starts when you press Start. You have ${minutesLabel(timerSeconds)}.` : (kid ? 'No clock. Take your time.' : 'No clock. Work at your own pace.')}</li>
+            </ul>
+            {previousBest !== null && (
+              <p className="lp-cover__note"><Bee size={26} /> {previousBest >= 100 ? 'You got 100% last time. Can you do it again?' : `Your best so far is ${previousBest}%. Can you beat it?`}</p>
+            )}
+            {!canAccess && (
+              <UpgradePrompt requiredPlan="Serious Student" feature="premium practice sessions" onUpgrade={() => window.dispatchEvent(new CustomEvent('openUpgradeModal'))} />
+            )}
+          </section>
+        )}
 
-            <div className="practice-session-actions">
-              <button
-                type="button"
-                className="lesson-next-chunk-btn secondary"
-                onClick={() => setCurrentQuestionIndex((current) => Math.max(0, current - 1))}
-                disabled={currentQuestionIndex <= 0}
-              >
-                <FiChevronLeft />
-                Previous
-              </button>
-              {currentQuestionIndex < practiceQuestions.length - 1 ? (
-                <button
-                  type="button"
-                  className="lesson-next-chunk-btn"
-                  onClick={() => setCurrentQuestionIndex((current) => Math.min(practiceQuestions.length - 1, current + 1))}
-                >
-                  Next review
-                  <FiChevronRight />
-                </button>
-              ) : (
-                <button type="button" className="lesson-next-chunk-btn" onClick={() => setPhase('submitted')}>
-                  Back to summary
-                </button>
-              )}
+        {phase === 'active' && question && (
+          <PracticeQuestion
+            ref={listenRef}
+            question={question}
+            number={at + 1}
+            total={total}
+            outcome={outcome}
+            onAnswer={onAnswer}
+            onReady={setAnswerReady}
+            onSpeakingChange={setReadingAloud}
+            kid={kid}
+          />
+        )}
+
+        {phase === 'done' && summary && (
+          <section className="lp-page lp-finish pq-results">
+            <Stamp label={stampFor(summary)} bottom={summary.dateLabel} />
+            <h2 className="lp-finish__title">
+              {summary.percentScore === 100 ? (kid ? 'Perfect score!' : 'Full marks!')
+                : summary.passed ? (kid ? 'You passed!' : 'Passed!')
+                  : summary.timedOut ? 'Time is up!'
+                    : (kid ? 'Good effort!' : `${isPaper ? 'Paper' : 'Quiz'} done`)}
+            </h2>
+            <ScoreDial percent={summary.percentScore} passed={summary.passed} />
+            {previousBest !== null && summary.percentScore > previousBest && (
+              <p className="lp-finish__perfect"><span aria-hidden="true">🚀</span> New best! Up from {previousBest}%</p>
+            )}
+            <dl className="lp-finish__stats">
+              <div><dt>Right</dt><dd><CountUp to={summary.correctCount} /><small>/{summary.totalQuestions}</small></dd></div>
+              <div><dt>Time</dt><dd>{Math.max(1, Math.round(summary.durationSeconds / 60))}<small> min</small></dd></div>
+              {summary.bestRun >= 3 && <div><dt>Best run</dt><dd>{summary.bestRun}<small> in a row</small></dd></div>}
+              {summary.unansweredCount > 0 && <div><dt>Not answered</dt><dd>{summary.unansweredCount}</dd></div>}
+            </dl>
+            <p className="lp-finish__soft">
+              {summary.passed
+                ? (kid ? 'Brilliant work! Have a look at any you missed, then try another one.' : 'Well done. Look over the ones you missed so they stick.')
+                : (kid ? `You need ${PRACTICE_PASS_PERCENT}% to pass. Look at the answers, then have another go!` : `${PRACTICE_PASS_PERCENT}% passes. Go through the answers below, then try again.`)}
+            </p>
+            <div className="pq-actions">
+              <button type="button" className="lp-btn lp-btn--go" onClick={retry}>{kid ? 'Play again' : 'Try again'}</button>
+              {!summary.passed && <Link className="lp-btn pq-btn--soft" to={lessonsPath}>{kid ? 'Read the lessons' : 'Review the lessons'}</Link>}
             </div>
-          </div>
-        </section>
-      )}
+            <AnswerReview summary={summary} kid={kid} />
+            <FunCorner contentId={practiceId} engagement={practice.user_engagement} level={level} extras={extras} kind={noun} />
+            <div className="lp-finish__links">
+              <Link to={backTarget.to} state={backTarget.state}>{backLabel}</Link>
             </div>
           </section>
-        </main>
-      </div>
+        )}
+      </main>
 
-      {phase === 'intro' ? (
-        <div className="lesson-discussion-overlay practice-ready-overlay" role="presentation">
-          <div
-            className="lesson-discussion-modal practice-ready-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="practice-ready-title"
-          >
-            <div className="practice-ready-copy">
-              <span className="practice-session-kicker">Ready?</span>
-              <h3 id="practice-ready-title">Get your brain ready.</h3>
-              <p>
-                {`Start the ${practiceActionLabel} when you are settled. If you want the paper guidance first, open the prelim instructions before you begin.`}
-              </p>
+      {extras.overlays}
+
+      {party && <ConfettiOverlay key={party.key} active mode={party.mode} emojis={party.emojis} onDone={() => setParty(null)} />}
+
+      {cheer && (
+        <div className="lp-cheer" role="status" onAnimationEnd={() => setCheer(null)}>
+          <Tally count={cheer} /> <span>{cheer} right in a row!</span>
+        </div>
+      )}
+
+      {!isEnd && (
+        <footer ref={barRef} className={`lp-bar${outcome ? ` lp-bar--${outcome.correct ? 'right' : 'missed'}` : ''}`}>
+          <div className="lp-bar__inner">
+            <button type="button" className="lp-icon lp-icon--back" aria-label={phase === 'active' && at > 0 ? 'Previous question' : backLabel} title={phase === 'active' && at > 0 ? 'Previous question' : backLabel} onClick={back}><FiArrowLeft aria-hidden="true" /></button>
+            <div className="lp-bar__feedback">
+              {outcome && <div className="lp-bar__verdict" key={question.id} role="status"><PracticeVerdict question={question} outcome={outcome} number={at + 1} kid={kid} /></div>}
             </div>
-
-            <div className="practice-ready-actions">
-              <button type="button" className="lesson-footer-btn secondary" onClick={handleReadInstructions}>
-                Read instructions
-              </button>
+            <div className="lp-bar__end">
+              {checking && canSpeak() && <button type="button" className={`lp-listen lp-bar__listen${readingAloud ? ' is-on' : ''}`} onClick={() => listenRef.current?.toggleSpeech()} aria-pressed={readingAloud} aria-label={readingAloud ? 'Stop reading aloud' : 'Read this question to me'}>{readingAloud ? <FiSquare aria-hidden="true" /> : <FiHeadphones aria-hidden="true" />}{readingAloud ? 'Stop' : 'Read to me'}</button>}
+              {checking && isPaper && total > 1 && <button type="button" className="lp-linkish pq-skip" onClick={skip}>Skip</button>}
               <button
-                type="button"
-                className="lesson-next-chunk-btn"
-                onClick={handleStartPractice}
-                disabled={!canAccess}
+                type={checking ? 'submit' : 'button'}
+                form={checking ? 'pq-form' : undefined}
+                className={`lp-btn ${checking && !answerReady ? 'lp-btn--waiting' : 'lp-btn--go'}`}
+                onClick={checking ? undefined : advance}
+                disabled={checking ? !answerReady : !canAdvance}
               >
-                {`Start ${practiceActionLabel}`}
-                <FiChevronRight />
+                {primaryLabel}
               </button>
             </div>
           </div>
-        </div>
-      ) : null}
-
-      {showLeaderboardModal && (
-        <div
-          className="lesson-discussion-overlay lesson-thread-overlay"
-          role="presentation"
-          onClick={() => setShowLeaderboardModal(false)}
-        >
-          <div
-            className="lesson-discussion-modal lesson-thread-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Leaderboard"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <ProgressLeaderboardDrawer
-              open={showLeaderboardModal}
-              onClose={() => setShowLeaderboardModal(false)}
-              leaderboard={Array.isArray(leaderboard) ? leaderboard : []}
-              leaderboardRank={currentUserRank}
-              userId={user?.id}
-              loadingInitial={gamificationLoading && (!Array.isArray(leaderboard) || leaderboard.length === 0)}
-              refreshLeaderboard={refreshLeaderboard}
-            />
-          </div>
-        </div>
+        </footer>
       )}
-
-      {discussionModal && (
-        <DiscussionPanel
-          type={discussionModal}
-          entries={currentDiscussionEntries}
-          draft={discussionDraft}
-          composerType={discussionComposerType}
-          replyDrafts={discussionReplyDrafts}
-          activeReplyTarget={discussionActiveReply}
-          theme={practiceTheme}
-          currentUserKey={getUserKey(user)}
-          onClose={() => setDiscussionModal('')}
-          onDraftChange={setDiscussionDraft}
-          onComposerTypeChange={setDiscussionComposerType}
-          onReplyDraftChange={(id, val) => setDiscussionReplyDrafts((prev) => ({ ...prev, [id]: val }))}
-          onSubmit={handleDiscussionSubmit}
-          onReply={handleDiscussionReply}
-          onOpenReply={(id, type) => setDiscussionActiveReply((prev) => { const k = `${type}:${id}`; return prev === k ? '' : k; })}
-          onCloseReply={() => setDiscussionActiveReply('')}
-          onToggleLike={handleDiscussionLike}
-          onEditEntry={handleEditDiscussionEntry}
-          onEditReply={handleEditDiscussionReply}
-        />
-      )}
-
-      <ShareToStudyGroupModal
-        open={studyGroupShareOpen}
-        onClose={() => setStudyGroupShareOpen(false)}
-        sharePayload={studyGroupSharePayload}
-      />
-
-      <ShareToCommunityModal
-        open={communityShareOpen}
-        onClose={() => setCommunityShareOpen(false)}
-        sharePayload={communitySharePayload}
-      />
     </div>
   );
 }

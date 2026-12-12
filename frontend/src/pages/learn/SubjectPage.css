@@ -252,3 +252,20 @@
   .subject-hero__cta { flex: 1; min-width: 0; }
   .subject-hero__ring { width: 4.5rem; height: 4.5rem; order: 1; }
 }
+
+/* Large screens: a wider page, and when a subject has more than one strand,
+   the strands flow into two columns (read down the first, then the second). */
+@media (min-width: 1500px) {
+  .subject-page { max-width: none; }
+  .subject-lessons:has(> .lesson-group + .lesson-group) {
+    display: block;
+    columns: 2;
+    column-gap: var(--space-6);
+  }
+  .subject-lessons:has(> .lesson-group + .lesson-group) > .lesson-group {
+    break-inside: avoid;
+    margin-bottom: var(--space-5);
+    /* Room for the "Up next" tag, which sits above its lesson. */
+    padding-top: var(--space-1);
+  }
+}

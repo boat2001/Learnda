@@ -15,6 +15,7 @@ import api from '../../services/api';
 import { useAuth } from '../../hooks/useAuth';
 import usePageTitle from '../../hooks/usePageTitle';
 import GuestGateModal from '../../components/auth/GuestGateModal';
+import MathText from '../../components/common/MathText';
 import { getClassLevel } from '../../constants/education';
 import { playUiSound } from '../../utils/uiSounds';
 import { clock, finalTimeLabel, scoreLabel } from './tournamentFormat';
@@ -133,7 +134,7 @@ function FinalPanel({ final, me, canPlay, isAuthenticated, ownClass, remainingMs
       {question && (phase === 'question' || phase === 'reveal') && (
         <div className="tourney-question">
           <p className="arena-eyebrow">{question.round_name}{question.topic_title ? ` · ${question.topic_title}` : ''}</p>
-          <h2 className="tourney-question__prompt">{question.prompt}</h2>
+          <MathText as="h2" className="tourney-question__prompt" text={question.prompt} />
           {gentle && <p className="arena-muted">Ask a grown-up to read it with you. Every right answer wins a star!</p>}
           {question.type === 'short_answer' ? (
             canAnswer ? (

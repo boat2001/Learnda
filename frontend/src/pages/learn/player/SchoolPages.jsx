@@ -1,6 +1,7 @@
 // Pages of a school lesson (B1–SHS3). The flow and its state live in
 // LessonPlayer; these only draw a step and report what the learner did.
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import LessonFigure from '../../../components/figures/LessonFigure';
 import { Link } from 'react-router-dom';
 import MathText from '../../../components/common/MathText';
 import { evaluateExercise } from '../../../utils/lessonAssessment';
@@ -12,9 +13,9 @@ import { twiLessonItems } from '../../../utils/speechLanguage';
 import { buildReadAlong, readingBlocks } from '../../../utils/readAlong';
 import { bandForClass, lookUpWord, markBigWords, sentenceAround } from '../../../utils/bigWords';
 import { Bee, RedCross, RedTick, Stamp, Star } from './marks';
+import { praiseFor } from './praise';
+import { centreNewPart } from './centreNewPart';
 
-const PRAISE_FIRST = ['Well done!', 'Spot on.', 'Exactly right.', "You've got it.", 'Good thinking.', 'Correct!', 'Sharp!', 'Ayekoo!'];
-const PRAISE_SECOND = ['Got there!', 'Yes, that one.', 'Second time right.', 'Now you have it.'];
 const pick = (list, seed) => list[Math.abs(seed) % list.length];
 
 let katexAutoRender;
@@ -240,15 +241,25 @@ export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRev
   useEffect(() => { onSpeakingChange?.(speaking); }, [speaking, onSpeakingChange]);
   useEffect(() => () => onSpeakingChange?.(false), [onSpeakingChange]);
 
-  // Bring a newly revealed part into view without jumping past it.
+  // One more part revealed ("Tap to read on" or Continue): once it has
+  // rendered, move it to the middle of the screen and slide the earlier
+  // parts up. Not when "Read to me" opens the whole page at once.
+  const sectionRef = useRef(null);
+  const lastVisible = useRef(visible);
+  const centreNext = useRef(false);
+  if (visible !== lastVisible.current) {
+    centreNext.current = visible === lastVisible.current + 1;
+    lastVisible.current = visible;
+  }
   const onSettled = (el) => {
-    if (visible > 1 && el === proseRef.current?.lastElementChild) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (centreNext.current && el === proseRef.current?.lastElementChild) {
+      centreNext.current = false;
+      centreNewPart(el, sectionRef.current);
     }
   };
 
   return (
-    <section className={`lp-page lp-read${speaking ? ' is-reading-aloud' : ''}`}>
+    <section ref={sectionRef} className={`lp-page lp-read${speaking ? ' is-reading-aloud' : ''}`}>
       <h2 ref={headingRef} className="lp-heading">{step.heading}</h2>
       {step.illustration?.image_url && (
         <figure className="lp-figure">
@@ -256,6 +267,7 @@ export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRev
           {step.illustration.caption && <figcaption>{step.illustration.caption}</figcaption>}
         </figure>
       )}
+      {!step.illustration?.image_url && <LessonFigure topicId={lessonInfo.topicId} heading={step.heading} explicit={step.illustration?.figure} />}
       <div ref={proseRef} className="lp-prose" onClick={onClick}>
         {parts.slice(0, visible).map((html, i) => (
           <Part key={`${step.id}-${i}`} html={html} terms={terms} used={used} bigWords={bigWords} onSettled={onSettled} />
@@ -356,7 +368,7 @@ export const CheckPage = forwardRef(function CheckPage({ step, result, onResult,
     const run = ++runRef.current;
     primeAudio();
     setSpeaking(true);
-    const blocks = [form.querySelector('.lp-question'), ...form.querySelectorAll('.lp-option:not(.is-struck) .lp-option__text')].filter(Boolean);
+    const blocks = [form.querySelector('.lp-question'), ...form.querySelectorAll('.lp-option:not(.is-struck)')].filter(Boolean);
     const along = buildReadAlong(blocks);
     alongRef.current = along;
     speakLines(along.lines, {
@@ -406,7 +418,7 @@ export const CheckPage = forwardRef(function CheckPage({ step, result, onResult,
                 disabled={done || struck.includes(option)}
                 onClick={() => choose(option)}
               >
-                <span className="lp-option__key" aria-hidden="true">{options.length === 2 ? i + 1 : LETTERS[i]}</span>
+                <span className="lp-option__key" aria-hidden="true" data-say={`Option ${options.length === 2 ? i + 1 : LETTERS[i]},`}>{options.length === 2 ? i + 1 : LETTERS[i]}</span>
                 <span className="lp-option__text"><MathText text={option} /></span>
                 {state === 'is-right' && <RedTick size={34} className="lp-option__mark" />}
                 {state === 'is-struck' && <span className="lp-option__mark"><RedCross size={26} /></span>}
@@ -438,7 +450,7 @@ export function Verdict({ step, result, showStars }) {
     title = 'Not quite. One more go!';
     note = exercise.type === 'short_answer' ? 'Check your working and type it again.' : 'The crossed-out answer is not it.';
   } else if (tone === 'right') {
-    title = result.tries === 1 ? pick(PRAISE_FIRST, step.number + exercise.prompt.length) : pick(PRAISE_SECOND, step.number);
+    title = praiseFor(step, result.tries);
   } else {
     title = <>The answer is <MathText text={exercise.correctAnswer} /></>;
   }
@@ -479,6 +491,10 @@ export function WordsPage({ terms, onComplete }) {
   const [wrong, setWrong] = useState(() => new Set());
   const [firstTry, setFirstTry] = useState(0);
   const [justSolved, setJustSolved] = useState(null);
+  // The chip that was just tapped wrongly; its × shows briefly, then goes.
+  const [miss, setMiss] = useState(null);
+  const missTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(missTimer.current), []);
   const finished = solved.size === terms.length;
   const target = order[at];
 
@@ -499,6 +515,9 @@ export function WordsPage({ terms, onComplete }) {
     } else {
       playUiSound('error');
       setWrong((prev) => new Set(prev).add(i));
+      setMiss((prev) => ({ i, n: (prev?.n || 0) + 1 }));
+      window.clearTimeout(missTimer.current);
+      missTimer.current = window.setTimeout(() => setMiss(null), 1100);
     }
   };
 
@@ -522,6 +541,7 @@ export function WordsPage({ terms, onComplete }) {
           return (
             <button key={terms[i].term} type="button" className={`lp-chip ${state}`} onClick={() => tap(i)} disabled={solved.has(i)}>
               {(solved.has(i) || justSolved === i) && <RedTick size={22} />}
+              {miss?.i === i && <span className="lp-chip__x" key={miss.n}><RedCross size={22} /></span>}
               <MathText text={terms[i].term} />
             </button>
           );
@@ -544,7 +564,7 @@ export function RecapPage({ points, onComplete }) {
   return (
     <section className="lp-page lp-recap">
       <p className="lp-kicker">Before you go</p>
-      <h2 className="lp-heading">Say each one out loud, then tick it</h2>
+      <h2 className="lp-heading">Say it to yourself, then tick it</h2>
       <ul className="lp-recap__list">
         {points.map((point, i) => (
           <li key={i}>
@@ -574,7 +594,7 @@ function stampFor(score) {
 }
 
 /** Counts up from 0 so the result lands rather than just appears. */
-function CountUp({ to }) {
+export function CountUp({ to }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!to) { setN(0); return undefined; }
@@ -591,12 +611,15 @@ function CountUp({ to }) {
   return n;
 }
 
-export function FinishPage({ summary, nextLesson, onNext, backTo, backLabel, onRestart }) {
+export function FinishPage({ summary, nextLesson, onNext, backTo, backLabel, onRestart, children }) {
   const score = summary.checks ? summary.right / summary.checks : null;
   return (
     <section className="lp-page lp-finish">
       <Stamp label={stampFor(score)} bottom={summary.dateLabel} />
       <h2 className="lp-finish__title">Lesson done!</h2>
+      {summary.checks > 0 && summary.firstTry === summary.checks && (
+        <p className="lp-finish__perfect"><span aria-hidden="true">🏆</span> Perfect! Every answer right first time</p>
+      )}
       <dl className="lp-finish__stats">
         {summary.checks > 0 && <div><dt>First try</dt><dd><CountUp to={summary.firstTry} /><small>/{summary.checks}</small></dd></div>}
         {summary.stars > 0 && <div><dt>Stars</dt><dd><CountUp to={summary.stars} /> <Star size={22} /></dd></div>}
@@ -618,6 +641,7 @@ export function FinishPage({ summary, nextLesson, onNext, backTo, backLabel, onR
       ) : (
         <p className="lp-finish__soft">That was the last lesson here. Brilliant work.</p>
       )}
+      {children}
       <div className="lp-finish__links">
         <Link to={backTo}>{backLabel}</Link>
         <button type="button" className="lp-linkish" onClick={onRestart}>Do it again</button>

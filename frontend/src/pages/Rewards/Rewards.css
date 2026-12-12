@@ -160,3 +160,8 @@
     flex-direction: column;
   }
 }
+
+/* Large screens: let the card grids above spread out. */
+@media (min-width: 1500px) {
+  .rewards-page { max-width: 72rem; }
+}

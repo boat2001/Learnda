@@ -6,6 +6,21 @@
      SHS      a study desk: graph paper, crisp type, a fine underline.
    Loaded after LessonPlayer.css. */
 
+.kg-story {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  margin-block: 1.25rem;
+  border: 2px solid var(--brand-blue);
+  border-radius: 1.25rem;
+  background: var(--surface, transparent);
+  text-align: left;
+}
+
+.kg-story p {
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  line-height: 1.75;
+  max-width: 58ch;
+}
+
 .lp {
   --read-hl: color-mix(in srgb, var(--brand-blue) 30%, transparent);
   --read-hl-ink: inherit;
@@ -27,6 +42,8 @@
 .lp-read.is-reading-aloud .lp-prose :is(p, li, h3, h4, blockquote, td, th, figcaption):not(.is-reading):not(:has(.is-reading)) { opacity: var(--read-dim); transition: opacity .25s ease; }
 .lp .is-reading { background: var(--read-line); border-radius: 8px; box-shadow: 0 0 0 .35rem var(--read-line); transition: background .2s ease, box-shadow .2s ease; }
 .lp-heading.is-reading { box-shadow: 0 0 0 .4rem var(--read-line); }
+/* An answer's letter badge while "Option A" is being said. */
+.lp-option .lp-option__key.is-said { background: var(--read-hl, rgba(250, 184, 44, .9)); border-color: transparent; color: #1f3049; transform: scale(1.12); transition: transform .15s ease, background .15s ease; }
 
 /* "Read to me": a pressable button that pulses sound waves while reading. */
 .lp .lp-listen {

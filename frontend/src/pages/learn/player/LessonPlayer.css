@@ -24,6 +24,9 @@
   --stage-w: 46rem; /* the lesson column; the bottom bar lines up with its content */
   min-height: 100vh;
   min-height: 100dvh;
+  /* Header, then the stage filling the rest of the screen. */
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-family-sans);
@@ -59,6 +62,7 @@
   grid-template-columns: var(--top-h) minmax(0, 1fr) var(--top-h);
   align-items: stretch;
   gap: 1rem;
+  width: 100%;
   max-width: 68rem;
   margin: 0 auto;
   padding: .6rem 1.25rem;
@@ -169,14 +173,14 @@
 .lp-trail { flex: 1; min-width: 0; }
 .lp-trail__track {
   position: relative;
-  height: 8px;
+  height: 6px;
   border-radius: 6px;
   background: var(--surface-sunken);
-  box-shadow: inset 0 0 0 2px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .lp-trail__fill {
   height: 100%;
-  min-width: 8px;
+  min-width: 6px;
   border-radius: 6px;
   background: var(--kente);
   box-shadow: inset 0 -2px 0 rgba(31, 48, 73, 0.18);
@@ -204,10 +208,10 @@
 .lp-trail__stitches button::after {
   content: "";
   position: absolute;
-  left: 2px;
-  top: 2px;
-  width: 4px;
-  height: 4px;
+  left: 2.5px;
+  top: 1.5px;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
   background: var(--line-strong);
 }
@@ -216,7 +220,7 @@
 .lp-trail__stitches button:not(:disabled):hover::after { transform: scale(1.8); background: var(--brand-navy); }
 .lp-trail__bee {
   position: absolute;
-  top: -9px;
+  top: -10px;
   transition: left 0.55s cubic-bezier(0.3, 1.2, 0.5, 1), transform 0.55s cubic-bezier(0.3, 1.2, 0.5, 1);
   pointer-events: none;
 }
@@ -256,14 +260,27 @@
 /* ---------- the stage ---------- */
 
 .lp-stage {
+  /* Fills the space between the header and the bottom bar and centres a
+     short page in it, both ways; a long page simply scrolls.
+     --bar-space is the bar's measured height (set by the player). */
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
   max-width: var(--stage-w);
   margin: 0 auto;
-  padding: 1.75rem 1.25rem calc(var(--bar-h) + 6rem);
+  padding: 1.75rem 1.25rem calc(var(--bar-space, var(--bar-h)) + 1.75rem);
   animation: lp-turn 0.3s ease-out;
 }
+.lp-stage > .lp-plan-link { align-self: flex-start; }
+.lp-stage.lp-page { align-content: center; }
 @keyframes lp-turn { from { opacity: 0; transform: translateY(10px); } }
 
 .lp-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; align-content: start; }
+/* Blank room under the reading, grown only as needed so a newly revealed
+   part can scroll up to the middle of the screen (see centreNewPart.js). */
+.lp-read { padding-bottom: var(--lp-tail, 0px); }
 
 .lp-kicker {
   margin: 0;
@@ -292,6 +309,8 @@
 
 .lp-cover { gap: 1.35rem; }
 .lp-cover__where { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+/* The top bar already shows subject, class and lesson here; phones hide those, so keep these there. */
+@media (min-width: 641px) { .lp-cover__where { display: none; } }
 .lp-cover__where span {
   padding: 0.25rem 0.7rem;
   border: 2px solid var(--line);
@@ -739,7 +758,13 @@
   line-height: 1.5;
   animation: lp-turn 0.3s ease-out;
 }
-[data-theme="dark"] .lp-meaning { background: var(--surface-sunken); color: var(--ink); }
+/* Dark mode: a lit, subject-tinted card, so the meaning is still the thing to look at. */
+[data-theme="dark"] .lp-meaning {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tone, var(--brand-blue)) 30%, var(--surface)), color-mix(in srgb, var(--tone, var(--brand-blue)) 14%, var(--surface)));
+  border: 2px solid color-mix(in srgb, var(--tone, var(--brand-blue)) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone, var(--brand-blue)) 12%, transparent), 0 10px 28px rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
 .lp-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .lp-chip {
   display: inline-flex;
@@ -761,7 +786,17 @@
 .lp-chip:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
 .lp-chip:hover:not(:disabled) { border-color: var(--tone); }
 .lp-chip.is-hit { border-color: var(--brand-green); background: var(--tint-green); box-shadow: 0 4px 0 var(--ink-green); animation: lp-bump 0.35s ease-out; }
-.lp-chip.is-wrong { opacity: 0.5; text-decoration: line-through; text-decoration-color: var(--pen); animation: lp-shake 0.35s ease-in-out; }
+.lp-chip.is-wrong { animation: lp-shake 0.35s ease-in-out; }
+/* A quick red cross on a wrong tap, which then fades away. */
+.lp-chip__x { display: inline-flex; margin: -4px 0; animation: lp-chip-x 1.1s ease-in forwards; }
+.lp-chip__x .lp-cross { width: 22px; height: 22px; }
+@keyframes lp-chip-x {
+  0% { transform: scale(0.4); opacity: 0; }
+  15% { transform: scale(1.15); opacity: 1; }
+  70% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-chip__x { animation-duration: 0.01s; animation-delay: 1s; } }
 .lp-chip.is-solved { opacity: 1; background: var(--surface-sunken); color: var(--ink-faint); box-shadow: none; transform: translateY(3px); cursor: default; }
 .lp-glossary { display: grid; gap: 0.5rem; margin: 0.4rem 0 0; }
 .lp-glossary div { padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--surface); border: 2px solid var(--line); }
@@ -1032,6 +1067,14 @@
 
 .kg-needs { margin: 0; padding: 0.7rem 0.9rem; border: 2px dashed var(--line-strong); border-radius: 12px; font-size: 1.05rem; }
 
+/* KG pictures: big, and taller than school figures, because the picture carries the idea. */
+.kg-figure { margin: 1rem 0; text-align: center; }
+.kg-figure img { display: block; width: 100%; max-width: 30rem; max-height: 26rem; margin: 0 auto; object-fit: contain; border-radius: 20px; }
+.kg-figure__tap { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 20px; }
+.kg-figure__tap:active img { transform: scale(0.98); }
+.kg-figure__tap:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 3px; }
+.kg-figure figcaption { margin-top: 0.5rem; font-size: 1.05rem; font-weight: 700; color: var(--ink-soft); }
+
 .kg-song { display: grid; gap: 0.6rem; padding: 1.1rem; border-radius: 16px; background: var(--paper-deep); border: 2px solid var(--line); }
 .kg-song__head, .kg-steps__head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
 .kg-song__lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.15rem; }
@@ -1098,10 +1141,10 @@
   .lp-top__tools { grid-area: tools; height: auto; justify-content: center; gap: .4rem; }
   .lp-top__context, .lp-top__spacer { display: none; }
   .lp-top .lp-trail { grid-area: trail; padding: 0; }
-  .lp-trail__track { height: 6px; }
-  .lp-trail__fill { min-width: 6px; }
-  .lp-trail__stitches button::after { top: 1px; }
-  .lp-trail__bee { top: -9px; }
+  .lp-trail__track { height: 4px; }
+  .lp-trail__fill { min-width: 4px; }
+  .lp-trail__stitches button::after { top: .5px; }
+  .lp-trail__bee { top: -11px; }
   .lp-hud { height: 2.2rem; font-size: .8rem; padding: 0 .55rem; gap: .25rem; }
   .lp-hud:not(.lp-total-points) strong { min-width: 1.2rem; height: 1.2rem; font-size: .7rem; }
   .lp-top__score { gap: .35rem; }
@@ -1112,7 +1155,7 @@
   /* The menu stays a card at the right, under its button, not a full-width sheet. */
   .lp-pop__panel--menu { left: auto; right: .75rem; width: min(17.5rem, calc(100vw - 1.5rem)); }
   .lp-icon { width: 2.3rem; height: 2.3rem; font-size: 1.3rem; }
-  .lp-stage { padding: 1.3rem 1.1rem calc(var(--bar-h) + 5rem); }
+  .lp-stage { padding: 1.3rem 1.1rem calc(var(--bar-space, var(--bar-h)) + 1.3rem); }
   .lp-cover__plan { grid-template-columns: 1fr 1fr; }
   .lp-cover__plan li:nth-child(odd) { border-left: 0; }
   .lp-cover__plan li:nth-child(n + 3) { border-top: 2px dashed var(--line); }
@@ -1213,3 +1256,24 @@
   .lp-buddy, .lp-buddy--nudge { animation: none; }
   .lp-trail__bee--buddy .lp-bee, .lp-trail__bee--buddy.is-talking .lp-bee, .lp-trail__bee--buddy.is-party .lp-bee, .lp-trail__bee--buddy.is-oops .lp-bee { animation: none; }
 }
+
+/* Every answer right first time: a gold ribbon that pops in after the stamp. */
+.lp-finish__perfect {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin: .2rem 0 0; padding: .45rem 1rem;
+  border: 2px solid #d9930b; border-radius: 999px;
+  background: linear-gradient(90deg, #ffd166, #ffe8a3, #ffd166);
+  background-size: 200% 100%;
+  box-shadow: 0 3px 0 #b8770a;
+  color: #4a2e00; font-weight: 800;
+  animation: lp-perfect-in .6s .5s cubic-bezier(.3, 1.6, .5, 1) both, lp-perfect-shine 2.4s 1.1s linear infinite;
+}
+.lp-finish__perfect span { font-size: 1.3rem; display: inline-block; animation: lp-bee-party .7s 1s cubic-bezier(.3, 1.6, .5, 1) 2; }
+@keyframes lp-perfect-in { from { opacity: 0; transform: scale(.3) rotate(-8deg); } }
+@keyframes lp-perfect-shine { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .lp-finish__perfect, .lp-finish__perfect span { animation: none; } }
+
+/* KG stickers sit in a pill like the stars. */
+.lp-hud--static { cursor: default; }
+.lp-kg-stickers > span { font-size: .75rem; color: var(--ink-soft); }
+.lp-kg-stickers svg { flex: none; }

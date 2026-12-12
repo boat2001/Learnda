@@ -1,12 +1,15 @@
 // Turns a lesson payload into the ordered steps the lesson player walks
 // through. Pure: no React, no network.
 //
-// School lessons (B1–SHS3):  intro -> read/check pages -> key words -> recap -> finish
-//   Each exercise is placed after the page it checks, spread evenly so a
-//   learner never reads more than one page without trying something.
+// School lessons (B1–SHS3): intro -> all teaching -> checks -> words -> recap -> finish.
+// Questions from older imports have no reliable link to a teaching page.
 // Kindergarten:              intro (grown-up note, gather things) -> one step
 //   per activity -> finish (stickers and new words)
-import { getLevelGroup } from '../../../constants/education';
+import { getLevelGroup } from '../../../constants/education.js';
+import { learnerRecap } from '../../../utils/learnerRecap.js';
+import { balancePuzzles } from '../../../components/interactives/balanceModel.js';
+
+export const LESSON_FLOW_VERSION = 2;
 
 const SUMMARY_HEADING = /^key words and summary$/i;
 
@@ -36,6 +39,22 @@ export function lessonLevel(lesson) {
 }
 
 // ---------- school lessons ----------
+
+/**
+ * A hands-on step for a page that asks for one (chunk.interactive), or null.
+ * { type: 'balance', title?, intro?, puzzles: [{ left: '2x + 3', right: '11', guess?: true | [n...] }] }
+ */
+function playStepFor(chunk, i) {
+  const spec = chunk.interactive;
+  if (!spec || typeof spec !== 'object') return null;
+  if (spec.type === 'balance') {
+    const puzzles = balancePuzzles(spec);
+    if (!puzzles.length) return null;
+    return { kind: 'play', id: `play_${chunk.id || i}`, widget: 'balance', puzzles,
+      title: text(spec.title) || 'Keep the scale level', intro: text(spec.intro), heading: text(chunk.heading) };
+  }
+  return null;
+}
 
 const GROUP_BREAKERS = new Set(['UL', 'OL', 'TABLE', 'FIGURE', 'BLOCKQUOTE', 'PRE']);
 
@@ -81,12 +100,12 @@ function keyTermsOf(lesson, summaryChunk) {
 }
 
 function summaryPointsOf(lesson, summaryChunk) {
-  const fromMeta = (lesson?.metadata?.summary_points || []).map(text).filter(Boolean);
+  const fromMeta = (lesson?.metadata?.summary_points || []).map(text).filter(Boolean).map(learnerRecap);
   if (fromMeta.length || !summaryChunk) return fromMeta;
   // Older imports: the list after "Remember:" in the summary chunk.
   const html = chunkHtml(summaryChunk);
   const at = html.search(/Remember:/i);
-  return at < 0 ? [] : listItems(html.slice(at)).map((li) => li.text).filter(Boolean);
+  return at < 0 ? [] : listItems(html.slice(at)).map((li) => li.text).filter(Boolean).map(learnerRecap);
 }
 
 function exercisesOf(lesson) {
@@ -111,20 +130,17 @@ function schoolSteps(lesson) {
   const points = summaryPointsOf(lesson, summaryChunk);
 
   const steps = [{ kind: 'intro' }];
-  const after = pages.map(() => []);
-  exercises.forEach((ex, j) => {
-    const at = pages.length ? Math.min(pages.length - 1, Math.floor((j * pages.length) / exercises.length)) : 0;
-    if (after[at]) after[at].push(ex);
-  });
-  let checkNumber = 0;
   pages.forEach((chunk, i) => {
     steps.push({ kind: 'read', id: chunk.id || `chunk_${i}`, heading: text(chunk.heading), html: chunkHtml(chunk), parts: splitIntoParts(chunkHtml(chunk)), illustration: chunk.illustration || null, page: i + 1, pages: pages.length });
-    after[i].forEach((exercise) => {
-      checkNumber += 1;
-      steps.push({ kind: 'check', id: exercise.id, exercise, context: { heading: text(chunk.heading), html: chunkHtml(chunk) }, number: checkNumber, total: exercises.length });
-    });
+    const play = playStepFor(chunk, i);
+    if (play) steps.push(play);
   });
-  if (!pages.length) exercises.forEach((exercise, j) => steps.push({ kind: 'check', id: exercise.id, exercise, number: j + 1, total: exercises.length }));
+  // Imported questions have no reliable link to a teaching page. Teach the
+  // whole lesson first rather than guessing which page prepares each answer.
+  if (pages.length) exercises.forEach((exercise, j) => steps.push({
+    kind: 'check', id: exercise.id, exercise, number: j + 1, total: exercises.length,
+    context: { heading: text(lesson.title), html: pages.map(chunkHtml).join('') },
+  }));
   if (terms.length) steps.push({ kind: 'words', terms });
   if (points.length) steps.push({ kind: 'recap', points });
   steps.push({ kind: 'finish' });
@@ -144,8 +160,11 @@ const AREA_BY_LABEL = {
 function kgFromChunks(lesson) {
   const chunks = lesson?.lesson_document?.chunks || [];
   const note = chunks.find((c) => /^for the adult$/i.test(text(c.heading)));
+  const story = chunks.find((c) => /^our story$/i.test(text(c.heading)));
+  const teaching = chunks.find((c) => /^let us find out$/i.test(text(c.heading)));
+  const home = chunks.find((c) => /^try it in your day$/i.test(text(c.heading)));
   const activities = chunks
-    .filter((c) => c !== note && !/^new words$/i.test(text(c.heading)))
+    .filter((c) => ![note, story, teaching, home].includes(c) && !/^new words$/i.test(text(c.heading)))
     .map((c) => {
       if (typeof DOMParser === 'undefined') return null;
       const doc = new DOMParser().parseFromString(chunkHtml(c), 'text/html');
@@ -162,15 +181,18 @@ function kgFromChunks(lesson) {
       };
     })
     .filter(Boolean);
-  return { note_for_adult: note ? htmlToText(chunkHtml(note)) : '', activities };
+  return { note_for_adult: note ? htmlToText(chunkHtml(note)) : '',
+    story_opening: story ? htmlToText(chunkHtml(story)) : '',
+    teaching: teaching ? teaching.paragraphs.map((p) => htmlToText(p.body_html || '')).filter(Boolean) : [],
+    home_connection: home ? htmlToText(chunkHtml(home)) : '', activities };
 }
 
 function kgSteps(lesson) {
   const kg = lesson?.metadata?.kg?.activities?.length ? lesson.metadata.kg : kgFromChunks(lesson);
   const materials = [...new Set(kg.activities.flatMap((a) => a.materials || []))];
-  const steps = [{ kind: 'kg-intro', note: kg.note_for_adult, materials }];
+  const steps = [{ kind: 'kg-intro', note: kg.note_for_adult, story: kg.story_opening || '', teaching: kg.teaching || [], materials, illustration: kg.story_illustration || null }];
   kg.activities.forEach((activity, i) => steps.push({ kind: 'activity', id: `activity_${i}`, activity, number: i + 1, total: kg.activities.length }));
-  steps.push({ kind: 'kg-finish', words: (lesson?.metadata?.new_words || []).map(text).filter(Boolean) });
+  steps.push({ kind: 'kg-finish', homeConnection: kg.home_connection || '', words: (lesson?.metadata?.new_words || []).map(text).filter(Boolean) });
   return steps;
 }
 

@@ -132,8 +132,14 @@ export function progressEstimator(text) {
     total += /[.!?]/.test(c) ? 7 : /[,;:]/.test(c) ? 4 : 1;
     weights.push(total);
   }
-  return (share) => charAtWeight(weights, Math.max(0, Math.min(1, share)) * total);
+  const at = (share) => charAtWeight(weights, Math.max(0, Math.min(1, share)) * total);
+  at.total = total;
+  return at;
 }
+
+// Roughly how long one unit of progressEstimator weight takes to say at
+// normal speed (about 14 letters a second, with the pauses at stops).
+const MS_PER_WEIGHT = 62;
 
 function charAtWeight(weights, target) {
   let lo = 0;
@@ -213,18 +219,38 @@ export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = ()
   const speakBrowser = (text, line = null) => new Promise((resolve) => {
     if (!hasBrowserVoice()) { resolve(); return; }
     const utterance = new window.SpeechSynthesisUtterance(text);
+    let ticker = 0;
+    const done = () => { window.clearInterval(ticker); resolve(); };
     if (onWord && line) {
       onWord(line.source, line.offset);
+      // Many voices (Chrome's Google voices, most phones) never report word
+      // boundaries, which left the first word lit for the whole line. Follow
+      // an estimate from the time spoken until a real boundary arrives.
+      let heard = false;
       utterance.onboundary = (event) => {
-        if (!stopped && event.name === 'word') onWord(line.source, line.offset + event.charIndex);
+        if (stopped || event.name !== 'word') return;
+        heard = true;
+        window.clearInterval(ticker);
+        onWord(line.source, line.offset + event.charIndex);
+      };
+      utterance.onstart = () => {
+        const began = performance.now();
+        const estimate = progressEstimator(text);
+        const ms = estimate.total * (MS_PER_WEIGHT / Math.max(0.5, rate));
+        let last = -1;
+        ticker = window.setInterval(() => {
+          if (stopped || heard) { window.clearInterval(ticker); return; }
+          const at = estimate(Math.min(0.99, (performance.now() - began) / ms));
+          if (at !== last) { last = at; onWord(line.source, line.offset + at); }
+        }, 60);
       };
     }
     const voice = pickBrowserVoice();
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang || 'en-GB';
     utterance.rate = rate;
-    utterance.onend = resolve;
-    utterance.onerror = resolve;
+    utterance.onend = done;
+    utterance.onerror = done;
     window.speechSynthesis.speak(utterance);
   });
 
@@ -248,6 +274,8 @@ export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = ()
       let at = -1;
       if (timed) at = timedAt(timed, audio.currentTime * 1000);
       else if (audio.duration > 0 && Number.isFinite(audio.duration)) at = estimate(audio.currentTime / audio.duration);
+      // Length not known yet (still streaming): estimate from the time played.
+      else at = estimate(Math.min(0.99, (audio.currentTime * 1000) / (estimate.total * MS_PER_WEIGHT)));
       if (at >= 0) {
         at = Math.min(line.text.length - 1, at);
         if (at !== last) { last = at; onWord(line.source, line.offset + at); }

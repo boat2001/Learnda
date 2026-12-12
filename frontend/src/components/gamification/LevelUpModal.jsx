@@ -38,7 +38,7 @@ export default function LevelUpModal({ level, onClose }) {
 
   return (
     <>
-      <ConfettiOverlay active={confettiActive} mode="fireworks" onDone={() => setConfettiActive(false)} />
+      <ConfettiOverlay active={confettiActive} mode="grand" emojis={['🚀', '⭐', '🎉']} onDone={() => setConfettiActive(false)} />
       <div
         className={`levelup-backdrop ${visible ? 'levelup-backdrop--visible' : ''}`}
         onClick={handleClose}

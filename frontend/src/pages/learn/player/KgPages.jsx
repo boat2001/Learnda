@@ -33,13 +33,39 @@ function useSpeaker() {
 /** The elements inside `root` that show each line, for the read-along glow. */
 const lineElements = (root, selector) => (root ? [...root.querySelectorAll(selector)] : []);
 
+/** A big picture for the child. When it has a caption, tapping it reads the caption aloud. */
+function KgFigure({ illustration }) {
+  if (!illustration?.image_url) return null;
+  const { image_url: src, alt, caption } = illustration;
+  const img = <img src={src} alt={alt || ''} loading="lazy" />;
+  return (
+    <figure className="kg-figure">
+      {caption && canSpeak()
+        ? <button type="button" className="kg-figure__tap" onClick={() => speak(caption, { rate: 0.8 })} aria-label={`${alt || 'Picture'}. Tap to hear: ${caption}`}>{img}</button>
+        : img}
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
 export function KgIntro({ lesson, step, gathered, onGather }) {
   const speaker = useSpeaker();
   const noteRef = useRef(null);
+  const storyRef = useRef(null);
   return (
     <section className="lp-page kg-intro">
       <p className="lp-kicker">Play time</p>
       <h1 className="kg-title">{lesson.title}</h1>
+      {step.story && (
+        <div className="kg-story" ref={storyRef}>
+          <h2>Our story</h2>
+          <p>{step.story}</p>
+          <KgFigure illustration={step.illustration} />
+          {step.teaching?.length > 0 && <h2>Let us find out</h2>}
+          {(step.teaching || []).map((line, i) => <p key={i}>{line}</p>)}
+          {canSpeak() && <button type="button" className="lp-listen" onClick={() => speaker.play([step.story, ...(step.teaching || [])], 0.8, lineElements(storyRef.current, 'p'))}>{speaker.playing ? 'Stop' : 'Read our story'}</button>}
+        </div>
+      )}
       {step.note && (
         <aside className="kg-adult">
           <h2>For the grown-up</h2>
@@ -89,6 +115,9 @@ export function ActivityPage({ step, doneSteps, onToggleStep }) {
           <h2 className="kg-band__title">{activity.heading}</h2>
         </div>
       </header>
+      <p className="lp-hint">{step.number === 1 ? 'Let us bring our story to life.' : 'Now let us try the idea another way.'} Grown-up: show it first, then try it together.</p>
+
+      <KgFigure illustration={activity.illustration} />
 
       {activity.materials?.length > 0 && (
         <p className="kg-needs"><strong>You need:</strong> {activity.materials.join(', ')}</p>
@@ -143,11 +172,12 @@ export function ActivityPage({ step, doneSteps, onToggleStep }) {
   );
 }
 
-export function KgFinish({ stickers, total, words, nextLesson, onNext, backTo, backLabel, onRestart }) {
+export function KgFinish({ stickers, total, words, homeConnection, nextLesson, onNext, backTo, backLabel, onRestart, children }) {
   return (
     <section className="lp-page kg-finish">
       <Stamp label="WELL DONE" tone="green" />
       <h2 className="kg-title">You did it!</h2>
+      {homeConnection && <div className="kg-story"><h3>Try it in your day</h3><p>{homeConnection}</p>{canSpeak() && <button type="button" className="lp-listen" onClick={() => speak(homeConnection, { rate: 0.8 })}>Read to me</button>}</div>}
       <div className="kg-sheet" aria-label={`${stickers} of ${total} stickers`}>
         {Array.from({ length: total }).map((_, i) => <Sticker key={i} n={i} size={72} earned={i < stickers} />)}
       </div>
@@ -169,6 +199,7 @@ export function KgFinish({ stickers, total, words, nextLesson, onNext, backTo, b
           <button type="button" className="lp-btn lp-btn--go" onClick={onNext}>Play the next one</button>
         </div>
       )}
+      {children}
       <div className="lp-finish__links">
         <Link to={backTo}>{backLabel}</Link>
         <button type="button" className="lp-linkish" onClick={onRestart}>Play again</button>

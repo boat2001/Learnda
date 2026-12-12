@@ -49,7 +49,7 @@ export default function StreakMilestone({ streak, onClose }) {
   return (
     <>
       {confettiActive && (
-        <ConfettiOverlay active={confettiActive} mode={streak >= 30 ? 'fireworks' : 'burst'} onDone={() => setConfettiActive(false)} />
+        <ConfettiOverlay active={confettiActive} mode={streak >= 30 ? 'grand' : 'cannons'} emojis={['🔥', '⭐']} onDone={() => setConfettiActive(false)} />
       )}
       <div
         className={`streak-backdrop ${visible ? 'streak-backdrop--visible' : ''}`}

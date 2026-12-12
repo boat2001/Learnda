@@ -338,7 +338,7 @@ export default function ArenaMatch() {
       playUiSound(outcome.correct ? 'success' : 'error');
       if (done) {
         playUiSound('courseComplete');
-        if (summary.accuracy >= 80) setCelebrate('burst');
+        if (summary.accuracy >= 80) setCelebrate('cannons');
       }
     } catch (submitError) {
       if (submitError.status === 409) {
@@ -364,7 +364,7 @@ export default function ArenaMatch() {
   }, [phase, question, submit, pendingAnswer]);
 
   const next = useCallback(() => {
-    if (finished && match?.opponent && match.score > match.opponent.score) setCelebrate('fireworks');
+    if (finished && match?.opponent && match.score > match.opponent.score) setCelebrate('grand');
     setPhase('loading');
     load();
   }, [finished, load, match]);
@@ -411,7 +411,7 @@ export default function ArenaMatch() {
   if (phase === 'results') {
     return (
       <section className="arena arena-match">
-        <ConfettiOverlay active={Boolean(celebrate)} mode={celebrate || 'burst'} onDone={() => setCelebrate(null)} />
+        <ConfettiOverlay active={Boolean(celebrate)} mode={celebrate || 'burst'} emojis={['🏆', '🎉', '⭐']} onDone={() => setCelebrate(null)} />
         {error && <p className="arena-error" role="alert">{error}</p>}
         <Results match={match} onPlayAgain={playAgain} starting={starting} />
       </section>

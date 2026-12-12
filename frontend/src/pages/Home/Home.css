@@ -36,6 +36,19 @@
   .landing-hero .landing-hero__lead { font-size: 1.3rem; line-height: 1.5; max-width: 36rem; margin: var(--space-4) 0 var(--space-5); text-wrap: pretty; }
 }
 
+/* Large screens: a bigger hero, so the words and the bee fill the width
+   instead of leaving a gap between them. */
+@media (min-width: 1500px) {
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40rem);
+    min-height: clamp(28rem, calc(62svh - var(--header-height)), 38rem);
+  }
+  .landing-hero__copy { max-width: 48rem; }
+  .landing-hero > .bee-lesson { max-width: 40rem; }
+  .landing-hero .landing-hero__title { font-size: 3.6rem; }
+  .landing-hero .landing-hero__lead { font-size: 1.5rem; max-width: 44rem; }
+}
+
 @media (min-width: 641px) {
   .landing-hero .landing-hero__actions { flex-wrap: nowrap; gap: var(--space-4); }
   .landing-hero__actions .btn { flex: 0 0 auto; padding-inline: 1.5rem; font-size: 1.05rem; }
@@ -398,6 +411,25 @@
    =================================================================== */
 
 .learner-home { display: grid; gap: var(--space-6); }
+
+/* Large screens: a two-column dashboard. Subjects and the next lesson stay
+   in the main column; class progress and My Space sit beside them.
+   Only when My Space is shown (not in kindergarten), so a short page
+   never ends up with an empty side column. */
+@media (min-width: 1500px) {
+  .learner-home:has(> .hms) {
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 27rem);
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+  .learner-home:has(> .hms) > * { grid-column: 1 / -1; }
+  .learner-home:has(> .hms):has(> .home-track) > .continue-card { grid-column: 1; align-self: stretch; }
+  .learner-home:has(> .hms) > .home-track { grid-column: 2; align-self: stretch; align-content: center; }
+  .learner-home:has(> .hms) > .home-block:not(.hms) { grid-column: 1; }
+  .learner-home:has(> .hms) > .hms { grid-column: 2; }
+  .learner-home:has(> .hms):has(> .practice-banner) > .hms { grid-row: span 2; }
+  .learner-home:has(> .hms) > .practice-banner { grid-column: 1; }
+}
 
 .learner-home__hello {
   display: flex;

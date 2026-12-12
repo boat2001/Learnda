@@ -1,0 +1,53 @@
+/* Lesson figures: Learnda's colours, set once here for light and dark mode. */
+.fig {
+  --f-ink: #1f3049; --f-soft: #5a6780; --f-paper: #ffffff; --f-tint: #fff7ec; --f-line: #d9cfbf; --f-grid: #e9e1d4;
+  --f-orange: #f7811f; --f-amber: #f5a524; --f-green: #4f8a2b; --f-blue: #2f6fd0; --f-navy: #1f3049; --f-red: #d1452a;
+  --f-purple: #7a4bc2; --f-sky: #a9d4f5; --f-soil: #8a5a2b; --f-grey: #8e99ab; --f-cloud: #e6edf5; --f-night: #16213a;
+  margin: 0; padding: .75rem .75rem .5rem; border-radius: 16px; background: var(--surface, #fff); border: 2px solid var(--line, #e7dfd0);
+}
+[data-theme="dark"] .fig {
+  --f-ink: #eef2f8; --f-soft: #b8c3d6; --f-paper: #1d2940; --f-tint: #17233a; --f-line: #3a4b68; --f-grid: #2a3a56;
+  --f-orange: #ff9a4a; --f-amber: #ffc04d; --f-green: #8cc46a; --f-blue: #6fa4f0; --f-navy: #3a5480; --f-red: #ff7a5c;
+  --f-purple: #b394f0; --f-sky: #3b6a95; --f-soil: #b07c49; --f-grey: #7d8aa0; --f-cloud: #9fb0c6; --f-night: #0a101c;
+}
+.fig-svg { display: block; width: 100%; height: auto; max-height: 26rem; margin: 0 auto; font-family: Nunito, "Segoe UI", system-ui, sans-serif; overflow: visible; }
+.fig figcaption { margin-top: .45rem; font-size: .9rem; font-weight: 700; color: var(--ink-soft, #46546a); text-align: center; }
+
+.f-label { fill: var(--f-ink); paint-order: stroke; stroke: var(--f-paper); stroke-width: 4px; stroke-linejoin: round; }
+.f-label.f-on-dark { fill: #fff; stroke: none; }
+.f-on-dark { fill: #fff; }
+.f-label.f-no-halo { stroke: none; }
+.f-soft { fill: var(--f-soft); }
+.f-text-orange { fill: var(--f-orange); } .f-text-green { fill: var(--f-green); } .f-text-blue { fill: var(--f-blue); }
+.f-text-red { fill: var(--f-red); } .f-text-purple { fill: var(--f-purple); } .f-text-amber { fill: var(--f-amber); }
+
+.f-fill-orange { fill: var(--f-orange); } .f-fill-amber { fill: var(--f-amber); } .f-fill-green { fill: var(--f-green); }
+.f-fill-blue { fill: var(--f-blue); } .f-fill-navy { fill: var(--f-navy); } .f-fill-navy-solid { fill: #1f3049; }
+.f-fill-red { fill: var(--f-red); } .f-fill-purple { fill: var(--f-purple); } .f-fill-sky { fill: var(--f-sky); }
+.f-fill-soil { fill: var(--f-soil); } .f-fill-grey { fill: var(--f-grey); } .f-fill-paper { fill: var(--f-paper); }
+.f-fill-ink { fill: var(--f-ink); } .f-fill-tint { fill: var(--f-tint); } .f-fill-cloud { fill: var(--f-cloud); }
+.f-fill-night { fill: var(--f-night); opacity: .82; } .f-fill-wing { fill: var(--f-sky); opacity: .85; } .f-fill-soft { fill: var(--f-soft); }
+[data-theme="dark"] .f-fill-navy-solid { fill: #2b416a; }
+
+.f-stroke-orange { stroke: var(--f-orange); } .f-stroke-amber { stroke: var(--f-amber); } .f-stroke-green { stroke: var(--f-green); }
+.f-stroke-blue { stroke: var(--f-blue); } .f-stroke-navy { stroke: var(--f-navy); } .f-stroke-red { stroke: var(--f-red); }
+.f-stroke-purple { stroke: var(--f-purple); } .f-stroke-soil { stroke: var(--f-soil); } .f-stroke-grey { stroke: var(--f-grey); }
+.f-stroke-ink { stroke: var(--f-ink); } .f-stroke-soft { stroke: var(--f-soft); } .f-stroke-paper { stroke: var(--f-paper); }
+
+.f-ring-orange { stroke: var(--f-orange); stroke-width: 3; } .f-ring-amber { stroke: var(--f-amber); stroke-width: 3; }
+.f-ring-green { stroke: var(--f-green); stroke-width: 3; } .f-ring-blue { stroke: var(--f-blue); stroke-width: 3; }
+.f-ring-red { stroke: var(--f-red); stroke-width: 3; } .f-ring-purple { stroke: var(--f-purple); stroke-width: 3; }
+.f-ring-grey { stroke: var(--f-line); stroke-width: 2; } .f-ring-navy { stroke: var(--f-navy); stroke-width: 3; }
+.f-ring-soil { stroke: var(--f-soil); stroke-width: 3; } .f-ring-ink { stroke: var(--f-ink); }
+
+.f-arrow { fill: none; stroke-linecap: round; }
+.f-arrow:not([class*="f-stroke-"]) { stroke: var(--f-ink); }
+.f-box { stroke-width: 3; }
+.f-box:not([class*="f-ring-"]) { stroke: var(--f-line); }
+.f-box-dark .f-label { fill: #fff; stroke: none; }
+.f-outline { stroke: var(--f-ink); stroke-width: 1.5; }
+.f-cellbox { stroke: var(--f-paper); stroke-width: 2; }
+.f-cell-empty { fill: var(--f-tint); stroke: var(--f-line); stroke-width: 2; }
+.f-grid { stroke: var(--f-grid); stroke-width: 1; }
+.f-see-through { fill-opacity: .28; }
+.f-glow { opacity: .35; }

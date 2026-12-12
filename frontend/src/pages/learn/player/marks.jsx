@@ -42,10 +42,10 @@ export function Bee({ size = 34 }) {
  * the bee flying at its front edge. Every reached step is a stitch the
  * learner can jump back to.
  */
-export function ProgressTrail({ count, index, furthest, labelFor, onJump, locked, bubble = null, onBee = null, onBubbleClose = null }) {
+export function ProgressTrail({ count, index, furthest, labelFor, onJump, locked, bubble = null, onBee = null, onBubbleClose = null, label = 'Lesson progress' }) {
   const percent = count > 1 ? (index / (count - 1)) * 100 : 0;
   return (
-    <nav className="lp-trail" aria-label="Lesson progress">
+    <nav className={`lp-trail${count > 16 ? ' lp-trail--dense' : ''}`} aria-label={label}>
       <div className="lp-trail__track">
         <div className="lp-trail__fill" style={{ width: `${percent}%` }} />
         <ol className="lp-trail__stitches">

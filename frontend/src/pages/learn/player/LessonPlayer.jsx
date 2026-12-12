@@ -19,16 +19,19 @@ import { getClassLabel } from '../../../constants/education';
 import { recordGuestCompletion } from '../../../utils/guestProgress';
 import { recordLastActivity, ACTIVITY_TYPES } from '../../../utils/lastActivity';
 import { getUiSoundsEnabled, playUiSound, setUiSoundsEnabledLocal } from '../../../utils/uiSounds';
-import { buildLessonSteps, lessonLevel } from './buildLessonSteps';
+import { buildLessonSteps, lessonLevel, LESSON_FLOW_VERSION } from './buildLessonSteps';
 import { lessonSchedule } from '../lessonSchedule';
 import { ProgressTrail, Star, Sticker, Tally } from './marks';
 import useBeeBuddy from './useBeeBuddy';
+import ConfettiOverlay from '../../../components/gamification/ConfettiOverlay';
 import { CheckPage, FinishPage, IntroPage, ReadPage, RecapPage, Verdict, WordsPage } from './SchoolPages';
 import { ActivityPage, KgFinish, KgIntro } from './KgPages';
 import { canSpeak, stopSpeaking } from './speech';
 import { getStoredThemePreference, resolveThemePreference, saveThemePreference } from '../../../utils/theme';
 import { describeLessonStep, useBeePageContext } from '../../../components/bee/beeContext';
 import LessonPlan from './LessonPlan';
+import PlayPage from './PlayPage';
+import { FunCorner, FunMenuItems, useFunExtras } from './FunExtras';
 import './LessonPlayer.css';
 import './LessonLevels.css';
 
@@ -54,11 +57,20 @@ function xpFor(level, summary) {
   return 20 + summary.firstTry * 4 + (summary.checks - summary.firstTry - summary.missed) * 2 + summary.stars;
 }
 
+// Dev only: /learn/lesson/draft-<topic_id> plays a content draft straight from
+// backend/content-drafts (served by the vite dev server), without a database.
+// A preview saves nothing: no progress, engagement, XP or completion.
+const loadDraftLesson = (lessonId) => fetch(`/__draft-lesson/${encodeURIComponent(lessonId.slice('draft-'.length))}`)
+  .then((res) => (res.ok ? res.json() : null));
+
 export default function LessonPlayer() {
   const { lessonId } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { getContentById, trackEngagement } = useContent();
+  const content = useContent();
+  const draftPreview = import.meta.env.DEV && String(lessonId || '').startsWith('draft-');
+  const getContentById = draftPreview ? loadDraftLesson : content.getContentById;
+  const { trackEngagement } = content;
   const { addXp, xp: totalXp } = useGamification();
 
   const [lesson, setLesson] = useState(null);
@@ -71,6 +83,9 @@ export default function LessonPlayer() {
   const [siblings, setSiblings] = useState({ subjectName: '', lessons: [] });
   const [resumeAt, setResumeAt] = useState(0);
   const [cheer, setCheer] = useState(null);
+  // Confetti: { mode, emojis, key }. A new key restarts it.
+  const [party, setParty] = useState(null);
+  const celebrate = useCallback((mode, emojis) => setParty({ mode, emojis, key: Date.now() }), []);
   const [shown, setShown] = useState({}); // read step id -> parts revealed
   const [pageDone, setPageDone] = useState(false); // word game / recap finished
   const [starPop, setStarPop] = useState(null);
@@ -89,6 +104,23 @@ export default function LessonPlayer() {
   const menuRef = useRef(null);
   const wordsRef = useRef(null);
   const starsRef = useRef(null);
+  // The bottom bar's real height (it grows on phones when answer feedback
+  // shows), so the stage can centre its content in the space above it.
+  const barWatch = useRef({ observer: null, root: null });
+  const barRef = useCallback((bar) => {
+    const watch = barWatch.current;
+    watch.observer?.disconnect();
+    watch.observer = null;
+    if (!bar) { watch.root?.style.setProperty('--bar-space', '0px'); return; }
+    watch.root = bar.closest('.lp');
+    const update = () => watch.root?.style.setProperty('--bar-space', `${bar.offsetHeight}px`);
+    update();
+    if (typeof ResizeObserver !== 'undefined') {
+      watch.observer = new ResizeObserver(update);
+      watch.observer.observe(bar);
+    }
+  }, []);
+  useEffect(() => () => barWatch.current.observer?.disconnect(), []);
   const togglePanel = (name) => { playUiSound('click'); setOpenPanel((open) => (open === name ? null : name)); };
 
   useEffect(() => {
@@ -115,7 +147,10 @@ export default function LessonPlayer() {
         if (!live) return;
         if (!data) { setStatus('missing'); return; }
         setLesson(data);
-        const saved = readSaved(lessonId);
+        const previous = readSaved(lessonId);
+        // Old numeric positions referred to interleaved questions. Restart the
+        // teaching flow rather than resuming on an unrelated question.
+        const saved = previous?.flowVersion === LESSON_FLOW_VERSION ? previous : null;
         const total = buildLessonSteps(data).length;
         setFurthest(saved?.index > 0 && saved.index < total - 1 ? saved.index : 0);
         setShown({});
@@ -142,7 +177,7 @@ export default function LessonPlayer() {
   const subjectSlug = meta.subject_slug || '';
   const classCode = String(meta.class_level_code || lesson?.class_level_code || '').toUpperCase();
   const terms = useMemo(() => steps.find((s) => s.kind === 'words')?.terms || (meta.key_terms || []), [steps, meta.key_terms]);
-  const lessonInfo = useMemo(() => ({ subject: subjectSlug, subjectName: meta.subject_name || '', classCode }), [subjectSlug, meta.subject_name, classCode]);
+  const lessonInfo = useMemo(() => ({ subject: subjectSlug, subjectName: meta.subject_name || '', classCode, topicId: meta.k12_topic_id || '' }), [subjectSlug, meta.subject_name, classCode, meta.k12_topic_id]);
   const backTo = subjectSlug ? `/learn/${subjectSlug}${classCode ? `?class=${encodeURIComponent(classCode)}` : ''}` : '/learn';
   const completedBefore = Boolean(lesson?.user_engagement?.completed);
 
@@ -153,7 +188,6 @@ export default function LessonPlayer() {
     index,
     total: steps.length,
     result: step?.kind === 'check' ? results[step.id] : null,
-    streak: steps.length ? runs(steps, results, index).current : 0,
     level,
     name: String(user?.first_name || user?.full_name || '').trim().split(/\s+/)[0] || '',
     resumeAt,
@@ -169,6 +203,25 @@ export default function LessonPlayer() {
     ...describeLessonStep(step),
   } : null), [lesson, siblings.subjectName, meta.subject_name, classCode, step]);
   useBeePageContext(beeContext);
+
+  // Ask Bee, spot a mistake, share: in the menu, and on the finish page.
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const extras = useFunExtras({
+    contentId: lessonId,
+    title: lesson?.title || '',
+    kind: 'lesson',
+    level,
+    where: useCallback(() => {
+      const s = stepRef.current;
+      if (!s) return '';
+      if (s.kind === 'read') return `Page ${s.page}${s.heading ? `: ${s.heading}` : ''}`;
+      if (s.kind === 'check') return `Question ${s.number}`;
+      if (s.kind === 'play') return `Try it: ${s.title}`;
+      if (s.kind === 'activity') return `Activity ${s.number}`;
+      return '';
+    }, []),
+  });
 
   // ---- the other lessons in this subject, for "up next" ----
   useEffect(() => {
@@ -197,13 +250,13 @@ export default function LessonPlayer() {
 
   // ---- save as you go ----
   useEffect(() => {
-    if (status !== 'ready' || !step || step.kind === 'finish' || step.kind === 'kg-finish') return;
-    if (index > 0) writeSaved(lessonId, { index, results, kgTicks, percentage: Math.round(Math.max(index, furthest, resumeAt) / Math.max(1, steps.length - 1) * 100) });
+    if (draftPreview || status !== 'ready' || !step || step.kind === 'finish' || step.kind === 'kg-finish') return;
+    if (index > 0) writeSaved(lessonId, { flowVersion: LESSON_FLOW_VERSION, index, results, kgTicks, percentage: Math.round(Math.max(index, furthest, resumeAt) / Math.max(1, steps.length - 1) * 100) });
     recordLastActivity({ userId: user?.id, classLevel: classCode, type: ACTIVITY_TYPES.LEARNING, path: `/learn/lesson/${lessonId}`, title: lesson.title, ...activityPlace, progress: Math.round(Math.max(index, furthest, resumeAt) / Math.max(1, steps.length - 1) * 100) });
   }, [status, index, results, kgTicks, lessonId, step, furthest, resumeAt, user?.id, classCode, activityPlace.subject, activityPlace.strand, activityPlace.subStrand]);
 
   useEffect(() => {
-    if (status !== 'ready' || !user || index === 0 || !steps.length) return;
+    if (draftPreview || status !== 'ready' || !user || index === 0 || !steps.length) return;
     const percent = Math.round((index / (steps.length - 1)) * 100);
     if (percent >= 100) return;
     trackEngagement(lessonId, 'progress', {
@@ -223,7 +276,8 @@ export default function LessonPlayer() {
       right: done.filter((r) => r.correct).length,
       firstTry: done.filter((r) => r.correct && r.tries === 1).length,
       missed: done.filter((r) => !r.correct).length,
-      stars: done.reduce((n, r) => n + (r.stars || 0), 0),
+      // Puzzle stars count too, though puzzles are not questions.
+      stars: done.reduce((n, r) => n + (r.stars || 0), 0) + steps.filter((s) => s.kind === 'play').reduce((n, s) => n + (results[s.id]?.stars || 0), 0),
       bestRun: runs(steps, results, steps.length).best,
       minutes: Math.max(1, Math.round(seconds / 60)),
       dateLabel: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase(),
@@ -232,8 +286,14 @@ export default function LessonPlayer() {
     const result = { ...base, xp };
     setSummary(result);
     clearSaved(lessonId);
-    recordLastActivity({ userId: user?.id, classLevel: classCode, type: ACTIVITY_TYPES.LEARNING, path: `/learn/lesson/${lessonId}`, title: lesson?.title, ...activityPlace, progress: 100 });
+    // Lesson done: confetti cannons. Every answer right first time: the grand show.
+    const perfect = base.checks > 0 && base.firstTry === base.checks;
+    if (level === 'kg') celebrate('cannons', ['🌟', '🎈', '🐝', '🍭', '🧸']);
+    else if (perfect) { celebrate('grand', ['🏆', '⭐', '🎉', '🐝']); window.setTimeout(() => playUiSound('lessonStreak'), 700); }
+    else celebrate('cannons', ['🎉', '⭐', '🐝']);
     playUiSound('lessonComplete');
+    if (draftPreview) return;
+    recordLastActivity({ userId: user?.id, classLevel: classCode, type: ACTIVITY_TYPES.LEARNING, path: `/learn/lesson/${lessonId}`, title: lesson?.title, ...activityPlace, progress: 100 });
     if (completedRef.current) return;
     completedRef.current = true;
 
@@ -253,7 +313,7 @@ export default function LessonPlayer() {
     } catch {
       // Completion is best effort; the learner still sees their result.
     }
-  }, [addXp, completedBefore, lesson?.title, lessonId, level, results, steps, trackEngagement, user]);
+  }, [addXp, celebrate, completedBefore, draftPreview, lesson?.title, lessonId, level, results, steps, trackEngagement, user]);
 
   // ---- moving ----
   const goTo = useCallback((next) => {
@@ -272,7 +332,7 @@ export default function LessonPlayer() {
   }, [finish, steps]);
 
   const canAdvance = !step ? false
-    : step.kind === 'check' ? Boolean(results[step.id]?.done)
+    : step.kind === 'check' || step.kind === 'play' ? Boolean(results[step.id]?.done)
       : step.kind !== 'finish' && step.kind !== 'kg-finish';
 
   const partsOf = (s) => (s?.kind === 'read' ? (s.parts?.length || 1) : 0);
@@ -295,10 +355,10 @@ export default function LessonPlayer() {
     if (morePartsHere) { revealMore(); return; }
     if ((step.kind === 'intro' || step.kind === 'kg-intro') && resumeAt > 0) { playUiSound('lessonSwipeForward'); goTo(resumeAt); setResumeAt(0); return; }
     if (step.kind === 'intro' || step.kind === 'kg-intro') playUiSound('lessonStart');
-    else if (step.kind === 'activity') playUiSound('success');
+    else if (step.kind === 'activity') { playUiSound('success'); celebrate('pop', ['🌟', '🎈', '🍭']); }
     else playUiSound('lessonSwipeForward');
     goTo(Math.min(index + 1, steps.length - 1));
-  }, [canAdvance, goTo, index, morePartsHere, resumeAt, revealMore, step, steps.length]);
+  }, [canAdvance, celebrate, goTo, index, morePartsHere, resumeAt, revealMore, step, steps.length]);
 
   const back = () => { if (index > 0) { playUiSound('lessonSwipeBack'); goTo(index - 1); } };
 
@@ -324,7 +384,7 @@ export default function LessonPlayer() {
     if (value.stars > 0) setStarPop({ n: value.stars, key: Date.now() });
     if (value.done && value.correct && value.tries === 1) {
       const { current } = runs(steps, { ...results, [id]: value }, index);
-      if (current === 3 || current === 5 || current === 8) { setCheer(current); playUiSound('lessonStreak'); }
+      if (current === 3 || current === 5 || current === 8) { setCheer(current); playUiSound('lessonStreak'); celebrate('pop', ['🔥', '⭐']); }
     }
   };
 
@@ -365,18 +425,18 @@ export default function LessonPlayer() {
   const starSources = !countsStars ? [] : kg ? [
     { label: 'Finishing the lesson', note: paidLater, stars: 10 },
   ] : [
-    { label: 'Question stars', note: '3 for right first time, 1 on the second go', stars: earnedStars },
+    { label: 'Question and puzzle stars', note: '3 for right first time, 1 on the second go', stars: earnedStars },
     { label: 'Right-answer bonus', note: paidLater, stars: doneChecks.filter((r) => r.correct).reduce((n, r) => n + (r.tries === 1 ? 4 : 2), 0) },
     { label: 'Finishing the lesson', note: paidLater, stars: 20 },
   ];
-  const phase = step.kind === 'check' ? 'try' : step.kind === 'words' || step.kind === 'recap' ? 'remember' : isEnd ? 'finish' : 'explore';
-  const stepLabel = (item) => ({ intro: 'Start', read: item.heading || `Read ${item.page}`, check: `Question ${item.number}`, words: 'Key words', recap: 'Before you go', finish: 'Results', 'kg-intro': 'Getting ready', activity: item.activity?.heading || 'Activity', 'kg-finish': 'Finished' }[item.kind]);
+  const phase = step.kind === 'check' || step.kind === 'play' ? 'try' : step.kind === 'words' || step.kind === 'recap' ? 'remember' : isEnd ? 'finish' : 'explore';
+  const stepLabel = (item) => ({ intro: 'Start', read: item.heading || `Read ${item.page}`, check: `Question ${item.number}`, play: 'Try it', words: 'Key words', recap: 'Before you go', finish: 'Results', 'kg-intro': 'Getting ready', activity: item.activity?.heading || 'Activity', 'kg-finish': 'Finished' }[item.kind]);
 
   // Curriculum names arrive as "2. Sub-strand name"; split off the number for display.
   const numbered = (value) => { const m = String(value || '').trim().match(/^(\d+)[.)]\s*(.+)$/); return m ? { n: m[1], name: m[2] } : value ? { n: '', name: String(value).trim() } : null; };
   const strand = numbered(meta.strand || lesson.strand);
   const subStrand = numbered(meta.sub_strand || meta.substrand || lesson.sub_strand);
-  const positionLabel = planOpen ? 'Lesson plan' : step.kind === 'read' ? `Read ${step.page} of ${step.pages}` : step.kind === 'check' ? `Try ${step.number} of ${step.total}` : step.kind === 'activity' ? `Play ${step.number} of ${step.total}` : ({ intro: 'Get ready', 'kg-intro': 'Get ready', words: 'Key words', recap: 'Review', finish: 'Well done', 'kg-finish': 'Well done' }[step.kind] || 'Lesson');
+  const positionLabel = planOpen ? 'Lesson plan' : step.kind === 'read' ? `Read ${step.page} of ${step.pages}` : step.kind === 'check' ? `Try ${step.number} of ${step.total}` : step.kind === 'play' ? 'Try it yourself' : step.kind === 'activity' ? `Play ${step.number} of ${step.total}` : ({ intro: 'Get ready', 'kg-intro': 'Get ready', words: 'Key words', recap: 'Review', finish: 'Well done', 'kg-finish': 'Well done' }[step.kind] || 'Lesson');
 
   const result = step.kind === 'check' ? results[step.id] : null;
   const verdictTone = !result ? '' : !result.done ? 'retry' : result.correct ? 'right' : 'missed';
@@ -387,6 +447,7 @@ export default function LessonPlayer() {
     'kg-intro': resumeAt > 0 ? 'Carry on playing' : "Let's play",
     read: morePartsHere ? 'Continue' : steps[index + 1]?.kind === 'check' ? 'Try a question' : 'Next',
     check: result?.done ? 'Continue' : 'Check',
+    play: results[step.id]?.done ? 'Continue' : 'Solve it to go on',
     words: pageDone ? 'Next' : 'Skip for now',
     recap: 'Finish the lesson',
     activity: step.kind === 'activity' && step.number === step.total ? 'We did it!' : 'Done! Next one',
@@ -432,7 +493,7 @@ export default function LessonPlayer() {
                   </div>
                 )}
               </div>
-              {kg && <span className="lp-purse lp-purse--kg" aria-label={`${stickers} stickers`}><Sticker n={Math.max(0, stickers - 1)} size={24} earned={stickers > 0} />{stickers}</span>}
+              {kg && <span className="lp-hud lp-hud--static lp-kg-stickers" role="img" aria-label={`${stickers} ${stickers === 1 ? 'sticker' : 'stickers'}`}><Sticker n={Math.max(0, stickers - 1)} size={20} earned={stickers > 0} /><strong>{stickers}</strong><span>{stickers === 1 ? 'sticker' : 'stickers'}</span></span>}
               {!kg && streak >= 2 && <span className="lp-streak" title={`${streak} right in a row`}><Tally count={streak} /></span>}
               {terms.length > 0 && (
                 <div className="lp-pop" ref={wordsRef}>
@@ -483,6 +544,7 @@ export default function LessonPlayer() {
                 )}
               </div>
               <div role="menu" aria-label="Lesson menu">
+                <FunMenuItems extras={extras} kind="lesson" onPick={() => { setOpenPanel(null); stopSpeaking(); }} />
                 <p className="lp-menu__group" aria-hidden="true">For teachers and parents</p>
                 <button type="button" role="menuitem" onClick={() => { setOpenPanel(null); stopSpeaking(); setPlanOpen(true); }}><FiClipboard aria-hidden="true" />Lesson plan</button>
                 <hr className="lp-menu__rule" role="separator" />
@@ -508,11 +570,14 @@ export default function LessonPlayer() {
             )}
             {step.kind === 'read' && <ReadPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} terms={terms} shown={shownOn(index)} onRevealMore={revealMore} onRevealAll={revealAll} speechLang={subjectSlug === 'ghanaian_language' ? 'twi' : null} lessonInfo={lessonInfo} />}
             {step.kind === 'check' && <CheckPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} result={result} onReady={setAnswerReady} onResult={(v) => onCheckResult(step.id, v)} />}
+            {step.kind === 'play' && <PlayPage step={step} result={results[step.id]} onResult={(v) => onCheckResult(step.id, v)} onCelebrate={() => celebrate('pop', ['⭐', '🎉', '🐝'])} />}
             {step.kind === 'words' && <WordsPage terms={step.terms} onComplete={() => setPageDone(true)} />}
             {step.kind === 'recap' && <RecapPage points={step.points} onComplete={() => setPageDone(true)} />}
             {step.kind === 'finish' && summary && (
               <FinishPage summary={summary} nextLesson={nextLesson} onNext={() => navigate(`/learn/lesson/${nextLesson.id}`)}
-                backTo={backTo} backLabel={backLabel} onRestart={restart} />
+                backTo={backTo} backLabel={backLabel} onRestart={restart}>
+                <FunCorner contentId={lessonId} engagement={lesson.user_engagement} level={level} extras={extras} kind="lesson" />
+              </FinishPage>
             )}
             {step.kind === 'kg-intro' && (
               <KgIntro lesson={lesson} step={step} gathered={gathered}
@@ -527,12 +592,18 @@ export default function LessonPlayer() {
                 })} />
             )}
             {step.kind === 'kg-finish' && (
-              <KgFinish stickers={activities.length} total={activities.length} words={step.words} nextLesson={nextLesson}
-                onNext={() => navigate(`/learn/lesson/${nextLesson.id}`)} backTo={backTo} backLabel={backLabel} onRestart={restart} />
+              <KgFinish stickers={activities.length} total={activities.length} words={step.words} homeConnection={step.homeConnection} nextLesson={nextLesson}
+                onNext={() => navigate(`/learn/lesson/${nextLesson.id}`)} backTo={backTo} backLabel={backLabel} onRestart={restart}>
+                <FunCorner contentId={lessonId} engagement={lesson.user_engagement} level={level} extras={extras} kind="lesson" />
+              </KgFinish>
             )}
           </>
         )}
       </main>
+
+      {extras.overlays}
+
+      {party && <ConfettiOverlay key={party.key} active mode={party.mode} emojis={party.emojis} onDone={() => setParty(null)} />}
 
       {cheer && (
         <div className="lp-cheer" role="status" onAnimationEnd={() => setCheer(null)}>
@@ -541,7 +612,7 @@ export default function LessonPlayer() {
       )}
 
       {!isEnd && !planOpen && (
-        <footer className={`lp-bar${verdictTone ? ` lp-bar--${verdictTone}` : ''}`}>
+        <footer ref={barRef} className={`lp-bar${verdictTone ? ` lp-bar--${verdictTone}` : ''}`}>
           <div className="lp-bar__inner">
             <button type="button" className="lp-icon lp-icon--back" aria-label={index > 0 ? 'Previous step' : backLabel} title={index > 0 ? 'Previous step' : backLabel} onClick={() => (index > 0 ? back() : navigate(backTo))}><FiArrowLeft aria-hidden="true" /></button>
             <div className="lp-bar__feedback">
