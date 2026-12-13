@@ -110,7 +110,6 @@ const ContentReview = lazy(() => import('./pages/Admin/ContentReview'));
 const AdminAnalytics = lazy(() => import('./pages/Admin/Analytics'));
 const Progress = lazy(() => import('./pages/Progress'));
 const NotificationsPage = lazy(() => import('./pages/Notifications'));
-const GoogleOAuthCallback = lazy(() => import('./pages/GoogleOAuthCallback'));
 
 function PagePrefetch() {
   useEffect(() => {
@@ -517,7 +516,7 @@ function RouteTree() {
             } />
           )}
           {FEATURE_FLAGS.community && <Route path="forum" element={<Forum />} />}
-          <Route path="auth/google/callback" element={<GoogleOAuthCallback />} />
+          <Route path="auth/google/callback" element={<Navigate to="/login" replace />} />
           <Route path="upgrade" element={
             <ProtectedRoute feature="Plan Upgrade" message="Sign in to upgrade your plan."><Upgrade /></ProtectedRoute>
           } />

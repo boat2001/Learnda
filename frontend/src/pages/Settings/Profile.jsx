@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { FiCamera, FiCheck, FiCheckCircle, FiAlertCircle, FiPlus, FiSave } from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth';
+import { isTeacher } from '../../components/layout/navItems';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import api from '../../services/api';
 import { APP_STATE_SCOPES, emitStateChanged } from '../../utils/appEvents';
@@ -24,7 +25,7 @@ export default function Profile() {
   const avatarInputRef = useRef(null);
   const isLearnerAccount = user?.sign_in_method === 'device';
   // Teachers have no learner/guardian choice and no "things I love".
-  const teacher = user?.role === 'lecturer';
+  const teacher = isTeacher(user);
 
   const [form, setForm] = useState({ full_name: '', learner_name: '', account_type: 'learner' });
   const [interests, setInterests] = useState([]);

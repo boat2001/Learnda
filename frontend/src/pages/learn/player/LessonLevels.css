@@ -1,9 +1,9 @@
 /* Each school stage gets its own feel in the lesson player, plus the
    "Read to me" read-along glow.
      KG       a playroom: polka dots, big bouncy buttons, a sunny highlighter
-     Primary  a bright exercise book: wavy headings, a fat marker pen
+     Primary  a bright exercise book with a fat marker pen
      JHS      clean and lively: a tidy blue marker
-     SHS      a study desk: graph paper, crisp type, a fine underline.
+     SHS      a study desk: graph paper and crisp type.
    Loaded after LessonPlayer.css. */
 
 .kg-story {
@@ -105,11 +105,6 @@
   --read-hl-line: #f7811f;
   --read-line: color-mix(in srgb, var(--brand-amber) 14%, transparent);
 }
-.lp--primary .lp-heading, .lp--primary .lp-cover__title {
-  text-decoration: underline wavy color-mix(in srgb, var(--tone) 70%, transparent);
-  text-decoration-thickness: 3px;
-  text-underline-offset: .3em;
-}
 .lp--primary .lp-listen { padding: .5rem 1rem; border-color: var(--brand-amber); background: var(--tint-amber); color: var(--ink-amber); box-shadow: 0 3px 0 color-mix(in srgb, var(--brand-amber) 70%, #000); }
 .lp--primary .lp-listen::before { content: '📖'; }
 .lp--primary .lp-bar__listen::before { content: none; }
@@ -125,7 +120,6 @@
   --read-hl: color-mix(in srgb, var(--brand-blue) 32%, transparent);
   --read-hl-line: var(--brand-blue);
 }
-.lp--jhs .lp-heading { padding-bottom: .35rem; background: linear-gradient(var(--tone), var(--tone)) left bottom / 3.5rem 4px no-repeat; }
 
 /* ---------- SHS: a study desk ---------- */
 

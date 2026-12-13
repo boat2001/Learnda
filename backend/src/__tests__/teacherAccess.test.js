@@ -139,11 +139,11 @@ describe('teacher sign-up', () => {
     expect(signIn.status).toBe(200);
   });
 
-  it('sends a teacher using the email/password form to the PIN sign-in', async () => {
+  it('retires email/password sign-in in favour of PIN sign-in', async () => {
     const { body } = await teacher();
     const res = await post('/auth/login').send({ email: '0241234567', password: body.rescue_code });
-    expect(res.status).toBe(401);
-    expect(res.body.code).toBe('USE_PIN_SIGN_IN');
+    expect(res.status).toBe(410);
+    expect(res.body.code).toBe('EMAIL_SIGN_IN_REMOVED');
     expect(res.body.token).toBeUndefined();
   });
 
@@ -186,6 +186,30 @@ describe('teacher sign-up', () => {
 });
 
 describe('what a teacher teaches', () => {
+  it('lets a promoted PIN account sign in by phone and access teacher tools without changing its admin role', async () => {
+    await teacher();
+    await tables.User[0].update({ role: 'admin', is_superadmin: true, admin_permissions: null, sign_in_method: 'device' });
+    const signedIn = await post('/auth/teacher/login').send({ phone: '0241234567', pin: '4826' });
+    expect(signedIn.status).toBe(200);
+    expect(signedIn.body.user).toMatchObject({ role: 'admin', is_superadmin: true });
+    expect(signedIn.body.device_account).toMatchObject({ kind: 'admin', pin_required: true });
+    const auth = { Authorization: `Bearer ${signedIn.body.token}` };
+    const changed = await request(app).put('/me/teacher').set(auth).send({ classes: ['JHS1', 'JHS2'], subjects: ['mathematics'] });
+    expect(changed.status).toBe(200);
+    expect((await request(app).put('/me/teacher/class').set(auth).send({ class_level: 'JHS2' })).status).toBe(200);
+    expect(tables.User[0].role).toBe('admin');
+  });
+
+  it('does not grant teacher tools to a limited admin or accept a client-supplied superadmin flag', async () => {
+    const res = await teacher();
+    await tables.User[0].update({ role: 'admin', is_superadmin: false, admin_permissions: [] });
+    const auth = { Authorization: `Bearer ${res.body.token}` };
+    const changed = await request(app).put('/me/teacher').set(auth).send({ classes: ['JHS1'], is_superadmin: true });
+    expect(changed.status).toBe(403);
+    expect((await request(app).put('/me/teacher/class').set(auth).send({ class_level: 'JHS1', is_superadmin: true })).status).toBe(403);
+    expect(tables.User[0].is_superadmin).toBe(false);
+  });
+
   it('makes readable rescue codes', () => {
     const codes = new Set(Array.from({ length: 50 }, newRescueCode));
     expect(codes.size).toBe(50);

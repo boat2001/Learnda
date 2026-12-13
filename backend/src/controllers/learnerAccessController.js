@@ -284,7 +284,7 @@ class LearnerAccessController {
       const user = await User.findOne({ where: { learner_id: learnerId, sign_in_method: 'device' } });
       if (!user || !user.pin_hash) throw notFound;
       if (user.account_status !== 'active') throw httpError(403, 'This account cannot sign in right now.', 'ACCOUNT_INACTIVE');
-      if (!access.classNeedsPin((await loadProfile(user))?.class_level)) throw notFound;
+      if (user.role !== 'admin' && !access.classNeedsPin((await loadProfile(user))?.class_level)) throw notFound;
 
       try {
         await access.verifyPin(user, req.body?.pin);

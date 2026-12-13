@@ -79,7 +79,7 @@ const ALWAYS_MORE = ["settings", "help"];
 export const BAR_SLOTS = 4;
 
 /** Teachers are stored with the 'lecturer' role. */
-export const isTeacher = (user) => user?.role === "lecturer";
+export const isTeacher = (user) => user?.role === "lecturer" || (user?.role === 'admin' && user?.is_superadmin && user?.interface_view === 'teacher');
 
 /** KG1–B3 learn through play: Quiz and Games instead of Practice and Arena. */
 const EARLY_CLASSES = new Set(["KG1", "KG2", "B1", "B2", "B3"]);

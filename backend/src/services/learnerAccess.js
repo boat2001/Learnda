@@ -270,16 +270,16 @@ function accountCard(user, profile) {
   const classLevel = profile?.class_level || null;
   const lockedUntil = null;
   // Teachers always unlock with their PIN, whatever class they are viewing.
-  if (user.role === 'lecturer') {
+  if (user.role === 'lecturer' || user.role === 'admin') {
     return {
       user_id: user.id,
-      kind: 'teacher',
+      kind: user.role === 'admin' ? 'admin' : 'teacher',
       name: user.full_name,
       avatar_url: user.avatar_url || null,
       class_level: classLevel,
       pin_required: true,
       needs_pin_setup: !user.pin_hash,
-      learner_id: null,
+      learner_id: user.role === 'admin' ? user.learner_id : null,
       phone_hint: user.phone_number ? maskPhone(user.phone_number) : null,
       locked_until: lockedUntil,
     };

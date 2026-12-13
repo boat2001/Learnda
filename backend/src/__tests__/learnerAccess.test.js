@@ -230,6 +230,16 @@ describe('signing in', () => {
     expect(signedIn.body.device_account.learner_id).toBe('ama4821');
   });
 
+  it('keeps a promoted admin PIN-protected even while viewing a younger class', async () => {
+    const { device_account: account, learner_id: id } = await registered();
+    await tables.User[0].update({ role: 'admin', is_superadmin: true });
+    await tables.AcademicProfile[0].update({ class_level: 'KG1' });
+    const cards = await api.post('/access/devices/accounts').send({ tokens: [account.token] });
+    expect(cards.body.data.accounts[0]).toMatchObject({ kind: 'admin', pin_required: true, learner_id: id });
+    expect((await api.post('/access/devices/unlock').send({ device_token: account.token })).body.code).toBe('PIN_REQUIRED');
+    expect((await api.post('/access/sign-in').send({ learner_id: id, pin: '2580' })).status).toBe(200);
+  });
+
   it('asks a learner promoted into Class 4 to create a PIN', async () => {
     const { device_account: account } = await registered({ student_name: 'Kofi', class_level: 'B3', pin: '' });
     tables.AcademicProfile[0].class_level = 'B4';

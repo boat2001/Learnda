@@ -1,9 +1,11 @@
 const {
   LEVEL_GROUPS,
+  CLASS_LEVEL_CODES,
   getLevelGroup,
   isValidClassLevel,
   normalizeClassLevelCode,
 } = require('../config/educationStructure');
+const { isSuperAdmin } = require('./adminAccess');
 
 const ONBOARDING_STEPS = Object.freeze({
   PROFILE: 'PROFILE',
@@ -216,6 +218,7 @@ const serializeAuthUser = (user, onboardingState) => ({
   name: user.full_name,
   full_name: user.full_name,
   role: user.role,
+  is_superadmin: isSuperAdmin(user),
   is_contributor: Boolean(user.is_contributor),
   contributor_application_status: user.contributor_application_status || 'none',
   contributor_applied_at: user.contributor_applied_at || null,
@@ -236,9 +239,9 @@ const serializeAuthUser = (user, onboardingState) => ({
   school_name: getAcademicProfile(user)?.metadata?.school_name || null,
 
   // Teachers ('lecturer' role): the classes and subjects they teach.
-  teacher: user.role === 'lecturer'
+  teacher: user.role === 'lecturer' || isSuperAdmin(user)
     ? {
-      classes: Array.isArray(user.preferences?.teacher?.classes) ? user.preferences.teacher.classes : [],
+      classes: Array.isArray(user.preferences?.teacher?.classes) ? user.preferences.teacher.classes : isSuperAdmin(user) ? CLASS_LEVEL_CODES : [],
       subjects: Array.isArray(user.preferences?.teacher?.subjects) ? user.preferences.teacher.subjects : [],
     }
     : null,

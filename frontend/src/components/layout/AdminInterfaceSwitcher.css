@@ -1,0 +1,9 @@
+.admin-interface { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin: 1rem var(--page-gutter) 0; padding: .8rem 1rem; border: 2px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); }
+.admin-interface__label { font-weight: 800; }
+.admin-interface__choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.admin-interface button { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .5rem .8rem; border: 2px solid var(--line); border-radius: .75rem; background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.admin-interface button[aria-pressed='true'] { border-color: var(--brand-blue); background: var(--tint-blue); color: var(--ink-blue); }
+.admin-interface button:disabled { opacity: .55; cursor: default; }
+.admin-interface a { margin-left: auto; color: var(--ink-blue); font-weight: 800; }
+.admin-interface :is(a, button):focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 3px; }
+@media (max-width: 480px) { .admin-interface { padding: .75rem; gap: .5rem; } .admin-interface__choices { width: 100%; } .admin-interface a { margin: .25rem 0 0; } }

@@ -22,6 +22,7 @@ const crypto = require('crypto');
 const models = require('../models');
 const authController = require('./authController');
 const access = require('../services/learnerAccess');
+const { isSuperAdmin } = require('../utils/adminAccess');
 const {
   ACADEMIC_TERMS,
   ACADEMIC_PROFILE_STATUSES,
@@ -214,8 +215,9 @@ class TeacherController {
     try {
       const phone = access.normalizeGhanaPhone(req.body?.phone);
       if (!phone) throw new HttpError(400, 'Enter your mobile number, like 024 123 4567.', 'PHONE_INVALID');
-      const user = await User.findOne({ where: { phone_number: phone, sign_in_method: 'teacher' } });
-      if (!user || user.role !== 'lecturer' || !user.pin_hash) {
+      const user = await User.findOne({ where: { phone_number: phone, sign_in_method: 'teacher' } })
+        || await User.findOne({ where: { phone_number: phone, role: 'admin' } });
+      if (!user || !['lecturer', 'admin'].includes(user.role) || !user.pin_hash) {
         throw new HttpError(404, 'No teacher account uses that number. Check it, or create one.', 'NO_TEACHER');
       }
       if (user.account_status && user.account_status !== 'active') {
@@ -292,7 +294,7 @@ class TeacherController {
   async updateTeaching(req, res) {
     try {
       const user = await User.findByPk(req.user.id);
-      if (!user || user.role !== 'lecturer') throw new HttpError(403, 'Only teachers can do this.', 'NOT_A_TEACHER');
+      if (!user || (user.role !== 'lecturer' && !isSuperAdmin(user))) throw new HttpError(403, 'Only teachers and full admins can do this.', 'NOT_A_TEACHER');
       const classes = parseClasses(req.body?.classes);
       const subjects = parseSubjects(req.body?.subjects);
       if (!classes.length) throw new HttpError(400, 'Choose at least one class you teach.', 'CLASSES_REQUIRED');
@@ -313,7 +315,7 @@ class TeacherController {
   async viewClass(req, res) {
     try {
       const user = await User.findByPk(req.user.id);
-      if (!user || user.role !== 'lecturer') throw new HttpError(403, 'Only teachers can do this.', 'NOT_A_TEACHER');
+      if (!user || (user.role !== 'lecturer' && !isSuperAdmin(user))) throw new HttpError(403, 'Only teachers and full admins can do this.', 'NOT_A_TEACHER');
       const classLevel = normalizeClassLevelCode(req.body?.class_level);
       if (!classLevel || isBannedClassCode(classLevel)) throw new HttpError(400, 'Choose a class.', 'CLASS_REQUIRED');
 

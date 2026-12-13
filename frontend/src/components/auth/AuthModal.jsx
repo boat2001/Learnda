@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Login from './Login';
-import Register from './Register';
 import AuthOnboardingFlow from './AuthOnboardingFlow';
 import LearnerAccess from './learner/LearnerAccess';
 import TeacherAccess from './teacher/TeacherAccess';
-import { FEATURE_FLAGS } from '../../config/featureFlags';
 import { useAuth } from '../../hooks/useAuth';
 import { ONBOARDING_STEPS } from '../../utils/onboarding';
 import { lockBodyScroll } from '../../utils/bodyScrollLock';
-import { loadRegistrationDraft } from '../../utils/registrationDraft';
 import { playUiSound } from '../../utils/uiSounds';
 import AuthBrand from './AuthBrand';
 import './Auth.css';
@@ -22,7 +18,6 @@ export default function AuthModal({
   mode = 'login',
   initialMode = null,
   onClose,
-  onSwitchMode,
   forceOnboardingStep = null,
   lockOnboarding = false,
   allowLockedDismiss = false,
@@ -30,18 +25,7 @@ export default function AuthModal({
 }) {
   const { isAuthenticated, nextStep } = useAuth();
   const resolvedMode = initialMode || mode || 'login';
-  const registrationDraft = loadRegistrationDraft();
-  const savedDraftStep = registrationDraft?.onboardingStep || null;
-  const hasDraftRegistrationSession = Boolean(
-    registrationDraft?.registrationSession?.id &&
-    registrationDraft?.registrationSession?.resume_token
-  );
-  const draftOnboardingStep = savedDraftStep && savedDraftStep !== ONBOARDING_STEPS.DONE &&
-    (hasDraftRegistrationSession || (isAuthenticated && nextStep !== ONBOARDING_STEPS.DONE))
-    ? savedDraftStep
-    : isAuthenticated && nextStep && nextStep !== ONBOARDING_STEPS.DONE
-      ? nextStep
-      : null;
+  const draftOnboardingStep = isAuthenticated && nextStep && nextStep !== ONBOARDING_STEPS.DONE ? nextStep : null;
   const initialOnboardingStep = forceOnboardingStep && forceOnboardingStep !== ONBOARDING_STEPS.DONE
     ? forceOnboardingStep
     : draftOnboardingStep && draftOnboardingStep !== ONBOARDING_STEPS.DONE
@@ -49,13 +33,6 @@ export default function AuthModal({
     : ONBOARDING_STEPS.PROFILE;
   const [authMode, setAuthMode] = useState(resolvedMode);
   const wasOpenRef = useRef(false);
-  const [authContext, setAuthContext] = useState(null);
-  // Learners register and sign in without email or Google. The email and
-  // Google forms stay in the code for other countries: they only show when
-  // VITE_LEARNER_ACCESS=false turns learner access off.
-  // Staff and other email accounts reach the email form through the
-  // "Staff or email account?" link (mode 'email'), so nobody is stranded.
-  const useLearnerAccess = FEATURE_FLAGS.learnerAccess;
   const [flowMode, setFlowMode] = useState(
     (forceOnboardingStep && forceOnboardingStep !== ONBOARDING_STEPS.DONE) || draftOnboardingStep
       ? 'onboarding'
@@ -64,23 +41,12 @@ export default function AuthModal({
   const [onboardingStep, setOnboardingStep] = useState(initialOnboardingStep);
   const isLockEnforced = lockOnboarding && !allowLockedDismiss;
   const isOnboardingFlow = flowMode === 'onboarding';
-  const isLogin = authMode === 'login';
-
-  const handleSwitch = (nextMode, nextContext = null) => {
-    setFlowMode('auth');
-    setAuthMode(nextMode);
-    setAuthContext(nextContext);
-    if (onSwitchMode) {
-      onSwitchMode(nextMode, nextContext);
-    }
-  };
 
   const closeModalUi = useCallback(() => {
     if (isLockEnforced) {
       return;
     }
     setFlowMode('auth');
-    setAuthContext(null);
     if (onClose) {
       onClose();
     }
@@ -171,7 +137,6 @@ export default function AuthModal({
   useEffect(() => {
     if (!isOpen) return;
     setAuthMode(resolvedMode);
-    setAuthContext(null);
     if (!forceOnboardingStep || forceOnboardingStep === ONBOARDING_STEPS.DONE) {
       if (draftOnboardingStep && draftOnboardingStep !== ONBOARDING_STEPS.DONE) {
         setOnboardingStep(draftOnboardingStep);
@@ -209,32 +174,12 @@ export default function AuthModal({
                 mode={authMode}
                 onAuthSuccess={handleAuthSuccess}
               />
-            ) : useLearnerAccess && authMode !== 'email' ? (
+            ) : (
               <LearnerAccess
                 key={authMode}
                 mode={authMode}
                 onAuthSuccess={handleAuthSuccess}
               />
-            ) : (
-              <>
-              {isLogin || authMode === 'email' ? (
-                <Login
-                  returnPath={returnPath}
-                  onClose={closeModalUi}
-                  onSwitchToRegister={() => handleSwitch('register')}
-                  onAuthSuccess={handleAuthSuccess}
-                  initialContact={authContext?.prefillContact || ''}
-                  initialContactMode={authContext?.prefillContactMode || 'email'}
-                  initialStatusMessage={authContext?.statusMessage || ''}
-                />
-              ) : (
-                <Register
-                  onClose={closeModalUi}
-                  onSwitchToLogin={(nextContext = null) => handleSwitch('login', nextContext)}
-                  onAuthSuccess={handleAuthSuccess}
-                />
-              )}
-              </>
             )}
           </div>
         </div>

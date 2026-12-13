@@ -1,8 +1,6 @@
 // Getting an account onto a new device (or back after it was removed):
 // Class 4+ use their Learnda ID and PIN; anyone can use the parent's phone
-// (no text-message code for now), which also lets a parent make a new PIN;
-// teachers use their phone and PIN (or their rescue code). Staff accounts
-// with an email still have a small way in at the bottom.
+// teachers use their phone and PIN (or their rescue code).
 import { useState } from 'react';
 import { FiArrowLeft } from 'react-icons/fi';
 import learnerAccessApi from '../../../services/learnerAccessApi';
@@ -59,9 +57,7 @@ function ById({ onSignedIn }) {
           <p className="la-lead">Now your PIN</p>
           <PinPad key={padKey} busy={busy} onComplete={submit} />
         </>
-      ) : (
-        <p className="la-hint">New IDs have two initials and two numbers, like KA42. Find yours in Settings › My PIN. Older, longer IDs still work.</p>
-      )}
+      ) : null}
       {error ? <p className="la-error" role="alert">{error}</p> : null}
     </div>
   );
@@ -182,8 +178,6 @@ function ByPhone({ onSignedIn, onRegister }) {
   );
 }
 
-const openEmailSignIn = () => window.dispatchEvent(new CustomEvent('openAuthModal', { detail: 'email' }));
-
 export default function FindAccount({ initialMethod = 'id', onSignedIn, onBack, onRegister }) {
   const finish = useFinish(onSignedIn);
   const [method, setMethod] = useState(initialMethod === 'teacher-rescue' ? 'teacher' : initialMethod);
@@ -207,12 +201,6 @@ export default function FindAccount({ initialMethod = 'id', onSignedIn, onBack, 
       {method === 'id' ? <ById onSignedIn={onSignedIn} /> : null}
       {method === 'phone' ? <ByPhone onSignedIn={onSignedIn} onRegister={onRegister} /> : null}
       {method === 'teacher' ? <TeacherDoor onSignedIn={finish} start={initialMethod === 'teacher-rescue' ? 'rescue' : 'login'} /> : null}
-      {method === 'id' ? (
-        <p className="la-hint la-center">Below Basic 4, or no ID? Use the parent&apos;s phone.</p>
-      ) : null}
-      <button type="button" className="la-link la-center la-staff-link" onClick={openEmailSignIn}>
-        Staff or email account? Sign in with email
-      </button>
     </div>
   );
 }

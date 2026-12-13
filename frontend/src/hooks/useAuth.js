@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useInterfaceStore } from '../store/interfaceStore';
+import { canSwitchInterfaces } from '../utils/interfaceAccess';
 import { useAuthStore } from '../store/authStore';
 import { getNextOnboardingStep, isOnboardingComplete } from '../utils/onboarding';
 
@@ -30,6 +32,9 @@ export function useAuth() {
     hasChecked,
   } = useAuthStore();
 
+  const interfaceView = useInterfaceStore((state) => state.views[user?.id] || 'student');
+  const displayUser = useMemo(() => canSwitchInterfaces(user) ? { ...user, interface_view: interfaceView } : user, [user, interfaceView]);
+
   const currentPlan = user?.subscription?.plan || null;
   const derivedNextStep = nextStep || getNextOnboardingStep(user);
 
@@ -46,7 +51,7 @@ export function useAuth() {
   }, [checkAuth, hasChecked]);
 
   return {
-    user,
+    user: displayUser,
     isAuthenticated,
     nextStep: derivedNextStep,
     onboardingComplete: isOnboardingComplete(user),
