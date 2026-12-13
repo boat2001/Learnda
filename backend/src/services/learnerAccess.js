@@ -173,10 +173,18 @@ const PURPOSES = new Set(['register', 'recover']);
 const smsBypass = () => Boolean(config.features?.disableRegistrationOtpVerification);
 const BYPASS_CODE = '000000';
 
+// Finding children with the parent's phone sends no text message for now
+// (decided 2026-12-12). PHONE_SIGNIN_CODE=true turns the code back on.
+// PINs work as before: Class 4+ enter theirs, or the parent makes a new one.
+const recoverNeedsCode = () => process.env.PHONE_SIGNIN_CODE === 'true';
+const codeRequired = (purpose) => purpose !== 'recover' || recoverNeedsCode();
+const NO_CODE_HASH = '0'.repeat(64);
+
 async function sendPhoneCode(rawPhone, purpose) {
   if (!PURPOSES.has(purpose)) throw httpError(400, 'Unknown purpose.');
   const phone = normalizeGhanaPhone(rawPhone);
   if (!phone) throw httpError(400, 'Enter a Ghana mobile number, like 024 123 4567.', 'PHONE_INVALID');
+  if (!codeRequired(purpose)) return { phone, masked_phone: maskPhone(phone), code_required: false };
   if (!smsService.isConfigured() && !smsBypass()) {
     throw httpError(503, 'We cannot send text messages right now. Please try again later.', 'SMS_UNAVAILABLE');
   }
@@ -207,7 +215,7 @@ async function sendPhoneCode(rawPhone, purpose) {
     const sent = await smsService.sendOtpSms(phone, code, 'verification', CODE_TTL_MINUTES);
     if (!sent?.success) throw httpError(502, 'The text message could not be sent. Check the number and try again.', 'SMS_FAILED');
   }
-  return { phone, masked_phone: maskPhone(phone), resend_in: RESEND_SECONDS, expires_in: CODE_TTL_MINUTES * 60 };
+  return { phone, masked_phone: maskPhone(phone), resend_in: RESEND_SECONDS, expires_in: CODE_TTL_MINUTES * 60, code_required: true };
 }
 
 /** Checks a code. Returns a proof token good for PROOF_TTL_MINUTES. */
@@ -215,6 +223,7 @@ async function verifyPhoneCode(rawPhone, purpose, rawCode) {
   const phone = normalizeGhanaPhone(rawPhone);
   const code = String(rawCode || '').replace(/\D/g, '');
   if (!phone || !PURPOSES.has(purpose)) throw httpError(400, 'Check the phone number.', 'PHONE_INVALID');
+  if (!codeRequired(purpose)) return proofWithoutCode(phone, purpose);
 
   const row = await PhoneVerification.findOne({
     where: { phone, purpose, verified_at: null, expires_at: { [Op.gt]: new Date() } },
@@ -239,14 +248,40 @@ async function verifyPhoneCode(rawPhone, purpose, rawCode) {
   return { phone, proof };
 }
 
-/** The verified phone a proof token stands for, or an error. */
-async function phoneFromProof(proof, purpose) {
+/** A proof for a phone taken as typed (no code). Limited per phone per hour. */
+async function proofWithoutCode(phone, purpose) {
+  const lastHour = await PhoneVerification.count({
+    where: { phone, created_at: { [Op.gt]: new Date(Date.now() - 3600000) } },
+  });
+  if (lastHour >= HOURLY_CODES_PER_PHONE * 2) {
+    throw httpError(429, 'Too many tries with this number. Try again in an hour.', 'CODE_LIMIT');
+  }
+  const proof = randomToken();
+  await PhoneVerification.create({
+    phone,
+    purpose,
+    code_hash: NO_CODE_HASH,
+    expires_at: new Date(),
+    verified_at: new Date(),
+    proof_hash: sha256(proof),
+    proof_expires_at: new Date(Date.now() + PROOF_TTL_MINUTES * 60000),
+  });
+  return { phone, proof, codeFree: true };
+}
+
+/** The phone a proof token stands for, and whether it was made without a code. */
+async function phoneProof(proof, purpose) {
   if (typeof proof !== 'string' || !proof) throw httpError(401, 'Verify the parent\'s phone first.', 'PROOF_REQUIRED');
   const row = await PhoneVerification.findOne({
     where: { proof_hash: sha256(proof), purpose, proof_expires_at: { [Op.gt]: new Date() } },
   });
   if (!row) throw httpError(401, 'That phone check has expired. Verify the phone again.', 'PROOF_EXPIRED');
-  return row.phone;
+  return { phone: row.phone, codeFree: row.code_hash === NO_CODE_HASH };
+}
+
+/** The verified phone a proof token stands for, or an error. */
+async function phoneFromProof(proof, purpose) {
+  return (await phoneProof(proof, purpose)).phone;
 }
 
 // ---------------------------------------------------------------- accounts
@@ -254,9 +289,26 @@ async function phoneFromProof(proof, purpose) {
 /** What a device shows for one remembered account. */
 function accountCard(user, profile) {
   const classLevel = profile?.class_level || null;
+  const lockedUntil = user.pin_locked_until && new Date(user.pin_locked_until) > new Date() ? user.pin_locked_until : null;
+  // Teachers always unlock with their PIN, whatever class they are viewing.
+  if (user.role === 'lecturer') {
+    return {
+      user_id: user.id,
+      kind: 'teacher',
+      name: user.full_name,
+      avatar_url: user.avatar_url || null,
+      class_level: classLevel,
+      pin_required: true,
+      needs_pin_setup: !user.pin_hash,
+      learner_id: null,
+      phone_hint: user.phone_number ? maskPhone(user.phone_number) : null,
+      locked_until: lockedUntil,
+    };
+  }
   const pinRequired = classNeedsPin(classLevel);
   return {
     user_id: user.id,
+    kind: 'learner',
     name: user.full_name,
     avatar_url: user.avatar_url || null,
     class_level: classLevel,
@@ -264,7 +316,7 @@ function accountCard(user, profile) {
     // Promoted into Class 4 without a PIN yet: they make one on next unlock.
     needs_pin_setup: pinRequired && !user.pin_hash,
     learner_id: pinRequired ? user.learner_id : null,
-    locked_until: user.pin_locked_until && new Date(user.pin_locked_until) > new Date() ? user.pin_locked_until : null,
+    locked_until: lockedUntil,
   };
 }
 
@@ -287,6 +339,7 @@ module.exports = {
   sendPhoneCode,
   verifyPhoneCode,
   phoneFromProof,
+  phoneProof,
   accountCard,
   httpError,
 };

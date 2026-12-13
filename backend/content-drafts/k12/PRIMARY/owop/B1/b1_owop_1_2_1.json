@@ -150,11 +150,16 @@
           "explanation": "Unique."
         },
         {
-          "type": "short_answer",
-          "prompt": "Write one talent you have.",
-          "options": [],
-          "answer": "e.g. singing (or drawing, running)",
-          "explanation": "Personal talent."
+          "type": "multiple_choice",
+          "prompt": "Which of these is a talent?",
+          "options": [
+            "sleeping",
+            "sneezing",
+            "singing",
+            "yawning"
+          ],
+          "answer": "singing",
+          "explanation": "Singing, drawing and running can be talents."
         },
         {
           "type": "multiple_choice",

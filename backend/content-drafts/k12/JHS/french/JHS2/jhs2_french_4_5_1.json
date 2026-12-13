@@ -141,9 +141,14 @@
           "explanation": "It is a return ticket."
         },
         {
-          "type": "short_answer",
-          "prompt": "The bus leaves at 6 h and arrives at 11 h 30. How long is the journey in French?",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "The bus leaves at 6 h and arrives at 11 h 30. How long is the journey, in French?",
+          "options": [
+            "Cinq heures et demie",
+            "Six heures et demie",
+            "Cinq heures",
+            "Quatre heures et demie"
+          ],
           "answer": "Cinq heures et demie",
           "explanation": "11:30 − 6:00 = 5 h 30."
         }

@@ -23,6 +23,8 @@ export default function Profile() {
   const { trackEvent } = useAnalytics();
   const avatarInputRef = useRef(null);
   const isLearnerAccount = user?.sign_in_method === 'device';
+  // Teachers have no learner/guardian choice and no "things I love".
+  const teacher = user?.role === 'lecturer';
 
   const [form, setForm] = useState({ full_name: '', learner_name: '', account_type: 'learner' });
   const [interests, setInterests] = useState([]);
@@ -80,7 +82,7 @@ export default function Profile() {
     setSuccess('');
     try {
       const payload = { full_name: form.full_name.trim(), interests };
-      if (!isLearnerAccount) {
+      if (!isLearnerAccount && !teacher) {
         payload.account_type = form.account_type;
         payload.learner_name = form.account_type === 'guardian' ? form.learner_name.trim() : null;
       }
@@ -190,7 +192,10 @@ export default function Profile() {
             disabled={saving}
             aria-label="Name"
           />
-          {!isLearnerAccount ? (
+          {teacher && contact ? (
+            <p className="st-muted">{isPhonePlaceholderEmail(user?.email) ? 'Phone' : 'Email'}: {contact}</p>
+          ) : null}
+          {!isLearnerAccount && !teacher ? (
             <>
               <label className="st-label" htmlFor="st-account-type">Who learns on this account?</label>
               <select id="st-account-type" className="st-input" value={form.account_type} onChange={(e) => edit('account_type', e.target.value)} disabled={saving}>
@@ -211,7 +216,7 @@ export default function Profile() {
           ) : null}
         </section>
 
-        <section className="st-card">
+        {!teacher ? <section className="st-card">
           <h3 className="st-card__title">Things I love</h3>
           <p className="st-muted">Pick up to {MAX_INTERESTS}. Learnda uses them to make examples more fun.</p>
           <div className="st-chips">
@@ -239,7 +244,7 @@ export default function Profile() {
             </button>
           </div>
           <p className="st-muted">{interests.length} of {MAX_INTERESTS} picked</p>
-        </section>
+        </section> : null}
 
         {isLearnerAccount && (user?.guardian_name || user?.guardian_phone) ? (
           <section className="st-card st-family">

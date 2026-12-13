@@ -1,9 +1,11 @@
 // Learner access endpoints (backend routes/access.js): how students get in
-// without email or Google. Errors are thrown with the server's `code` so
+// without email or Google. Teachers' phone + PIN endpoints (/auth/teacher/*)
+// go through the same helper, so every sign-in screen gets the same errors. Errors are thrown with the server's `code` so
 // screens can react (PIN_INCORRECT, PIN_LOCKED, CODE_INCORRECT, ...).
 import { API_BASE_URL } from './api';
 import { getDeviceId, deviceLabel } from '../utils/deviceAccounts';
 import { readReferralCode } from '../utils/referral';
+import { haptic } from '../platform';
 
 export class AccessError extends Error {
   constructor(body, status) {
@@ -16,20 +18,25 @@ export class AccessError extends Error {
   }
 }
 
-async function call(path, body, { form = false } = {}) {
+async function call(path, body, { form = false, base = '/access' } = {}) {
   let response;
   try {
-    response = await fetch(`${API_BASE_URL}/access${path}`, {
+    response = await fetch(`${API_BASE_URL}${base}${path}`, {
       method: 'POST',
       // No Authorization: these endpoints are how a learner gets a session.
       headers: form ? { Accept: 'application/json' } : { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: form ? body : JSON.stringify(body),
     });
   } catch {
+    haptic('warning');
     throw new AccessError({ error: 'No internet connection. Check your data or Wi-Fi and try again.', code: 'OFFLINE' }, 0);
   }
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || data.success === false) throw new AccessError(data, response.status);
+  if (!response.ok || data.success === false) {
+    // A wrong PIN or code buzzes, so it is felt as well as read.
+    haptic('error');
+    throw new AccessError(data, response.status);
+  }
   return data;
 }
 
@@ -55,6 +62,11 @@ export const learnerAccessApi = {
   forget: (deviceToken) => call('/devices/forget', { device_token: deviceToken }).catch(() => null),
   signIn: (learnerId, pin) => call('/sign-in', { learner_id: learnerId, pin, ...device() }),
   recover: (proof, userId, { pin, newPin } = {}) => call('/recover', { proof, user_id: userId, pin, new_pin: newPin, ...device() }),
+
+  // Teachers: phone + PIN. Each remembers the teacher on this device.
+  teacherRegister: (fields) => call('/register', { ...fields, ...device() }, { base: '/auth/teacher' }),
+  teacherSignIn: (phone, pin) => call('/login', { phone, pin, ...device() }, { base: '/auth/teacher' }),
+  teacherRescue: (phone, rescueCode, newPin) => call('/rescue', { phone, rescue_code: rescueCode, new_pin: newPin, ...device() }, { base: '/auth/teacher' }),
 };
 
 export default learnerAccessApi;

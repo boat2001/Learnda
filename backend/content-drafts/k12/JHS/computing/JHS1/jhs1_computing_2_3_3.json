@@ -132,9 +132,14 @@
           "explanation": "It gives 14 (multiplication first)."
         },
         {
-          "type": "short_answer",
-          "prompt": "Write a formula to find the highest score in C2 to C30.",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which formula finds the highest score in C2 to C30?",
+          "options": [
+            "=MIN(C2:C30)",
+            "=SUM(C2:C30)",
+            "=MAX(C2:C30)",
+            "=HIGH(C2-C30)"
+          ],
           "answer": "=MAX(C2:C30)",
           "explanation": "MAX function."
         },

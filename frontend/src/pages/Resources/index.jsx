@@ -20,12 +20,23 @@ import './ClassResources.css';
 const RESOURCE_LABELS = { course_outline: 'Syllabus', curriculum_policy: 'Curriculum', exam: 'Past paper', marking_scheme: 'Marking scheme', worked_solutions: 'Questions & answers', sample_questions: 'Sample questions', learning_material: 'Learning material', teacher_guide: 'Teaching guide', course_notes: 'Study notes', examiner_report: 'Examiner report', exam_guide: 'Exam guide' };
 const PAGE_SIZE = 24;
 
-export default function ResourcesIndex({ mode = 'questions' }) {
+/** BECE and WASSCE pages: that exam's papers for the whole level, not one class. */
+const EXAM_SERIES = { BECE: ['BECE'], WASSCE: ['WASSCE', 'SSSCE'] };
+const EXAM_CATEGORIES = 'exam,marking_scheme,worked_solutions,examiner_report';
+/** Teachers' TLRs: guides, syllabuses and materials to teach from. */
+const TLR_CATEGORIES = 'teacher_guide,course_outline,curriculum_policy,learning_material,course_notes';
+
+export default function ResourcesIndex({ mode = 'questions', exam: examPage = null, tlr = false, header: customHeader = null }) {
   const { user, isAuthenticated, checkAuth } = useAuth();
   const { category } = useParams();
   const location = useLocation();
   const collection = getCollection(mode, category);
-  const { isFiles, basePath, filter: categoryFilter, title: pageTitle } = collection;
+  const { isFiles, basePath } = collection;
+  const examSeries = examPage ? EXAM_SERIES[examPage] || [examPage] : null;
+  const categoryFilter = examPage ? EXAM_CATEGORIES : tlr ? TLR_CATEGORIES : collection.filter;
+  const pageTitle = examPage ? `${examPage} papers` : tlr ? 'TLRs' : collection.title;
+  // Exam pages and TLRs are one fixed collection: no category tabs or switch link.
+  const fixed = Boolean(examPage || tlr);
   // A guest browses papers for the class they picked (here, on Learn or Practice).
   const [guestClass, setGuestClass] = useState(() => (isAuthenticated ? null : readGuestClass()));
   const [changingClass, setChangingClass] = useState(false);
@@ -49,7 +60,7 @@ export default function ResourcesIndex({ mode = 'questions' }) {
     let cancelled = false;
     setWarning('');
     setState({ loading: true, files: [], error: '' });
-    const filters = { category: categoryFilter, ...(guestClass ? { class_level: guestClass } : {}) };
+    const filters = { category: categoryFilter, ...(guestClass ? { class_level: guestClass } : {}), ...(examPage ? { exam: examPage } : {}) };
     Promise.allSettled([
       levelGroup === 'KINDERGARTEN' ? Promise.resolve({ files: [] }) : api.resources.getFiles(filters),
       api.resources.getCatalog(filters),
@@ -59,14 +70,15 @@ export default function ResourcesIndex({ mode = 'questions' }) {
       const combined = loaded.flatMap(({ value }) => value.files || value.data?.files || []);
       const allowedCategories = new Set(categoryFilter.split(','));
       // Only this class's files: the class the learner (or guest) set for Learn and Practice.
-      const unique = [...new Map(combined.filter((file) => allowedCategories.has(file.category) && isForClass(file, classLevel))
+      const fits = (file) => (examSeries ? examSeries.includes(file.exam_series) : isForClass(file, classLevel));
+      const unique = [...new Map(combined.filter((file) => allowedCategories.has(file.category) && fits(file))
         .map((file) => [file.sha256 || file.external_url || file.file_url || file.id, file])).values()];
       unique.sort((a, b) => Number(b.year || 0) - Number(a.year || 0) || String(a.title).localeCompare(String(b.title)));
       setState({ loading: false, files: unique, error: loaded.length ? '' : 'We couldn’t load your resources. Please try again.' });
       if (loaded.length && loaded.length < results.length) setWarning('Some resources could not be loaded. You can browse the available materials or try again.');
     });
     return () => { cancelled = true; };
-  }, [enabled, classLevel, guestClass, user?.id, categoryFilter, attempt]);
+  }, [enabled, classLevel, guestClass, user?.id, categoryFilter, examPage, attempt]);
 
   const subjects = useMemo(() => [...new Set(state.files.map((file) => file.course).filter(Boolean))].sort(), [state.files]);
   const years = useMemo(() => [...new Set(state.files.map((file) => file.year).filter(Boolean))].sort((a, b) => Number(b) - Number(a)), [state.files]);
@@ -124,7 +136,7 @@ export default function ResourcesIndex({ mode = 'questions' }) {
   // The same class header as Learn and Practice, without the term (papers and
   // files are for the whole class): page and class, a Change button, the school beneath.
   const header = <ClassHeader
-    pageName={isFiles ? 'Files & Resources' : 'Past Questions'}
+    pageName={examPage || (isFiles ? 'Files & Resources' : 'Past Questions')}
     Icon={isFiles ? MdFolderOpen : MdEditNote}
     classLabel={getClassLabel(classLevel)}
     schoolName={isAuthenticated ? user?.school_name || user?.academic_profile?.metadata?.school_name : readGuestSchool()}
@@ -136,13 +148,13 @@ export default function ResourcesIndex({ mode = 'questions' }) {
     onGuestDone={handleGuestPicked} onClose={() => setChangingClass(false)} />;
 
   if (!enabled) return <section className="class-resources res">
-    {header}
+    {customHeader || header}
     <div className="res-empty"><span aria-hidden="true">🧸</span><h2>Learn through play</h2><p>No papers in Kindergarten, just stories, songs and games.</p></div>
     <div className="res-actions">
       <Link to="/learn" className="btn btn-primary">🎈 Open learning areas</Link>
       <Link to="/files" className="btn btn-secondary">📚 Files & Resources</Link>
     </div>
-    {classModal}
+    {!customHeader && classModal}
   </section>;
 
   const tabs = [
@@ -183,12 +195,12 @@ export default function ResourcesIndex({ mode = 'questions' }) {
   };
 
   return <section className={`class-resources res res--${isFiles ? 'files' : 'questions'}`}>
-    {header}
-    {classModal}
+    {customHeader || header}
+    {!customHeader && classModal}
 
-    <nav className="res-tabs" aria-label={isFiles ? 'File types' : 'Question types'}>
+    {!fixed && <nav className="res-tabs" aria-label={isFiles ? 'File types' : 'Question types'}>
       {tabs.map(([to, title, emoji, current]) => <Link key={to} to={to} className="res-tab" aria-current={current ? 'page' : undefined}><span aria-hidden="true">{emoji}</span>{title}</Link>)}
-    </nav>
+    </nav>}
 
     <div className="res-find">
       <label className="res-search">
@@ -198,7 +210,7 @@ export default function ResourcesIndex({ mode = 'questions' }) {
       </label>
       <label className="res-pick res-pick--subject"><span className="visually-hidden">Subject</span><select value={subject} onChange={(event) => { setSubject(event.target.value); playUiSound('tab'); }}><option value="">🌈 All subjects</option>{subjects.map((name) => <option key={name} value={name}>{subjectEmoji(name)} {name}</option>)}</select></label>
       <label className="res-pick"><span className="visually-hidden">Year</span><select value={year} onChange={(event) => setYear(event.target.value)}><option value="">📅 Any year</option>{years.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
-      {!isFiles && exams.length > 1 && <label className="res-pick"><span className="visually-hidden">Exam</span><select value={exam} onChange={(event) => setExam(event.target.value)}><option value="">🎓 Any exam</option>{exams.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>}
+      {!isFiles && !examPage && exams.length > 1 && <label className="res-pick"><span className="visually-hidden">Exam</span><select value={exam} onChange={(event) => setExam(event.target.value)}><option value="">🎓 Any exam</option>{exams.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>}
     </div>
 
 
@@ -222,10 +234,10 @@ export default function ResourcesIndex({ mode = 'questions' }) {
             {visibleCount < shown.length && <button type="button" className="btn btn-secondary res-more" onClick={() => setVisibleCount((value) => value + PAGE_SIZE)}>👇 Show {Math.min(PAGE_SIZE, shown.length - visibleCount)} more</button>}
           </>}
 
-    <Link className="res-switch" to={isFiles ? '/past-questions' : '/files'}>
+    {!fixed && <Link className="res-switch" to={isFiles ? '/past-questions' : '/files'}>
       <span aria-hidden="true">{isFiles ? '📝' : '📚'}</span>
       <span>{isFiles ? <>Want exam papers? <strong>Past Questions</strong></> : <>Syllabuses and notes? <strong>Files & Resources</strong></>}</span>
       <span aria-hidden="true">→</span>
-    </Link>
+    </Link>}
   </section>;
 }

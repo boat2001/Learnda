@@ -132,9 +132,14 @@
           "explanation": "No verb – it is a phrase."
         },
         {
-          "type": "short_answer",
-          "prompt": "Add the missing comma: \"If you finish early you may go home.\"",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Where does the comma go in \"If you finish early you may go home.\"?",
+          "options": [
+            "If you finish, early you may go home.",
+            "If, you finish early you may go home.",
+            "If you finish early you may, go home.",
+            "If you finish early, you may go home."
+          ],
           "answer": "If you finish early, you may go home.",
           "explanation": "Comma after the opening adverb clause."
         },

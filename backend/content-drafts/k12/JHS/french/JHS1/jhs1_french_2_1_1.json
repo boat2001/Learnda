@@ -142,9 +142,14 @@
           "explanation": "Lit = bed."
         },
         {
-          "type": "short_answer",
-          "prompt": "Make negative: « Il y a un jardin. »",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which is the negative of « Il y a un jardin. »?",
+          "options": [
+            "Il n'y a pas un jardin.",
+            "Il n'y a pas de jardin.",
+            "Il y a pas de jardin.",
+            "Il n'y a jardin pas."
+          ],
           "answer": "Il n'y a pas de jardin.",
           "explanation": "Un becomes de after the negative."
         }

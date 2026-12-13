@@ -5,7 +5,7 @@
 // the server decides the points. The countdown here is only a display: when
 // it reaches zero the page sends "no answer" so the match moves on.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { FiCheckCircle, FiClock, FiCopy, FiShare2, FiXCircle } from 'react-icons/fi';
 import { MdLocalFireDepartment } from 'react-icons/md';
 import api from '../../services/api';
@@ -196,7 +196,7 @@ function ChallengeShare({ matchId }) {
   );
 }
 
-function Results({ match, onPlayAgain, starting }) {
+function Results({ match, onPlayAgain, starting, back }) {
   const [dailyRank, setDailyRank] = useState(null);
   const completed = match.status === 'completed';
 
@@ -240,7 +240,7 @@ function Results({ match, onPlayAgain, starting }) {
           <button type="button" className="btn btn-primary" onClick={onPlayAgain} disabled={starting}>
             {match.mode === 'training' ? 'Play again' : 'Play a quick match'}
           </button>
-          <Link to="/arena" className="btn btn-secondary">Back to Arena</Link>
+          <Link to={back.to} className="btn btn-secondary">{back.label}</Link>
         </div>
       </section>
 
@@ -274,6 +274,11 @@ function Results({ match, onPlayAgain, starting }) {
 }
 
 export default function ArenaMatch() {
+  // Games (KG1–B3) open matches too; send those players back to Games.
+  const location = useLocation();
+  const back = location.state?.backTo === '/games'
+    ? { to: '/games', label: 'Back to Games' }
+    : { to: '/arena', label: 'Back to Arena' };
   const { matchId } = useParams();
   const navigate = useNavigate();
   const [match, setMatch] = useState(null);
@@ -373,7 +378,7 @@ export default function ArenaMatch() {
     if (match?.mode !== 'daily') {
       try { await api.arena.forfeit(matchId); } catch { /* the hub still opens */ }
     }
-    navigate('/arena');
+    navigate(back.to);
   };
 
   const playAgain = async () => {
@@ -383,7 +388,7 @@ export default function ArenaMatch() {
       const response = await api.arena.startMatch({ mode: 'training', ...options });
       setFinished(false);
       setCelebrate(null);
-      navigate(`/arena/match/${response.data.match.id}`, { replace: true });
+      navigate(`/arena/match/${response.data.match.id}`, { replace: true, state: location.state });
     } catch (startError) {
       setError(startError.message || 'We couldn’t start a new match.');
     } finally {
@@ -398,7 +403,7 @@ export default function ArenaMatch() {
           <p>{error}</p>
           <div className="arena-results__actions">
             <button type="button" className="btn btn-secondary" onClick={load}>Try again</button>
-            <Link to="/arena" className="btn btn-primary">Back to Arena</Link>
+            <Link to={back.to} className="btn btn-primary">{back.label}</Link>
           </div>
         </div>
       </section>
@@ -413,7 +418,7 @@ export default function ArenaMatch() {
       <section className="arena arena-match">
         <ConfettiOverlay active={Boolean(celebrate)} mode={celebrate || 'burst'} emojis={['🏆', '🎉', '⭐']} onDone={() => setCelebrate(null)} />
         {error && <p className="arena-error" role="alert">{error}</p>}
-        <Results match={match} onPlayAgain={playAgain} starting={starting} />
+        <Results match={match} onPlayAgain={playAgain} starting={starting} back={back} />
       </section>
     );
   }

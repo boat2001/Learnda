@@ -1,0 +1,21 @@
+.net-banner {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottom-nav-height, 0px) + env(safe-area-inset-bottom) + 0.75rem);
+  z-index: 2900;
+  max-width: min(94vw, 30rem);
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: center;
+  transform: translateX(-50%);
+  animation: net-banner-in 260ms ease-out both;
+}
+.net-banner--offline { background: var(--ink, #1f2937); color: #fff; }
+.net-banner--back { background: var(--brand-green, #16a34a); color: #fff; }
+@keyframes net-banner-in {
+  from { opacity: 0; transform: translate(-50%, 0.75rem); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .net-banner { animation: none; } }

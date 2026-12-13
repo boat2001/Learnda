@@ -4,6 +4,7 @@ import Login from './Login';
 import Register from './Register';
 import AuthOnboardingFlow from './AuthOnboardingFlow';
 import LearnerAccess from './learner/LearnerAccess';
+import TeacherAccess from './teacher/TeacherAccess';
 import { FEATURE_FLAGS } from '../../config/featureFlags';
 import { useAuth } from '../../hooks/useAuth';
 import { ONBOARDING_STEPS } from '../../utils/onboarding';
@@ -52,6 +53,8 @@ export default function AuthModal({
   // Learners register and sign in without email or Google. The email and
   // Google forms stay in the code for other countries: they only show when
   // VITE_LEARNER_ACCESS=false turns learner access off.
+  // Staff and other email accounts reach the email form through the
+  // "Staff or email account?" link (mode 'email'), so nobody is stranded.
   const useLearnerAccess = FEATURE_FLAGS.learnerAccess;
   const [flowMode, setFlowMode] = useState(
     (forceOnboardingStep && forceOnboardingStep !== ONBOARDING_STEPS.DONE) || draftOnboardingStep
@@ -220,7 +223,13 @@ export default function AuthModal({
                 returnPath={returnPath}
                 onDone={closeModalUi}
               />
-            ) : useLearnerAccess ? (
+            ) : String(authMode).startsWith('teacher') ? (
+              <TeacherAccess
+                key={authMode}
+                mode={authMode}
+                onAuthSuccess={handleAuthSuccess}
+              />
+            ) : useLearnerAccess && authMode !== 'email' ? (
               <LearnerAccess
                 key={authMode}
                 mode={authMode}
@@ -228,7 +237,7 @@ export default function AuthModal({
               />
             ) : (
               <>
-              {isLogin ? (
+              {isLogin || authMode === 'email' ? (
                 <Login
                   returnPath={returnPath}
                   onClose={closeModalUi}

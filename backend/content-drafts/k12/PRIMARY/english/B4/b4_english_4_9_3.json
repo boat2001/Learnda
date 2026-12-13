@@ -159,11 +159,16 @@
           "explanation": "Correctness."
         },
         {
-          "type": "short_answer",
-          "prompt": "Correct: 'on monday'",
-          "options": [],
-          "answer": "On Monday",
-          "explanation": "Capitals."
+          "type": "multiple_choice",
+          "prompt": "At the start of a sentence, which letters in 'on monday' need capitals?",
+          "options": [
+            "both o and m",
+            "only the o",
+            "only the m",
+            "neither letter"
+          ],
+          "answer": "both o and m",
+          "explanation": "On Monday: the sentence start and the day name both take capitals."
         }
       ]
     },

@@ -146,9 +146,14 @@
           "explanation": "Giving a reason."
         },
         {
-          "type": "short_answer",
-          "prompt": "Write a full-sentence answer: 'Who is your teacher?' (Mr Addo)",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which is a full-sentence answer to 'Who is your teacher?' (Mr Addo)",
+          "options": [
+            "Mr Addo.",
+            "Teacher Mr Addo is.",
+            "Is Mr Addo teacher.",
+            "My teacher is Mr Addo."
+          ],
           "answer": "My teacher is Mr Addo.",
           "explanation": "Full sentence."
         },

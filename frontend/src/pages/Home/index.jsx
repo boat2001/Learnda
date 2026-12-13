@@ -3,6 +3,8 @@ import { useAuth } from '../../hooks/useAuth';
 import HomePageSkeleton from '../../components/common/HomePageSkeleton';
 import GuestHome from './GuestHome';
 import LearnerHome from './LearnerHome';
+import TeacherHome from '../Teach/TeacherHome';
+import { isTeacher } from '../../components/layout/navItems';
 import './Home.css';
 
 export default function Home() {
@@ -14,5 +16,6 @@ export default function Home() {
     return <HomePageSkeleton isAuthenticated={Boolean(user)} />;
   }
 
+  if (isAuthenticated && user && isTeacher(user)) return <TeacherHome user={user} />;
   return isAuthenticated && user ? <LearnerHome user={user} /> : <GuestHome />;
 }

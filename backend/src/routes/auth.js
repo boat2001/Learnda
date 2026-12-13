@@ -2,6 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const authController = require('../controllers/authController');
+const teacherController = require('../controllers/teacherController');
 const { authenticate, optionalAuth } = require('../middleware/auth');
 const { authLimiter, visitorLimiter } = require('../middleware/rateLimiter');
 const { upload, handleUploadError } = require('../config/upload');
@@ -11,6 +12,10 @@ router.post('/visitor/register', visitorLimiter, authController.registerVisitor)
 
 // Public routes
 router.post('/register', authLimiter, authController.register);
+// Teachers sign up with phone or email and a password; they sign in with /login.
+router.post('/teacher/register', authLimiter, (req, res) => teacherController.register(req, res));
+router.post('/teacher/login', authLimiter, (req, res) => teacherController.login(req, res));
+router.post('/teacher/rescue', authLimiter, (req, res) => teacherController.rescue(req, res));
 router.post('/register/resend-otp', authLimiter, authController.resendRegisterOtp);
 router.post('/register/check-otp', authLimiter, authController.checkRegisterOtp);
 router.post('/register/verify-otp', authLimiter, authController.verifyRegisterOtp);

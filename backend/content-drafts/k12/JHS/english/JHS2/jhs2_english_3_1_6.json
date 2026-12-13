@@ -132,9 +132,14 @@
           "explanation": "Seldom is negative."
         },
         {
-          "type": "short_answer",
-          "prompt": "Tag: \"I'm not late, …?\"",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which tag completes \"I'm not late, …?\"",
+          "options": [
+            "aren't I",
+            "am I",
+            "isn't it",
+            "do I"
+          ],
           "answer": "am I",
           "explanation": "Negative → positive."
         },

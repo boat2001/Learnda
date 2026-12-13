@@ -687,14 +687,14 @@ module.exports = {
     }
   },
 
-  // PATCH /me/pin { current_pin, new_pin }: a learner from Basic 4 up
-  // changes the 4-number PIN they sign in with.
+  // PATCH /me/pin { current_pin, new_pin }: a learner from Basic 4 up, or a
+  // teacher, changes the 4-number PIN they sign in with.
   async updatePin(req, res) {
     try {
       const access = require('../services/learnerAccess');
       const user = await User.findByPk(req.user.id);
       if (!user) return res.status(404).json({ success: false, error: 'User not found' });
-      if (user.sign_in_method !== 'device' || !user.pin_hash) {
+      if (!['device', 'teacher'].includes(user.sign_in_method) || !user.pin_hash) {
         return res.status(400).json({ success: false, error: 'This account does not use a PIN.', code: 'NO_PIN' });
       }
       await access.verifyPin(user, req.body?.current_pin);

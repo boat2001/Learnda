@@ -133,9 +133,14 @@
           "explanation": "Special case."
         },
         {
-          "type": "short_answer",
-          "prompt": "Add a tag: \"Let's start the game.\"",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which tag completes \"Let's start the game, ___\"?",
+          "options": [
+            "will you?",
+            "shall we?",
+            "don't we?",
+            "isn't it?"
+          ],
           "answer": "shall we?",
           "explanation": "Let's → shall we."
         },

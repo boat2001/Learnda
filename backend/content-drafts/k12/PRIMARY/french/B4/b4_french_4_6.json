@@ -165,9 +165,14 @@
           "explanation": "Gives a reason."
         },
         {
-          "type": "short_answer",
-          "prompt": "Write the French for 'I am sorry' (girl speaking).",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which is the French for 'I am sorry' (girl speaking)?",
+          "options": [
+            "Je suis désolée.",
+            "Je suis désolé.",
+            "Je suis contente.",
+            "Je suis fatiguée."
+          ],
           "answer": "Je suis désolée.",
           "explanation": "Add -e for a girl."
         },

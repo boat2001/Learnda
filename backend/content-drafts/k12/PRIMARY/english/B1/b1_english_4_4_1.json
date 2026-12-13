@@ -150,9 +150,14 @@
           "explanation": "Shows where to look."
         },
         {
-          "type": "short_answer",
-          "prompt": "Write the label for the part we see with.",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which label is for the part we see with?",
+          "options": [
+            "eyes",
+            "ears",
+            "nose",
+            "mouth"
+          ],
           "answer": "eyes",
           "explanation": "We see with our eyes."
         },

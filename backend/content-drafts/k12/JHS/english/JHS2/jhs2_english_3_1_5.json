@@ -132,9 +132,14 @@
           "explanation": "She suggested going / that I go."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Report with a precise verb: \"I didn't steal the phone,\" said the boy.",
-          "options": [],
+          "options": [
+            "The boy admitted stealing the phone.",
+            "The boy denied stealing the phone.",
+            "The boy refused stealing the phone.",
+            "The boy promised stealing the phone."
+          ],
           "answer": "The boy denied stealing the phone.",
           "explanation": "deny + -ing."
         },

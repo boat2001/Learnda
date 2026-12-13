@@ -20,6 +20,8 @@ import UpgradeModalHost from './components/subscription/UpgradeModalHost';
 import ContributionModalHost from './components/subscription/ContributionModalHost';
 import GuestProgressHost from './components/growth/GuestProgressHost';
 import NotificationAlert from './components/common/NotificationAlert';
+import WelcomeToast from './components/auth/WelcomeToast';
+import NetworkBanner from './components/common/NetworkBanner';
 import ConfirmModal from './components/common/ConfirmModal';
 import { useAuth } from './hooks/useAuth';
 import { useAuthStore } from './store/authStore';
@@ -47,6 +49,11 @@ const Home = lazy(pageLoaders.Home);
 const BeeAssistant = lazy(() => import('./components/bee/BeeAssistant'));
 const LearnIndex = lazy(pageLoaders.LearnIndex);
 const Arena = lazy(() => import('./pages/Arena'));
+const Games = lazy(() => import('./pages/Games'));
+const TeacherRoute = lazy(() => import('./pages/Teach/TeacherRoute'));
+const TeacherLessons = lazy(() => import('./pages/Teach/Lessons'));
+const TeacherAssessment = lazy(() => import('./pages/Teach/Assessment'));
+const TeacherTlrs = lazy(() => import('./pages/Teach/Tlrs'));
 const ArenaMatch = lazy(() => import('./pages/Arena/ArenaMatch'));
 const ArenaChallenge = lazy(() => import('./pages/Arena/ArenaChallenge'));
 const TournamentList = lazy(() => import('./pages/Arena/TournamentList'));
@@ -429,6 +436,8 @@ function App() {
               <ContributionModalHost />
               <GuestProgressHost />
               <NotificationAlert />
+              <WelcomeToast />
+              <NetworkBanner />
               <FullscreenAuthModalHost />
               <AcademicStateNoticeHost />
               <RouteTree />
@@ -591,6 +600,16 @@ function RouteTree() {
                     {/* Arena — timed quiz rounds, in My Space's old nav slot. */}
                     {/* Guests can preview the Arena hub; playing asks for an account. */}
                     <Route path="arena" element={<RequireAcademicProfile allowGuests><Arena /></RequireAcademicProfile>} />
+                    {/* Teachers: Lessons, Assessment and TLRs (Home is the teacher Home). */}
+                    <Route path="teach/lessons" element={<TeacherRoute><TeacherLessons /></TeacherRoute>} />
+                    <Route path="teach/assessment" element={<TeacherRoute><TeacherAssessment /></TeacherRoute>} />
+                    <Route path="teach/tlrs" element={<TeacherRoute><TeacherTlrs /></TeacherRoute>} />
+                    <Route path="teach" element={<Navigate to="/teach/lessons" replace />} />
+                    {/* Games: KG1–B3's gentle play corner, in place of the Arena. */}
+                    <Route path="games" element={<RequireAcademicProfile allowGuests><Games /></RequireAcademicProfile>} />
+                    {/* BECE (JHS) and WASSCE (SHS): that exam's papers for the whole level. */}
+                    <Route path="bece" element={<RequireAcademicProfile allowGuests><ResourcesIndex key="bece" exam="BECE" /></RequireAcademicProfile>} />
+                    <Route path="wassce" element={<RequireAcademicProfile allowGuests><ResourcesIndex key="wassce" exam="WASSCE" /></RequireAcademicProfile>} />
                     {/* Class tournaments: anyone can watch any class; playing needs your own class. */}
                     <Route path="arena/tournaments" element={<TournamentList />} />
                     <Route path="arena/tournaments/:classLevel" element={<TournamentLive />} />

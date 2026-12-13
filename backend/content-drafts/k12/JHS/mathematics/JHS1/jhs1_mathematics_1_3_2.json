@@ -15,7 +15,17 @@
       "JHS1.1.3.2.1",
       "JHS1.1.3.2.2"
     ],
-    "variant": null
+    "variant": null,
+    "schedule": {
+      "term": "Term 1",
+      "week": 10,
+      "week_end": 10,
+      "status": "verified",
+      "source_kind": "third_party_scheme",
+      "source_name": "Fayol Inc., Mathematics Annual Scheme of Learning, JHS 1 (with Term 1-3 schemes)",
+      "source_url": "https://mickinetsystems.com/wp-content/uploads/2022/05/B7-MATHS-TSOL-2.pdf",
+      "checked_on": "2026-12-12"
+    }
   },
   "status": "draft",
   "validation": {
@@ -142,9 +152,14 @@
           "explanation": "$1 + 2 = 3$ and $\\frac{1}{2} + \\frac{1}{2} = 1$, so the total is 4."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Work out $5\\frac{1}{3} - 2\\frac{1}{2}$.",
-          "options": [],
+          "options": [
+            "$3\\frac{1}{6}$",
+            "$3\\frac{5}{6}$",
+            "$2\\frac{5}{6}$",
+            "$2\\frac{1}{6}$"
+          ],
           "answer": "$2\\frac{5}{6}$",
           "explanation": "$5\\frac{2}{6} - 2\\frac{3}{6} = 4\\frac{8}{6} - 2\\frac{3}{6} = 2\\frac{5}{6}$."
         },

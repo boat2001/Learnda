@@ -16,7 +16,17 @@
       "JHS1.3.2.1.2",
       "JHS1.3.2.1.3"
     ],
-    "variant": null
+    "variant": null,
+    "schedule": {
+      "term": "Term 3",
+      "week": 2,
+      "week_end": 3,
+      "status": "verified",
+      "source_kind": "third_party_scheme",
+      "source_name": "Fayol Inc., Mathematics Annual Scheme of Learning, JHS 1 (with Term 1-3 schemes)",
+      "source_url": "https://mickinetsystems.com/wp-content/uploads/2022/05/B7-MATHS-TSOL-2.pdf",
+      "checked_on": "2026-12-12"
+    }
   },
   "status": "draft",
   "validation": {
@@ -141,9 +151,14 @@
           "explanation": "Kilo means one thousand."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "A circle has circumference 88 cm. Find its diameter. Use $\\pi = \\frac{22}{7}$.",
-          "options": [],
+          "options": [
+            "28 cm",
+            "14 cm",
+            "44 cm",
+            "56 cm"
+          ],
           "answer": "28 cm",
           "explanation": "$88 \\times \\frac{7}{22} = 28$."
         },

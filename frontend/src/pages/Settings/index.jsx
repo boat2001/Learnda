@@ -11,6 +11,8 @@ import SchoolAndClass from './SchoolAndClass';
 import PinSettings from './PinSettings';
 import Preferences from './Preferences';
 import AccountManagement from './AccountManagement';
+import { TeachingForm } from '../Teach/TeachingModal';
+import { isTeacher } from '../../components/layout/navItems';
 import ConfettiOverlay from '../../components/gamification/ConfettiOverlay';
 import BeeAvatar from '../../components/bee/BeeAvatar';
 import api from '../../services/api';
@@ -30,13 +32,16 @@ export default function Settings() {
   const confettiShownRef = useRef(false);
 
   const hasPin = Boolean(user?.has_pin);
+  const teacher = isTeacher(user);
   const tabs = useMemo(() => [
     { id: 'me', emoji: '🙋', label: 'About me', tone: 'amber' },
-    { id: 'school', emoji: '🏫', label: 'School & class', tone: 'blue' },
+    teacher
+      ? { id: 'teach', emoji: '🍎', label: 'What I teach', tone: 'blue' }
+      : { id: 'school', emoji: '🏫', label: 'School & class', tone: 'blue' },
     hasPin && { id: 'pin', emoji: '🔐', label: 'My PIN', tone: 'green' },
     { id: 'looks', emoji: '🎨', label: 'Looks & sounds', tone: 'orange' },
     { id: 'account', emoji: '⭐', label: 'Plan & account', tone: 'navy' },
-  ].filter(Boolean), [hasPin]);
+  ].filter(Boolean), [hasPin, teacher]);
 
   useEffect(() => {
     const id = setTimeout(() => playUiSound('pageArriveSettings'), 500);
@@ -100,7 +105,7 @@ export default function Settings() {
   const steps = [
     { id: 'photo', label: 'A photo', done: Boolean(user.avatar_url), tab: 'me' },
     { id: 'school', label: 'Your school', done: Boolean(user.school_name), tab: 'school' },
-    { id: 'interests', label: '3 things you love', done: (user.interests?.length || 0) >= 3, tab: 'me' },
+    teacher ? null : { id: 'interests', label: '3 things you love', done: (user.interests?.length || 0) >= 3, tab: 'me' },
     hasPin ? { id: 'pin', label: 'PIN', done: true, tab: 'pin' } : null,
   ].filter(Boolean);
   const doneCount = steps.filter((s) => s.done).length;
@@ -111,6 +116,7 @@ export default function Settings() {
   const content = {
     me: <Profile />,
     school: <SchoolAndClass />,
+    teach: <section className="st-panel"><TeachingForm /></section>,
     pin: <PinSettings />,
     looks: <Preferences />,
     account: <AccountManagement />,

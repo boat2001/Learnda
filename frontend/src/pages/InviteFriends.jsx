@@ -24,6 +24,7 @@ import PageHeader from '../components/common/PageHeader';
 import api from '../services/api';
 import { HeroCard } from '../components/superheroes/Superheroes';
 import './SharedPages.css';
+import { copyText, shareOrCopy } from '../platform';
 
 const encode = (value) => encodeURIComponent(value);
 
@@ -57,35 +58,32 @@ export default function InviteFriends() {
 
   const copyInvite = async () => {
     if (!inviteLink) return;
-    try {
-      await navigator.clipboard.writeText(inviteLink);
+    if (await copyText(inviteLink)) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
-    } catch { /* ignore */ }
+    }
   };
 
   const copyForChannel = async (label) => {
     if (!inviteLink) return;
-    try {
-      await navigator.clipboard.writeText(inviteLink);
+    if (await copyText(inviteLink)) {
       setCopiedChannel(label);
       window.setTimeout(() => setCopiedChannel(''), 2400);
-    } catch { /* ignore */ }
+    }
   };
 
   const shareNative = async () => {
     if (!inviteLink) return;
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Join me on Learnda',
-          text: 'Study with me on Learnda — the smarter way to learn together.',
-          url: inviteLink,
-        });
-        return;
-      } catch { /* cancelled */ }
+    // The app's share sheet, the browser's, or a copied link: same button everywhere.
+    const result = await shareOrCopy({
+      title: 'Join me on Learnda',
+      text: 'Study with me on Learnda — the smarter way to learn together.',
+      url: inviteLink,
+    });
+    if (result === 'copied') {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
     }
-    await copyInvite();
   };
 
   const channels = [
@@ -224,7 +222,7 @@ export default function InviteFriends() {
             )
           )}
 
-          {typeof navigator !== 'undefined' && navigator.share ? (
+          {inviteLink ? (
             <button
               type="button"
               className="invite-share-btn"

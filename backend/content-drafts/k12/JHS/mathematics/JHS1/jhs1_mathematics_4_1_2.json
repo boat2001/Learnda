@@ -15,7 +15,17 @@
       "JHS1.4.1.2.1",
       "JHS1.4.1.2.2"
     ],
-    "variant": null
+    "variant": null,
+    "schedule": {
+      "term": "Term 3",
+      "week": 10,
+      "week_end": 11,
+      "status": "verified",
+      "source_kind": "third_party_scheme",
+      "source_name": "Fayol Inc., Mathematics Annual Scheme of Learning, JHS 1 (with Term 1-3 schemes)",
+      "source_url": "https://mickinetsystems.com/wp-content/uploads/2022/05/B7-MATHS-TSOL-2.pdf",
+      "checked_on": "2026-12-12"
+    }
   },
   "status": "draft",
   "validation": {
@@ -145,9 +155,14 @@
           "explanation": "The median is the middle of the ordered list."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Find the median of 2, 5, 6 and 9.",
-          "options": [],
+          "options": [
+            "5",
+            "6",
+            "5.5",
+            "5.25"
+          ],
           "answer": "5.5",
           "explanation": "The two middle values are 5 and 6: $\\frac{5 + 6}{2} = 5.5$."
         },

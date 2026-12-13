@@ -365,8 +365,8 @@ export default function AccountManagement() {
         {status && <p className="settings-note"><FiCheckCircle /> <span>{status}</span></p>}
       </div>
 
-      {/* Learners who sign in with a photo and PIN have no password; their PIN lives in "My PIN". */}
-      {user?.sign_in_method !== 'device' && (
+      {/* Learners and teachers sign in with a PIN, not a password; it lives in "My PIN". */}
+      {!['device', 'teacher'].includes(user?.sign_in_method) && (
       <div className="account-block">
         <h3 className="settings-section-title">
           <span className="settings-section-emoji" aria-hidden="true">🔒</span>

@@ -165,11 +165,16 @@
           "explanation": "Season."
         },
         {
-          "type": "short_answer",
-          "prompt": "Correct: 'we speak twi and english.'",
-          "options": [],
-          "answer": "We speak Twi and English.",
-          "explanation": "Sentence start + languages."
+          "type": "multiple_choice",
+          "prompt": "In 'we speak twi and english.', which words need capital letters?",
+          "options": [
+            "we, twi and english",
+            "only we",
+            "only twi and english",
+            "speak and english"
+          ],
+          "answer": "we, twi and english",
+          "explanation": "We speak Twi and English."
         }
       ]
     },

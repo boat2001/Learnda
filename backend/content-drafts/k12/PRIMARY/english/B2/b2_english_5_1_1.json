@@ -144,11 +144,16 @@
           "explanation": "A particular place."
         },
         {
-          "type": "short_answer",
-          "prompt": "Which letter should be a capital in 'we go to school.'?",
-          "options": [],
-          "answer": "w",
-          "explanation": "First letter of the sentence."
+          "type": "multiple_choice",
+          "prompt": "Which word should start with a capital in 'we go to school.'?",
+          "options": [
+            "we (the first word)",
+            "go (the second word)",
+            "to (the third word)",
+            "school (the last word)"
+          ],
+          "answer": "we (the first word)",
+          "explanation": "A sentence starts with a capital: We go to school."
         },
         {
           "type": "multiple_choice",

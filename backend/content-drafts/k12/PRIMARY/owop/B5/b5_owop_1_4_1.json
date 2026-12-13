@@ -152,17 +152,27 @@
           "explanation": "Refusal skill."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "What do we call people of about the same age as you?",
-          "options": [],
+          "options": [
+            "elders",
+            "parents",
+            "seniors",
+            "peers"
+          ],
           "answer": "peers",
           "explanation": "Peers."
         },
         {
-          "type": "short_answer",
-          "prompt": "Write what you could say to refuse a cigarette.",
-          "options": [],
-          "answer": "e.g. 'No thanks, I don't want to damage my health.'",
+          "type": "multiple_choice",
+          "prompt": "What could you say to refuse a cigarette?",
+          "options": [
+            "'Okay, but only one and just for today.'",
+            "'No thanks, I don't want to damage my health.'",
+            "'Yes, give me two so I can share.'",
+            "'Maybe later when nobody is watching.'"
+          ],
+          "answer": "'No thanks, I don't want to damage my health.'",
           "explanation": "Firm no with a reason."
         }
       ]

@@ -15,7 +15,17 @@
       "JHS1.3.2.2.1",
       "JHS1.3.2.2.2"
     ],
-    "variant": null
+    "variant": null,
+    "schedule": {
+      "term": "Term 3",
+      "week": 4,
+      "week_end": 4,
+      "status": "verified",
+      "source_kind": "third_party_scheme",
+      "source_name": "Fayol Inc., Mathematics Annual Scheme of Learning, JHS 1 (with Term 1-3 schemes)",
+      "source_url": "https://mickinetsystems.com/wp-content/uploads/2022/05/B7-MATHS-TSOL-2.pdf",
+      "checked_on": "2026-12-12"
+    }
   },
   "status": "draft",
   "validation": {
@@ -141,9 +151,14 @@
           "explanation": "$\\frac{1}{2} \\times 6 \\times 11 = 33$."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "A triangle has area $45 \\text{ cm}^2$ and base 10 cm. Find its height.",
-          "options": [],
+          "options": [
+            "4.5 cm",
+            "9 cm",
+            "18 cm",
+            "35 cm"
+          ],
           "answer": "9 cm",
           "explanation": "$h = \\frac{2 \\times 45}{10} = 9$."
         },

@@ -158,9 +158,14 @@
           "explanation": "Rule."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Join with neither/nor: 'Ama can't swim. Esi can't swim.'",
-          "options": [],
+          "options": [
+            "Neither Ama or Esi can swim.",
+            "Neither Ama nor Esi can swim.",
+            "Neither Ama nor Esi can't swim.",
+            "Either Ama nor Esi can swim."
+          ],
           "answer": "Neither Ama nor Esi can swim.",
           "explanation": "Two negatives."
         }

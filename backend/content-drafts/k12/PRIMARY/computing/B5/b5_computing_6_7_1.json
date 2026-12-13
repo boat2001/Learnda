@@ -167,9 +167,14 @@
           "explanation": "No spaces allowed."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Which folder holds emails you have received?",
-          "options": [],
+          "options": [
+            "Sent",
+            "Drafts",
+            "Outbox",
+            "Inbox"
+          ],
           "answer": "Inbox",
           "explanation": "Inbox."
         },

@@ -133,9 +133,14 @@
           "explanation": "They become statements."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Report: The teacher said, \"Sit down.\"",
-          "options": [],
+          "options": [
+            "The teacher told us to sit down.",
+            "The teacher told us sit down.",
+            "The teacher said us to sit down.",
+            "The teacher told that we sat down."
+          ],
           "answer": "The teacher told us to sit down.",
           "explanation": "told + to-infinitive."
         },

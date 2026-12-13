@@ -9,16 +9,22 @@ function listCatalog({ classLevel, subjects = [], filters = {}, admin = false, l
   const query = String(filters.search || filters.q || '').trim().toLowerCase();
   const subjectSet = new Set(subjects);
   const group = getLevelGroup(classLevel);
+  const EXAM_SERIES = { BECE: ['BECE'], WASSCE: ['WASSCE', 'SSSCE'] };
+  const examSeries = EXAM_SERIES[String(filters.exam || '').toUpperCase()] || null;
   const library = getLibraryIndex();
   return catalog.items.filter((item) => {
     if (localOnly && !library.has(item.id)) return false;
     if (!admin) {
       const generalSyllabus = item.subject_slug === '_general' && item.category === 'course_outline' && item.level_group === group;
       if (!group || !subjects.length || !generalSyllabus && !subjectSet.has(item.subject_slug) && !subjectSet.has(item.course)) return false;
-      if (!item.class_levels.some((level) => getOrdinal(level) <= getOrdinal(classLevel))) return false;
+      // BECE and WASSCE pages show the exam's papers to the whole level, so a
+      // JHS 1 learner can prepare with JHS 3 papers.
+      const examPage = examSeries && examSeries.includes(item.exam_series) && item.class_levels.some((level) => getLevelGroup(level) === group);
+      if (!examPage && !item.class_levels.some((level) => getOrdinal(level) <= getOrdinal(classLevel))) return false;
       if (group === 'KINDERGARTEN' && !['course_outline', 'learning_material'].includes(item.category)) return false;
     }
     if (categories.length && !categories.includes('all') && !categories.includes(item.category)) return false;
+    if (examSeries && !examSeries.includes(item.exam_series)) return false;
     if (filters.course && filters.course !== 'all' && filters.course !== item.course) return false;
     if (filters.year && filters.year !== 'all' && String(item.year) !== String(filters.year)) return false;
     if (filters.type && filters.type !== 'all' && filters.type !== item.file_type) return false;

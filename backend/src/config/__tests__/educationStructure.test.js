@@ -96,11 +96,16 @@ describe('§3.1 learning types', () => {
 });
 
 describe('§7 feature gating by level', () => {
-  it('§4.1 gives Kindergarten no exams, quizzes, community or messaging', () => {
-    ['exams', 'quizzes', 'community', 'messaging'].forEach((feature) => {
+  it('§4.1 gives Kindergarten no exams, community or messaging', () => {
+    ['exams', 'community', 'messaging'].forEach((feature) => {
       expect(E.getFeatureAccessForClass(feature, 'KG1')).toBe(E.FEATURE_ACCESS.OFF);
       expect(E.getFeatureAccessForClass(feature, 'KG2')).toBe(E.FEATURE_ACCESS.OFF);
     });
+  });
+
+  it('gives Kindergarten gentle topic quizzes (Quiz, for KG1–B3)', () => {
+    expect(E.getFeatureAccessForClass('quizzes', 'KG1')).toBe(E.FEATURE_ACCESS.LIMITED);
+    expect(E.getFeatureAccessForClass('quizzes', 'KG2')).toBe(E.FEATURE_ACCESS.LIMITED);
   });
 
   it('§4.1 keeps audio, animation and offline on for Kindergarten', () => {

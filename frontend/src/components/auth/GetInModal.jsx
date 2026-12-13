@@ -49,6 +49,9 @@ export default function GetInModal({ isOpen, onClose, onChoose }) {
         <h2 className="guest-gate-title">Welcome to Learnda</h2>
         <p className="guest-gate-message">New here, or coming back?</p>
         <div className="guest-gate-actions get-in-actions">{buttons}</div>
+        <button type="button" className="get-in-teacher" onClick={() => onChoose('teacher')}>
+          🍎 I’m a teacher
+        </button>
       </div>
     </div>,
     document.body

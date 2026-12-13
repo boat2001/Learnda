@@ -139,9 +139,14 @@
           "explanation": "there."
         },
         {
-          "type": "short_answer",
-          "prompt": "Tag: 'You could help, ___?'",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which tag completes 'You could help, ___?'",
+          "options": [
+            "can't you",
+            "didn't you",
+            "couldn't you",
+            "wouldn't you"
+          ],
           "answer": "couldn't you",
           "explanation": "could."
         }

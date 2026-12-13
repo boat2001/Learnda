@@ -164,11 +164,16 @@
           "explanation": "Explanation tool."
         },
         {
-          "type": "short_answer",
-          "prompt": "Give one type of support for an opinion.",
-          "options": [],
-          "answer": "reason (or fact, example, consequence)",
-          "explanation": "Support."
+          "type": "multiple_choice",
+          "prompt": "Which is a type of support for an opinion?",
+          "options": [
+            "a rumour",
+            "a fact",
+            "a guess",
+            "a joke"
+          ],
+          "answer": "a fact",
+          "explanation": "Reasons, facts, examples and consequences support opinions."
         }
       ]
     },

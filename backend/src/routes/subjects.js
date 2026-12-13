@@ -348,13 +348,12 @@ router.get('/:slug/practice', optionalAuth, async (req, res) => {
     const ctx = await loadSubjectRequest(req, res);
     if (!ctx) return undefined;
     const { unit, classLevel } = ctx;
-    if (getLevelGroup(classLevel) === LEVEL_GROUPS.KINDERGARTEN) {
-      return res.status(403).json({ success: false, error: 'Quizzes and exams are not available in Kindergarten.' });
-    }
+    // KG1–B3 have Quiz in their navigation; KG gets the quizzes but no papers.
+    const isKG = getLevelGroup(classLevel) === LEVEL_GROUPS.KINDERGARTEN;
 
     const items = await models.TextItem.findAll({
       where: {
-        status: 'published', subtype: { [Op.in]: ['quiz', 'past_question'] },
+        status: 'published', subtype: { [Op.in]: isKG ? ['quiz'] : ['quiz', 'past_question'] },
         [Op.and]: [
           Sequelize.where(Sequelize.json('metadata.class_level_code'), classLevel),
           { [Op.or]: [

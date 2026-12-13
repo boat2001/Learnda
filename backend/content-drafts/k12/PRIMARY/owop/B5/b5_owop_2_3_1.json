@@ -151,17 +151,27 @@
           "explanation": "Common symbol."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "What is the direction halfway between north and east?",
-          "options": [],
+          "options": [
+            "north-west",
+            "south-east",
+            "south-west",
+            "north-east"
+          ],
           "answer": "north-east",
           "explanation": "NE."
         },
         {
-          "type": "short_answer",
-          "prompt": "Name two landmarks in your community.",
-          "options": [],
-          "answer": "e.g. market, clinic, chief's palace, big tree",
+          "type": "multiple_choice",
+          "prompt": "Which are landmarks in a community?",
+          "options": [
+            "clouds and rain",
+            "a pencil and an eraser",
+            "market and chief's palace",
+            "a phone and a radio"
+          ],
+          "answer": "market and chief's palace",
           "explanation": "Any two."
         }
       ]

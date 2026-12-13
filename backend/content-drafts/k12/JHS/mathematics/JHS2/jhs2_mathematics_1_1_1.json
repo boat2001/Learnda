@@ -153,9 +153,14 @@
           "explanation": "Adding 100,000 increases the hundred thousands digit by 1."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Round $2\\,345\\,678$ to 3 significant figures.",
-          "options": [],
+          "options": [
+            "2,340,000",
+            "2,350,000",
+            "2,346,000",
+            "235"
+          ],
           "answer": "2,350,000",
           "explanation": "The first three figures are 234 and the next digit is 5, so round up to 235 and fill with zeros."
         },

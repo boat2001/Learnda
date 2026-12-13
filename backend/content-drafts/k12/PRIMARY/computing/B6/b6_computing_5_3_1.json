@@ -132,9 +132,14 @@
           "explanation": "Equals sign."
         },
         {
-          "type": "short_answer",
-          "prompt": "Write a formula to add the values in A1 to A5.",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which formula adds the values in A1 to A5?",
+          "options": [
+            "=ADD(A1-A5)",
+            "=SUM(A1:A5)",
+            "SUM A1 to A5",
+            "=TOTAL(A1;A5)"
+          ],
           "answer": "=SUM(A1:A5)",
           "explanation": "SUM over a range."
         },

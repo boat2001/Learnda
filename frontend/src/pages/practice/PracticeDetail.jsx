@@ -1,21 +1,24 @@
-﻿// One subject's practice for one class: topic quizzes (by term, like the
-// lessons) and practice papers. Same hero as the subject's lesson page, and
-// cards that show the best score so far and what to try next.
+// One subject's practice for one class: topic quizzes for the learner's term
+// (like the lessons) and practice papers. Same hero as the subject's lesson
+// page: class and term with Edit, a ring and Start/Continue. The term is
+// changed from the header, not on the page.
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { MdArrowBack, MdLock, MdPlayArrow, MdRefresh, MdVolumeUp } from 'react-icons/md';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { MdArrowBack, MdEdit, MdLock, MdPlayArrow, MdRefresh, MdVolumeUp } from 'react-icons/md';
 import api from '../../services/api';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useAuth } from '../../hooks/useAuth';
 import { getClassLabel, getLevelGroup } from '../../constants/education';
 import { getSubjectVisual, subjectColorVars } from '../../constants/subjectVisuals';
 import { buildPracticeQuestions, buildPracticeSessionPath, getPracticeTimerSeconds, PRACTICE_PASS_PERCENT } from '../../utils/practiceSession';
-import { canGuestOpenPaper, getGuestProgress, openAuth, readGuestClass, readGuestTerm } from '../../utils/guestProgress';
+import { canGuestOpenPaper, getGuestProgress, openAuth, readGuestClass, readGuestTerm, writeGuestClass, writeGuestTerm } from '../../utils/guestProgress';
+import ClassTermModal from '../learn/ClassTermModal';
 import { openContributionWall } from '../../utils/contributionAppeal';
 import { speak } from '../../utils/speech';
 import { lessonSchedule } from '../learn/lessonSchedule';
 import { LessonPathSkeleton } from '../../components/common/Skeletons';
 import { practiceTitle } from './practiceTitle';
+import { navBand } from '../../components/layout/navItems';
 import '../learn/SubjectPage.css';
 import './Practice.css';
 
@@ -61,25 +64,27 @@ function PaperAllowanceNote({ isAuthenticated, allowance }) {
   );
 }
 
-const TERMS = ['Term 1', 'Term 2', 'Term 3'];
-
 /** Curriculum names arrive as "2. Strand name"; the number is noise on a card. */
 const plainStrand = (value) => String(value || '').trim().replace(/^\d+[.)]\s*/, '');
 
 export default function PracticeDetail() {
   const { courseSlug } = useParams();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   // A guest practises the class they are exploring; a learner defaults to their own.
   const revisionClass = params.get('class') || (isAuthenticated ? null : readGuestClass());
   const [state, setState] = useState({ loading: true, data: null, error: '' });
   const [attempt, setAttempt] = useState(0);
   const [tab, setTab] = useState('quizzes');
+  const [editing, setEditing] = useState(false);
+  // Bumped when a guest changes term, so the header and list re-read it.
+  const [, setGuestTermTick] = useState(0);
   // Terms can be saved as "Term 2" or a bare 2; the quizzes say "Term 2".
   const savedTerm = String(user?.academic_profile?.term || user?.term || readGuestTerm() || 'Term 1');
   const learnerTerm = /^[123]$/.test(savedTerm) ? `Term ${savedTerm}` : savedTerm;
-  const [term, setTerm] = useState(null); // null: the learner's term, when it has quizzes
-  usePageTitle(state.data?.subject?.name ? `${state.data.subject.name} practice` : 'Practice');
+  const pageWord = navBand(state.data?.class_level || revisionClass || user?.class_level || readGuestClass()) === 'early' ? 'Quiz' : 'Practice';
+  usePageTitle(state.data?.subject?.name ? `${state.data.subject.name} ${pageWord.toLowerCase()}` : pageWord);
 
   useEffect(() => {
     let cancelled = false;
@@ -97,6 +102,9 @@ export default function PracticeDetail() {
   const classCode = data?.class_level || revisionClass || '';
   const group = getLevelGroup(classCode);
   const kid = group === 'KINDERGARTEN' || group === 'PRIMARY';
+  // KG1–B3 call this Quiz and only have topic quizzes; from B4 the page has
+  // Exercise (topic quizzes), CAT, Project and Exams (papers).
+  const early = navBand(classCode) === 'early';
   const allowance = data?.paper_allowance || null;
   const { icon: Icon } = getSubjectVisual(courseSlug);
   const lessonsPath = `/learn/${encodeURIComponent(courseSlug)}${revisionClass ? `?class=${encodeURIComponent(revisionClass)}` : ''}`;
@@ -114,16 +122,26 @@ export default function PracticeDetail() {
     return guestScores.has(String(item.id)) ? { percent: guestScores.get(String(item.id)), label: 'last', goes: 1 } : null;
   };
 
-  // Quizzes by term, like the lessons. Opens on the learner's term when it has quizzes.
-  const quizzes = data?.quizzes || [];
-  const termsWithQuizzes = TERMS.filter((t) => quizzes.some((q) => lessonSchedule(q).term === t));
-  const shownTerm = term ?? (termsWithQuizzes.includes(learnerTerm) ? learnerTerm : 'all');
-  const items = tab === 'papers'
-    ? data?.papers || []
-    : shownTerm === 'all' ? quizzes : quizzes.filter((q) => lessonSchedule(q).term === shownTerm);
+  // Quizzes for the learner's term, like the lessons. Change the term from the header.
+  const quizzes = (data?.quizzes || []).filter((q) => lessonSchedule(q).term === learnerTerm);
+  const homeClass = user?.academic_profile?.class_level || user?.class_level || null;
+  const isRevision = Boolean(isAuthenticated && revisionClass && homeClass && revisionClass !== homeClass);
+  const soon = tab === 'cat' || tab === 'project';
+  const items = early ? quizzes : tab === 'papers' ? data?.papers || [] : soon ? [] : quizzes;
   const nextUp = items.find((item) => !scoreOf(item) && questionCount(item) > 0) || null;
+  // The hero's Start/Continue always means the next topic quiz, whichever tab is open.
+  const quizNext = quizzes.find((item) => !scoreOf(item) && questionCount(item) > 0) || null;
   const passedCount = quizzes.filter((q) => (scoreOf(q)?.percent ?? -1) >= PRACTICE_PASS_PERCENT).length;
-  const tabs = [['quizzes', kid ? '🧩 Quizzes' : 'Quizzes'], ['papers', kid ? '📝 Papers' : 'Papers']];
+  const tabs = early ? [] : [
+    ['quizzes', '✏️ Exercise', quizzes.length],
+    ['cat', '🗒️ CAT', null],
+    ['project', '🛠️ Project', null],
+    ['papers', '🎓 Exams', data?.papers?.length || 0],
+  ];
+  const SOON = {
+    cat: ['Class tests are on the way', 'Continuous assessment tests for each term will appear here.'],
+    project: ['Projects are on the way', 'Hands-on projects to do at home or in class will appear here.'],
+  };
 
   const sessionState = (item) => ({ coursePath: detailPath, subjectName: data?.subject?.name || '', best: scoreOf(item) ? { best_score: scoreOf(item).percent } : null });
 
@@ -131,10 +149,10 @@ export default function PracticeDetail() {
     const count = questionCount(item);
     const score = scoreOf(item);
     const passed = (score?.percent ?? -1) >= PRACTICE_PASS_PERCENT;
-    const access = !count ? 'empty' : tab === 'papers' ? paperAccess(item, { isAuthenticated, allowance }) : 'open';
+    const access = !count ? 'empty' : !early && tab === 'papers' ? paperAccess(item, { isAuthenticated, allowance }) : 'open';
     const isNext = item === nextUp && access === 'open';
     const strand = plainStrand(item.metadata?.strand || item.strand);
-    const minutes = tab === 'papers' ? Math.round(getPracticeTimerSeconds(item, Array.from({ length: count })) / 60) : null;
+    const minutes = !early && tab === 'papers' ? Math.round(getPracticeTimerSeconds(item, Array.from({ length: count })) / 60) : null;
     const body = (
       <>
         <span className="practice-card__num" aria-hidden="true">{passed ? '🏅' : i + 1}</span>
@@ -176,11 +194,29 @@ export default function PracticeDetail() {
     <div className={`subject-page practice-detail practice-detail--${kid ? 'young' : 'older'}`} style={subjectColorVars(courseSlug)}>
       <Link to="/practice" className="subject-back"><MdArrowBack aria-hidden="true" /> All subjects</Link>
 
+      <ClassTermModal
+        isOpen={editing}
+        isAuthenticated={isAuthenticated}
+        classLevel={isAuthenticated ? homeClass || classCode : classCode}
+        onPlaced={() => { setEditing(false); setParams({}, { replace: true }); setAttempt((value) => value + 1); }}
+        onGuestDone={({ classLevel, term: nextTerm }) => {
+          writeGuestClass(classLevel);
+          writeGuestTerm(nextTerm);
+          setEditing(false);
+          setGuestTermTick((value) => value + 1);
+          setParams({ class: classLevel }, { replace: true });
+        }}
+        onClose={() => setEditing(false)}
+      />
+
       <header className="subject-hero">
         <span className="subject-hero__art" aria-hidden="true"><Icon /></span>
         <div className="subject-hero__copy">
           <div className="subject-hero__class-row">
-            <span className="subject-hero__class">{classCode ? `${getClassLabel(classCode)} · Practice` : 'Practice'}</span>
+            <span className="subject-hero__class">
+              {classCode ? `${getClassLabel(classCode)} · ${learnerTerm}${isRevision ? ' · Revision' : ''}` : learnerTerm}
+            </span>
+            <button type="button" className="subject-hero__change" aria-label="Edit class and term" onClick={() => setEditing(true)}><MdEdit aria-hidden="true" /> Edit</button>
           </div>
           <h1 className="subject-hero__title">
             {data?.subject?.name || (state.loading ? '…' : 'Practice')}
@@ -190,14 +226,18 @@ export default function PracticeDetail() {
               </button>
             )}
           </h1>
-          <p className="practice-detail__lead">{kid ? 'Answer questions, earn a stamp and beat your best score!' : 'Test what you know. One go at each question, with the answer straight after.'}</p>
         </div>
-        {quizzes.length > 0 && (
+        {quizzes.length > 0 && !state.loading && (
           <div className="subject-hero__actions">
             <div className="subject-hero__ring" role="progressbar" aria-label="Quizzes passed" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(passedCount / quizzes.length * 100)} aria-valuetext={`${passedCount} of ${quizzes.length} quizzes passed`}>
               <svg viewBox="0 0 80 80" aria-hidden="true"><circle className="subject-hero__ring-track" cx="40" cy="40" r="35" /><circle className="subject-hero__ring-fill" cx="40" cy="40" r="35" pathLength="100" strokeDasharray={`${passedCount / quizzes.length * 100} 100`} /></svg>
               <span aria-hidden="true"><strong>{passedCount}/{quizzes.length}</strong><small>passed</small></span>
             </div>
+            {quizNext && (
+              <button type="button" className="btn btn-accent btn-lg subject-hero__cta" onClick={() => navigate(buildPracticeSessionPath(quizNext.id), { state: sessionState(quizNext) })}>
+                <MdPlayArrow aria-hidden="true" /> {quizzes.some((q) => scoreOf(q)) ? 'Continue' : 'Start'}
+              </button>
+            )}
           </div>
         )}
       </header>
@@ -211,29 +251,30 @@ export default function PracticeDetail() {
         </div>
       ) : (
         <>
-          <div className="practice-detail__switch" role="tablist" aria-label="Practice type">
-            {tabs.map(([key, label]) => (
-              <button key={key} type="button" role="tab" id={`practice-tab-${key}`} aria-controls="practice-results" aria-selected={tab === key} onClick={() => setTab(key)}>
-                {label} <span>{data?.[key]?.length || 0}</span>
-              </button>
-            ))}
-          </div>
-
-          {tab === 'quizzes' && termsWithQuizzes.length > 1 && (
-            <div className="practice-detail__terms" role="group" aria-label="Term">
-              {[...termsWithQuizzes, 'all'].map((t) => (
-                <button key={t} type="button" aria-pressed={shownTerm === t} onClick={() => setTerm(t)}>{t === 'all' ? 'All terms' : t}</button>
+          {tabs.length > 0 && (
+            <div className="practice-detail__switch" role="tablist" aria-label="Practice type">
+              {tabs.map(([key, label, count]) => (
+                <button key={key} type="button" role="tab" id={`practice-tab-${key}`} aria-controls="practice-results" aria-selected={tab === key} onClick={() => setTab(key)}>
+                  {label} <span>{count === null ? 'Soon' : count}</span>
+                </button>
               ))}
             </div>
           )}
 
-          {tab === 'papers' && (data?.papers?.length || 0) > 0 && <PaperAllowanceNote isAuthenticated={isAuthenticated} allowance={allowance} />}
+          {!early && tab === 'papers' && (data?.papers?.length || 0) > 0 && <PaperAllowanceNote isAuthenticated={isAuthenticated} allowance={allowance} />}
 
-          <div id="practice-results" role="tabpanel" aria-labelledby={`practice-tab-${tab}`}>
-            {!items.length ? (
+          <div id="practice-results" role={tabs.length ? 'tabpanel' : undefined} aria-labelledby={tabs.length ? `practice-tab-${tab}` : undefined}>
+            {!early && soon ? (
+              <div className="subject-note practice-soon">
+                <span className="practice-soon__emoji" aria-hidden="true">{tab === 'cat' ? '🗒️' : '🛠️'}</span>
+                <h2>{SOON[tab][0]}</h2>
+                <p>{SOON[tab][1]} Until then, try the exercises.</p>
+                <button type="button" className="btn btn-primary" onClick={() => setTab('quizzes')}>✏️ Go to Exercise</button>
+              </div>
+            ) : !items.length ? (
               <div className="subject-note">
-                <h2>{tab === 'quizzes' ? (kid ? 'No quizzes here yet' : 'No quizzes published yet') : 'No papers published yet'}</h2>
-                <p>New practice for {getClassLabel(classCode) || 'this class'} will appear here. The lessons are ready for you in the meantime.</p>
+                <h2>{early || tab === 'quizzes' ? (kid ? 'No quizzes here yet' : 'No exercises published yet') : 'No exam papers published yet'}</h2>
+                <p>New practice for {getClassLabel(classCode) || 'this class'}{early || tab === 'quizzes' ? `, ${learnerTerm},` : ''} will appear here. The lessons are ready for you in the meantime.</p>
                 <Link className="btn btn-primary" to={lessonsPath}>Open the lessons</Link>
               </div>
             ) : (

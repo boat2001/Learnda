@@ -150,9 +150,14 @@
           "explanation": "Full stops end sentences."
         },
         {
-          "type": "short_answer",
-          "prompt": "Read and copy: 'The sun is hot today.' What is hot?",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Read: 'The sun is hot today.' What is hot?",
+          "options": [
+            "the sun",
+            "the moon",
+            "the water",
+            "the tree"
+          ],
           "answer": "the sun",
           "explanation": "From the sentence."
         },

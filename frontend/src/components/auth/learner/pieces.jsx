@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { FiDelete } from 'react-icons/fi';
 import { resolveUploadUrl } from '../../../services/api';
 import learnerAccessApi from '../../../services/learnerAccessApi';
+import { haptic } from '../../../platform';
 import { getClassLabel, CLASS_LEVEL_BY_CODE } from '../../../constants/education';
 
 const PIN_LENGTH = 4;
@@ -52,6 +53,7 @@ export function PinPad({ onComplete, busy = false, label = 'PIN' }) {
 
   const press = useCallback((key) => {
     if (busy) return;
+    haptic('tap');
     setDigits((current) => {
       if (key === 'back') return current.slice(0, -1);
       return current.length >= PIN_LENGTH ? current : current + key;
@@ -133,7 +135,8 @@ export function PinCreate({ onDone, busy = false, who = 'your', error: outsideEr
 const formatPhone = (raw) => raw.replace(/[^\d+]/g, '').slice(0, 13);
 
 /**
- * The parent's phone number, then the 6-number code we text to it.
+ * The parent's phone number, then the 6-number code we text to it (when the
+ * server asks for one; finding an account currently needs no code).
  * Calls onVerified({ proof, masked_phone, accounts? }).
  */
 export function PhoneCheck({ purpose, onVerified, intro, initialPhone = '' }) {
@@ -157,6 +160,11 @@ export function PhoneCheck({ purpose, onVerified, intro, initialPhone = '' }) {
     setError('');
     try {
       const result = await learnerAccessApi.sendCode(phone, purpose);
+      if (result.code_required === false) {
+        // No text message for now: the number is taken as typed.
+        onVerified(await learnerAccessApi.verifyCode(phone, purpose, ''));
+        return;
+      }
       setMasked(result.masked_phone);
       setWait(result.resend_in || 30);
       setStage('code');
@@ -205,7 +213,7 @@ export function PhoneCheck({ purpose, onVerified, intro, initialPhone = '' }) {
         </label>
         {error ? <p className="la-error" role="alert">{error}</p> : null}
         <button className="la-btn la-btn--primary" type="submit" disabled={busy || phone.replace(/\D/g, '').length < 9}>
-          {busy ? 'Sending…' : 'Text me a code'}
+          {busy ? 'Checking…' : 'Continue'}
         </button>
       </form>
     );

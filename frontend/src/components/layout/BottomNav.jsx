@@ -1,17 +1,14 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { MdOutlineGridView, MdGridView, MdClose } from "react-icons/md";
-import { useAuth } from "../../hooks/useAuth";
-import { getMoreNav, getPrimaryNav } from "./navItems";
+import { useNav } from "./navItems";
 import "./BottomNav.css";
 
 export default function BottomNav() {
   const location = useLocation();
-  const { user } = useAuth();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const primaryItems = getPrimaryNav(user);
-  const moreItems = getMoreNav(user);
+  const { bar: primaryItems, barMore: moreItems } = useNav();
   const isMoreActive = moreItems.some((item) => location.pathname.startsWith(item.path));
 
   useEffect(() => {

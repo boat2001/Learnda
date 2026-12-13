@@ -141,9 +141,14 @@
           "explanation": "Interdit = forbidden."
         },
         {
-          "type": "short_answer",
-          "prompt": "Make negative: « Courez ! »",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Which is the negative of « Courez ! »?",
+          "options": [
+            "Courez pas !",
+            "Ne courez pas !",
+            "Ne cours pas !",
+            "Ne courez jamais pas !"
+          ],
           "answer": "Ne courez pas !",
           "explanation": "Ne … pas around the verb."
         }

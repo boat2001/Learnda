@@ -208,3 +208,30 @@
 }
 @media (prefers-reduced-motion: reduce) { .ct-term.is-on { animation: none; } }
 .placement__submit svg { font-size: 1.3em; vertical-align: -0.2em; margin-right: .15rem; }
+
+/* First-open class prompt: "or create an account" under the picker. */
+.class-prompt__or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  color: var(--ink-faint);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.class-prompt__or::before,
+.class-prompt__or::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+.class-prompt__register { width: 100%; }
+.class-prompt__teacher {
+  display: block;
+  margin: var(--space-2) auto 0;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.class-prompt__teacher:hover { color: var(--ink); background: var(--surface-sunken); }

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 import BottomNav from "./BottomNav";
+import ClassPrompt from "./ClassPrompt";
 import Footer from "./Footer";
 import PageEnd from "./PageEnd";
 import { useAnalytics } from "../../hooks/useAnalytics";
@@ -28,6 +29,8 @@ const NO_FOOTER_PREFIXES = [
   "/learn",
   "/practice",
   "/arena",
+  "/games",
+  "/teach",
   "/groups",
   "/settings",
   "/progress",
@@ -220,6 +223,7 @@ export default function Layout() {
         </main>
 
         {isMobile && <BottomNav />}
+        <ClassPrompt />
 
         <FeatureLockModal
           isOpen={featureLockModal.isOpen}

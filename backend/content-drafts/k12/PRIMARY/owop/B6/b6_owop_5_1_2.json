@@ -136,17 +136,27 @@
           "explanation": "Sea-level rise."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "What is the average weather of a place over many years called?",
-          "options": [],
+          "options": [
+            "weather",
+            "climate",
+            "season",
+            "temperature"
+          ],
           "answer": "climate",
           "explanation": "Climate."
         },
         {
-          "type": "short_answer",
-          "prompt": "Name one effect of climate change on farming.",
-          "options": [],
-          "answer": "e.g. crop failure, late rains, lower yields",
+          "type": "multiple_choice",
+          "prompt": "Which is an effect of climate change on farming?",
+          "options": [
+            "more fertile soil everywhere",
+            "fewer pests on every farm",
+            "bigger harvests every year",
+            "late rains and lower yields"
+          ],
+          "answer": "late rains and lower yields",
           "explanation": "Any effect."
         }
       ]

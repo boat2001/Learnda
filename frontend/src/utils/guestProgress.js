@@ -50,8 +50,12 @@ export const readGuestClass = () => {
   }
 };
 
+/** Fired when a guest picks a class, so the navigation can match it. */
+export const GUEST_CLASS_EVENT = 'learnda:guest-class';
+
 export const writeGuestClass = (code) => {
   try { window.localStorage.setItem(CLASS_KEY, code); } catch { /* storage is optional */ }
+  try { window.dispatchEvent(new CustomEvent(GUEST_CLASS_EVENT, { detail: { classLevel: code } })); } catch { /* no window */ }
 };
 
 // The guest's term and school, shown in the Learn header.

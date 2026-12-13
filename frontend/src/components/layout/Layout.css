@@ -81,8 +81,10 @@
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* Set on the wrapper as well as :root, so it wins over the theme's own
+   --page-gutter and reaches every page (and its full-bleed parts). */
 @media (max-width: 1024px) {
-  :root { --page-gutter: var(--space-4); }
+  :root, .content-wrapper { --page-gutter: var(--space-4); }
   .content-wrapper { padding: var(--space-4) var(--page-gutter) var(--space-6); }
 }
 
@@ -90,7 +92,8 @@
   .app-content.sidebar-open,
   .app-content.sidebar-collapsed { margin-left: 0; }
 
-  .content-wrapper { padding: var(--space-4) var(--page-gutter) var(--space-5); }
+  :root, .content-wrapper { --page-gutter: 0.875rem; }
+  .content-wrapper { padding: var(--space-3) var(--page-gutter) var(--space-5); }
 }
 
 @media print {

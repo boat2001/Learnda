@@ -1,15 +1,16 @@
-// "Who's learning?": the accounts this device remembers. Tap your photo;
-// Class 4 and above then enter their PIN, younger learners go straight in.
+// "Who's learning?": the accounts this device remembers (learners and
+// teachers). Tap your photo; teachers and Class 4 and above then enter their
+// PIN, younger learners go straight in.
 import { useEffect, useState } from 'react';
 import { FiArrowLeft, FiLock, FiPlus, FiSearch, FiTrash2 } from 'react-icons/fi';
 import learnerAccessApi from '../../../services/learnerAccessApi';
 import { applyFreshCards, forgetAccount, listDeviceAccounts, rememberAccount } from '../../../utils/deviceAccounts';
 import { AccountAvatar, PinCreate, PinPad, classLabel } from './pieces';
+import { accessErrorMessage } from '../accessErrors';
 
-const lockMessage = (until) => {
-  const minutes = Math.max(1, Math.ceil((new Date(until).getTime() - Date.now()) / 60000));
-  return `Too many wrong tries. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}, or ask a parent to help.`;
-};
+const isTeacherCard = (account) => account?.kind === 'teacher';
+const who = (account) => (isTeacherCard(account) ? 'teacher' : 'learner');
+const lockMessage = (account) => accessErrorMessage({ code: 'PIN_LOCKED', lockedUntil: account.locked_until }, { who: who(account) });
 
 const isLocked = (account) => account?.locked_until && new Date(account.locked_until).getTime() > Date.now();
 
@@ -55,21 +56,17 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
           setMode('setup');
           break;
         case 'PIN_INCORRECT':
-          setError(err.attemptsLeft > 0
-            ? `That PIN is not right. ${err.attemptsLeft} ${err.attemptsLeft === 1 ? 'try' : 'tries'} left.`
-            : err.message);
-          break;
         case 'PIN_LOCKED':
-          setError(lockMessage(err.lockedUntil));
+          setError(accessErrorMessage(err, { who: who(account) }));
           break;
         case 'DEVICE_FORGOTTEN':
           forgetAccount(account.user_id);
           setAccounts(listDeviceAccounts());
           back();
-          setError(`${account.name} was removed from this device. Use "Find my account" to add it again.`);
+          setError(`${account.name} was removed from this device. Use "My account is not here" to add it again.`);
           break;
         default:
-          setError(err.message);
+          setError(accessErrorMessage(err, { who: who(account) }));
       }
     } finally {
       setBusy(false);
@@ -86,12 +83,13 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
       setMode('setup');
     } else {
       setMode('pin');
-      if (isLocked(account)) setError(lockMessage(account.locked_until));
+      if (isLocked(account)) setError(lockMessage(account));
     }
   };
 
   const remove = async (account) => {
-    if (!window.confirm(`Remove ${account.name} from this device? They can come back with their Learnda ID or the parent's phone.`)) return;
+    const howBack = isTeacherCard(account) ? 'their phone number and PIN' : "their Learnda ID or the parent's phone";
+    if (!window.confirm(`Remove ${account.name} from this device? They can come back any time with ${howBack}.`)) return;
     forgetAccount(account.user_id);
     setAccounts(listDeviceAccounts());
     void learnerAccessApi.forget(account.token);
@@ -104,12 +102,12 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
           <button type="button" className="la-back" onClick={back} aria-label="Not you? Pick another account"><FiArrowLeft aria-hidden="true" /> <span>Not you?</span></button>
           <div className="la-who">
             <AccountAvatar name={selected.name} url={selected.avatar_url} size="lg" />
-            <h2 className="la-title">Hi, {selected.name.split(' ')[0]}!</h2>
+            <h2 className="la-title">{isTeacherCard(selected) ? 'Welcome back' : 'Hi'}, {selected.name.split(' ')[0]}!</h2>
           </div>
         </div>
         {mode === 'setup' ? (
           <>
-            <p className="la-lead">You are in {classLabel(selected.class_level)} now, so your account needs a PIN.</p>
+            <p className="la-lead">{isTeacherCard(selected) ? 'Make a 4-number PIN to protect your account.' : `You are in ${classLabel(selected.class_level)} now, so your account needs a PIN.`}</p>
             <PinCreate busy={busy} error={error} onDone={(pin) => unlock(selected, { newPin: pin })} />
           </>
         ) : (
@@ -117,9 +115,15 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
             <p className="la-lead"><FiLock aria-hidden="true" /> Enter your PIN</p>
             <PinPad key={padKey} busy={busy || isLocked(selected)} onComplete={(pin) => unlock(selected, { pin })} />
             {error ? <p className="la-error" role="alert">{error}</p> : null}
-            <button type="button" className="la-link la-center" onClick={() => onFindAccount('phone')}>
-              Forgot your PIN? A parent can make a new one
-            </button>
+            {isTeacherCard(selected) ? (
+              <button type="button" className="la-link la-center" onClick={() => onFindAccount('teacher-rescue')}>
+                Forgot your PIN? Use your rescue code
+              </button>
+            ) : (
+              <button type="button" className="la-link la-center" onClick={() => onFindAccount('phone')}>
+                Forgot your PIN? A parent can make a new one
+              </button>
+            )}
           </>
         )}
       </div>
@@ -128,7 +132,7 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
 
   return (
     <div className="la-screen">
-      <h2 className="la-title">Who&apos;s learning?</h2>
+      <h2 className="la-title">{accounts.some(isTeacherCard) ? 'Who\'s here today?' : 'Who\'s learning?'}</h2>
       <ul className="la-accounts">
         {accounts.map((account) => (
           <li key={account.user_id}>
@@ -142,7 +146,7 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
               <span className="la-account__text">
                 <span className="la-account__name">{account.name}</span>
                 <span className="la-account__meta">
-                  {classLabel(account.class_level)}
+                  {isTeacherCard(account) ? '🍎 Teacher' : classLabel(account.class_level)}
                   {account.pin_required ? <> · <FiLock aria-label="PIN" /></> : null}
                 </span>
               </span>

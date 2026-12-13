@@ -2604,6 +2604,18 @@ class AuthController {
         });
       }
 
+      // PIN accounts have no password here (a teacher's password_hash holds
+      // their rescue code); send them to the right sign-in.
+      if (['teacher', 'device'].includes(user.sign_in_method)) {
+        return res.status(401).json({
+          success: false,
+          code: 'USE_PIN_SIGN_IN',
+          error: user.sign_in_method === 'teacher'
+            ? 'This teacher account signs in with a phone number and PIN. Choose "I\'m a teacher".'
+            : 'This learner signs in with their Learnda ID and PIN, or the parent\'s phone.'
+        });
+      }
+
       // Verify password
       const isValidPassword = await user.verifyPassword(password);
       if (!isValidPassword) {

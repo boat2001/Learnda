@@ -153,9 +153,14 @@
           "explanation": "Name at end."
         },
         {
-          "type": "short_answer",
-          "prompt": "Add a comma: No I am not tired.",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "Where does the comma go in 'No I am not tired.'?",
+          "options": [
+            "No, I am not tired.",
+            "No I, am not tired.",
+            "No I am, not tired.",
+            "No I am not, tired."
+          ],
           "answer": "No, I am not tired.",
           "explanation": "After No."
         }

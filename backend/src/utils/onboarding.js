@@ -111,8 +111,9 @@ const buildOnboardingState = (user, context = {}) => {
   // local password is never required to enter the app.
   const isFederated = Boolean(user?.auth_provider);
   // Learner-access accounts sign in with their device (and a PIN from
-  // Class 4), never a password, so they have nothing to set here.
-  const passwordSet = Boolean(user?.password_set ?? true) || isFederated || user?.sign_in_method === 'device';
+  // Class 4), never a password, so they have nothing to set here. Teachers
+  // sign in with their phone and a PIN.
+  const passwordSet = Boolean(user?.password_set ?? true) || isFederated || ['device', 'teacher'].includes(user?.sign_in_method);
   const explicitStatus = normalizeStatus(user?.plan_status);
 
   const isStudent = String(user?.role || '').toLowerCase() === 'student';
@@ -233,6 +234,14 @@ const serializeAuthUser = (user, onboardingState) => ({
   is_stem_school: Boolean(getAcademicProfile(user)?.is_stem_school),
   has_class_placement: hasClassPlacement(user),
   school_name: getAcademicProfile(user)?.metadata?.school_name || null,
+
+  // Teachers ('lecturer' role): the classes and subjects they teach.
+  teacher: user.role === 'lecturer'
+    ? {
+      classes: Array.isArray(user.preferences?.teacher?.classes) ? user.preferences.teacher.classes : [],
+      subjects: Array.isArray(user.preferences?.teacher?.subjects) ? user.preferences.teacher.subjects : [],
+    }
+    : null,
 
   // Learner access (services/learnerAccess.js).
   sign_in_method: user.sign_in_method || 'password',

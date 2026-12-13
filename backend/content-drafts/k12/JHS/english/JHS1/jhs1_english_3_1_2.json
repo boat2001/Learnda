@@ -132,9 +132,14 @@
           "explanation": "Commands imply you."
         },
         {
-          "type": "short_answer",
-          "prompt": "Find the subject: \"Behind the house stood a mango tree.\"",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "What is the subject of \"Behind the house stood a mango tree.\"?",
+          "options": [
+            "the house",
+            "Behind the house",
+            "a mango tree",
+            "stood"
+          ],
           "answer": "a mango tree",
           "explanation": "Inverted order."
         },

@@ -15,7 +15,17 @@
       "JHS1.1.2.2.1",
       "JHS1.1.2.2.3"
     ],
-    "variant": null
+    "variant": null,
+    "schedule": {
+      "term": "Term 1",
+      "week": 5,
+      "week_end": 6,
+      "status": "verified",
+      "source_kind": "third_party_scheme",
+      "source_name": "Fayol Inc., Mathematics Annual Scheme of Learning, JHS 1 (with Term 1-3 schemes)",
+      "source_url": "https://mickinetsystems.com/wp-content/uploads/2022/05/B7-MATHS-TSOL-2.pdf",
+      "checked_on": "2026-12-12"
+    }
   },
   "status": "draft",
   "validation": {
@@ -137,9 +147,14 @@
           "explanation": "$32 \\times 5 = 160$ with two decimal places gives 1.60."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Work out $4.8 \\div 0.6$.",
-          "options": [],
+          "options": [
+            "0.8",
+            "80",
+            "8",
+            "2.88"
+          ],
           "answer": "8",
           "explanation": "Multiply both by 10: $48 \\div 6 = 8$."
         },

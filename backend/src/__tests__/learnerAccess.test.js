@@ -241,7 +241,10 @@ describe('signing in', () => {
 });
 
 describe("recovery through the parent's phone", () => {
-  it('lists the children on the phone and lets a parent reset a forgotten PIN', async () => {
+  afterEach(() => { delete process.env.PHONE_SIGNIN_CODE; });
+
+  it('with the code on: lists the children on the phone and lets a parent reset a forgotten PIN', async () => {
+    process.env.PHONE_SIGNIN_CODE = 'true';
     const reg = await verifiedPhone('register');
     await registerChild(reg.proof, { student_name: 'Ama', class_level: 'JHS1' });
     await registerChild(reg.proof, { student_name: 'Kofi', class_level: 'KG2', pin: '' });
@@ -253,6 +256,30 @@ describe("recovery through the parent's phone", () => {
     expect((await api.post('/access/recover').send({ proof: found.proof, user_id: kofi.user_id })).status).toBe(200);
     expect((await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id })).body.code).toBe('PIN_REQUIRED');
 
+    const reset = await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id, new_pin: '4826' });
+    expect(reset.status).toBe(200);
+    const unlock = await api.post('/access/devices/unlock').send({ device_token: reset.body.device_account.token, pin: '4826' });
+    expect(unlock.status).toBe(200);
+  });
+
+  it('with no code (the default for now): lists the children straight away, and PINs still work', async () => {
+    const reg = await verifiedPhone('register');
+    await registerChild(reg.proof, { student_name: 'Ama', class_level: 'JHS1' });
+    await registerChild(reg.proof, { student_name: 'Kofi', class_level: 'KG2', pin: '' });
+    const textsBefore = sentCodes.length;
+
+    const sent = await api.post('/access/phone/send').send({ phone: '024 123 4567', purpose: 'recover' });
+    expect(sent.status).toBe(200);
+    expect(sent.body.data.code_required).toBe(false);
+    expect(sentCodes.length).toBe(textsBefore); // no text message
+    const found = (await api.post('/access/phone/verify').send({ phone: '024 123 4567', purpose: 'recover' })).body.data;
+    expect(found.code_free).toBe(true);
+    expect(found.accounts.map((a) => a.name)).toEqual(['Ama', 'Kofi']);
+    const [ama, kofi] = found.accounts;
+
+    expect((await api.post('/access/recover').send({ proof: found.proof, user_id: kofi.user_id })).status).toBe(200);
+    expect((await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id })).body.code).toBe('PIN_REQUIRED');
+    expect((await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id, pin: '9999' })).body.code).toBe('PIN_INCORRECT');
     const reset = await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id, new_pin: '4826' });
     expect(reset.status).toBe(200);
     const unlock = await api.post('/access/devices/unlock').send({ device_token: reset.body.device_account.token, pin: '4826' });

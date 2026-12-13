@@ -78,7 +78,7 @@ class LearnerAccessController {
   async sendCode(req, res) {
     try {
       const result = await access.sendPhoneCode(req.body?.phone, req.body?.purpose);
-      return res.json({ success: true, data: { masked_phone: result.masked_phone, resend_in: result.resend_in, expires_in: result.expires_in } });
+      return res.json({ success: true, data: { masked_phone: result.masked_phone, resend_in: result.resend_in, expires_in: result.expires_in, code_required: result.code_required !== false } });
     } catch (error) {
       return fail(res, error);
     }
@@ -91,8 +91,9 @@ class LearnerAccessController {
    */
   async verifyCode(req, res) {
     try {
-      const { phone, proof } = await access.verifyPhoneCode(req.body?.phone, req.body?.purpose, req.body?.code);
-      const data = { proof, masked_phone: access.maskPhone(phone) };
+      const { phone, proof, codeFree } = await access.verifyPhoneCode(req.body?.phone, req.body?.purpose, req.body?.code);
+      // code_free: the phone was taken as typed, without a text-message code.
+      const data = { proof, masked_phone: access.maskPhone(phone), code_free: Boolean(codeFree) };
       if (req.body?.purpose === 'recover') {
         const children = await User.findAll({
           where: { guardian_phone: phone, sign_in_method: 'device', account_status: 'active' },

@@ -5,6 +5,7 @@ import { useAuthStore } from '../../../store/authStore';
 import { hasDeviceAccounts } from '../../../utils/deviceAccounts';
 import { markDeviceKnown } from '../../../utils/deviceFamiliarity';
 import WhoIsLearning from './WhoIsLearning';
+import { announceSignedIn } from '../WelcomeToast';
 import LearnerRegister from './LearnerRegister';
 import FindAccount from './FindAccount';
 import './LearnerAccess.css';
@@ -27,6 +28,7 @@ export default function LearnerAccess({ mode = 'login', onAuthSuccess }) {
       return;
     }
     markDeviceKnown();
+    announceSignedIn({ name: response.user?.full_name, teacher: response.user?.role === 'lecturer', fresh: screen === 'register' });
     onAuthSuccess?.(result.next_step);
   };
 

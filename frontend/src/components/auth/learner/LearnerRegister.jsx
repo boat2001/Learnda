@@ -1,5 +1,5 @@
 // Registering a learner without email or Google: the student's name, photo,
-// class, school and interests; the parent's name and phone (checked by SMS);
+// class, school and interests; the parent's name and phone (taken as typed);
 // and a 4-number PIN from Basic 4 up. The phone is not sent a code at
 // registration; signing in with it on a new device still is. A student can do it, or a parent for
 // their ward. The account is remembered on this device straight away.
@@ -193,7 +193,7 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
         <div className="la-stack">
           <button type="button" className="la-choice" onClick={() => { setRegisteredBy('student'); setStep('student'); }}>
             <strong>I am a student</strong>
-            <span>I will set up my own account. I need my parent&apos;s phone nearby for a code.</span>
+            <span>I will set up my own account. I need my parent&apos;s phone number.</span>
           </button>
           <button type="button" className="la-choice" onClick={() => { setRegisteredBy('parent'); setStep('student'); }}>
             <strong>I am a parent or guardian</strong>

@@ -8,13 +8,21 @@ export function lessonSchedule(lesson) {
   return {
     term: /^Term [123]$/.test(term || '') ? term : null,
     week: positive(schedule.week || meta.week),
+    weekEnd: positive(schedule.week_end),
     day: positive(schedule.day || meta.day),
     verified: schedule.status === 'verified' && Boolean(schedule.source_url),
     source: /^https?:\/\//i.test(schedule.source_url || '') ? schedule.source_url : null,
   };
 }
 
+/** "Week 3", or "Weeks 3–5" when the source spreads the lesson over several weeks. */
+export function weekLabel(lesson) {
+  const { week, weekEnd } = lessonSchedule(lesson);
+  if (!week) return '';
+  return weekEnd && weekEnd > week ? `Weeks ${week}–${weekEnd}` : `Week ${week}`;
+}
+
 export function scheduleLabel(lesson) {
   const s = lessonSchedule(lesson);
-  return [s.term || 'Term to be assigned', s.week ? `Week ${s.week}` : 'Week to be assigned', s.day ? `Day ${s.day}` : ''].filter(Boolean).join(' · ');
+  return [s.term || 'Term to be assigned', weekLabel(lesson) || 'Week to be assigned', s.day ? `Day ${s.day}` : ''].filter(Boolean).join(' · ');
 }

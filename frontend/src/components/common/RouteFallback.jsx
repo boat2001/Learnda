@@ -25,6 +25,9 @@ export default function RouteFallback({ compact = false }) {
   if (pathname === '/learn') return <ClassPageSkeleton variant="tiles" label="Opening Learn" />;
   if (pathname === '/practice') return <ClassPageSkeleton variant="rows" label="Opening Practice" />;
   if (pathname === '/arena') return <ClassPageSkeleton variant="arena" label="Opening the Arena" />;
+  if (pathname.startsWith('/teach/')) return <ClassPageSkeleton variant="tiles" label="Opening" />;
+  if (pathname === '/games') return <ClassPageSkeleton variant="tiles" label="Opening Games" />;
+  if (pathname === '/bece' || pathname === '/wassce') return <ClassPageSkeleton variant="rows" label="Opening past papers" />;
   if (/^\/learn\/[^/]+$/.test(pathname)) return <SubjectPageSkeleton />;
   if (pathname === '/progress') return <ProgressPageSkeleton />;
   if (startsWithAny(pathname, INFO_PAGES)) return <InfoPageSkeleton />;

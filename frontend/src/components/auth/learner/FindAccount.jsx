@@ -1,11 +1,15 @@
 // Getting an account onto a new device (or back after it was removed):
-// Class 4+ use their Learnda ID and PIN; anyone can use the parent's phone,
-// which also lets a parent make a new PIN.
+// Class 4+ use their Learnda ID and PIN; anyone can use the parent's phone
+// (no text-message code for now), which also lets a parent make a new PIN;
+// teachers use their phone and PIN (or their rescue code). Staff accounts
+// with an email still have a small way in at the bottom.
 import { useState } from 'react';
 import { FiArrowLeft } from 'react-icons/fi';
 import learnerAccessApi from '../../../services/learnerAccessApi';
 import { rememberAccount } from '../../../utils/deviceAccounts';
 import { AccountAvatar, PhoneCheck, PinCreate, PinPad, classLabel } from './pieces';
+import { TeacherDoor } from '../teacher/TeacherAccess';
+import { accessErrorMessage } from '../accessErrors';
 
 function useFinish(onSignedIn) {
   return (response) => {
@@ -29,9 +33,7 @@ function ById({ onSignedIn }) {
       finish(await learnerAccessApi.signIn(learnerId.trim(), pin));
     } catch (err) {
       setPadKey((k) => k + 1);
-      setError(err.code === 'PIN_LOCKED'
-        ? 'Too many wrong tries. Wait 15 minutes, or ask a parent to use their phone.'
-        : err.message);
+      setError(accessErrorMessage(err));
     } finally {
       setBusy(false);
     }
@@ -58,7 +60,7 @@ function ById({ onSignedIn }) {
           <PinPad key={padKey} busy={busy} onComplete={submit} />
         </>
       ) : (
-        <p className="la-hint">Your ID is your first name and 4 numbers. It was shown when you registered.</p>
+        <p className="la-hint">Your ID is your initials and 3 numbers, like KAB427. It was shown when you registered, and it is in Settings › My PIN.</p>
       )}
       {error ? <p className="la-error" role="alert">{error}</p> : null}
     </div>
@@ -83,15 +85,16 @@ function ByPhone({ onSignedIn, onRegister }) {
     } catch (err) {
       setPadKey((k) => k + 1);
       if (err.code === 'PIN_INCORRECT') {
-        setError(`That PIN is not right. ${err.attemptsLeft ?? ''} ${err.attemptsLeft === 1 ? 'try' : 'tries'} left, or make a new PIN.`.replace(/\s+/g, ' '));
+        setError(`${accessErrorMessage(err)} Or make a new PIN below.`);
       } else if (err.code === 'PIN_LOCKED') {
+        setMakeNewPin(true);
         setError('Too many wrong tries. Make a new PIN instead.');
-      } else if (err.code === 'PROOF_EXPIRED' || err.code === 'PROOF_REQUIRED') {
-        setProof(null);
-        setChild(null);
-        setError('That took too long. Check the phone again.');
       } else {
-        setError(err.message);
+        if (err.code === 'PROOF_EXPIRED' || err.code === 'PROOF_REQUIRED') {
+          setProof(null);
+          setChild(null);
+        }
+        setError(accessErrorMessage(err));
       }
     } finally {
       setBusy(false);
@@ -110,7 +113,7 @@ function ByPhone({ onSignedIn, onRegister }) {
       <>
         <PhoneCheck
           purpose="recover"
-          intro="Use the phone number the parent gave when registering. We will text a code to it."
+          intro="Use the phone number the parent gave when registering."
           onVerified={(data) => { setProof(data.proof); setChildren(data.accounts || []); }}
         />
         {error ? <p className="la-error" role="alert">{error}</p> : null}
@@ -174,8 +177,11 @@ function ByPhone({ onSignedIn, onRegister }) {
   );
 }
 
+const openEmailSignIn = () => window.dispatchEvent(new CustomEvent('openAuthModal', { detail: 'email' }));
+
 export default function FindAccount({ initialMethod = 'id', onSignedIn, onBack, onRegister }) {
-  const [method, setMethod] = useState(initialMethod);
+  const finish = useFinish(onSignedIn);
+  const [method, setMethod] = useState(initialMethod === 'teacher-rescue' ? 'teacher' : initialMethod);
   return (
     <div className="la-screen">
       <div className="la-headrow">
@@ -189,13 +195,19 @@ export default function FindAccount({ initialMethod = 'id', onSignedIn, onBack, 
         <button type="button" role="tab" aria-selected={method === 'phone'} className={method === 'phone' ? 'is-active' : ''} onClick={() => setMethod('phone')}>
           Parent&apos;s phone
         </button>
+        <button type="button" role="tab" aria-selected={method === 'teacher'} className={method === 'teacher' ? 'is-active' : ''} onClick={() => setMethod('teacher')}>
+          🍎 Teacher
+        </button>
       </div>
-      {method === 'id'
-        ? <ById onSignedIn={onSignedIn} />
-        : <ByPhone onSignedIn={onSignedIn} onRegister={onRegister} />}
+      {method === 'id' ? <ById onSignedIn={onSignedIn} /> : null}
+      {method === 'phone' ? <ByPhone onSignedIn={onSignedIn} onRegister={onRegister} /> : null}
+      {method === 'teacher' ? <TeacherDoor onSignedIn={finish} start={initialMethod === 'teacher-rescue' ? 'rescue' : 'login'} /> : null}
       {method === 'id' ? (
-        <p className="la-hint la-center">Below Basic 4? Use the parent&apos;s phone.</p>
+        <p className="la-hint la-center">Below Basic 4, or no ID? Use the parent&apos;s phone.</p>
       ) : null}
+      <button type="button" className="la-link la-center la-staff-link" onClick={openEmailSignIn}>
+        Staff or email account? Sign in with email
+      </button>
     </div>
   );
 }

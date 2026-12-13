@@ -162,10 +162,15 @@
           "explanation": "No subject."
         },
         {
-          "type": "short_answer",
-          "prompt": "Add a verb: 'The tall man with the hat ___.'",
-          "options": [],
-          "answer": "smiled (any suitable verb)",
+          "type": "multiple_choice",
+          "prompt": "Which verb completes 'The tall man with the hat ___.'?",
+          "options": [
+            "happy",
+            "quickly",
+            "tall",
+            "smiled"
+          ],
+          "answer": "smiled",
           "explanation": "Fragment fix."
         }
       ]

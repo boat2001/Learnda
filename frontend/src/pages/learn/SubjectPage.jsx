@@ -29,7 +29,7 @@ import {
 import { getSubjectVisual, subjectColorVars } from '../../constants/subjectVisuals';
 import { recordLastActivity, ACTIVITY_TYPES } from '../../utils/lastActivity';
 import { speak } from '../../utils/speech';
-import { lessonSchedule } from './lessonSchedule';
+import { lessonSchedule, weekLabel } from './lessonSchedule';
 import ClassTermModal from './ClassTermModal';
 import { readGuestClass, readGuestTerm, writeGuestClass, writeGuestTerm } from '../../utils/guestProgress';
 import { LessonPathSkeleton } from '../../components/common/Skeletons';
@@ -47,8 +47,7 @@ const groupByStrand = (lessons) => {
   const groups = [];
   const index = new Map();
   lessons.forEach((lesson) => {
-    const placement = lessonSchedule(lesson);
-    const strand = [placement.week ? `Week ${placement.week}` : '', lesson.strand || lesson.metadata?.strand || 'Lessons'].filter(Boolean).join(' / ');
+    const strand = [weekLabel(lesson), lesson.strand || lesson.metadata?.strand || 'Lessons'].filter(Boolean).join(' / ');
     if (!index.has(strand)) {
       index.set(strand, groups.length);
       groups.push({ strand, lessons: [] });
@@ -269,7 +268,7 @@ export default function SubjectPage() {
                           )}
                         </span>
                         <span className="lesson-step__meta">
-                          {done && <span>Done</span>}<span>{[lessonSchedule(lesson).week ? `Week ${lessonSchedule(lesson).week}` : '', lessonSchedule(lesson).day ? `Day ${lessonSchedule(lesson).day}` : ''].filter(Boolean).join(' / ')}</span>
+                          {done && <span>Done</span>}<span>{[weekLabel(lesson), lessonSchedule(lesson).day ? `Day ${lessonSchedule(lesson).day}` : ''].filter(Boolean).join(' / ')}</span>
                         </span>
                       </span>
                       <MdPlayArrow className="lesson-step__go" aria-hidden="true" />

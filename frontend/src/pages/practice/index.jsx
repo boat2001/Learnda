@@ -1,13 +1,10 @@
 // The Practice page: practice sets for the learner's own class.
 //
-// Mirrors Learn (§8 presentation modes, §6.3 class ladder) but adds a hard
-// gate: §4.1 and §7 give Kindergarten no exams and no quizzes at all, so a KG
-// learner does not see a reduced version of this page -- they see a friendly
-// explanation that practice starts in Basic 1. Primary gets "gentle"
-// assessments; JHS and SHS get the full practice-heavy surface.
+// Mirrors Learn (§8 presentation modes, §6.3 class ladder). KG1–B3 know it
+// as "Quiz" (their navigation has Quiz and Games); from B4 it is Practice,
+// with Exercise, CAT, Project and Exams on each subject's page.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { MdRefresh, MdAutoAwesome, MdEditNote } from 'react-icons/md';
+import { MdRefresh, MdEditNote, MdQuiz } from 'react-icons/md';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
@@ -18,38 +15,15 @@ import {
 import {
   getPresentation,
   getUnitNoun,
-  getFeatureAccess,
 } from '../../constants/education';
 import ClassPlacementPrompt from '../learn/ClassPlacementPrompt';
 import GuestClassGate from '../learn/GuestClassGate';
 import ClassTermModal from '../learn/ClassTermModal';
 import ClassHeader from '../../components/learning/ClassHeader';
+import { navBand } from '../../components/layout/navItems';
 import SubjectTile from '../../components/learning/SubjectTile';
 import { ClassPageSkeleton } from '../../components/common/Skeletons';
 import './Practice.css';
-
-/** §7: what practice looks like at this level, in the learner's own words. */
-const practiceCopyFor = (levelGroup) => {
-  const quizzes = getFeatureAccess('quizzes', levelGroup);
-  const exams = getFeatureAccess('exams', levelGroup);
-
-  if (quizzes === 'off') return null; // Kindergarten -- no practice surface at all.
-
-  if (exams === 'limited') {
-    return {
-      title: 'Practise what you learnt',
-      sub: 'Short, friendly questions. No pressure, just try your best.',
-      exam: null,
-    };
-  }
-
-  const exam = levelGroup === 'SHS' ? 'WASSCE' : 'BECE';
-  return {
-    title: `Practice and ${exam} prep`,
-    sub: `Question sets for your class, then timed papers in the style of the ${exam}.`,
-    exam,
-  };
-};
 
 export default function PracticeIndex() {
   const { isAuthenticated } = useAuth();
@@ -78,9 +52,10 @@ export default function PracticeIndex() {
   const levelGroup = data?.level_group || null;
   const presentation = useMemo(() => getPresentation(levelGroup), [levelGroup]);
   const unitNoun = useMemo(() => data?.unit_noun || getUnitNoun(levelGroup), [data, levelGroup]);
-  const copy = useMemo(() => practiceCopyFor(levelGroup), [levelGroup]);
+  // KG1–B3 call this page Quiz.
+  const isQuiz = navBand(data?.class_level) === 'early';
 
-  usePageTitle('Practice');
+  usePageTitle(isQuiz ? 'Quiz' : 'Practice');
 
   const handleGuestPicked = useCallback(({ classLevel, term, schoolName }) => {
     const unchanged = classLevel === readGuestClass();
@@ -143,8 +118,8 @@ export default function PracticeIndex() {
       onClose={() => setEditing(false)}
     />
     <ClassHeader
-      pageName="Practice"
-      Icon={MdEditNote}
+      pageName={isQuiz ? 'Quiz' : 'Practice'}
+      Icon={isQuiz ? MdQuiz : MdEditNote}
       classLabel={data?.class_label}
       term={isAuthenticated ? data?.term : readGuestTerm() || 'Term 1'}
       schoolName={isAuthenticated ? data?.school_name : readGuestSchool()}
@@ -153,27 +128,6 @@ export default function PracticeIndex() {
     />
     </>
   );
-
-  // §4.1 / §7: Kindergarten has no quizzes and no exams. Say so warmly rather
-  // than showing an empty list a parent would read as a broken page.
-  if (!copy) {
-    return (
-      <div className="practice-page" data-level-group={levelGroup}>
-        {header}
-        <div className="practice-kg">
-          <span className="practice-kg__icon" aria-hidden="true"><MdAutoAwesome /></span>
-          <h2 className="practice-kg__title">No tests in Kindergarten</h2>
-          <p className="practice-kg__body">
-            Learning at this age is for playing, listening and exploring — not for scores.
-            Practice sets begin in Basic 1.
-          </p>
-          <Link to="/learn" className="btn btn-primary">
-            Back to learning
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   const subjects = data?.subjects || [];
   // Same picture tiles as the Learn page, so a subject looks the same everywhere.
@@ -187,7 +141,7 @@ export default function PracticeIndex() {
       {header}
 
       <div className="practice-intro">
-        <h2 className="practice-title">What shall we practise?</h2>
+        <h2 className="practice-title">{isQuiz ? 'Pick a quiz! 🧩' : 'What shall we practise?'}</h2>
       </div>
 
       {subjects.length === 0 ? (

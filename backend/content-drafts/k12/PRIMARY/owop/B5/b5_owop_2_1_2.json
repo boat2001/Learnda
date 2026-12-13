@@ -161,18 +161,28 @@
           "explanation": "New product from waste."
         },
         {
-          "type": "short_answer",
-          "prompt": "Write the 3Rs of waste management.",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "What are the 3Rs of waste management?",
+          "options": [
+            "read, write, recite",
+            "reduce, reuse, recycle",
+            "rest, run, relax",
+            "rinse, repeat, remove"
+          ],
           "answer": "reduce, reuse, recycle",
           "explanation": "3Rs."
         },
         {
-          "type": "short_answer",
-          "prompt": "Name one forest reserve or national park in Ghana.",
-          "options": [],
-          "answer": "e.g. Kakum, Mole, Atewa",
-          "explanation": "Protected areas."
+          "type": "multiple_choice",
+          "prompt": "Which is a forest reserve or national park in Ghana?",
+          "options": [
+            "Serengeti",
+            "Kruger",
+            "Kakum",
+            "Amazon"
+          ],
+          "answer": "Kakum",
+          "explanation": "Kakum, Mole and Atewa."
         }
       ]
     },

@@ -166,9 +166,14 @@
           "explanation": "Definition."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Join with 'but': 'The road is long. It is safe.'",
-          "options": [],
+          "options": [
+            "The road is long but, it is safe.",
+            "But the road is long it is safe.",
+            "The road is long, but it is safe.",
+            "The road but is long, it is safe."
+          ],
           "answer": "The road is long, but it is safe.",
           "explanation": "Contrast."
         }

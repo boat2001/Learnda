@@ -132,11 +132,16 @@
           "explanation": "Sound pulse timing."
         },
         {
-          "type": "short_answer",
-          "prompt": "Sound at 343 m/s; echo time 0.01 s. Distance to the object?",
-          "options": [],
-          "answer": "About 1.7 m (1.715 m)",
-          "explanation": "343 × 0.01 ÷ 2."
+          "type": "multiple_choice",
+          "prompt": "Sound travels at 343 m/s and the echo time is 0.01 s. How far is the object?",
+          "options": [
+            "About 3.4 m",
+            "About 1.7 m",
+            "About 34 m",
+            "About 0.34 m"
+          ],
+          "answer": "About 1.7 m",
+          "explanation": "Distance = 343 × 0.01 ÷ 2 ≈ 1.715 m."
         },
         {
           "type": "multiple_choice",

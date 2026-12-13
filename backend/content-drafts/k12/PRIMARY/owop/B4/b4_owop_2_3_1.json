@@ -163,17 +163,27 @@
           "explanation": "That is a sketch map."
         },
         {
-          "type": "short_answer",
-          "prompt": "Name the four cardinal points.",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "What are the four cardinal points?",
+          "options": [
+            "Up, Down, Left, Right",
+            "Front, Back, Top, Bottom",
+            "North, South, East, West",
+            "North, Up, East, Down"
+          ],
           "answer": "North, South, East, West",
           "explanation": "Cardinal points."
         },
         {
-          "type": "short_answer",
-          "prompt": "Name two features found in your school environment.",
-          "options": [],
-          "answer": "e.g. classroom block, canteen, toilet, field",
+          "type": "multiple_choice",
+          "prompt": "Which are features found in a school environment?",
+          "options": [
+            "harbour and airport",
+            "classroom block and field",
+            "oil rig and lighthouse",
+            "dam and power plant"
+          ],
+          "answer": "classroom block and field",
           "explanation": "School features."
         }
       ]

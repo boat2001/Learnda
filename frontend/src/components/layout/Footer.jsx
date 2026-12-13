@@ -104,7 +104,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__legal">
-          &copy; {new Date().getFullYear()} Learnda. Made with love for learners.
+          &copy; {new Date().getFullYear()} Learnda. Made with Love💝 for our Learners.
           </p>
           <ul className="footer__socials" aria-label="Learnda on social media">
             {SOCIALS.map(({ href, label, Icon }) => (

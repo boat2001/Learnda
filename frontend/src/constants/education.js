@@ -80,11 +80,11 @@ export const getUnitNoun = (levelGroup) => (
 );
 
 // §7 feature gating. 'off' hides a feature entirely; 'limited' shows a reduced
-// surface; 'on' is full. KG has no exams, quizzes, community or messaging, but
-// does play the Arena the gentle way ('limited': stars, no penalties, no ranks).
+// surface; 'on' is full. KG has no exams, community or messaging; it gets gentle
+// topic quizzes (Quiz, for KG1–B3) and plays the Arena the gentle way ('limited': stars, no penalties, no ranks).
 export const FEATURE_GATES = Object.freeze({
   exams: { KINDERGARTEN: 'off', PRIMARY: 'limited', JHS: 'on', SHS: 'on' },
-  quizzes: { KINDERGARTEN: 'off', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
+  quizzes: { KINDERGARTEN: 'limited', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
   arena: { KINDERGARTEN: 'limited', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
   community: { KINDERGARTEN: 'off', PRIMARY: 'limited', JHS: 'limited', SHS: 'limited' },
   messaging: { KINDERGARTEN: 'off', PRIMARY: 'off', JHS: 'off', SHS: 'limited' },

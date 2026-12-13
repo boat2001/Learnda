@@ -18,7 +18,17 @@
       "JHS1.3.2.3.4",
       "JHS1.3.2.3.5"
     ],
-    "variant": null
+    "variant": null,
+    "schedule": {
+      "term": "Term 3",
+      "week": 5,
+      "week_end": 6,
+      "status": "verified",
+      "source_kind": "third_party_scheme",
+      "source_name": "Fayol Inc., Mathematics Annual Scheme of Learning, JHS 1 (with Term 1-3 schemes)",
+      "source_url": "https://mickinetsystems.com/wp-content/uploads/2022/05/B7-MATHS-TSOL-2.pdf",
+      "checked_on": "2026-12-12"
+    }
   },
   "status": "draft",
   "validation": {
@@ -157,9 +167,14 @@
           "explanation": "A force has a size and a direction."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Find the magnitude of $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$.",
-          "options": [],
+          "options": [
+            "7",
+            "12",
+            "5",
+            "25"
+          ],
           "answer": "5",
           "explanation": "$\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$."
         },

@@ -135,9 +135,14 @@
           "explanation": "Add borders."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Which format keeps the leading zero in 0244123456?",
-          "options": [],
+          "options": [
+            "Number",
+            "Text",
+            "Currency",
+            "Percentage"
+          ],
           "answer": "Text",
           "explanation": "Treats it as text."
         },

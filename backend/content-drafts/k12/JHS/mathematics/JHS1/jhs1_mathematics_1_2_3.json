@@ -18,7 +18,17 @@
       "JHS1.1.2.3.4",
       "JHS1.1.2.3.5"
     ],
-    "variant": null
+    "variant": null,
+    "schedule": {
+      "term": "Term 1",
+      "week": 6,
+      "week_end": 8,
+      "status": "verified",
+      "source_kind": "third_party_scheme",
+      "source_name": "Fayol Inc., Mathematics Annual Scheme of Learning, JHS 1 (with Term 1-3 schemes)",
+      "source_url": "https://mickinetsystems.com/wp-content/uploads/2022/05/B7-MATHS-TSOL-2.pdf",
+      "checked_on": "2026-12-12"
+    }
   },
   "status": "draft",
   "validation": {
@@ -153,9 +163,14 @@
           "explanation": "Any natural number to the power 0 equals 1."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Write 360 as a product of prime factors in index form.",
-          "options": [],
+          "options": [
+            "$2^2 \\times 3^2 \\times 10$",
+            "$2^3 \\times 3^2 \\times 5$",
+            "$2^3 \\times 3 \\times 5^2$",
+            "$2^4 \\times 3^2 \\times 5$"
+          ],
           "answer": "$2^3 \\times 3^2 \\times 5$",
           "explanation": "$360 = 2 \\times 2 \\times 2 \\times 3 \\times 3 \\times 5$."
         },

@@ -215,13 +215,14 @@ const isValidAcademicYear = (value) => typeof value === 'string' && /^\d{4}\/\d{
 
 // ── Feature gating (§7) ───────────────────────────────────────────────────────
 // 'off' = hidden entirely, 'limited' = reduced surface, 'on' = full.
-// KG has no exams, quizzes, community or messaging (§4.1).
+// KG has no exams, community or messaging (§4.1). Quizzes are 'limited' in KG:
+// short, gentle topic quizzes (the Quiz tab for KG1–B3), never papers.
 
 const FEATURE_ACCESS = Object.freeze({ OFF: 'off', LIMITED: 'limited', ON: 'on' });
 
 const FEATURE_GATES = Object.freeze({
   exams: { KINDERGARTEN: 'off', PRIMARY: 'limited', JHS: 'on', SHS: 'on' },
-  quizzes: { KINDERGARTEN: 'off', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
+  quizzes: { KINDERGARTEN: 'limited', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
   // KG plays the Arena the gentle way: stars, no penalties, no ranks.
   arena: { KINDERGARTEN: 'limited', PRIMARY: 'on', JHS: 'on', SHS: 'on' },
   community: { KINDERGARTEN: 'off', PRIMARY: 'limited', JHS: 'limited', SHS: 'limited' },

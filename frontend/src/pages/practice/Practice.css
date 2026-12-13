@@ -10,8 +10,7 @@
 .practice-list--playful { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
 .practice-list--structured { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
 
-.practice-empty,
-.practice-kg {
+.practice-empty {
   display: grid;
   justify-items: center;
   gap: var(--space-3);
@@ -22,21 +21,9 @@
   border: 2px dashed var(--line-strong);
 }
 
-.practice-empty h2,
-.practice-kg__title { font-size: 1.6rem; font-weight: 800; }
-.practice-empty p,
-.practice-kg__body { margin: 0; color: var(--ink-soft); max-width: 30rem; }
+.practice-empty h2 { font-size: 1.6rem; font-weight: 800; }
+.practice-empty p { margin: 0; color: var(--ink-soft); max-width: 30rem; }
 
-.practice-kg__icon {
-  display: grid;
-  place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: var(--radius-full);
-  background: var(--tint-amber);
-  color: var(--ink-amber);
-  font-size: 2.5rem;
-}
 
 .practice-page__skeleton { display: grid; gap: var(--space-3); }
 
@@ -70,7 +57,6 @@
 /* ---------- one subject's practice (PracticeDetail.jsx) ----------
    The hero, back link and notes come from the Learn subject page
    (SubjectPage.css), so the two pages match. */
-.practice-detail__lead { margin: .2rem 0 0; color: var(--ink-soft); font-weight: 600; }
 
 .practice-detail__switch {
   display: inline-flex;
@@ -98,21 +84,6 @@
 .practice-detail__switch button[aria-selected='true'] { background: var(--subject); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--subject) 60%, #000); }
 .practice-detail__switch span { min-width: 1.5rem; padding: .05rem .45rem; border-radius: var(--radius-full); background: var(--surface-sunken); color: var(--ink-soft); font-size: .78rem; text-align: center; }
 .practice-detail__switch button[aria-selected='true'] span { background: rgba(255, 255, 255, .25); color: #fff; }
-
-.practice-detail__terms { display: flex; flex-wrap: wrap; gap: .45rem; }
-.practice-detail__terms button {
-  min-height: 2.3rem;
-  padding: 0 .95rem;
-  border: 2px solid var(--line);
-  border-radius: var(--radius-full);
-  background: var(--surface);
-  color: var(--ink-soft);
-  font: inherit;
-  font-size: .88rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-.practice-detail__terms button[aria-pressed='true'] { border-color: var(--subject); background: var(--subject-tint); color: var(--subject-ink); }
 
 .practice-cards {
   display: grid;
@@ -226,3 +197,11 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* CAT and Project: "on the way" until those are published. */
+.practice-soon { justify-items: center; text-align: center; }
+.practice-soon__emoji { font-size: 2.6rem; line-height: 1; }
+/* Four tabs: let them scroll sideways on narrow phones. */
+.practice-detail__switch { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.practice-detail__switch::-webkit-scrollbar { display: none; }
+.practice-detail__switch button { flex: none; white-space: nowrap; }

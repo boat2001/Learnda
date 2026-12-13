@@ -163,10 +163,15 @@
           "explanation": "ours."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Correct: 'I didn't see nothing.'",
-          "options": [],
-          "answer": "I didn't see anything. (or I saw nothing.)",
+          "options": [
+            "I didn't see anything.",
+            "I didn't saw nothing.",
+            "I don't see nothing.",
+            "I didn't seen anything."
+          ],
+          "answer": "I didn't see anything.",
           "explanation": "Double negative."
         }
       ]

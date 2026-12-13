@@ -17,7 +17,17 @@
       "JHS1.3.3.1.3",
       "JHS1.3.3.1.4"
     ],
-    "variant": null
+    "variant": null,
+    "schedule": {
+      "term": "Term 3",
+      "week": 7,
+      "week_end": 8,
+      "status": "verified",
+      "source_kind": "third_party_scheme",
+      "source_name": "Fayol Inc., Mathematics Annual Scheme of Learning, JHS 1 (with Term 1-3 schemes)",
+      "source_url": "https://mickinetsystems.com/wp-content/uploads/2022/05/B7-MATHS-TSOL-2.pdf",
+      "checked_on": "2026-12-12"
+    }
   },
   "status": "draft",
   "validation": {
@@ -148,9 +158,14 @@
           "explanation": "$(x, y) \\to (x, -y)$."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Translate the point $(-1, 2)$ by $\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$.",
-          "options": [],
+          "options": [
+            "$(6, 3)$",
+            "$(4, 1)$",
+            "$(-6, 1)$",
+            "$(4, 3)$"
+          ],
           "answer": "$(4, 3)$",
           "explanation": "$(-1 + 5, 2 + 1) = (4, 3)$."
         },

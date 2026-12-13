@@ -1,0 +1,26 @@
+/* Teacher sign-up and sign-in, on top of the learner access styles. */
+.ta-group { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
+.ta-group__label { font-size: 0.78rem; font-weight: 800; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+.la-field legend small { font-weight: 600; color: var(--ink-faint); }
+
+/* Rescue code: big, spaced, easy to read back. */
+.ta-rescue__code {
+  padding: 1rem;
+  border: 2px dashed var(--brand-blue, #3b82f6);
+  border-radius: 1rem;
+  background: var(--tint-blue, #eef4ff);
+  color: var(--ink);
+  font: 800 clamp(1.5rem, 7vw, 2rem)/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-align: center;
+  user-select: all;
+}
+.ta-rescue__saved {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ta-rescue__saved input { width: 1.25rem; height: 1.25rem; accent-color: var(--brand-green, #16a34a); }

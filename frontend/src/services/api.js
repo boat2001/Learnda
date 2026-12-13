@@ -760,6 +760,17 @@ class ApiService {
         body: JSON.stringify({ current_pin: currentPin, new_pin: newPin }),
       }),
 
+    // Teachers: what they teach, and the class they are looking at.
+    updateTeaching: (payload) =>
+      this.request('/me/teacher', { method: 'PUT', body: JSON.stringify(payload) })
+        .then((response) => { this.invalidateCache(['/me']); return response; }),
+    // A fresh rescue code for a teacher who forgot theirs (needs the PIN).
+    newTeacherRescueCode: (pin) =>
+      this.request('/me/teacher/rescue-code', { method: 'POST', body: JSON.stringify({ pin }) }),
+    viewTeacherClass: (classLevel) =>
+      this.request('/me/teacher/class', { method: 'PUT', body: JSON.stringify({ class_level: classLevel }) })
+        .then((response) => { this.invalidateCache(['/me', '/subjects', '/resources/files', '/resources/catalog']); return response; }),
+
     setClassPlacement: (payload) =>
       this.request('/me/class-placement', {
         method: 'PUT',

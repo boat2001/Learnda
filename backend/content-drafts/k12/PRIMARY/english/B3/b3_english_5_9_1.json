@@ -145,9 +145,14 @@
           "explanation": "Cause → result."
         },
         {
-          "type": "short_answer",
+          "type": "multiple_choice",
           "prompt": "Join: 'It was raining. We stayed inside.' (result)",
-          "options": [],
+          "options": [
+            "It was raining, but we stayed inside.",
+            "It was raining, or we stayed inside.",
+            "It was raining, so we stayed inside.",
+            "It was raining, if we stayed inside."
+          ],
           "answer": "It was raining, so we stayed inside.",
           "explanation": "so."
         },

@@ -152,16 +152,26 @@
           "explanation": "Rainwater harvesting."
         },
         {
-          "type": "short_answer",
-          "prompt": "Name one source of water in your community.",
-          "options": [],
-          "answer": "e.g. borehole, well, river, pipe",
-          "explanation": "Any source."
+          "type": "multiple_choice",
+          "prompt": "Which is a source of water in a community?",
+          "options": [
+            "gutter",
+            "dustbin",
+            "road",
+            "borehole"
+          ],
+          "answer": "borehole",
+          "explanation": "Boreholes, wells, rivers and pipes."
         },
         {
-          "type": "short_answer",
-          "prompt": "Give one way to save water when bathing.",
-          "options": [],
+          "type": "multiple_choice",
+          "prompt": "How can you save water when bathing?",
+          "options": [
+            "leave the tap running while soaping",
+            "use a bucket instead of a running shower",
+            "bath three times every afternoon",
+            "fill the bath to the top each time"
+          ],
           "answer": "use a bucket instead of a running shower",
           "explanation": "Measured water."
         }
