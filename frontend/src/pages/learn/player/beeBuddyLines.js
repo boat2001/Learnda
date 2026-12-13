@@ -1,20 +1,22 @@
 // What the progress-bar Bee says as a learner works through a lesson.
 //
 // Every line has `text` (shown in the bubble, may greet the learner by name)
-// and `say` (spoken aloud). Spoken lines never hold a name or a lesson title:
-// the server synthesises each distinct sentence once and caches it, so a
-// fixed set of sentences costs nothing after the first time it is played.
+// and `say` (spoken aloud), including a friendly name when available.
 //
 // Two voices: `young` for Kindergarten and Primary, `older` for JHS and SHS.
 
 const line = (text, say = text) => ({ text, say });
-const withName = (name, greeting, rest) => line(name ? `${greeting}, ${name}! ${rest}` : `${greeting}! ${rest}`, `${greeting}! ${rest}`);
+const spokenName = (name) => {
+  const first = String(name || '').trim().split(/\s+/)[0];
+  return /^[A-Za-z][A-Za-z'-]{0,24}$/.test(first) ? first : 'my dear';
+};
+const withName = (name, greeting, rest) => line(`${greeting}, ${spokenName(name)}! ${rest}`);
 
 const LINES = {
   young: {
     start: [
-      (n) => withName(n, 'Hello', "I'm Bee, and I'll learn with you today. Let's go!"),
-      (n) => withName(n, 'Hi', "I'm so happy you're here. We'll do this together!"),
+      (n) => withName(n, 'Hello', "I'm Learnda Bee, and I'll learn with you today. Let's go!"),
+      (n) => withName(n, 'Hi', "I'm Learnda Bee, and I'm so happy you're here. We'll do this together!"),
     ],
     resume: [(n) => withName(n, 'Welcome back', "Let's carry on from where we stopped.")],
     readFirst: [line('Let’s read together! Tap “Read to me” and I’ll read it out loud.')],
@@ -32,7 +34,7 @@ const LINES = {
     recap: [line('Nearly done! Let’s remember what we learnt.')],
     activity: [line('Let’s play and learn!'), line('This one’s fun. Let’s do it together!')],
     finish: [(n) => line(n ? `You did it, ${n}! I’m so proud of you! 🎉` : 'You did it! I’m so proud of you! 🎉', 'You did it! I’m so proud of you!')],
-    idle: [line('Are you still there? I’m waiting for you!'), line('Take your time. Tap the big button when you’re ready.')],
+    idle: [line('Hey, are you still there? I’m waiting for you!'), line('Take your time. Tap the big button when you’re ready.')],
     idleCheck: [line('Not sure? Peek at the reading. It’s just below!')],
     idleLong: [line('I miss you! Let’s keep going together.')],
     poke: [line('Buzz! I’m right here with you.'), line('You’re doing so well!'), line('Learning is fun with you!'), line('Hee hee, that tickles!')],
@@ -47,26 +49,26 @@ const LINES = {
   },
   older: {
     start: [
-      (n) => withName(n, 'Hey', "I'm Bee. I'll be with you all the way through this lesson."),
-      (n) => withName(n, 'Hi', "Ready? Let's take it one step at a time."),
+      (n) => withName(n, 'Hey', "I'm Learnda Bee. I'll be with you all the way through this lesson."),
+      (n) => withName(n, 'Hi', "I'm Learnda Bee. Ready? Let's take it one step at a time."),
     ],
     resume: [(n) => withName(n, 'Welcome back', "Let's pick up right where you stopped.")],
     readFirst: [line('Read it through first. Tap “Read to me” if you’d like to listen.')],
-    read: [line('Good progress. Next part.'), line('Keep going. You’re building it up.'), line('Nice and steady. On we go.')],
+    read: [line("You’re making good progress! Shall we try the next part?"), line('Keep going. You’re building it up.'), line('Nice and steady. On we go.')],
     halfway: [line('Halfway through. Keep that focus!')],
     checkFirst: [line('Time to test yourself. No rush. Tap “Read to me” to hear it.')],
     check: [line('Next question. You’ve got this.'), line('No rush. Think it through.')],
     play: [line('Hands-on time. Keep the scale level and the answer falls out.'), line('Your turn to try it. Whatever you take from one side, take from the other.')],
-    checkChoice: [line('Read it carefully, then pick.')],
+    checkChoice: [line('Take a look at the question. Which answer feels right to you?')],
     checkTrueFalse: [line('True or false. Trust your thinking.')],
     checkTyped: [line('Type your answer. Check your spelling before you press Check.')],
     retry: [line('Not that one. Have another look.'), line('Close. Rethink it and try again.')],
     missed: [line('Now you know it. That counts.'), line('Mistakes are part of learning. Never give up!')],
-    words: [line('Key words now. Lock them in.')],
+    words: [line("Let’s look at the key words together. Which ones do you remember?")],
     recap: [line('Almost done. Quick look back at the big ideas.')],
     activity: [line('Let’s try this one.')],
     finish: [(n) => line(n ? `Lesson complete, ${n}! Proud of you. 🎉` : 'Lesson complete! Proud of you. 🎉', 'Lesson complete! Proud of you.')],
-    idle: [line('Still with me? Carry on when you’re ready.'), line('Take a moment if you need it. I’ll wait.')],
+    idle: [line('Hey, are you still with me? Carry on when you’re ready.'), line('Take a moment if you need it. I’ll wait.')],
     idleCheck: [line('Stuck? Peek at the reading below the answers.')],
     idleLong: [line('Don’t stop now. You’re closer than you think!')],
     poke: [line('I’m here with you.'), line('You’re doing really well.'), line('One step at a time.'), line('Keep going, you’ve got this!')],

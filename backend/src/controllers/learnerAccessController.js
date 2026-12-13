@@ -93,7 +93,7 @@ class LearnerAccessController {
     try {
       const { phone, proof, codeFree } = await access.verifyPhoneCode(req.body?.phone, req.body?.purpose, req.body?.code);
       // code_free: the phone was taken as typed, without a text-message code.
-      const data = { proof, masked_phone: access.maskPhone(phone), code_free: Boolean(codeFree) };
+      const data = { phone, proof, masked_phone: access.maskPhone(phone), code_free: Boolean(codeFree) };
       if (req.body?.purpose === 'recover') {
         const children = await User.findAll({
           where: { guardian_phone: phone, sign_in_method: 'device', account_status: 'active' },
@@ -307,7 +307,7 @@ class LearnerAccessController {
    */
   async recover(req, res) {
     try {
-      const phone = await access.phoneFromProof(req.body?.proof, 'recover');
+      const phone = await access.phoneFromProof(req.body?.proof, req.body?.new_pin ? 'reset_pin' : 'recover');
       const user = await User.findOne({ where: { id: String(req.body?.user_id || ''), guardian_phone: phone, sign_in_method: 'device' } });
       if (!user) throw httpError(404, 'That account was not found for this phone.', 'NOT_FOUND');
       if (user.account_status !== 'active') throw httpError(403, 'This account cannot sign in right now.', 'ACCOUNT_INACTIVE');

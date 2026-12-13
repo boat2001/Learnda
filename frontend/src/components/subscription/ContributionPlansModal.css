@@ -166,3 +166,10 @@
 [data-theme="dark"] .contribution-plans-modal__close:hover {
   background: rgba(255, 255, 255, 0.18);
 }
+
+
+.contribution-plans-modal { border: 2px solid var(--line); border-radius: 1.4rem; padding: 2rem; }
+.contribution-plans-modal__header { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.contribution-plans-modal__header p { line-height: 1.6; opacity: 1; color: var(--ink-soft); }
+.contribution-plans-modal__grid { align-items: stretch; gap: 1.25rem; }
+@media (max-width: 640px) { .contribution-plans-modal { padding: 1.5rem 1rem; border-radius: 1.25rem 1.25rem 0 0; } .contribution-plans-modal__grid { grid-template-columns: minmax(0, 1fr); } .contribution-plans-modal__benefits { grid-template-columns: minmax(0, 1fr); } }

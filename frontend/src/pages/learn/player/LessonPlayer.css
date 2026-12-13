@@ -1277,3 +1277,8 @@
 .lp-hud--static { cursor: default; }
 .lp-kg-stickers > span { font-size: .75rem; color: var(--ink-soft); }
 .lp-kg-stickers svg { flex: none; }
+
+
+/* Leave room below the sticky lesson header before the reading starts. */
+.lp-top { margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
+.lp-heading { margin-bottom: 1.25rem; }

@@ -1297,6 +1297,8 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                     className="account-button"
                     onClick={() => setShowAccountMenu((prev) => !prev)}
                     aria-label="Account"
+                    aria-expanded={showAccountMenu}
+                    aria-haspopup="true"
                     type="button"
                   >
                     <UserAvatar
@@ -1412,12 +1414,12 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
 
       <ConfirmModal
         isOpen={showSignOutConfirm}
-        title="Sign out of Learnda?"
+        title="Buzzing off for now? 🐝"
         message={user?.sign_in_method === "device"
-          ? "Your account stays on this device. Tap your photo to come back."
-          : "You will be logged out on this device and need to sign in again to access your dashboard."}
-        confirmLabel={signingOut ? "Signing out..." : "Sign out"}
-        cancelLabel="Stay signed in"
+          ? "Learnda Bee will keep your spot warm! Your account stays here. Tap your photo whenever you’re ready to return."
+          : "Time for a little break? Your learning adventure will be waiting. Sign in again whenever you’re ready!"}
+        confirmLabel={signingOut ? "Signing out..." : "See you soon!"}
+        cancelLabel="Let’s keep learning"
         onConfirm={handleSignOut}
         onCancel={() => setShowSignOutConfirm(false)}
         isProcessing={signingOut}

@@ -34,9 +34,7 @@ function RescueCodeSection() {
     } catch (err) {
       setPadKey((k) => k + 1);
       const data = err?.data || {};
-      setError(data.code === 'PIN_INCORRECT' && data.attempts_left > 0
-        ? `That PIN is not right. ${data.attempts_left} ${data.attempts_left === 1 ? 'try' : 'tries'} left.`
-        : data.error || err.message || 'We could not make a new code. Please try again.');
+      setError(data.error || err.message || 'We could not make a new code. Please try again.');
     } finally {
       setBusy(false);
     }

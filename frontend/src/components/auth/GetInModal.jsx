@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { FiLogIn, FiUserPlus, FiX } from 'react-icons/fi';
+import { FiLogIn, FiUserPlus } from 'react-icons/fi';
+import AuthBrand from './AuthBrand';
 import { isDeviceKnown } from '../../utils/deviceFamiliarity';
 import BeeLesson from '../../pages/Home/BeeLesson';
 import useWelcomeGreeting from '../../pages/Home/useWelcomeGreeting';
 import './GuestGateModal.css';
+import './AuthTheme.css';
 
 function WelcomeBee() {
   const greeting = useWelcomeGreeting();
@@ -40,18 +42,20 @@ export default function GetInModal({ isOpen, onClose, onChoose }) {
   const buttons = isDeviceKnown() ? [login, register] : [register, login];
 
   return createPortal(
-    <div className="guest-gate-overlay" role="dialog" aria-modal="true" aria-label="Get in" onClick={onClose}>
-      <div className="guest-gate-modal get-in-modal" onClick={(e) => e.stopPropagation()}>
-        <button className="get-in-close" type="button" onClick={onClose} aria-label="Close authentication">
-          <FiX aria-hidden="true" />
-        </button>
-        <WelcomeBee />
-        <h2 className="guest-gate-title">Welcome to Learnda</h2>
-        <p className="guest-gate-message">New here, or coming back?</p>
-        <div className="guest-gate-actions get-in-actions">{buttons}</div>
-        <button type="button" className="get-in-teacher" onClick={() => onChoose('teacher')}>
-          🍎 I’m a teacher
-        </button>
+    <div className="guest-gate-overlay auth-dialog-overlay" role="dialog" aria-modal="true" aria-label="Get in" onClick={onClose}>
+      <div className="guest-gate-modal get-in-modal auth-dialog" onClick={(e) => e.stopPropagation()}>
+        <AuthBrand onClose={onClose} />
+        <div className="auth-dialog__content">
+          <WelcomeBee />
+          <h2 className="guest-gate-title">Welcome to Learnda</h2>
+          <p className="guest-gate-message">New here, or coming back?</p>
+          <div className="guest-gate-actions get-in-actions">
+            {buttons}
+            <button type="button" className="btn btn-secondary" onClick={() => onChoose('teacher')}>
+              <span aria-hidden="true">🍎</span> I am a teacher
+            </button>
+          </div>
+        </div>
       </div>
     </div>,
     document.body

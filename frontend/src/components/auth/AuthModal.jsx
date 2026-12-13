@@ -11,10 +11,10 @@ import { ONBOARDING_STEPS } from '../../utils/onboarding';
 import { lockBodyScroll } from '../../utils/bodyScrollLock';
 import { loadRegistrationDraft } from '../../utils/registrationDraft';
 import { playUiSound } from '../../utils/uiSounds';
-import { BRAND_NAME, BRAND_TAGLINE } from '../../constants/brand';
+import AuthBrand from './AuthBrand';
 import './Auth.css';
+import './AuthTheme.css';
 
-const LOGO_SRC = `${import.meta.env.BASE_URL}learnda-logo.webp`;
 const AUTH_BROWSER_THEME_COLOR = '#f6b450';
 
 export default function AuthModal({
@@ -187,34 +187,14 @@ export default function AuthModal({
   }
 
   const modalContent = (
-    <div className="auth-modal-overlay" onClick={handleOverlayClick}>
+    <div className="auth-modal-overlay auth-dialog-overlay" onClick={handleOverlayClick}>
       <div
-        className={`auth-modal-container ${isOnboardingFlow ? 'auth-onboarding-container' : useLearnerAccess ? 'auth-modal-container--learner' : ''}`.trim()}
+        className={`auth-modal-container auth-dialog ${isOnboardingFlow ? 'auth-onboarding-container' : ''}`.trim()}
         role="dialog"
         aria-modal="true"
         aria-label="Authentication"
       >
-        <header className="auth-shell-header">
-          <span className="auth-brand">
-            <span className="auth-brand-logo"><img src={LOGO_SRC} alt="" width="44" height="44" /></span>
-            <span className="auth-brand-copy">
-              <span className="auth-brand-text">{BRAND_NAME}</span>
-              <span className="auth-brand-tagline">{BRAND_TAGLINE}</span>
-            </span>
-          </span>
-          {!isLockEnforced ? (
-            <button
-              className="close-btn"
-              type="button"
-              onClick={() => {
-                void handleAbort();
-              }}
-              aria-label="Close authentication"
-            >
-              &times;
-            </button>
-          ) : null}
-        </header>
+        <AuthBrand onClose={isLockEnforced ? undefined : handleAbort} />
         <div className={`auth-layout ${isOnboardingFlow ? 'onboarding-active' : ''}`.trim()}>
           <div className="auth-panel">
             {isOnboardingFlow ? (

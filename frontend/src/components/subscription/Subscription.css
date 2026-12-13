@@ -645,3 +645,12 @@
     padding: var(--space-3) var(--space-4) var(--space-4);
   }
 }
+
+
+.plan-card { min-width: 0; border: 2px solid var(--line); border-radius: 1.25rem; box-shadow: 0 5px 0 var(--press-neutral); }
+.plan-card.highlighted { border-color: var(--plan-color, var(--brand-blue)); }
+.plan-header { gap: .85rem; align-items: flex-start; }
+.plan-title { min-width: 0; overflow-wrap: anywhere; }
+.plan-tagline { line-height: 1.5; }
+.plan-features li { line-height: 1.6; }
+@media (max-width: 480px) { .plan-card { padding: 1.1rem; } .plan-card.banner { grid-template-columns: minmax(0, 1fr); } }

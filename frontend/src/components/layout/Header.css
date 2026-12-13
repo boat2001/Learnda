@@ -685,3 +685,14 @@
   .search-icon, .menu-search-icon, .global-search-panel, .global-search-bee, .global-search-dots i,
   .global-search-idea, .global-search-card, .global-search-card-go { animation: none !important; transition: none; }
 }
+
+
+/* A raised, clearly pressable account control. */
+.account-button { border-radius: .85rem; border: 2px solid var(--brand-amber); box-shadow: 0 3px 0 var(--press-neutral); padding: 3px; transition: transform 150ms, box-shadow 150ms; }
+.account-button img, .account-button .account-initials { border-radius: .5rem; }
+.account-button:hover { transform: translateY(-1px); }
+.account-button[aria-expanded='true'], .account-button:active { transform: translateY(2px); box-shadow: none; }
+.account-button:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 4px; }
+.account-dropdown { width: 18rem; min-width: 0; }
+.account-name-text { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .account-dropdown { width: min(17rem, calc(100vw - 2rem)); right: 1rem; padding: .4rem; } .account-item { min-width: 0; } }

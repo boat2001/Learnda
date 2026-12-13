@@ -149,3 +149,9 @@
   .class-head__logo { width: 2.75rem; height: 2.75rem; font-size: 1.5rem; }
   .class-head__track { display: none; }
 }
+
+
+/* The shared Learn, Practice and Arena title block. */
+.class-head { padding: 1.25rem; border-radius: 1.15rem; border-color: color-mix(in srgb, var(--brand-blue) 30%, var(--line)); box-shadow: 0 5px 0 var(--press-neutral); background: var(--tint-blue); margin-bottom: 1.5rem; }
+.class-head__logo { box-shadow: 0 4px 0 var(--press-neutral); border: 2px solid var(--surface); }
+@media (max-width: 600px) { .class-head { padding: 1rem; gap: .75rem; flex-wrap: wrap; } .class-head__info { flex: 1 1 calc(100% - 4.5rem); } .class-head__class { white-space: normal; font-size: 1.2rem; overflow-wrap: anywhere; } .class-head__class-row { gap: .5rem; } .class-head__school { white-space: normal; overflow-wrap: anywhere; } }

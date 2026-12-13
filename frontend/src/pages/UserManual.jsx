@@ -196,7 +196,7 @@ const ALL_SECTIONS = [
       },
       {
         q: 'What is my Learnda ID?',
-        a: 'From Basic 4 you get a Learnda ID: the first letters of your names and three numbers, like KAB427 for Kwame Asante Boateng. On a new phone or computer, type your Learnda ID and your PIN.',
+        a: 'From Basic 4 you get a four-character Learnda ID: two initials and two numbers, like KA42 for Kwame Asante Boateng. On a new phone or computer, type your Learnda ID and your PIN. Older, longer IDs still work.',
       },
       {
         q: 'I forgot my PIN or my Learnda ID. What now?',

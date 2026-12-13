@@ -124,14 +124,32 @@ const registerChild = (proof, fields = {}) => api.post('/access/register')
   .field('pin', fields.pin ?? '2580');
 
 describe('registration', () => {
+  it('finds the remaining two-digit ID without duplicates or longer fallbacks', async () => {
+    db.User.count.mockImplementation(async ({ where }) => where.learner_id === 'am00' ? 0 : 1);
+    const access = require('../services/learnerAccess');
+    expect(await access.createLearnerId('Ama Mensah')).toBe('am00');
+    expect(access.isLearnerId('AM00')).toBe(true);
+    expect(access.isLearnerId('AM0')).toBe(false);
+    expect(access.isLearnerId('AMA00')).toBe(false);
+  });
+
+  it('reports exhausted initials after checking all 100 four-character IDs', async () => {
+    db.User.count.mockResolvedValue(1);
+    const access = require('../services/learnerAccess');
+    await expect(access.createLearnerId('Ama Mensah')).rejects.toMatchObject({ status: 409, code: 'LEARNER_ID_FULL' });
+    const candidates = db.User.count.mock.calls.map(([query]) => query.where.learner_id);
+    expect(new Set(candidates).size).toBe(100);
+    expect(candidates.every((id) => /^am\d{2}$/.test(id))).toBe(true);
+  });
+
   it('verifies the parent phone by SMS, then creates a Class 4+ learner with an ID and PIN', async () => {
     const { proof } = await verifiedPhone('register');
     expect(sentCodes[0].phone).toBe('+233241234567');
 
     const res = await registerChild(proof);
     expect(res.status).toBe(201);
-    // Initials + 3 digits ("Ama Mensah" -> am427); 4 digits if 3 keep clashing.
-    expect(res.body.learner_id).toMatch(/^am\d{3,4}$/);
+    // Exactly two initials and two digits, including leading zeroes.
+    expect(res.body.learner_id).toMatch(/^am\d{2}$/);
     expect(res.body.device_account).toMatchObject({ name: 'Ama Mensah', class_level: 'B5', pin_required: true, needs_pin_setup: false });
     expect(res.body.token).toBeTruthy();
 
@@ -177,13 +195,13 @@ describe('signing in', () => {
     return res.body;
   }
 
-  it('unlocks a remembered Class 4+ account only with the right PIN, and locks after 5 misses', async () => {
+  it('unlocks a remembered Class 4+ account only with the right PIN, without locking after repeated misses', async () => {
     const { device_account: account } = await registered();
     expect((await api.post('/access/devices/unlock').send({ device_token: account.token })).body.code).toBe('PIN_REQUIRED');
 
     const wrong = await api.post('/access/devices/unlock').send({ device_token: account.token, pin: '1111' });
     expect(wrong.status).toBe(401);
-    expect(wrong.body.attempts_left).toBe(4);
+    expect(wrong.body.attempts_left).toBeUndefined();
 
     const ok = await api.post('/access/devices/unlock').send({ device_token: account.token, pin: '2580' });
     expect(ok.status).toBe(200);
@@ -194,14 +212,22 @@ describe('signing in', () => {
       await api.post('/access/devices/unlock').send({ device_token: account.token, pin: '1111' });
     }
     const locked = await api.post('/access/devices/unlock').send({ device_token: account.token, pin: '1111' });
-    expect(locked.status).toBe(423);
-    expect((await api.post('/access/devices/unlock').send({ device_token: account.token, pin: '2580' })).body.code).toBe('PIN_LOCKED');
+    expect(locked.status).toBe(401);
+    expect((await api.post('/access/devices/unlock').send({ device_token: account.token, pin: '2580' })).status).toBe(200);
   });
 
   it('opens a remembered younger account with a tap', async () => {
     const { device_account: account } = await registered({ student_name: 'Kofi', class_level: 'B1', pin: '' });
     const res = await api.post('/access/devices/unlock').send({ device_token: account.token });
     expect(res.status).toBe(200);
+  });
+
+  it('still signs in with an existing longer Learnda ID', async () => {
+    await registered();
+    await tables.User[0].update({ learner_id: 'ama4821' });
+    const signedIn = await api.post('/access/sign-in').send({ learner_id: 'AMA4821', pin: '2580' });
+    expect(signedIn.status).toBe(200);
+    expect(signedIn.body.device_account.learner_id).toBe('ama4821');
   });
 
   it('asks a learner promoted into Class 4 to create a PIN', async () => {
@@ -256,7 +282,10 @@ describe("recovery through the parent's phone", () => {
     expect((await api.post('/access/recover').send({ proof: found.proof, user_id: kofi.user_id })).status).toBe(200);
     expect((await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id })).body.code).toBe('PIN_REQUIRED');
 
-    const reset = await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id, new_pin: '4826' });
+    const unverifiedReset = await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id, new_pin: '4826' });
+    expect(unverifiedReset.status).toBe(401);
+    const resetPhone = await verifiedPhone('reset_pin');
+    const reset = await api.post('/access/recover').send({ proof: resetPhone.proof, user_id: ama.user_id, new_pin: '4826' });
     expect(reset.status).toBe(200);
     const unlock = await api.post('/access/devices/unlock').send({ device_token: reset.body.device_account.token, pin: '4826' });
     expect(unlock.status).toBe(200);
@@ -280,10 +309,28 @@ describe("recovery through the parent's phone", () => {
     expect((await api.post('/access/recover').send({ proof: found.proof, user_id: kofi.user_id })).status).toBe(200);
     expect((await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id })).body.code).toBe('PIN_REQUIRED');
     expect((await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id, pin: '9999' })).body.code).toBe('PIN_INCORRECT');
-    const reset = await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id, new_pin: '4826' });
+    const unverifiedReset = await api.post('/access/recover').send({ proof: found.proof, user_id: ama.user_id, new_pin: '4826' });
+    expect(unverifiedReset.status).toBe(401);
+    const resetPhone = await verifiedPhone('reset_pin');
+    const reset = await api.post('/access/recover').send({ proof: resetPhone.proof, user_id: ama.user_id, new_pin: '4826' });
     expect(reset.status).toBe(200);
     const unlock = await api.post('/access/devices/unlock').send({ device_token: reset.body.device_account.token, pin: '4826' });
     expect(unlock.status).toBe(200);
+  });
+
+  it('requires a reset code from the associated phone, even when registration verification is bypassed', async () => {
+    const reg = await verifiedPhone('register');
+    const child = await registerChild(reg.proof, { student_name: 'Kwame Asante Boateng' });
+    expect(child.body.learner_id).toMatch(/^ka\d{2}$/);
+    jest.replaceProperty(config.features, 'disableRegistrationOtpVerification', true);
+    const textsBefore = sentCodes.length;
+    const other = await verifiedPhone('reset_pin', '0541234567');
+    expect(sentCodes.length).toBe(textsBefore + 1);
+    const rejected = await api.post('/access/recover').send({ proof: other.proof, user_id: child.body.user.id, new_pin: '4826' });
+    expect(rejected.status).toBe(404);
+    const expired = await verifiedPhone('reset_pin');
+    tables.PhoneVerification.find((row) => row.phone === '+233241234567' && row.purpose === 'reset_pin').proof_expires_at = new Date(0);
+    expect((await api.post('/access/recover').send({ proof: expired.proof, user_id: child.body.user.id, new_pin: '4826' })).status).toBe(401);
   });
 
   it('does not open a child registered to a different phone', async () => {

@@ -24,7 +24,7 @@ function ById({ onSignedIn }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [padKey, setPadKey] = useState(0);
-  const idReady = /^[A-Za-z]{2,}\s*-?\s*\d{3,4}$/.test(learnerId.trim());
+  const idReady = /^(?:[A-Za-z]{2}\s*-?\s*\d{2}|[A-Za-z]{2,12}\s*-?\s*\d{3,4})$/.test(learnerId.trim());
 
   const submit = async (pin) => {
     setBusy(true);
@@ -49,7 +49,7 @@ function ById({ onSignedIn }) {
           autoCapitalize="characters"
           autoComplete="username"
           spellCheck={false}
-          placeholder="e.g. KAB427"
+          placeholder="e.g. KA42"
           value={learnerId}
           onChange={(e) => setLearnerId(e.target.value.toUpperCase().slice(0, 24))}
         />
@@ -60,7 +60,7 @@ function ById({ onSignedIn }) {
           <PinPad key={padKey} busy={busy} onComplete={submit} />
         </>
       ) : (
-        <p className="la-hint">Your ID is your initials and 3 numbers, like KAB427. It was shown when you registered, and it is in Settings › My PIN.</p>
+        <p className="la-hint">New IDs have two initials and two numbers, like KA42. Find yours in Settings › My PIN. Older, longer IDs still work.</p>
       )}
       {error ? <p className="la-error" role="alert">{error}</p> : null}
     </div>
@@ -70,6 +70,8 @@ function ById({ onSignedIn }) {
 function ByPhone({ onSignedIn, onRegister }) {
   const finish = useFinish(onSignedIn);
   const [proof, setProof] = useState(null);
+  const [resetProof, setResetProof] = useState(null);
+  const [phone, setPhone] = useState('');
   const [children, setChildren] = useState([]);
   const [child, setChild] = useState(null);
   const [makeNewPin, setMakeNewPin] = useState(false);
@@ -81,7 +83,7 @@ function ByPhone({ onSignedIn, onRegister }) {
     setBusy(true);
     setError('');
     try {
-      finish(await learnerAccessApi.recover(proof, account.user_id, secret));
+      finish(await learnerAccessApi.recover(secret.newPin ? resetProof : proof, account.user_id, secret));
     } catch (err) {
       setPadKey((k) => k + 1);
       if (err.code === 'PIN_INCORRECT') {
@@ -102,6 +104,7 @@ function ByPhone({ onSignedIn, onRegister }) {
   };
 
   const pick = (account) => {
+    setResetProof(null);
     setChild(account);
     setError('');
     setMakeNewPin(Boolean(account.needs_pin_setup));
@@ -114,7 +117,7 @@ function ByPhone({ onSignedIn, onRegister }) {
         <PhoneCheck
           purpose="recover"
           intro="Use the phone number the parent gave when registering."
-          onVerified={(data) => { setProof(data.proof); setChildren(data.accounts || []); }}
+          onVerified={(data) => { setPhone(data.phone || ''); setProof(data.proof); setChildren(data.accounts || []); }}
         />
         {error ? <p className="la-error" role="alert">{error}</p> : null}
       </>
@@ -139,7 +142,9 @@ function ByPhone({ onSignedIn, onRegister }) {
           <h3 className="la-subtitle">{child.name}</h3>
           {child.learner_id ? <p className="la-hint">Learnda ID: <strong>{child.learner_id}</strong></p> : null}
         </div>
-        {makeNewPin ? (
+        {makeNewPin && !resetProof ? (
+          <PhoneCheck purpose="reset_pin" initialPhone={phone} intro="Verify the phone number associated with this account to make a new PIN." onVerified={(data) => { setResetProof(data.proof); setError(''); }} />
+        ) : makeNewPin ? (
           <PinCreate who={`${child.name.split(' ')[0]}'s new`} busy={busy} error={error} onDone={(pin) => open(child, { newPin: pin })} />
         ) : (
           <>
@@ -190,13 +195,13 @@ export default function FindAccount({ initialMethod = 'id', onSignedIn, onBack, 
       </div>
       <div className="la-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={method === 'id'} className={method === 'id' ? 'is-active' : ''} onClick={() => setMethod('id')}>
-          Learnda ID + PIN
+          <span aria-hidden="true">🆔</span> Learnda ID + PIN
         </button>
         <button type="button" role="tab" aria-selected={method === 'phone'} className={method === 'phone' ? 'is-active' : ''} onClick={() => setMethod('phone')}>
-          Parent&apos;s phone
+          <span aria-hidden="true">👪</span> Parent&apos;s phone
         </button>
         <button type="button" role="tab" aria-selected={method === 'teacher'} className={method === 'teacher' ? 'is-active' : ''} onClick={() => setMethod('teacher')}>
-          🍎 Teacher
+          <span aria-hidden="true">🍎</span> Teacher
         </button>
       </div>
       {method === 'id' ? <ById onSignedIn={onSignedIn} /> : null}

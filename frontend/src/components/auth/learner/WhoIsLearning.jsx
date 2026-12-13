@@ -10,9 +10,7 @@ import { accessErrorMessage } from '../accessErrors';
 
 const isTeacherCard = (account) => account?.kind === 'teacher';
 const who = (account) => (isTeacherCard(account) ? 'teacher' : 'learner');
-const lockMessage = (account) => accessErrorMessage({ code: 'PIN_LOCKED', lockedUntil: account.locked_until }, { who: who(account) });
 
-const isLocked = (account) => account?.locked_until && new Date(account.locked_until).getTime() > Date.now();
 
 export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount }) {
   const [accounts, setAccounts] = useState(listDeviceAccounts);
@@ -83,7 +81,6 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
       setMode('setup');
     } else {
       setMode('pin');
-      if (isLocked(account)) setError(lockMessage(account));
     }
   };
 
@@ -113,7 +110,7 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
         ) : (
           <>
             <p className="la-lead"><FiLock aria-hidden="true" /> Enter your PIN</p>
-            <PinPad key={padKey} busy={busy || isLocked(selected)} onComplete={(pin) => unlock(selected, { pin })} />
+            <PinPad key={padKey} busy={busy} onComplete={(pin) => unlock(selected, { pin })} />
             {error ? <p className="la-error" role="alert">{error}</p> : null}
             {isTeacherCard(selected) ? (
               <button type="button" className="la-link la-center" onClick={() => onFindAccount('teacher-rescue')}>
@@ -146,7 +143,7 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
               <span className="la-account__text">
                 <span className="la-account__name">{account.name}</span>
                 <span className="la-account__meta">
-                  {isTeacherCard(account) ? '🍎 Teacher' : classLabel(account.class_level)}
+                  <span aria-hidden="true">{isTeacherCard(account) ? '🍎' : '🎒'}</span> {isTeacherCard(account) ? 'Teacher' : classLabel(account.class_level)}
                   {account.pin_required ? <> · <FiLock aria-label="PIN" /></> : null}
                 </span>
               </span>

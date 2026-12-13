@@ -1,9 +1,8 @@
 // services/learnerAccess.js
 //
 // How Ghanaian learners get into Learnda without email or Google:
-//   * Learnda ID  - initials + 3 digits ("kab427"), for Class 4 and above.
-//   * PIN         - 4 digits, Class 4 and above. Five wrong tries lock the
-//                   account for 15 minutes.
+//   * Learnda ID  - two initials + two digits ("ka42"), for Class 4 and above.
+//   * PIN         - 4 digits, Class 4 and above, with no retry lockout.
 //   * Devices     - each device remembers its accounts with a device
 //                   credential. Tapping the account unlocks it (with the PIN
 //                   from Class 4). Several devices at once are fine.
@@ -47,8 +46,7 @@ const maskPhone = (phone) => `${phone.slice(0, 4)} ** *** ${phone.slice(-4)}`;
 
 // ---------------------------------------------------------------- PIN
 
-const PIN_MAX_ATTEMPTS = 5;
-const PIN_LOCK_MINUTES = 15;
+
 
 /** Returns an error message for a PIN a child should not use, or null. */
 function pinProblem(pin) {
@@ -61,28 +59,10 @@ function pinProblem(pin) {
 
 const hashPin = (pin) => bcrypt.hash(String(pin), 10);
 
-/**
- * Checks a PIN with lockout. Throws PIN_LOCKED or PIN_INCORRECT; on success
- * clears the counter.
- */
+/** Checks a PIN without counting retries or locking the learner out. */
 async function verifyPin(user, pin) {
-  const now = new Date();
-  if (user.pin_locked_until && new Date(user.pin_locked_until) > now) {
-    throw httpError(423, 'Too many wrong PINs. Wait a little, then try again.', 'PIN_LOCKED', { locked_until: user.pin_locked_until });
-  }
   const ok = user.pin_hash && /^[0-9]{4}$/.test(String(pin ?? '')) && await bcrypt.compare(String(pin), user.pin_hash);
-  if (!ok) {
-    const attempts = (user.pin_failed_attempts || 0) + 1;
-    const locked = attempts >= PIN_MAX_ATTEMPTS;
-    await user.update({
-      pin_failed_attempts: locked ? 0 : attempts,
-      pin_locked_until: locked ? new Date(now.getTime() + PIN_LOCK_MINUTES * 60000) : null,
-    });
-    if (locked) {
-      throw httpError(423, `Too many wrong PINs. Try again in ${PIN_LOCK_MINUTES} minutes, or ask your parent to reset it.`, 'PIN_LOCKED', { locked_until: user.pin_locked_until });
-    }
-    throw httpError(401, 'That PIN is not right. Try again.', 'PIN_INCORRECT', { attempts_left: PIN_MAX_ATTEMPTS - attempts });
-  }
+  if (!ok) throw httpError(401, 'That PIN is not right. Try again.', 'PIN_INCORRECT');
   if (user.pin_failed_attempts || user.pin_locked_until) {
     await user.update({ pin_failed_attempts: 0, pin_locked_until: null });
   }
@@ -96,11 +76,9 @@ async function setPin(user, pin) {
 
 // ---------------------------------------------------------------- Learnda ID
 
-// A Learnda ID is the learner's initials plus three digits, e.g. "Kwame Asante
-// Boateng" -> kab427 (shown as KAB427). A one-word name uses its first two
-// letters. If three digits keep clashing, four are used. IDs made before
-// 2026-12-07 were the first name plus four digits (ama4821); they still work.
-const ID_PATTERN = /^[a-z]{2,12}[0-9]{3,4}$/;
+// New IDs are exactly four characters: two initials and two digits (KA42).
+// A one-word name uses its first two letters. Existing longer IDs still work.
+const ID_PATTERN = /^(?:[a-z]{2}[0-9]{2}|[a-z]{2,12}[0-9]{3,4})$/;
 
 /** Plain lower-case ASCII for a name part, e.g. "Ɛfua" -> "efua". */
 function asciiWord(word) {
@@ -110,24 +88,25 @@ function asciiWord(word) {
     .toLowerCase().replace(/[^a-z]/g, '');
 }
 
-/** Initials of the first two or three names, e.g. "Ama Mensah" -> "am". */
+/** Initials of the first two names, e.g. "Ama Mensah" -> "am". */
 function idStem(fullName) {
   const words = String(fullName || '').trim().split(/\s+/).map(asciiWord).filter(Boolean);
-  if (words.length >= 2) return words.slice(0, 3).map((word) => word[0]).join('');
+  if (words.length >= 2) return words.slice(0, 2).map((word) => word[0]).join('');
   if (words[0]?.length >= 2) return words[0].slice(0, 2);
   return 'ld';
 }
 
 async function createLearnerId(fullName) {
   const stem = idStem(fullName);
-  for (let attempt = 0; attempt < 30; attempt += 1) {
-    const digits = attempt < 15 ? crypto.randomInt(100, 1000) : crypto.randomInt(1000, 10000);
+  const start = crypto.randomInt(0, 100);
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const digits = String((start + attempt) % 100).padStart(2, '0');
     const candidate = `${stem}${digits}`;
     // eslint-disable-next-line no-await-in-loop
     const taken = await User.count({ where: { learner_id: candidate } });
     if (!taken) return candidate;
   }
-  throw httpError(500, 'Could not create a Learnda ID. Please try again.');
+  throw httpError(409, 'All Learnda IDs for these initials are taken. Contact Learnda for help creating your account.', 'LEARNER_ID_FULL');
 }
 
 const normalizeLearnerId = (raw) => String(raw || '').trim().toLowerCase().replace(/[\s-]/g, '');
@@ -168,9 +147,9 @@ const CODE_MAX_ATTEMPTS = 5;
 const RESEND_SECONDS = 30;
 const PROOF_TTL_MINUTES = 30;
 const HOURLY_CODES_PER_PHONE = 5;
-const PURPOSES = new Set(['register', 'recover']);
+const PURPOSES = new Set(['register', 'recover', 'reset_pin']);
 
-const smsBypass = () => Boolean(config.features?.disableRegistrationOtpVerification);
+const smsBypass = (purpose) => purpose !== 'reset_pin' && Boolean(config.features?.disableRegistrationOtpVerification);
 const BYPASS_CODE = '000000';
 
 // Finding children with the parent's phone sends no text message for now
@@ -185,7 +164,7 @@ async function sendPhoneCode(rawPhone, purpose) {
   const phone = normalizeGhanaPhone(rawPhone);
   if (!phone) throw httpError(400, 'Enter a Ghana mobile number, like 024 123 4567.', 'PHONE_INVALID');
   if (!codeRequired(purpose)) return { phone, masked_phone: maskPhone(phone), code_required: false };
-  if (!smsService.isConfigured() && !smsBypass()) {
+  if (!smsService.isConfigured() && !smsBypass(purpose)) {
     throw httpError(503, 'We cannot send text messages right now. Please try again later.', 'SMS_UNAVAILABLE');
   }
 
@@ -204,14 +183,14 @@ async function sendPhoneCode(rawPhone, purpose) {
     throw httpError(429, 'Too many codes for this number. Try again in an hour.', 'CODE_LIMIT');
   }
 
-  const code = smsBypass() ? BYPASS_CODE : String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+  const code = smsBypass(purpose) ? BYPASS_CODE : String(crypto.randomInt(0, 1000000)).padStart(6, '0');
   await PhoneVerification.create({
     phone,
     purpose,
     code_hash: sha256(`${phone}:${code}`),
     expires_at: new Date(Date.now() + CODE_TTL_MINUTES * 60000),
   });
-  if (!smsBypass()) {
+  if (!smsBypass(purpose)) {
     const sent = await smsService.sendOtpSms(phone, code, 'verification', CODE_TTL_MINUTES);
     if (!sent?.success) throw httpError(502, 'The text message could not be sent. Check the number and try again.', 'SMS_FAILED');
   }
@@ -289,7 +268,7 @@ async function phoneFromProof(proof, purpose) {
 /** What a device shows for one remembered account. */
 function accountCard(user, profile) {
   const classLevel = profile?.class_level || null;
-  const lockedUntil = user.pin_locked_until && new Date(user.pin_locked_until) > new Date() ? user.pin_locked_until : null;
+  const lockedUntil = null;
   // Teachers always unlock with their PIN, whatever class they are viewing.
   if (user.role === 'lecturer') {
     return {
@@ -321,7 +300,6 @@ function accountCard(user, profile) {
 }
 
 module.exports = {
-  PIN_MAX_ATTEMPTS,
   classNeedsPin,
   normalizeGhanaPhone,
   maskPhone,

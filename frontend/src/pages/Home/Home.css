@@ -814,3 +814,14 @@ a.home-stat:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line)
 @media (prefers-reduced-motion: reduce) {
   .learner-home__wave, .home-stat__flame, .continue-card__play, .continue-card__track > span, .home-track__bee, .home-placement__icon { animation: none !important; }
 }
+
+
+/* A clear invitation, lesson details, then progress. */
+.continue-card { padding: 1.5rem; gap: 1.25rem; border-color: color-mix(in srgb, var(--brand-blue) 30%, var(--line)); background: var(--tint-blue); align-items: flex-start; }
+.continue-card__body { gap: .55rem; }
+.continue-card__title { font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.35; overflow-wrap: anywhere; }
+.continue-card__place { display: grid; gap: .35rem; padding-top: .55rem; border-top: 1px solid var(--line); }
+.continue-card__place > span { display: block; overflow-wrap: anywhere; }
+.continue-card__progress { margin-top: .5rem; }
+.continue-card__arrow { align-self: center; flex-shrink: 0; }
+@media (max-width: 480px) { .continue-card { padding: 1rem; gap: .75rem; } .continue-card__play { width: 2.6rem; height: 2.6rem; flex-shrink: 0; } .continue-card__arrow { display: none; } }

@@ -2704,3 +2704,11 @@ button.pgx-sticker__inner:active { transform: translateY(3px); box-shadow: 0 1px
   .pgb-cheer__bee { display: block; }
   .fm-modal.pgb-modal, .pgb-modal.is-earned .pgb-medal { animation: none; }
 }
+
+
+.pgx-hero { padding: 1.5rem; gap: 1.25rem; border: 2px solid color-mix(in srgb, var(--brand-amber) 45%, var(--line)); border-radius: 1.25rem; box-shadow: 0 5px 0 var(--press-neutral); background: var(--tint-amber); align-items: center; }
+.pgx-hero__copy { gap: .5rem; }
+.pgx-hero__title { line-height: 1.2; }
+.pgx-hero__chips { gap: .5rem; }
+.pgx-chip { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .pgx-hero { gap: .75rem; padding: 1rem; } .pgx-hero__cheer { font-size: .9rem; } .pgx-hero__title { font-size: 1.6rem; } .pgx-hero__chips { margin-left: 0; } .pgx-chip { font-size: .78rem; } }

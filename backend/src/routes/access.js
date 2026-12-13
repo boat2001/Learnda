@@ -24,7 +24,7 @@ const smsLimiter = createRateLimiter({
   message: { success: false, error: 'Too many text messages from here. Try again later.', code: 'RATE_LIMITED' },
 });
 
-// Failed PIN / code / ID attempts per network. Each account also locks itself after 5 wrong PINs.
+// Verification-code attempts per network. PIN sign-in has no retry lockout.
 const attemptLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   max: 30,
@@ -53,9 +53,9 @@ router.post('/phone/send', smsLimiter, (req, res) => controller.sendCode(req, re
 router.post('/phone/verify', attemptLimiter, (req, res) => controller.verifyCode(req, res));
 router.post('/register', registerLimiter, avatarUpload, (req, res) => controller.register(req, res));
 router.post('/devices/accounts', (req, res) => controller.deviceAccounts(req, res));
-router.post('/devices/unlock', attemptLimiter, (req, res) => controller.unlock(req, res));
+router.post('/devices/unlock', (req, res) => controller.unlock(req, res));
 router.post('/devices/forget', (req, res) => controller.forget(req, res));
-router.post('/sign-in', attemptLimiter, (req, res) => controller.signIn(req, res));
-router.post('/recover', attemptLimiter, (req, res) => controller.recover(req, res));
+router.post('/sign-in', (req, res) => controller.signIn(req, res));
+router.post('/recover', (req, res) => controller.recover(req, res));
 
 module.exports = router;

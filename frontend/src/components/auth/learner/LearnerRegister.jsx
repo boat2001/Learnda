@@ -9,8 +9,9 @@ import learnerAccessApi from '../../../services/learnerAccessApi';
 import { rememberAccount } from '../../../utils/deviceAccounts';
 import { CLASS_LEVELS, getLevelGroup } from '../../../constants/education';
 import SchoolPicker from '../../common/SchoolPicker';
-import { INTERESTS, MAX_INTERESTS } from '../../../constants/interests';
+import { INTERESTS, MAX_INTERESTS, INTEREST_EMOJI } from '../../../constants/interests';
 import { AccountAvatar, PinCreate, classLabel, classNeedsPin } from './pieces';
+import AuthRoleChoices, { openTeacherRegistration } from '../AuthRoleChoices';
 
 
 /** A Ghana mobile number (02x or 05x), with or without +233: the same rule as the server. */
@@ -189,17 +190,12 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
   if (step === 'who') {
     return (
       <div className="la-screen">
-        {header('Join Learnda', 'Who is filling this in?')}
-        <div className="la-stack">
-          <button type="button" className="la-choice" onClick={() => { setRegisteredBy('student'); setStep('student'); }}>
-            <strong>I am a student</strong>
-            <span>I will set up my own account. I need my parent&apos;s phone number.</span>
-          </button>
-          <button type="button" className="la-choice" onClick={() => { setRegisteredBy('parent'); setStep('student'); }}>
-            <strong>I am a parent or guardian</strong>
-            <span>I am setting up an account for my child or ward.</span>
-          </button>
-        </div>
+        {header('Join Learnda')}
+        <AuthRoleChoices onSelect={(role) => {
+          if (role === 'teacher') { openTeacherRegistration(); return; }
+          setRegisteredBy(role);
+          setStep('student');
+        }} />
         <button type="button" className="la-link la-center" onClick={onFindAccount}>Already registered? Find your account</button>
       </div>
     );
@@ -252,7 +248,7 @@ export default function LearnerRegister({ onSignedIn, onBack, onFindAccount }) {
               className={`la-chip ${interests.includes(value) ? 'is-on' : ''}`}
               aria-pressed={interests.includes(value)}
               onClick={() => toggleInterest(value)}>
-              {interests.includes(value) ? <FiCheck aria-hidden="true" /> : null} {value}
+              {interests.includes(value) ? <FiCheck aria-hidden="true" /> : null} <span aria-hidden="true">{INTEREST_EMOJI[value] || '✨'}</span> {value}
             </button>
           ))}
         </div>

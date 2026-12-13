@@ -15,9 +15,7 @@ export function accessErrorMessage(err, { who = 'learner' } = {}) {
     case 'OFFLINE':
       return 'No internet connection. Check your data or Wi-Fi, then try again.';
     case 'PIN_INCORRECT':
-      return err.attemptsLeft > 0
-        ? `That PIN is not right. ${plural(err.attemptsLeft, 'try')} left.`
-        : 'That PIN is not right. Try again.';
+      return 'That PIN is not right. Try again.';
     case 'PIN_LOCKED': {
       const wait = err.lockedUntil ? plural(minutesUntil(err.lockedUntil), 'minute') : '15 minutes';
       return teacher
@@ -27,7 +25,7 @@ export function accessErrorMessage(err, { who = 'learner' } = {}) {
     case 'PIN_INVALID':
       return err.message;
     case 'SIGN_IN_FAILED':
-      return 'That Learnda ID or PIN is not right. Check the ID (like KAB427) and try again.';
+      return 'That Learnda ID or PIN is not right. Check the ID (like KA42) and try again.';
     case 'NO_TEACHER':
       return 'No teacher account uses that number. Check it, or create a teacher account.';
     case 'RESCUE_FAILED':

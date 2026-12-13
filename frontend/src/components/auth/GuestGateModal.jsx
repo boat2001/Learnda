@@ -1,7 +1,10 @@
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { FiLock, FiArrowLeft } from 'react-icons/fi';
+import { FiLock, FiArrowLeft, FiUserPlus, FiLogIn } from 'react-icons/fi';
+import AuthBrand from './AuthBrand';
+import { openTeacherRegistration } from './AuthRoleChoices';
 import './GuestGateModal.css';
+import './AuthTheme.css';
 
 // With `onClose`, "Keep exploring" just closes the modal (an in-page action
 // was gated); without it, the whole route was gated and it goes back.
@@ -30,31 +33,37 @@ export default function GuestGateModal({ feature, message, onClose }) {
 
   return createPortal(
     <div
-      className="guest-gate-overlay"
+      className="guest-gate-overlay auth-dialog-overlay"
       role="dialog"
       aria-modal="true"
       aria-label="Free account needed"
       onClick={handleBack}
     >
-      <div className="guest-gate-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="guest-gate-icon">
-          <FiLock />
-        </div>
-        <span className="guest-gate-tag">Free account</span>
-        <h2 className="guest-gate-title">{title}</h2>
-        <p className="guest-gate-message">{body}</p>
-        <div className="guest-gate-actions">
-          <button className="btn btn-primary" type="button" onClick={handleRegister}>
-            Create a free account
+      <div className="guest-gate-modal auth-dialog" onClick={(e) => e.stopPropagation()}>
+        <AuthBrand onClose={handleBack} />
+        <div className="auth-dialog__content">
+          <div className="guest-gate-icon">
+            <FiLock aria-hidden="true" />
+          </div>
+          <span className="guest-gate-tag">Free account</span>
+          <h2 className="guest-gate-title">{title}</h2>
+          <p className="guest-gate-message">{body}</p>
+          <div className="guest-gate-actions">
+            <button className="btn btn-primary" type="button" onClick={handleRegister}>
+              <FiUserPlus aria-hidden="true" /> Create a free account
+            </button>
+            <button className="btn btn-secondary" type="button" onClick={handleSignIn}>
+              <FiLogIn aria-hidden="true" /> Sign in
+            </button>
+            <button className="btn btn-secondary" type="button" onClick={openTeacherRegistration}>
+              <span aria-hidden="true">🍎</span> Join as a teacher
+            </button>
+          </div>
+          <button className="guest-gate-back" type="button" onClick={handleBack}>
+            <FiArrowLeft aria-hidden="true" />
+            Keep exploring
           </button>
-          <button className="btn btn-secondary" type="button" onClick={handleSignIn}>
-            Sign in
-          </button>
         </div>
-        <button className="guest-gate-back" type="button" onClick={handleBack}>
-          <FiArrowLeft />
-          Keep exploring
-        </button>
       </div>
     </div>,
     document.body

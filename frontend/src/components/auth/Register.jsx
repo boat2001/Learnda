@@ -14,6 +14,7 @@ import {
 import { inferContactModeFromValue, sanitizeAuthContact } from '../../utils/authContact';
 import { loadGoogleIdentityScript, getGoogleOAuthRedirectUri, GOOGLE_OAUTH_SESSION_KEYS, isGoogleClientIdConfigured } from '../../services/googleIdentityService';
 import './Auth.css';
+import AuthRoleChoices, { AUTH_ROLES, openTeacherRegistration } from './AuthRoleChoices';
 
 const inferChannel = (contact = '') => (
   inferContactModeFromValue(contact)
@@ -565,32 +566,30 @@ export default function Register({ onClose, onSwitchToLogin, onAuthSuccess = nul
   return (
     <div className="auth-modal">
       <div className="auth-panel-header">
-        <h3>{accountType === 'guardian' ? 'Set up learning for your child' : 'Welcome to Learnda'}</h3>
-        <p>
-          {!challengeToken
-            ? 'Start with who is setting up Learnda.'
-            : isOtpStepVisible
+        <h3>{accountType === 'guardian' ? 'Set up learning for your child' : 'Join Learnda'}</h3>
+        {challengeToken ? <p>
+          {isOtpStepVisible
               ? 'Enter your code, your name, and a password — then you\'re in.'
               : 'Add your name and a password to finish.'}
-        </p>
+        </p> : null}
       </div>
 
       {!challengeToken ? (
         <>
-          {!accountType && <fieldset className="account-choice" disabled={loading || googleLoading}>
-            <legend>Who is joining?</legend>
-            {[
-              ['guardian', 'Parent or guardian', 'I’m setting up learning for my child.'],
-              ['child', 'I’m a child', 'I need a grown-up to help me get started.'],
-              ['learner', 'Independent learner', 'I manage my own email or phone and sign-in.'],
-            ].map(([value, label, description]) => (
-              <label key={value} className={`account-choice__option${accountType === value ? ' is-selected' : ''}`}>
-                <input type="radio" name="account-type" value={value} checked={accountType === value}
-                  onChange={() => { setAccountType(value); setErrors({}); }} />
-                <span><strong>{label}</strong><small>{description}</small></span>
-              </label>
-            ))}
-          </fieldset>}
+          {!accountType && <AuthRoleChoices disabled={loading || googleLoading}
+            options={[
+              ...AUTH_ROLES.map((role) => role.value === 'student'
+                ? { ...role, value: 'child', description: 'I need a grown-up to help me get started.' }
+                : role.value === 'parent'
+                  ? { ...role, value: 'guardian' }
+                  : role),
+              { value: 'learner', emoji: '🎓', label: 'I am an independent learner', description: 'I manage my own email or phone and sign-in.' },
+            ]}
+            onSelect={(value) => {
+              if (value === 'teacher') { openTeacherRegistration(); return; }
+              setAccountType(value); setErrors({});
+            }}
+          />}
           {accountType && <div className="account-choice__summary">
             <strong>{accountType === 'guardian' ? 'Parent or guardian' : accountType === 'child' ? 'Learning with a grown-up' : 'Independent learner'}</strong>
             <button type="button" className="text-link" disabled={loading || googleLoading} onClick={() => { setAccountType(''); setErrors({}); }}>Change</button>

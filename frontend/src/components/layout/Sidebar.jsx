@@ -62,7 +62,6 @@ export default function Sidebar({ isOpen }) {
         </button>
       )}
 
-      <span className="kente-band sidebar__band" aria-hidden="true" />
     </aside>
   );
 }

@@ -71,3 +71,11 @@
 }
 
 .contribution-appeal__costs strong { color: var(--ink); }
+
+
+.contribution-appeal { padding: 1.5rem; border-radius: 1.25rem; box-shadow: 0 4px 0 var(--press-neutral); gap: 1rem; }
+.contribution-appeal__icon { width: 3.5rem; height: 3.5rem; border: 2px solid var(--line); box-shadow: 0 3px 0 var(--press-neutral); }
+.contribution-appeal__heading { line-height: 1.3; margin: 0 0 .5rem; }
+.contribution-appeal__content p { line-height: 1.65; }
+.contribution-appeal__costs { gap: .65rem; }
+@media (max-width: 600px) { .contribution-appeal { padding: 1rem; } .contribution-appeal__content { flex-basis: calc(100% - 4.5rem); } .contribution-appeal__button { justify-content: center; width: 100%; text-align: center; padding: .75rem 1rem; } }
