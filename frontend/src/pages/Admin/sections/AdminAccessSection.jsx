@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useEffect, useMemo, useState } from 'react';
 import api from '../../../services/api';
 
@@ -168,7 +169,7 @@ export default function AdminAccessSection() {
   };
 
   if (loading) {
-    return <div className="adm-loading"><div className="adm-spinner" /> Loading admin access...</div>;
+    return <LoadingBuddy label="Loading admin access..." compact />;
   }
 
   return (

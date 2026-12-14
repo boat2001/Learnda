@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useState, useEffect, useCallback } from 'react';
 import { FiBell, FiSend, FiCalendar, FiChevronDown, FiChevronRight, FiRefreshCw, FiClock, FiMail, FiSmartphone, FiUsers, FiBarChart2, FiBookOpen } from 'react-icons/fi';
 import api from '../../../services/api';
@@ -791,7 +792,7 @@ function ReengagementSection() {
         </div>
 
         {histLoading ? (
-          <div className="adm-loading"><div className="adm-spinner" /> Loading history…</div>
+          <LoadingBuddy label="Loading history…" compact />
         ) : (
           <>
             <div className="adm-table-wrap">
@@ -1332,7 +1333,7 @@ function EngagementTipsSection() {
         </div>
 
         {histLoading ? (
-          <div className="adm-loading"><div className="adm-spinner" /> Loading history…</div>
+          <LoadingBuddy label="Loading history…" compact />
         ) : (
           <>
             <div className="adm-table-wrap">
@@ -1457,7 +1458,7 @@ function NotificationAnalyticsSection() {
         </div>
 
         <div style={{ padding: '0 20px 20px', display: 'grid', gap: 16 }}>
-          {loading && <div className="adm-loading"><div className="adm-spinner" /> Loading analytics…</div>}
+          {loading && <LoadingBuddy label="Loading analytics…" compact />}
           {!loading && error && <div style={{ color: 'var(--adm-red)', fontSize: 13 }}>{error}</div>}
           {!loading && !error && (
             <>
@@ -1539,7 +1540,7 @@ function NotificationAnalyticsSection() {
           <span style={{ fontSize: 12, color: 'var(--adm-text-muted)' }}>{total} in range</span>
         </div>
         {loading ? (
-          <div className="adm-loading"><div className="adm-spinner" /> Loading notifications…</div>
+          <LoadingBuddy label="Loading notifications…" compact />
         ) : (
           <>
             <div className="adm-table-wrap">

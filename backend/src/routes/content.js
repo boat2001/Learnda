@@ -40,6 +40,18 @@ router.post('/:id/like', authenticate, contentController.like);
 router.post('/:id/share', authenticate, contentController.share);
 router.post('/:id/save', authenticate, contentController.save);
 router.post('/:id/complete', authenticate, contentController.complete);
+router.post('/:id/learning-progress', authenticate, async (req, res, next) => {
+  try {
+    const result = await require('../services/learningSyncService').saveLearning(req.user.id, req.params.id, req.body || {});
+    if (result.xp_awarded > 0) {
+      try { await require('../services/gamificationService').checkAndAwardBadges(req.user.id, 'lesson_complete', {}); } catch { /* The durable completion has already succeeded. */ }
+    }
+    res.json(result);
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ success: false, error: error.message });
+    next(error);
+  }
+});
 router.post('/:id/track-view', optionalAuth, contentController.trackView);
 router.post('/:id/react', authenticate, contentController.react);
 router.get('/:id/interactions', authenticate, contentController.interactions);

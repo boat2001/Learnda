@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useState, useEffect } from 'react';
 import { FiAward, FiUsers, FiDollarSign, FiStar } from 'react-icons/fi';
 import api from '../../../services/api';
@@ -39,10 +40,7 @@ export default function ContributionsSection({ period }) {
 
   if (loading) {
     return (
-      <div className="adm-loading">
-        <div className="adm-spinner" />
-        Loading contributions…
-      </div>
+      <LoadingBuddy label="Loading contributions…" compact />
     );
   }
 

@@ -7,6 +7,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { FiArrowLeft, FiChevronDown, FiFlag, FiHeadphones, FiLogOut, FiMenu, FiMoon, FiSquare, FiSun, FiVolume2, FiVolumeX, FiClock } from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth';
+import SaveOfflineButton from '../../components/common/SaveOfflineButton';
+import LoadingBuddy from '../../components/common/LoadingBuddy';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useSubscription } from '../../hooks/useSubscription';
 import { useAnalytics } from '../../hooks/useAnalytics';
@@ -544,7 +546,7 @@ export default function PracticeSession() {
   if (loading) {
     return (
       <div className="lp lp--loading" aria-busy="true">
-        <div className="lp-stage"><div className="lp-skeleton" /><div className="lp-skeleton lp-skeleton--short" /><div className="lp-skeleton" /></div>
+          <div className="lp-stage"><LoadingBuddy label="Getting your practice ready" /><div className="lp-skeleton" /><div className="lp-skeleton lp-skeleton--short" /><div className="lp-skeleton" /></div>
       </div>
     );
   }
@@ -578,6 +580,7 @@ export default function PracticeSession() {
   const checking = phase === 'active' && !outcome;
   const settingButtons = (
     <>
+      <SaveOfflineButton content={practice} id={practiceId} />
       <button type="button" className="lp-hud lp-hud--icon" aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Turn sound off' : 'Turn sound on'} onClick={toggleSound}>{soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}</button>
       <button type="button" className="lp-hud lp-hud--icon" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>{theme === 'dark' ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</button>
     </>

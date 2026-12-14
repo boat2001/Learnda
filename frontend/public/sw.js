@@ -1,4 +1,4 @@
-const CACHE_NAME = 'learnda-pwa-v11';
+const CACHE_NAME = 'learnda-pwa-v12';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest',
@@ -9,6 +9,25 @@ const APP_SHELL = [
 
 const HASHED_ASSET = /\/assets\/[^/]+-[A-Za-z0-9_-]{8,}\.(js|css|woff2?|ttf)$/;
 const STATIC_IMAGE = /\.(jpg|jpeg|png|webp|gif|svg|ico)$/i;
+
+async function cacheLearningShell() {
+  const cache = await caches.open(CACHE_NAME);
+  const response = await fetch('/offline-assets.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error('Offline app files are unavailable');
+  const manifest = await response.json();
+  if (!Array.isArray(manifest.assets) || !manifest.assets.length) throw new Error('Offline app file list is unavailable');
+  // Sequential downloads keep memory and radio use modest on entry-level phones.
+  for (const item of manifest.assets) {
+    if (!/^\/(?:assets\/[A-Za-z0-9_.-]+|lesson-images\/[A-Za-z0-9_./-]+\.svg)$/.test(item.url) || item.url.includes('..')) continue;
+    if (!(await cache.match(item.url))) await cache.add(item.url);
+  }
+  await cache.put('/__offline-learning-ready', new Response('ready'));
+}
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'CACHE_LEARNING_SHELL') return;
+  event.waitUntil(cacheLearningShell().then(() => event.ports[0]?.postMessage({ ok: true })).catch(() => event.ports[0]?.postMessage({ ok: false })));
+});
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -22,7 +41,8 @@ self.addEventListener('install', (event) => {
         .map((match) => new URL(match[1], self.location.origin))
         .filter((url) => url.origin === self.location.origin && HASHED_ASSET.test(url.pathname));
       await Promise.all(assets.map((url) => cache.add(url.href).catch(() => undefined)));
-    }).catch(() => undefined),
+      if (await caches.match('/__offline-learning-ready')) await cacheLearningShell();
+    }),
   );
   self.skipWaiting();
 });
@@ -81,9 +101,6 @@ self.addEventListener('fetch', (event) => {
       caches.open(CACHE_NAME).then(async (cache) => {
         const cached = await cache.match(event.request);
         if (cached) {
-          fetch(event.request).then((response) => {
-            if (response.ok) cache.put(event.request, response);
-          }).catch(() => {});
           return cached;
         }
         const response = await fetch(event.request).catch(() => null);

@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useEffect, useState } from 'react';
 import { FiMap, FiEdit2, FiSave, FiX, FiPlus, FiTrash2, FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import api from '../../../services/api';
@@ -150,7 +151,7 @@ export default function RoadmapSection() {
     finally { setSaving(false); }
   };
 
-  if (loading) return <div className="adm-loading"><div className="adm-spinner" />Loading roadmap…</div>;
+  if (loading) return <LoadingBuddy label="Loading roadmap…" compact />;
 
   const phases = editMode ? draft : data;
 

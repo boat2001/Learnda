@@ -7,6 +7,7 @@
 // just stops working.
 import { API_BASE_URL } from '../services/api';
 import api from '../services/api';
+import { dataSaverEnabled } from '../services/offlineStore';
 
 const hasBrowserVoice = () =>
   typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -21,6 +22,7 @@ const NO_VOICES = { english: false, twi: false };
 
 /** Which natural voices the server offers: { english, twi }. */
 function naturalVoices() {
+  if (navigator.onLine === false || dataSaverEnabled()) return Promise.resolve(NO_VOICES);
   if (naturalBroken || typeof fetch === 'undefined' || !API_BASE_URL) return Promise.resolve(NO_VOICES);
   if (!statusPromise) {
     statusPromise = fetch(`${API_BASE_URL}/tts/status`)

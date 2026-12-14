@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useEffect, useState } from 'react';
 import { FiDollarSign, FiSave } from 'react-icons/fi';
 import api from '../../../services/api';
@@ -44,7 +45,7 @@ export default function PlansSection() {
   };
 
   if (loading) {
-    return <div className="adm-loading"><div className="adm-spinner" /> Loading plans...</div>;
+    return <LoadingBuddy label="Loading plans..." compact />;
   }
 
   return (

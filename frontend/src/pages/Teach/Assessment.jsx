@@ -9,8 +9,8 @@ import { MdRefresh } from 'react-icons/md';
 import api from '../../services/api';
 import usePageTitle from '../../hooks/usePageTitle';
 import MathText from '../../components/common/MathText';
+import SubjectTile from '../../components/learning/SubjectTile';
 import { getClassLabel } from '../../constants/education';
-import { getSubjectVisual } from '../../constants/subjectVisuals';
 import { buildPracticeQuestions, buildPracticeSessionPath } from '../../utils/practiceSession';
 import { lessonSchedule } from '../learn/lessonSchedule';
 import { practiceTitle } from '../practice/practiceTitle';
@@ -130,16 +130,18 @@ export default function TeacherAssessment() {
       <TeacherClassBar emoji="📝" title="Assessment" subtitle={`Exercises, tests and exams for ${getClassLabel(classLevel) || 'your class'}.`} />
 
       {subjects.length > 0 && (
-        <div className="teach-subjects" role="group" aria-label="Subject">
-          {subjects.map((item) => {
-            const { icon: Icon } = getSubjectVisual(item.slug);
-            return (
-              <button key={item.slug} type="button" className={`teach-subject${subject === item.slug ? ' is-on' : ''}`} aria-pressed={subject === item.slug}
-                onClick={() => { setSubject(item.slug); playUiSound('tab'); }}>
-                <Icon aria-hidden="true" /> {item.name}
-              </button>
-            );
-          })}
+        <div className="teach-grid" role="group" aria-label="Subject">
+          {subjects.map((item) => (
+            <SubjectTile
+              key={item.slug}
+              subject={item}
+              mode="playful"
+              showProgress={false}
+              badge={subject === item.slug ? 'Selected' : null}
+              selected={subject === item.slug}
+              onSelect={() => { setSubject(item.slug); playUiSound('tab'); }}
+            />
+          ))}
         </div>
       )}
 

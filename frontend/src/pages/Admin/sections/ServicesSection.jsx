@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useEffect, useState } from 'react';
 import { FiLink, FiEdit2, FiSave, FiX, FiPlus, FiTrash2, FiExternalLink } from 'react-icons/fi';
 import api from '../../../services/api';
@@ -117,7 +118,7 @@ export default function ServicesSection() {
     finally { setSaving(false); }
   };
 
-  if (loading) return <div className="adm-loading"><div className="adm-spinner" />Loading services…</div>;
+  if (loading) return <LoadingBuddy label="Loading services…" compact />;
 
   return (
     <section className="adm-section adm-section-services">

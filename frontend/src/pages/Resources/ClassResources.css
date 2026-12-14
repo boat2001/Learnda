@@ -1,5 +1,6 @@
 ﻿/* Past Questions and Files & Resources: a compact, playful library. */
 .res { display: grid; gap: .9rem; min-width: 0; }
+.res-subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--space-4); }
 
 /* ---------- Type tabs: one scrolling row ---------- */
 .res-tabs {
@@ -80,6 +81,7 @@
 
 @media (max-width: 640px) {
   .res { gap: .75rem; }
+  .res-subjects { gap: var(--space-3); }
   .res-search { flex: 1 1 100%; }
   .res-pick, .res-pick--subject { flex: 1 1 8rem; }
   .res-pick select { font-size: .88rem; padding: 0 .5rem; }
@@ -137,6 +139,7 @@
 .res-tile__via a:hover { color: var(--subject-ink); }
 
 @media (max-width: 960px) { .res-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .res-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .res-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
   .res-tile__link { min-height: 10rem; padding: var(--space-4) var(--space-2) .5rem; }

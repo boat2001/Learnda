@@ -694,5 +694,6 @@
 .account-button[aria-expanded='true'], .account-button:active { transform: translateY(2px); box-shadow: none; }
 .account-button:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 4px; }
 .account-dropdown { width: 18rem; min-width: 0; }
+.account-dropdown { max-height: calc(100dvh - var(--header-height) - 1.5rem); overflow-y: auto; }
 .account-name-text { overflow-wrap: anywhere; }
-@media (max-width: 640px) { .account-dropdown { width: min(17rem, calc(100vw - 2rem)); right: 1rem; padding: .4rem; } .account-item { min-width: 0; } }
+@media (max-width: 640px) { .account-dropdown { width: min(13rem, calc(100vw - 1.5rem)); right: var(--space-3); padding: .4rem; } .account-item { min-width: 0; } }

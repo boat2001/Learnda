@@ -1,8 +1,8 @@
 import './PageSkeleton.css';
+import LoadingBuddy from './LoadingBuddy';
 
 export default function PageSkeleton({
   title = 'Loading Learnda',
-  subtitle = 'Preparing your next screen.',
   cardCount = 6,
   compact = false,
 }) {
@@ -11,13 +11,7 @@ export default function PageSkeleton({
   return (
     <div className={`page-skeleton ${compact ? 'compact' : ''}`} aria-busy="true" aria-live="polite">
       <div className="page-skeleton-shell">
-        <div className="page-skeleton-hero">
-          <span className="page-skeleton-chip shimmer-block" />
-          <span className="page-skeleton-title shimmer-block" />
-          <span className="page-skeleton-subtitle shimmer-block" />
-          <p className="page-skeleton-copy">{title}</p>
-          <p className="page-skeleton-caption">{subtitle}</p>
-        </div>
+        <LoadingBuddy label={title} compact={compact} />
 
         <div className="page-skeleton-toolbar">
           <span className="page-skeleton-input shimmer-block" />

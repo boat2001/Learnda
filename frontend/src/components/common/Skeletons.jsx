@@ -2,6 +2,7 @@
 // jumps when it arrives. They use the theme colours (dark mode follows) and a
 // soft shimmer that stops for reduced motion.
 import './Skeletons.css';
+import LoadingBuddy from './LoadingBuddy';
 
 /** One grey shape. `w` and `h` take any CSS length. */
 export function Sk({ w, h, round, className = '' }) {
@@ -11,7 +12,7 @@ export function Sk({ w, h, round, className = '' }) {
 function Loading({ children, className, label = 'Loading' }) {
   return (
     <div className={`sk-page ${className}`} role="status" aria-busy="true" aria-live="polite">
-      <span className="sk-sr">{label}…</span>
+      <LoadingBuddy label={label} compact />
       {children}
     </div>
   );

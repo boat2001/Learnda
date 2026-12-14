@@ -172,7 +172,7 @@ export function ActivityPage({ step, doneSteps, onToggleStep }) {
   );
 }
 
-export function KgFinish({ stickers, total, words, homeConnection, nextLesson, onNext, backTo, backLabel, onRestart, children }) {
+export function KgFinish({ stickers, total, words, homeConnection, backTo, backLabel, onRestart, children }) {
   return (
     <section className="lp-page kg-finish">
       <Stamp label="WELL DONE" tone="green" />
@@ -190,13 +190,6 @@ export function KgFinish({ stickers, total, words, homeConnection, nextLesson, o
               <button key={w} type="button" className="kg-word" onClick={() => speak(w, { rate: 0.75 })}>{w}</button>
             ))}
           </div>
-        </div>
-      )}
-      {nextLesson && (
-        <div className="lp-next">
-          <p className="lp-next__kicker">Next time</p>
-          <h3>{nextLesson.title}</h3>
-          <button type="button" className="lp-btn lp-btn--go" onClick={onNext}>Play the next one</button>
         </div>
       )}
       {children}

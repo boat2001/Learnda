@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useEffect, useState } from 'react';
 import { FiEdit2, FiSave, FiX, FiPlus, FiTrash2, FiExternalLink } from 'react-icons/fi';
 import api from '../../../services/api';
@@ -136,7 +137,7 @@ export default function SocialLinksSection() {
     finally { setSaving(false); }
   };
 
-  if (loading) return <div className="adm-loading"><div className="adm-spinner" />Loading social accounts…</div>;
+  if (loading) return <LoadingBuddy label="Loading social accounts…" compact />;
 
   return (
     <>

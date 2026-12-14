@@ -611,7 +611,7 @@ export function CountUp({ to }) {
   return n;
 }
 
-export function FinishPage({ summary, nextLesson, onNext, backTo, backLabel, onRestart, children }) {
+export function FinishPage({ summary, nextLesson, backTo, backLabel, onRestart, children }) {
   const score = summary.checks ? summary.right / summary.checks : null;
   return (
     <section className="lp-page lp-finish">
@@ -631,14 +631,7 @@ export function FinishPage({ summary, nextLesson, onNext, backTo, backLabel, onR
         <p className="lp-finish__soft">{summary.missed} {summary.missed === 1 ? 'question is' : 'questions are'} worth another look. Do the lesson again any time.</p>
       )}
 
-      {nextLesson ? (
-        <div className="lp-next">
-          <p className="lp-next__kicker">Up next · Lesson {nextLesson.lesson_number}</p>
-          <h3>{nextLesson.title}</h3>
-          {nextLesson.description && <p>{nextLesson.description}</p>}
-          <button type="button" className="lp-btn lp-btn--go" onClick={onNext}>Keep going</button>
-        </div>
-      ) : (
+      {!nextLesson && (
         <p className="lp-finish__soft">That was the last lesson here. Brilliant work.</p>
       )}
       {children}

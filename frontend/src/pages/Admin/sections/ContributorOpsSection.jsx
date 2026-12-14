@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useState, useEffect, useCallback } from 'react';
 import {
   FiUsers, FiSend, FiCheck, FiX, FiClock, FiMessageSquare,
@@ -228,7 +229,7 @@ function PayoutsTab() {
       )}
 
       {loading ? (
-        <div className="adm-loading"><div className="adm-spinner" /> Loading payouts…</div>
+        <LoadingBuddy label="Loading payouts…" compact />
       ) : (
         <>
           <div className="adm-table-wrap">
@@ -418,7 +419,7 @@ export default function ContributorOpsSection() {
       </div>
 
       {loading ? (
-        <div className="adm-loading"><div className="adm-spinner" /> Loading…</div>
+        <LoadingBuddy label="Loading…" compact />
       ) : (
         <>
           {tab === 'contributors' && (

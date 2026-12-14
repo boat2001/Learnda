@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useState, useEffect } from 'react';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid,
@@ -85,10 +86,7 @@ export default function OverviewSection({ period }) {
 
   if (loading) {
     return (
-      <div className="adm-loading">
-        <div className="adm-spinner" />
-        Loading overview…
-      </div>
+      <LoadingBuddy label="Loading overview…" compact />
     );
   }
 

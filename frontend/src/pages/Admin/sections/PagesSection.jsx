@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { FiLayout } from 'react-icons/fi';
@@ -53,10 +54,7 @@ export default function PagesSection({ period }) {
 
   if (loading) {
     return (
-      <div className="adm-loading">
-        <div className="adm-spinner" />
-        Loading page metrics…
-      </div>
+      <LoadingBuddy label="Loading page metrics…" compact />
     );
   }
 

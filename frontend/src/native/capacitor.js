@@ -14,6 +14,9 @@ export async function initNativeShell() {
     if (canGoBack) window.history.back();
     else App.exitApp();
   });
+  App.addListener('appStateChange', ({ isActive }) => {
+    if (isActive) window.dispatchEvent(new Event('learnda:app-resumed'));
+  });
 
   try {
     const dark = document.documentElement.dataset.theme === 'dark'

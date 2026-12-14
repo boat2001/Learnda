@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useState, useEffect, useCallback } from 'react';
 import { FiBook, FiVideo, FiCheckSquare, FiPlay, FiUsers, FiSearch, FiCheck, FiX, FiClock, FiExternalLink, FiFile, FiFilm, FiFileText } from 'react-icons/fi';
 import AdminModal from '../components/AdminModal';
@@ -347,7 +348,7 @@ function PendingReviewTab() {
         </div>
 
         {loading ? (
-          <div className="adm-loading"><div className="adm-spinner" /> Loading submissions…</div>
+          <LoadingBuddy label="Loading submissions…" compact />
         ) : (
           <>
             <div className="adm-table-wrap">
@@ -573,7 +574,7 @@ export default function ContentSection({ period }) {
             </div>
 
             {loading ? (
-              <div className="adm-loading"><div className="adm-spinner" /> Loading content…</div>
+              <LoadingBuddy label="Loading content…" compact />
             ) : (
               <>
                 <div className="adm-table-wrap">

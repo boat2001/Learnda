@@ -10,6 +10,7 @@ import GuestClassGate from '../learn/GuestClassGate';
 import ClassTermModal from '../learn/ClassTermModal';
 import { readGuestClass, readGuestSchool, writeGuestClass, writeGuestTerm } from '../../utils/guestProgress';
 import ClassHeader from '../../components/learning/ClassHeader';
+import SubjectTile from '../../components/learning/SubjectTile';
 import { MdEditNote, MdFolderOpen } from 'react-icons/md';
 import { getCollection } from './collections';
 import { CATEGORY_EMOJI, CATEGORY_ICON, cardDetail, classSpan, duplicateKey, isForClass, subjectEmoji, subjectSlug, shortPublisher } from './cardText';
@@ -81,6 +82,10 @@ export default function ResourcesIndex({ mode = 'questions', exam: examPage = nu
   }, [enabled, classLevel, guestClass, user?.id, categoryFilter, examPage, attempt]);
 
   const subjects = useMemo(() => [...new Set(state.files.map((file) => file.course).filter(Boolean))].sort(), [state.files]);
+  const subjectItems = useMemo(() => subjects.map((name) => {
+    const file = state.files.find((item) => item.course === name);
+    return { name, slug: subjectSlug(file) };
+  }), [state.files, subjects]);
   const years = useMemo(() => [...new Set(state.files.map((file) => file.year).filter(Boolean))].sort((a, b) => Number(b) - Number(a)), [state.files]);
   const exams = useMemo(() => [...new Set(state.files.map((file) => file.exam_series).filter(Boolean))].sort(), [state.files]);
   const files = useMemo(() => state.files.filter((file) => (!subject || file.course === subject)
@@ -202,13 +207,29 @@ export default function ResourcesIndex({ mode = 'questions', exam: examPage = nu
       {tabs.map(([to, title, emoji, current]) => <Link key={to} to={to} className="res-tab" aria-current={current ? 'page' : undefined}><span aria-hidden="true">{emoji}</span>{title}</Link>)}
     </nav>}
 
+    {tlr && subjectItems.length > 0 && (
+      <div className="res-subjects" role="group" aria-label="Filter teaching resources by subject">
+        {subjectItems.map((item) => (
+          <SubjectTile
+            key={item.name}
+            subject={item}
+            mode="playful"
+            showProgress={false}
+            badge={subject === item.name ? 'Selected' : null}
+            selected={subject === item.name}
+            onSelect={() => { setSubject((current) => current === item.name ? '' : item.name); playUiSound('tab'); }}
+          />
+        ))}
+      </div>
+    )}
+
     <div className="res-find">
       <label className="res-search">
         <FiSearch aria-hidden="true" />
         <span className="visually-hidden">{isFiles ? 'Search files' : 'Search past questions'}</span>
         <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={isFiles ? 'Search files…' : 'Search papers…'} />
       </label>
-      <label className="res-pick res-pick--subject"><span className="visually-hidden">Subject</span><select value={subject} onChange={(event) => { setSubject(event.target.value); playUiSound('tab'); }}><option value="">🌈 All subjects</option>{subjects.map((name) => <option key={name} value={name}>{subjectEmoji(name)} {name}</option>)}</select></label>
+      {!tlr && <label className="res-pick res-pick--subject"><span className="visually-hidden">Subject</span><select value={subject} onChange={(event) => { setSubject(event.target.value); playUiSound('tab'); }}><option value="">🌈 All subjects</option>{subjects.map((name) => <option key={name} value={name}>{subjectEmoji(name)} {name}</option>)}</select></label>}
       <label className="res-pick"><span className="visually-hidden">Year</span><select value={year} onChange={(event) => setYear(event.target.value)}><option value="">📅 Any year</option>{years.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
       {!isFiles && !examPage && exams.length > 1 && <label className="res-pick"><span className="visually-hidden">Exam</span><select value={exam} onChange={(event) => setExam(event.target.value)}><option value="">🎓 Any exam</option>{exams.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>}
     </div>

@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useState, useEffect, useCallback } from 'react';
 import { FiUserPlus, FiSearch, FiCheck, FiX, FiClock, FiMessageSquare, FiSend } from 'react-icons/fi';
 import AdminModal from '../components/AdminModal';
@@ -296,7 +297,7 @@ export default function ApplicationsSection() {
         </div>
 
         {loading ? (
-          <div className="adm-loading"><div className="adm-spinner" /> Loading applications…</div>
+          <LoadingBuddy label="Loading applications…" compact />
         ) : (
           <>
             <div className="adm-table-wrap">

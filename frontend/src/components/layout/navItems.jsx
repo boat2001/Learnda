@@ -62,6 +62,7 @@ const ITEMS = {
   pastQuestions: { key: "past-questions", name: "Past Questions", shortName: "Past Qs", path: "/past-questions", icon: MdEditNote },
   progress: { key: "progress", name: "My progress", path: "/progress", icon: MdInsights, requiresAuth: true },
   settings: { key: "settings", name: "Settings", path: "/settings", icon: MdSettings },
+  offline: { key: 'offline', name: 'Offline school bag', path: '/offline', icon: MdFolderOpen },
   help: { key: "help", name: "Help", path: "/user-manual", icon: MdHelpOutline },
 };
 
@@ -74,7 +75,7 @@ const ITEMS_BY_BAND = {
   teacher: ["home", "lessons", "assessment", "tlrs", "files", "pastQuestions"],
 };
 /** Always under More, on every screen. */
-const ALWAYS_MORE = ["settings", "help"];
+const ALWAYS_MORE = ["offline", "settings", "help"];
 /** Slots on the phone's bottom bar before More. */
 export const BAR_SLOTS = 4;
 

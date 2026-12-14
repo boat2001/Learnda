@@ -42,10 +42,47 @@ function draftLessonPreview() {
   };
 }
 
+function offlineLearningAssets() {
+  return {
+    name: 'learnda-offline-learning-assets',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      const files = new Set();
+      const visit = (name, dynamic = true) => {
+        if (files.has(name)) return;
+        files.add(name);
+        const chunk = bundle[name];
+        if (chunk?.type !== 'chunk') return;
+        for (const file of chunk.imports) visit(file, dynamic);
+        if (dynamic) for (const file of chunk.dynamicImports) visit(file);
+        for (const file of chunk.viteMetadata?.importedCss || []) files.add(file);
+      };
+      for (const [name, chunk] of Object.entries(bundle)) {
+        if (chunk.type === 'chunk' && chunk.isEntry) visit(name, false);
+        if (chunk.type === 'chunk' && /(?:LessonPlayer|PracticeSession|OfflineLibrary)\.jsx$/.test(chunk.facadeModuleId || '')) visit(name);
+        if (/\.woff2$/.test(name)) files.add(name);
+      }
+      const assets = [...files].filter((name) => bundle[name]).map((name) => ({ url: `/${name}`, bytes: Buffer.byteLength(bundle[name].type === 'chunk' ? bundle[name].code : bundle[name].source) }));
+      const illustrations = fileURLToPath(new URL('./public/lesson-images', import.meta.url));
+      const addDiagrams = (directory) => {
+        if (!fs.existsSync(directory)) return;
+        for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+          const file = path.join(directory, entry.name);
+          if (entry.isDirectory()) addDiagrams(file);
+          else if (/\.svg$/.test(entry.name)) assets.push({ url: `/lesson-images/${path.relative(illustrations, file).replaceAll('\\', '/')}`, bytes: fs.statSync(file).size });
+        }
+      };
+      addDiagrams(illustrations);
+      this.emitFile({ type: 'asset', fileName: 'offline-assets.json', source: JSON.stringify({ assets }) });
+    },
+  };
+}
+
 
 export default defineConfig(({ command }) => ({
   plugins: [
     react(),
+    offlineLearningAssets(),
     draftLessonPreview(),
     // Run `ANALYZE=true npm run build` to open a bundle treemap after build
     process.env.ANALYZE && visualizer({ open: true, gzipSize: true, brotliSize: true, filename: 'dist/bundle-stats.html' }),

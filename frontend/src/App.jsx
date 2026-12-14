@@ -22,6 +22,8 @@ import GuestProgressHost from './components/growth/GuestProgressHost';
 import NotificationAlert from './components/common/NotificationAlert';
 import WelcomeToast from './components/auth/WelcomeToast';
 import NetworkBanner from './components/common/NetworkBanner';
+import OfflineSyncHost from './components/growth/OfflineSyncHost';
+import { dataSaverEnabled } from './services/offlineStore';
 import ConfirmModal from './components/common/ConfirmModal';
 import { useAuth } from './hooks/useAuth';
 import { useAuthStore } from './store/authStore';
@@ -109,12 +111,13 @@ const AdminDashboard = lazy(() => import('./pages/Admin'));
 const ContentReview = lazy(() => import('./pages/Admin/ContentReview'));
 const AdminAnalytics = lazy(() => import('./pages/Admin/Analytics'));
 const Progress = lazy(() => import('./pages/Progress'));
+const OfflineLibrary = lazy(() => import('./pages/OfflineLibrary'));
 const NotificationsPage = lazy(() => import('./pages/Notifications'));
 
 function PagePrefetch() {
   useEffect(() => {
     const warm = (event) => {
-      if (navigator.connection?.saveData || navigator.onLine === false) return;
+      if (dataSaverEnabled() || navigator.onLine === false) return;
       const link = event.target.closest?.('a[href]');
       if (!link) return;
       const url = new URL(link.href, window.location.href);
@@ -437,6 +440,7 @@ function App() {
               <NotificationAlert />
               <WelcomeToast />
               <NetworkBanner />
+              <OfflineSyncHost />
               <FullscreenAuthModalHost />
               <AcademicStateNoticeHost />
               <RouteTree />
@@ -604,6 +608,7 @@ function RouteTree() {
                     <Route path="teach/assessment" element={<TeacherRoute><TeacherAssessment /></TeacherRoute>} />
                     <Route path="teach/tlrs" element={<TeacherRoute><TeacherTlrs /></TeacherRoute>} />
                     <Route path="teach" element={<Navigate to="/teach/lessons" replace />} />
+                    <Route path="offline" element={<OfflineLibrary />} />
                     {/* Games: KG1–B3's gentle play corner, in place of the Arena. */}
                     <Route path="games" element={<RequireAcademicProfile allowGuests><Games /></RequireAcademicProfile>} />
                     {/* BECE (JHS) and WASSCE (SHS): that exam's papers for the whole level. */}

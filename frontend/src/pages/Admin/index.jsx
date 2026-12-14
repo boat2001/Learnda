@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../components/common/LoadingBuddy';
 import { lazy, Suspense, useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
@@ -214,7 +215,7 @@ export default function AdminDashboard() {
   }
 
   if (adminProfileLoading) {
-    return <div className="adm"><div className="adm-loading"><div className="adm-spinner" /> Loading admin access...</div></div>;
+    return <div className="adm"><LoadingBuddy label="Loading admin access..." compact /></div>;
   }
 
   if (!availableNav.length) {

@@ -13,6 +13,8 @@
   animation: net-banner-in 260ms ease-out both;
 }
 .net-banner--offline { background: var(--ink, #1f2937); color: #fff; }
+.net-banner--online { background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
+.net-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .net-banner--back { background: var(--brand-green, #16a34a); color: #fff; }
 @keyframes net-banner-in {
   from { opacity: 0; transform: translate(-50%, 0.75rem); }

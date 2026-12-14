@@ -2,7 +2,6 @@ import { Suspense, useState, useRef, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
-import AdminInterfaceSwitcher from './AdminInterfaceSwitcher';
 import BottomNav from "./BottomNav";
 import ClassPrompt from "./ClassPrompt";
 import Footer from "./Footer";
@@ -210,7 +209,6 @@ export default function Layout() {
           className={`app-content ${sidebarOpen ? "sidebar-open" : "sidebar-collapsed"} ${isMobile ? "has-bottom-nav" : ""}`}
         >
           <PwaInstallBanner />
-          <AdminInterfaceSwitcher />
           {showGlobalProfileBanner && <ProfileCompletionBanner />}
           <div className="content-wrapper">
             {/* Grows to fill the screen, so the footer always sits at the

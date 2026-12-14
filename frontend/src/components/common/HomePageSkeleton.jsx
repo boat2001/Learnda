@@ -1,8 +1,10 @@
 import './HomePageSkeleton.css';
+import LoadingBuddy from './LoadingBuddy';
 
 function GuestHomeSkeleton() {
   return (
     <div className="home-skel home-skel-guest" aria-busy="true" aria-live="polite">
+      <LoadingBuddy label="Welcome! Learnda Bee is getting things ready" />
       <section className="home-skel-hero">
         <div className="home-skel-hero-copy">
           <span className="home-skel-pill shimmer-block" />
@@ -47,6 +49,7 @@ function GuestHomeSkeleton() {
 function AuthenticatedHomeSkeleton() {
   return (
     <div className="home-skel home-skel-auth" aria-busy="true" aria-live="polite">
+      <LoadingBuddy label="Getting your learning adventure ready" />
       <section className="home-skel-greeting">
         <div className="home-skel-greeting-copy">
           <span className="home-skel-eyebrow shimmer-block" />

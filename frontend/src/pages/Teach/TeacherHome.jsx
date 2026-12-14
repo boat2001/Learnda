@@ -5,7 +5,7 @@ import { MdArrowForward } from 'react-icons/md';
 import api from '../../services/api';
 import usePageTitle from '../../hooks/usePageTitle';
 import { getClassLabel } from '../../constants/education';
-import { getSubjectVisual, subjectColorVars } from '../../constants/subjectVisuals';
+import SubjectTile from '../../components/learning/SubjectTile';
 import TeacherClassBar, { useTeacherClass } from './TeacherClassBar';
 import './Teach.css';
 
@@ -65,13 +65,17 @@ export default function TeacherHome({ user }) {
             <h2 id="teach-subjects">{mine.length ? 'Your subjects' : 'Subjects'} in {getClassLabel(classLevel)}</h2>
             <Link to="/teach/lessons" className="teach-block__more">All lessons <MdArrowForward aria-hidden="true" /></Link>
           </div>
-          <div className="teach-chips">
+          <div className="teach-grid">
             {shown.map((subject) => {
-              const { icon: Icon } = getSubjectVisual(subject.slug);
               return (
-                <Link key={subject.slug} to={`/learn/${encodeURIComponent(subject.slug)}?class=${encodeURIComponent(classLevel)}`} className="teach-chip" style={subjectColorVars(subject.slug)}>
-                  <Icon aria-hidden="true" /> {subject.name}
-                </Link>
+                <SubjectTile
+                  key={subject.slug}
+                  subject={subject}
+                  mode="playful"
+                  showProgress={false}
+                  badge={taught.includes(subject.slug) ? 'You teach this' : null}
+                  to={`/learn/${encodeURIComponent(subject.slug)}?class=${encodeURIComponent(classLevel)}`}
+                />
               );
             })}
           </div>

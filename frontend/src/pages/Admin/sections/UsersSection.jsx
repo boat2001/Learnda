@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useState, useEffect, useCallback } from 'react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
@@ -482,7 +483,7 @@ function UserManagementTable() {
       </div>
 
       {loading ? (
-        <div className="adm-loading"><div className="adm-spinner" /> Loading users…</div>
+        <LoadingBuddy label="Loading users…" compact />
       ) : (
         <>
           <div className="adm-table-wrap">
@@ -616,10 +617,7 @@ export default function UsersSection({ period }) {
 
   if (loading) {
     return (
-      <div className="adm-loading">
-        <div className="adm-spinner" />
-        Loading user analytics…
-      </div>
+      <LoadingBuddy label="Loading user analytics…" compact />
     );
   }
 

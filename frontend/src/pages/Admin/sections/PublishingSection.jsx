@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { useEffect, useMemo, useState } from 'react';
 import { FiBookOpen, FiEdit3, FiPlus, FiSave, FiTrash2, FiUsers } from 'react-icons/fi';
 import api from '../../../services/api';
@@ -285,7 +286,7 @@ export default function PublishingSection() {
   };
 
   if (loading) {
-    return <div className="adm-loading"><div className="adm-spinner" /> Loading publishing workspace...</div>;
+    return <LoadingBuddy label="Loading publishing workspace..." compact />;
   }
 
   return (

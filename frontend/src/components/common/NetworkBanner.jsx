@@ -2,6 +2,8 @@
 // same way on the app, the installed app and the website.
 import { useEffect, useRef, useState } from 'react';
 import { isOnline, watchNetwork, haptic } from '../../platform';
+import { Link } from 'react-router-dom';
+import { pendingLearning, OFFLINE_EVENT } from '../../services/offlineStore';
 import './NetworkBanner.css';
 
 const BACK_MS = 2600;
@@ -9,6 +11,18 @@ const BACK_MS = 2600;
 export default function NetworkBanner() {
   const [state, setState] = useState('online'); // online | offline | back
   const wasOffline = useRef(false);
+  const [pending, setPending] = useState(0);
+  const [storageError, setStorageError] = useState('');
+
+  useEffect(() => {
+    let live = true;
+    const load = () => pendingLearning().then((events) => { if (live) setPending(events.length); }).catch(() => undefined);
+    void load();
+    window.addEventListener(OFFLINE_EVENT, load);
+    const showError = (event) => setStorageError(event.detail?.message || 'Could not save learning on this device.');
+    window.addEventListener('learnda:offline-error', showError);
+    return () => { live = false; window.removeEventListener(OFFLINE_EVENT, load); window.removeEventListener('learnda:offline-error', showError); };
+  }, []);
 
   useEffect(() => {
     let timer;
@@ -31,12 +45,12 @@ export default function NetworkBanner() {
     return () => { stop(); clearTimeout(timer); };
   }, []);
 
-  if (state === 'online') return null;
+  if (state === 'online' && !pending && !storageError) return null;
   return (
     <div className={`net-banner net-banner--${state}`} role="status" aria-live="polite">
-      {state === 'offline'
-        ? <>📡 You’re offline. Pages you opened still work; we’ll catch up when you’re back.</>
-        : <>✅ Back online</>}
+      {storageError || (state === 'offline'
+        ? <>📡 You’re offline. Open your <Link to="/offline">saved lessons</Link>.{pending > 0 ? ` ${pending} updates saved on this device.` : ''}</>
+        : pending ? <><Link to="/offline">{pending} learning updates waiting to sync</Link></> : <>✅ Back online</>)}
     </div>
   );
 }

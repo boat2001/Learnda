@@ -7,6 +7,7 @@ import {
 } from '../../utils/onboarding';
 import FormModal from '../common/FormModal';
 import GuestGateModal from './GuestGateModal';
+import LoadingBuddy from '../common/LoadingBuddy';
 import ClassPlacementPrompt from '../../pages/learn/ClassPlacementPrompt';
 
 export default function ProtectedRoute({
@@ -25,8 +26,7 @@ export default function ProtectedRoute({
   if (loading) {
     return (
       <div className="app-loading">
-        <div className="loading-spinner"></div>
-        <p>Loading Learnda...</p>
+        <LoadingBuddy label="Opening your learning space" />
       </div>
     );
   }

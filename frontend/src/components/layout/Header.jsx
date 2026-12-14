@@ -29,6 +29,7 @@ import {
   FiShield,
 } from "react-icons/fi";
 import { useAuth } from "../../hooks/useAuth";
+import AdminInterfaceSwitcher from './AdminInterfaceSwitcher';
 import { useAnalytics } from "../../hooks/useAnalytics";
 import api from "../../services/api";
 import contentService from "../../services/contentService";
@@ -1348,6 +1349,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                           </button>
                         );
                       })}
+                      <AdminInterfaceSwitcher onChoose={() => setShowAccountMenu(false)} />
                       {user.role === 'admin' && (
                         <button
                           type="button"

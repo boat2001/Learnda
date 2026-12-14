@@ -17,6 +17,10 @@
   border: 2px solid var(--line);
   box-shadow: 0 4px 0 var(--line);
   color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
 }
 
@@ -27,6 +31,8 @@
 }
 
 .subject-tile__link:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+.subject-tile__link:focus-visible { outline: 3px solid var(--subject); outline-offset: 3px; }
+.subject-tile.is-selected .subject-tile__link { outline: 2px solid var(--subject); outline-offset: 2px; }
 
 .subject-tile__art {
   flex: none;

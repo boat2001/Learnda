@@ -1,42 +1,80 @@
 /* Teacher pages: calm and clear, in the app's card style. */
 .teach-page { display: grid; gap: var(--space-5); min-width: 0; }
 
-/* Header: title and the class chips */
-.tc-head { display: grid; gap: var(--space-3); }
-.tc-head__title { display: flex; align-items: center; gap: var(--space-3); }
+/* Compact teacher heading; the class switcher sits below it. */
+.tc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid color-mix(in srgb, var(--brand-amber) 35%, transparent);
+  border-radius: var(--radius-xl);
+  background: var(--tint-amber);
+}
+.tc-head__title { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.tc-head__title > div { min-width: 0; }
 .tc-head__emoji {
   display: grid;
   place-items: center;
   flex: none;
   width: 3.25rem;
   height: 3.25rem;
-  border-radius: 1rem;
-  background: var(--tint-amber);
-  box-shadow: 0 4px 0 var(--brand-amber);
-  font-size: 1.7rem;
+  border-radius: var(--radius-md);
+  background: var(--brand-amber);
+  color: var(--brand-navy);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-amber) 60%, #000);
+  font-size: 1.9rem;
 }
-.tc-head h1 { margin: 0; font-family: var(--font-family-heading); font-size: clamp(1.45rem, 3.5vw, 1.9rem); }
-.tc-head p { margin: 2px 0 0; color: var(--ink-soft); font-weight: 600; }
-.tc-classes { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-.tc-classes::-webkit-scrollbar { display: none; }
-.tc-class {
+.tc-head h1 { margin: 0; font-family: var(--font-family-heading); font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.1; }
+.tc-head p { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; }
+.tc-class-control {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  flex: none;
-  min-height: 40px;
-  padding: 0 1rem;
-  border: 2px solid var(--line);
-  border-radius: 999px;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.tc-class-control__picker { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tc-class-control__picker > span,
+.tc-class-control__current { color: var(--ink-soft); font-size: 0.82rem; font-weight: 800; }
+.tc-class-control__picker select {
+  min-height: 2.2rem;
+  max-width: min(15rem, 55vw);
+  padding: 0 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+.tc-class-control__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.2rem;
+  padding: 0 0.65rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.82rem;
   font-weight: 800;
   cursor: pointer;
 }
-.tc-class.is-on { border-color: var(--brand-blue); background: var(--brand-blue); color: #fff; box-shadow: 0 3px 0 #1a4594; }
-.tc-class--edit { border-style: dashed; color: var(--ink-soft); }
-.tc-class:disabled { cursor: progress; }
+.tc-class-control__edit:hover { color: var(--ink); background: var(--tint-amber); }
+.tc-class-control__edit:focus-visible,
+.tc-class-control__picker select:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+.tc-class-control__picker select:disabled { cursor: progress; opacity: 0.7; }
 .tc-error { margin: 0; color: var(--color-error, #c62828); font-weight: 700; }
 
 /* Home: the three places */
@@ -69,44 +107,10 @@
 .teach-block__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
 .teach-block__head h2 { margin: 0; font-size: 1.3rem; }
 .teach-block__more { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; white-space: nowrap; }
-.teach-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.teach-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 2px solid var(--subject, var(--line));
-  border-radius: 999px;
-  background: var(--subject-tint, var(--surface));
-  color: var(--subject-ink, var(--ink));
-  font-weight: 800;
-  text-decoration: none;
-}
-
 /* Lessons: subject tiles */
 .teach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--space-4); }
 
 /* Assessment */
-.teach-subjects { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-.teach-subjects::-webkit-scrollbar { display: none; }
-.teach-subject {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex: none;
-  min-height: 40px;
-  padding: 0 0.95rem;
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-}
-.teach-subject.is-on { border-color: var(--brand-navy); background: var(--tint-blue); box-shadow: 0 3px 0 var(--brand-navy); }
-
 .teach-tabs { display: flex; gap: 0.3rem; padding: 0.3rem; border-radius: 999px; background: var(--surface-sunken); overflow-x: auto; scrollbar-width: none; justify-self: start; max-width: 100%; }
 .teach-tabs::-webkit-scrollbar { display: none; }
 .teach-tab {
@@ -162,8 +166,17 @@
   .teach-places { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .teach-place { padding: var(--space-4); grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); align-items: center; }
   .teach-place__emoji { grid-row: span 2; font-size: 1.9rem; }
+  .teach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .teach-set__actions { width: 100%; }
   .teach-set__actions .btn { flex: 1; }
+}
+
+@media (max-width: 480px) {
+  .tc-head { padding: var(--space-3); }
+  .tc-head__emoji { width: 2.8rem; height: 2.8rem; font-size: 1.65rem; }
+  .tc-class-control { width: 100%; justify-content: space-between; }
+  .tc-class-control__picker { min-width: 0; }
+  .tc-class-control__picker select { max-width: 42vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {

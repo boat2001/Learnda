@@ -1155,7 +1155,8 @@
   /* The menu stays a card at the right, under its button, not a full-width sheet. */
   .lp-pop__panel--menu { left: auto; right: .75rem; width: min(17.5rem, calc(100vw - 1.5rem)); }
   .lp-icon { width: 2.3rem; height: 2.3rem; font-size: 1.3rem; }
-  .lp-stage { padding: 1.3rem 1.1rem calc(var(--bar-space, var(--bar-h)) + 1.3rem); }
+  .lp-stage { justify-content: flex-start; padding: 1.3rem 1.1rem calc(var(--bar-space, var(--bar-h)) + 1.3rem); }
+  .lp-stage.lp-page { align-content: start; }
   .lp-cover__plan { grid-template-columns: 1fr 1fr; }
   .lp-cover__plan li:nth-child(odd) { border-left: 0; }
   .lp-cover__plan li:nth-child(n + 3) { border-top: 2px dashed var(--line); }
@@ -1169,7 +1170,7 @@
   .lp-bar__feedback:empty { display: none; }
   .lp-bar__inner:has(> .lp-bar__feedback:empty) { grid-template-areas: "start end"; }
   .lp-bar__end { gap: .6rem; min-width: 0; }
-  .lp-bar__end > .lp-btn { flex: 1; min-width: 0; }
+  .lp-bar__end > .lp-btn { flex: 1; min-width: 0; padding-inline: clamp(.5rem, 3vw, 1.6rem); font-size: clamp(.85rem, 4vw, 1.2rem); white-space: nowrap; }
   .lp-icon--back { width: 3rem; height: 3rem; }
   .lp-bar__listen { min-height: 3rem; padding-inline: .8rem; }
   .lp-verdict strong { font-size: 1.25rem; }
@@ -1282,3 +1283,10 @@
 /* Leave room below the sticky lesson header before the reading starts. */
 .lp-top { margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
 .lp-heading { margin-bottom: 1.25rem; }
+.lp-bar__next-copy { flex: 1; min-width: 0; display: grid; gap: .2rem; }
+.lp-bar__next-copy > span { font-size: .78rem; font-weight: 800; color: var(--ink-soft); }
+.lp-bar__next-copy > strong { font-size: .95rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-bar--finish .lp-bar__inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "next action"; }
+.lp-bar--finish .lp-bar__next-copy { grid-area: next; }
+.lp-bar--finish .lp-btn { grid-area: action; flex: 0 1 auto; min-width: 0; font-size: 1.05rem; text-align: center; }
+@media (max-width: 600px) { .lp-bar--finish .lp-bar__inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "next" "action"; gap: .65rem; } .lp-bar--finish .lp-btn { width: 100%; min-height: 3rem; } }

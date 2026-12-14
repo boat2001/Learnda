@@ -15,6 +15,9 @@ import { useContent } from '../../../hooks/useContent';
 import { useGamification } from '../../../hooks/useGamification';
 import usePageTitle from '../../../hooks/usePageTitle';
 import api from '../../../services/api';
+import { offlineOwner } from '../../../services/offlineStore';
+import SaveOfflineButton from '../../../components/common/SaveOfflineButton';
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { getClassLabel } from '../../../constants/education';
 import { recordGuestCompletion } from '../../../utils/guestProgress';
 import { recordLastActivity, ACTIVITY_TYPES } from '../../../utils/lastActivity';
@@ -35,7 +38,7 @@ import { FunCorner, FunMenuItems, useFunExtras } from './FunExtras';
 import './LessonPlayer.css';
 import './LessonLevels.css';
 
-const SAVE_KEY = (id) => `learnda:lesson-player:${id}`;
+const SAVE_KEY = (id) => `learnda:lesson-player:${offlineOwner()}:${id}`;
 const readSaved = (id) => { try { return JSON.parse(localStorage.getItem(SAVE_KEY(id)) || 'null'); } catch { return null; } };
 const writeSaved = (id, value) => { try { localStorage.setItem(SAVE_KEY(id), JSON.stringify(value)); } catch { /* storage full or blocked */ } };
 const clearSaved = (id) => { try { localStorage.removeItem(SAVE_KEY(id)); } catch { /* ignore */ } };
@@ -71,7 +74,7 @@ export default function LessonPlayer() {
   const draftPreview = import.meta.env.DEV && String(lessonId || '').startsWith('draft-');
   const getContentById = draftPreview ? loadDraftLesson : content.getContentById;
   const { trackEngagement } = content;
-  const { addXp, xp: totalXp } = useGamification();
+  const { xp: totalXp } = useGamification();
 
   const [lesson, setLesson] = useState(null);
   const [status, setStatus] = useState('loading'); // loading | ready | missing | error
@@ -168,7 +171,7 @@ export default function LessonPlayer() {
       })
       .catch(() => live && setStatus('error'));
     return () => { live = false; stopSpeaking(); };
-  }, [getContentById, lessonId]);
+  }, [getContentById, lessonId, user?.id]);
 
   const level = useMemo(() => (lesson ? lessonLevel(lesson) : 'jhs'), [lesson]);
   const steps = useMemo(() => (lesson ? buildLessonSteps(lesson) : []), [lesson]);
@@ -307,13 +310,12 @@ export default function LessonPlayer() {
         progress_percentage: 100,
         metadata: { completed: true, lesson_progress: true, player: 'lesson-player.v1', completion_summary: result },
       });
-      // XP only the first time, so replaying a lesson is not a way to farm it.
-      if (xp > 0) await addXp(xp, `lesson:${lessonId}`);
+      // The completion and its stars are committed together by the server.
       window.dispatchEvent(new CustomEvent('learnda:learning-progress-updated', { detail: { lessonId, contentId: lessonId, progressPercentage: 100, completed: true } }));
     } catch {
       // Completion is best effort; the learner still sees their result.
     }
-  }, [addXp, celebrate, completedBefore, draftPreview, lesson?.title, lessonId, level, results, steps, trackEngagement, user]);
+  }, [celebrate, completedBefore, draftPreview, lesson?.title, lessonId, level, results, steps, trackEngagement, user]);
 
   // ---- moving ----
   const goTo = useCallback((next) => {
@@ -392,7 +394,7 @@ export default function LessonPlayer() {
   if (status === 'loading') {
     return (
       <div className="lp lp--loading" aria-busy="true">
-        <div className="lp-stage"><div className="lp-skeleton" /><div className="lp-skeleton lp-skeleton--short" /><div className="lp-skeleton" /></div>
+        <div className="lp-stage"><LoadingBuddy label="Opening your lesson" /><div className="lp-skeleton" /><div className="lp-skeleton lp-skeleton--short" /><div className="lp-skeleton" /></div>
       </div>
     );
   }
@@ -460,6 +462,7 @@ export default function LessonPlayer() {
   // tablets and phones (CSS shows one copy or the other).
   const settingButtons = (
     <>
+      <SaveOfflineButton content={lesson} id={lessonId} />
       <button type="button" className="lp-hud lp-hud--icon" aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Turn sound off' : 'Turn sound on'} onClick={toggleSound}>{soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}</button>
       <button type="button" className="lp-hud lp-hud--icon" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>{theme === 'dark' ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</button>
     </>
@@ -574,7 +577,7 @@ export default function LessonPlayer() {
             {step.kind === 'words' && <WordsPage terms={step.terms} onComplete={() => setPageDone(true)} />}
             {step.kind === 'recap' && <RecapPage points={step.points} onComplete={() => setPageDone(true)} />}
             {step.kind === 'finish' && summary && (
-              <FinishPage summary={summary} nextLesson={nextLesson} onNext={() => navigate(`/learn/lesson/${nextLesson.id}`)}
+              <FinishPage summary={summary} nextLesson={nextLesson}
                 backTo={backTo} backLabel={backLabel} onRestart={restart}>
                 <FunCorner contentId={lessonId} engagement={lesson.user_engagement} level={level} extras={extras} kind="lesson" />
               </FinishPage>
@@ -592,8 +595,8 @@ export default function LessonPlayer() {
                 })} />
             )}
             {step.kind === 'kg-finish' && (
-              <KgFinish stickers={activities.length} total={activities.length} words={step.words} homeConnection={step.homeConnection} nextLesson={nextLesson}
-                onNext={() => navigate(`/learn/lesson/${nextLesson.id}`)} backTo={backTo} backLabel={backLabel} onRestart={restart}>
+              <KgFinish stickers={activities.length} total={activities.length} words={step.words} homeConnection={step.homeConnection}
+                backTo={backTo} backLabel={backLabel} onRestart={restart}>
                 <FunCorner contentId={lessonId} engagement={lesson.user_engagement} level={level} extras={extras} kind="lesson" />
               </KgFinish>
             )}
@@ -630,6 +633,19 @@ export default function LessonPlayer() {
                 {primaryLabel}
               </button>
             </div>
+          </div>
+        </footer>
+      )}
+      {isEnd && !planOpen && (
+        <footer ref={barRef} className="lp-bar lp-bar--finish">
+          <div className="lp-bar__inner">
+            <div className="lp-bar__next-copy">
+              <span>{nextLesson ? 'Up next' : 'Brilliant work!'}</span>
+              <strong>{nextLesson?.title || 'You finished the last lesson here.'}</strong>
+            </div>
+            <button type="button" className="lp-btn lp-btn--go" onClick={() => { stopSpeaking(); navigate(nextLesson ? `/learn/lesson/${nextLesson.id}` : backTo); }}>
+              {nextLesson ? `Continue to Lesson ${nextLesson.lesson_number || Number(lessonNumber || 0) + 1}` : 'Back to lessons'}
+            </button>
           </div>
         </footer>
       )}

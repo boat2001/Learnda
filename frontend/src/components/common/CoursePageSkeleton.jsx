@@ -1,4 +1,5 @@
 import './CoursePageSkeleton.css';
+import LoadingBuddy from './LoadingBuddy';
 
 const heroCoveredItems = Array.from({ length: 3 }, (_, index) => index);
 const lessonCards = Array.from({ length: 4 }, (_, index) => index);
@@ -7,6 +8,7 @@ const linkCards = Array.from({ length: 2 }, (_, index) => index);
 export default function CoursePageSkeleton() {
   return (
     <div className="course-page-skeleton course-detail-page" aria-busy="true" aria-live="polite">
+      <LoadingBuddy label="Packing your lessons" />
       <div className="course-page-skeleton-breadcrumb" aria-hidden="true">
         <span className="course-page-skeleton-block course-page-skeleton-breadcrumb-chip" />
         <span className="course-page-skeleton-breadcrumb-separator" />

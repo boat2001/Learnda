@@ -1,5 +1,6 @@
 
 import { getGoogleOAuthRedirectUri } from "./googleIdentityService";
+import { offlineOwner, cacheableOfflineRead, readOfflineResponse, cacheOfflineResponse, makeLearningEvent, queueLearningEvent, deleteOfflineRecord, dataSaverEnabled, applyLocalLearning, writeOfflineRecord, notifyOffline } from './offlineStore';
 
 const normalizeBaseUrl = (value) => String(value || '').trim().replace(/\/+$/, '');
 
@@ -124,6 +125,7 @@ class ApiService {
 
   // Warm the cache for a GET endpoint without blocking the caller.
   prefetch(endpoint, cacheTtlMs = 60000) {
+    if (typeof dataSaverEnabled === 'function' && dataSaverEnabled()) return;
     const cacheKey = this.getCacheKey(endpoint, 'GET', 'json');
     const cached = this.getCachedResponse(cacheKey, false);
     if (cached !== null) return; // already fresh
@@ -226,6 +228,14 @@ class ApiService {
     const requestToken = this.token;
     const requestCacheVersion = this.cacheVersion;
     const requestMethod = String(requestOptions.method || 'GET').toUpperCase();
+    if (endpoint.startsWith('/analytics/') && typeof dataSaverEnabled === 'function' && dataSaverEnabled()) return { success: true, skipped: true };
+    const offlineScope = typeof offlineOwner === 'function' ? offlineOwner() : null;
+    const durableRead = requestMethod === 'GET' && typeof cacheableOfflineRead === 'function' && cacheableOfflineRead(endpoint);
+    if (durableRead && typeof navigator !== 'undefined' && navigator.onLine === false) {
+      const saved = await readOfflineResponse(offlineScope, endpoint);
+      if (saved) return saved;
+      throw Object.assign(new Error('This lesson is not saved yet. Connect once to download it.'), { offline: true });
+    }
     const canUseCache =
       requestMethod === 'GET' &&
       responseType === 'json' &&
@@ -239,7 +249,7 @@ class ApiService {
       if (hit !== null) {
         if (!hit.stale) return hit.value;
         // Stale-while-revalidate: return stale data immediately, refresh in background
-        this.request(endpoint, { ...options, staleWhileRevalidate: false, bypassCache: true, _retry: false })
+        if (!(typeof navigator !== 'undefined' && navigator.onLine === false) && !(typeof dataSaverEnabled === 'function' && dataSaverEnabled())) this.request(endpoint, { ...options, staleWhileRevalidate: false, bypassCache: true, _retry: false })
           .catch(() => {});
         return hit.value;
       }
@@ -270,6 +280,13 @@ class ApiService {
       delete config.headers['Content-Type'];
     }
 
+    let requestTimeout;
+    let timedOut = false;
+    if (!config.signal && typeof AbortController !== 'undefined' && (durableRead || endpoint.endsWith('/learning-progress'))) {
+      const controller = new AbortController();
+      config.signal = controller.signal;
+      requestTimeout = setTimeout(() => { timedOut = true; controller.abort(); }, 15000);
+    }
     try {
       const response = await fetch(url, config);
       let data;
@@ -374,9 +391,16 @@ class ApiService {
       if (cacheKey && requestToken === this.token && requestCacheVersion === this.cacheVersion) {
         this.setCachedResponse(cacheKey, data, cacheTtlMs);
       }
+      if (durableRead && offlineScope === offlineOwner() && requestToken === this.token) {
+        void cacheOfflineResponse(offlineScope, endpoint, data).catch(() => undefined);
+      }
 
       return data;
     } catch (error) {
+      if (durableRead && (!error.status || error.status >= 500) && (error.name !== 'AbortError' || timedOut) && offlineScope === offlineOwner() && requestToken === this.token) {
+        const saved = await readOfflineResponse(offlineScope, endpoint);
+        if (saved) return saved;
+      }
       // Only reuse opted-in reads on temporary failures; permissions and writes stay live.
       if (cacheKey && requestToken === this.token && requestCacheVersion === this.cacheVersion &&
           error.name !== 'AbortError' && (!error.status || error.status >= 500)) {
@@ -390,6 +414,38 @@ class ApiService {
         return null;
       }
       throw error;
+    } finally {
+      if (requestTimeout) clearTimeout(requestTimeout);
+    }
+  }
+
+  async learningWrite(contentId, payload) {
+    const owner = offlineOwner();
+    if (!this.token || owner === 'guest') throw Object.assign(new Error('Sign in to save your progress.'), { status: 401 });
+    const endpoint = `/content/${contentId}/learning-progress`;
+    const event = makeLearningEvent(owner, endpoint, payload);
+    event.payload = { ...payload, offline_event_id: event.key.slice(6), occurred_at: new Date().toISOString() };
+    // Save before sending: a lost acknowledgement cannot lose or double-count learning.
+    try { await queueLearningEvent(event); }
+    catch (error) {
+      window.dispatchEvent(new CustomEvent('learnda:offline-error', { detail: { message: 'Could not save your work on this device. Free some storage and keep this screen open.' } }));
+      throw error;
+    }
+    await applyLocalLearning(owner, contentId, payload).catch(() => undefined);
+    if (navigator.onLine === false) return { success: true, pending_sync: true };
+    try {
+      const response = await this.request(endpoint, { method: 'POST', body: JSON.stringify(event.payload) });
+      await deleteOfflineRecord(event.key);
+      return response;
+    } catch (error) {
+      if (error.status && error.status < 500 && error.status !== 429) {
+        if (error.status !== 401) {
+          await writeOfflineRecord({ ...event, blocked: true, error: 'This update needs attention before it can sync.' });
+          notifyOffline();
+        }
+        throw error;
+      }
+      return { success: true, pending_sync: true };
     }
   }
 
@@ -636,10 +692,7 @@ class ApiService {
 
 
 
-      return this.request(`/content/${contentId}/complete`, {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      }).then((response) => {
+      return this.learningWrite(contentId, { ...payload, action: 'complete' }).then((response) => {
         this.invalidateCache(['/content/', '/courses/current', '/courses/', '/pls', '/subjects']);
         return response;
       });
@@ -663,6 +716,7 @@ class ApiService {
 
 
 
+      if (payload.metadata?.lesson_progress || payload.metadata?.lesson_state) return this.learningWrite(contentId, { ...payload, action: 'progress' });
       return this.request(`/content/${contentId}/track-view`, {
         method: 'POST',
         body: JSON.stringify(payload),

@@ -80,6 +80,12 @@ export const GamificationProvider = ({ children }) => {
     }
   }, [user]);
 
+  useEffect(() => {
+    const refresh = () => { if (navigator.onLine !== false && user?.id) void refreshProgress(); };
+    window.addEventListener('learnda:learning-progress-updated', refresh);
+    return () => window.removeEventListener('learnda:learning-progress-updated', refresh);
+  }, [refreshProgress, user?.id]);
+
   const refreshBadges = useCallback(async () => {
     if (!user) return;
     setLoading(true);

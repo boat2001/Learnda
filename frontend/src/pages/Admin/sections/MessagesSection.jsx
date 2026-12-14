@@ -1,3 +1,4 @@
+import LoadingBuddy from '../../../components/common/LoadingBuddy';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import {
   FiAlertCircle,
@@ -150,7 +151,7 @@ export default function MessagesSection({ period }) {
         </div>
 
         {loading ? (
-          <div className="adm-loading"><div className="adm-spinner" /> Loading messages...</div>
+          <LoadingBuddy label="Loading messages..." compact />
         ) : (
           <>
             <div className="adm-table-wrap">
