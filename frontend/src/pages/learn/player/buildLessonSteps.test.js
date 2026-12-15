@@ -44,19 +44,37 @@ test('KG teaches through its story and activities without scored checks', () => 
   assert.equal(steps[0].story, 'Meet Esi.');
   assert.deepEqual(steps[0].teaching, ['Seeds can grow.']);
   assert.equal(steps.at(-1).homeConnection, 'Look at a plant.');
-  assert.equal(steps[0].illustration, null);
+  assert.deepEqual(steps[0].pictures, []);
+  assert.deepEqual(steps.at(-1).credits, []);
 });
 
-test('KG story and activity pictures reach their pages', () => {
+test('a school page stacks its drawing then its photos, and the finish page lists photo credits', () => {
+  const drawing = { image_url: '/drawing.svg', alt: 'Drawing' };
+  const photo = { image_url: '/castle.webp', alt: 'Castle', credit: '“Castle” by A, CC BY 2.0', credit_url: 'https://flickr.com/x', license_url: 'https://cc/by' };
+  const withPhotos = { ...lesson, lesson_document: { chunks: [
+    { id: 'c0', heading: 'Forts', paragraphs: [{ body_html: '<p>Forts.</p>' }], illustration: drawing, illustrations: [photo] },
+    { id: 'c1', heading: 'Castles', paragraphs: [{ body_html: '<p>Castles.</p>' }], illustrations: [photo] },
+  ] } };
+  const steps = buildLessonSteps(withPhotos);
+  const reads = steps.filter((s) => s.kind === 'read');
+  assert.deepEqual(reads[0].pictures, [drawing, photo]);
+  assert.deepEqual(reads[1].pictures, [photo]);
+  assert.deepEqual(steps.at(-1).credits, [{ credit: photo.credit, creditUrl: photo.credit_url, licenseUrl: photo.license_url }]);
+});
+
+test('KG picture stacks reach their pages and photo credits are listed once', () => {
   const story = { image_url: '/story.svg', alt: 'A plant' };
+  const photo = { image_url: '/roots.webp', alt: 'Roots', credit: '“Roots” by A, CC BY 2.0', credit_url: 'https://flickr.com/x', license_url: 'https://cc/by' };
   const song = { image_url: '/song.svg', alt: 'Parts', caption: 'Root, stem' };
   const steps = buildLessonSteps({ ...lesson, metadata: {
-    class_level_code: 'KG1', kg: { story_opening: 'Meet Esi.', story_illustration: story,
-      activities: [{ heading: 'Song', steps: ['Sing'], illustration: song }, { heading: 'Draw', steps: ['Draw'] }] },
+    class_level_code: 'KG1', kg: { story_opening: 'Meet Esi.', story_illustrations: [story, photo], home_illustrations: [photo],
+      activities: [{ heading: 'Song', steps: ['Sing'], illustrations: [song] }, { heading: 'Draw', steps: ['Draw'], illustration: song }] },
   } });
-  assert.deepEqual(steps[0].illustration, story);
-  assert.deepEqual(steps[1].activity.illustration, song);
-  assert.equal(steps[2].activity.illustration, undefined);
+  assert.deepEqual(steps[0].pictures, [story, photo]);
+  assert.deepEqual(steps[1].activity.illustrations, [song]);
+  assert.deepEqual(steps[2].activity.illustrations, [song], 'a single picture still works');
+  assert.deepEqual(steps.at(-1).homePictures, [photo]);
+  assert.deepEqual(steps.at(-1).credits, [{ credit: photo.credit, creditUrl: photo.credit_url, licenseUrl: photo.license_url }]);
 });
 
 test('a page with a balance puzzle is followed by a try-it step', () => {

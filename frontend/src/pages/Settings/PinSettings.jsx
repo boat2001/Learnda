@@ -6,6 +6,9 @@ import { useState } from 'react';
 import { FiCheckCircle, FiCopy } from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
+import { accessErrorMessage } from '../../components/auth/accessErrors';
+import UsernamePicker from '../../components/auth/learner/UsernamePicker';
+import { useAuthStore } from '../../store/authStore';
 import { PinCreate, PinPad } from '../../components/auth/learner/pieces';
 import { playUiSound } from '../../utils/uiSounds';
 import { copyText } from '../../platform';
@@ -68,6 +71,47 @@ function RescueCodeSection() {
   );
 }
 
+/** Swap the Learnda username for another free username. */
+function ChangeUsername({ user }) {
+  const [open, setOpen] = useState(false);
+  const [choice, setChoice] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState(null);
+
+  const save = async () => {
+    setBusy(true);
+    setMessage(null);
+    try {
+      const response = await api.me.updateUsername(choice);
+      const learnerId = response?.data?.learner_id || choice;
+      useAuthStore.setState((state) => ({ user: state.user ? { ...state.user, learner_id: learnerId } : state.user }));
+      setOpen(false);
+      setMessage({ ok: true, text: `Done! Your Learnda username is now ${learnerId}.` });
+      playUiSound('success');
+    } catch (err) {
+      setMessage({ ok: false, text: accessErrorMessage({ code: err?.data?.code, status: err?.status, message: err?.data?.error || err?.message }) });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      {open ? (
+        <>
+          <p className="la-lead">Type one that is easy to say and spell. Your old username will stop working.</p>
+          <UsernamePicker name={user.full_name} value={choice} onChange={setChoice} />
+          <button type="button" className="st-btn st-btn--primary" disabled={!choice || busy} onClick={save}>{busy ? 'Saving…' : 'Use this username'}</button>
+          <button type="button" className="la-link la-center" onClick={() => setOpen(false)}>Cancel</button>
+        </>
+      ) : (
+        <button type="button" className="st-btn" onClick={() => { setOpen(true); setChoice(''); setMessage(null); }}>Change my username</button>
+      )}
+      {message ? <p className={message.ok ? 'st-success' : 'st-error'} role={message.ok ? 'status' : 'alert'}>{message.text}</p> : null}
+    </>
+  );
+}
+
 export default function PinSettings() {
   const { user } = useAuth();
   const [stage, setStage] = useState('intro'); // intro | current | new | done
@@ -108,11 +152,12 @@ export default function PinSettings() {
       <section className="st-card st-pin la-root">
         {user?.learner_id ? (
           <div className="st-idcard">
-            <span>My Learnda ID</span>
-            <strong>{user.learner_id.toUpperCase()}</strong>
+            <span>My Learnda username</span>
+            <strong>{user.learner_id}</strong>
             <p className="st-muted">Use it with your PIN to sign in on another phone or computer.</p>
           </div>
         ) : null}
+        {user?.learner_id && user?.sign_in_method === 'device' && stage === 'intro' ? <ChangeUsername user={user} /> : null}
 
         {stage === 'intro' ? (
           <button type="button" className="st-btn st-btn--primary" onClick={() => { setStage('current'); setError(''); }}>

@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { FiLock, FiArrowLeft, FiUserPlus, FiLogIn } from 'react-icons/fi';
+import { FiBookOpen, FiLock, FiArrowLeft, FiUserPlus, FiLogIn } from 'react-icons/fi';
 import AuthBrand from './AuthBrand';
 import { openTeacherRegistration } from './AuthRoleChoices';
 import './GuestGateModal.css';
@@ -56,7 +56,7 @@ export default function GuestGateModal({ feature, message, onClose }) {
               <FiLogIn aria-hidden="true" /> Sign in
             </button>
             <button className="btn btn-secondary" type="button" onClick={openTeacherRegistration}>
-              <span aria-hidden="true">🍎</span> Join as a teacher
+              <FiBookOpen aria-hidden="true" /> Join as a teacher
             </button>
           </div>
           <button className="guest-gate-back" type="button" onClick={handleBack}>

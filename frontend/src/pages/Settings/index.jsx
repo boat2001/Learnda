@@ -133,7 +133,7 @@ export default function Settings() {
         <div className="st-hero__text">
           <h1>Hi, {firstName}! 👋</h1>
           <div className="st-hero__tags">
-            {user.learner_id ? <span className="st-tag st-tag--id">🆔 {user.learner_id.toUpperCase()}</span> : null}
+            {user.learner_id ? <span className="st-tag st-tag--id">🆔 {user.learner_id}</span> : null}
             {user.class_level ? <span className="st-tag">🎒 {getClassLabel(user.class_level)}</span> : null}
             {user.school_name
               ? <span className="st-tag st-tag--school" title={user.school_name}>🏫 {user.school_name}</span>

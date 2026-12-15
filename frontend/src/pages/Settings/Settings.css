@@ -1577,8 +1577,9 @@
   background: var(--color-bg-light);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
-  max-width: 480px;
-  width: 100%;
+  width: min(var(--modal-md), 100%);
+  max-height: var(--modal-max-height);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;

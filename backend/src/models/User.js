@@ -251,7 +251,7 @@ module.exports = (sequelize) => {
       allowNull: false,
       defaultValue: 'password'
     },
-    // Memorable ID for Class 4 and above, e.g. "ama4821".
+    // Learnda ID: a short username, e.g. "kwabo" (older ones look like "ka42").
     learner_id: {
       type: DataTypes.STRING(32),
       allowNull: true

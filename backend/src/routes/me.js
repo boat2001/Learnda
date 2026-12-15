@@ -17,6 +17,7 @@ router.post('/teacher/rescue-code', authenticate, authLimiter, (req, res) => tea
 router.post('/promotion-notice/seen', authenticate, authLimiter, meController.markPromotionNoticeSeen);
 router.patch('/password', authenticate, authLimiter, meController.updatePassword);
 router.patch('/pin', authenticate, authLimiter, meController.updatePin);
+router.patch('/username', authenticate, authLimiter, meController.updateUsername);
 router.post('/select-plan', authenticate, authLimiter, meController.selectPlan);
 
 module.exports = router;

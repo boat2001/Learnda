@@ -13,6 +13,8 @@ import { APP_STATE_SCOPES, emitStateChanged, emitThemeChanged } from '../../util
 import { normalizeThemePreference, saveThemePreference, getStoredThemePreference } from '../../utils/theme';
 import { syncUiSoundsFromPreference } from '../../utils/uiSounds';
 import { Sk } from '../../components/common/Skeletons';
+import VoicePicker from '../../components/voice/VoicePicker';
+import { dataSaverEnabled, setDataSaver } from '../../services/offlineStore';
 import './Settings.css';
 import './SettingsFun.css';
 
@@ -48,6 +50,7 @@ export default function Preferences() {
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
   const [preferences, setPreferences] = useState(DEFAULT_PREFERENCES);
+  const [lessData, setLessData] = useState(dataSaverEnabled);
 
   useEffect(() => {
     loadPreferences();
@@ -168,7 +171,7 @@ export default function Preferences() {
         <span className="st-panel__emoji" aria-hidden="true">🎨</span>
         <div>
           <h2>Looks &amp; sounds</h2>
-          <p>Light or dark, sounds on or off. Make Learnda feel like yours.</p>
+          <p>Light or dark, sounds on or off, and the voice that reads to you. Make Learnda feel like yours.</p>
         </div>
       </header>
 
@@ -218,6 +221,31 @@ export default function Preferences() {
           />
           <span className="st-switch__track" aria-hidden="true"><span className="st-switch__knob" /></span>
         </label>
+      </section>
+
+      {/* Data saver: a device setting, applied straight away (not with Save) */}
+      <section className="st-card st-toggle-card">
+        <span className="st-toggle-card__emoji" aria-hidden="true">{lessData ? '🐢' : '📶'}</span>
+        <div className="st-toggle-card__copy">
+          <h3 className="st-card__title" id="st-data-title">Use less data</h3>
+          <p className="st-muted">Learnda gets fewer lessons ready ahead of time and uses your device’s own voice to read aloud. Lessons you open still work without internet.</p>
+        </div>
+        <label className="st-switch" title={lessData ? 'Use data normally' : 'Use less data'}>
+          <input
+            type="checkbox"
+            aria-labelledby="st-data-title"
+            checked={lessData}
+            onChange={(e) => { setDataSaver(e.target.checked); setLessData(e.target.checked); trackEvent('preference_changed', { key: 'data_saver', value: e.target.checked }); }}
+          />
+          <span className="st-switch__track" aria-hidden="true"><span className="st-switch__knob" /></span>
+        </label>
+      </section>
+
+      {/* Read-aloud voice: saved on this device as soon as it is tapped */}
+      <section className="st-card" aria-labelledby="st-voice-title">
+        <h3 id="st-voice-title" className="st-card__title">Who reads to you</h3>
+        <p className="st-muted">Pick the voice that reads your lessons aloud.</p>
+        <VoicePicker />
       </section>
 
       {/* Moving up */}

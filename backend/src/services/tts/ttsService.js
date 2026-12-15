@@ -24,10 +24,14 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const logger = require('../../config/logger');
+const voiceCatalogue = require('./voiceCatalogue');
+const speechStorage = require('./speechStorage');
 
 const MAX_CHARS = 2000;
 const CACHE_DIR = path.resolve(
-  process.env.TTS_CACHE_DIR || path.join(__dirname, '..', '..', '..', 'storage', 'tts-cache')
+  process.env.TTS_CACHE_DIR || (process.env.VERCEL
+    ? path.join(require('os').tmpdir(), 'learnda-tts-cache')
+    : path.join(__dirname, '..', '..', '..', 'storage', 'tts-cache'))
 );
 
 // "lesson" lines are pre-generated and replayed for months, so they get the
@@ -35,8 +39,8 @@ const CACHE_DIR = path.resolve(
 const PROVIDERS = {
   elevenlabs: {
     format: 'mp3',
-    isConfigured: () => Boolean(process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_VOICE_ID),
-    voiceFor: (purpose) => (purpose === 'bee' && process.env.ELEVENLABS_BEE_VOICE_ID) || process.env.ELEVENLABS_VOICE_ID,
+    isConfigured: () => Boolean(process.env.ELEVENLABS_API_KEY && (process.env.ELEVENLABS_AFRICAN_VOICE_ID || process.env.ELEVENLABS_VOICE_ID)),
+    voiceFor: (purpose) => (purpose === 'bee' && process.env.ELEVENLABS_BEE_VOICE_ID) || process.env.ELEVENLABS_AFRICAN_VOICE_ID || process.env.ELEVENLABS_VOICE_ID,
     modelFor: (purpose) => (purpose === 'bee'
       ? process.env.ELEVENLABS_BEE_MODEL || 'eleven_flash_v2_5'
       : process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2'),
@@ -179,7 +183,7 @@ const fail = (status, message) => Object.assign(new Error(message), { status });
  * which the client fetches it by. Concurrent requests for the same line share
  * one call.
  */
-async function ensureSpeech(rawText, { purpose = 'lesson', lang = 'en' } = {}) {
+async function ensureSpeech(rawText, { purpose = 'lesson', lang = 'en', voiceId = null } = {}) {
   const route = routeFor(LANGS.has(lang) ? lang : 'en');
   if (!route) throw fail(503, lang === 'twi' ? 'The Twi voice is not configured.' : 'Natural voice is not configured.');
   const text = normalizeText(rawText);
@@ -189,29 +193,60 @@ async function ensureSpeech(rawText, { purpose = 'lesson', lang = 'en' } = {}) {
   const { providerName, language } = route;
   const provider = PROVIDERS[providerName];
   const { format } = provider;
-  const voice = provider.voiceFor(purpose);
+  // A learner's chosen voice reads English lesson lines; the Bee keeps its own.
+  // Only voices the catalogue offers are used, so a request cannot pay for any other.
+  const chosen = voiceId && providerName === 'elevenlabs' && purpose === 'lesson' && language === 'en'
+    && await voiceCatalogue.isOffered(voiceId);
+  const voice = chosen ? voiceId : provider.voiceFor(purpose);
   const model = provider.modelFor(purpose, language);
   const hash = crypto.createHash('sha256').update([providerName, model, voice, text].join('\u0000')).digest('hex');
   const file = filePathFor(hash, format);
 
   const timingsFile = filePathFor(hash, 'json');
-  // A line saved before timings were kept is made again once, to get them.
-  if (fs.existsSync(file) && (!provider.timings || fs.existsSync(timingsFile))) {
+  // Existing audio remains reusable even when older files lack word timings.
+  if (!speechStorage.configured() && fs.existsSync(file)) {
     return { hash, format, cached: true, words: readTimings(timingsFile) };
   }
   if (inFlight.has(hash)) return inFlight.get(hash);
 
   const job = (async () => {
     try {
-      const result = await provider.synthesize(text, { voice, model });
-      const audio = Buffer.isBuffer(result) ? result : result.audio;
-      const words = Buffer.isBuffer(result) ? null : result.words;
-      await fs.promises.mkdir(CACHE_DIR, { recursive: true });
-      // Write then rename, so a half-written file is never served.
-      await writeAtomic(file, audio);
-      if (provider.timings) await writeAtomic(timingsFile, JSON.stringify({ words }));
-      logger.info(`TTS: synthesised ${text.length} chars with ${providerName}/${model}`);
-      return { hash, format, cached: false, words };
+      // Cache hits need no database connection. Misses are checked again
+      // under the shared lock before a paid synthesis call is made.
+      if (speechStorage.configured()) {
+        const saved = await speechStorage.read(hash, format);
+        if (saved) return { hash, format, cached: true, words: saved.words };
+      }
+      const generate = async () => {
+        if (speechStorage.configured()) {
+          const saved = await speechStorage.read(hash, format);
+          if (saved) return { hash, format, cached: true, words: saved.words };
+        } else if (process.env.VERCEL) {
+          throw fail(503, 'Shared voice storage must be configured before generating speech.');
+        }
+        // Promote an existing local recording rather than generating it again.
+        if (speechStorage.configured() && fs.existsSync(file)) {
+          const words = readTimings(timingsFile);
+          await speechStorage.write(hash, format, await fs.promises.readFile(file), words);
+          return { hash, format, cached: true, words };
+        }
+        // Check write permission before spending on a new recording.
+        if (speechStorage.configured()) await speechStorage.ensureWritable();
+        const result = await provider.synthesize(text, { voice, model });
+        const audio = Buffer.isBuffer(result) ? result : result.audio;
+        const words = Buffer.isBuffer(result) ? null : result.words;
+        if (speechStorage.configured()) {
+          await speechStorage.write(hash, format, audio, words);
+        } else {
+          await fs.promises.mkdir(CACHE_DIR, { recursive: true });
+          // Write then rename, so a half-written file is never served.
+          await writeAtomic(file, audio);
+          if (provider.timings) await writeAtomic(timingsFile, JSON.stringify({ words }));
+        }
+        logger.info(`TTS: synthesised ${text.length} chars with ${providerName}/${model}`);
+        return { hash, format, cached: false, words };
+      };
+      return await (speechStorage.configured() ? speechStorage.withLock(hash, generate) : generate());
     } finally {
       inFlight.delete(hash);
     }
@@ -237,9 +272,13 @@ function readTimings(file) {
 }
 
 /** The cached file and its content type for "<hash>.<format>", or null. */
-function audioFileFor(name) {
+async function audioFileFor(name) {
   const match = /^([a-f0-9]{64})\.(mp3|wav)$/.exec(String(name || ''));
   if (!match || !HASH_PATTERN.test(match[1])) return null;
+  if (speechStorage.configured()) {
+    const saved = await speechStorage.read(match[1], match[2]);
+    if (saved) return { audio: saved.audio, type: FORMATS[match[2]] };
+  }
   const file = filePathFor(match[1], match[2]);
   return fs.existsSync(file) ? { file, type: FORMATS[match[2]] } : null;
 }
@@ -253,4 +292,5 @@ module.exports = {
   audioFileFor,
   normalizeText,
   wordTimings,
+  listVoices: () => (activeProviderName() === 'elevenlabs' ? voiceCatalogue.listVoices() : Promise.resolve([])),
 };

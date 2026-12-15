@@ -1,7 +1,8 @@
 // Pages of a school lesson (B1–SHS3). The flow and its state live in
 // LessonPlayer; these only draw a step and report what the learner did.
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import LessonFigure from '../../../components/figures/LessonFigure';
+import LessonFigure, { useFigureFor } from '../../../components/figures/LessonFigure';
+import PictureStack, { PictureCredits } from './PictureStack';
 import { Link } from 'react-router-dom';
 import MathText from '../../../components/common/MathText';
 import { evaluateExercise } from '../../../utils/lessonAssessment';
@@ -78,7 +79,7 @@ function markKeyTerms(root, terms, used) {
 
 // ---------- cover ----------
 
-export function IntroPage({ lesson, subjectName, classLabel, lessonNumber, pageCount, checkCount, wordCount, minutes, resumeAt, completedBefore }) {
+export function IntroPage({ lesson, learnerName, subjectName, classLabel, lessonNumber, pageCount, checkCount, wordCount, minutes, resumeAt, completedBefore }) {
   const plan = [
     pageCount > 0 && { n: pageCount, label: pageCount === 1 ? 'short read' : 'short reads' },
     checkCount > 0 && { n: checkCount, label: checkCount === 1 ? 'question' : 'questions' },
@@ -99,7 +100,7 @@ export function IntroPage({ lesson, subjectName, classLabel, lessonNumber, pageC
       </ul>
       {lesson.objectives?.length > 0 && (
         <div className="lp-cover__goals">
-          <h2>By the end, you can</h2>
+          <h2>{learnerName ? `${learnerName}, by` : 'By'} the end of the lesson, you will be able to…</h2>
           <ul>{lesson.objectives.map((o, i) => <li key={i}><MathText text={o} /></li>)}</ul>
         </div>
       )}
@@ -158,6 +159,18 @@ function WordNote({ note, onClose }) {
 
 // speechLang "twi": an Asante Twi lesson, read by the Twi voice (Khaya).
 // lessonInfo: { subject, subjectName, classCode } for big-word meanings.
+/**
+ * A reading page's pictures: its drawing (an image, or else a code-drawn
+ * figure) first, then any real photos, as one stack to swipe through.
+ * Primary learners can tap a picture to hear its caption.
+ */
+function PagePictures({ step, lessonInfo }) {
+  const concept = useFigureFor(lessonInfo.topicId, step.heading, step.illustration?.figure);
+  const hasDrawing = Boolean(step.illustration?.image_url);
+  const lead = !hasDrawing && concept ? <LessonFigure topicId={lessonInfo.topicId} heading={step.heading} explicit={concept} /> : null;
+  return <PictureStack key={step.id} pictures={step.pictures} lead={lead} speakCaptions={/^B[1-6]$/.test(lessonInfo.classCode || '')} />;
+}
+
 export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRevealMore, onRevealAll, speechLang = null, onSpeakingChange, lessonInfo = {} }, listenRef) {
   const [note, setNote] = useState(null);
   const [speaking, setSpeaking] = useState(false);
@@ -261,13 +274,7 @@ export const ReadPage = forwardRef(function ReadPage({ step, terms, shown, onRev
   return (
     <section ref={sectionRef} className={`lp-page lp-read${speaking ? ' is-reading-aloud' : ''}`}>
       <h2 ref={headingRef} className="lp-heading">{step.heading}</h2>
-      {step.illustration?.image_url && (
-        <figure className="lp-figure">
-          <img src={step.illustration.image_url} alt={step.illustration.alt || ''} loading="lazy" />
-          {step.illustration.caption && <figcaption>{step.illustration.caption}</figcaption>}
-        </figure>
-      )}
-      {!step.illustration?.image_url && <LessonFigure topicId={lessonInfo.topicId} heading={step.heading} explicit={step.illustration?.figure} />}
+      <PagePictures step={step} lessonInfo={lessonInfo} />
       <div ref={proseRef} className="lp-prose" onClick={onClick}>
         {parts.slice(0, visible).map((html, i) => (
           <Part key={`${step.id}-${i}`} html={html} terms={terms} used={used} bigWords={bigWords} onSettled={onSettled} />
@@ -301,7 +308,7 @@ function ReadingContext({ context }) {
   );
 }
 
-export const CheckPage = forwardRef(function CheckPage({ step, result, onResult, onReady, onSpeakingChange }, listenRef) {
+export const CheckPage = forwardRef(function CheckPage({ step, result, onResult, onReady, onSpeakingChange, tally = null }, listenRef) {
   const { exercise } = step;
   const [choice, setChoice] = useState('');
   const [typed, setTyped] = useState('');
@@ -390,7 +397,7 @@ export const CheckPage = forwardRef(function CheckPage({ step, result, onResult,
 
   return (
     <form id="lp-check-form" ref={formRef} onSubmit={(event) => { event.preventDefault(); check(); }} className={`lp-page lp-check${done ? (result.correct ? ' is-correct' : ' is-missed') : ''}${speaking ? ' is-reading-aloud' : ''}`}>
-      <p className="lp-kicker">Question {step.number} of {step.total}</p>
+      <p className="lp-kicker">Question {step.number} of {step.total}{tally?.answered > 0 && <span className="lp-kicker__tally"> · {tally.right} of {tally.answered} right so far</span>}</p>
       <h2 className="lp-question"><MathText text={exercise.prompt} /></h2>
 
       {exercise.type === 'short_answer' ? (
@@ -611,7 +618,7 @@ export function CountUp({ to }) {
   return n;
 }
 
-export function FinishPage({ summary, nextLesson, backTo, backLabel, onRestart, children }) {
+export function FinishPage({ summary, nextLesson, credits = [], backTo, backLabel, onRestart, children }) {
   const score = summary.checks ? summary.right / summary.checks : null;
   return (
     <section className="lp-page lp-finish">
@@ -621,12 +628,26 @@ export function FinishPage({ summary, nextLesson, backTo, backLabel, onRestart, 
         <p className="lp-finish__perfect"><span aria-hidden="true">🏆</span> Perfect! Every answer right first time</p>
       )}
       <dl className="lp-finish__stats">
-        {summary.checks > 0 && <div><dt>First try</dt><dd><CountUp to={summary.firstTry} /><small>/{summary.checks}</small></dd></div>}
-        {summary.stars > 0 && <div><dt>Stars</dt><dd><CountUp to={summary.stars} /> <Star size={22} /></dd></div>}
-        {summary.xp > 0 && <div><dt>XP</dt><dd>+<CountUp to={summary.xp} /></dd></div>}
+        {summary.checks > 0 && <div><dt>Answered</dt><dd><CountUp to={summary.answered ?? summary.checks} /><small>/{summary.checks}</small></dd></div>}
+        {summary.checks > 0 && <div className="is-right"><dt>Right</dt><dd><CountUp to={summary.right} /></dd></div>}
+        {summary.missed > 0 && <div className="is-wrong"><dt>Wrong</dt><dd><CountUp to={summary.missed} /></dd></div>}
+        {/* Stars are Learnda's points: everything this lesson paid in, or the question stars on a repeat. */}
+        {(summary.xp || summary.stars) > 0 && <div><dt>Stars</dt><dd>+<CountUp to={summary.xp || summary.stars} /> <Star size={22} /></dd></div>}
         <div><dt>Time</dt><dd>{summary.minutes}<small> min</small></dd></div>
         {summary.bestRun >= 3 && <div><dt>Best run</dt><dd>{summary.bestRun}<small> in a row</small></dd></div>}
       </dl>
+      {summary.questions?.length > 0 && (
+        <ol className="lp-finish__answers" aria-label="Your answers">
+          {summary.questions.map((q) => (
+            <li key={q.number} className={q.correct ? 'is-right' : q.done ? 'is-wrong' : 'is-skipped'}>
+              <span className="lp-finish__qnum">Q{q.number}</span>
+              {q.correct ? <RedTick size={22} /> : q.done ? <RedCross size={18} /> : <span aria-hidden="true">–</span>}
+              <span className="lp-sr">{q.correct ? (q.tries === 1 ? 'right first time' : 'right on the second go') : q.done ? 'wrong' : 'not answered'}</span>
+              {q.correct && q.tries > 1 && <small aria-hidden="true">2nd go</small>}
+            </li>
+          ))}
+        </ol>
+      )}
       {summary.missed > 0 && (
         <p className="lp-finish__soft">{summary.missed} {summary.missed === 1 ? 'question is' : 'questions are'} worth another look. Do the lesson again any time.</p>
       )}
@@ -635,6 +656,7 @@ export function FinishPage({ summary, nextLesson, backTo, backLabel, onRestart, 
         <p className="lp-finish__soft">That was the last lesson here. Brilliant work.</p>
       )}
       {children}
+      <PictureCredits credits={credits} />
       <div className="lp-finish__links">
         <Link to={backTo}>{backLabel}</Link>
         <button type="button" className="lp-linkish" onClick={onRestart}>Do it again</button>

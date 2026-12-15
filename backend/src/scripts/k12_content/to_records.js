@@ -14,7 +14,7 @@ const {
   firstLessonExcerpt,
   normalizeLessonExercises,
   normalizePracticeOutput,
-  normalizeIllustration,
+  normalizePictures: pictures,
 } = require('../import_pipeline/content_builders');
 const { ROUNDS, isPlayable } = require('../../services/arena/engine');
 
@@ -66,8 +66,9 @@ function kgStructure(lesson) {
     story_opening: safeText(lesson.story_opening),
     teaching: (lesson.teaching || []).map(safeText).filter(Boolean),
     home_connection: safeText(lesson.home_connection),
-    // Pictures are optional: one for the story, one per activity.
-    story_illustration: normalizeIllustration(lesson.story_illustration),
+    // Pictures are optional: a stack for the story, each activity and the home idea.
+    story_illustrations: pictures(lesson.story_illustration, lesson.story_illustrations || []),
+    home_illustrations: pictures(lesson.home_illustrations || []),
     activities: lesson.activities.map((activity) => ({
       heading: safeText(activity.heading),
       learning_area: activity.learning_area,
@@ -75,7 +76,7 @@ function kgStructure(lesson) {
       steps: activity.steps.map(safeText).filter(Boolean),
       // Line breaks matter here: the player sings the song line by line.
       song_lines: String(activity.song_or_rhyme || '').split(/\r?\n/).map(safeText).filter(Boolean),
-      illustration: normalizeIllustration(activity.illustration),
+      illustrations: pictures(activity.illustration, activity.illustrations || []),
     })),
   };
 }

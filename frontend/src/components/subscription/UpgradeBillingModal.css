@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(16px, 3vw, 34px);
+  padding: var(--modal-gutter);
   background:
     radial-gradient(circle at 22% 12%, rgba(91, 149, 234, 0.24), transparent 28%),
     radial-gradient(circle at 78% 78%, rgba(250, 184, 44, 0.2), transparent 30%),
@@ -31,8 +31,8 @@
 }
 
 .upgrade-billing-modal {
-  width: min(600px, 100%);
-  max-height: min(90vh, 820px);
+  width: min(var(--modal-md), 100%);
+  max-height: min(var(--modal-max-height), 56rem);
   overflow: auto;
   border: 1px solid rgba(43, 98, 196, 0.2);
   border-radius: 28px;
@@ -46,7 +46,7 @@
 }
 
 .upgrade-billing-modal-page-panel {
-  width: min(600px, 100%);
+  width: min(var(--modal-md), 100%);
   max-height: none;
   overflow: visible;
 }
@@ -717,4 +717,61 @@
     min-height: 100dvh;
   }
 
+}
+
+/* Payment plans: duration saving note, plan tagline and "What you get" */
+.upgrade-billing-modal-duration-option strong { font-size: 1rem; }
+.upgrade-billing-modal-duration-option { position: relative; padding: 10px 4px; }
+
+.upgrade-billing-modal-duration-note {
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--tint-green, #ecf4e3);
+  color: var(--ink-green, #4a7a28);
+}
+
+.upgrade-billing-modal-duration-option.is-selected .upgrade-billing-modal-duration-note {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.upgrade-billing-modal-tagline {
+  margin: 4px 0 0;
+  opacity: 0.85;
+}
+
+.upgrade-billing-modal-perks ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 6px 14px;
+}
+
+.upgrade-billing-modal-perks li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.upgrade-billing-modal-perks li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--plan-color, var(--brand-green, #73a24b));
+}
+
+.upgrade-billing-modal-perks-lead {
+  margin: 4px 0 0;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+@media (max-width: 480px) {
+  .upgrade-billing-modal-duration-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

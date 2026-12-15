@@ -102,11 +102,11 @@ const ALL_FEATURES = [
     tone: 'green',
     icon: FiBarChart2,
     label: 'Progress',
-    tagline: 'Points, stages and streaks',
+    tagline: 'Stars, stages and streaks',
     description:
-      'You earn Learning Points as you study. Points move you through Stages, from Beginner to Master Learner, and a day streak counts the days you keep learning.',
+      'You earn stars as you study. Stars move you through Stages, from Beginner to Master Learner, and a day streak counts the days you keep learning.',
     howTo: [
-      'Complete lessons and practice sets to earn Learning Points.',
+      'Complete lessons and practice sets to earn stars.',
       'Open Progress to see your Stage and your streak.',
     ],
     tips: 'Stages are about your own learning, not a competition with other learners.',
@@ -188,19 +188,19 @@ const ALL_SECTIONS = [
     items: [
       {
         q: 'How do I join Learnda?',
-        a: 'Tap Get in, then join. Add your name and photo, your class and school, and the things you like. Then a parent or guardian adds their name and phone number. From Basic 4, you also make a 4-digit PIN.',
+        a: 'Tap Get in, then join. Add your name and photo, your class and school, and the things you like. Then a parent or guardian adds their name and phone number. From Basic 4, you also make a username and make a 4-digit PIN.',
       },
       {
         q: 'How do I sign in next time?',
         a: 'On the same phone or computer, tap your photo. From Basic 4, type your PIN too. Below Basic 4 there is no PIN: tap your photo and you are in.',
       },
       {
-        q: 'What is my Learnda ID?',
-        a: 'From Basic 4 you get a four-character Learnda ID: two initials and two numbers, like KA42 for Kwame Asante Boateng. On a new phone or computer, type your Learnda ID and your PIN. Older, longer IDs still work.',
+        q: 'What is my Learnda username?',
+        a: 'Your Learnda username is the short name you log in with, like kwabo for Kwame Boateng. From Basic 4, you make one when you join, and we tell you if it is free. If the ones you try are taken, we suggest some. On a new phone or computer, type your Learnda username and your PIN. Older ones like KA42 still work, and you can change yours in Settings, under My PIN.',
       },
       {
-        q: 'I forgot my PIN or my Learnda ID. What now?',
-        a: 'Ask your parent or guardian. On the sign-in screen, choose to use their phone number. We send a code to that phone, then you can find your account and make a new PIN.',
+        q: 'I forgot my PIN or my Learnda username. What now?',
+        a: 'Ask your parent or guardian. On the login screen, they tap Parent / Teacher and type their phone number to find your account. To make a new PIN, we send a code to that phone.',
       },
       {
         q: 'Which class should I choose?',
@@ -265,8 +265,8 @@ const ALL_SECTIONS = [
     title: 'Progress and awards',
     items: [
       {
-        q: 'What are Learning Points?',
-        a: 'You earn Learning Points for finishing lessons and practice sets. They add up over time and move you through Stages.',
+        q: 'What are stars?',
+        a: 'You earn stars for finishing lessons and practice sets. They add up over time and move you through Stages.',
       },
       {
         q: 'What are Stages?',
@@ -302,7 +302,11 @@ const ALL_SECTIONS = [
       },
       {
         q: 'Does Learnda work offline?',
-        a: 'Yes. Lessons you have opened stay available without a connection, at every level.',
+        a: 'Yes, and you do not need to do anything. While you learn online, Learnda keeps the lesson you are on and quietly gets the next few ready on your device. With no signal they still open, and your progress saves to your account when you are back online. To use less data, turn on Use less data in Settings.',
+      },
+      {
+        q: 'Can I use Learnda without data?',
+        a: 'Not yet. We plan to partner with phone networks such as MTN so learners can open Learnda without using their own data. Until then, lessons already on your device work with no data at all.',
       },
       {
         q: 'Something is wrong. How do I report it?',

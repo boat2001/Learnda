@@ -1,13 +1,7 @@
+import { isPaidPlanName } from './contributionPlans';
+
 export const getPlanTierClass = () => 'plan-tier-basic';
 
-// Paid contribution tiers (backend names + display aliases). Anything else —
-// including guests and the free Basic Student tier — counts as "free".
-const PAID_PLAN_NAMES = new Set([
-  'serious student',
-  'master student',
-  'helper',
-  'hero',
-]);
-
-export const isPaidPlan = (planName) =>
-  PAID_PLAN_NAMES.has(String(planName || '').trim().toLowerCase());
+// Any paid plan, current (Essential, Plus, Premium) or old (Helper, Hero).
+// Anything else, including guests and the free Open plan, counts as "free".
+export const isPaidPlan = (planName) => isPaidPlanName(planName);

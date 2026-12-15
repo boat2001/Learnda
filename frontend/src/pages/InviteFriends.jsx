@@ -169,7 +169,7 @@ export default function InviteFriends() {
 
   return (
     <div className="page-shell invite-friends-page">
-      <PageHeader icon="invite" title="Bring a friend, be a superhero" description="Share your link. When a friend signs up and finishes a lesson, you climb the superhero levels." />
+      <PageHeader icon="invite" title="Be a superhero" description="Share your link. When a friend signs up and finishes a lesson, you climb the superhero levels." />
 
       {user && <HeroCard friends={hero?.friends || 0} waiting={hero?.waiting || 0} />}
 

@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: var(--modal-gutter);
   background: rgb(8 16 28 / 60%);
   backdrop-filter: blur(4px);
   overscroll-behavior: contain;
@@ -27,9 +27,9 @@
   box-sizing: border-box;
   display: block;
   position: relative;
-  width: 100%;
-  max-width: 36rem;
-  max-height: calc(100dvh - 2.5rem);
+  width: min(var(--modal-md), 100%);
+  max-width: none;
+  max-height: var(--modal-max-height);
   margin: 0;
   padding: 0;
   overflow-y: auto;
@@ -42,7 +42,7 @@
   box-shadow: 0 5px 0 var(--press-neutral), 0 24px 64px rgb(8 16 28 / 28%);
   text-align: left;
 }
-.auth-dialog.auth-onboarding-container { max-width: 48rem; }
+.auth-dialog.auth-modal-container.auth-onboarding-container { width: min(var(--modal-lg), 100%); max-width: none; }
 .auth-dialog.auth-modal-container::before { display: none; }
 
 .auth-dialog .auth-shell-header {
@@ -53,7 +53,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.25rem;
+  padding: clamp(.75rem, .6rem + .6vw, 1.1rem) var(--modal-padding);
   background: var(--paper);
   border-bottom: 1px solid var(--line);
   backdrop-filter: none;
@@ -73,7 +73,7 @@
   gap: 1rem;
   width: 100%;
   min-width: 0;
-  padding: 1.5rem;
+  padding: var(--modal-padding) var(--modal-padding) calc(var(--modal-padding) + env(safe-area-inset-bottom));
   box-sizing: border-box;
   background: var(--paper);
   color: var(--ink);
@@ -112,11 +112,26 @@
 .auth-role-choice:disabled { opacity: .55; cursor: not-allowed; }
 
 @media (max-width: 480px) {
-  #modal-root .auth-dialog-overlay, .auth-dialog-overlay { padding: .75rem; }
-  .auth-dialog.auth-modal-container, .auth-dialog.guest-gate-modal { max-height: calc(100dvh - 1.5rem); border-radius: 1.25rem; }
-  .auth-dialog .auth-shell-header { padding: .8rem 1rem; gap: .5rem; }
+  .auth-dialog.auth-modal-container, .auth-dialog.guest-gate-modal { border-radius: 1.25rem; }
+  .auth-dialog .auth-shell-header { gap: .5rem; }
   .auth-dialog .auth-brand-text { font-size: 1.4rem; }
   .auth-dialog .auth-brand-tagline { font-size: .65rem; }
-  .auth-dialog .auth-dialog__content, .auth-dialog .auth-panel { padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
   .auth-role-choices .auth-role-choice { padding: .85rem; gap: .65rem; }
+}
+
+/* Short screens (small laptops, phones on their side): tighten up so the PIN
+   pad fits with little or no scrolling. */
+@media (max-height: 760px) {
+  .auth-dialog .auth-shell-header { padding-block: .55rem; }
+  .auth-dialog .auth-brand-logo { width: 2.25rem; height: 2.25rem; }
+  .auth-dialog .auth-brand-text { font-size: 1.35rem; }
+  .auth-dialog .auth-brand-tagline { display: none; }
+  .auth-dialog .auth-shell-header .close-btn { flex-basis: 2.5rem; width: 2.5rem; height: 2.5rem; }
+  .auth-dialog :is(.la-screen, .la-form, .la-stack) { gap: .7rem; }
+  .auth-dialog .la-pin { gap: .8rem; }
+  .auth-dialog .la-pin__pad { gap: .55rem .75rem; }
+  .auth-dialog .la-pin__key { height: 3rem; }
+  .auth-dialog .la-avatar--lg { width: 4rem; height: 4rem; font-size: 1.4rem; }
+  .auth-dialog .la-headrow--who .la-back { margin-top: .9rem; }
+  .auth-dialog .get-in-bee { width: min(100%, 11rem); }
 }

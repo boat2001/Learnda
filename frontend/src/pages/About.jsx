@@ -15,7 +15,7 @@ import './About.css';
 const FACTS = [
   { emoji: '🏫', big: '14', small: 'classes, KG 1 to SHS 3', tone: 'blue' },
   { emoji: '🎧', big: 'Listen', small: 'to your lessons', tone: 'green' },
-  { emoji: '📶', big: 'Offline', small: 'lessons keep working', tone: 'orange' },
+  { emoji: '📶', big: 'Offline', small: 'ready by itself', tone: 'orange' },
   { emoji: '⭐', big: 'Ghana', small: 'school subjects', tone: 'amber' },
 ];
 
@@ -57,8 +57,8 @@ const CARDS = [
     id: 'anywhere',
     emoji: '📶',
     title: 'Learn anywhere',
-    kid: 'Slow internet? No internet? Lessons you have opened keep working!',
-    grownUp: 'Ghana is not evenly connected. Lessons work offline once opened, and audio sits alongside text so learners who read slowly can still learn on their own.',
+    kid: 'Slow internet? No internet? Your next lessons are already on your phone, so you keep learning!',
+    grownUp: 'Ghana is not evenly connected. Learnda works offline automatically: the lesson a child is on and the next few come to the device while they learn online, and work done offline saves to their account when the signal returns. There is nothing to press. Next, we want to partner with phone networks such as MTN so learners can use Learnda without spending their own data.',
     tone: 'navy',
   },
 ];

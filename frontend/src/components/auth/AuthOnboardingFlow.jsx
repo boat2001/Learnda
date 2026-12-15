@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { PLAN_CATALOG } from '../../utils/contributionPlans';
 import { FiCheck } from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth';
 import authService from '../../services/authService';
@@ -52,26 +53,9 @@ const AUTO_RENEW_FIELDS = [
   'is_auto_renew',
 ];
 const DURATION_FIELDS = ['duration_months', 'durationMonths', 'billing_months', 'billingMonths'];
-const PLAN_DESCRIPTION_OVERRIDES = {
-  'Serious Student': 'Unlock all core course content and more downloads.',
-  'Master Student': 'Everything Learnda offers — core and elective courses, unlimited downloads, all features.',
-  'Basic Student': 'Access notes, past questions, and resources — free, always. Upgrade when you need more.',
-};
+const PLAN_DESCRIPTION_OVERRIDES = Object.fromEntries(PLAN_CATALOG.map((plan) => [plan.name, plan.description]));
 
-const DEFAULT_PLAN_BENEFITS = {
-  'Basic Student': [
-    'Access to essential lessons and resources',
-    'Core study tools to get started',
-  ],
-  'Serious Student': [
-    'Premium lessons and interactive features',
-    'More XP for content you create',
-  ],
-  'Master Student': [
-    'Full access to advanced learning tools',
-    'Top-tier contribution and engagement features',
-  ],
-};
+const DEFAULT_PLAN_BENEFITS = Object.fromEntries(PLAN_CATALOG.map((plan) => [plan.name, plan.perks.slice(0, 2)]));
 
 const parseDateSafe = (value) => {
   if (!value) return null;

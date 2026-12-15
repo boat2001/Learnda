@@ -7,12 +7,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: var(--modal-gutter);
   z-index: var(--z-modal);
 }
 
 .feature-lock-modal {
-  width: min(100%, 480px);
+  width: min(var(--modal-sm), 100%);
+  max-height: var(--modal-max-height);
+  overflow-y: auto;
   background: var(--color-bg-light);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);

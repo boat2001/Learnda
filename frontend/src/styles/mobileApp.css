@@ -1,0 +1,103 @@
+/* Phone layout for sign-in, registration and pop-ups, so they feel like an
+   app: sign-in fills the screen with its main button in thumb reach, and
+   pop-ups rise from the bottom edge. Larger screens keep their own dialogs. */
+@media (max-width: 640px) {
+  /* ---- Sign-in and registration: a full screen ---- */
+  #modal-root .auth-modal-overlay.auth-dialog-overlay,
+  .auth-modal-overlay.auth-dialog-overlay { padding: 0; align-items: stretch; background: var(--paper); backdrop-filter: none; }
+
+  html .auth-dialog.auth-modal-container,
+  html .auth-dialog.auth-modal-container.auth-onboarding-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    animation: app-screen-in 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .auth-dialog.auth-modal-container .auth-shell-header { flex: none; padding: calc(0.6rem + env(safe-area-inset-top)) 1rem 0.6rem; border-bottom: 0; }
+  .auth-dialog.auth-modal-container .auth-brand-logo { width: 2.4rem; height: 2.4rem; }
+  .auth-dialog.auth-modal-container .auth-brand-tagline { display: none; }
+  .auth-dialog.auth-modal-container .auth-layout,
+  .auth-dialog.auth-modal-container .auth-panel,
+  .auth-dialog.auth-modal-container .la-root { display: flex; flex: 1 0 auto; flex-direction: column; min-height: 0; }
+  .auth-dialog.auth-modal-container .auth-panel { padding: 0.5rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); }
+  .auth-dialog.auth-modal-container .la-root > .la-screen { flex: 1 0 auto; }
+
+  /* The main button waits at the bottom; long forms scroll behind it. */
+  .auth-dialog.auth-modal-container .la-screen > .la-btn--primary:last-child {
+    position: sticky;
+    bottom: calc(1.1rem + env(safe-area-inset-bottom));
+    z-index: 5;
+    min-height: 3.5rem;
+    margin-top: auto;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 0 var(--press-primary), 0 0 0 0.6rem var(--paper), 0 1.5rem 0 0.75rem var(--paper);
+  }
+  .auth-dialog.auth-modal-container .la-screen > .la-btn--primary:last-child:disabled { opacity: 1; border-color: var(--line-strong); background: var(--surface-sunken); color: var(--ink-faint); box-shadow: 0 4px 0 var(--line-strong), 0 0 0 0.6rem var(--paper), 0 1.5rem 0 0.75rem var(--paper); }
+
+  /* Registration steps: a bar that fills up. */
+  .auth-dialog.auth-modal-container .la-steps { gap: 0.35rem; width: 100%; }
+  .auth-dialog.auth-modal-container .la-steps li { flex: 1; width: auto; height: 0.65rem; background: var(--line); }
+  .auth-dialog.auth-modal-container .la-steps li.is-done { background: var(--brand-green); }
+  .auth-dialog.auth-modal-container .la-steps li.is-on { background: var(--brand-amber); }
+
+  /* Bigger targets for small thumbs. */
+  .auth-dialog.auth-modal-container .auth-role-choices { gap: 1.1rem; margin-top: 0.5rem; }
+  .auth-dialog.auth-modal-container .auth-role-choice { align-items: center; gap: 1rem; min-height: 8rem; padding: 1.1rem; border-radius: 1.4rem; }
+  .auth-dialog.auth-modal-container .auth-role-choice__icon { flex-basis: 4.25rem; width: 4.25rem; height: 4.25rem; border-radius: 1.1rem; font-size: 2.4rem; }
+  .auth-dialog.auth-modal-container .auth-role-choice:nth-child(2) .auth-role-choice__icon { background: var(--tint-blue); }
+  .auth-dialog.auth-modal-container .auth-role-choice:nth-child(3) .auth-role-choice__icon { background: var(--tint-orange); }
+  .auth-dialog.auth-modal-container .auth-role-choice strong { font-size: 1.25rem; }
+  .auth-dialog.auth-modal-container .la-chip { min-height: 2.9rem; padding: 0.55rem 1rem; font-size: 0.98rem; }
+  .auth-dialog.auth-modal-container .la-back { min-height: 2.75rem; }
+  .auth-dialog.auth-modal-container .la-headrow .la-back { width: 2.75rem; }
+  .auth-dialog.auth-modal-container .la-pin { flex: 1; justify-content: space-evenly; }
+  .auth-dialog.auth-modal-container .la-pin__pad { width: min(100%, 21rem); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .auth-dialog.auth-modal-container .la-pin__key { width: 100%; }
+  .auth-dialog.auth-modal-container .la-pin-create .la-hint { text-align: center; }
+
+  /* ---- Pop-ups: sheets from the bottom edge ---- */
+  .guest-gate-overlay.auth-dialog-overlay,
+  .fm-overlay { align-items: flex-end; padding: 0; }
+  .guest-gate-overlay.auth-dialog-overlay { z-index: 1400; }
+  html .auth-dialog.guest-gate-modal,
+  html .fm-overlay > .fm-modal {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 2.5rem - env(safe-area-inset-top));
+    border-width: 0;
+    border-radius: 1.75rem 1.75rem 0 0;
+    box-shadow: 0 -10px 40px rgb(8 16 28 / 30%);
+    animation: app-sheet-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.06);
+  }
+  .fm-overlay .fm-body { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  .fm-overlay .fm-close { width: 2.75rem; height: 2.75rem; border-radius: 0.85rem; font-size: 1rem; }
+  .fm-overlay .fm-body :is(input, select, textarea) { font-size: 1rem; }
+}
+@keyframes app-screen-in { from { opacity: 0; transform: translateY(2.5rem); } }
+@keyframes app-sheet-in { from { transform: translateY(100%); } }
+
+/* Tall phones: a roomier PIN pad, closer to the thumbs. */
+@media (max-width: 640px) and (min-height: 761px) {
+  .auth-dialog.auth-modal-container .la-pin { gap: 1.75rem; padding-top: 1rem; }
+  .auth-dialog.auth-modal-container .la-pin__key { height: 4.75rem; font-size: 1.8rem; }
+  .auth-dialog.auth-modal-container .la-pin__dot { width: 1.4rem; height: 1.4rem; }
+}
+
+/* Touch: no grey flash on taps; the buttons' own press shows it. */
+@media (hover: none) {
+  :is(a, button, label, summary, [role='button'], [role='tab']) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}
+
+/* While the sign-in code downloads. */
+.auth-opening { position: fixed; inset: 0; z-index: 4000; display: grid; place-items: center; background: rgb(8 16 28 / 60%); }
+.auth-opening .bee-avatar { animation: sk-hop 0.9s ease-in-out infinite; }
+@media (max-width: 640px) { .auth-opening { background: var(--paper); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html .auth-dialog.auth-modal-container, html .auth-dialog.guest-gate-modal, html .fm-overlay > .fm-modal, .auth-opening .bee-avatar { animation: none; }
+}

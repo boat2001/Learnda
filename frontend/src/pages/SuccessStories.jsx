@@ -7,6 +7,7 @@ import useHorizontalAutoScroll from '../hooks/useHorizontalAutoScroll';
 import PageHeader from '../components/common/PageHeader';
 import SectionHeadingIcon from '../components/common/SectionHeadingIcon';
 import './SharedPages.css';
+import { RowsSkeleton } from '../components/common/Skeletons';
 
 const getDisplayName = (user) =>
   user?.full_name || user?.name ||
@@ -128,7 +129,7 @@ export default function SuccessStories() {
         </div>
 
         {loadingStories ? (
-          <div className="success-story-empty">Loading stories...</div>
+          <RowsSkeleton count={3} label="Loading stories" />
         ) : stories.length ? (
           <div className="success-story-rail" ref={railRef}>
             {stories.map((story) => (

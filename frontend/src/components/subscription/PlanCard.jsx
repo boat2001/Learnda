@@ -3,7 +3,7 @@ import { FiBookOpen, FiTrendingUp, FiStar, FiCheckCircle, FiChevronDown, FiChevr
 import { useAnalytics } from "../../hooks/useAnalytics";
 import { useSubscription } from "../../hooks/useSubscription";
 import { normalizePlanFeatures } from "../../utils/planFeatures";
-import { getPlanCopy } from "../../utils/contributionPlans";
+import { formatCedis, getPlanCopy } from "../../utils/contributionPlans";
 import { getPlanLockState } from "../../utils/upgradePlans";
 import "./Subscription.css";
 
@@ -40,6 +40,9 @@ export default function PlanCard({
 
   const PLAN_ICONS = {
     'Basic Student':   <FiBookOpen />,
+    'Essential':       <FiTrendingUp />,
+    'Plus':            <FiStar />,
+    'Premium':         <FiStar />,
     'Serious Student': <FiTrendingUp />,
     'Master Student':  <FiStar />,
   };
@@ -64,7 +67,8 @@ export default function PlanCard({
     if (onUpgrade) onUpgrade();
   };
 
-  const displayFeatures = normalizePlanFeatures(features);
+  // The plan's own wording first; the server's feature list for unknown plans.
+  const displayFeatures = planCopy.perks?.length ? planCopy.perks : normalizePlanFeatures(features);
   const displayPrice = formatAmount(price);
 
   // Always show first 2 benefits; rest behind toggle
@@ -94,14 +98,13 @@ export default function PlanCard({
         <div className="price-monthly">
           {Number(price) > 0 ? (
             <>
-              <span className="price-currency">GHS</span>
-              <span className="price-amount">{displayPrice}</span>
+              <span className="price-amount">{formatCedis(displayPrice)}</span>
               <span className="price-period">{getBillingLabel()}</span>
             </>
           ) : (
             <>
               <span className="price-amount">Free</span>
-              <span className="price-period">with limits</span>
+              <span className="price-period">forever</span>
             </>
           )}
         </div>

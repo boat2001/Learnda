@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import api from '../../services/api';
 import { playUiSound } from '../../utils/uiSounds';
+import { RowsSkeleton } from '../../components/common/Skeletons';
 
 const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
@@ -57,7 +58,7 @@ export default function ArenaLeaderboard({ classLabel, initialPeriod = 'week', r
       <p className="arena-board__note">
         {period === 'today' ? 'Daily Challenge · ties go to the first to finish' : 'Every point since Monday'}
       </p>
-      {state.loading && !board ? <p role="status" className="arena-muted">Loading…</p>
+      {state.loading && !board ? <RowsSkeleton count={5} label="Loading the leaderboard" />
         : state.error ? <p role="alert" className="arena-error">{state.error}</p>
           : !board.entries.length ? (
             <p className="arena-muted">

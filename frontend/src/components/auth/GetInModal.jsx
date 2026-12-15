@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { FiLogIn, FiUserPlus } from 'react-icons/fi';
+import { FiBookOpen, FiLogIn, FiUserPlus } from 'react-icons/fi';
 import AuthBrand from './AuthBrand';
 import { isDeviceKnown } from '../../utils/deviceFamiliarity';
 import BeeLesson from '../../pages/Home/BeeLesson';
@@ -48,11 +48,11 @@ export default function GetInModal({ isOpen, onClose, onChoose }) {
         <div className="auth-dialog__content">
           <WelcomeBee />
           <h2 className="guest-gate-title">Welcome to Learnda</h2>
-          <p className="guest-gate-message">New here, or coming back?</p>
+          <p className="guest-gate-message">New here? Register and join the fun. Been here before? Log in and carry on.</p>
           <div className="guest-gate-actions get-in-actions">
             {buttons}
             <button type="button" className="btn btn-secondary" onClick={() => onChoose('teacher')}>
-              <span aria-hidden="true">🍎</span> I am a teacher
+              <FiBookOpen aria-hidden="true" /> I am a teacher
             </button>
           </div>
         </div>

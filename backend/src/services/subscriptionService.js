@@ -29,6 +29,19 @@ class SubscriptionService {
     return Math.round(Number(value || 0) * 100) / 100;
   }
 
+  /**
+   * What a stretch of months costs at a monthly price: 3 or 6 months paid at
+   * once cost 90%, a year costs ten months. The Payment plans page and the
+   * checkout screen show the same amounts (frontend utils/contributionPlans).
+   */
+  priceForMonths(monthlyPrice, months) {
+    const monthly = Number(monthlyPrice || 0);
+    const count = this.normalizeDurationMonths(months);
+    if (count === 12) return this.roundCurrency(monthly * 10);
+    if (count === 3 || count === 6) return this.roundCurrency(monthly * count * 0.9);
+    return this.roundCurrency(monthly * count);
+  }
+
   parseDate(value) {
     if (!value) return null;
     const date = new Date(value);
@@ -135,13 +148,13 @@ class SubscriptionService {
 
     let billingKind = 'new_subscription';
     let chargedDurationMonths = normalizedDurationMonths;
-    let baseAmount = this.roundCurrency(targetPrice * chargedDurationMonths);
+    let baseAmount = this.priceForMonths(targetPrice, chargedDurationMonths);
     let proration = null;
 
     if (activeSubscription) {
       if (samePlan) {
         billingKind = 'renewal';
-        baseAmount = this.roundCurrency(targetPrice * normalizedDurationMonths);
+        baseAmount = this.priceForMonths(targetPrice, normalizedDurationMonths);
       } else if (paidUpgradeCandidate) {
         billingKind = 'upgrade';
         proration = this.resolveProrationPeriod(activeSubscription);
@@ -155,11 +168,11 @@ class SubscriptionService {
           );
         } else {
           chargedDurationMonths = normalizedDurationMonths;
-          baseAmount = this.roundCurrency(targetPrice * normalizedDurationMonths);
+          baseAmount = this.priceForMonths(targetPrice, normalizedDurationMonths);
         }
       } else if (freeToPaidTransition) {
         billingKind = 'new_subscription';
-        baseAmount = this.roundCurrency(targetPrice * normalizedDurationMonths);
+        baseAmount = this.priceForMonths(targetPrice, normalizedDurationMonths);
       } else if (targetPrice < currentPrice) {
         const error = new Error(
           'Downgrades are applied at cycle end. Keep current plan or choose a higher plan.'
@@ -854,7 +867,7 @@ class SubscriptionService {
       await notificationService.createNotification({
         userId: user.id,
         title: 'Plan renewal reminder',
-        body: `Your ${plan.name} plan renews in ${reminderDays} days. Keep enough balance for auto-renewal to avoid fallback to Basic Student.`,
+        body: `Your ${plan.name} plan renews in ${reminderDays} days. Keep enough balance for auto-renewal to stay on it. Otherwise you move to the free Open plan.`,
         type: 'subscription_renewal_reminder',
         action_url: '/settings?tab=billing',
         data: {
@@ -1047,7 +1060,7 @@ class SubscriptionService {
         await notificationService.createNotification({
           userId: subscription.user_id,
           title: 'Plan expired',
-          body: `Your ${expiredPlan.name} plan expired and your account was moved to Basic Student.`,
+          body: `Your ${expiredPlan.name} plan ended, so you are on the free Open plan now. Your progress is safe.`,
           type: 'subscription_expired',
           action_url: '/settings?tab=billing',
           data: {

@@ -5,10 +5,61 @@ Hand-built SVG diagrams for lesson pages. Each picture is drawn for one
 phone. A picture is `{ "image_url", "alt", "caption" }`, and where it goes depends on the lesson type:
 
 - **B1–SHS lessons:** `lesson.chunks[i].illustration`, shown on that reading page.
-- **KG lessons:** `lesson.story_illustration` (shown under “Our story”) and
-  `lesson.activities[i].illustration` (shown at the top of that activity).
-  Tapping a KG picture reads its caption aloud, so keep KG captions short and
-  speakable. No letters spelled out with hyphens; a TTS voice reads those badly.
+- **KG lessons:** picture *stacks* the child swipes through:
+  `lesson.story_illustrations` (under “Our story”), `lesson.activities[i].illustrations`
+  (top of that activity) and `lesson.home_illustrations` (“Try it in your day”, finish page).
+  Put the drawing first, then real photos. Tapping a KG picture reads its caption aloud, so keep
+  KG captions short and speakable. No letters spelled out with hyphens; a TTS voice reads those badly.
+
+## Real photos
+
+Any lesson, any class: school pages take `chunks[i].illustrations` (photos shown after the page's
+drawing or code-drawn figure); KG takes the stacks above. Two steps, with a person or Claude looking in between:
+
+```
+node scripts/lesson-images/photos/search.cjs <plan.json> <outDir>   # contact sheet per lesson: rows A, B, … numbered A1…
+# look at every sheet; pick by eye; write alt + caption from what the photo actually shows
+node scripts/lesson-images/photos/add.cjs <picks.json>              # licence-checks, downloads, credits, attaches
+```
+
+**Many lessons at once (attach first, review after).** This is the usual way now:
+
+```
+node scripts/lesson-images/photos/auto.cjs <plan.txt> [more…]   # searches, licence-checks, attaches, copies for review
+node scripts/lesson-images/photos/review.cjs                     # Documents/learnda-photo-review/index.html + photos.csv
+node scripts/lesson-images/photos/fix.cjs remove P0012 P0040     # after review: take photos out
+node scripts/lesson-images/photos/fix.cjs swap P0012             # …or use the next of its 3 spares
+node scripts/lesson-images/photos/fix.cjs search P0012 "words"   # …or search again with other words
+node scripts/lesson-images/photos/fix.cjs caption P0012 "Text"
+```
+
+A plan line is `topic_id: Caption | Caption=search words | Caption@2` (see the top of `auto.cjs`). It searches
+Wikimedia Commons first (licence read from Commons itself), then Openverse photo sources (licence confirmed on the photo's
+page). Most of the search words must appear in the photo's title or categories, and a list of unsafe and
+not-a-photo words (violence, nudity, paintings, maps, stamps…) is always filtered out. Each photo gets an ID in
+`photos/manifest.json` with 3 spares. The review page marks bad photos by tapping and copies their IDs.
+Openverse allows 1,000 searches a day without an account. Commons sometimes says "busy", and the script retries.
+Religious leaders: places of worship only, never pictures of the leaders themselves.
+
+`add.cjs` refuses a photo unless its licence is CC BY, CC0 or public domain, both in Openverse **and** on the photo's
+own page. Deleted photos (404) and sites that block checks (iNaturalist returns 403) are skipped. Captions follow
+the class's band: short and speakable for KG and B1–B3, more explanatory for JHS.
+Preview a lesson at `http://localhost:5180/learn/lesson/draft-<topic_id>` while `npm run dev` is running.
+(`photos-kg1-all-around-us-6-5.cjs` was the first, hand-written version for Parts of a Plant.)
+
+Things that came up in vetting and are always rejected: violent or threatening images (searches for
+"machete" return many), food that is a slaughtered pet or farm animal shown to young children, poisonous plants
+shown as "fruit", birds' eggs or other look-alikes shown as the thing named, stamps, posters and artworks (the
+photo may be free but the artwork in it may not), and religious stained glass for an unrelated idea.
+
+- **Licences:** only public domain, CC0 or CC BY. No NC, because Learnda has paid supporters. No SA or ND, because we crop and re-encode.
+  Check the licence on the photo's own page before use, because the Openverse index can be out of date.
+- **Files:** store each photo locally as WebP, 800px wide and under 100 KB. Don't link to the original site, so it works offline.
+- **Credits:** give each photo `credit` (“Title” by Creator, CC BY 2.0), `credit_url` (its page) and `license_url`.
+  The credit shows in small text under the photo. The links are listed under “Picture credits (for grown-ups)” on the
+  KG finish page, so a child can't tap out of the app.
+- **What to show:** nothing harmful dressed up as food (no black-nightshade berries as “fruit”). Avoid clearly
+  identifiable children's faces. Prefer Ghana or West Africa.
 
 ```
 node scripts/lesson-images/jhs1-mathematics-2-3-1.cjs   # a lesson's diagrams → public/lesson-images/k12/…

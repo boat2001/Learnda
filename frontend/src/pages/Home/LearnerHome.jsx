@@ -29,6 +29,7 @@ import {
 } from '../../constants/education';
 import { getSubjectVisual, subjectColorVars } from '../../constants/subjectVisuals';
 import { readLastActivity } from '../../utils/lastActivity';
+import { downloadAhead } from '../../services/offlineAhead';
 import { speak } from '../../utils/speech';
 import { learnerTier } from '../../constants/ladders';
 
@@ -201,6 +202,13 @@ export default function LearnerHome({ user }) {
     }
     return { ...activity, progress: Number(activity.progress) || 0 };
   }, [user?.id, classLevel]);
+
+  // The lesson the Continue card opens is the one most likely needed next, so
+  // make sure it is on the device even if the signal drops before it is tapped.
+  const continueLessonId = lastActivity?.path?.match(/\/learn\/lesson\/([^/?]+)/)?.[1];
+  useEffect(() => {
+    if (user?.id && continueLessonId) downloadAhead([continueLessonId], { limit: 1 });
+  }, [user?.id, continueLessonId]);
   const stars = Math.max(0, Number(xp) || 0);
   const tier = learnerTier(stars);
   const name = firstName(user);
@@ -227,7 +235,7 @@ export default function LearnerHome({ user }) {
       />
       <header className="learner-home__hello">
         <div className="learner-home__hi">
-          {schoolLine && <button type="button" className="learner-home__school" onClick={() => setEditingClass(true)} aria-label="Edit class and term"><span aria-hidden="true">🏫</span> {schoolLine} <MdEdit aria-hidden="true" /> <span>Edit</span></button>}
+          {schoolLine && <button type="button" className="learner-home__school" onClick={() => setEditingClass(true)} aria-label="Change class or term"><span aria-hidden="true">🏫</span> {schoolLine} <MdEdit aria-hidden="true" /> <span>Change class</span></button>}
           <h1 className="learner-home__greeting">
             <span>
               {greetingLead}{' '}

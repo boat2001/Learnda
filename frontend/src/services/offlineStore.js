@@ -50,7 +50,7 @@ export async function cacheOfflineResponse(owner, endpoint, value) {
   const key = offlineKey(owner, endpoint);
   const old = await readOfflineRecord(key);
   const content = value.content || value.data?.content;
-  await writeOfflineRecord({ key, kind: 'cache', owner, endpoint, value, pinned: Boolean(old?.pinned), title: content?.title || '', contentType: content?.type || '', bytes: new Blob([JSON.stringify(value)]).size, savedAt: Date.now() });
+  await writeOfflineRecord({ key, kind: 'cache', owner, endpoint, value, pinned: Boolean(old?.pinned), keptAt: old?.keptAt, title: content?.title || '', contentType: content?.type || '', bytes: new Blob([JSON.stringify(value)]).size, savedAt: Date.now() });
   const records = (await allOfflineRecords()).filter((row) => row.kind === 'cache' && !row.pinned).sort((a, b) => a.savedAt - b.savedAt);
   let bytes = records.reduce((sum, row) => sum + row.bytes, 0);
   while (records.length > 100 || bytes > 20 * 1024 * 1024) {
@@ -61,13 +61,34 @@ export async function cacheOfflineResponse(owner, endpoint, value) {
   }
 }
 
+// Lessons the app keeps for the learner automatically (the one they are on and
+// the next few). Kept lessons are safe from the rolling cache above, but are
+// capped too, so they can never fill an entry-level phone: past the cap the
+// longest-kept become ordinary cached lessons again.
+export const KEPT_LIMIT = 40;
+
+export async function keepOffline(owner, id) {
+  const key = offlineKey(owner, `/content/${id}`);
+  const record = await readOfflineRecord(key);
+  if (!record) return false;
+  if (!record.pinned) await writeOfflineRecord({ ...record, pinned: true, keptAt: Date.now() });
+  const kept = (await allOfflineRecords()).filter((row) => row.kind === 'cache' && row.owner === owner && row.pinned)
+    .sort((a, b) => (a.keptAt || a.savedAt) - (b.keptAt || b.savedAt));
+  while (kept.length > KEPT_LIMIT) {
+    const row = kept.shift();
+    await writeOfflineRecord({ ...row, pinned: false });
+  }
+  notifyOffline();
+  return true;
+}
+
 export async function pinOfflineContent(owner, id, value) {
   const endpoint = `/content/${id}`;
   await cacheOfflineResponse(owner, endpoint, value);
   const key = offlineKey(owner, endpoint);
   const record = await readOfflineRecord(key);
   if (!record) throw new Error('This lesson could not be saved.');
-  await writeOfflineRecord({ ...record, pinned: true });
+  await writeOfflineRecord({ ...record, pinned: true, keptAt: Date.now() });
   try { await navigator.storage?.persist?.(); } catch { /* Some devices manage storage automatically. */ }
   notifyOffline();
 }

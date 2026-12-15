@@ -22,6 +22,7 @@ const crypto = require('crypto');
 const models = require('../models');
 const authController = require('./authController');
 const access = require('../services/learnerAccess');
+const { getAvatarUrl } = require('../config/upload');
 const { isSuperAdmin } = require('../utils/adminAccess');
 const {
   ACADEMIC_TERMS,
@@ -94,16 +95,26 @@ function failWithDetails(res, error, fallback) {
   return fail(res, error, fallback);
 }
 
+/** A list sent as an array (JSON), as a JSON string (multipart form) or comma separated. */
+function listFrom(raw) {
+  if (Array.isArray(raw)) return raw;
+  const text = String(raw || '').trim();
+  if (text.startsWith('[')) {
+    try { const parsed = JSON.parse(text); if (Array.isArray(parsed)) return parsed; } catch { /* fall through */ }
+  }
+  return text.split(',');
+}
+
 /** The classes a teacher teaches: valid codes only, in school order, no repeats. */
 function parseClasses(raw) {
-  const list = Array.isArray(raw) ? raw : String(raw || '').split(',');
+  const list = listFrom(raw);
   const codes = new Set(list.map((code) => normalizeClassLevelCode(code)).filter((code) => code && !isBannedClassCode(code)));
   return CLASS_LEVEL_CODES.filter((code) => codes.has(code)).slice(0, MAX_CLASSES);
 }
 
 /** The subjects a teacher teaches: slugs such as "mathematics". */
 function parseSubjects(raw) {
-  const list = Array.isArray(raw) ? raw : String(raw || '').split(',');
+  const list = listFrom(raw);
   return [...new Set(list.map((item) => clean(item, 60).toLowerCase()).filter((item) => /^[a-z0-9_]+$/.test(item)))].slice(0, MAX_SUBJECTS);
 }
 
@@ -136,7 +147,8 @@ async function viewingProfile(userId, classLevel) {
 class TeacherController {
   /**
    * POST /auth/teacher/register
-   * { full_name, phone, pin, school_name, classes[], subjects[] }
+   * { full_name, phone, pin, school_name, classes[], subjects[] }, as JSON, or
+   * multipart with an "avatar" photo (lists then come as JSON strings).
    */
   async register(req, res) {
     try {
@@ -174,6 +186,7 @@ class TeacherController {
           sign_in_method: 'teacher',
           full_name: fullName,
           role: 'lecturer',
+          avatar_url: req.file ? getAvatarUrl(req.file) : null,
           profile_complete: true,
           last_active_at: new Date(),
           session_token: crypto.randomUUID(),
@@ -215,9 +228,8 @@ class TeacherController {
     try {
       const phone = access.normalizeGhanaPhone(req.body?.phone);
       if (!phone) throw new HttpError(400, 'Enter your mobile number, like 024 123 4567.', 'PHONE_INVALID');
-      const user = await User.findOne({ where: { phone_number: phone, sign_in_method: 'teacher' } })
-        || await User.findOne({ where: { phone_number: phone, role: 'admin' } });
-      if (!user || !['lecturer', 'admin'].includes(user.role) || !user.pin_hash) {
+      const user = await access.findTeacherByPhone(phone);
+      if (!user) {
         throw new HttpError(404, 'No teacher account uses that number. Check it, or create one.', 'NO_TEACHER');
       }
       if (user.account_status && user.account_status !== 'active') {

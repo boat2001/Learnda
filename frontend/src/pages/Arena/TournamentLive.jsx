@@ -20,6 +20,7 @@ import { getClassLevel } from '../../constants/education';
 import { playUiSound } from '../../utils/uiSounds';
 import { clock, finalTimeLabel, scoreLabel } from './tournamentFormat';
 import './Arena.css';
+import { RowsSkeleton } from '../../components/common/Skeletons';
 
 const LIVE_PHASES = new Set(['lobby', 'question', 'reveal']);
 
@@ -179,7 +180,7 @@ function FinalPanel({ final, me, canPlay, isAuthenticated, ownClass, remainingMs
 
       {phase === 'lobby' && <p className="arena-panel__text">{final.scoreboard.players} {final.scoreboard.players === 1 ? 'player has' : 'players have'} joined.</p>}
       {phase === 'finished' && me?.joined && (
-        <p className="tourney-joined"><MdCheckCircle aria-hidden="true" /> You finished with {scoreLabel(me.score, gentle)}{me.xp_awarded ? ` and earned ${me.xp_awarded} XP` : ''}.</p>
+        <p className="tourney-joined"><MdCheckCircle aria-hidden="true" /> You finished with {scoreLabel(me.score, gentle)}{me.xp_awarded ? ` and earned ${me.xp_awarded} stars` : ''}.</p>
       )}
 
       <div className="tourney-final__actions">{joinArea()}</div>
@@ -256,7 +257,7 @@ export default function TournamentLive() {
     }
   }, [classLevel, final?.session_id, final?.index]);
 
-  if (state.loading && !data) return <section className="arena"><p role="status" className="arena-muted">Opening the {label} tournament…</p></section>;
+  if (state.loading && !data) return <section className="arena"><RowsSkeleton label={`Opening the ${label} tournament`} /></section>;
   if (state.error && !data) {
     return (
       <section className="arena">

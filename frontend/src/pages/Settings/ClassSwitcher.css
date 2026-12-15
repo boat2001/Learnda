@@ -1,0 +1,18 @@
+/* Term 1, 2 and 3 as three pressable buttons under the class. */
+.class-switcher__terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.class-switcher__term {
+  min-height: 2.9rem;
+  padding: 0.5rem;
+  border: 2px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: 800 0.98rem/1.2 var(--font-family-sans);
+  box-shadow: 0 3px 0 var(--press-neutral);
+  cursor: pointer;
+}
+.class-switcher__term:hover:not(:disabled) { border-color: var(--line-strong); }
+.class-switcher__term:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--press-neutral); }
+.class-switcher__term.is-on { border-color: var(--brand-blue); background: var(--tint-blue); color: var(--ink-blue); box-shadow: 0 3px 0 var(--brand-blue); }
+.class-switcher__term:disabled { opacity: 0.6; cursor: not-allowed; }
+.class-switcher__term:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }

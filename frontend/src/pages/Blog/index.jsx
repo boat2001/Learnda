@@ -11,6 +11,7 @@ import { playUiSound } from '../../utils/uiSounds';
 import '../SharedPages.css';
 import PageHeader from '../../components/common/PageHeader';
 import './Blog.css';
+import { RowsSkeleton } from '../../components/common/Skeletons';
 
 const getCategory = (blog) => blog.category || blog.metadata?.category || blog.tags?.[0] || 'General';
 const DEFAULT_TOPICS = [
@@ -369,10 +370,7 @@ export default function Blog() {
         <main className="blog-main">
           {renderCategories()}
           {loading ? (
-            <div className="loading-state">
-              <div className="spinner"></div>
-              <p>Loading articles...</p>
-            </div>
+            <RowsSkeleton count={5} label="Loading articles" />
           ) : (
             renderBlogList()
           )}

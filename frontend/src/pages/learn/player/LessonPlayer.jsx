@@ -11,13 +11,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { FiArrowLeft, FiVolume2, FiVolumeX, FiHeadphones, FiSquare, FiMoon, FiSun, FiBookOpen, FiMenu, FiClipboard, FiLogOut, FiChevronDown } from 'react-icons/fi';
 import { useAuth } from '../../../hooks/useAuth';
+import { formatDisplayName } from '../../../utils/helpers';
 import { useContent } from '../../../hooks/useContent';
 import { useGamification } from '../../../hooks/useGamification';
 import usePageTitle from '../../../hooks/usePageTitle';
 import api from '../../../services/api';
 import { offlineOwner } from '../../../services/offlineStore';
-import SaveOfflineButton from '../../../components/common/SaveOfflineButton';
-import LoadingBuddy from '../../../components/common/LoadingBuddy';
+import { keepLesson, downloadAhead } from '../../../services/offlineAhead';
+import { PlayerSkeleton } from '../../../components/common/Skeletons';
 import { getClassLabel } from '../../../constants/education';
 import { recordGuestCompletion } from '../../../utils/guestProgress';
 import { recordLastActivity, ACTIVITY_TYPES } from '../../../utils/lastActivity';
@@ -28,6 +29,7 @@ import { ProgressTrail, Star, Sticker, Tally } from './marks';
 import useBeeBuddy from './useBeeBuddy';
 import ConfettiOverlay from '../../../components/gamification/ConfettiOverlay';
 import { CheckPage, FinishPage, IntroPage, ReadPage, RecapPage, Verdict, WordsPage } from './SchoolPages';
+import VoicePicker from '../../../components/voice/VoicePicker';
 import { ActivityPage, KgFinish, KgIntro } from './KgPages';
 import { canSpeak, stopSpeaking } from './speech';
 import { getStoredThemePreference, resolveThemePreference, saveThemePreference } from '../../../utils/theme';
@@ -93,6 +95,7 @@ export default function LessonPlayer() {
   const [pageDone, setPageDone] = useState(false); // word game / recap finished
   const [starPop, setStarPop] = useState(null);
   const [planOpen, setPlanOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false); // voices expand inside the lesson menu
   const [theme, setTheme] = useState(() => resolveThemePreference(getStoredThemePreference()));
   const [readingAloud, setReadingAloud] = useState(false);
   const readPageRef = useRef(null);
@@ -192,7 +195,7 @@ export default function LessonPlayer() {
     total: steps.length,
     result: step?.kind === 'check' ? results[step.id] : null,
     level,
-    name: String(user?.first_name || user?.full_name || '').trim().split(/\s+/)[0] || '',
+    name: formatDisplayName(user?.first_name || user?.full_name).split(/\s+/)[0],
     resumeAt,
     soundOn,
     readingAloud,
@@ -244,6 +247,23 @@ export default function LessonPlayer() {
       .sort((a, b) => a.lesson_number - b.lesson_number)[0] || null;
   }, [siblings.lessons, lessonId, lessonNumber]);
 
+  // ---- offline, automatically ----
+  // Keep this lesson on the device, and fetch the next few in the background so
+  // the learner can carry on without a signal. No button: it just works.
+  useEffect(() => {
+    if (draftPreview || status !== 'ready' || !user) return;
+    keepLesson(lessonId);
+  }, [draftPreview, status, lessonId, user]);
+
+  useEffect(() => {
+    if (draftPreview || status !== 'ready' || !user || !lessonNumber || !siblings.lessons.length) return;
+    const upcoming = [...siblings.lessons]
+      .filter((l) => l.id !== lessonId && Number(l.lesson_number) > Number(lessonNumber))
+      .sort((a, b) => a.lesson_number - b.lesson_number)
+      .map((l) => l.id);
+    downloadAhead(upcoming);
+  }, [draftPreview, status, user, lessonId, lessonNumber, siblings.lessons]);
+
   // What the Home "continue" card shows about this lesson.
   const activityPlace = {
     subject: siblings.subjectName || meta.subject_name || '',
@@ -276,6 +296,7 @@ export default function LessonPlayer() {
     const seconds = Math.round((Date.now() - startedAt.current) / 1000);
     const base = {
       checks: checks.length,
+      answered: done.filter((r) => r.done).length,
       right: done.filter((r) => r.correct).length,
       firstTry: done.filter((r) => r.correct && r.tries === 1).length,
       missed: done.filter((r) => !r.correct).length,
@@ -283,6 +304,8 @@ export default function LessonPlayer() {
       stars: done.reduce((n, r) => n + (r.stars || 0), 0) + steps.filter((s) => s.kind === 'play').reduce((n, s) => n + (results[s.id]?.stars || 0), 0),
       bestRun: runs(steps, results, steps.length).best,
       minutes: Math.max(1, Math.round(seconds / 60)),
+      // One entry per question, in order, for the answer row on the finish page.
+      questions: checks.map((s, i) => ({ number: i + 1, done: Boolean(results[s.id]?.done), correct: Boolean(results[s.id]?.correct), tries: results[s.id]?.tries || 0 })),
       dateLabel: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase(),
     };
     const xp = completedBefore ? 0 : xpFor(level, base);
@@ -333,9 +356,12 @@ export default function LessonPlayer() {
     if (target && (target.kind === 'finish' || target.kind === 'kg-finish')) finish();
   }, [finish, steps]);
 
+  // The word game and the recap must be finished to go on; a page already
+  // passed can be left again without redoing it.
   const canAdvance = !step ? false
     : step.kind === 'check' || step.kind === 'play' ? Boolean(results[step.id]?.done)
-      : step.kind !== 'finish' && step.kind !== 'kg-finish';
+      : step.kind === 'words' || step.kind === 'recap' ? pageDone || index < furthest
+        : step.kind !== 'finish' && step.kind !== 'kg-finish';
 
   const partsOf = (s) => (s?.kind === 'read' ? (s.parts?.length || 1) : 0);
   // A page already passed opens fully; a new one starts with its first part.
@@ -375,11 +401,11 @@ export default function LessonPlayer() {
   useEffect(() => {
     const onKey = (event) => {
       if (event.target.closest?.('input, textarea, button, a, select, [contenteditable="true"]') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key === 'Enter' && canAdvance) { event.preventDefault(); advance(); }
+      if (event.key === 'Enter' && canAdvance && !planOpen && !openPanel) { event.preventDefault(); advance(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [advance, canAdvance]);
+  }, [advance, canAdvance, planOpen, openPanel]);
 
   const onCheckResult = (id, value) => {
     setResults((prev) => ({ ...prev, [id]: value }));
@@ -393,9 +419,7 @@ export default function LessonPlayer() {
   // ---- render ----
   if (status === 'loading') {
     return (
-      <div className="lp lp--loading" aria-busy="true">
-        <div className="lp-stage"><LoadingBuddy label="Opening your lesson" /><div className="lp-skeleton" /><div className="lp-skeleton lp-skeleton--short" /><div className="lp-skeleton" /></div>
-      </div>
+      <div className="lp lp--loading" aria-busy="true"><PlayerSkeleton label="Opening your lesson" /></div>
     );
   }
   if (status !== 'ready' || !lesson || !step) {
@@ -423,6 +447,9 @@ export default function LessonPlayer() {
   const countsStars = !completedBefore;
   const shownPoints = Number(totalXp || 0) + (countsStars && !summary ? earnedStars : 0);
   const doneChecks = Object.values(results).filter((r) => r.done);
+  // Questions only (puzzles are not questions), for "2 of 3 right so far".
+  const answeredChecks = steps.filter((s) => s.kind === 'check' && results[s.id]?.done).map((s) => results[s.id]);
+  const checkTally = { answered: answeredChecks.length, right: answeredChecks.filter((r) => r.correct).length };
   const paidLater = summary ? 'Added' : 'Added when you finish';
   const starSources = !countsStars ? [] : kg ? [
     { label: 'Finishing the lesson', note: paidLater, stars: 10 },
@@ -450,8 +477,8 @@ export default function LessonPlayer() {
     read: morePartsHere ? 'Continue' : steps[index + 1]?.kind === 'check' ? 'Try a question' : 'Next',
     check: result?.done ? 'Continue' : 'Check',
     play: results[step.id]?.done ? 'Continue' : 'Solve it to go on',
-    words: pageDone ? 'Next' : 'Skip for now',
-    recap: 'Finish the lesson',
+    words: canAdvance ? 'Next' : 'Name every word to go on',
+    recap: canAdvance ? 'Finish the lesson' : 'Tick every one to finish',
     activity: step.kind === 'activity' && step.number === step.total ? 'We did it!' : 'Done! Next one',
   }[step.kind];
 
@@ -462,7 +489,6 @@ export default function LessonPlayer() {
   // tablets and phones (CSS shows one copy or the other).
   const settingButtons = (
     <>
-      <SaveOfflineButton content={lesson} id={lessonId} />
       <button type="button" className="lp-hud lp-hud--icon" aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Turn sound off' : 'Turn sound on'} onClick={toggleSound}>{soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}</button>
       <button type="button" className="lp-hud lp-hud--icon" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>{theme === 'dark' ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</button>
     </>
@@ -528,6 +554,14 @@ export default function LessonPlayer() {
                   {theme === 'dark' ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}<span>Dark mode</span><span className="lp-switch" aria-hidden="true" />
                 </button>
               </div>
+              {canSpeak() && (
+                <div className="lp-menu__lesson">
+                  <button type="button" className="lp-menu__head" aria-expanded={voiceOpen} aria-controls="lp-reading-voices" onClick={() => { stopSpeaking(); setVoiceOpen((open) => !open); }}>
+                    <span><FiHeadphones aria-hidden="true" /> Reading voice</span><FiChevronDown aria-hidden="true" />
+                  </button>
+                  {voiceOpen && <div className="lp-menu__voices" id="lp-reading-voices"><VoicePicker compact /></div>}
+                </div>
+              )}
               <div className="lp-menu__lesson">
                 <button type="button" className="lp-menu__head" aria-expanded={detailsOpen} aria-controls="lp-lesson-details" onClick={() => setDetailsOpen((open) => !open)}>
                   <span>Lesson details</span><FiChevronDown aria-hidden="true" />
@@ -549,7 +583,7 @@ export default function LessonPlayer() {
               <div role="menu" aria-label="Lesson menu">
                 <FunMenuItems extras={extras} kind="lesson" onPick={() => { setOpenPanel(null); stopSpeaking(); }} />
                 <p className="lp-menu__group" aria-hidden="true">For teachers and parents</p>
-                <button type="button" role="menuitem" onClick={() => { setOpenPanel(null); stopSpeaking(); setPlanOpen(true); }}><FiClipboard aria-hidden="true" />Lesson plan</button>
+                <button type="button" role="menuitem" onClick={() => { setOpenPanel(null); stopSpeaking(); setVoiceOpen(false); setPlanOpen(true); }}><FiClipboard aria-hidden="true" />Lesson plan</button>
                 <hr className="lp-menu__rule" role="separator" />
                 <Link role="menuitem" to={backTo} onClick={() => stopSpeaking()}><FiLogOut aria-hidden="true" />{backLabel}</Link>
               </div>
@@ -565,19 +599,19 @@ export default function LessonPlayer() {
           <>
             {step.kind === 'intro' && (
               <>
-                <IntroPage lesson={lesson} subjectName={siblings.subjectName} classLabel={getClassLabel(classCode)} lessonNumber={lessonNumber}
+                <IntroPage lesson={lesson} learnerName={formatDisplayName(user?.first_name || user?.full_name).split(/\s+/)[0]} subjectName={siblings.subjectName} classLabel={getClassLabel(classCode)} lessonNumber={lessonNumber}
                   pageCount={pageCount} checkCount={checkCount} wordCount={terms.length} minutes={minutes}
                   resumeAt={resumeAt > 0 ? (steps.slice(0, resumeAt + 1).reverse().find((s) => s.kind === 'read')?.page || 1) : 0} completedBefore={completedBefore} />
                 <button type="button" className="lp-linkish lp-plan-link" onClick={() => { stopSpeaking(); setPlanOpen(true); }}>Lesson plan for teachers and parents</button>
               </>
             )}
             {step.kind === 'read' && <ReadPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} terms={terms} shown={shownOn(index)} onRevealMore={revealMore} onRevealAll={revealAll} speechLang={subjectSlug === 'ghanaian_language' ? 'twi' : null} lessonInfo={lessonInfo} />}
-            {step.kind === 'check' && <CheckPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} result={result} onReady={setAnswerReady} onResult={(v) => onCheckResult(step.id, v)} />}
+            {step.kind === 'check' && <CheckPage ref={readPageRef} onSpeakingChange={setReadingAloud} step={step} result={result} onReady={setAnswerReady} onResult={(v) => onCheckResult(step.id, v)} tally={checkTally} />}
             {step.kind === 'play' && <PlayPage step={step} result={results[step.id]} onResult={(v) => onCheckResult(step.id, v)} onCelebrate={() => celebrate('pop', ['⭐', '🎉', '🐝'])} />}
             {step.kind === 'words' && <WordsPage terms={step.terms} onComplete={() => setPageDone(true)} />}
             {step.kind === 'recap' && <RecapPage points={step.points} onComplete={() => setPageDone(true)} />}
             {step.kind === 'finish' && summary && (
-              <FinishPage summary={summary} nextLesson={nextLesson}
+              <FinishPage summary={summary} nextLesson={nextLesson} credits={step.credits}
                 backTo={backTo} backLabel={backLabel} onRestart={restart}>
                 <FunCorner contentId={lessonId} engagement={lesson.user_engagement} level={level} extras={extras} kind="lesson" />
               </FinishPage>
@@ -595,7 +629,7 @@ export default function LessonPlayer() {
                 })} />
             )}
             {step.kind === 'kg-finish' && (
-              <KgFinish stickers={activities.length} total={activities.length} words={step.words} homeConnection={step.homeConnection}
+              <KgFinish stickers={activities.length} total={activities.length} words={step.words} homeConnection={step.homeConnection} homePictures={step.homePictures} credits={step.credits}
                 backTo={backTo} backLabel={backLabel} onRestart={restart}>
                 <FunCorner contentId={lessonId} engagement={lesson.user_engagement} level={level} extras={extras} kind="lesson" />
               </KgFinish>

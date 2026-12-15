@@ -28,6 +28,7 @@ import {
 } from '../../constants/education';
 import { getSubjectVisual, subjectColorVars } from '../../constants/subjectVisuals';
 import { recordLastActivity, ACTIVITY_TYPES } from '../../utils/lastActivity';
+import { downloadAhead } from '../../services/offlineAhead';
 import { speak } from '../../utils/speech';
 import { lessonSchedule, weekLabel } from './lessonSchedule';
 import ClassTermModal from './ClassTermModal';
@@ -140,6 +141,14 @@ export default function SubjectPage() {
   const showPractice = Boolean(user) && isHomeClass && isFeatureEnabled('quizzes', levelGroup);
   const classPath = (code) => `/learn/${slug}${code ? `?class=${encodeURIComponent(code)}` : ''}`;
 
+  // Offline, automatically: in the learner's own class, quietly download the
+  // lesson they are up to and the next few, so they are ready with no signal.
+  useEffect(() => {
+    if (!user || !isHomeClass || lessonState.loading || !nextLesson) return;
+    const from = lessons.indexOf(nextLesson);
+    downloadAhead(lessons.slice(Math.max(0, from)).filter((l) => !isDone(l)).map((l) => l.id));
+  }, [user, isHomeClass, lessonState.loading, nextLesson, lessons]);
+
   usePageTitle(subject ? `${subject.name} · ${getClassLabel(viewingClass)}` : unitNoun.singular);
 
   const openLesson = (lesson) => {
@@ -202,7 +211,7 @@ export default function SubjectPage() {
           <span className="subject-hero__class">
             {getClassLabel(viewingClass)} · {selectedTerm}{isRevision ? ' · Revision' : ''}
           </span>
-          <button type="button" className="subject-hero__change" aria-label="Edit class and term" onClick={() => setEditing(true)}><MdEdit aria-hidden="true" /> Edit</button>
+          <button type="button" className="subject-hero__change" aria-label="Change class or term" onClick={() => setEditing(true)}><MdEdit aria-hidden="true" /> Change class</button>
           </div>
           <h1 className="subject-hero__title">
             {subject?.name || (subjectState.loading ? '…' : unitNoun.singular)}

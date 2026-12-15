@@ -79,7 +79,7 @@ export default function BadgeUnlockModal({ badge, onClose }) {
 
           {badge.xp_reward > 0 && (
             <div className="badge-modal__xp-reward">
-              +{badge.xp_reward} XP bonus
+              +{badge.xp_reward} bonus stars
             </div>
           )}
 

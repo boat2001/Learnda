@@ -45,12 +45,14 @@ export default function NetworkBanner() {
     return () => { stop(); clearTimeout(timer); };
   }, []);
 
-  if (state === 'online' && !pending && !storageError) return null;
+  // Online, work waiting to sync is handled quietly in the background
+  // (OfflineSyncHost), so there is nothing to show or press.
+  if (state === 'online' && !storageError) return null;
   return (
     <div className={`net-banner net-banner--${state}`} role="status" aria-live="polite">
       {storageError || (state === 'offline'
-        ? <>📡 You’re offline. Open your <Link to="/offline">saved lessons</Link>.{pending > 0 ? ` ${pending} updates saved on this device.` : ''}</>
-        : pending ? <><Link to="/offline">{pending} learning updates waiting to sync</Link></> : <>✅ Back online</>)}
+        ? <>📡 No internet, keep learning. <Link to="/offline">See what’s ready</Link>.{pending > 0 ? ' Your work is safe and will save when you’re back online.' : ''}</>
+        : <>✅ Back online{pending > 0 ? '. Saving your work…' : ''}</>)}
     </div>
   );
 }

@@ -2,8 +2,7 @@
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import HomePageSkeleton from './HomePageSkeleton';
-import PageSkeleton from './PageSkeleton';
-import { ClassPageSkeleton, InfoPageSkeleton, ListPageSkeleton, ProgressPageSkeleton, SubjectPageSkeleton } from './Skeletons';
+import { ClassPageSkeleton, InfoPageSkeleton, ListPageSkeleton, PlayerSkeleton, ProgressPageSkeleton, SubjectPageSkeleton } from './Skeletons';
 
 // Footer and info pages share the playful page header and card layout.
 const INFO_PAGES = [
@@ -11,16 +10,25 @@ const INFO_PAGES = [
   '/education-policies', '/study-tips', '/exam-preparation', '/partnerships', '/contact',
   '/report', '/feature-requests', '/contribute', '/privacy', '/policies', '/child-safety',
   '/terms', '/community-guidelines', '/accessibility', '/blog', '/events', '/spotlights',
-  '/success-stories', '/socials', '/join', '/invite', '/investments', '/rewards', '/features',
+  '/success-stories', '/socials', '/join', '/invite', '/investments', '/rewards', '/pricing',
 ];
 const ACCOUNT_PAGES = ['/settings', '/notifications', '/resources', '/past-questions', '/files', '/upgrade'];
 
 const startsWithAny = (pathname, prefixes) => prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
+// compact: rendered inside the main layout, which already gives the page its
+// margins. Otherwise (app start, before the layout is ready) the skeleton is
+// wrapped in .sk-fullpage, so it never touches the screen edges.
 export default function RouteFallback({ compact = false }) {
   const { pathname } = useLocation();
   const { isAuthenticated } = useAuth();
+  const skeleton = pickSkeleton(pathname, isAuthenticated);
+  // The lesson and practice player sets its own width.
+  if (compact || /^\/(learn\/lesson|practice\/session)\//.test(pathname)) return skeleton;
+  return <div className="sk-fullpage">{skeleton}</div>;
+}
 
+function pickSkeleton(pathname, isAuthenticated) {
   if (pathname === '/') return <HomePageSkeleton isAuthenticated={isAuthenticated} />;
   if (pathname === '/learn') return <ClassPageSkeleton variant="tiles" label="Opening Learn" />;
   if (pathname === '/practice') return <ClassPageSkeleton variant="rows" label="Opening Practice" />;
@@ -33,9 +41,7 @@ export default function RouteFallback({ compact = false }) {
   if (startsWithAny(pathname, INFO_PAGES)) return <InfoPageSkeleton />;
   if (startsWithAny(pathname, ACCOUNT_PAGES)) return <ListPageSkeleton />;
 
-  // Full-screen routes outside the main layout (lesson player, admin) keep the
-  // full-page skeleton; inside the layout a simple list shape fits best.
-  return compact
-    ? <ListPageSkeleton />
-    : <PageSkeleton title="Loading Learnda" subtitle="Preparing the next experience." cardCount={8} />;
+  // Full-screen routes outside the main layout: the lesson and practice player.
+  if (/^\/(learn\/lesson|practice\/session)\//.test(pathname)) return <PlayerSkeleton />;
+  return <ListPageSkeleton />;
 }

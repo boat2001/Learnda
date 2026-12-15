@@ -325,7 +325,7 @@
   font-weight: 800;
 }
 
-/* ID / phone switch */
+/* Learnda ID / Parent and teacher switch */
 .la-tabs {
   display: grid;
   grid-auto-flow: column;
@@ -527,6 +527,74 @@
 .la-pin__key--back { font-size: 1.3rem; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-soft); }
 
 .la-pin-create { display: flex; flex-direction: column; gap: 14px; }
+
+/* Typing a username: the box and the line under it say if it is free. */
+/* !important: the auth dialog's own field rule is very specific. */
+.la-username-input.is-free { border-color: var(--brand-green) !important; }
+.la-username-input:is(.is-taken, .is-problem) { border-color: var(--brand-orange) !important; }
+.la-username-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 1.5em;
+  margin: -4px 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.la-username-status.is-free { color: var(--ink-green); }
+.la-username-status:is(.is-taken, .is-problem, .is-error) { color: var(--ink-orange); }
+.la-username-status svg { flex: none; }
+.la-usernames__ideas { display: flex; flex-direction: column; gap: 12px; }
+
+/* Username ideas: big, spaced letters so each one is easy to read and spell. */
+.la-usernames { display: flex; flex-direction: column; gap: 14px; }
+
+.la-usernames__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 64px;
+}
+
+.la-username {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 4px 0 var(--line);
+  font-family: var(--font-family-heading);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.la-username:hover { border-color: var(--brand-blue); }
+.la-username:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+
+.la-username.is-on {
+  border-color: var(--brand-blue);
+  background: var(--tint-blue);
+  color: var(--ink-blue);
+  box-shadow: 0 4px 0 var(--brand-blue);
+}
+
+.la-usernames__more { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 480px) {
+  .la-usernames__list { grid-template-columns: 1fr; gap: 10px; }
+  .la-username { min-height: 56px; }
+}
 
 /* The Learnda ID shown after registration */
 .la-idcard {

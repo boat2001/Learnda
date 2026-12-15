@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import { useSubscription } from '../../hooks/useSubscription';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import { toDisplayName } from '../../utils/contributionPlans';
+import { ENTRY_PAID_PLAN, PLAN_CATALOG, toDisplayName } from '../../utils/contributionPlans';
 import PlanCard from './PlanCard';
 import ContributionAppeal from './ContributionAppeal';
 import './Subscription.css';
@@ -32,7 +32,7 @@ export default function UpgradePrompt({
       const featureMessages = {
         'personalization': 'Personalized learning recommendations',
         'commenting': 'Join discussions and ask questions',
-        'contributions': 'Contribute content and earn XP',
+        'contributions': 'Contribute content and earn stars',
         'unlimited_pls': 'Unlimited Personal Learning Space',
         'premium_content': 'Access to premium content',
         'advanced_analytics': 'Advanced learning analytics',
@@ -50,16 +50,16 @@ export default function UpgradePrompt({
     
     // Map features to required plans
     const featureToPlan = {
-      'personalization': 'Serious Student',
-      'commenting': 'Serious Student',
-      'contributions': 'Serious Student',
-      'unlimited_pls': 'Serious Student',
-      'premium_content': 'Serious Student',
-      'advanced_analytics': 'Master Student',
-      'study_groups': 'Master Student',
+      'personalization': 'Essential',
+      'commenting': 'Essential',
+      'contributions': 'Essential',
+      'unlimited_pls': 'Essential',
+      'premium_content': 'Essential',
+      'advanced_analytics': 'Plus',
+      'study_groups': 'Plus',
     };
-    
-    return featureToPlan[feature] || 'Serious Student';
+
+    return featureToPlan[feature] || ENTRY_PAID_PLAN;
   };
 
   const getFeatureIcon = () => {
@@ -121,31 +121,8 @@ export default function UpgradePrompt({
       },
     ];
 
-    const featureComparison = {
-      'Serious Student': [
-        'Limited PLS (20 items)',
-        'Lessons for core courses',
-        'Download files (5/day)',
-        'View more files on-site (10/day)',
-        'Practice past questions (10/day)',
-        'Join study groups for core courses',
-        'Contribute files and edutainment',
-        // 'Earn cash rewards (1/day)',
-        // '50% contribution revenue share',
-      ],
-      'Master Student': [
-        'Unlimited PLS',
-        'Lessons for all courses',
-        'Download files (10/day)',
-        'View files on-site (15/day)',
-        'Practice past questions (20/day)',
-        'Create and join study groups',
-        'Contribute all content',
-        'Access to new features first',
-        // 'Earn more cash rewards (2/day)',
-        'Bonus XP for content you create',
-      ],
-    };
+    // Each plan's own list of what it gives, from the shared plan list.
+    const featureComparison = Object.fromEntries(PLAN_CATALOG.map((p) => [p.name, p.perks]));
 
     return (
       <div className="plan-comparison">
@@ -184,40 +161,19 @@ export default function UpgradePrompt({
   const renderUpgradePlans = () => {
     const requiredPlan = getRequiredPlan();
     
-    const plans = [
-      {
-        name: 'Serious Student',
-        price: 0.5,
-        features: [
-          'Animated illustrations',
-          'Interactive past questions',
-          'Unlimited PLS',
-          'Comment & contribute',
-          'XP rewards for your content',
-        ],
-        recommended: requiredPlan === 'Serious Student',
-      },
-      {
-        name: 'Master Student',
-        price: 1,
-        features: [
-          'Advanced visuals',
-          'Mock exams',
-          'Study groups',
-          'Contribute lessons/videos',
-          'Bonus XP for your content',
-          'Ask questions to lecturers',
-        ],
-        recommended: requiredPlan === 'Master Student',
-      },
-    ];
+    const plans = PLAN_CATALOG.filter((p) => p.price > 0).map((p) => ({
+      name: p.name,
+      price: p.price,
+      features: p.perks,
+      recommended: requiredPlan === p.name,
+    }));
 
     return (
       <div className="upgrade-plans-modal">
         <ContributionAppeal />
         <div className="plans-header">
-          <h3>Pick what fits your budget</h3>
-          <p>Any amount keeps Learnda running — and opens up more for you</p>
+          <h3>Pick the plan that fits</h3>
+          <p>Every paid plan keeps Learnda running, and opens up more for you</p>
           {showClose && (
             <button 
               className="close-plans"

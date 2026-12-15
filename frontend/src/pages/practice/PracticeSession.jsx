@@ -7,8 +7,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { FiArrowLeft, FiChevronDown, FiFlag, FiHeadphones, FiLogOut, FiMenu, FiMoon, FiSquare, FiSun, FiVolume2, FiVolumeX, FiClock } from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth';
-import SaveOfflineButton from '../../components/common/SaveOfflineButton';
-import LoadingBuddy from '../../components/common/LoadingBuddy';
+import { keepLesson } from '../../services/offlineAhead';
+import { PlayerSkeleton } from '../../components/common/Skeletons';
 import usePageTitle from '../../hooks/usePageTitle';
 import { useSubscription } from '../../hooks/useSubscription';
 import { useAnalytics } from '../../hooks/useAnalytics';
@@ -286,6 +286,8 @@ export default function PracticeSession() {
           markGuestPaperOpened(practiceId);
         }
         setPractice(response.content);
+        // Keep this set on the device so it still opens without a signal.
+        if (user?.id) keepLesson(practiceId);
       } catch (loadError) {
         if (!isMounted) return;
         if (isContributionRequired(loadError)) {
@@ -545,9 +547,7 @@ export default function PracticeSession() {
   // ---- render ----
   if (loading) {
     return (
-      <div className="lp lp--loading" aria-busy="true">
-          <div className="lp-stage"><LoadingBuddy label="Getting your practice ready" /><div className="lp-skeleton" /><div className="lp-skeleton lp-skeleton--short" /><div className="lp-skeleton" /></div>
-      </div>
+      <div className="lp lp--loading" aria-busy="true"><PlayerSkeleton label="Getting your practice ready" /></div>
     );
   }
 
@@ -580,7 +580,6 @@ export default function PracticeSession() {
   const checking = phase === 'active' && !outcome;
   const settingButtons = (
     <>
-      <SaveOfflineButton content={practice} id={practiceId} />
       <button type="button" className="lp-hud lp-hud--icon" aria-pressed={soundOn} aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'} title={soundOn ? 'Turn sound off' : 'Turn sound on'} onClick={toggleSound}>{soundOn ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}</button>
       <button type="button" className="lp-hud lp-hud--icon" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>{theme === 'dark' ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}</button>
     </>
@@ -692,7 +691,7 @@ export default function PracticeSession() {
               <p className="lp-cover__note"><Bee size={26} /> {previousBest >= 100 ? 'You got 100% last time. Can you do it again?' : `Your best so far is ${previousBest}%. Can you beat it?`}</p>
             )}
             {!canAccess && (
-              <UpgradePrompt requiredPlan="Serious Student" feature="premium practice sessions" onUpgrade={() => window.dispatchEvent(new CustomEvent('openUpgradeModal'))} />
+              <UpgradePrompt requiredPlan="Essential" feature="premium practice sessions" onUpgrade={() => window.dispatchEvent(new CustomEvent('openUpgradeModal'))} />
             )}
           </section>
         )}

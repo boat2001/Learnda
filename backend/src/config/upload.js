@@ -141,8 +141,18 @@ const handleUploadError = (err, req, res, next) => {
   return res.status(500).json({ success: false, error: 'File storage is unavailable. Please try again.' });
 };
 
+/** One "avatar" photo on a sign-up form; multer errors become a friendly 400. */
+const avatarUpload = (req, res, next) => uploadAvatar.single('avatar')(req, res, (error) => {
+  if (!error) return next();
+  const message = error.code === 'LIMIT_FILE_SIZE'
+    ? 'The photo is too big. Choose one under 5 MB.'
+    : error.code === 'LIMIT_FILE_TYPE' ? error.message : 'The photo could not be uploaded. Try another one.';
+  return res.status(400).json({ success: false, error: message, code: 'AVATAR_INVALID' });
+});
+
 module.exports = {
   uploadDir,
+  avatarUpload,
   upload,
   uploadCommunity,
   uploadAvatar,

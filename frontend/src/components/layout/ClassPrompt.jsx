@@ -11,17 +11,10 @@ import FormModal from "../common/FormModal";
 import GuestClassPicker from "../../pages/learn/GuestClassPicker";
 import { useAuth } from "../../hooks/useAuth";
 import { openAuth, readGuestClass, writeGuestClass, writeGuestTerm } from "../../utils/guestProgress";
+import { classPromptDismissed as wasDismissed, dismissClassPrompt as rememberDismissed } from "./classPromptMemory";
 import "../../pages/learn/ClassPlacementPrompt.css";
 
-const DISMISSED_KEY = "learnda_class_prompt_dismissed";
 const SHOW_DELAY_MS = 900;
-
-const wasDismissed = () => {
-  try { return window.sessionStorage.getItem(DISMISSED_KEY) === "1"; } catch { return false; }
-};
-const rememberDismissed = () => {
-  try { window.sessionStorage.setItem(DISMISSED_KEY, "1"); } catch { /* storage is optional */ }
-};
 
 export default function ClassPrompt() {
   const { isAuthenticated, hasChecked } = useAuth();
@@ -73,7 +66,7 @@ export default function ClassPrompt() {
         <span>or</span>
       </p>
       <button type="button" className="btn btn-secondary class-prompt__register" onClick={register}>
-        ✨ Create a free account and tell us there
+        🥳 Create an account and tell us there
       </button>
       <button type="button" className="class-prompt__teacher" onClick={teacher}>
         🍎 I’m a teacher

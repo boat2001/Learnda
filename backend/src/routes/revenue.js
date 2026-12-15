@@ -20,7 +20,7 @@ router.get('/earnings', authenticate, async (req, res) => {
     if (sharePercentage === 0) {
       return res.status(403).json({
         success: false,
-        error: 'Your current plan does not support contributor earnings. Upgrade to Serious Student or Master Student.'
+        error: 'Your current plan does not support contributor earnings. Choose a paid plan to earn from contributions.'
       });
     }
 

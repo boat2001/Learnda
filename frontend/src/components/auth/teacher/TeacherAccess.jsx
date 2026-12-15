@@ -4,10 +4,12 @@
 //   * New device: mobile number, then PIN.
 //   * Forgot the PIN: mobile number + the rescue code shown at sign-up, then a
 //     new PIN (and a fresh rescue code).
-//   * Sign-up (instant): name and number, a PIN, then what you teach. The
-//     rescue code is shown before the account opens, so it is not missed.
+//   * Sign-up (instant): photo and name, what and where you teach, your
+//     number, then a PIN. The rescue code is shown before the account opens,
+//     so it is not missed.
 //
-// TeacherSignIn is also the "Teacher" tab of Find my account.
+// TeacherDoor is the teacher side of the "Parent / Teacher" login tab, where
+// the phone number has already been typed.
 import { useEffect, useMemo, useState } from 'react';
 import { FiArrowLeft, FiCheck, FiCopy, FiLock } from 'react-icons/fi';
 import api from '../../../services/api';
@@ -16,6 +18,7 @@ import { useAuthStore } from '../../../store/authStore';
 import { CLASS_LEVELS, LEVEL_GROUP_LABELS, getLevelGroup } from '../../../constants/education';
 import SchoolPicker from '../../common/SchoolPicker';
 import { AccountAvatar, PinPad, PinCreate } from '../learner/pieces';
+import PhotoPicker from '../learner/PhotoPicker';
 import { forgetAccount, listDeviceAccounts, rememberAccount } from '../../../utils/deviceAccounts';
 import { markDeviceKnown } from '../../../utils/deviceFamiliarity';
 import { accessErrorMessage } from '../accessErrors';
@@ -25,6 +28,7 @@ import '../learner/LearnerAccess.css';
 import './TeacherAccess.css';
 
 const GROUPS = ['KINDERGARTEN', 'PRIMARY', 'JHS', 'SHS'];
+const TEACHER_STEPS = ['personal', 'teach', 'contact', 'pin'];
 
 /** A Ghana mobile number: 0XX XXX XXXX or +233 XX XXX XXXX. */
 export const phoneLooksRight = (raw) => /^(?:0|\+?233)[25]\d{8}$/.test(String(raw).replace(/[\s-]/g, ''));
@@ -52,7 +56,7 @@ function RescueCodeCard({ code, title = 'Save your rescue code', onContinue, cta
   const copy = async () => setCopied(await copyText(code));
   return (
     <div className="la-screen ta-rescue">
-      <h2 className="la-title">{title} 🛟</h2>
+      <h2 className="la-title">{title}</h2>
       <p className="la-lead">If you ever forget your PIN, this code and your number get you back in. We show it only now.</p>
       <div className="ta-rescue__code" aria-label={`Rescue code ${code.split('').join(' ')}`}>{code}</div>
       <button type="button" className="la-btn la-btn--secondary" onClick={copy}>
@@ -110,7 +114,7 @@ export function TeacherSignIn({ onSignedIn, onRegister, onForgot }) {
             <h2 className="la-title">Welcome back, {card.name.split(' ')[0]}!</h2>
           </div>
         </div>
-        <p className="la-lead"><FiLock aria-hidden="true" /> Enter your PIN</p>
+        <p className="la-lead"><FiLock aria-hidden="true" /> Tap in your 4 secret numbers.</p>
         <PinPad key={padKey} busy={busy} onComplete={(pin) => attempt(() => learnerAccessApi.unlock(card.token, { pin }))} />
         {error ? <p className="la-error" role="alert">{error.text}</p> : null}
         {busy ? <p className="la-hint la-center">Opening…</p> : null}
@@ -121,10 +125,10 @@ export function TeacherSignIn({ onSignedIn, onRegister, onForgot }) {
 
   return (
     <div className="la-screen">
-      <h2 className="la-title">Welcome back, teacher 👋</h2>
+      <h2 className="la-title">Welcome back, teacher!</h2>
       {cards.length && !usePhone ? (
         <>
-          <p className="la-lead">Tap your name.</p>
+          <p className="la-lead">Tap your name, then your PIN. Class is waiting!</p>
           <ul className="la-accounts">
             {cards.map((account) => (
               <li key={account.user_id}>
@@ -132,7 +136,7 @@ export function TeacherSignIn({ onSignedIn, onRegister, onForgot }) {
                   <AccountAvatar name={account.name} url={account.avatar_url} />
                   <span className="la-account__text">
                     <span className="la-account__name">{account.name}</span>
-                    <span className="la-account__meta">🍎 Teacher{account.phone_hint ? ` · ${account.phone_hint}` : ''}</span>
+                    <span className="la-account__meta">Teacher{account.phone_hint ? ` · ${account.phone_hint}` : ''}</span>
                   </span>
                 </button>
               </li>
@@ -220,10 +224,10 @@ function Rescue({ initialPhone = '', onSignedIn, onBack }) {
 }
 
 function Register({ onSignedIn, onSignIn }) {
-  const [step, setStep] = useState('you'); // you | pin | teach
+  const [step, setStep] = useState('personal');
+  const [photo, setPhoto] = useState(null);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [pin, setPin] = useState('');
   const [schoolName, setSchoolName] = useState('');
   const [classes, setClasses] = useState([]);
   const [subjects, setSubjects] = useState([]);
@@ -259,47 +263,90 @@ function Register({ onSignedIn, onSignIn }) {
   const levelGroup = useMemo(() => (classes.length ? getLevelGroup(classes[0]) : null), [classes]);
   const toggle = (list, setList, value) => setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
-  const youReady = fullName.trim().length >= 2 && phoneLooksRight(phone);
+  const nameReady = fullName.trim().length >= 2;
   const teachReady = classes.length > 0 && schoolName.trim().length >= 2;
+  const phoneReady = phoneLooksRight(phone);
 
-  const submit = async (event) => {
-    event.preventDefault();
-    if (!teachReady) return;
+  const goBack = () => {
+    setError('');
+    const index = TEACHER_STEPS.indexOf(step);
+    if (index > 0) setStep(TEACHER_STEPS[index - 1]);
+  };
+
+  const submit = async (pin) => {
     setBusy(true);
     setError('');
     try {
       const response = await learnerAccessApi.teacherRegister({
         full_name: fullName.trim(), phone: phone.trim(), pin,
         school_name: schoolName.trim(), classes, subjects,
-      });
+      }, photo);
       // Remembered straight away, so closing the next screen does not lose the account.
       rememberAccount(response.device_account);
       markDeviceKnown();
       setCreated(response);
     } catch (err) {
-      if (err.code === 'CONTACT_TAKEN') setStep('you');
       setError(accessErrorMessage(err, { who: 'teacher' }));
+      if (['CONTACT_TAKEN', 'PHONE_INVALID'].includes(err.code)) setStep('contact');
+      else if (['NAME_REQUIRED', 'AVATAR_INVALID'].includes(err.code)) setStep('personal');
+      else if (['SCHOOL_REQUIRED', 'CLASSES_REQUIRED'].includes(err.code)) setStep('teach');
+    } finally {
       setBusy(false);
     }
   };
 
   if (created) {
-    return <RescueCodeCard code={created.rescue_code} onContinue={() => onSignedIn(created)} cta="Start teaching 🍎" />;
+    return <RescueCodeCard code={created.rescue_code} onContinue={() => onSignedIn(created)} cta="Start teaching" />;
   }
 
-  if (step === 'you') {
+  const header = (title, lead) => (
+    <>
+      <div className="la-headrow">
+        {step !== 'personal' && !busy
+          ? <button type="button" className="la-back" onClick={goBack} aria-label="Back"><FiArrowLeft aria-hidden="true" /><span>Back</span></button>
+          : <span />}
+        <h2 className="la-title">{title}</h2>
+      </div>
+      <ol className="la-steps" aria-label={`Step ${TEACHER_STEPS.indexOf(step) + 1} of ${TEACHER_STEPS.length}`}>
+        {TEACHER_STEPS.map((s, i) => <li key={s} className={i < TEACHER_STEPS.indexOf(step) ? 'is-done' : s === step ? 'is-on' : ''} />)}
+      </ol>
+      {lead ? <p className="la-lead">{lead}</p> : null}
+    </>
+  );
+  const errorLine = error ? <p className="la-error" role="alert">{error}</p> : null;
+
+  if (busy) {
     return (
-      <form className="la-screen" onSubmit={(e) => { e.preventDefault(); if (youReady) setStep(pin ? 'teach' : 'pin'); }}>
-        <h2 className="la-title">Join as a teacher 🍎</h2>
-        <p className="la-lead">Lessons, lesson plans, assessments and teaching resources for the classes you teach.</p>
+      <div className="la-screen la-center">
+        <AccountAvatar name={fullName} />
+        <p className="la-lead">Creating your teacher account…</p>
+      </div>
+    );
+  }
+
+  if (step === 'personal') {
+    return (
+      <form className="la-screen" onSubmit={(e) => { e.preventDefault(); if (nameReady) { setError(''); setStep('teach'); } }}>
+        {header('Join as a teacher', 'Lessons, lesson plans and assessments for your classes. First, a photo and your name.')}
+        <PhotoPicker photo={photo} onChange={setPhoto} name={fullName} />
         <label className="la-field">
           <span>Your full name</span>
           <input type="text" autoComplete="name" value={fullName} maxLength={120} onChange={(e) => setFullName(e.target.value)} placeholder="e.g. Kofi Asante" required />
         </label>
-        <PhoneField value={phone} onChange={setPhone} hint="You’ll sign in with this number and a PIN." />
-        {error ? <p className="la-error" role="alert">{error}</p> : null}
-        <button className="la-btn la-btn--primary" type="submit" disabled={!youReady}>Next</button>
+        {errorLine}
+        <button className="la-btn la-btn--primary" type="submit" disabled={!nameReady}>Next</button>
         <button type="button" className="la-link la-center" onClick={onSignIn}>Already a teacher here? Sign in</button>
+      </form>
+    );
+  }
+
+  if (step === 'contact') {
+    return (
+      <form className="la-screen" onSubmit={(e) => { e.preventDefault(); if (phoneReady) { setError(''); setStep('pin'); } }}>
+        {header('Your number', 'You will sign in with this number and a PIN. No passwords to remember.')}
+        <PhoneField value={phone} onChange={setPhone} autoFocus />
+        {errorLine}
+        <button className="la-btn la-btn--primary" type="submit" disabled={!phoneReady}>Next</button>
       </form>
     );
   }
@@ -307,21 +354,15 @@ function Register({ onSignedIn, onSignIn }) {
   if (step === 'pin') {
     return (
       <div className="la-screen">
-        <div className="la-headrow">
-          <button type="button" className="la-back" onClick={() => setStep('you')} aria-label="Back">← <span>Back</span></button>
-          <h2 className="la-title">Your PIN</h2>
-        </div>
-        <PinCreate who="a" onDone={(value) => { setPin(value); setStep('teach'); }} />
+        {header('Make a PIN', 'Four numbers only you know. Last step!')}
+        <PinCreate who="a" error={error} onDone={submit} />
       </div>
     );
   }
 
   return (
-    <form className="la-screen" onSubmit={submit}>
-      <div className="la-headrow">
-        <button type="button" className="la-back" onClick={() => { setPin(''); setStep('pin'); }} aria-label="Back">← <span>Back</span></button>
-        <h2 className="la-title">What you teach</h2>
-      </div>
+    <form className="la-screen" onSubmit={(e) => { e.preventDefault(); if (teachReady) { setError(''); setStep('contact'); } }}>
+      {header('What you teach', 'Pick your classes and subjects, then your school.')}
       <fieldset className="la-field">
         <legend>Classes you teach</legend>
         {GROUPS.map((group) => (
@@ -357,23 +398,50 @@ function Register({ onSignedIn, onSignIn }) {
         <span>Your school</span>
         <SchoolPicker value={schoolName} onChange={(name) => setSchoolName(name)} levelGroup={levelGroup} placeholder="Type your school's name" required />
       </label>
-      {error ? <p className="la-error" role="alert">{error}</p> : null}
-      <button className="la-btn la-btn--primary" type="submit" disabled={!teachReady || busy}>{busy ? 'Creating your account…' : 'Create my teacher account'}</button>
+      {errorLine}
+      <button className="la-btn la-btn--primary" type="submit" disabled={!teachReady}>Next</button>
     </form>
   );
 }
 
 /**
- * The teacher part of "Find my account": sign in, or the rescue code.
- * New teachers are sent to the sign-up form.
+ * The teacher side of the "Parent / Teacher" login tab: the number is known,
+ * so only the PIN is left, or the rescue code if it is forgotten.
  */
-export function TeacherDoor({ onSignedIn, start = 'login' }) {
+export function TeacherDoor({ phone = '', start = 'pin', onSignedIn, onBack }) {
   const [screen, setScreen] = useState(start);
-  const [rescuePhone, setRescuePhone] = useState('');
-  const register = () => window.dispatchEvent(new CustomEvent('openAuthModal', { detail: 'teacher-register' }));
-  return screen === 'rescue'
-    ? <Rescue initialPhone={rescuePhone} onSignedIn={onSignedIn} onBack={() => setScreen('login')} />
-    : <TeacherSignIn onSignedIn={onSignedIn} onRegister={register} onForgot={(phone) => { setRescuePhone(phone || ''); setScreen('rescue'); }} />;
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [padKey, setPadKey] = useState(0);
+
+  const submit = async (pin) => {
+    setBusy(true);
+    setError('');
+    try {
+      onSignedIn(await learnerAccessApi.teacherSignIn(phone, pin));
+    } catch (err) {
+      setPadKey((k) => k + 1);
+      setError(accessErrorMessage(err, { who: 'teacher' }));
+      setBusy(false);
+    }
+  };
+
+  if (screen === 'rescue') {
+    return <Rescue initialPhone={phone} onSignedIn={onSignedIn} onBack={phone ? () => setScreen('pin') : onBack} />;
+  }
+
+  return (
+    <div className="la-form">
+      <p className="la-lead"><FiLock aria-hidden="true" /> Hello, teacher! Tap in your 4 secret numbers.</p>
+      <PinPad key={padKey} busy={busy} onComplete={submit} label="Your PIN" />
+      {error ? <p className="la-error" role="alert">{error}</p> : null}
+      {busy ? <p className="la-hint la-center">Opening…</p> : null}
+      <div className="la-row">
+        <button type="button" className="la-link" onClick={onBack}>Change number</button>
+        <button type="button" className="la-link" onClick={() => setScreen('rescue')}>Forgot your PIN?</button>
+      </div>
+    </div>
+  );
 }
 
 export default function TeacherAccess({ mode = 'teacher', onAuthSuccess }) {

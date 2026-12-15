@@ -31,10 +31,10 @@ function XpToastItem({ toast, onRemove }) {
   }, [toast.id, onRemove]);
 
   const label = toast.levelUp
-    ? `Level ${toast.newLevel}! +${toast.amount} XP`
-    : `+${toast.amount} XP`;
+    ? `Level ${toast.newLevel}! +${toast.amount} stars`
+    : `+${toast.amount} ${toast.amount === 1 ? 'star' : 'stars'}`;
 
-  const icon = toast.levelUp ? '🏆' : '⚡';
+  const icon = toast.levelUp ? '🏆' : '⭐';
 
   return (
     <div

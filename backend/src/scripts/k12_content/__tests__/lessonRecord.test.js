@@ -42,23 +42,32 @@ describe('lessonRecord', () => {
     expect(record.exercises).toEqual([]);
     expect(record.metadata.kg.note_for_adult).toBe('Praise every answer.');
     expect(record.metadata.kg.activities[0]).toEqual({
-      heading: 'Song', learning_area: 'language_literacy', materials: [], steps: ['Sing', 'Clap'], song_lines: ['Line one,', 'Line two'], illustration: null,
+      heading: 'Song', learning_area: 'language_literacy', materials: [], steps: ['Sing', 'Clap'], song_lines: ['Line one,', 'Line two'], illustrations: [],
     });
     expect(record.metadata.kg.activities[1].song_lines).toEqual([]);
-    expect(record.metadata.kg.story_illustration).toBeNull();
+    expect(record.metadata.kg.story_illustrations).toEqual([]);
+    expect(record.metadata.kg.home_illustrations).toEqual([]);
   });
 
-  it('carries KG story and activity pictures to the lesson player', () => {
+  it('stacks KG pictures, drawings and credited photos, for the child to swipe through', () => {
     const lesson = kgDraft.generated.lesson;
+    const photo = {
+      image_url: '/lesson-images/photos/roots.webp', alt: 'Roots in soil', caption: 'Real roots',
+      credit: '“Roots” by A. Photographer, CC BY 2.0', credit_url: 'https://www.flickr.com/photos/x/1', license_url: 'https://creativecommons.org/licenses/by/2.0/',
+    };
     const draft = { ...kgDraft, generated: { lesson: {
       ...lesson,
       story_illustration: { image_url: '/lesson-images/story.svg', alt: 'A plant' },
-      activities: [{ ...lesson.activities[0], illustration: { image_url: '/lesson-images/song.svg', alt: 'Parts', caption: 'Point and sing' } }, lesson.activities[1]],
+      story_illustrations: [photo, { alt: 'no image, dropped' }],
+      home_illustrations: [photo],
+      activities: [{ ...lesson.activities[0], illustrations: [{ image_url: '/lesson-images/song.svg', alt: 'Parts', caption: 'Point and sing' }] }, lesson.activities[1]],
     } } };
     const { kg } = lessonRecord(draft, { lessonNumber: 1 }).metadata;
-    expect(kg.story_illustration).toMatchObject({ image_url: '/lesson-images/story.svg', alt: 'A plant' });
-    expect(kg.activities[0].illustration).toMatchObject({ image_url: '/lesson-images/song.svg', caption: 'Point and sing' });
-    expect(kg.activities[1].illustration).toBeNull();
+    expect(kg.story_illustrations.map((p) => p.image_url)).toEqual(['/lesson-images/story.svg', photo.image_url]);
+    expect(kg.story_illustrations[1]).toMatchObject({ credit: photo.credit, credit_url: photo.credit_url, license_url: photo.license_url });
+    expect(kg.home_illustrations).toHaveLength(1);
+    expect(kg.activities[0].illustrations[0]).toMatchObject({ image_url: '/lesson-images/song.svg', caption: 'Point and sing' });
+    expect(kg.activities[1].illustrations).toEqual([]);
   });
 
   it('stores summary points for school lessons and no KG block', () => {
@@ -77,5 +86,24 @@ describe('lessonRecord', () => {
     const record = lessonRecord(draft, { learningUnitId: 'u', lessonNumber: 1, creatorId: 'c', file: 'f' });
     expect(record.metadata.summary_points).toEqual(['Remember this.']);
     expect(record.metadata.kg).toBeNull();
+    expect(record.lesson_document.chunks[0].illustrations).toBeUndefined();
+  });
+
+  it('keeps a school page’s credited photos beside its drawing', () => {
+    const photo = { image_url: '/photos/castle.webp', alt: 'A castle', caption: 'Cape Coast Castle', credit: '“Castle” by A, CC BY 2.0', credit_url: 'https://flickr.com/x', license_url: 'https://cc/by' };
+    const draft = {
+      ...kgDraft,
+      kind: 'topic_bundle',
+      context: { ...context, level_group: 'PRIMARY', class_level_code: 'B3', subject_slug: 'history' },
+      generated: { lesson: {
+        title: 'Forts', description: 'd', objectives: ['a', 'b', 'c'],
+        chunks: [{ heading: 'One', paragraphs: ['<p>x</p>'], illustration: { image_url: '/drawing.svg' }, illustrations: [photo, { alt: 'no image' }] }],
+        key_terms: [], summary_points: [], exercises: [],
+      } },
+    };
+    const [chunk] = lessonRecord(draft, { lessonNumber: 1 }).lesson_document.chunks;
+    expect(chunk.illustration.image_url).toBe('/drawing.svg');
+    expect(chunk.illustrations).toHaveLength(1);
+    expect(chunk.illustrations[0]).toMatchObject({ image_url: photo.image_url, credit: photo.credit, credit_url: photo.credit_url, license_url: photo.license_url });
   });
 });

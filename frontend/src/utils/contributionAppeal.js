@@ -1,8 +1,8 @@
 // Words for the contribution wall and appeal, kept in one place.
 //
 // The model: Learnda is free to learn, and running it costs money every month.
-// Contribution plans let families who are able to share those costs, and they
-// unlock more in return.
+// Paid plans (Essential, Plus, Premium) let families who are able to share
+// those costs, and they unlock more in return.
 //
 // Learnda's learners are children, so the appeal speaks to the parent or
 // guardian. It never asks the child for money, and it never suggests that
@@ -13,7 +13,7 @@ export const APPEAL = {
   heading: 'Help keep Learnda free for every learner',
   paragraphs: [
     'Learnda is built in Ghana by a small team. Running it costs money every month: servers and data to deliver lessons, and teachers to write and check new lessons for every class from KG1 to SHS3.',
-    'Lessons and topic quizzes will always be free. Contribution plans let families who are able to share these running costs, and they give your child more to practise with.',
+    'Lessons and topic quizzes will always be free. Paid plans let families who are able to share these running costs, and they give your child more to practise with.',
   ],
   costs: [
     { label: 'Servers and data', detail: 'so lessons load quickly, even on mobile data' },
@@ -49,26 +49,26 @@ export const getWallCopy = (reason, allowance = null) => {
       const reset = formatReset(allowance?.resets_at);
       return {
         title: "You've used this week's free past papers",
-        sub: `Free accounts get ${limit} past papers every 7 days${reset ? `, and another opens on ${reset}` : ''}. Lessons and topic quizzes stay free. A Helper or Hero plan unlocks every paper.`,
+        sub: `Free accounts get ${limit} past papers every 7 days${reset ? `, and another opens on ${reset}` : ''}. Lessons and topic quizzes stay free. Any paid plan unlocks every paper.`,
         needsAccountOnly: false,
       };
     }
     case 'premium':
       return {
-        title: 'This one is part of the Helper and Hero plans',
+        title: 'This one is part of the paid plans',
         sub: 'Premium lessons help pay for the free ones. Every other lesson and topic quiz stays free.',
         needsAccountOnly: false,
       };
     case 'guest_paper':
       return {
         title: 'Make a free account to keep practising papers',
-        sub: 'Your first past paper was on us. A free account gives you 3 past papers every week, and saves your scores, streak and XP.',
+        sub: 'Your first past paper was on us. A free account gives you 3 past papers every week, and saves your scores, streak and stars.',
         needsAccountOnly: true,
       };
     default:
       return {
         title: APPEAL.heading,
-        sub: 'Pick what fits your budget. Every plan helps, and every plan unlocks more.',
+        sub: 'Essential starts at GH₵10 a month. Every plan helps, and every plan unlocks more.',
         needsAccountOnly: false,
       };
   }

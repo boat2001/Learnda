@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: var(--modal-gutter);
   background: rgba(6, 12, 22, 0.78);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -14,8 +14,8 @@
 
 /* ── Modal box ── */
 .fm-modal {
-  width: min(520px, 100%);
-  max-height: 90dvh;
+  width: min(var(--modal-md), 100%);
+  max-height: var(--modal-max-height);
   display: flex;
   flex-direction: column;
   border-radius: 20px;
@@ -27,7 +27,7 @@
 }
 
 .fm-modal--lg {
-  width: min(680px, 100%);
+  width: min(var(--modal-lg), 100%);
 }
 
 /* ── Header ── */
@@ -36,7 +36,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 20px 22px 16px;
+  padding: var(--modal-padding) var(--modal-padding) 16px;
   border-bottom: 1px solid var(--border-primary, #e2e8f0);
   flex-shrink: 0;
 }
@@ -83,7 +83,7 @@
 /* ── Body ── */
 .fm-body {
   overflow-y: auto;
-  padding: 20px 22px 24px;
+  padding: var(--modal-padding);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -248,7 +248,7 @@
 
 /* Access notice */
 .setup-required-modal {
-  width: min(480px, 100%);
+  width: min(var(--modal-sm), 100%);
 }
 
 .setup-required-modal__body {
@@ -395,15 +395,9 @@
 @media (max-width: 560px) {
   .fm-modal {
     border-radius: 16px;
-    max-height: 94dvh;
-  }
-
-  .fm-header {
-    padding: 16px 16px 13px;
   }
 
   .fm-body {
-    padding: 16px 16px 20px;
     gap: 16px;
   }
 

@@ -30,7 +30,11 @@ function draftLessonPreview() {
         const file = findDraft(draftsRoot, `${topicId}.json`);
         if (!file) return send(404, { error: `No draft ${topicId}` });
         try {
-          const { lessonRecord } = createRequire(import.meta.url)('../backend/src/scripts/k12_content/to_records.js');
+          // Load the importer fresh each time, so backend changes show without restarting vite.
+          const require = createRequire(import.meta.url);
+          const backendScripts = path.join(draftsRoot, '..', '..', 'src', 'scripts');
+          for (const id of Object.keys(require.cache)) if (id.startsWith(backendScripts)) delete require.cache[id];
+          const { lessonRecord } = require('../backend/src/scripts/k12_content/to_records.js');
           const draft = JSON.parse(fs.readFileSync(file, 'utf8'));
           const record = lessonRecord(draft, { lessonNumber: 1, file: path.relative(draftsRoot, file) });
           return send(200, { ...record, id: `draft-${topicId}`, status: 'draft_preview' });

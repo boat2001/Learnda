@@ -35,7 +35,7 @@ export default function ContributionAppeal({
         )}
       </div>
       {showPlansCta && (
-        <Link to="/features" className="contribution-appeal__button">See plans</Link>
+        <Link to="/pricing" className="contribution-appeal__button">See payment plans</Link>
       )}
     </aside>
   );

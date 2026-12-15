@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: var(--modal-gutter);
   background: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(4px);
   overflow-y: auto;
@@ -13,8 +13,8 @@
 
 .contribution-plans-modal {
   position: relative;
-  width: min(960px, 100%);
-  max-height: 92vh;
+  width: min(var(--modal-lg), 100%);
+  max-height: var(--modal-max-height);
   overflow-y: auto;
   background: var(--surface, #ffffff);
   border-radius: 18px;
@@ -103,7 +103,7 @@
 @media (max-width: 640px) {
   .contribution-modal-overlay { align-items: flex-end; padding: 0; }
   .contribution-plans-modal {
-    max-height: 94vh;
+    max-height: 94dvh;
     border-radius: 18px 18px 0 0;
     padding: 24px 16px 20px;
   }

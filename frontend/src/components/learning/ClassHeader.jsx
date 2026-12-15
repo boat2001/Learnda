@@ -40,7 +40,7 @@ export default function ClassHeader({ Icon, pageName = '', classLabel, term, sch
           </h1>
           <button type="button" className="class-head__edit" onClick={onEdit} title="Change class or term" aria-label="Change class or term">
             <MdEdit aria-hidden="true" />
-            <span>Change</span>
+            <span>Change class</span>
           </button>
         </div>
         {schoolName

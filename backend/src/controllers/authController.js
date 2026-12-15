@@ -2360,7 +2360,7 @@ class AuthController {
       const checkoutEmail = session.contact_type === 'email'
         ? String(metadata.email || session.contact_value || '').trim().toLowerCase()
         : buildPhonePlaceholderEmail(phoneDigits).toLowerCase();
-      const baseAmount = Number(plan.price || 0) * normalizedDurationMonths;
+      const baseAmount = subscriptionService.priceForMonths(plan.price, normalizedDurationMonths);
       const amountBreakdown = paymentService.calculateCustomerCharge(baseAmount, 'GHS');
 
       await session.update({
@@ -2612,7 +2612,7 @@ class AuthController {
           code: 'USE_PIN_SIGN_IN',
           error: user.sign_in_method === 'teacher'
             ? 'This teacher account signs in with a phone number and PIN. Choose "I\'m a teacher".'
-            : 'This learner signs in with their Learnda ID and PIN, or the parent\'s phone.'
+            : 'This learner signs in with their Learnda username and PIN, or the parent\'s phone.'
         });
       }
 

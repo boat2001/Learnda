@@ -194,6 +194,22 @@
      and phones. */
   --page-gutter: clamp(1.5rem, 2.5vw, 3rem);
 
+  /* ===== MODALS ===== */
+  /* One scale for every modal, growing smoothly with the screen: snug on a
+     tablet, roomier on a laptop, capped on a large monitor. On phones the
+     gutter decides, so use them as width: min(var(--modal-md), 100%).
+       xs  celebrations and one-line notices
+       sm  confirmations and short messages
+       md  forms: login, registration, class and term
+       lg  wide content: plans, onboarding, long forms */
+  --modal-xs: clamp(19rem, 16rem + 5vw, 24rem);
+  --modal-sm: clamp(24rem, 21rem + 6vw, 30rem);
+  --modal-md: clamp(28rem, 23rem + 12vw, 40rem);
+  --modal-lg: clamp(40rem, 30rem + 26vw, 62rem);
+  --modal-gutter: clamp(0.75rem, 2.5vmin, 2rem);
+  --modal-max-height: calc(100dvh - 2 * var(--modal-gutter));
+  --modal-padding: clamp(1rem, 0.7rem + 1.1vw, 1.75rem);
+
   /* ===== COMPONENTS ===== */
   --button-height: 3rem;
   --input-height: 3rem;

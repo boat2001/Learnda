@@ -1,19 +1,119 @@
 // Loading placeholders shaped like the page that is on its way, so nothing
-// jumps when it arrives. They use the theme colours (dark mode follows) and a
-// soft shimmer that stops for reduced motion.
+// jumps when it arrives. The shapes wear Learnda's colours and bounce in a
+// wave. Dark mode follows the theme, and everything holds still for reduced
+// motion.
+//
+// The animated Bee belongs to the opening screen only (index.html,
+// utils/appSplash.js); skeletons are for pages loading once the app is open.
+// Every skeleton carries data-skeleton, so the opening screen stays up until
+// the first real page has replaced it.
+import { useEffect, useState } from 'react';
 import './Skeletons.css';
-import LoadingBuddy from './LoadingBuddy';
 
-/** One grey shape. `w` and `h` take any CSS length. */
+/** One colourful shape. `w` and `h` take any CSS length. */
 export function Sk({ w, h, round, className = '' }) {
   return <span className={`sk${round ? ' sk--round' : ''} ${className}`} style={{ width: w, height: h }} aria-hidden="true" />;
 }
 
-function Loading({ children, className, label = 'Loading' }) {
+const SLOW_MS = 15000;
+
+/** After a long wait, points to lessons already on the device. */
+export function SkeletonBee() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { const timer = setTimeout(() => setSlow(true), SLOW_MS); return () => clearTimeout(timer); }, []);
+  return slow ? <p className="sk-slow">Taking a little longer. <a href="/offline">See what’s ready without internet</a></p> : null;
+}
+
+function Loading({ children, className = '', label = 'Loading' }) {
   return (
-    <div className={`sk-page ${className}`} role="status" aria-busy="true" aria-live="polite">
-      <LoadingBuddy label={label} compact />
+    <div className={`sk-page ${className}`} role="status" aria-busy="true" data-skeleton="">
+      <span className="sk-sr">{label}</span>
+      <SkeletonBee />
       {children}
+    </div>
+  );
+}
+
+/** A short list inside a page that is already showing: tournaments, posts, messages. */
+export function RowsSkeleton({ count = 4, label = 'Loading' }) {
+  return (
+    <div className="sk-rows" role="status" aria-busy="true">
+      <span className="sk-sr">{label}</span>
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className="sk-card sk-row" aria-hidden="true">
+          <Sk w="2.6rem" h="2.6rem" round />
+          <div className="sk-stack"><Sk w="min(16rem, 65%)" h="1rem" /><Sk w="min(10rem, 45%)" h="0.75rem" /></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Home for learners: the hello card, the next lesson, then subject tiles. */
+export function LearnerHomeSkeleton() {
+  return (
+    <Loading className="sk-home" label="Getting your learning ready">
+      <div className="sk-card sk-hello">
+        <div className="sk-stack">
+          <Sk w="min(15rem, 75%)" h="1.6rem" className="sk--pill" />
+          <Sk w="min(20rem, 80%)" h="2.2rem" />
+          <Sk w="min(24rem, 90%)" h="1rem" />
+        </div>
+        <div className="sk-chips"><Sk w="8.5rem" h="3.4rem" className="sk--tile" /><Sk w="8.5rem" h="3.4rem" className="sk--tile" /></div>
+      </div>
+      <div className="sk-card sk-next">
+        <Sk w="3.4rem" h="3.4rem" className="sk--tile" />
+        <div className="sk-stack"><Sk w="min(6rem, 35%)" h="0.85rem" /><Sk w="min(18rem, 80%)" h="1.3rem" /><Sk w="min(9rem, 45%)" h="0.85rem" /></div>
+      </div>
+      <Sk w="min(12rem, 50%)" h="1.5rem" />
+      <div className="sk-tiles">
+        {Array.from({ length: 4 }, (_, i) => (
+          <div key={i} className="sk-card sk-tile"><Sk w="5rem" h="5rem" round /><Sk w="70%" h="1.05rem" /></div>
+        ))}
+      </div>
+    </Loading>
+  );
+}
+
+/** Home for guests: the welcome words and buttons beside the big picture. */
+export function GuestHomeSkeleton() {
+  return (
+    <Loading className="sk-guest" label="Welcome to Learnda">
+      <div className="sk-welcome">
+        <div className="sk-stack">
+          <Sk w="7rem" h="2rem" className="sk--pill" />
+          <Sk w="min(24rem, 90%)" h="2.8rem" />
+          <Sk w="min(18rem, 70%)" h="2.8rem" />
+          <Sk w="min(28rem, 100%)" h="1rem" />
+          <Sk w="min(22rem, 80%)" h="1rem" />
+          <div className="sk-chips"><Sk w="min(16rem, 100%)" h="3.2rem" className="sk--button" /><Sk w="min(14rem, 100%)" h="3.2rem" className="sk--button" /></div>
+        </div>
+        <Sk w="min(20rem, 70vw)" h="min(20rem, 70vw)" round className="sk-sun" />
+      </div>
+      <div className="sk-links">
+        {Array.from({ length: 3 }, (_, i) => (
+          <div key={i} className="sk-card sk-stat"><Sk w="4rem" h="1.4rem" className="sk--pill" /><Sk w="60%" h="1.3rem" /><Sk w="90%" h="0.85rem" /><Sk w="75%" h="0.85rem" /></div>
+        ))}
+      </div>
+    </Loading>
+  );
+}
+
+/** The lesson and practice player: the top bar, a title and some reading. */
+export function PlayerSkeleton({ label = 'Opening your lesson' }) {
+  return (
+    <div className="sk-player" role="status" aria-busy="true" data-skeleton="">
+      <span className="sk-sr">{label}</span>
+      <div className="sk-playerbar"><Sk w="2.75rem" h="2.75rem" className="sk--tile" /><Sk w="100%" h="0.7rem" className="sk--pill sk-grow" /><Sk w="2.75rem" h="2.75rem" className="sk--tile" /></div>
+      <div className="sk-page sk-playerpage">
+        <SkeletonBee />
+        <Sk w="8rem" h="1.6rem" className="sk--pill" />
+        <Sk w="min(30rem, 95%)" h="2.4rem" />
+        <div className="sk-card sk-reading">
+          <Sk w="96%" h="1.05rem" /><Sk w="88%" h="1.05rem" /><Sk w="92%" h="1.05rem" /><Sk w="55%" h="1.05rem" />
+        </div>
+        <div className="sk-card sk-row"><Sk w="3.2rem" h="3.2rem" round /><div className="sk-stack"><Sk w="75%" h="1.05rem" /><Sk w="50%" h="0.85rem" /></div></div>
+      </div>
     </div>
   );
 }

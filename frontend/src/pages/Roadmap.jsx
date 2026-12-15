@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   FiFileText, FiList, FiClipboard, FiUsers, FiBookOpen, FiZap, FiAward,
   FiCpu, FiBriefcase, FiUserPlus, FiGlobe, FiNavigation, FiCompass, FiTrendingUp,
-  FiLink, FiShare2, FiCheck, FiLock, FiHeadphones, FiWifiOff, FiHome, FiMessageCircle,
+  FiLink, FiShare2, FiCheck, FiLock, FiHeadphones, FiWifiOff, FiHome, FiMessageCircle, FiSmartphone,
 } from 'react-icons/fi';
 import api from '../services/api';
 import PageHeader from '../components/common/PageHeader';
@@ -48,7 +48,7 @@ const STOPS = [
       { icon: FiCpu, text: 'Fun explainers' },
       { icon: FiAward, text: 'Practice and the Arena' },
       { icon: FiList, text: 'Get ready for the BECE' },
-      { icon: FiWifiOff, text: 'Learn without internet' },
+      { icon: FiWifiOff, text: 'Works offline by itself' },
     ],
   },
   {
@@ -79,6 +79,7 @@ const STOPS = [
       { icon: FiGlobe, text: 'Lessons in Ghanaian languages' },
       { icon: FiUsers, text: 'Live classes' },
       { icon: FiMessageCircle, text: 'Learnda Bee helps you study' },
+      { icon: FiSmartphone, text: 'Learn without data, with phone networks' },
     ],
   },
   {

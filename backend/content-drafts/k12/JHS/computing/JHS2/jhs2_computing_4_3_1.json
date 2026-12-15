@@ -47,18 +47,51 @@
           "heading": "The sense–think–act cycle",
           "paragraphs": [
             "<p>Every robot repeats a loop:</p><ol><li><strong>Sense:</strong> sensors measure the environment (distance, light, touch).</li><li><strong>Think:</strong> the controller runs a program that decides what to do.</li><li><strong>Act:</strong> actuators (motors, servos) move the robot or its parts.</li></ol><p>Example: a line-following robot senses a black line with light sensors, the controller decides to steer left or right, and the motors turn the wheels accordingly – many times per second.</p>"
+          ],
+          "illustrations": [
+            {
+              "image_url": "/lesson-images/k12/jhs2_computing_4_3_1/photos/robot.webp",
+              "alt": "Photo: A robot",
+              "caption": "A robot",
+              "credit": "“Set of Robot Images” by Rlistmedia, CC BY 4.0",
+              "credit_url": "https://commons.wikimedia.org/wiki/File:Set_of_Robot_Images.png",
+              "license_url": "https://creativecommons.org/licenses/by/4.0",
+              "type": "photo"
+            }
           ]
         },
         {
           "heading": "The controller",
           "paragraphs": [
             "<p>The <strong>controller</strong> is the robot's brain – usually a <strong>microcontroller</strong> (e.g. Arduino) or small computer (e.g. Raspberry Pi). It:</p><ul><li>reads <strong>inputs</strong> from sensors through its pins;</li><li>runs a <strong>program</strong> stored in its memory (with selection and loops);</li><li>sends <strong>outputs</strong> to motor drivers, lights and buzzers;</li><li>may communicate by Bluetooth or Wi-Fi.</li></ul><p>Simple control logic: <em>IF distance &lt; 20 cm THEN stop and turn ELSE move forward</em>. A <strong>motor driver</strong> circuit is needed because the controller's pins cannot supply enough current to run motors directly.</p>"
+          ],
+          "illustrations": [
+            {
+              "image_url": "/lesson-images/k12/jhs2_computing_4_3_1/photos/sensors.webp",
+              "alt": "Photo: Sensors",
+              "caption": "Sensors",
+              "credit": "“Fuji X-E1 sensor” by Janitors, CC BY 2.0",
+              "credit_url": "https://www.flickr.com/photos/65265630@N03/8386691622",
+              "license_url": "https://creativecommons.org/licenses/by/2.0/",
+              "type": "photo"
+            }
           ]
         },
         {
           "heading": "Mechanical system and actuators",
           "paragraphs": [
             "<ul><li><strong>Frame/chassis:</strong> holds parts together; light but strong.</li><li><strong>Joints:</strong> allow movement; each independent way a robot arm can move is a <strong>degree of freedom</strong>.</li><li><strong>Wheels, tracks or legs:</strong> for moving around.</li><li><strong>Gears:</strong> change speed and force. If a small driving gear with 10 teeth turns a large driven gear with 30 teeth, the gear ratio is 3:1 – the output turns 3 times slower but with about 3 times more turning force (torque).</li><li><strong>End effectors:</strong> grippers, suction cups, tools.</li><li><strong>Actuators:</strong> DC motors (continuous spinning), <strong>servo motors</strong> (move to a precise angle, e.g. 90°), <strong>stepper motors</strong> (move in exact steps), and pneumatic/hydraulic pistons for heavy lifting.</li></ul>"
+          ],
+          "illustrations": [
+            {
+              "image_url": "/lesson-images/k12/jhs2_computing_4_3_1/photos/motor.webp",
+              "alt": "Photo: A motor",
+              "caption": "A motor",
+              "credit": "“The 'Double D' EV, with four electric motors, ready for the antarctic” by jurvetson, CC BY 2.0",
+              "credit_url": "https://www.flickr.com/photos/44124348109@N01/18634670968",
+              "license_url": "https://creativecommons.org/licenses/by/2.0/",
+              "type": "photo"
+            }
           ]
         },
         {

@@ -59,7 +59,7 @@ function PaperAllowanceNote({ isAuthenticated, allowance }) {
         type="button"
         className="practice-allowance__link"
         onClick={() => openContributionWall({ reason: 'appeal', source: 'paper_allowance_note' })}
-      >Unlimited papers with Helper or Hero</button>
+      >Unlimited papers with a paid plan</button>
     </p>
   );
 }

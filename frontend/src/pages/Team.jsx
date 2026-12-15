@@ -108,16 +108,7 @@ export default function Team() {
     <div className="page-shell footer-page team-page">
 
       {/* Hero */}
-      <PageHeader bee="Meet my friends!" icon="team" title="Our team" description="Meet the busy bees who build Learnda." />
-
-      {/* Celebratory callout */}
-      <div className="tm-celebrate">
-        <span className="tm-celebrate__mark" aria-hidden="true">&ldquo;</span>
-        <blockquote className="tm-celebrate__line">
-          Every lesson you open and every game you play was made by someone in
-          our hive. Let&rsquo;s say a big thank you! 🎉
-        </blockquote>
-      </div>
+      <PageHeader bee="Meet my friends!" icon="team" title="Our Team" description="Meet the busy bees who build Learnda." />
 
       {/* Nobody listed yet: the Bee explains */}
       {hiveIsEmpty && (

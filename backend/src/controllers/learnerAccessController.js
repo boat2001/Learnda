@@ -64,6 +64,9 @@ async function deviceSession(req, user, credential, token) {
   return { ...auth, device_account: { token, ...access.accountCard(user, profile) } };
 }
 
+/** Who will pay for a plan, as asked at sign-up. */
+const PAYERS = ['self', 'parent', 'not_sure'];
+
 function parseInterests(raw) {
   let list = raw;
   if (typeof raw === 'string') {
@@ -102,6 +105,8 @@ class LearnerAccessController {
         const profiles = await AcademicProfile.findAll({ where: { user_id: children.map((c) => c.id) } });
         const byUser = new Map(profiles.map((p) => [p.user_id, p]));
         data.accounts = children.map((child) => access.accountCard(child, byUser.get(child.id)));
+        // The Parent / Teacher tab asks one number for both; a teacher goes on to their PIN.
+        data.has_teacher = Boolean(await access.findTeacherByPhone(phone));
       }
       return res.json({ success: true, data });
     } catch (error) {
@@ -110,9 +115,35 @@ class LearnerAccessController {
   }
 
   /**
+   * POST /access/usernames { student_name, exclude?: [...] }
+   * Three free usernames made from the name; `exclude` asks for new ones.
+   */
+  async usernames(req, res) {
+    try {
+      const name = clean(req.body?.student_name, 80);
+      if (name.length < 2) throw httpError(400, "Enter the student's name.", 'NAME_REQUIRED');
+      const exclude = Array.isArray(req.body?.exclude) ? req.body.exclude.slice(0, 200).map((id) => clean(id, 16)) : [];
+      return res.json({ success: true, data: { usernames: await access.suggestUsernames(name, { exclude }) } });
+    } catch (error) {
+      return fail(res, error);
+    }
+  }
+
+  /** POST /access/usernames/check { username, student_name }: is this one free? */
+  async checkUsername(req, res) {
+    try {
+      return res.json({ success: true, data: await access.checkUsername(clean(req.body?.student_name, 80), clean(req.body?.username, 32)) });
+    } catch (error) {
+      return fail(res, error);
+    }
+  }
+
+  /**
    * POST /access/register (multipart; "avatar" is the photo)
    * { proof, student_name, school_name, class_level, interests, guardian_name,
-   *   pin (Class 4+), registered_by: "student" | "parent", device_id, device_label }
+   *   username (Class 4+), pin (Class 4+), registered_by: "student" | "parent",
+   *   contact: "own" | "parent" (whose phone it is; a student may give their own),
+   *   payer: "self" | "parent" | "not_sure", device_id, device_label }
    */
   async register(req, res) {
     let createdUser = null; // set inside the transaction
@@ -131,13 +162,17 @@ class LearnerAccessController {
       }
 
       const studentName = clean(body.student_name, 80);
-      const guardianName = clean(body.guardian_name, 80);
+      const byParent = body.registered_by === 'parent';
+      // A student may give their own phone; then there is no parent's name to ask for.
+      const ownContact = !byParent && body.contact === 'own';
+      const guardianName = ownContact ? '' : clean(body.guardian_name, 80);
+      const payer = byParent ? 'parent' : (PAYERS.includes(body.payer) ? body.payer : 'not_sure');
       const schoolName = clean(body.school_name, 160);
       const classLevel = normalizeClassLevelCode(body.class_level);
       const interests = parseInterests(body.interests);
 
       if (studentName.length < 2) throw httpError(400, "Enter the student's name.", 'NAME_REQUIRED');
-      if (guardianName.length < 2) throw httpError(400, "Enter the parent's name.", 'GUARDIAN_REQUIRED');
+      if (!ownContact && guardianName.length < 2) throw httpError(400, "Enter the parent's name.", 'GUARDIAN_REQUIRED');
       if (schoolName.length < 2) throw httpError(400, "Enter the student's school.", 'SCHOOL_REQUIRED');
       if (!classLevel || isBannedClassCode?.(classLevel)) throw httpError(400, 'Choose the class.', 'CLASS_REQUIRED');
 
@@ -152,7 +187,10 @@ class LearnerAccessController {
         throw httpError(409, 'This phone already has the most children we allow. Contact Learnda for help.', 'TOO_MANY_CHILDREN');
       }
 
-      const learnerId = await access.createLearnerId(studentName);
+      // Younger learners, and apps from before usernames, get one picked for them.
+      const learnerId = needsPin && body.username
+        ? await access.chosenUsername(studentName, body.username)
+        : await access.createLearnerId(studentName);
       // Came through a friend's invite link: credit the friend (a superhero).
       const referralCode = clean(body.referral_code, 40);
       const referrer = referralCode
@@ -173,7 +211,7 @@ class LearnerAccessController {
           avatar_url: req.file ? getAvatarUrl(req.file) : null,
           learner_id: learnerId,
           pin_hash: needsPin ? await access.hashPin(body.pin) : null,
-          guardian_name: guardianName,
+          guardian_name: guardianName || null,
           guardian_phone: guardianPhone,
           interests,
           profile_complete: true,
@@ -185,8 +223,11 @@ class LearnerAccessController {
             learner_identity: { account_type: 'learner', learner_name: studentName },
             registration_identity: {
               primary_channel: 'learner_access',
-              registered_by: body.registered_by === 'parent' ? 'parent' : 'student',
+              registered_by: byParent ? 'parent' : 'student',
+              contact: ownContact ? 'own' : 'parent',
             },
+            // Who will pay for a plan, asked at sign-up: whom to talk to about upgrades.
+            billing: { payer },
           },
         }, { transaction });
 
@@ -221,7 +262,7 @@ class LearnerAccessController {
       });
     } catch (error) {
       // A failure inside the transaction rolls back the user and profile rows.
-      return fail(res, error, 'We could not create the account. Please try again.');
+      return fail(res, access.isUsernameClash(error) ? access.usernameTaken() : error, 'We could not create the account. Please try again.');
     }
   }
 
@@ -279,7 +320,7 @@ class LearnerAccessController {
     try {
       const learnerId = access.normalizeLearnerId(req.body?.learner_id);
       // The same reply for an unknown ID and a wrong PIN, so IDs cannot be probed.
-      const notFound = httpError(401, 'That Learnda ID or PIN is not right.', 'SIGN_IN_FAILED');
+      const notFound = httpError(401, 'That Learnda username or PIN is not right.', 'SIGN_IN_FAILED');
       if (!access.isLearnerId(learnerId)) throw notFound;
       const user = await User.findOne({ where: { learner_id: learnerId, sign_in_method: 'device' } });
       if (!user || !user.pin_hash) throw notFound;

@@ -195,11 +195,11 @@
 .ct-confirm { padding: .65rem .8rem; border-radius: 14px; background: var(--tint-amber); color: var(--ink); font-weight: 700; font-size: .92rem; }
 
 /* The modal around it: a cheerful header with a bobbing bag */
-.ct-modal { width: min(30rem, 100%); }
+.ct-modal { width: min(var(--modal-md), 100%); }
 .ct-modal .fm-header { position: relative; background: color-mix(in srgb, var(--brand-amber) 10%, transparent); }
 .ct-modal .fm-header::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--kente); }
-.ct-modal .fm-title { font-family: var(--font-family-heading); font-size: 1.25rem; font-weight: 800; }
-.ct-modal .fm-body { padding-top: 18px; }
+.ct-modal .fm-title { font-family: var(--font-family-heading); font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); font-weight: 800; }
+.ct-modal .fm-subtitle { font-size: clamp(.85rem, .8rem + .2vw, .98rem); }
 .ct-modal .placement__actions .placement__submit, .ct-modal .placement__actions .btn-secondary { min-height: 3rem; font-size: 1rem; }
 
 @media (max-width: 640px) {

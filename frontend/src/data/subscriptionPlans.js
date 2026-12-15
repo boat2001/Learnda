@@ -20,7 +20,7 @@ export const PLANS = [
       'View files on-site',
       'Practice tests for core courses',
       'Contribute files and edutainment',
-      'XP rewards for your contributions',
+      'Star rewards for your contributions',
     ],
   },
   {
@@ -33,7 +33,7 @@ export const PLANS = [
       'Practice tests for all courses',
       'Contribute all content types',
       'Early access to new features',
-      'Bonus XP for every contribution',
+      'Bonus stars for every contribution',
     ],
   },
 ];

@@ -1,7 +1,9 @@
 // routes/tts.js
 //
 // GET  /tts/status                  -> { enabled, provider, twi }
-// POST /tts  { text, purpose, lang } -> { id, url, words }   (synthesises once, then cached)
+// GET  /tts/voices                  -> { voices: [{ id, name, gender, age, accent, description, is_default }] }
+// POST /tts  { text, purpose, lang, voice } -> { id, url, words }   (synthesises once, then cached)
+//      voice: an id from /tts/voices for English lesson lines; anything else uses the default
 //      words: [[charIndex, ms], ...] when the voice reports word timings, else null
 //      lang: "en" (default) | "twi" | "en-twi" (English in a Twi lesson)
 // GET  /tts/audio/:id.(mp3|wav)      -> the audio, cacheable forever
@@ -30,11 +32,18 @@ router.get('/status', (req, res) => {
   } });
 });
 
+router.get('/voices', async (req, res) => {
+  const voices = await tts.listVoices();
+  res.set('Cache-Control', voices.length ? 'public, max-age=3600' : 'no-store');
+  res.json({ success: true, data: { voices } });
+});
+
 router.post('/', optionalAuth, synthLimiter, async (req, res) => {
   try {
     const purpose = req.body?.purpose === 'bee' ? 'bee' : 'lesson';
     const lang = typeof req.body?.lang === 'string' ? req.body.lang : 'en';
-    const { hash, format, words } = await tts.ensureSpeech(req.body?.text, { purpose, lang });
+    const voiceId = typeof req.body?.voice === 'string' ? req.body.voice : null;
+    const { hash, format, words } = await tts.ensureSpeech(req.body?.text, { purpose, lang, voiceId });
     return res.json({ success: true, data: { id: hash, url: `/tts/audio/${hash}.${format}`, words: words || null } });
   } catch (error) {
     // 4xx and 503 ("not configured") are expected; anything else is a provider failure.
@@ -45,13 +54,15 @@ router.post('/', optionalAuth, synthLimiter, async (req, res) => {
   }
 });
 
-router.get('/audio/:file', (req, res) => {
-  const found = tts.audioFileFor(req.params.file);
-  if (!found) return res.status(404).end();
-  // The id is a hash of the content, so the bytes never change.
-  res.set('Cache-Control', 'public, max-age=31536000, immutable');
-  res.type(found.type);
-  return res.sendFile(found.file);
+router.get('/audio/:file', async (req, res, next) => {
+  try {
+    const found = await tts.audioFileFor(req.params.file);
+    if (!found) return res.status(404).end();
+    // The id is a hash of the content, so the bytes never change.
+    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    res.type(found.type);
+    return found.audio ? res.send(found.audio) : res.sendFile(found.file);
+  } catch (error) { return next(error); }
 });
 
 module.exports = router;

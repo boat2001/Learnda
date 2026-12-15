@@ -25,7 +25,9 @@ export function accessErrorMessage(err, { who = 'learner' } = {}) {
     case 'PIN_INVALID':
       return err.message;
     case 'SIGN_IN_FAILED':
-      return 'That Learnda ID or PIN is not right. Check the ID (like KA42) and try again.';
+      return 'That Learnda username or PIN is not right. Check the spelling and try again.';
+    case 'USERNAME_TAKEN':
+      return 'Someone just picked that username. Choose another one.';
     case 'NO_TEACHER':
       return 'No teacher account uses that number. Check it, or create a teacher account.';
     case 'RESCUE_FAILED':

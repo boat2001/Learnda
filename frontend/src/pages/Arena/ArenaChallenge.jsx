@@ -7,6 +7,7 @@ import api from '../../services/api';
 import usePageTitle from '../../hooks/usePageTitle';
 import { playUiSound } from '../../utils/uiSounds';
 import './Arena.css';
+import { RowsSkeleton } from '../../components/common/Skeletons';
 
 export default function ArenaChallenge() {
   const { code } = useParams();
@@ -38,7 +39,7 @@ export default function ArenaChallenge() {
     }
   };
 
-  if (state.loading) return <section className="arena"><p role="status" className="arena-muted">Opening the challenge…</p></section>;
+  if (state.loading) return <section className="arena"><RowsSkeleton label="Opening the challenge" /></section>;
   if (state.error) {
     return (
       <section className="arena">

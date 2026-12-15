@@ -92,7 +92,7 @@ const ROUTE_META = [
 
   // ─── Company / info pages ─────────────────────────────────────────────────────
   { match: (path) => path === '/about',            title: 'Our Story | Learnda',           description: 'Discover Learnda, a Ghanaian learning platform helping Kindergarten, primary, JHS and SHS learners study at their own class level.' },
-  { match: (path) => path === '/features',         title: 'Contribution Plans | Learnda',    description: 'Start free, then chip in whatever fits your budget. Every contribution keeps Learnda online for students across Ghana.' },
+  { match: (path) => path === '/pricing',          title: 'Payment Plans | Learnda',         description: 'Learn free with Open, or choose Essential, Plus or Premium, monthly or yearly. Mobile Money and cards accepted.' },
   { match: (path) => path === '/roadmap',          title: 'Platform Roadmap | Learnda',    description: "See what's coming next on Learnda — upcoming features, improvements, and plans." },
   { match: (path) => path === '/events',           title: 'Learning Events | Learnda',  description: 'Explore learning events, revision sessions and educational activities on Learnda.' },
   { match: (path) => path === '/contact',          title: 'Contact Us | Learnda',          description: 'Get in touch with the Learnda team for support, feedback, and partnership enquiries.' },

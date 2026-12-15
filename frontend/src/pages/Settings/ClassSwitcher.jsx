@@ -1,15 +1,18 @@
-// Lets a learner change their home class (free roam, §1). The home class is
+// Lets a learner change their home class and term (free roam, §1). The home class is
 // where Learn opens and where progress is kept; every other class stays open
 // to explore either way. It still moves up automatically each school year,
 // and the backend writes each change to the audit log.
 import { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
-import { CLASS_LEVELS, LEVEL_GROUPS, LEVEL_GROUP_LABELS, getLevelGroup } from '../../constants/education';
+import { ACADEMIC_TERMS, CLASS_LEVELS, LEVEL_GROUPS, LEVEL_GROUP_LABELS, getLevelGroup } from '../../constants/education';
+import './ClassSwitcher.css';
 
 export default function ClassSwitcher() {
   const { user, checkAuth } = useAuth();
   const [classLevel, setClassLevel] = useState(user?.class_level || '');
+  const savedTerm = user?.academic_profile?.term || user?.term || ACADEMIC_TERMS[0];
+  const [term, setTerm] = useState(savedTerm);
   const [pathwayId, setPathwayId] = useState(user?.pathway_id || '');
   const [isStemSchool, setIsStemSchool] = useState(Boolean(user?.is_stem_school));
   const [pathways, setPathways] = useState([]);
@@ -34,7 +37,8 @@ export default function ClassSwitcher() {
     return () => { cancelled = true; };
   }, [needsPathway, isStemSchool]);
 
-  const unchanged = classLevel === user?.class_level && (!needsPathway || pathwayId === user?.pathway_id);
+  const classChanged = classLevel !== user?.class_level || (needsPathway && pathwayId !== user?.pathway_id);
+  const unchanged = !classChanged && term === savedTerm;
   const canSave = Boolean(classLevel) && (!needsPathway || Boolean(pathwayId)) && !unchanged && !saving;
 
   const handleSwitch = async () => {
@@ -47,11 +51,12 @@ export default function ClassSwitcher() {
         class_level: classLevel,
         pathway_id: needsPathway ? pathwayId : null,
         is_stem_school: needsPathway && isStemSchool,
+        term,
       });
       await checkAuth(true);
-      setMessage('Class changed. Learn now opens on your new class.');
+      setMessage(classChanged ? `Saved. Learn now opens on your new class, ${term}.` : `Saved. Learn now opens on ${term}.`);
     } catch (err) {
-      setError(err?.message || 'We could not change your class.');
+      setError(err?.message || 'We could not save your class and term.');
     } finally {
       setSaving(false);
     }
@@ -59,7 +64,7 @@ export default function ClassSwitcher() {
 
   return (
     <div className="settings-form-group">
-      <label htmlFor="settings_class_level">Change class</label>
+      <label htmlFor="settings_class_level">Class</label>
       <select id="settings_class_level" value={classLevel} disabled={saving}
         onChange={(e) => { setClassLevel(e.target.value); setPathwayId(''); setMessage(''); }}>
         {!classLevel && <option value="">Choose a class</option>}
@@ -71,6 +76,16 @@ export default function ClassSwitcher() {
           </optgroup>
         ))}
       </select>
+      <span className="settings-label" id="settings_term_label">Term</span>
+      <div className="class-switcher__terms" role="radiogroup" aria-labelledby="settings_term_label">
+        {ACADEMIC_TERMS.map((value) => (
+          <button key={value} type="button" role="radio" aria-checked={term === value} disabled={saving}
+            className={`class-switcher__term${term === value ? ' is-on' : ''}`}
+            onClick={() => { setTerm(value); setMessage(''); }}>
+            {value}
+          </button>
+        ))}
+      </div>
       {needsPathway && (
         <>
           <label className="settings-checkbox">
@@ -86,7 +101,7 @@ export default function ClassSwitcher() {
         </>
       )}
       <button type="button" className="settings-save-btn" onClick={handleSwitch} disabled={!canSave}>
-        {saving ? 'Saving…' : 'Change class'}
+        {saving ? 'Saving…' : 'Save class and term'}
       </button>
       {message && <p className="settings-note settings-note--info" role="status">{message}</p>}
       {error && <p className="settings-note" role="alert">{error}</p>}

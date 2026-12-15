@@ -54,12 +54,14 @@ export function rememberAccount(card) {
   const entry = {
     token: card.token,
     user_id: card.user_id,
+    kind: card.kind || 'learner',
     name: card.name,
     avatar_url: card.avatar_url || null,
     class_level: card.class_level || null,
     pin_required: Boolean(card.pin_required),
     needs_pin_setup: Boolean(card.needs_pin_setup),
     learner_id: card.learner_id || null,
+    phone_hint: card.phone_hint || null,
     last_used_at: new Date().toISOString(),
   };
   write({ ...state, accounts: [entry, ...others].slice(0, MAX_ACCOUNTS) });

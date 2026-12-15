@@ -1,6 +1,7 @@
 import { BRAND_TAGLINE } from '../../constants/brand';
 import { useState, useRef, useEffect, useCallback, memo } from "react";
 import { toDisplayName } from "../../utils/contributionPlans";
+import { FALLBACK_PLANS } from "../../utils/upgradePlans";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { PiSidebar } from "react-icons/pi";
 import {
@@ -18,7 +19,6 @@ import {
   FiUser,
   FiLogOut,
   FiLogIn,
-  FiTrendingUp,
   FiStar,
   FiAward,
   FiFileText,
@@ -27,6 +27,7 @@ import {
   FiChevronRight,
   FiX,
   FiShield,
+  FiInfo,
 } from "react-icons/fi";
 import { useAuth } from "../../hooks/useAuth";
 import AdminInterfaceSwitcher from './AdminInterfaceSwitcher';
@@ -48,6 +49,7 @@ import { buildCoursePath, buildCourseRouteState } from "../../utils/courseRoutin
 import { buildPracticeSessionPath } from "../../utils/practicePaths";
 import AuthModal from "../auth/DeferredAuthModal";
 import GetInModal from "../auth/GetInModal";
+import { RowsSkeleton } from "../common/Skeletons";
 import { markDeviceKnown } from "../../utils/deviceFamiliarity";
 import { hasDeviceAccounts } from "../../utils/deviceAccounts";
 import ConfirmModal from "../common/ConfirmModal";
@@ -399,7 +401,6 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
   const [searchResults, setSearchResults] = useState(createEmptySearchResults);
   const [ideaIndex, setIdeaIndex] = useState(0);
   const [plans, setPlans] = useState([]);
-  const [upgradingPlan, setUpgradingPlan] = useState(null);
   const { user, isAuthenticated, nextStep, logout, checkAuth, hasChecked, loading: authLoading } = useAuth();
   const { trackEvent } = useAnalytics();
   const navigate = useNavigate();
@@ -787,9 +788,12 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
   const brandTagline = BRAND_TAGLINE;
 
   const menuItems = [
-    { text: "Get the app",        icon: <FiDownload />,      action: () => { navigate("/download");     setShowMenu(false); } },
+    { text: "Get the App",        icon: <FiDownload />,      action: () => { navigate("/download");     setShowMenu(false); } },
+    { text: "Payment Plans",      icon: <FiStar />,          action: () => { navigate("/pricing");      setShowMenu(false); } },
     FEATURE_FLAGS.studyGroups && { text: "Study Groups", icon: <FiUsers />, action: () => { navigate("/groups"); setShowMenu(false); } },
     FEATURE_FLAGS.community && { type: "community-picker" },
+    { text: "About Us",           icon: <FiInfo />,          action: () => { navigate("/about");            setShowMenu(false); } },
+    { text: "Our Team",           icon: <FiUsers />,         action: () => { navigate("/team");             setShowMenu(false); } },
     { text: "Help",               icon: <FiHelpCircle />,    action: () => { navigate("/user-manual");      setShowMenu(false); } },
   ].filter(Boolean);
 
@@ -868,11 +872,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
     navigate("/notifications");
   };
 
-  const fallbackPlans = [
-    { id: "basic", name: "Basic Student", price: 0 },
-    { id: "serious", name: "Serious Student", price: 5 },
-    { id: "master", name: "Master Student", price: 10 },
-  ];
+  const fallbackPlans = FALLBACK_PLANS;
   const availablePlans = (plans?.length ? plans : fallbackPlans)
     .slice()
     .sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
@@ -892,27 +892,6 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
   const openAccountSettings = () => {
     setShowAccountMenu(false);
     navigate("/settings?tab=account");
-  };
-
-  const handleUpgradeToPlan = (plan) => {
-    if (!plan || upgradingPlan) return;
-    setUpgradingPlan(plan.name);
-    setShowAccountMenu(false);
-    try {
-      window.dispatchEvent(new CustomEvent("openUpgradeModal", {
-        detail: {
-          ...plan,
-          source: "header",
-        }
-      }));
-    } catch (error) {
-      trackEvent("header_upgrade_failed", {
-        plan_name: plan?.name,
-        error: error.message || "upgrade_failed",
-      });
-    } finally {
-      setUpgradingPlan(null);
-    }
   };
 
   const requestSignOut = () => {
@@ -1156,9 +1135,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                       </div>
                       <div className="notification-list">
                         {notificationsLoading ? (
-                          <div className="notification-item">
-                            <div className="notification-text">Loading notifications...</div>
-                          </div>
+                          <RowsSkeleton count={3} label="Loading notifications" />
                         ) : notifications.length === 0 ? (
                           <div className="notification-item">
                             <div className="notification-text">No notifications yet.</div>
@@ -1246,7 +1223,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                         type="button"
                       >
                         <span className="menu-icon"><FiLogIn /></span>
-                        Get in
+                        Get In
                       </button>
                     )}
                     <button
@@ -1258,7 +1235,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                       type="button"
                     >
                       <span className="menu-icon">{effectiveTheme === "dark" ? <FiSun /> : <FiMoon />}</span>
-                      {effectiveTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                      {effectiveTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
                     </button>
                     {user && (
                       <button
@@ -1332,23 +1309,16 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                       {user?.level_group !== 'KINDERGARTEN' && (
                         <AccountProgress onOpen={() => { setShowAccountMenu(false); navigate('/progress'); }} />
                       )}
-                      {upgradablePlans.map((plan) => {
-                        const isMaster = plan.name?.toLowerCase().includes('master');
-                        return (
-                          <button
-                            key={plan.name || plan.id}
-                            type="button"
-                            className={`account-item account-upgrade${isMaster ? ' account-upgrade--master' : ''}`}
-                            onClick={() => handleUpgradeToPlan(plan)}
-                            disabled={Boolean(upgradingPlan)}
-                          >
-                            {isMaster ? <FiStar /> : <FiTrendingUp />}
-                            {upgradingPlan === plan.name
-                              ? "Setting up..."
-                              : `Become a ${toDisplayName(plan.name)}`}
-                          </button>
-                        );
-                      })}
+                      {upgradablePlans.length > 0 && (
+                        <button
+                          type="button"
+                          className="account-item account-upgrade"
+                          onClick={() => { setShowAccountMenu(false); trackEvent("header_upgrade_opened", { plan_name: currentPlanName }); navigate('/upgrade'); }}
+                        >
+                          <span className="account-item__emoji" aria-hidden="true">🚀</span>
+                          Unlock more learning fun
+                        </button>
+                      )}
                       <AdminInterfaceSwitcher onChoose={() => setShowAccountMenu(false)} />
                       {user.role === 'admin' && (
                         <button
@@ -1382,7 +1352,7 @@ function Header({ onToggleSidebar, toggleButtonRef, currentTheme, onThemeToggle 
                         onClick={() => { setShowAccountMenu(false); navigate('/invite-friends'); }}
                       >
                         <span className="account-item__emoji" aria-hidden="true">🦸</span>
-                        Bring a friend, be a superhero
+                        Be a superhero
                       </button>
                       <button
                         type="button"

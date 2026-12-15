@@ -510,8 +510,8 @@ export default function Progress() {
 
   const rankLabel = formatOrdinalRank(leaderboardRank);
   const rankSub = leaderboardRank != null
-    ? 'Your position among all learners ranked by total XP (same order as the leaderboard).'
-    : 'Earn XP from lessons and practice to appear on the leaderboard.';
+    ? 'Your position among all learners ranked by total stars (same order as the leaderboard).'
+    : 'Earn stars from lessons and practice to appear on the leaderboard.';
 
   const levelRowReady = progressSnapshot != null || !gamLoading;
   const streakRowReady = progressSnapshot != null || !gamLoading;
@@ -743,7 +743,7 @@ export default function Progress() {
                       </h3>
                       <p className="pg-achievement-card__desc">
                         {isStudent
-                          ? 'You finished 1st on the weekly XP leaderboard.'
+                          ? 'You finished 1st on the weekly stars leaderboard.'
                           : 'You led contributor impact this month.'}
                       </p>
                       {award.rank_of > 0 ? (
@@ -758,7 +758,7 @@ export default function Progress() {
                           <div className="pg-achievement-card__score-wrap">
                             <span className="pg-achievement-card__score-value">{award.achievement_label}</span>
                             <span className="pg-achievement-card__score-label">
-                              {isStudent ? 'weekly XP' : 'contributor score'}
+                              {isStudent ? 'weekly stars' : 'contributor score'}
                             </span>
                           </div>
                         ) : null}

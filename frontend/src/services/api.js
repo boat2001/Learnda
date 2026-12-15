@@ -214,6 +214,7 @@ class ApiService {
   async performRequest(endpoint, options = {}) {
     const {
       _retry,
+      _fresh,
       silent = false,
       allowFailure = false,
       responseType = 'json',
@@ -234,7 +235,7 @@ class ApiService {
     if (durableRead && typeof navigator !== 'undefined' && navigator.onLine === false) {
       const saved = await readOfflineResponse(offlineScope, endpoint);
       if (saved) return saved;
-      throw Object.assign(new Error('This lesson is not saved yet. Connect once to download it.'), { offline: true });
+      throw Object.assign(new Error('This lesson isn’t on your device yet. It will download by itself next time you’re online.'), { offline: true });
     }
     const canUseCache =
       requestMethod === 'GET' &&
@@ -309,6 +310,8 @@ class ApiService {
       if (response.status === 304) {
         const cached = cacheKey ? this.getCachedResponse(cacheKey, true) : null;
         if (cached !== null) return cached.value;
+        // "Not modified", but nothing kept here to reuse: ask once more for the full answer.
+        if (!options._fresh) return this.performRequest(endpoint, { ...options, cache: 'no-store', _fresh: true });
         throw buildRequestError('No cached response available', {}, response.status);
       }
 
@@ -812,6 +815,12 @@ class ApiService {
       this.request('/me/pin', {
         method: 'PATCH',
         body: JSON.stringify({ current_pin: currentPin, new_pin: newPin }),
+      }),
+
+    updateUsername: (username) =>
+      this.request('/me/username', {
+        method: 'PATCH',
+        body: JSON.stringify({ username }),
       }),
 
     // Teachers: what they teach, and the class they are looking at.

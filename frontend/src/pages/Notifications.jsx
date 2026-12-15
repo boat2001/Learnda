@@ -6,6 +6,7 @@ import { getNotificationDisplay } from '../utils/notifications';
 import PageHeader from '../components/common/PageHeader';
 import './SharedPages.css';
 import './Notifications.css';
+import { RowsSkeleton } from '../components/common/Skeletons';
 
 const FILTERS = [
   { key: 'all', label: 'All' },
@@ -110,13 +111,7 @@ export default function Notifications() {
 
       <section className="notifications-page-list" aria-live="polite">
         {loading ? (
-          Array.from({ length: 5 }, (_, index) => (
-            <div key={index} className="notification-item notifications-page-skeleton-item" aria-hidden="true">
-              <span className="shimmer-block notifications-page-skeleton-line" style={{ width: '28%' }} />
-              <span className="shimmer-block notifications-page-skeleton-line" style={{ width: '68%', height: '0.95rem' }} />
-              <span className="shimmer-block notifications-page-skeleton-line" style={{ width: '88%' }} />
-            </div>
-          ))
+          <RowsSkeleton count={5} label="Loading notifications" />
         ) : error ? (
           <div className="page-empty-state">
             <p>{error}</p>

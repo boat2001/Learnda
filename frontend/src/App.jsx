@@ -21,6 +21,7 @@ import ContributionModalHost from './components/subscription/ContributionModalHo
 import GuestProgressHost from './components/growth/GuestProgressHost';
 import NotificationAlert from './components/common/NotificationAlert';
 import WelcomeToast from './components/auth/WelcomeToast';
+import AppWelcome from './components/auth/AppWelcome';
 import NetworkBanner from './components/common/NetworkBanner';
 import OfflineSyncHost from './components/growth/OfflineSyncHost';
 import { dataSaverEnabled } from './services/offlineStore';
@@ -77,7 +78,7 @@ const Contribute = lazy(() => import('./pages/Contribute'));
 const StudyGroups = lazy(() => import('./pages/PLS/StudyGroups'));
 const StudyGroupRoom = lazy(() => import('./pages/PLS/StudyGroupRoom'));
 const About = lazy(() => import('./pages/About'));
-const Features = lazy(() => import('./pages/Features'));
+const Pricing = lazy(() => import('./pages/Pricing'));
 const Roadmap = lazy(() => import('./pages/Roadmap'));
 const Forum = lazy(() => import('./pages/Forum'));
 const Events = lazy(() => import('./pages/Events'));
@@ -439,6 +440,7 @@ function App() {
               <GuestProgressHost />
               <NotificationAlert />
               <WelcomeToast />
+              <AppWelcome />
               <NetworkBanner />
               <OfflineSyncHost />
               <FullscreenAuthModalHost />
@@ -685,7 +687,8 @@ function RouteTree() {
 
                     {/* Footer Routes */}
                     <Route path="about" element={<About />} />
-                    <Route path="features" element={<Features />} />
+                    <Route path="pricing" element={<Pricing />} />
+                    <Route path="features" element={<Navigate to="/pricing" replace />} />
                     <Route path="roadmap" element={<Roadmap />} />
                     <Route path="events" element={<Events />} />
                     <Route path="success-stories" element={<SuccessStories />} />
@@ -715,7 +718,7 @@ function RouteTree() {
                     <Route path="partnerships" element={<Partnerships />} />
                     <Route path="join" element={<Join />} />
                    <Route path="progress" element={
-                     <ProtectedRoute feature="Your progress" message="Progress, streaks and XP are kept on your profile, so they need a free account." requiresAcademicProfile disallowedLevelGroups={['KINDERGARTEN']}>
+                     <ProtectedRoute feature="Your progress" message="Progress, streaks and stars are kept on your profile, so they need a free account." requiresAcademicProfile disallowedLevelGroups={['KINDERGARTEN']}>
                        <Progress />
                      </ProtectedRoute>
                    } />

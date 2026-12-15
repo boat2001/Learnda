@@ -1,0 +1,327 @@
+/* Checkout for a payment plan: one friendly card in the plan's colour. */
+.plan-checkout {
+  --plan-color: #3e7fdd;
+  position: relative;
+  width: min(34rem, 100%);
+  max-height: min(var(--modal-max-height, 92dvh), 56rem);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: var(--modal-padding, 1.5rem);
+  border-radius: 1.75rem;
+  background: var(--surface, #fff);
+  border: 2px solid color-mix(in srgb, var(--plan-color) 45%, transparent);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--plan-color) 55%, transparent), 0 24px 48px rgb(0 0 0 / 0.12);
+  color: var(--text-color);
+  animation: plan-checkout-in 360ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+/* A soft wash of the plan colour behind the top */
+.plan-checkout::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--plan-color) 16%, transparent), transparent);
+  pointer-events: none;
+}
+
+.plan-checkout > * { position: relative; }
+
+.plan-checkout__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.plan-checkout__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--line, #e5e0d5);
+  background: var(--surface, #fff);
+  color: var(--text-color);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line, #e5e0d5);
+}
+
+.plan-checkout__back:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line, #e5e0d5); }
+
+.plan-checkout__bee {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  animation: plan-checkout-bob 2.6s ease-in-out infinite;
+}
+
+.plan-checkout__bubble {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px 999px 4px 999px;
+  background: var(--surface, #fff);
+  border: 2px solid var(--line, #e5e0d5);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.plan-checkout__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.plan-checkout__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.1rem;
+  background: var(--plan-color);
+  color: #fff;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--plan-color) 60%, #000 20%);
+  transform: rotate(-6deg);
+}
+
+.plan-checkout__head h2 {
+  margin: 0;
+  font-family: var(--font-family-heading, inherit);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  line-height: 1.1;
+}
+
+.plan-checkout__head p {
+  margin: 0.2rem 0 0;
+  color: var(--color-text-secondary);
+}
+
+.plan-checkout__section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.02rem;
+}
+
+.plan-checkout__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--plan-color) 18%, transparent);
+  color: color-mix(in srgb, var(--plan-color) 70%, #000 30%);
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+/* How long: four chunky chips */
+.plan-checkout__lengths {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+}
+
+.plan-checkout__length {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.85rem 0.3rem 0.7rem;
+  border-radius: 1rem;
+  border: 2px solid var(--line, #e5e0d5);
+  background: var(--surface, #fff);
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line, #e5e0d5);
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.plan-checkout__length strong { font-size: 0.95rem; }
+.plan-checkout__length > span:last-child { font-size: 0.85rem; color: var(--color-text-secondary); font-weight: 700; }
+.plan-checkout__length:hover:not(:disabled) { transform: translateY(-2px); }
+
+.plan-checkout__length.is-on {
+  border-color: var(--plan-color);
+  background: color-mix(in srgb, var(--plan-color) 12%, var(--surface, #fff));
+  box-shadow: 0 3px 0 var(--plan-color);
+}
+
+.plan-checkout__length.is-on > span:last-child { color: var(--text-color); }
+
+.plan-checkout__save {
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--brand-green, #73a24b);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.plan-checkout__note {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+  background: var(--surface-sunken, #f1ede4);
+  line-height: 1.5;
+}
+
+/* What you get */
+.plan-checkout__perks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1rem;
+}
+
+.plan-checkout__perks li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.plan-checkout__perks svg {
+  flex: none;
+  margin-top: 0.1rem;
+  padding: 0.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: var(--plan-color);
+  color: #fff;
+  stroke-width: 3.5;
+}
+
+/* Total and the big pay button */
+.plan-checkout__pay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--plan-color) 10%, var(--surface, #fff));
+  border: 2px dashed color-mix(in srgb, var(--plan-color) 40%, transparent);
+}
+
+.plan-checkout__total {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 0.75rem;
+}
+
+.plan-checkout__total > span { font-weight: 800; color: var(--color-text-secondary); }
+.plan-checkout__total strong { justify-self: end; font-family: var(--font-family-heading, inherit); font-size: 2rem; line-height: 1; }
+.plan-checkout__total small { grid-column: 1 / -1; color: var(--color-text-secondary); }
+.plan-checkout__total em { font-style: normal; font-weight: 800; color: var(--ink-green, #4a7a28); }
+
+.plan-checkout__cta {
+  min-height: 3.3rem;
+  border: none;
+  border-radius: 1rem;
+  background: var(--plan-color);
+  color: #fff;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--plan-color) 60%, #000 25%);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.plan-checkout__cta:hover:not(:disabled) { transform: translateY(-1px); }
+.plan-checkout__cta:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--plan-color) 60%, #000 25%); }
+.plan-checkout__cta:disabled { opacity: 0.7; cursor: progress; }
+
+.plan-checkout__fine {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.plan-checkout__fine svg { vertical-align: -0.1em; margin-right: 0.3rem; }
+
+.plan-checkout__error {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.75rem;
+  background: var(--tint-orange, #ffeae2);
+  color: var(--ink-orange, #c4441a);
+  font-weight: 700;
+}
+
+@keyframes plan-checkout-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes plan-checkout-bob {
+  50% { transform: translateY(-4px) rotate(-3deg); }
+}
+
+@media (max-width: 480px) {
+  .plan-checkout__lengths { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.9rem; }
+  .plan-checkout__perks { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-checkout, .plan-checkout__bee { animation: none; }
+}
+
+/* As a page (/upgrade): no card around it, just the content on the page. */
+.upgrade-billing-page .plan-checkout {
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.upgrade-billing-page .plan-checkout::before { display: none; }
+
+/* Phones: the page keeps a comfortable margin now that there is no card. */
+@media (max-width: 760px) {
+  main.upgrade-billing-page {
+    align-items: flex-start;
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 1rem)
+      calc(env(safe-area-inset-right, 0px) + 1.1rem)
+      calc(env(safe-area-inset-bottom, 0px) + 2rem)
+      calc(env(safe-area-inset-left, 0px) + 1.1rem);
+  }
+
+  .upgrade-billing-page .plan-checkout { gap: 1.35rem; }
+  .upgrade-billing-page .plan-checkout__head { gap: 0.8rem; }
+  .upgrade-billing-page .plan-checkout__icon { width: 3rem; height: 3rem; font-size: 1.35rem; }
+  .upgrade-billing-page .plan-checkout__lengths { gap: 1rem 0.65rem; padding-top: 0.7rem; }
+  .upgrade-billing-page .plan-checkout__perks { gap: 0.6rem; }
+}
+
+/* Dark mode: keep the step numbers readable. */
+[data-theme='dark'] .plan-checkout__step {
+  background: color-mix(in srgb, var(--plan-color) 28%, transparent);
+  color: var(--plan-color);
+}

@@ -12,6 +12,7 @@ import { readGuestClass } from '../../utils/guestProgress';
 import { formatCountdown } from './arenaFormat';
 import { finalTimeLabel } from './tournamentFormat';
 import './Arena.css';
+import { RowsSkeleton } from '../../components/common/Skeletons';
 
 const GROUP_ORDER = ['KINDERGARTEN', 'PRIMARY', 'JHS', 'SHS'];
 const isLivePhase = (phase) => phase === 'lobby' || phase === 'question' || phase === 'reveal';
@@ -87,7 +88,7 @@ export default function TournamentList() {
         </Link>
       )}
 
-      {state.loading && !state.data && <p role="status" className="arena-muted">Loading tournaments…</p>}
+      {state.loading && !state.data && <RowsSkeleton label="Loading tournaments" />}
       {state.error && (
         <div className="arena-empty" role="alert">
           <p>{state.error}</p>

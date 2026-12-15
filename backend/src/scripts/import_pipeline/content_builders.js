@@ -110,10 +110,19 @@ function normalizeIllustration(value) {
     alt: safeText(value.alt || value.caption),
     caption: safeText(value.caption),
     credit: safeText(value.credit),
+    // Openly licensed photos: where the photo came from and its licence (CC BY needs both).
+    ...(safeText(value.credit_url) ? { credit_url: safeText(value.credit_url) } : {}),
+    ...(safeText(value.license_url) ? { license_url: safeText(value.license_url) } : {}),
     type: safeText(value.type) || 'diagram',
     desktop_align: desktopAlign,
     mobile_position: safeText(value.mobile_position || value.mobilePosition || value.placement) || 'between_paragraph_0_1',
   };
+}
+
+// A stack of pictures the learner swipes through (drawings and credited
+// photos). Accepts single pictures or lists; keeps only those with an image.
+function normalizePictures(...values) {
+  return values.flat().map(normalizeIllustration).filter((picture) => picture?.image_url);
 }
 
 // A hands-on widget for a chunk, shown as a "try it yourself" step after the
@@ -148,11 +157,13 @@ function buildLessonDocument(generated, lessonNumber) {
         body_html: String(html || '').trim(),
       }));
       const interactive = normalizeInteractive(chunk.interactive);
+      const photos = normalizePictures(chunk.illustrations || []);
       return {
         id: `chunk_${chunkIndex}`,
         heading: safeText(chunk.heading),
         chunk_head: safeText(chunk.heading),
         illustration: normalizeIllustration(chunk.illustration),
+        ...(photos.length ? { illustrations: photos } : {}),
         ...(interactive ? { interactive } : {}),
         paragraphs,
         chunk_content: Object.fromEntries(paragraphs.map((paragraph) => [paragraph.id, paragraph])),
@@ -274,6 +285,7 @@ module.exports = {
   normalizeLessonExercises,
   buildLessonDocument,
   normalizeIllustration,
+  normalizePictures,
   countLessonWords,
   firstLessonExcerpt,
   validatePracticeOutput,

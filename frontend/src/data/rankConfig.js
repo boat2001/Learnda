@@ -26,8 +26,8 @@ export const XP_THRESHOLDS = [0, 100, 250, 500, 1000, 2000, 3500, 5500, 8000, 11
 // sees should come from here rather than being written inline, so the whole
 // vocabulary can be changed in one place.
 export const PROGRESS_TERMS = Object.freeze({
-  // "XP" is gaming shorthand; young learners and parents read points.
-  xp: { singular: 'Learning Point', plural: 'Learning Points', short: 'points' },
+  // Stars are Learnda's points: the same number the lesson player counts.
+  xp: { singular: 'Star', plural: 'Stars', short: 'stars' },
   // "Level" collides with the class level a learner is in (§2.2), which would
   // be genuinely confusing. Progress stages are called Stages.
   level: { singular: 'Stage', plural: 'Stages' },

@@ -120,7 +120,7 @@ export default function GuestProgressHost() {
         <h2 id="guest-save-title" className="guest-save__title">Keep your progress</h2>
         <p className="guest-save__text">
           {finished} You have done {describe(summary)} on this device. A free account
-          saves it to your profile, so you keep your streak and XP on any phone or computer.
+          saves it to your profile, so you keep your streak and stars on any phone or computer.
         </p>
         <div className="guest-save__actions">
           <button type="button" className="btn btn-primary" onClick={() => go('register')}>

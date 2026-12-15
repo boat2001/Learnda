@@ -445,15 +445,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-5);
+  padding: var(--modal-gutter);
   z-index: 2000;
 }
 
 .subscription-modal {
   background: var(--color-bg);
   color: var(--text-color);
-  width: min(1000px, 100%);
-  max-height: 90vh;
+  width: min(var(--modal-lg), 100%);
+  max-height: var(--modal-max-height);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
@@ -633,10 +633,6 @@
 }
 
 @media (max-width: 768px) {
-  .subscription-modal {
-    max-height: 95vh;
-  }
-
   .subscription-modal .modal-header {
     padding: var(--space-3) var(--space-4);
   }

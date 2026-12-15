@@ -48,6 +48,7 @@
 .class-head__separator { margin-right: calc(var(--space-3) - 0.25em); }
 
 .class-head__edit {
+  white-space: nowrap;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -141,8 +142,8 @@
   .class-head__term { margin-left: var(--space-2); }
   .class-head__separator { margin-right: calc(var(--space-2) - 0.25em); }
   .class-head__school { font-size: 0.9rem; }
-  .class-head__edit { width: 2rem; height: 2rem; padding: 0; justify-content: center; }
-  .class-head__edit span { display: none; }
+  /* Keep the word: children missed a bare pencil icon. */
+  .class-head__edit { height: 2rem; padding: 0 0.6rem 0 0.45rem; font-size: 0.85rem; }
 }
 
 @media (max-width: 400px) {
@@ -155,3 +156,40 @@
 .class-head { padding: 1.25rem; border-radius: 1.15rem; border-color: color-mix(in srgb, var(--brand-blue) 30%, var(--line)); box-shadow: 0 5px 0 var(--press-neutral); background: var(--tint-blue); margin-bottom: 1.5rem; }
 .class-head__logo { box-shadow: 0 4px 0 var(--press-neutral); border: 2px solid var(--surface); }
 @media (max-width: 600px) { .class-head { padding: 1rem; gap: .75rem; flex-wrap: wrap; } .class-head__info { flex: 1 1 calc(100% - 4.5rem); } .class-head__class { white-space: normal; font-size: 1.2rem; overflow-wrap: anywhere; } .class-head__class-row { gap: .5rem; } .class-head__school { white-space: normal; overflow-wrap: anywhere; } }
+
+/* Phones: "Change class" leaves the title line and floats on the card's
+   top-right corner like a sticker, so the class and term get the whole line. */
+@media (max-width: 640px) {
+  .class-head { position: relative; margin-top: 1.1rem; }
+  .class-head .class-head__edit {
+    position: absolute;
+    top: 0;
+    right: 0.85rem;
+    z-index: 2;
+    transform: translateY(-50%);
+    height: 2.1rem;
+    padding: 0 0.75rem 0 0.55rem;
+    border: 2px solid color-mix(in srgb, var(--brand-blue) 35%, var(--line));
+    background: var(--surface);
+    color: var(--ink-blue);
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 3px 0 var(--press-neutral);
+  }
+  .class-head .class-head__edit span { text-decoration: none; }
+  .class-head .class-head__edit:hover,
+  .class-head .class-head__edit:focus-visible { background: var(--surface); color: var(--ink-blue); border-color: var(--brand-blue); }
+  .class-head .class-head__edit:active { transform: translateY(calc(-50% + 2px)); box-shadow: 0 1px 0 var(--press-neutral); }
+}
+
+/* Phones: class progress (or the way back to your class) takes its own
+   full-width line under the header, so the bar is long enough to read. */
+@media (max-width: 640px) {
+  .class-head { flex-wrap: wrap; }
+  .class-head__info { flex: 1 1 calc(100% - 4.5rem); }
+  .class-head__progress,
+  .class-head__back { flex: 1 1 100%; }
+  .class-head__progress { gap: 0.75rem; padding-top: 0.75rem; border-top: 2px dashed color-mix(in srgb, var(--brand-blue) 25%, var(--line)); font-size: 0.95rem; }
+  .class-head .class-head__track { display: block; flex: 1; width: auto; height: 0.7rem; background: var(--surface); }
+  .class-head__back { justify-content: center; min-height: 2.75rem; }
+}

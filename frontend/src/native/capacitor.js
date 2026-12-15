@@ -24,7 +24,7 @@ export async function initNativeShell() {
     await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light });
   } catch { /* Status bar styling is cosmetic. */ }
 
-  // The splash stays up until React has painted the first screen.
+  // Android's own splash hands over to the animated one in index.html.
   requestAnimationFrame(() => {
     SplashScreen.hide().catch(() => undefined);
   });

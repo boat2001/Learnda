@@ -6,6 +6,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { useSubscription } from '../../hooks/useSubscription';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { getAvailableUpgradePlans } from '../../utils/upgradePlans';
+import { getPlanCopy } from '../../utils/contributionPlans';
 import { APPEAL, getWallCopy } from '../../utils/contributionAppeal';
 import ContributionAppeal from './ContributionAppeal';
 import PlanCard from './PlanCard';
@@ -88,7 +89,7 @@ export default function ContributionPlansModal({
           <div>
             <span className={`contribution-plans-modal__tag ${isWall ? 'is-wall' : ''}`}>
               {isWall ? <MdLock aria-hidden="true" /> : <MdFavorite aria-hidden="true" />}
-              {isWall ? 'Contribution plan needed' : 'Support Learnda'}
+              {isWall ? 'Part of a paid plan' : 'Support Learnda'}
             </span>
             <h3 id="contribution-wall-title">{copy.title}</h3>
             <p>{copy.sub}</p>
@@ -118,7 +119,7 @@ export default function ContributionPlansModal({
               plan={plan.name}
               price={plan.price}
               features={plan.features || []}
-              highlight={plan.name === 'Serious Student'}
+              highlight={Boolean(getPlanCopy(plan.name).popular)}
               current={currentPlanName === plan.name}
               onUpgrade={() => handleSelect(plan)}
             />

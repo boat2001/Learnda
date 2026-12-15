@@ -7,7 +7,7 @@ import "./FeatureLockModal.css";
 export default function FeatureLockModal({
   isOpen,
   featureLabel = "This feature",
-  requiredPlan = "Serious Student", // expects backend plan name
+  requiredPlan = "Essential", // the plan's database name
   message = "",
   onUpgrade,
   onClose,
@@ -24,7 +24,7 @@ export default function FeatureLockModal({
     if (event.target === event.currentTarget && onClose) onClose();
   };
 
-  const description = message || `Chip in to open up ${featureLabel.toLowerCase()} — and help keep Learnda free for everyone else.`;
+  const description = message || `A paid plan opens up ${featureLabel.toLowerCase()}, and helps keep Learnda free for everyone else.`;
 
   return (
     <div className="feature-lock-overlay" onClick={handleOverlayClick}>

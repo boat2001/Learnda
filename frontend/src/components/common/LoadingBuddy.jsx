@@ -10,8 +10,8 @@ export default function LoadingBuddy({ label = 'Getting your learning space read
       <span className="loading-buddy__bee" aria-hidden="true"><BeeAvatar size={56} mood="happy" /></span>
       <div className="loading-buddy__copy">
         <strong>{label || 'Getting things ready'}</strong>
-        <span>{slow ? 'Taking a little longer. Your saved lessons are still there.' : 'A little buzz, then off we go!'}</span>
-        {slow && <a href="/offline">Open saved lessons</a>}
+        <span>{slow ? 'Taking a little longer. Lessons on your device still work.' : 'A little buzz, then off we go!'}</span>
+        {slow && <a href="/offline">See what’s ready without internet</a>}
       </div>
       <span className="loading-buddy__dots" aria-hidden="true"><i /><i /><i /></span>
     </div>

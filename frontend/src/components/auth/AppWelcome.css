@@ -1,0 +1,38 @@
+/* The installed app's first screen: pictures above, buttons in thumb reach. */
+.aw { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; padding: calc(1rem + env(safe-area-inset-top)) 0 calc(1rem + env(safe-area-inset-bottom)); background: var(--paper); color: var(--ink); }
+.aw__rail { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; outline-offset: -4px; }
+.aw__rail::-webkit-scrollbar { display: none; }
+.aw__slide { flex: 0 0 100%; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 0 1.5rem; scroll-snap-align: center; scroll-snap-stop: always; text-align: center; }
+.aw__picture { flex: 0 1 21rem; min-height: 0; width: min(100%, 24rem); display: grid; place-items: center; }
+.aw__picture > * { max-height: 100%; }
+.aw__slide h2 { margin: 0; font: 800 1.85rem/1.15 var(--font-family-heading); text-wrap: balance; }
+.aw__slide p { margin: 0; max-width: 24rem; color: var(--ink-soft); font-size: 1.1rem; line-height: 1.5; text-wrap: balance; }
+
+.aw__dots { display: flex; justify-content: center; gap: 0.1rem; padding: 0.5rem 0; }
+.aw__dots button { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.aw__dots button::before { content: ''; width: 0.7rem; height: 0.7rem; border-radius: 999px; background: var(--line-strong); transition: width 0.25s ease, background-color 0.25s ease; }
+.aw__dots .is-on::before { width: 1.9rem; background: var(--brand-amber); }
+
+.aw__actions { display: grid; gap: 0.75rem; width: min(100%, 28rem); margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; }
+.aw__btn { min-height: 3.5rem; border: 2px solid var(--line-strong); border-radius: 1rem; background: var(--surface); color: var(--ink); font: 800 1.1rem/1.3 var(--font-family-sans); box-shadow: 0 4px 0 var(--press-neutral); cursor: pointer; }
+.aw__btn--main { border-color: var(--brand-blue); background: var(--brand-blue); color: #fff; box-shadow: 0 4px 0 var(--press-primary); }
+.aw__btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--press-neutral); }
+.aw__link { min-height: 2.75rem; border: 0; background: none; color: var(--ink-blue); font: 800 1rem/1.3 var(--font-family-sans); cursor: pointer; }
+
+.aw-play { display: grid; justify-items: center; width: min(100%, 18rem); }
+.aw-play .bee-avatar { position: relative; z-index: 1; margin-bottom: -1.1rem; animation: aw-hop 1.4s ease-in-out infinite; }
+.aw-quiz { width: 100%; box-sizing: border-box; display: grid; gap: 1rem; padding: 1.9rem 1.25rem 1.25rem; border: 3px solid var(--line-strong); border-radius: 1.5rem; background: var(--surface); box-shadow: 0 6px 0 var(--press-neutral); }
+.aw-quiz strong { font: 800 2rem/1 var(--font-family-heading); }
+.aw-quiz div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.aw-quiz span { display: grid; place-items: center; min-height: 3.4rem; border: 2px solid var(--line); border-radius: 0.9rem; background: var(--surface); box-shadow: 0 4px 0 var(--line); font: 800 1.5rem/1 var(--font-family-heading); }
+.aw-quiz .is-right { border-color: var(--brand-green); background: var(--tint-green); box-shadow: 0 4px 0 var(--brand-green); animation: aw-right 2.8s ease-in-out infinite; }
+.aw-quiz i { height: 0.8rem; border-radius: 999px; background: var(--line); overflow: hidden; }
+.aw-quiz b { display: block; width: 70%; height: 100%; border-radius: inherit; background: var(--brand-amber); }
+.aw-bag { display: block; width: min(100%, 19rem); height: auto; }
+.aw-bag__books { animation: aw-drop 2.4s ease-in-out infinite; }
+@keyframes aw-hop { 50% { transform: translateY(-10px) rotate(4deg); } }
+@keyframes aw-right { 0%, 60%, 100% { transform: none; } 70% { transform: scale(1.14) rotate(-4deg); } 82% { transform: scale(1.04) rotate(3deg); } }
+@keyframes aw-drop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-16px); } }
+
+@media (max-height: 700px) { .aw__slide h2 { font-size: 1.5rem; } .aw__slide p { font-size: 1rem; } .aw__btn { min-height: 3.1rem; } .aw__actions { gap: 0.6rem; } }
+@media (prefers-reduced-motion: reduce) { .aw *, .aw *::before { animation: none !important; transition: none !important; } }

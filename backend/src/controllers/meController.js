@@ -716,6 +716,26 @@ module.exports = {
     }
   },
 
+  /** PATCH /me/username { username }: a learner swaps their Learnda username for another username. */
+  async updateUsername(req, res) {
+    const access = require('../services/learnerAccess');
+    try {
+      const user = await User.findByPk(req.user.id);
+      if (!user) return res.status(404).json({ success: false, error: 'User not found' });
+      if (user.sign_in_method !== 'device' || !user.learner_id) {
+        return res.status(400).json({ success: false, error: 'This account does not use a Learnda username.', code: 'NO_LEARNER_ID' });
+      }
+      const username = await access.chosenUsername(user.full_name, req.body?.username);
+      await user.update({ learner_id: username });
+      return res.json({ success: true, data: { learner_id: username } });
+    } catch (caught) {
+      const error = access.isUsernameClash(caught) ? access.usernameTaken() : caught;
+      if (error.status) return res.status(error.status).json({ success: false, error: error.message, code: error.code || null });
+      console.error('PATCH /me/username error:', error);
+      return res.status(500).json({ success: false, error: 'We could not change your username.' });
+    }
+  },
+
   async updatePassword(req, res) {
     try {
       const user = await User.findByPk(req.user.id);

@@ -527,7 +527,7 @@ router.post('/webhook', async (req, res) => {
         const metadataTotalAmount = Number(metadata.totalAmount ?? metadata.total_amount);
         const expectedAmount = Number.isFinite(metadataTotalAmount)
           ? Number(metadataTotalAmount.toFixed(2))
-          : Number((Number(plan.price || 0) * durationMonths).toFixed(2));
+          : subscriptionService.priceForMonths(plan.price, durationMonths);
         if (paidAmount != null && paidAmount + 0.01 < expectedAmount) {
           logger.warn(`Skipped billing webhook activation: paid amount below expected amount (${paidAmount} < ${expectedAmount})`);
         } else {

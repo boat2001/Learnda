@@ -1,4 +1,6 @@
-.subject-page { display: grid; gap: var(--space-3); width: 100%; max-width: 52rem; margin-inline: auto; margin-top: calc(-1 * var(--space-2)); }
+.subject-page { --lesson-inset: .875rem; display: grid; gap: var(--space-3); width: 100%; max-width: 64rem; margin-inline: auto; margin-top: calc(-1 * var(--space-2)); }
+
+.content-wrapper:has(> .content-main > .subject-page) { --page-gutter: .75rem; }
 
 .subject-back {
   justify-self: start;
@@ -16,7 +18,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-5);
+  padding: var(--space-5) 1rem;
   border-radius: var(--radius-2xl);
   background: var(--subject-tint);
   border: 2px solid color-mix(in srgb, var(--subject) 35%, transparent);
@@ -58,9 +60,7 @@
 .subject-hero__class { font-size: 0.82rem; font-weight: 900; color: var(--subject-ink); letter-spacing: 0.02em; }
 
 .subject-hero__title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  display: block;
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   font-weight: 800;
   line-height: 1.1;
@@ -68,7 +68,11 @@
 
 .subject-hero__listen {
   flex: none;
-  display: grid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-inline-start: .4rem;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
@@ -91,7 +95,8 @@
 
 .subject-lessons {
   display: grid;
-  gap: var(--space-3);
+  gap: 2.75rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
 }
 
 .subject-classes { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
@@ -116,7 +121,7 @@
 .subject-classes__chip.is-active small { color: inherit; }
 
 /* Lesson path: numbered stepping stones. */
-.lesson-group { display: grid; gap: var(--space-3); }
+.lesson-group { display: grid; gap: 1.5rem; }
 
 .lesson-group__title {
   font-family: var(--font-family-sans);
@@ -127,11 +132,46 @@
   color: var(--subject-ink);
 }
 
-.lesson-path { list-style: none; display: grid; gap: var(--space-2); position: relative; }
+.lesson-path {
+  --roadmap-gap: 2rem;
+  --roadmap-bend: 2rem;
+  list-style: none;
+  display: grid;
+  gap: var(--roadmap-gap);
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
 
 .lesson-step { position: relative; }
+.lesson-step:nth-child(odd) { margin-inline-end: var(--roadmap-bend); }
+.lesson-step:nth-child(even) { margin-inline-start: var(--roadmap-bend); }
+
+/* A winding trail joins each numbered stop to the next one. */
+.lesson-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 2px);
+  left: calc(var(--lesson-inset) + 1.5rem);
+  width: var(--roadmap-bend);
+  height: calc(var(--roadmap-gap) + 4px);
+  border: 3px dashed color-mix(in srgb, var(--subject) 45%, var(--line));
+  border-top: 0;
+  border-right: 0;
+  border-radius: 0 0 0 1.25rem;
+  pointer-events: none;
+}
+.lesson-step:nth-child(even):not(:last-child)::after {
+  left: calc(var(--lesson-inset) + 1.5rem - var(--roadmap-bend));
+  border-left: 0;
+  border-right: 3px dashed color-mix(in srgb, var(--subject) 45%, var(--line));
+  border-radius: 0 0 1.25rem 0;
+}
+.lesson-step.is-done::after { border-color: var(--subject); border-style: solid; }
 
 .lesson-step__button {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: flex;
   align-items: center;
@@ -241,31 +281,41 @@
 .subject-missing p { margin: 0; color: var(--ink-soft); max-width: 28rem; }
 
 /* KG: bigger stones, fewer words. */
-.subject-page--playful .lesson-step__button { padding: var(--space-4); }
+.subject-page--playful .lesson-step__button { padding: var(--space-4) var(--lesson-inset); }
 .subject-page--playful .lesson-step__num { width: 3rem; height: 3rem; font-size: 1.2rem; }
 .subject-page--playful .lesson-step__title { font-size: 1.15rem; }
 
 @media (max-width: 640px) {
-  .subject-hero { flex-wrap: wrap; padding: var(--space-4); gap: var(--space-3); }
+  .content-wrapper:has(> .content-main > .subject-page) { --page-gutter: .5rem; }
+  .subject-page { --lesson-inset: .625rem; }
+  .subject-hero { flex-wrap: wrap; padding: var(--space-4) .75rem; gap: var(--space-3); }
   .subject-hero__art { width: 3.5rem; height: 3.5rem; font-size: 2rem; }
   .subject-hero__actions { width: 100%; }
   .subject-hero__cta { flex: 1; min-width: 0; }
   .subject-hero__ring { width: 4.5rem; height: 4.5rem; order: 1; }
 }
 
-/* Large screens: a wider page, and when a subject has more than one strand,
-   the strands flow into two columns (read down the first, then the second). */
+/* Keep the roadmap in teaching order on wide screens too. */
 @media (min-width: 1500px) {
-  .subject-page { max-width: none; }
-  .subject-lessons:has(> .lesson-group + .lesson-group) {
-    display: block;
-    columns: 2;
-    column-gap: var(--space-6);
+  .subject-page { max-width: 64rem; }
+}
+
+/* Phones: "Change class" floats on the banner's top-right corner. */
+@media (max-width: 640px) {
+  .lesson-path { --roadmap-bend: 1rem; --roadmap-gap: 1.75rem; }
+  .subject-hero { position: relative; margin-top: 1.1rem; }
+  .subject-hero .subject-hero__change {
+    position: absolute;
+    top: 0;
+    right: 0.85rem;
+    z-index: 2;
+    transform: translateY(-50%);
+    min-height: 2.1rem;
+    padding: 0 0.75rem 0 0.55rem;
+    border: 2px solid color-mix(in srgb, var(--subject) 45%, var(--line));
+    background: var(--surface);
+    font-size: 0.85rem;
+    box-shadow: 0 3px 0 var(--press-neutral);
   }
-  .subject-lessons:has(> .lesson-group + .lesson-group) > .lesson-group {
-    break-inside: avoid;
-    margin-bottom: var(--space-5);
-    /* Room for the "Up next" tag, which sits above its lesson. */
-    padding-top: var(--space-1);
-  }
+  .subject-hero .subject-hero__change:active { transform: translateY(calc(-50% + 2px)); box-shadow: 0 1px 0 var(--press-neutral); }
 }

@@ -39,7 +39,7 @@ const IOS_BENEFITS = [
 const BEE_LINES = [
   { emoji: '📱', text: 'Learnda works in your phone or computer browser right now.' },
   { emoji: '🏠', text: 'Add it to your home screen and open it like an app.' },
-  { emoji: '📶', text: 'Lessons you have opened keep working, even without internet.' },
+  { emoji: '📶', text: 'Your next lessons come to your device by themselves, so they work even without internet.' },
 ];
 
 export default function Download() {
@@ -94,7 +94,7 @@ export default function Download() {
 
   return (
     <div className="page-shell footer-page download-page">
-      <PageHeader bee="Take me with you!" icon="download" title="Get the app" description="The web app is ready today. Play Store and App Store are coming." />
+      <PageHeader bee="Take me with you!" icon="download" title="Get the App" description="The web app is ready today. Play Store and App Store are coming." />
       <BeeSays title="Learnda in your pocket" lines={BEE_LINES} />
       <section className="page-section download-page__content">
 

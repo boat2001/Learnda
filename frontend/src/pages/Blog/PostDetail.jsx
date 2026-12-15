@@ -6,6 +6,7 @@ import { useContent } from '../../hooks/useContent';
 import usePageTitle from '../../hooks/usePageTitle';
 import { sanitizeLessonHtml } from '../../utils/sanitizeHtml';
 import './Blog.css';
+import { PlayerSkeleton } from '../../components/common/Skeletons';
 
 const getPostCategory = (post) => post.category || post.metadata?.category || post.tags?.[0] || 'General';
 
@@ -247,10 +248,7 @@ export default function PostDetail() {
 
   if (loading) {
     return (
-      <div className="post-loading">
-        <div className="spinner"></div>
-        <p>Loading post...</p>
-      </div>
+      <PlayerSkeleton label="Loading post" />
     );
   }
 

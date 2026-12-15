@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { FALLBACK_PLANS } from '../../utils/upgradePlans';
 import {
   FiCreditCard,
   FiCheckCircle,
@@ -58,11 +59,7 @@ export default function AccountManagement() {
 
   const orderedPlans = useMemo(() => {
     if (!plans?.length) {
-      return [
-        { name: 'Basic Student', price: 0 },
-        { name: 'Serious Student', price: 5 },
-        { name: 'Master Student', price: 10 },
-      ];
+      return FALLBACK_PLANS;
     }
     return plans.slice().sort((a, b) => (a.price || 0) - (b.price || 0));
   }, [plans]);
@@ -311,7 +308,7 @@ export default function AccountManagement() {
         <button
           type="button"
           className="settings-inline-btn"
-          onClick={() => navigate('/features#pricing-plans')}
+          onClick={() => navigate('/pricing')}
         >
           See full plan details
         </button>

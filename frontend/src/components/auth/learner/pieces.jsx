@@ -139,7 +139,7 @@ const formatPhone = (raw) => raw.replace(/[^\d+]/g, '').slice(0, 13);
  * server asks for one; finding an account currently needs no code).
  * Calls onVerified({ proof, masked_phone, accounts? }).
  */
-export function PhoneCheck({ purpose, onVerified, intro, initialPhone = '' }) {
+export function PhoneCheck({ purpose, onVerified, intro, initialPhone = '', label = "Parent's phone number" }) {
   const [phone, setPhone] = useState(initialPhone);
   const [stage, setStage] = useState('phone');
   const [code, setCode] = useState('');
@@ -200,7 +200,7 @@ export function PhoneCheck({ purpose, onVerified, intro, initialPhone = '' }) {
       <form className="la-form" onSubmit={send}>
         {intro ? <p className="la-lead">{intro}</p> : null}
         <label className="la-field">
-          <span>Parent&apos;s phone number</span>
+          <span>{label}</span>
           <input
             type="tel"
             inputMode="tel"

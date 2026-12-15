@@ -25,10 +25,14 @@ function naturalVoices() {
   if (navigator.onLine === false || dataSaverEnabled()) return Promise.resolve(NO_VOICES);
   if (naturalBroken || typeof fetch === 'undefined' || !API_BASE_URL) return Promise.resolve(NO_VOICES);
   if (!statusPromise) {
-    statusPromise = fetch(`${API_BASE_URL}/tts/status`)
+    statusPromise = fetch(`${API_BASE_URL}/tts/status`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((body) => ({ english: Boolean(body?.data?.provider), twi: Boolean(body?.data?.twi) }))
-      .catch(() => NO_VOICES);
+      .then((body) => {
+        const available = { english: Boolean(body?.data?.provider), twi: Boolean(body?.data?.twi) };
+        if (!available.english && !available.twi) statusPromise = null;
+        return available;
+      })
+      .catch(() => { statusPromise = null; return NO_VOICES; });
   }
   return statusPromise;
 }
@@ -45,19 +49,64 @@ function serverLangFor(lang, voices) {
   return voices.english ? 'en' : null;
 }
 
-const urlCache = new Map(); // `${purpose}|${lang}|${text}` -> Promise<{ url, words }>
+// ---------------------------------------------------------------- voice choice
+
+// The learner's chosen read-aloud voice (an id from /tts/voices), kept on this
+// device. It reads English lesson lines; the Bee and Twi keep their own voices.
+const VOICE_KEY = 'learnda.voice.v1';
+export const VOICE_CHANGED = 'learnda:voice-changed';
+
+export function getVoiceChoice() {
+  try { return localStorage.getItem(VOICE_KEY) || null; } catch { return null; }
+}
+
+export function setVoiceChoice(id) {
+  // A deliberate selection retries the service after earlier temporary failures.
+  naturalBroken = false;
+  failures = 0;
+  statusPromise = null;
+  try {
+    if (id) localStorage.setItem(VOICE_KEY, id);
+    else localStorage.removeItem(VOICE_KEY);
+  } catch { /* storage blocked: the choice lasts until reload */ }
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(VOICE_CHANGED, { detail: { id } }));
+}
+
+let voicesPromise;
+/** The voices a learner can pick: [{ id, name, gender, age, accent, description, is_default }]. */
+export function listVoices() {
+  if (!API_BASE_URL || typeof fetch === 'undefined') return Promise.resolve([]);
+  if (!voicesPromise) {
+    voicesPromise = fetch(`${API_BASE_URL}/tts/voices`, { cache: 'no-store' })
+      .then((r) => {
+        if (!r.ok) throw new Error('Could not load reading voices. Please try again.');
+        return r.json();
+      })
+      .then((body) => {
+        const voices = Array.isArray(body?.data?.voices) ? body.data.voices : [];
+        if (!voices.length) voicesPromise = null;
+        return voices;
+      })
+      .catch((error) => { voicesPromise = null; throw error; });
+  }
+  return voicesPromise;
+}
+
+const urlCache = new Map(); // `${purpose}|${lang}|${voice}|${text}` -> Promise<{ url, words }>
 
 /**
  * Resolves to { url, words } for one line, synthesising it on first use.
  * words: [[charIndex, ms], ...] when the voice reports when each word starts.
  */
-function audioUrlFor(text, purpose, lang = 'en') {
-  const key = `${purpose}|${lang}|${text}`;
+function audioUrlFor(text, purpose, lang = 'en', voice = null) {
+  // Only English lesson lines take the chosen voice (the server agrees).
+  const voiceId = purpose === 'lesson' && lang === 'en' ? voice : null;
+  const key = `${purpose}|${lang}|${voiceId || ''}|${text}`;
   if (!urlCache.has(key)) {
     const job = fetch(`${API_BASE_URL}/tts`, {
       method: 'POST',
       headers: api.getHeaders(),
-      body: JSON.stringify({ text, purpose, lang }),
+      body: JSON.stringify({ text, purpose, lang, ...(voiceId ? { voice: voiceId } : {}) }),
     })
       .then(async (r) => {
         if (!r.ok) throw new Error(`tts ${r.status}`);
@@ -81,6 +130,9 @@ let sharedAudio;
 const audioElement = () => {
   if (!sharedAudio && typeof Audio !== 'undefined') {
     sharedAudio = new Audio();
+    // The frontend and audio API can be on different origins. Fetch in CORS
+    // mode so the API's resource policy does not block no-CORS media loads.
+    sharedAudio.crossOrigin = 'anonymous';
     sharedAudio.preload = 'auto';
   }
   return sharedAudio;
@@ -201,8 +253,10 @@ let activeQueue = null;
  *   sends word timings (ElevenLabs); otherwise it is estimated from how far
  *   the audio has played.
  */
-export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = () => {}, onWord = null } = {}) {
+export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = () => {}, onWord = null, voice } = {}) {
   if (activeQueue) activeQueue.stop();
+  // `voice` overrides the saved choice (the picker's "try it" button).
+  const voiceId = voice === undefined ? getVoiceChoice() : voice;
   const lines = []; // { text, lang, source, offset }
   let added = 0;
   let index = 0;
@@ -257,11 +311,11 @@ export function createSpeechQueue({ rate = 0.95, purpose = 'lesson', onLine = ()
   });
 
   const speakNatural = async (i, lang) => {
-    const { url, words } = await audioUrlFor(lines[i].text, purpose, lang);
+    const { url, words } = await audioUrlFor(lines[i].text, purpose, lang, voiceId);
     // Warm the next line while this one plays.
     const next = lines[i + 1];
     const nextLang = next && serverLangFor(next.lang, voices);
-    if (nextLang) audioUrlFor(next.text, purpose, nextLang).catch(() => {});
+    if (nextLang) audioUrlFor(next.text, purpose, nextLang, voiceId).catch(() => {});
     if (stopped) return;
     const audio = audioElement();
     const line = lines[i];
@@ -377,11 +431,11 @@ export function stopSpeaking() {
  * utils/speechLanguage.js). onLine(i) reports the index in `lines`. Returns a
  * stop function.
  */
-export function speakLines(lines, { rate = 0.92, onLine = () => {}, onWord = null, purpose = 'lesson' } = {}) {
+export function speakLines(lines, { rate = 0.92, onLine = () => {}, onWord = null, purpose = 'lesson', voice } = {}) {
   const all = lines || [];
   const hasText = (l) => String((l && typeof l === 'object' ? l.text : l) || '').trim();
   if (!all.some(hasText)) return () => {};
-  const queue = createSpeechQueue({ rate, purpose, onLine, onWord });
+  const queue = createSpeechQueue({ rate, purpose, onLine, onWord, voice });
   all.forEach((line) => queue.add(line)); // empty lines keep their index
   queue.close();
   return () => queue.stop();

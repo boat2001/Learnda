@@ -58,7 +58,6 @@ export default function LearnerAccess({ mode = 'login', onAuthSuccess }) {
             initialMethod={findMethod}
             onSignedIn={signedIn}
             onBack={backToStart}
-            onRegister={() => setScreen('register')}
           />
           <div className="la-stack la-footer-actions">
             <button type="button" className="la-btn la-btn--secondary" onClick={() => setScreen('register')}>

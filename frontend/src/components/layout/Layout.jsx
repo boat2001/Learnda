@@ -66,7 +66,7 @@ export default function Layout() {
   const [featureLockModal, setFeatureLockModal] = useState({
     isOpen: false,
     featureLabel: "This feature",
-    requiredPlan: "Serious Student",
+    requiredPlan: "Essential",
     planKey: "serious",
     message: "",
   });
@@ -112,7 +112,7 @@ export default function Layout() {
   useEffect(() => {
     const handleOpenFeatureLock = (event) => {
       const detail = event?.detail || {};
-      const requiredPlan = detail.requiredPlan || "Serious Student";
+      const requiredPlan = detail.requiredPlan || "Essential";
       const featureLabel = detail.featureLabel || "This feature";
       const message =
         detail.message || `Chip in to open up ${featureLabel.toLowerCase()} — and help keep Learnda free for everyone else.`;
@@ -187,7 +187,7 @@ export default function Layout() {
     window.dispatchEvent(new CustomEvent("openUpgradeModal", {
       detail: {
         planKey: featureLockModal.planKey || "serious",
-        requiredPlan: featureLockModal.requiredPlan || "Serious Student",
+        requiredPlan: featureLockModal.requiredPlan || "Essential",
         source: "feature_lock",
       }
     }));

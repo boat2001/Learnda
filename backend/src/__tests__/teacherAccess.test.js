@@ -83,6 +83,19 @@ const teacher = (fields = {}) => post('/auth/teacher/register').send({
 });
 
 describe('teacher sign-up', () => {
+  it('takes the form as multipart too, as sent when a photo comes with it', async () => {
+    const res = await post('/auth/teacher/register')
+      .field('full_name', 'Efua Owusu')
+      .field('phone', '055 123 4567')
+      .field('pin', '4826')
+      .field('school_name', 'Morning Star Basic')
+      .field('classes', JSON.stringify(['JHS1', 'B6']))
+      .field('subjects', JSON.stringify(['mathematics']));
+    expect(res.status).toBe(201);
+    expect(tables.User[0].preferences.teacher).toEqual({ classes: ['B6', 'JHS1'], subjects: ['mathematics'] });
+    expect(tables.User[0].avatar_url).toBeNull();
+  });
+
   it('creates a teacher straight away, viewing the first class they teach', async () => {
     const res = await teacher();
     expect(res.status).toBe(201);

@@ -91,8 +91,7 @@ body {
   background: #fff;
   border-radius: 1.1rem;
   padding: 2rem 1.75rem 1.6rem;
-  max-width: 360px;
-  width: 100%;
+  width: min(var(--modal-xs), 100%);
   text-align: center;
   box-shadow: 0 24px 48px rgba(10, 28, 56, 0.18);
 }

@@ -1,5 +1,6 @@
 import React, { createContext, useState, useCallback, useContext, useEffect, useMemo } from 'react';
 import { useAuth } from '../../hooks/useAuth';
+import { getPlanRankOf } from '../../utils/upgradePlans';
 import api from '../../services/api';
 import { APP_EVENTS, APP_STATE_SCOPES } from '../../utils/appEvents';
 
@@ -292,15 +293,8 @@ export const SubscriptionProvider = ({ children }) => {
   const hasPlanOrHigher = useCallback((planName) => {
     if (!currentPlan) return false;
     
-    const planHierarchy = {
-      'Basic Student': 1,
-      'Serious Student': 2,
-      'Master Student': 3,
-      'Premium Contributor': 4,
-    };
-    
-    const userPlanLevel = planHierarchy[currentPlan.name] || 0;
-    const requiredPlanLevel = planHierarchy[planName] || 0;
+    const userPlanLevel = getPlanRankOf(currentPlan.name);
+    const requiredPlanLevel = getPlanRankOf(planName);
     
     return userPlanLevel >= requiredPlanLevel;
   }, [currentPlan]);

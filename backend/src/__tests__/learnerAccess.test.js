@@ -124,22 +124,67 @@ const registerChild = (proof, fields = {}) => api.post('/access/register')
   .field('pin', fields.pin ?? '2580');
 
 describe('registration', () => {
-  it('finds the remaining two-digit ID without duplicates or longer fallbacks', async () => {
-    db.User.count.mockImplementation(async ({ where }) => where.learner_id === 'am00' ? 0 : 1);
-    const access = require('../services/learnerAccess');
-    expect(await access.createLearnerId('Ama Mensah')).toBe('am00');
-    expect(access.isLearnerId('AM00')).toBe(true);
-    expect(access.isLearnerId('AM0')).toBe(false);
-    expect(access.isLearnerId('AMA00')).toBe(false);
+  const usernames = (body) => api.post('/access/usernames').send(body);
+
+  it('suggests three short, easy usernames made from the name, and new ones on request', async () => {
+    const first = await usernames({ student_name: 'Kwame Asante Boateng' });
+    expect(first.status).toBe(200);
+    const ideas = first.body.data.usernames;
+    expect(new Set(ideas).size).toBe(3);
+    ideas.forEach((id) => expect(id).toMatch(/^kwa(?=.{1,3}$)[a-z]*[2-9]{0,2}$/));
+    expect(ideas[0]).toBe('kwame');
+
+    const more = (await usernames({ student_name: 'Kwame Asante Boateng', exclude: ideas })).body.data.usernames;
+    expect(more).toHaveLength(3);
+    expect(more.some((id) => ideas.includes(id))).toBe(false);
+    expect((await usernames({ student_name: ' ' })).body.code).toBe('NAME_REQUIRED');
   });
 
-  it('reports exhausted initials after checking all 100 four-character IDs', async () => {
-    db.User.count.mockResolvedValue(1);
+  it('registers with the chosen username, and refuses a taken or unsuitable one', async () => {
+    const { proof } = await verifiedPhone('register');
+    const first = await registerChild(proof, { student_name: 'Kwame Boateng' }).field('username', 'Kwabo');
+    expect(first.status).toBe(201);
+    expect(first.body.learner_id).toBe('kwabo');
+
+    const taken = await registerChild(proof, { student_name: 'Kwame Boateng' }).field('username', 'kwabo');
+    expect(taken.status).toBe(409);
+    expect(taken.body.code).toBe('USERNAME_TAKEN');
+    expect((await usernames({ student_name: 'Kwame Boateng' })).body.data.usernames).not.toContain('kwabo');
+    const invented = await registerChild(proof, { student_name: 'Kwame Boateng' }).field('username', 'teacher');
+    expect(invented.body.code).toBe('USERNAME_INVALID');
+    expect(tables.User).toHaveLength(1);
+
+    const signedIn = await api.post('/access/sign-in').send({ learner_id: ' KWABO ', pin: '2580' });
+    expect(signedIn.status).toBe(200);
+  });
+
+  it('answers "taken" when two learners pick the same username at the same moment', async () => {
+    const { proof } = await verifiedPhone('register');
+    db.User.create.mockRejectedValueOnce(Object.assign(new Error('dup'), { name: 'SequelizeUniqueConstraintError', fields: { learner_id: 'kwabo' } }));
+    const res = await registerChild(proof, { student_name: 'Kwame Boateng' }).field('username', 'kwabo');
+    expect(res.body.code).toBe('USERNAME_TAKEN');
+  });
+
+  it('keeps finding usernames for a name that is nearly used up', async () => {
     const access = require('../services/learnerAccess');
+    const ideas = require('../services/usernames').usernameIdeas('Ama Mensah');
+    [...ideas.names, ...ideas.words, ...ideas.numbers].forEach((id) => tables.User.push({ learner_id: id }));
+    expect(await access.createLearnerId('Ama Mensah')).toMatch(/^ama[2-9]{3}$/);
+    ideas.spare.forEach((id) => tables.User.push({ learner_id: id }));
     await expect(access.createLearnerId('Ama Mensah')).rejects.toMatchObject({ status: 409, code: 'LEARNER_ID_FULL' });
-    const candidates = db.User.count.mock.calls.map(([query]) => query.where.learner_id);
-    expect(new Set(candidates).size).toBe(100);
-    expect(candidates.every((id) => /^am\d{2}$/.test(id))).toBe(true);
+  });
+
+  it('accepts new usernames and every older Learnda ID shape', () => {
+    const access = require('../services/learnerAccess');
+    ['kwabo', 'AMA27', 'KA42', 'kab427', 'ama4821'].forEach((id) => expect(access.isLearnerId(id)).toBe(true));
+    ['', 'AM0', '1234', 'ama@home', 'a'.repeat(20)].forEach((id) => expect(access.isLearnerId(id)).toBe(false));
+  });
+
+  it('never suggests something unkind, whatever the name', () => {
+    const { usernameIdeas } = require('../services/usernames');
+    const ideas = usernameIdeas('Shitu Assan');
+    [...ideas.names, ...ideas.words].forEach((id) => expect(id).not.toMatch(/shi|ass/));
+    expect(ideas.numbers.length).toBeGreaterThan(50);
   });
 
   it('verifies the parent phone by SMS, then creates a Class 4+ learner with an ID and PIN', async () => {
@@ -148,8 +193,7 @@ describe('registration', () => {
 
     const res = await registerChild(proof);
     expect(res.status).toBe(201);
-    // Exactly two initials and two digits, including leading zeroes.
-    expect(res.body.learner_id).toMatch(/^am\d{2}$/);
+    expect(res.body.learner_id).toMatch(/^ama[a-z2-9]{2,3}$/);
     expect(res.body.device_account).toMatchObject({ name: 'Ama Mensah', class_level: 'B5', pin_required: true, needs_pin_setup: false });
     expect(res.body.token).toBeTruthy();
 
@@ -158,6 +202,47 @@ describe('registration', () => {
     expect(user.pin_hash).not.toBe('2580');
     expect(tables.AcademicProfile[0].metadata.school_name).toBe('Morning Star Basic');
     expect(JSON.stringify(res.body)).not.toContain(user.pin_hash);
+  });
+
+  it("lets a student give their own phone, with no parent's name, and asks who will pay", async () => {
+    const res = await api.post('/access/register')
+      .field('guardian_phone', '024 765 4321')
+      .field('student_name', 'Yaw Darko')
+      .field('school_name', 'Morning Star Basic')
+      .field('class_level', 'JHS2')
+      .field('interests', JSON.stringify(['Football']))
+      .field('registered_by', 'student')
+      .field('contact', 'own')
+      .field('payer', 'self')
+      .field('device_id', 'phone-1')
+      .field('pin', '2580');
+    expect(res.status).toBe(201);
+    const user = tables.User[0];
+    expect(user).toMatchObject({ guardian_phone: '+233247654321', guardian_name: null });
+    expect(user.preferences.registration_identity).toMatchObject({ registered_by: 'student', contact: 'own' });
+    expect(user.preferences.billing).toEqual({ payer: 'self' });
+  });
+
+  it("still needs the parent's name when a student gives a parent's phone", async () => {
+    const res = await api.post('/access/register')
+      .field('guardian_phone', '024 765 4321')
+      .field('student_name', 'Yaw Darko')
+      .field('school_name', 'Morning Star Basic')
+      .field('class_level', 'JHS2')
+      .field('registered_by', 'student')
+      .field('contact', 'parent')
+      .field('device_id', 'phone-1')
+      .field('pin', '2580');
+    expect(res.status).toBe(400);
+    expect(res.body.code).toBe('GUARDIAN_REQUIRED');
+  });
+
+  it('records the parent as the payer when a parent registers, whatever else is sent', async () => {
+    const { proof } = await verifiedPhone('register');
+    const res = await registerChild(proof).field('payer', 'school').field('contact', 'own');
+    expect(res.status).toBe(201);
+    expect(tables.User[0].guardian_name).toBe('Akosua Mensah');
+    expect(tables.User[0].preferences.billing).toEqual({ payer: 'parent' });
   });
 
   it('gives younger classes no PIN and no ID on screen', async () => {
@@ -276,6 +361,48 @@ describe('signing in', () => {
   });
 });
 
+describe('typing a username', () => {
+  const check = async (username, name = 'Ama Mensah') => (await api.post('/access/usernames/check').send({ username, student_name: name })).body.data;
+
+  it('says if it is free, taken or not allowed', async () => {
+    tables.User.push({ learner_id: 'kwame' });
+    expect(await check('Lioness')).toEqual({ available: true });
+    expect(await check('KWAME')).toMatchObject({ available: false, reason: 'taken' });
+    for (const bad of ['abc', 'averyverylongone', '1234', 'a1b2c', 'admin', 'teacher1', 'fuckyou']) {
+      // eslint-disable-next-line no-await-in-loop
+      expect(await check(bad)).toMatchObject({ available: false, reason: 'invalid' });
+    }
+  });
+
+  it("does not block a child's own name", async () => {
+    expect(await check('dickson', 'Dickson Mensah')).toEqual({ available: true });
+    expect(await check('fatima', 'Fatima Issah')).toEqual({ available: true });
+    expect(await check('shitu', 'Shitu Issah')).toEqual({ available: true });
+  });
+
+  it('registers with a username the learner typed', async () => {
+    const { proof } = await verifiedPhone('register');
+    const res = await registerChild(proof).field('username', 'lioness');
+    expect(res.body.learner_id).toBe('lioness');
+    expect((await api.post('/access/sign-in').send({ learner_id: 'lioness', pin: '2580' })).status).toBe(200);
+  });
+});
+
+describe('changing to a username', () => {
+  it('swaps an older Learnda ID for a suggested username', async () => {
+    const { proof } = await verifiedPhone('register');
+    const { token } = (await registerChild(proof, { student_name: 'Kwame Boateng' })).body;
+    await tables.User[0].update({ learner_id: 'kb42' });
+    const change = (username) => request(app).patch('/me/username').set('Authorization', `Bearer ${token}`).send({ username });
+    expect((await change('admin')).body.code).toBe('USERNAME_INVALID');
+    const ok = await change('kwabo');
+    expect(ok.status).toBe(200);
+    expect(ok.body.data.learner_id).toBe('kwabo');
+    expect((await api.post('/access/sign-in').send({ learner_id: 'kwabo', pin: '2580' })).status).toBe(200);
+    expect((await api.post('/access/sign-in').send({ learner_id: 'kb42', pin: '2580' })).status).toBe(401);
+  });
+});
+
 describe("recovery through the parent's phone", () => {
   afterEach(() => { delete process.env.PHONE_SIGNIN_CODE; });
 
@@ -331,7 +458,7 @@ describe("recovery through the parent's phone", () => {
   it('requires a reset code from the associated phone, even when registration verification is bypassed', async () => {
     const reg = await verifiedPhone('register');
     const child = await registerChild(reg.proof, { student_name: 'Kwame Asante Boateng' });
-    expect(child.body.learner_id).toMatch(/^ka\d{2}$/);
+    expect(child.body.learner_id).toMatch(/^kwa[a-z2-9]{2,3}$/);
     jest.replaceProperty(config.features, 'disableRegistrationOtpVerification', true);
     const textsBefore = sentCodes.length;
     const other = await verifiedPhone('reset_pin', '0541234567');
@@ -341,6 +468,15 @@ describe("recovery through the parent's phone", () => {
     const expired = await verifiedPhone('reset_pin');
     tables.PhoneVerification.find((row) => row.phone === '+233241234567' && row.purpose === 'reset_pin').proof_expires_at = new Date(0);
     expect((await api.post('/access/recover').send({ proof: expired.proof, user_id: child.body.user.id, new_pin: '4826' })).status).toBe(401);
+  });
+
+  it('says when the number belongs to a teacher, without naming them', async () => {
+    await db.User.create({ phone_number: '+233241234567', sign_in_method: 'teacher', role: 'lecturer', pin_hash: 'x', full_name: 'Akosua Mensah' });
+    const found = (await api.post('/access/phone/verify').send({ phone: '024 123 4567', purpose: 'recover' })).body.data;
+    expect(found.has_teacher).toBe(true);
+    expect(JSON.stringify(found)).not.toContain('Akosua');
+    const none = (await api.post('/access/phone/verify').send({ phone: '054 123 4567', purpose: 'recover' })).body.data;
+    expect(none).toMatchObject({ has_teacher: false, accounts: [] });
   });
 
   it('does not open a child registered to a different phone', async () => {

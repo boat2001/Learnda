@@ -2,7 +2,9 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import './styles/loading.css';
+import './styles/mobileApp.css';
 import { initLearndaPwa } from "./utils/pwaInstall";
+import { leaveSplashWhenReady } from "./utils/appSplash";
 
 initLearndaPwa();
 
@@ -19,6 +21,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <App />
   </BrowserRouter>
 );
+
+leaveSplashWhenReady();
 
 if (isNativeApp) {
   import("./native/capacitor").then((native) => native.initNativeShell()).catch(() => undefined);

@@ -1,42 +1,22 @@
-const FALLBACK_PLANS = [
-  { id: 'basic', name: 'Basic Student', price: 0 },
-  { id: 'serious', name: 'Serious Student', price: 5 },
-  { id: 'master', name: 'Master Student', price: 10 },
-];
+import { PLAN_CATALOG, findPlan } from './contributionPlans';
 
-const PLAN_RANK = {
-  'Basic Student': 1,
-  'Serious Student': 2,
-  'Master Student': 3,
-};
+// Used until the server's plans load: the current plans, cheapest first.
+const FALLBACK_PLANS = PLAN_CATALOG.map(({ key, name, price }) => ({ id: key, name, price }));
 
-// Map display names / URL keys back to backend names before normalization
-// so PLAN_RANK lookups work for both "Credit" and "Serious Student" inputs.
-const DISPLAY_KEY_TO_BACKEND_NORMALIZED = {
-  friend:      'basic',
-  helper:      'serious',
-  hero:        'master',
-  pass:        'basic',
-  credit:      'serious',
-  distinction: 'master',
-};
+// Rank by database name (1 = free). Old Helper/Hero rank with Essential/Plus.
+const PLAN_RANK = Object.fromEntries(
+  [...PLAN_CATALOG, findPlan('Serious Student'), findPlan('Master Student')].map((plan) => [plan.name, plan.rank]),
+);
 
-const RANK_BY_NORMALIZED = {
-  basic:   1,
-  serious: 2,
-  master:  3,
-};
-
+/** One spelling for any plan name, display name or URL key: its key, e.g. "plus". */
 const normalizePlanValue = (value) => {
-  const raw = String(value || '').trim().toLowerCase().replace(/[_-]/g, ' ').replace(/\s+/g, ' ');
-  // Resolve display name / key aliases first
-  if (DISPLAY_KEY_TO_BACKEND_NORMALIZED[raw]) return DISPLAY_KEY_TO_BACKEND_NORMALIZED[raw];
-  // Standard normalization: strip "student" suffix
-  return raw.replace(/\bstudent\b/g, '').replace(/\s+/g, ' ').trim();
+  const plan = findPlan(value);
+  if (plan) return plan.key;
+  return String(value || '').trim().toLowerCase().replace(/[_-]/g, ' ').replace(/\s+/g, ' ');
 };
 
-/** Rank for any plan spelling — backend name, display name, or URL key. */
-const getPlanRankOf = (planName) => RANK_BY_NORMALIZED[normalizePlanValue(planName)] || 0;
+/** Rank for any plan spelling: database name, display name, or URL key. */
+const getPlanRankOf = (planName) => findPlan(planName)?.rank || 0;
 
 const parsePlanDate = (value) => {
   if (!value) return null;
@@ -82,8 +62,8 @@ const getPlanLockState = ({ currentPlanName, targetPlanName, subscriptionDetails
     unlocksAt: periodEnd,
     unlocksAtLabel,
     reason: unlocksAtLabel
-      ? `Your current contribution runs until ${unlocksAtLabel}. You can move to a lower plan after that.`
-      : 'You can move to a lower plan once your current contribution period ends.',
+      ? `Your current plan runs until ${unlocksAtLabel}. You can move to a lower plan after that.`
+      : 'You can move to a lower plan once your current plan ends.',
   };
 };
 
@@ -122,8 +102,8 @@ const resolveRequestedPlan = ({ detail, plans, currentPlanName }) => {
 
   if (explicitPlan) return explicitPlan;
 
-  const currentRank = PLAN_RANK[currentPlanName] || 1;
-  return availablePlans.find((plan) => (PLAN_RANK[plan.name] || 0) > currentRank) || null;
+  const currentRank = getPlanRankOf(currentPlanName) || 1;
+  return availablePlans.find((plan) => getPlanRankOf(plan.name) > currentRank) || null;
 };
 
 export {

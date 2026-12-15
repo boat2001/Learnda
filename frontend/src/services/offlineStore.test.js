@@ -52,6 +52,20 @@ test('an offline completion survives reopening and does not lower later progress
   assert.equal(saved.content.user_engagement.completion_summary.xp, 24);
 });
 
+test('lessons kept automatically are capped, oldest released first', async () => {
+  const ids = Array.from({ length: store.KEPT_LIMIT + 3 }, (_, i) => `bbbbbbbb-bbbb-4bbb-8bbb-${String(i).padStart(12, '0')}`);
+  for (const lessonId of ids) {
+    await store.cacheOfflineResponse('learner-a', `/content/${lessonId}`, { success: true, content: { id: lessonId, title: `Lesson ${lessonId}`, type: 'text_lesson' } });
+    assert.equal(await store.keepOffline('learner-a', lessonId), true);
+  }
+  const kept = (await store.allOfflineRecords()).filter((row) => row.pinned);
+  assert.equal(kept.length, store.KEPT_LIMIT);
+  assert.equal(kept.some((row) => row.endpoint === `/content/${ids[0]}`), false);
+  assert.equal(kept.some((row) => row.endpoint === `/content/${ids.at(-1)}`), true);
+  // A lesson that never reached the device cannot be kept.
+  assert.equal(await store.keepOffline('learner-a', id), false);
+});
+
 test('pinned lessons survive rolling cache eviction', async () => {
   await store.pinOfflineContent('learner-a', id, content);
   for (let i = 0; i < 105; i += 1) await store.cacheOfflineResponse('learner-a', `/subjects?class=${i}`, { success: true, data: i });

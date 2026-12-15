@@ -1,13 +1,9 @@
-import { toDisplayName } from './contributionPlans';
+import { BILLING_DURATIONS, PLAN_CATALOG, formatCedis, priceForMonths, toDisplayName } from './contributionPlans';
 
-const PLAN_PRICES = {
-  'Basic Student':   0,
-  'Serious Student': 5,
-  'Master Student':  10,
-};
+const PLAN_PRICES = Object.fromEntries(PLAN_CATALOG.map((plan) => [plan.name, plan.price]));
 
-// Duration options in months.
-const BILLING_DURATION_OPTIONS = [1, 2, 3, 6, 9, 12];
+// How many months people can pay for at once (3 and 6 save 10%, 12 costs ten).
+const BILLING_DURATION_OPTIONS = BILLING_DURATIONS.map((option) => option.months);
 
 const toNumber = (value, fallback = 0) => {
   const parsed = Number(value);
@@ -29,10 +25,7 @@ const shiftMonths = (value, months) => {
 
 const clampRatio = (value) => Math.min(Math.max(toNumber(value, 0), 0), 1);
 
-const formatGhsAmount = (value) => {
-  const amount = toNumber(value, 0);
-  return Number.isInteger(amount) ? `GHS ${amount}` : `GHS ${amount.toFixed(2).replace(/\.?0+$/, '')}`;
-};
+const formatGhsAmount = (value) => formatCedis(toNumber(value, 0));
 
 const formatShortDate = (value) => {
   const date = parseDateSafe(value);
@@ -83,7 +76,8 @@ const getUpgradeBillingPreview = ({
     prorationPeriod.remainingRatio > 0
   );
 
-  const fullAmount             = nextPrice * months;
+  const fullAmount             = priceForMonths(nextPrice, months);
+  const savedAmount            = Math.max(nextPrice * months - fullAmount, 0);
   const monthlyDifferenceAmount = Math.max(nextPrice - currentPrice, 0);
   const termDifferenceAmount    = monthlyDifferenceAmount * prorationPeriod.durationMonths;
   const proratedDifferenceAmount = termDifferenceAmount * prorationPeriod.remainingRatio;
@@ -92,9 +86,9 @@ const getUpgradeBillingPreview = ({
 
   const displayTarget = toDisplayName(targetPlanName);
   const displayCurrent = toDisplayName(currentPlanName);
-  const monthsLabel = `${months} ${months === 1 ? 'month' : 'months'}`;
+  const monthsLabel = months === 12 ? '1 year' : `${months} ${months === 1 ? 'month' : 'months'}`;
 
-  let primaryExplanation = `Contributing to ${displayTarget} (from ${displayCurrent}) requires ${formatGhsAmount(fullAmount)} for ${monthsLabel} of benefits.`;
+  let primaryExplanation = `${displayTarget} for ${monthsLabel} costs ${formatGhsAmount(fullAmount)}${savedAmount > 0 ? `, saving you ${formatGhsAmount(savedAmount)}` : ''}. You move up from ${displayCurrent} as soon as the payment goes through.`;
   if (isProratedUpgrade) {
     primaryExplanation = `You pay only the prorated difference for the time remaining in your current active period. Your renewal date stays ${formatShortDate(prorationPeriod.periodEnd)}.`;
   }
@@ -106,6 +100,7 @@ const getUpgradeBillingPreview = ({
     months,
     amountDue,
     fullAmount,
+    savedAmount,
     differenceAmount: isProratedUpgrade ? proratedDifferenceAmount : monthlyDifferenceAmount,
     monthlyDifferenceAmount,
     termDifferenceAmount,
@@ -116,7 +111,7 @@ const getUpgradeBillingPreview = ({
     periodEnd:        prorationPeriod.periodEnd,
     periodEndLabel:   formatShortDate(prorationPeriod.periodEnd),
     primaryExplanation,
-    downgradeMessage: "You can't switch to a lower contribution plan during your current active period. Once it ends, you're free to choose any plan.",
+    downgradeMessage: "You can't switch to a lower plan while your current one is running. Once it ends, you can choose any plan.",
     providerFeeMessage: 'Provider transaction charges are added at checkout.',
   };
 };

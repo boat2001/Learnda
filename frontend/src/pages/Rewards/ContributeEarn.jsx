@@ -45,28 +45,28 @@ export default function ContributeEarn() {
       <section className="rewards-hero">
         <div className="hero-text">
           <span className="hero-tag">Rewards & Contributions</span>
-          <h1>Contribute to earn XP on Learnda</h1>
+          <h1>Contribute to earn stars on Learnda</h1>
           <p>
             Upload study resources, create lessons, and help other learners. Every approved
-            contribution earns you XP based on how students engage with it.
+            contribution earns you stars based on how students engage with it.
           </p>
         </div>
         <div className="hero-card">
           <p className="hero-card-label">Eligible contributions</p>
           <p className="hero-card-value">Files, edutainment, text lessons, videos</p>
-          <p className="hero-card-note">XP is awarded based on views, downloads, and completion.</p>
+          <p className="hero-card-note">Stars are awarded based on views, downloads, and completion.</p>
         </div>
       </section>
 
       <section className="reward-breakdown">
-        <h2>Contribution XP milestone</h2>
+        <h2>Contribution stars milestone</h2>
         <div className="stage-grid">
           <div className="stage-card">
             <span className={`stage-status ${contributeStage.status || "locked"}`}>
               {contributeStage.status || "locked"}
             </span>
             <h3>First approved contribution</h3>
-            <p>Reward: +50 XP</p>
+            <p>Reward: +50 stars</p>
             <button
               className="btn btn-secondary"
               type="button"
@@ -80,19 +80,19 @@ export default function ContributeEarn() {
       </section>
 
       <section className="reward-breakdown">
-        <h2>How XP is calculated</h2>
+        <h2>How stars are calculated</h2>
         <ul>
           <li>
-            <strong>Engagement-based</strong> - XP scales with real student activity on your content.
+            <strong>Engagement-based</strong> - Stars scale with real student activity on your content.
           </li>
           <li>
-            <strong>Audience growth</strong> - repeat viewers and downloads increase your XP gains.
+            <strong>Audience growth</strong> - repeat viewers and downloads increase the stars you earn.
           </li>
           <li>
-            <strong>Contribution level</strong> - Helper and Hero contributors earn bonus XP for every piece of content approved.
+            <strong>Contribution level</strong> - Contributors on a paid plan earn bonus stars for every piece of content approved.
           </li>
           <li>
-            <strong>Quality matters</strong> - approved content with strong feedback gets featured and earns more XP.
+            <strong>Quality matters</strong> - approved content with strong feedback gets featured and earns more stars.
           </li>
         </ul>
       </section>

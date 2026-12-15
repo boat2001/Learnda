@@ -85,7 +85,7 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
   };
 
   const remove = async (account) => {
-    const howBack = isTeacherCard(account) ? 'their phone number and PIN' : "their Learnda ID or the parent's phone";
+    const howBack = isTeacherCard(account) ? 'their phone number and PIN' : "their Learnda username or the parent's phone";
     if (!window.confirm(`Remove ${account.name} from this device? They can come back any time with ${howBack}.`)) return;
     forgetAccount(account.user_id);
     setAccounts(listDeviceAccounts());
@@ -109,7 +109,7 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
           </>
         ) : (
           <>
-            <p className="la-lead"><FiLock aria-hidden="true" /> Enter your PIN</p>
+            <p className="la-lead"><FiLock aria-hidden="true" /> Tap in your 4 secret numbers.</p>
             <PinPad key={padKey} busy={busy} onComplete={(pin) => unlock(selected, { pin })} />
             {error ? <p className="la-error" role="alert">{error}</p> : null}
             {isTeacherCard(selected) ? (
@@ -130,6 +130,7 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
   return (
     <div className="la-screen">
       <h2 className="la-title">{accounts.some(isTeacherCard) ? 'Who\'s here today?' : 'Who\'s learning?'}</h2>
+      <p className="la-lead">{mode === 'manage' ? 'Tap the bin beside an account to remove it.' : 'Find your face, tap it, and off you go!'}</p>
       <ul className="la-accounts">
         {accounts.map((account) => (
           <li key={account.user_id}>
@@ -143,7 +144,7 @@ export default function WhoIsLearning({ onSignedIn, onAddAccount, onFindAccount 
               <span className="la-account__text">
                 <span className="la-account__name">{account.name}</span>
                 <span className="la-account__meta">
-                  <span aria-hidden="true">{isTeacherCard(account) ? '🍎' : '🎒'}</span> {isTeacherCard(account) ? 'Teacher' : classLabel(account.class_level)}
+                  {isTeacherCard(account) ? 'Teacher' : classLabel(account.class_level)}
                   {account.pin_required ? <> · <FiLock aria-label="PIN" /></> : null}
                 </span>
               </span>

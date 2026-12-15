@@ -7,7 +7,7 @@ import {
 } from '../../utils/onboarding';
 import FormModal from '../common/FormModal';
 import GuestGateModal from './GuestGateModal';
-import LoadingBuddy from '../common/LoadingBuddy';
+import RouteFallback from '../common/RouteFallback';
 import ClassPlacementPrompt from '../../pages/learn/ClassPlacementPrompt';
 
 export default function ProtectedRoute({
@@ -24,11 +24,7 @@ export default function ProtectedRoute({
   const nextStep = getNextOnboardingStep(user);
 
   if (loading) {
-    return (
-      <div className="app-loading">
-        <LoadingBuddy label="Opening your learning space" />
-      </div>
-    );
+    return <RouteFallback compact />;
   }
 
   if (!isAuthenticated) {

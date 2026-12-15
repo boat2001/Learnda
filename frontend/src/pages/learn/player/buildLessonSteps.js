@@ -38,6 +38,16 @@ export function lessonLevel(lesson) {
   return 'jhs';
 }
 
+// ---------- pictures ----------
+
+/** The images to swipe through on a page: a single picture (the drawing) first, then a list (photos). */
+const pictureList = (one, many) => [...(one ? [one] : []), ...(Array.isArray(many) ? many : [])].filter((p) => p?.image_url);
+
+/** Each credited photo once, in lesson order, for the finish page's picture credits. */
+const creditsFor = (pictures) => pictures
+  .filter((p, i, all) => p?.credit && all.findIndex((q) => q.image_url === p.image_url) === i)
+  .map(({ credit, credit_url: creditUrl, license_url: licenseUrl }) => ({ credit, creditUrl, licenseUrl }));
+
 // ---------- school lessons ----------
 
 /**
@@ -131,7 +141,8 @@ function schoolSteps(lesson) {
 
   const steps = [{ kind: 'intro' }];
   pages.forEach((chunk, i) => {
-    steps.push({ kind: 'read', id: chunk.id || `chunk_${i}`, heading: text(chunk.heading), html: chunkHtml(chunk), parts: splitIntoParts(chunkHtml(chunk)), illustration: chunk.illustration || null, page: i + 1, pages: pages.length });
+    // `illustration` may also name a code-drawn figure; `pictures` are the images to swipe through, drawing first.
+    steps.push({ kind: 'read', id: chunk.id || `chunk_${i}`, heading: text(chunk.heading), html: chunkHtml(chunk), parts: splitIntoParts(chunkHtml(chunk)), illustration: chunk.illustration || null, pictures: pictureList(chunk.illustration, chunk.illustrations), page: i + 1, pages: pages.length });
     const play = playStepFor(chunk, i);
     if (play) steps.push(play);
   });
@@ -143,7 +154,7 @@ function schoolSteps(lesson) {
   }));
   if (terms.length) steps.push({ kind: 'words', terms });
   if (points.length) steps.push({ kind: 'recap', points });
-  steps.push({ kind: 'finish' });
+  steps.push({ kind: 'finish', credits: creditsFor(steps.flatMap((s) => s.pictures || [])) });
   return steps;
 }
 
@@ -190,9 +201,14 @@ function kgFromChunks(lesson) {
 function kgSteps(lesson) {
   const kg = lesson?.metadata?.kg?.activities?.length ? lesson.metadata.kg : kgFromChunks(lesson);
   const materials = [...new Set(kg.activities.flatMap((a) => a.materials || []))];
-  const steps = [{ kind: 'kg-intro', note: kg.note_for_adult, story: kg.story_opening || '', teaching: kg.teaching || [], materials, illustration: kg.story_illustration || null }];
-  kg.activities.forEach((activity, i) => steps.push({ kind: 'activity', id: `activity_${i}`, activity, number: i + 1, total: kg.activities.length }));
-  steps.push({ kind: 'kg-finish', homeConnection: kg.home_connection || '', words: (lesson?.metadata?.new_words || []).map(text).filter(Boolean) });
+  const activities = kg.activities.map((a) => ({ ...a, illustrations: pictureList(a.illustration, a.illustrations) }));
+  const storyPictures = pictureList(kg.story_illustration, kg.story_illustrations);
+  const homePictures = pictureList(null, kg.home_illustrations);
+  // Every credited photo in the lesson, listed once on the finish page for the grown-up.
+  const credits = creditsFor([...storyPictures, ...activities.flatMap((a) => a.illustrations), ...homePictures]);
+  const steps = [{ kind: 'kg-intro', note: kg.note_for_adult, story: kg.story_opening || '', teaching: kg.teaching || [], materials, pictures: storyPictures }];
+  activities.forEach((activity, i) => steps.push({ kind: 'activity', id: `activity_${i}`, activity, number: i + 1, total: activities.length }));
+  steps.push({ kind: 'kg-finish', homeConnection: kg.home_connection || '', homePictures, credits, words: (lesson?.metadata?.new_words || []).map(text).filter(Boolean) });
   return steps;
 }
 

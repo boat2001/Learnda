@@ -5,19 +5,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: var(--modal-gutter);
   background: rgba(8, 16, 28, 0.56);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
 
 .confirm-modal {
-  width: min(440px, 100%);
+  width: min(var(--modal-sm), 100%);
+  max-height: var(--modal-max-height);
+  overflow-y: auto;
   border-radius: 18px;
   background: var(--surface-primary, #ffffff);
   border: 1px solid var(--border-primary, #d5d9e1);
   box-shadow: 0 20px 50px rgba(10, 20, 35, 0.24);
-  padding: 18px;
+  padding: var(--modal-padding);
 }
 
 .confirm-modal-header h3 {

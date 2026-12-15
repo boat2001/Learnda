@@ -227,7 +227,7 @@ function Results({ match, onPlayAgain, starting, back }) {
           <div><dt>Correct</dt><dd>{match.correct_count}/{match.total}</dd></div>
           <div><dt>Accuracy</dt><dd>{match.accuracy}%</dd></div>
           <div><dt>Best streak</dt><dd>{match.best_streak}</dd></div>
-          {match.xp_awarded > 0 && <div><dt>XP earned</dt><dd>+{match.xp_awarded}</dd></div>}
+          {match.xp_awarded > 0 && <div><dt>Stars earned</dt><dd>+{match.xp_awarded}</dd></div>}
         </dl>
         {dailyRank && <p className="arena-results__rank">You’re <strong>#{dailyRank.rank}</strong> of {dailyRank.of} in your class today.</p>}
         {opponent && completed && (

@@ -1,7 +1,8 @@
 // services/learnerAccess.js
 //
 // How Ghanaian learners get into Learnda without email or Google:
-//   * Learnda ID  - two initials + two digits ("ka42"), for Class 4 and above.
+//   * Learnda ID  - a short username made from the learner's name ("kwabo"),
+//                   typed by them or picked from ideas, for Class 4 and above.
 //   * PIN         - 4 digits, Class 4 and above, with no retry lockout.
 //   * Devices     - each device remembers its accounts with a device
 //                   credential. Tapping the account unlocks it (with the PIN
@@ -14,6 +15,7 @@ const { Op } = require('sequelize');
 const models = require('../models');
 const config = require('../config/env');
 const smsService = require('./smsService');
+const { usernameIdeas, usernameProblem } = require('./usernames');
 const { normalizePhoneNumber } = require('../utils/contact');
 const { CLASS_LEVEL_CODES, normalizeClassLevelCode } = require('../config/educationStructure');
 
@@ -76,41 +78,87 @@ async function setPin(user, pin) {
 
 // ---------------------------------------------------------------- Learnda ID
 
-// New IDs are exactly four characters: two initials and two digits (KA42).
-// A one-word name uses its first two letters. Existing longer IDs still work.
-const ID_PATTERN = /^(?:[a-z]{2}[0-9]{2}|[a-z]{2,12}[0-9]{3,4})$/;
+// A Learnda ID is a short username ("kwabo", "ama27"); see usernames.js.
+// IDs made before usernames (KA42, AMA4821) still work.
+const ID_PATTERN = /^(?=.{4,16}$)[a-z]{2,12}[0-9]{0,4}$/;
 
-/** Plain lower-case ASCII for a name part, e.g. "Ɛfua" -> "efua". */
-function asciiWord(word) {
-  return String(word || '')
-    .replace(/[Ɛɛ]/g, 'e').replace(/[Ɔɔ]/g, 'o').replace(/[Ŋŋ]/g, 'n')
-    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/[^a-z]/g, '');
-}
-
-/** Initials of the first two names, e.g. "Ama Mensah" -> "am". */
-function idStem(fullName) {
-  const words = String(fullName || '').trim().split(/\s+/).map(asciiWord).filter(Boolean);
-  if (words.length >= 2) return words.slice(0, 2).map((word) => word[0]).join('');
-  if (words[0]?.length >= 2) return words[0].slice(0, 2);
-  return 'ld';
-}
-
-async function createLearnerId(fullName) {
-  const stem = idStem(fullName);
-  const start = crypto.randomInt(0, 100);
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    const digits = String((start + attempt) % 100).padStart(2, '0');
-    const candidate = `${stem}${digits}`;
-    // eslint-disable-next-line no-await-in-loop
-    const taken = await User.count({ where: { learner_id: candidate } });
-    if (!taken) return candidate;
+const shuffled = (list) => {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = crypto.randomInt(0, i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  throw httpError(409, 'All Learnda IDs for these initials are taken. Contact Learnda for help creating your account.', 'LEARNER_ID_FULL');
+  return copy;
+};
+
+async function freeOnly(ids) {
+  if (!ids.length) return [];
+  const rows = await User.findAll({ where: { learner_id: ids }, attributes: ['learner_id'] });
+  const taken = new Set(rows.map((row) => row.learner_id));
+  return ids.filter((id) => !taken.has(id));
 }
+
+/**
+ * Free usernames for a name, one of each style first (name, word, numbers).
+ * `exclude` holds ideas already shown, so "more ideas" brings new ones.
+ */
+async function suggestUsernames(fullName, { count = 3, exclude = [] } = {}) {
+  const seen = new Set(exclude.map(normalizeLearnerId));
+  const ideas = usernameIdeas(fullName);
+  const fresh = (list) => list.filter((id) => !seen.has(id));
+  const [names, words, numbers] = await Promise.all([
+    freeOnly(fresh(ideas.names)), // best first
+    freeOnly(shuffled(fresh(ideas.words))),
+    freeOnly(shuffled(fresh(ideas.numbers))),
+  ]);
+  const picked = [];
+  for (let i = 0; picked.length < count && (names[i] || words[i] || numbers[i]); i += 1) {
+    picked.push(...[names[i], words[i], numbers[i]].filter(Boolean));
+  }
+  if (picked.length < count) picked.push(...await freeOnly(shuffled(fresh(ideas.spare))));
+  return [...new Set(picked)].slice(0, count);
+}
+
+/** A free username for a learner who has not picked one. */
+async function createLearnerId(fullName) {
+  const [username] = await suggestUsernames(fullName, { count: 1 });
+  if (username) return username;
+  throw httpError(409, 'We ran out of usernames for this name. Contact Learnda for help creating your account.', 'LEARNER_ID_FULL');
+}
+
+const usernameTaken = () => httpError(409, 'Someone just picked that username. Choose another one.', 'USERNAME_TAKEN');
+
+/** Whether a typed username can be used: { available, reason?, message? }. */
+async function checkUsername(fullName, raw) {
+  const username = normalizeLearnerId(raw);
+  const problem = usernameProblem(username, fullName);
+  if (problem) return { available: false, reason: 'invalid', message: problem };
+  if (!(await freeOnly([username])).length) return { available: false, reason: 'taken', message: 'That username is taken.' };
+  return { available: true };
+}
+
+/** The username a learner chose, checked again before it is saved. */
+async function chosenUsername(fullName, raw) {
+  const username = normalizeLearnerId(raw);
+  const result = await checkUsername(fullName, username);
+  if (result.reason === 'taken') throw usernameTaken();
+  if (!result.available) throw httpError(400, result.message, 'USERNAME_INVALID');
+  return username;
+}
+
+/** True when a save failed because two learners picked the same username at once. */
+const isUsernameClash = (error) => error?.name === 'SequelizeUniqueConstraintError'
+  && (Boolean(error.fields?.learner_id) || /learner_id/.test(`${error.parent?.constraint || ''}`));
 
 const normalizeLearnerId = (raw) => String(raw || '').trim().toLowerCase().replace(/[\s-]/g, '');
 const isLearnerId = (raw) => ID_PATTERN.test(normalizeLearnerId(raw));
+
+/** The account a phone number opens on the teacher side, if any. */
+async function findTeacherByPhone(phone) {
+  const user = await User.findOne({ where: { phone_number: phone, sign_in_method: 'teacher' } })
+    || await User.findOne({ where: { phone_number: phone, role: 'admin' } });
+  return user && ['lecturer', 'admin'].includes(user.role) && user.pin_hash ? user : null;
+}
 
 // ---------------------------------------------------------------- devices
 
@@ -307,8 +355,14 @@ module.exports = {
   hashPin,
   verifyPin,
   setPin,
-  idStem,
+  suggestUsernames,
   createLearnerId,
+  checkUsername,
+  chosenUsername,
+  usernameTaken,
+  isUsernameClash,
+  findTeacherByPhone,
+  codeRequired,
   normalizeLearnerId,
   isLearnerId,
   rememberDevice,

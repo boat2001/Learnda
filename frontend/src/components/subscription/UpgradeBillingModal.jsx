@@ -1,19 +1,30 @@
+// Checkout for a payment plan, as a page (/upgrade) or a modal: pick how long
+// to pay for, see what the plan gives, then pay through Paystack. Kept simple
+// and friendly, in the Payment plans page's look: the plan's colour, chunky
+// cards, and the Bee cheering the choice on.
+//
+// Amounts come from utils/billingUpgrade (3 or 6 months save 10%, a year costs
+// ten months); the server charges the same. Moving up mid-period shows the
+// prorated difference instead of the length picker.
 import { useEffect } from 'react';
 import {
   FiArrowLeft,
-  FiCheckCircle,
-  FiClock,
+  FiAward,
+  FiBookOpen,
+  FiCheck,
+  FiLock,
+  FiStar,
+  FiTrendingUp,
   FiX,
-  FiZap,
 } from 'react-icons/fi';
+import BeeAvatar from '../bee/BeeAvatar';
 import { lockBodyScroll } from '../../utils/bodyScrollLock';
-import {
-  BILLING_DURATION_OPTIONS,
-  formatGhsAmount,
-  getUpgradeBillingPreview,
-} from '../../utils/billingUpgrade';
-import { toDisplayName } from '../../utils/contributionPlans';
+import { formatGhsAmount, getUpgradeBillingPreview } from '../../utils/billingUpgrade';
+import { BILLING_DURATIONS, getPlanCopy, priceForMonths } from '../../utils/contributionPlans';
 import './UpgradeBillingModal.css';
+import './PlanCheckout.css';
+
+const ICONS = { open: FiBookOpen, essential: FiTrendingUp, plus: FiStar, premium: FiAward };
 
 export default function UpgradeBillingModal({
   isOpen,
@@ -57,149 +68,106 @@ export default function UpgradeBillingModal({
     subscriptionDetails,
     invoices,
   });
+  const plan = getPlanCopy(targetPlan.name);
+  const Icon = ICONS[plan.key] || FiStar;
+  const chosen = BILLING_DURATIONS.find((option) => option.months === activeMonths) || BILLING_DURATIONS[0];
+  const lengthLabel = preview.isProratedUpgrade ? 'the rest of this period' : chosen.label;
 
-  const durationLabel = `${preview.months} ${preview.months === 1 ? 'month' : 'months'}`;
-  const hasPartialCredit = preview.isProratedUpgrade && preview.creditedAmount > 0;
-
-  const modalContent = (
+  const content = (
     <div
-      className={`upgrade-billing-modal ${isPage ? 'upgrade-billing-modal-page-panel' : ''}`.trim()}
+      className="plan-checkout"
       role="dialog"
       aria-modal={isPage ? undefined : 'true'}
-      aria-label={`Become a ${toDisplayName(targetPlan.name)}`}
+      aria-labelledby="plan-checkout-title"
+      style={{ '--plan-color': plan.color }}
       onClick={(event) => event.stopPropagation()}
     >
-      <div className="upgrade-billing-modal-hero">
-        <button
-          type="button"
-          className="upgrade-billing-modal-close"
-          onClick={onClose}
-          disabled={isProcessing}
-          aria-label={isPage ? 'Go back' : 'Close'}
-        >
-          {isPage ? <FiArrowLeft /> : <FiX />}
+      <div className="plan-checkout__top">
+        <button type="button" className="plan-checkout__back" onClick={onClose} disabled={isProcessing}
+          aria-label={isPage ? 'Go back' : 'Close'}>
+          {isPage ? <FiArrowLeft aria-hidden /> : <FiX aria-hidden />}
         </button>
-
-        <div className="upgrade-billing-modal-hero-copy">
-          <span className="upgrade-billing-modal-kicker">
-            <FiZap aria-hidden />
-            Contribution plan
-          </span>
-          <h3>Become a {toDisplayName(targetPlan.name)}</h3>
-        </div>
-
-        <div className="upgrade-billing-modal-price-card" aria-label="Amount due now">
-          <span>Amount due now</span>
-          <strong>{formatGhsAmount(preview.amountDue)}</strong>
-          <small>
-            {preview.isProratedUpgrade
-              ? `Prorated through ${preview.periodEndLabel || 'the current term'}`
-              : `Your benefits will be active for ${durationLabel} from today`}
-          </small>
+        <div className="plan-checkout__bee" aria-hidden="true">
+          <span className="plan-checkout__bubble">Great pick!</span>
+          <BeeAvatar size={52} mood="speaking" />
         </div>
       </div>
 
-      {preview.isProratedUpgrade ? (
-        <div className="upgrade-billing-modal-card upgrade-billing-modal-duration-card">
-          <div className="upgrade-billing-modal-card-heading">
-            <span className="upgrade-billing-modal-card-label">Current billing term</span>
-            <strong>Unused paid time is credited automatically</strong>
-          </div>
-          <p>
-            This charge changes your plan for the time already left in the current term.
-            Renewals continue from {preview.periodEndLabel || 'your current renewal date'}.
-          </p>
-          {preview.providerFeeMessage ? (
-            <p className="upgrade-billing-modal-fee-note">{preview.providerFeeMessage}</p>
-          ) : null}
+      <header className="plan-checkout__head">
+        <span className="plan-checkout__icon" aria-hidden="true"><Icon /></span>
+        <div>
+          <h2 id="plan-checkout-title">Get {plan.displayName}</h2>
+          <p>{plan.tagline}</p>
         </div>
+      </header>
+
+      {preview.isProratedUpgrade ? (
+        <section className="plan-checkout__section" aria-label="Moving up">
+          <h3><span className="plan-checkout__step">1</span> Moving up</h3>
+          <p className="plan-checkout__note">
+            You only pay the difference for the time left on your current plan.
+            It still renews on {preview.periodEndLabel || 'the same day'}.
+          </p>
+        </section>
       ) : (
-        <div className="upgrade-billing-modal-card upgrade-billing-modal-duration-card">
-          <div className="upgrade-billing-modal-card-heading">
-            <span className="upgrade-billing-modal-card-label">Billing duration</span>
-            <strong>Choose your contribution duration</strong>
-          </div>
-          <div
-            className="upgrade-billing-modal-duration-options"
-            role="radiogroup"
-            aria-label="Billing duration"
-          >
-            {BILLING_DURATION_OPTIONS.map((months) => (
+        <section className="plan-checkout__section" aria-labelledby="plan-checkout-length">
+          <h3 id="plan-checkout-length"><span className="plan-checkout__step">1</span> How long?</h3>
+          <div className="plan-checkout__lengths" role="radiogroup" aria-labelledby="plan-checkout-length">
+            {BILLING_DURATIONS.map(({ months, label, note }) => (
               <button
                 key={months}
                 type="button"
-                className={`upgrade-billing-modal-duration-option ${activeMonths === months ? 'is-selected' : ''}`.trim()}
                 role="radio"
                 aria-checked={activeMonths === months}
+                className={`plan-checkout__length${activeMonths === months ? ' is-on' : ''}`}
                 onClick={() => onDurationChange?.(months)}
                 disabled={isProcessing}
               >
-                <strong>{months}</strong>
-                <span>{months === 1 ? 'month' : 'months'}</span>
+                {note ? <span className="plan-checkout__save">{note}</span> : null}
+                <strong>{label}</strong>
+                <span>{formatGhsAmount(priceForMonths(targetPlan.price, months))}</span>
               </button>
             ))}
           </div>
-          {preview.providerFeeMessage ? (
-            <p className="upgrade-billing-modal-fee-note">{preview.providerFeeMessage}</p>
-          ) : null}
-        </div>
+        </section>
       )}
 
-      <div className="upgrade-billing-modal-card upgrade-billing-modal-payment-note">
-        <p>{preview.primaryExplanation}</p>
-        {hasPartialCredit ? (
-          <div className="upgrade-billing-modal-credit">
-            <FiCheckCircle aria-hidden />
-            <span>Proration applied: unused current-plan time is credited.</span>
-          </div>
-        ) : null}
-        {preview.periodEndLabel && preview.isProratedUpgrade ? (
-          <div className="upgrade-billing-modal-window">
-            <FiClock aria-hidden />
-            <span>Current term renews {preview.periodEndLabel}.</span>
-          </div>
-        ) : null}
-      </div>
+      {plan.perks?.length ? (
+        <section className="plan-checkout__section" aria-labelledby="plan-checkout-perks">
+          <h3 id="plan-checkout-perks"><span className="plan-checkout__step">2</span> What you get</h3>
+          <ul className="plan-checkout__perks">
+            {plan.perks.map((perk) => <li key={perk}><FiCheck aria-hidden /> {perk}</li>)}
+          </ul>
+        </section>
+      ) : null}
 
-      {error ? <p className="upgrade-billing-modal-error">{error}</p> : null}
-
-      <div className="upgrade-billing-modal-actions">
-        {!isPage ? (
-          <button
-            type="button"
-            className="upgrade-billing-modal-btn upgrade-billing-modal-btn-secondary"
-            onClick={onClose}
-            disabled={isProcessing}
-          >
-            Cancel
-          </button>
-        ) : null}
-        <button
-          type="button"
-          className="upgrade-billing-modal-btn upgrade-billing-modal-btn-primary"
-          onClick={onConfirm}
-          disabled={isProcessing}
-        >
-          {isProcessing
-            ? 'Starting checkout...'
-            : `Pay ${formatGhsAmount(preview.amountDue)} and continue`}
+      <footer className="plan-checkout__pay">
+        <div className="plan-checkout__total">
+          <span>Total today</span>
+          <strong>{formatGhsAmount(preview.amountDue)}</strong>
+          <small>
+            {plan.displayName} for {lengthLabel}
+            {preview.savedAmount > 0 && !preview.isProratedUpgrade ? <em> · you save {formatGhsAmount(preview.savedAmount)}</em> : null}
+          </small>
+        </div>
+        {error ? <p className="plan-checkout__error" role="alert">{error}</p> : null}
+        <button type="button" className="plan-checkout__cta" onClick={onConfirm} disabled={isProcessing}>
+          {isProcessing ? 'Opening payment…' : `Pay ${formatGhsAmount(preview.amountDue)}`}
         </button>
-      </div>
+        <p className="plan-checkout__fine">
+          <FiLock aria-hidden /> Mobile Money or card, through Paystack. A small provider charge is added there.
+        </p>
+      </footer>
     </div>
   );
 
   if (isPage) {
-    return <main className="upgrade-billing-page">{modalContent}</main>;
+    return <main className="upgrade-billing-page">{content}</main>;
   }
 
   return (
-    <div
-      className="upgrade-billing-modal-overlay"
-      onClick={() => {
-        if (!isProcessing) onClose?.();
-      }}
-    >
-      {modalContent}
+    <div className="upgrade-billing-modal-overlay" onClick={() => { if (!isProcessing) onClose?.(); }}>
+      {content}
     </div>
   );
 }
